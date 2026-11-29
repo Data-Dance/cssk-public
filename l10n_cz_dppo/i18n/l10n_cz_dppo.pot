@@ -203,6 +203,11 @@ msgid "DPPO ↔ účetní závěrka — %s"
 msgstr ""
 
 #. module: l10n_cz_dppo
+#: model:ir.model.fields,field_description:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_table_b_missing
+msgid "Daňové odpisy mimo tabulku B"
+msgstr ""
+
+#. module: l10n_cz_dppo
 #: model:ir.model.fields,field_description:l10n_cz_dppo.field_cssk_income_tax_return__display_name
 msgid "Display Name"
 msgstr ""
@@ -359,6 +364,11 @@ msgid "Příloha účetní závěrky"
 msgstr ""
 
 #. module: l10n_cz_dppo
+#: model_terms:ir.ui.view,arch_db:l10n_cz_dppo.cssk_income_tax_return_view_form_cz_vykazy
+msgid "Příloha č. 1, tabulka B: daňové odpisy ve výši"
+msgstr ""
+
+#. module: l10n_cz_dppo
 #: model:ir.model.fields.selection,name:l10n_cz_dppo.selection__cssk_income_tax_return__l10n_cz_return_kind__r
 msgid "R – v průběhu insolvenčního řízení"
 msgstr ""
@@ -385,6 +395,14 @@ msgstr ""
 #. module: l10n_cz_dppo
 #: model:ir.model.fields.selection,name:l10n_cz_dppo.selection__cssk_income_tax_return__l10n_cz_return_kind__t
 msgid "T – ke dni konečné zprávy"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,help:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_table_b_missing
+msgid ""
+"Tax depreciation of the period that the register holds and ř. 11 of Příloha "
+"č. 1 tabulka B does not: on assets with no Czech odpisová skupina 1 to 6, "
+"counted in ř. 50 / ř. 150. Set when the return is computed."
 msgstr ""
 
 #. module: l10n_cz_dppo
@@ -467,6 +485,7 @@ msgstr ""
 
 #. module: l10n_cz_dppo
 #: model:ir.model.fields,field_description:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_return_kind
+#: model_terms:ir.ui.view,arch_db:l10n_cz_dppo.cssk_income_tax_return_view_form_filing_type_cz
 msgid "Typ daňového přiznání"
 msgstr ""
 
@@ -569,6 +588,15 @@ msgid "d) účetní období delší než 12 měsíců"
 msgstr ""
 
 #. module: l10n_cz_dppo
+#: model_terms:ir.ui.view,arch_db:l10n_cz_dppo.cssk_income_tax_return_view_form_cz_vykazy
+msgid ""
+"jsou u majetku bez odpisové skupiny 1 až 6. Řádky 50\n"
+"                    a 150 je započítávají, tabulka B je nemá na žádném řádku.\n"
+"                    Doplňte majetku odpisovou skupinu, nebo částku zadejte\n"
+"                    na ř. 8, 9 nebo 10 tabulky, patří-li tam."
+msgstr ""
+
+#. module: l10n_cz_dppo
 #: model:ir.model.fields,help:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_registry_email
 msgid ""
 "pr11_email: where the tax office confirms the handover. Not the address of "
@@ -619,4 +647,74 @@ msgid ""
 "ř. 50 and ř. 150 were not computed: the period crosses a calendar year end "
 "and the tax depreciation plan is kept by calendar year. Enter the difference"
 " between accounting and tax depreciation on one of the two rows by override."
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,field_description:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_unit_category
+msgid "Kategorie účetní jednotky"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,help:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_unit_category
+msgid ""
+"VetaD/kat_uj, § 1b zákona o účetnictví. The tax portal reports a return of a"
+" unit keeping accounts without it as a serious error. Proposed from the "
+"company's last return."
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,field_description:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_audit_duty
+msgid "Zákonná povinnost ověření účetní závěrky auditorem"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,help:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_audit_duty
+msgid "VetaD/audit. Proposed from the company's last return."
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields.selection,name:l10n_cz_dppo.selection__cssk_income_tax_return__l10n_cz_unit_category__m
+msgid "M – mikro účetní jednotka"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields.selection,name:l10n_cz_dppo.selection__cssk_income_tax_return__l10n_cz_unit_category__l
+msgid "L – malá účetní jednotka"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields.selection,name:l10n_cz_dppo.selection__cssk_income_tax_return__l10n_cz_unit_category__s
+msgid "S – střední účetní jednotka"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields.selection,name:l10n_cz_dppo.selection__cssk_income_tax_return__l10n_cz_unit_category__v
+msgid "V – velká účetní jednotka"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields.selection,name:l10n_cz_dppo.selection__cssk_income_tax_return__l10n_cz_audit_duty__a
+msgid "Ano"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields.selection,name:l10n_cz_dppo.selection__cssk_income_tax_return__l10n_cz_audit_duty__n
+msgid "Ne"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#. odoo-python
+#: code:addons/l10n_cz_dppo/models/cssk_income_tax.py:0
+msgid ""
+"Exported without the kategorie účetní jednotky. The tax portal reports that "
+"as a serious error for a unit that keeps accounts; set it on the return and "
+"export again."
+msgstr ""
+
+#. module: l10n_cz_dppo
+#. odoo-python
+#: code:addons/l10n_cz_dppo/models/cssk_income_tax.py:0
+msgid ""
+"Exported without the hlavní (převažující) činnost: the company has no CZ-"
+"NACE code on its contact. The tax portal reports that as a serious error."
 msgstr ""

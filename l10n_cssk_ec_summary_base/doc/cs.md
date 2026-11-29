@@ -1,7 +1,7 @@
 ---
 title: Souhrnné hlášení CZ/SK
 summary: Společné obrazovky a postup českého souhrnného hlášení a slovenského súhrnného výkazu — jeden řádek na odběratele, DIČ a kód plnění, zkontrolovaný a exportovaný do XML.
-verified: 19.0.1.7.2
+verified: 19.0.1.9.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -43,10 +43,17 @@ modulů. Tato stránka popisuje obrazovky, které mají obě země společné.
 
 *Účetnictví → Výkazy → Zákonné výkazy → Souhrnné hlášení*, potom *Nový*.
 
-1. Vyplňte období (*Datum od*, *Datum do*), **Typ období** (měsíčně nebo
-   čtvrtletně), **Verzi** a **Typ výkazu** (řádné, opravné, následné — názvy
-   dodává modul země). Nabízejí se jen verze platné pro dané období; viz
-   [Verze](#versions).
+1. Zvolte **Typ období** (měsíčně nebo čtvrtletně) a **Období**: jedno pole,
+   v němž se šipkami přesouváte mezi roky a vyberete měsíc nebo čtvrtletí.
+   Nové hlášení se otevře na posledním uzavřeném období, měsíčně nebo
+   čtvrtletně podle předchozího hlášení společnosti — první měsíčně, protože
+   to je pravidlo; čtvrtletí je výjimka, na kterou musí plátce splňovat
+   podmínky. *Data* pod ním ukazují první a poslední den, které z toho
+   plynou. **Verze** platná pro období se vybere sama (viz
+   [Verze](#versions)) a s ní řádný **Druh souhrnného hlášení**; opravné a následné jsou
+   další možnosti, jejich názvy dodává modul země. Po exportu už období
+   změnit nelze; hlášení nejprve vraťte do konceptu. *Reference podání* se
+   zobrazí až po exportu XML.
 2. Klikněte na **Vypočítat**. Hlášení přejde do stavu *Náhled* a zobrazí jeden
    řádek na **stát, DIČ odběratele a kód plnění** s počtem dokladů a celkovou
    hodnotou.

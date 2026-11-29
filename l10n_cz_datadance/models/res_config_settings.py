@@ -45,6 +45,15 @@ class ResConfigSettings(models.TransientModel):
     module_account_invoice_ai_extract = fields.Boolean(
         string="Vytěžování přijatých faktur (AI)"
     )
+    module_l10n_cz_vehicle_expense = fields.Boolean(
+        string="Vybraný osobní automobil (§ 72 odst. 3 ZDPH, § 30e ZDP)"
+    )
+    module_l10n_cz_vehicle_logbook = fields.Boolean(
+        string="Kniha jízd a cestovní příkazy"
+    )
+    module_l10n_cz_withholding = fields.Boolean(
+        string="Vyúčtování daně vybírané srážkou (DPSVD2)"
+    )
 
     # The annual filings. Moved out of `depends` on 2026-08-27: both are
     # delivered to subscribers rather than published, so a hard dependency

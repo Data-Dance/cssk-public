@@ -46,12 +46,23 @@ class AccountMove(models.Model):
 
     def _edi_payment_bank(self):
         """The account this invoice asks to be paid to: its own (the one the
-        PDF and the payment QR code name), else the company's first account
-        that is an IBAN, else its first account."""
+        PDF and the payment QR code name) when that is an account of the
+        company, else the company's first account that is an IBAN, else its
+        first account.
+
+        The invoice's own account is not always ours. On a credit note
+        ``partner_bank_id`` is the CUSTOMER's account, the one a refund goes
+        to (``bank_partner_id`` is the commercial partner on every outbound
+        document), and it went out as the supplier's IBAN and SWIFT.
+        """
         self.ensure_one()
-        banks = self.company_id.partner_id.bank_ids
+        company_partner = self.company_id.partner_id
+        banks = company_partner.bank_ids
+        own = self.partner_bank_id
+        if own.partner_id != company_partner:
+            own = own.browse()
         return (
-            self.partner_bank_id
+            own
             or banks.filtered(lambda bank: self._edi_iban(bank))[:1]
             or banks[:1]
         )

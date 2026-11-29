@@ -9,10 +9,36 @@
                 <field name="l10n_sk_dppo_applicable_version_ids" invisible="1"/>
             </field>
             <field name="date_to" position="after">
+                <field name="l10n_sk_no_par50"
+                       invisible="country_id != %(base.sk)d"
+                       readonly="state not in ('draft', 'preview')"/>
+                <field name="l10n_sk_attachment_count"
+                       invisible="country_id != %(base.sk)d"
+                       readonly="state not in ('draft', 'preview')"/>
                 <field name="l10n_sk_dppo_filing_deadline"
                        invisible="country_id != %(base.sk)d"
                        readonly="state not in ('draft', 'preview')"/>
             </field>
         </field>
     </record>
+
+    <!-- The kind of filing as the DPPO names it: tlačivo DPPOv26, "Druh daňového priznania".
+         Shown for SK statements only, in place of the shared field's
+         neutral "Filing Type"; untranslated, being the form's own wording. -->
+    <record id="cssk_income_tax_return_view_form_filing_type_sk" model="ir.ui.view">
+        <field name="name">cssk.income.tax.return.form.sk.filing.type</field>
+        <field name="model">cssk.income.tax.return</field>
+        <field name="inherit_id" ref="l10n_cssk_income_tax_base.cssk_income_tax_return_view_form"/>
+        <field name="arch" type="xml">
+            <field name="statement_type_id" position="attributes">
+                <attribute name="invisible" add="country_code == 'SK'" separator=" or "/>
+            </field>
+            <field name="statement_type_id" position="after">
+                <field name="statement_type_id" string="Druh daňového priznania"
+                       invisible="country_code != 'SK'"
+                       readonly="state != 'draft'"/>
+            </field>
+        </field>
+    </record>
+
 </odoo>

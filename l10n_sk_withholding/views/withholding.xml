@@ -32,7 +32,7 @@
                     <group>
                         <group>
                             <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
-                            <field name="period" readonly="state != 'draft'"/>
+                            <field name="period" widget="cssk_period" options="{'period_type': 'month'}" readonly="state != 'draft'"/>
                             <field name="prepared_on" readonly="state != 'draft'"/>
                             <field name="filing_on" readonly="state != 'draft'"/>
                             <field name="prepared_by" readonly="state != 'draft'"/>

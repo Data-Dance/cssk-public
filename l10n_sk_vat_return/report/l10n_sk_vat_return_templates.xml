@@ -71,12 +71,12 @@
                     <cislo t-out="sk_cislo"/>
                     <psc t-out="company.zip or ''"/>
                     <obec t-out="company.city or ''"/>
-                    <telefon t-out="company.phone or ''"/>
+                    <telefon t-out="company._cssk_form_phone(company.phone)"/>
                     <email t-out="company.email or ''"/>
                 </adresa>
                 <opravnenaOsoba>
                     <menoPriezvisko t-out="statement.l10n_sk_authorized_name or ''"/>
-                    <telefon t-out="statement.l10n_sk_authorized_phone or ''"/>
+                    <telefon t-out="company._cssk_form_phone(statement.l10n_sk_authorized_phone)"/>
                     <email t-out="statement.l10n_sk_authorized_email or ''"/>
                 </opravnenaOsoba>
                 <datumVyhlasenia t-out="sk_datum_vyhlasenia"/>
@@ -161,12 +161,12 @@
                     <cislo t-out="sk_cislo"/>
                     <psc t-out="company.zip or ''"/>
                     <obec t-out="company.city or ''"/>
-                    <telefon t-out="company.phone or ''"/>
+                    <telefon t-out="company._cssk_form_phone(company.phone)"/>
                     <email t-out="company.email or ''"/>
                 </adresa>
                 <opravnenaOsoba>
                     <menoPriezvisko t-out="statement.l10n_sk_authorized_name or ''"/>
-                    <telefon t-out="statement.l10n_sk_authorized_phone or ''"/>
+                    <telefon t-out="company._cssk_form_phone(statement.l10n_sk_authorized_phone)"/>
                     <email t-out="statement.l10n_sk_authorized_email or ''"/>
                 </opravnenaOsoba>
                 <datumVyhlasenia t-out="sk_datum_vyhlasenia"/>
@@ -411,12 +411,12 @@
                     <cislo t-out="sk_cislo"/>
                     <psc t-out="company.zip or ''"/>
                     <obec t-out="company.city or ''"/>
-                    <telefon t-out="company.phone or ''"/>
+                    <telefon t-out="company._cssk_form_phone(company.phone)"/>
                     <email t-out="company.email or ''"/>
                 </adresa>
                 <opravnenaOsoba>
                     <menoPriezvisko t-out="statement.l10n_sk_authorized_name or ''"/>
-                    <telefon t-out="statement.l10n_sk_authorized_phone or ''"/>
+                    <telefon t-out="company._cssk_form_phone(statement.l10n_sk_authorized_phone)"/>
                     <email t-out="statement.l10n_sk_authorized_email or ''"/>
                 </opravnenaOsoba>
                 <datumVyhlasenia t-out="sk_datum_vyhlasenia"/>

@@ -8,6 +8,44 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.7.0] — 2026-11-29
+-------------------------
+
+Added
+~~~~~
+
+- **A quarterly súhrnný výkaz warns when goods exceeded 50 000 eur** in the
+  quarter or one of the four before it (§ 80 ods. 2), computed from the
+  posted documents in Odoo (kód plnenia 0 and 1, net of credit notes, in
+  eur). A warning in the export banner, not a refusal: the books may begin
+  after those quarters or miss supplies booked elsewhere, which the warning
+  says.
+- The kind of statement shows as *Druh súhrnného výkazu*, as tlačivo
+  SVDPHv20 prints it, instead of the shared *Filing Type*.
+
+[19.0.1.6.0] — 2026-11-29
+-------------------------
+
+Added
+~~~~~
+
+- The kód plnenia meanings (0 dodanie tovaru — v tlačive bez kódu,
+  1 trojstranný obchod, 2 dodanie služby), shown on the statement lines and in
+  an invoice's statutory footprint.
+
+[19.0.1.5.2] — 2026-11-28
+-------------------------
+
+Fixed
+~~~~~
+
+- **Finančná správa's own form refused the súhrnný výkaz**:
+  "Formát vstupného XML súboru nezodpovedá vybranému typu dokumentu". The
+  file left out ``konatelTel`` and ``konatelEmail`` when they were empty,
+  which ``svdph20.xsd`` allows, and the form reads both without asking
+  whether they are there. Both are written always now. The phone numbers
+  are written without spaces.
+
 [19.0.1.5.1] — 2026-11-05
 -------------------------
 

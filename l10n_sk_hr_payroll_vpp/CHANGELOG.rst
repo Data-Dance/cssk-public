@@ -26,6 +26,15 @@ Unreleased
 * **19.0.1.2.0 (2026-11-08), not yet on 18.0:** the corrective VPP
   (cssk-public#19), ``models/vpp_correction.py`` and its view and tests.
 
+[19.0.1.3.0] — 2026-11-29
+-------------------------
+
+Changed
+~~~~~~~
+
+- The kind of filing reads *Typ výkazu* with *Riadny* / *Opravný*, as
+  VPP-v2026.xsd names ``typVykazu`` ("R-Riadny, O-Opravný"), untranslated.
+
 [19.0.1.2.0] — 2026-11-08
 -------------------------
 

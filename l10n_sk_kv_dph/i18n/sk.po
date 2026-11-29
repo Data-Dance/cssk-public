@@ -409,6 +409,11 @@ msgid "Documents"
 msgstr "Doklady"
 
 #. module: l10n_sk_kv_dph
+#: model_terms:ir.ui.view,arch_db:l10n_sk_kv_dph.cssk_control_statement_view_form_filing_type_sk
+msgid "Druh kontrolného výkazu"
+msgstr "Druh kontrolného výkazu"
+
+#. module: l10n_sk_kv_dph
 #: model:ir.model.fields,field_description:l10n_sk_kv_dph.field_l10n_sk_kv_dph_section_a2__goods_kind
 msgid "Druh tovaru (TD)"
 msgstr "Druh tovaru (TD)"

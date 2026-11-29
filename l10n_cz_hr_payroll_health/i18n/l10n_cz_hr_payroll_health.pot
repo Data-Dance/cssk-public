@@ -182,12 +182,6 @@ msgid "Correction Reference"
 msgstr ""
 
 #. module: l10n_cz_hr_payroll_health
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_health.field_l10n_cz_hoz__correction_type
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_health.field_l10n_cz_pppz__correction_type
-msgid "Correction Type"
-msgstr ""
-
-#. module: l10n_cz_hr_payroll_health
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_health.field_l10n_cz_hoz__country_id
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_health.field_l10n_cz_pppz__country_id
 msgid "Country"
@@ -329,6 +323,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_health.field_l10n_cz_hoz__filed_history_ids
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_health.field_l10n_cz_pppz__filed_history_ids
 msgid "Filed history"
+msgstr ""
+
+#. module: l10n_cz_hr_payroll_health
+#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_health.field_l10n_cz_hoz__correction_type
+msgid "Filing Type"
 msgstr ""
 
 #. module: l10n_cz_hr_payroll_health
@@ -702,6 +701,11 @@ msgid ""
 "The employee's Czech health-insurance company. PPPZ / HOZ filings are "
 "grouped per insurer: this employee is reported to the insurer set here, or —"
 " if empty — to the company's default health insurer."
+msgstr ""
+
+#. module: l10n_cz_hr_payroll_health
+#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_health.field_l10n_cz_pppz__correction_type
+msgid "Typ přehledu"
 msgstr ""
 
 #. module: l10n_cz_hr_payroll_health

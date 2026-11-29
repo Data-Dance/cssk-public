@@ -1,7 +1,7 @@
 ---
 title: CZ/SK VAT Control Statement
 summary: The screens and the engine shared by the Slovak kontrolný výkaz DPH and the Czech kontrolní hlášení — sections computed from posted documents, checks before export, an XSD-validated XML file and a record of what was filed.
-verified: 19.0.2.4.2
+verified: 19.0.2.6.0
 ---
 
 ## What it is for {#purpose}
@@ -104,11 +104,17 @@ statement alone is not enough.
 *Accounting → Reporting → Statutory Reports → VAT Control Statement*, then
 *New*.
 
-1. Fill in the **company**, the **period** (*Date From*, *Date To*) and
-   whether it is a **monthly or quarterly** filing; then pick the **version**
-   (only versions valid for the period are offered) and the **statement type**.
-   A period the version does not allow (its *Allow Monthly* / *Allow
-   Quarterly*) is refused.
+1. Check the **company**, pick the **Period Type** (monthly or quarterly)
+   and the **Period**: one control in which you move between years with the
+   arrows and choose the month or the quarter. A new statement opens on the
+   last closed period, monthly or quarterly as the company's last VAT return
+   (the statement is filed for the tax period of the return), or as its
+   previous control statement where no VAT return is kept in Odoo. *Dates* below shows
+   the first and last day that follow from it. The **version** valid for the
+   period is selected for you, and the regular **statement type** with it. A
+   period the version does not allow (its *Allow Monthly* / *Allow
+   Quarterly*) is refused. Once the statement is exported the period can no
+   longer be changed; reset it to draft first.
 2. Click **Compute**. The sections are filled from the posted documents of the
    period and the statement moves to *Preview*. Each section has its own tab.
    You can compute again as often as needed while the statement is in draft or

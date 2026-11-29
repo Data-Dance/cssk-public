@@ -185,12 +185,6 @@ msgid "Correction Reference"
 msgstr "Referencia opravy"
 
 #. module: l10n_cz_hr_payroll_health
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_health.field_l10n_cz_hoz__correction_type
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_health.field_l10n_cz_pppz__correction_type
-msgid "Correction Type"
-msgstr "Typ opravy"
-
-#. module: l10n_cz_hr_payroll_health
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_health.field_l10n_cz_hoz__country_id
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_health.field_l10n_cz_pppz__country_id
 msgid "Country"
@@ -340,6 +334,11 @@ msgstr "Podané XML"
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_health.field_l10n_cz_pppz__filed_history_ids
 msgid "Filed history"
 msgstr "História podaní"
+
+#. module: l10n_cz_hr_payroll_health
+#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_health.field_l10n_cz_hoz__correction_type
+msgid "Filing Type"
+msgstr "Druh podania"
 
 #. module: l10n_cz_hr_payroll_health
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_health.field_l10n_cz_hoz__message_follower_ids
@@ -734,6 +733,11 @@ msgstr ""
 "Česká zdravotná poisťovňa zamestnanca. Podania PPPZ / HOZ sa zoskupujú podľa"
 " poisťovne: zamestnanec sa vykazuje poisťovni nastavenej tu, alebo — ak je "
 "prázdne — predvolenej zdravotnej poisťovni spoločnosti."
+
+#. module: l10n_cz_hr_payroll_health
+#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_health.field_l10n_cz_pppz__correction_type
+msgid "Typ přehledu"
+msgstr "Typ přehledu"
 
 #. module: l10n_cz_hr_payroll_health
 #: model:ir.model.fields,help:l10n_cz_hr_payroll_health.field_l10n_cz_hoz__activity_exception_decoration

@@ -44,6 +44,73 @@ class TestCzDppo(AccountTestInvoicingCommon):
     def _v(self, ret, code):
         return ret.line_ids.filtered(lambda l: l.code == code).value
 
+    def test_what_the_portal_check_asked_for(self):
+        """A return was loaded into the tax portal's form on 2026-11-26 and
+        its Protokol chyb read. It wants ř. 220 and ř. 330, which the
+        other rows are checked against, the day of the result, the
+        category of the unit and the person entitled to sign."""
+        self.company.write({
+            "street": "Diabasová 1141/11", "zip": "155 00",
+            "city": "Praha 13",
+            "l10n_cz_epo_signatory_first_name": "Jana",
+            "l10n_cz_epo_signatory_last_name": "Nováková",
+            "l10n_cz_epo_signatory_position": "jednatelka"})
+        income, expense, bank = (
+            self._acc("602%"), self._acc("501%"), self._acc("221%"))
+        self.env["account.move"].create({
+            "move_type": "entry", "journal_id": self.misc.id,
+            "date": "2025-06-30", "line_ids": [
+                Command.create({"account_id": income.id, "credit": 10000.0}),
+                Command.create({"account_id": expense.id, "debit": 6000.0}),
+                Command.create({"account_id": bank.id, "debit": 4000.0})],
+        }).action_post()
+        ret = self._return()
+        self.assertAlmostEqual(self._v(ret, "r220"), 4000.0, places=2)
+        self.assertAlmostEqual(self._v(ret, "r330"), 840.0, places=2)
+        ret.write({"l10n_cz_unit_category": "M", "l10n_cz_audit_duty": "N"})
+        ret.action_export_xml()
+        root = etree.fromstring(base64.b64decode(ret.xml_attachment_id.datas))
+        veta_o = root.find(".//VetaO")
+        self.assertEqual(veta_o.get("kc_ii_220"), "4000")
+        self.assertEqual(veta_o.get("kc_ii320_330"), "840")
+        self.assertEqual(veta_o.get("d_hospvysl"), "31.12.2025")
+        veta_d = root.find(".//VetaD")
+        self.assertEqual(
+            (veta_d.get("kat_uj"), veta_d.get("audit")), ("M", "N"))
+        veta_p = root.find(".//VetaP")
+        self.assertEqual(
+            (veta_p.get("opr_jmeno"), veta_p.get("opr_prijmeni"),
+             veta_p.get("opr_postaveni"), veta_p.get("naz_obce")),
+            ("Jana", "Nováková", "jednatelka", "Praha 13"))
+        self.assertIsNone(veta_p.get("typ_ds"), "not an attribute here")
+        # The next return of the company is proposed the same category.
+        later = self.env["cssk.income.tax.return"].create({
+            "company_id": self.company.id, "version_id": self.version.id,
+            "statement_type_id": self.type_b.id,
+            "date_from": "2026-01-01", "date_to": "2026-12-31"})
+        self.assertEqual(
+            (later.l10n_cz_unit_category, later.l10n_cz_audit_duty),
+            ("M", "N"))
+
+    def test_a_loss_has_no_row_330(self):
+        """ř. 220: "Bude-li na tomto řádku vykázána daňová ztráta,
+        následující řádky 230 až 330 se nevyplňují"."""
+        income, expense, bank = (
+            self._acc("602%"), self._acc("501%"), self._acc("221%"))
+        self.env["account.move"].create({
+            "move_type": "entry", "journal_id": self.misc.id,
+            "date": "2025-06-30", "line_ids": [
+                Command.create({"account_id": income.id, "credit": 6000.0}),
+                Command.create({"account_id": expense.id, "debit": 10000.0}),
+                Command.create({"account_id": bank.id, "credit": 4000.0})],
+        }).action_post()
+        ret = self._return()
+        ret.action_export_xml()
+        veta_o = etree.fromstring(
+            base64.b64decode(ret.xml_attachment_id.datas)).find(".//VetaO")
+        self.assertEqual(veta_o.get("kc_ii_220"), "-4000")
+        self.assertIsNone(veta_o.get("kc_ii320_330"))
+
     def test_profit_spine_and_export(self):
         income, expense, bank = self._acc("602%"), self._acc("501%"), self._acc("221%")
         move = self.env["account.move"].create({

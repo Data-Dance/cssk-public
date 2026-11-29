@@ -82,6 +82,10 @@
                             <field name="company_id" groups="base.group_multi_company" />
                             <field name="country_id" invisible="1" />
                             <field name="version_id" readonly="state != 'draft'" />
+                            <field name="country_code" invisible="1"/>
+                            <!-- The kind of filing, under a neutral label: each country
+                                 module shows it again under its own form's
+                                 name for its own country, and hides this. -->
                             <field name="statement_type_id" readonly="state != 'draft'" />
                             <field name="original_return_id" readonly="1"
                                    invisible="not original_return_id" />

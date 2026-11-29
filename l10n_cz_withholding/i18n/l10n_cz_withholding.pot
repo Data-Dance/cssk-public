@@ -1,0 +1,2199 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cz_withholding
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-25 19:14+0000\n"
+"PO-Revision-Date: 2026-11-25 19:14+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "%(row)s is in the future."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "%(row)s is in whole crowns."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "%(row)s must be more than zero."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "%(row)s must not be negative."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid "%(row)s: %(column)s must not be negative."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid "%(row)s: sl. 6 is for natural persons only."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid "%(row)s: sl. 7 needs the č. j. of the decision."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "%s is filed; reset it to draft to change it."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "%s is filed; reset it to draft to change its payments."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid "%s is filed; reset it to draft to change its rows."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__address_type__01
+msgid "01 – bydliště"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__payee_type__01
+msgid "01 – fyzická osoba"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__payee_type__02
+msgid "02 – obchodní společnost"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__address_type__02
+msgid "02 – sídlo"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__address_type__03
+msgid "03 – nespecifikováno"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__payee_type__03
+msgid "03 – sdružení"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__payee_type__04
+msgid "04 – jiná právnická osoba"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__payee_type__05
+msgid "05 – státní nebo mezinárodní organizace"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__payee_type__06
+msgid "06 – ostatní"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__income_type__1
+msgid "1 – příjmy ze služeb (§ 22 odst. 1 písm. c)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__income_type__10
+msgid "10 – výhry (písm. g) bod 8)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__income_type__11
+msgid "11 – sankce ze závazkových vztahů (písm. g) bod 12)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__income_type__12
+msgid "12 – příjmy ze svěřenského fondu (písm. g) bod 13)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__income_type__13
+msgid "13 – bezúplatné příjmy (písm. g) bod 14)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__income_type__14
+msgid "14 – bezúplatný převod nemovitých věcí (písm. d)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__income_type__15
+msgid "15 – bezúplatný převod podílů v obchodních korporacích (písm. h)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__income_type__16
+msgid "16 – bezúplatný převod obchodního závodu (písm. i)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__income_type__2
+msgid "2 – příjmy z nezávislé činnosti (písm. f) bod 1)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__income_type__3
+msgid "3 – příjmy sportovců a umělců (písm. f) bod 2)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__income_type__4
+msgid "4 – odměny člena orgánů PO (písm. g) bod 6)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__income_type__5
+msgid "5 – licenční poplatky – průmyslové (písm. g) bod 1)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__income_type__6
+msgid "6 – licenční poplatky – kulturní (písm. g) bod 2)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__income_type__7
+msgid "7 – licenční poplatky – užívání movité věci (písm. g) bod 5)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_statement__income_kind__771
+msgid "771 – příjmy právnických osob"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_statement__income_kind__772
+msgid "772 – příjmy fyzických osob"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__income_type__8
+msgid "8 – dividendy (písm. g) bod 3)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__income_type__9
+msgid "9 – úroky (písm. g) bod 4)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_statement_view_form
+msgid "<span>Withholding Account</span>"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid "A correction of the příloha has no amount."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid "A dodatečné vyúčtování needs a difference in sl. 9."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid "A dodatečné vyúčtování needs the day its reasons were found (d_zjist)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid "A month is 1 to 12."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "A natural person needs both the first name and the surname."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid ""
+"A natural person needs the date of birth or the tax identification of the "
+"state of residence."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "A následné oznámení needs the day its reasons were found (d_zjist)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_document__note
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__note
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__note
+msgid ""
+"A následné podání names the one it follows (for instance by its date) and "
+"why."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid ""
+"A následné podání says in the poznámka which filing it follows and why."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "A payment in a foreign currency needs its rate (ř. 26)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "A payment to the tax office (ř. 33) is in whole crowns."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "A payment to the tax office has no amount."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_securing__rate_code__a
+msgid "A – 1 %"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__message_needaction
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__message_needaction
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__message_needaction
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__paid
+msgid ""
+"Actually paid for the month. Proposed by setting the payments on the account"
+" against the oldest tax first."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_securing_view_form
+msgid "Adresa v zahraničí"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice_payment__account
+msgid "As předčíslí-číslo/kód banky."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__assessed
+msgid "Assessed by the tax office for direct payment for the period."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__message_attachment_count
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__message_attachment_count
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__message_attachment_count
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_securing__rate_code__b
+msgid "B – 10 %"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_statement__filing_type__b
+msgid "B – řádné"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__income_description
+msgid ""
+"By the provision of § 22, for instance: § 22 odst. 1 písm. g) bod 7 (prodej "
+"cenných papírů)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_securing__rate_code__c
+msgid "C – sazba podle § 16"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_securing_view_form
+msgid "Check"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_document__state__preview
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__state__preview
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_securing__state__preview
+msgid "Checked"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid ""
+"Choose the account the tax withheld from this kind of income is booked on."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_document__partner_id
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__partner_id
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__partner_id
+msgid ""
+"Choosing a contact fills the payee's name, address and identification below;"
+" what the form files is what is below."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__company_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__company_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__company_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__company_id
+msgid "Company"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__currency_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__currency_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice_payment__currency_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__currency_id
+msgid "Company Currency"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__cssk_comparison_count
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__cssk_comparison_count
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__cssk_comparison_count
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__cssk_comparison_count
+msgid "Comparisons"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_statement_view_form
+msgid "Compute"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid "Compute the statement before exporting it."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_statement__state__preview
+msgid "Computed"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_document__cssk_export_warnings
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__cssk_export_warnings
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__cssk_export_warnings
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__cssk_export_warnings
+msgid ""
+"Content checks that did not block the last export but need a look before "
+"filing, one per line. Refreshed on every export; empty when the last export "
+"raised none."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__correction_ids
+msgid ""
+"Corrections under § 38d of tax withheld wrongly within the period; natural "
+"persons only."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_correction__create_uid
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__create_uid
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice_payment__create_uid
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__create_uid
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__create_uid
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_correction__create_date
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__create_date
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice_payment__create_date
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__create_date
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__create_date
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_correction__currency_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__currency_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__tax_id_type__d
+msgid "D – DIČ"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_statement__filing_type__d
+msgid "D – dodatečné"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_securing__rate_code__d
+msgid "D – sazba podle § 21"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__payee_birth_date
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__payee_birth_date
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__payee_birth_date
+msgid "Datum narození"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__event_date
+msgid "Datum události"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__payment_date
+msgid "Datum úhrady / zaúčtování"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__payee_tax_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__payee_tax_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__payee_tax_id
+msgid "Daňová identifikace ve státě rezidence"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_form
+msgid "Daňová rezidence a adresa"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_correction__display_name
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__display_name
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__display_name
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice_payment__display_name
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__display_name
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__display_name
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__opening_due
+msgid "Dluh z minulých období"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_statement_view_form
+msgid "Dodatečné vyúčtování"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_correction__withheld_on
+msgid "Dodatečně sraženo dne"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_securing_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_statement_view_form
+msgid "Download XML"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_document__state__draft
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__state__draft
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_securing__state__draft
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_statement__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__income_type
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__income_kind
+msgid "Druh příjmu"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__additional_reason
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_statement_view_form
+msgid "Důvody dodatečného vyúčtování"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__discovery_date
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__discovery_date
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__discovery_date
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__discovery_date
+msgid "Důvody zjištěny dne"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_securing__rate_code__e
+msgid "E – 0 % (jen následné hlášení)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_statement__filing_type__e
+msgid "E – dodatečné-opravné"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_document__filed_history_ids
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__filed_history_ids
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__filed_history_ids
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__filed_history_ids
+msgid ""
+"Every XML that was ever marked submitted for this filing. 'Filed XML' is the"
+" latest one; after a reset → recompute → resubmit cycle the previously-filed"
+" copies stay reachable here."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_search
+msgid "Exempt Income"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "Exempt income carries no tax."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid ""
+"Exempt income is notified only where it is a licence fee, a dividend or "
+"interest (§ 38da odst. 1)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_form
+msgid ""
+"Exempt interest is notified only for the months in which it\n"
+"                        exceeds 300 000 Kč for the payee (§ 38da odst. 5 písm. a)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_securing_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_statement_view_form
+msgid "Export XML"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid "Export the XML first."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__cssk_export_warnings
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__cssk_export_warnings
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__cssk_export_warnings
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__cssk_export_warnings
+msgid "Export warnings"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_document__state__exported
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__state__exported
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_securing__state__exported
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_statement__state__exported
+msgid "Exported"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__submitted_attachment_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__submitted_attachment_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__submitted_attachment_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__submitted_attachment_id
+msgid "Filed XML"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__additional_reason
+msgid "Filed as the text attachment of section D, in rows of 72 characters."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__filed_history_ids
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__filed_history_ids
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__filed_history_ids
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__filed_history_ids
+msgid "Filed history"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_statement_view_form
+msgid "Filing"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__message_follower_ids
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__message_follower_ids
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__message_follower_ids
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__message_partner_ids
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__message_partner_ids
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__message_partner_ids
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_document__discovery_date
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__discovery_date
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__discovery_date
+msgid "For a následné podání: the day the reasons for it were found."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__payee_is_person
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__payee_is_person
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__payee_is_person
+msgid "Fyzická osoba"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__has_message
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__has_message
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__has_message
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__legacy
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__legacy
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__legacy
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__legacy
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_document__state__legacy
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__state__legacy
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_securing__state__legacy
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_statement__state__legacy
+msgid "Historical filing"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_securing_view_form
+msgid "Hlášení"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+#: model:ir.actions.act_window,name:l10n_cz_withholding.l10n_cz_withholding_securing_action
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_securing_view_form
+msgid "Hlášení o provedení srážky zajištění daně"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model,name:l10n_cz_withholding.model_l10n_cz_withholding_securing
+msgid "Hlášení o provedení srážky zajištění daně (DPSZD1)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.ui.menu,name:l10n_cz_withholding.menu_l10n_cz_withholding_securing
+msgid "Hlášení o zajištění daně"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__income_amount
+msgid "Hrubý příjem"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_correction__id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice_payment__id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_document__legacy_reference
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__legacy_reference
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__legacy_reference
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__legacy_reference
+msgid ""
+"Identifier of the import batch or source document this filing was "
+"materialised from, so a figure can be traced back to what produced it."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_document__message_needaction
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__message_needaction
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__message_needaction
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_document__message_has_error
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_document__message_has_sms_error
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__message_has_error
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__message_has_sms_error
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__message_has_error
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__message_has_sms_error
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__message_has_error
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__income_amount
+msgid ""
+"In crowns, before the securing; without VAT where the payee is a VAT payer. "
+"An amount in a foreign currency at the rate the books use (§ 38 odst. 1)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__tax_base
+msgid ""
+"In crowns, rounded down to whole crowns (§ 36 odst. 3). For exempt income "
+"the gross amount. Type it over where the act rounds otherwise: a dividend of"
+" a share that is a security is rounded to haléře."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__amount_paid
+msgid ""
+"In the currency of the payment: what was paid to the non-resident after the "
+"tax, or the liability booked, tax included."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__tax_withheld
+msgid "In whole crowns, rounded down (§ 36 odst. 3)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__payment_ids
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_form
+msgid "Informace o úhradě"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__is_exempt
+msgid "Is Exempt"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__message_is_follower
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__message_is_follower
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__message_is_follower
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__tax_id_type__j
+msgid "J – jiné"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__payee_first_name
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__payee_first_name
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__payee_first_name
+msgid "Jméno"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__manual
+msgid "Keep this row as typed when the statement is computed again."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__exchange_rate
+msgid "Kurz"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__reason_code
+msgid "Kód rozlišení"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__income_kind_code
+msgid "Kód rozlišení příjmu"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_correction__write_uid
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__write_uid
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice_payment__write_uid
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__write_uid
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__write_uid
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_correction__write_date
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__write_date
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice_payment__write_date
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__write_date
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__write_date
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__filing_deadline
+msgid "Lhůta hlášení"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__filing_deadline
+msgid "Lhůta oznámení"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__return_deadline
+msgid "Lhůta pro podání přiznání v průběhu období"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_form
+msgid "Lhůty"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_securing_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_statement_view_form
+msgid "Mark as Submitted"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__message_has_error
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__message_has_error
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__message_has_error
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__message_ids
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__message_ids
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__message_ids
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_search
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_securing_view_search
+msgid "Month"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__month_name
+msgid "Month Name"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__birth_place
+msgid "Místo narození"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__income_currency_id
+msgid "Měna"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__month
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_statement_view_form
+msgid "Měsíc"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_correction__wrong_month
+msgid "Měsíc chybné srážky"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_correction__fix_month
+msgid "Měsíc opravy"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_document__notice_type__n
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__notice_type__n
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_securing__notice_type__n
+msgid "N – následné"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__name
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__name
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__name
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__name
+msgid "Name"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid ""
+"No tax is secured from a resident of the European Union or the European "
+"Economic Area (§ 38e odst. 1 a 2)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice_payment__notice_id
+msgid "Notice"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__message_needaction_counter
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__message_needaction_counter
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__message_needaction_counter
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__message_has_error_counter
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__message_has_error_counter
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__message_has_error_counter
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_document__message_needaction_counter
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__message_needaction_counter
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__message_needaction_counter
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_document__message_has_error_counter
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__message_has_error_counter
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__message_has_error_counter
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_securing_view_form
+msgid "Následné hlášení"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_form
+msgid "Následné oznámení"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__payee_company_name
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__payee_company_name
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__payee_company_name
+msgid "Název právnické osoby"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_statement__filing_type__o
+msgid "O – řádné-opravné"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__payee_city
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__payee_city
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__payee_city
+msgid "Obec"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.constraint,message:l10n_cz_withholding.constraint_l10n_cz_withholding_statement_line_month_uniq
+msgid "One row per month."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__gross_income
+msgid ""
+"Only for income whose base is raised by povinné pojistné (§ 6 odst. 12 a "
+"15)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__establishment_address
+msgid ""
+"Only where the payee has a permanent establishment in the Czech Republic."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_form
+msgid "Oznámení"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.ui.menu,name:l10n_cz_withholding.menu_l10n_cz_withholding_notice
+msgid "Oznámení o příjmech do zahraničí"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model,name:l10n_cz_withholding.model_l10n_cz_withholding_notice_payment
+msgid "Oznámení o příjmech do zahraničí: úhrada daně"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+#: model:ir.actions.act_window,name:l10n_cz_withholding.l10n_cz_withholding_notice_action
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_form
+msgid "Oznámení o příjmech plynoucích do zahraničí"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model,name:l10n_cz_withholding.model_l10n_cz_withholding_notice
+msgid "Oznámení o příjmech plynoucích do zahraničí (DPSHL1)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__payee_zip
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__payee_zip
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__payee_zip
+msgid "PSČ (ZIP)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__payment_cutoff
+msgid ""
+"Payments up to this day are set against the tax of the period. The tax of "
+"the last month is due by the end of the next one (§ 38d odst. 3), which is "
+"the default."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model,name:l10n_cz_withholding.model_l10n_cz_withholding_document
+msgid "Podání plátce daně za jednoho poplatníka"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__partner_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__partner_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__partner_id
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_securing_view_form
+msgid "Poplatník"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__balance
+msgid "Positive: more was paid. Negative: tax remains to be paid."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__note
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__note
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__note
+msgid "Poznámka"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_correction__refunded_on
+msgid "Přeplatek vrácen dne"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_form
+msgid "Příjem"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__payee_last_name
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__payee_last_name
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__payee_last_name
+msgid "Příjmení"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__correction_ids
+msgid "Příloha"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_statement_view_form
+msgid "Příloha: opravy (§ 38d)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__original_return_id
+msgid "Původní hlášení"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__original_return_id
+msgid "Původní oznámení"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__original_return_id
+msgid "Původní vyúčtování"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__tax_id_type__r
+msgid "R – RČ"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_document__notice_type__r
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__notice_type__r
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_securing__notice_type__r
+msgid "R – řádné"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_securing_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_statement_view_form
+msgid "Reset to Draft"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_correction__wrong_year
+msgid "Rok chybné srážky"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_correction__fix_year
+msgid "Rok opravy"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__legacy_stated_codes
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__legacy_stated_codes
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__legacy_stated_codes
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__legacy_stated_codes
+msgid "Rows the source states"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__manual
+msgid "Ručně"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__tax_id_type__s
+msgid "S – sociální pojištění"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__message_has_sms_error
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__message_has_sms_error
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__message_has_sms_error
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__tax_rate
+msgid "Sazba daně (%)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__legacy_reference
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__legacy_reference
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__legacy_reference
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__legacy_reference
+msgid "Source reference"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__legacy_source
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__legacy_source
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__legacy_source
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__legacy_source
+msgid "Source system"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__state
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__state
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__state
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__state
+msgid "State"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_search
+msgid "State of Residence"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_correction__statement_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__statement_id
+msgid "Statement"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__residence_country_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__residence_country_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__residence_country_id
+msgid "Stát daňové rezidence"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__birth_country_id
+msgid "Stát narození"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__tax_id_country_id
+msgid "Stát vydávající daňovou identifikaci"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__submission_reference
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__submission_reference
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__submission_reference
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__submission_reference
+msgid "Submission Reference"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_document__submission_reference
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__submission_reference
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__submission_reference
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__submission_reference
+msgid "Submission identifier / confirmation number from the FS portal."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_document__state__submitted
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__state__submitted
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_securing__state__submitted
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_statement__state__submitted
+msgid "Submitted"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__submitted_date
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__submitted_date
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__submitted_date
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__submitted_date
+msgid "Submitted Date"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__declaration
+msgid ""
+"Tax in sl. 1 that goes with a declaration made later (§ 38d odst. 4 písm. "
+"a), § 38k); natural persons only."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid ""
+"The %(form)s XML failed schema validation:\n"
+"%(err)s"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__account_ids
+msgid ""
+"The account, or accounts, on which the tax withheld from this kind of income"
+" is booked and paid, and nothing else: a sub-account of 342 for each kind. "
+"Advance tax on wages and the other kind of income must not share it."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_document__move_id
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__move_id
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__move_id
+msgid ""
+"The bill the income was booked by. Choosing it fills the payee, the currency"
+" and the amounts as a proposal."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "The company has no tax office (c_ufo_cil)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_correction__amount
+msgid ""
+"The correction; with a minus the overpayment of tax withheld too high that "
+"was returned."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "The date of the accounting event (ř. 10) is missing."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "The date of the payment is in the future."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__decisive_date
+msgid ""
+"The day of the payment, at the latest the day the payer had to book the "
+"debt."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__accounting_date
+msgid "The day the payee's claim on the payer arose."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__payment_date
+msgid "The day the securing was paid to the tax office."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "The day the tax was to be withheld (ř. 29) is missing."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid ""
+"The deadline of the return within the period (lh_odv) must lie inside the "
+"period."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid ""
+"The decisive date (ř. 11) cannot be before the accounting event (ř. 10)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__additional_diff
+msgid ""
+"The difference against the statement filed before; a dodatečné vyúčtování "
+"only."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_document__submitted_attachment_id
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__submitted_attachment_id
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__submitted_attachment_id
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__submitted_attachment_id
+msgid "The exact XML that was submitted; preserved across reset-to-draft."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "The form takes a date from 2014 on, and a year alone from 2021 on."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__income_amount
+msgid ""
+"The income before the tax, in the currency of the payment (ř. 31 where that "
+"is not the crown)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "The kind of income (ř. 06) is missing; name the provision of § 22."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.constraint,message:l10n_cz_withholding.constraint_l10n_cz_withholding_statement_line_month_range
+msgid "The month is 1 to 12."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__early_due
+msgid ""
+"The part of sl. 1 due by the deadline of a tax return filed within the "
+"period (§ 38d odst. 3 věta druhá)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "The payee has no name."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "The payee's address has no town."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid ""
+"The payments to the tax office (ř. 32 to 34) are not filled for exempt "
+"income."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid "The period ends before it starts."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid "The period ends in the future (zdobd_do)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid "The příloha of corrections is for natural persons only."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid ""
+"The rate (ř. 26) is for ONE unit of the currency and the form takes four "
+"digits before the decimal point."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "The rate is between 0 and 100."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid ""
+"The rate of 0 % is for a následné hlášení that undoes a securing made "
+"wrongly."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_document__legacy_stated_codes
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__legacy_stated_codes
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__legacy_stated_codes
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__legacy_stated_codes
+msgid ""
+"The row codes the source system's own filing could carry, comma-separated, written by the migration that materialised this record.\n"
+"\n"
+"A source rarely stores the form: PREMIER keeps ten summary figures where the Slovak priznanie has thirty-seven rows. Every row it cannot state is missing here for a structural reason, not because the filing omitted it — so the comparison reports those rows as informational instead of as differences. Left empty, every row is treated as one the source could have stated, which is the right reading of a filing captured by hand."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "The securing (ř. 09) is rounded up to whole crowns (§ 38e odst. 5)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "The state of tax residence is missing (k_stat_dr)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__original_return_id
+msgid ""
+"The statement a dodatečné one amends; sl. 9 is the difference of sl. 8a "
+"against it."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid ""
+"The statement is for one calendar year, or a part of one: both dates must be"
+" in the same year."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "The tax base (ř. 27) is empty."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__should_withhold
+msgid ""
+"The tax that should have been withheld in the month under § 38d odst. 1, 2 a"
+" 8, also where the tax office has already assessed it for direct payment. "
+"Proposed as what was withheld."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid ""
+"The typ poplatníka and the name disagree on whether the payee is a natural "
+"person."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid ""
+"The year of the correction cannot be before the year of the wrong "
+"withholding."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_document__legacy
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__legacy
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__legacy
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__legacy
+msgid ""
+"This filing was not produced here — it records what was actually submitted for a period that predates this system, loaded from a migration. It is a historical fact, so it can never be exported, submitted or recomputed, and it is invisible to anything that looks for 'the return of the previous period'. It CAN be amended: a dodatočné filed later against a historical period is an ordinary submittable return.\n"
+"\n"
+"Setting this puts the record in state 'Historical filing', which is terminal — the two are written together and cannot come apart."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_search
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_securing_view_search
+msgid "To File"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_list
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_securing_view_list
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_statement_view_form
+msgid "Total"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__notice_type
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__notice_type
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__notice_type
+msgid "Typ"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__address_type
+msgid "Typ adresy"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__tax_id_type
+msgid "Typ daňové identifikace"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__payee_type
+msgid "Typ poplatníka"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__filing_type
+msgid "Typ vyúčtování"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__payment_way__u
+msgid "U – úhrada poplatníkovi"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__payee_street
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__payee_street
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__payee_street
+msgid "Ulice, č. p. / č. o."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__move_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__move_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__move_id
+msgid "Vendor Bill"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_statement_view_form
+msgid "Vyúčtování"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+#: model:ir.actions.act_window,name:l10n_cz_withholding.l10n_cz_withholding_statement_action
+#: model:ir.ui.menu,name:l10n_cz_withholding.menu_l10n_cz_withholding_statement
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_statement_view_form
+msgid "Vyúčtování daně vybírané srážkou"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model,name:l10n_cz_withholding.model_l10n_cz_withholding_statement
+msgid "Vyúčtování daně vybírané srážkou (DPSVD2)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model,name:l10n_cz_withholding.model_l10n_cz_withholding_statement_line
+msgid "Vyúčtování daně vybírané srážkou: měsíc"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model,name:l10n_cz_withholding.model_l10n_cz_withholding_correction
+msgid "Vyúčtování daně vybírané srážkou: příloha oprav"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__website_message_ids
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__website_message_ids
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__website_message_ids
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_document__website_message_ids
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__website_message_ids
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__website_message_ids
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__opening_due
+msgid ""
+"What the withholding account owed when the period began. Payments are set "
+"against it first."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_document__legacy_source
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__legacy_source
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__legacy_source
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__legacy_source
+msgid ""
+"Where the filing came from, e.g. 'PREMIER', 'Money S4', 'i6', 'MRP' — or how"
+" it was captured if by hand."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid "Withholding account, %s"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__xml_attachment_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__xml_attachment_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__xml_attachment_id
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__xml_attachment_id
+msgid "XML"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields.selection,name:l10n_cz_withholding.selection__l10n_cz_withholding_notice__payment_way__z
+msgid "Z – zaúčtování závazku"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_securing_view_form
+msgid "Zajištění daně"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__date_to
+msgid "Zdaňovací období do"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__date_from
+msgid "Zdaňovací období od"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_statement_view_form
+msgid "Zdroj v účetnictví"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__payment_way
+msgid "Způsob úhrady"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_statement_view_form
+msgid "Zvláštní případy"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_notice_view_form
+msgid "Základ daně a daň"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__income_kind
+msgid ""
+"c_drp: one statement for the tax withheld from legal persons and one for the"
+" tax withheld from natural persons."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "checked"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid "computed"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__event_date
+msgid "d_ins: the date that goes with the kód rozlišení."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__discovery_date
+msgid ""
+"d_zjist: for a dodatečné vyúčtování, the day the reasons for it were found "
+"(§ 141 odst. 5 daňového řádu)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__reason_code
+msgid ""
+"k_rozl: only for the cases the form lists (insolvency, liquidation, death, "
+"dissolution…); empty for the ordinary statement of a calendar year."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement__return_deadline
+msgid ""
+"lh_odv: where a tax return had to be filed within the period and the "
+"withheld tax was due by its deadline (§ 38d odst. 3 věta druhá)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid "month %s"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__should_withhold
+msgid "sl. 1 Mělo být sraženo"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__accounted
+msgid "sl. 1 − sl. 7."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__paid
+msgid "sl. 10 Odvedeno"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__withheld
+msgid "sl. 2 Bylo sraženo"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__early_due
+msgid "sl. 3 Splatno ve lhůtě přiznání"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__declaration
+msgid "sl. 6 Dodatečné prohlášení"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__assessed
+msgid "sl. 7 Předepsáno k přímé úhradě"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__assessed_ref
+msgid "sl. 7 č. j."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__accounted
+msgid "sl. 8a Vyúčtovaná částka"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__additional_diff
+msgid "sl. 9 Dodatečné vyúčtování"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_statement.py:0
+msgid "sl. 9 is filled in a dodatečné vyúčtování only."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "the income"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__withholding_date
+msgid ""
+"§ 38d odst. 1 a 2: at the payment, at the latest the day the payer has to "
+"book the debt. Proposed as the date of the payment or of the booking."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__due_date
+msgid ""
+"§ 38d odst. 3: the end of the month after the one the tax was to be withheld"
+" in. Also the deadline of this oznámení (§ 38da odst. 2)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__filing_deadline
+msgid ""
+"§ 38da odst. 2: with the tax for taxed income; 31 January of the next year "
+"for exempt income."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__rate_code
+msgid ""
+"§ 38e odst. 1 a 2: 1 % for a bond or deposit certificate at maturity, the "
+"sale of investment instruments and the payment of an assigned claim; 10 % "
+"for other income from Czech sources. C and D are the partner of a v. o. s. "
+"and the general partner of a k. s. (odst. 3)."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__filing_deadline
+msgid ""
+"§ 38e odst. 6: the end of the month after the one the securing was due in; "
+"the hlášení is filed with the payment."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__payment_cutoff
+msgid "Úhrady do"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__account_ids
+msgid "Účty srážkové daně"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_statement_view_form
+msgid "Část I."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_statement_view_form
+msgid "Část II."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_correction__amount
+msgid "Částka opravy"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__establishment_address
+msgid "ř. 05 Adresa stálé provozovny v ČR"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__income_description
+msgid "ř. 06 Druh zdanitelného příjmu"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__rate_code
+msgid "ř. 07 Sazba zajištění daně"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "ř. 08"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__securing_amount
+msgid ""
+"ř. 08 × ř. 07 / 100, rounded UP to whole crowns (§ 38e odst. 5). Typed for "
+"the rates of § 16 and § 21."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__income_amount
+msgid "ř. 08 Částka zdanitelného příjmu"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "ř. 09"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__securing_amount
+msgid "ř. 09 Částka zajištění daně"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__total_should_withhold
+msgid "ř. 1 Na dani mělo být sraženo"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "ř. 10"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__accounting_date
+msgid "ř. 10 Datum uskutečnění účetního případu"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "ř. 11"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__decisive_date
+msgid "ř. 11 Datum rozhodné pro srážku"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "ř. 12"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__payment_date
+msgid "ř. 12 Datum odvodu zajištění"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__income_type
+msgid ""
+"ř. 20: the source of the income under § 22 odst. 1. One oznámení for each "
+"kind of income."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__income_kind_code
+msgid "ř. 21, given by the druh příjmu."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__tax_rate
+msgid ""
+"ř. 22: the rate of § 36 as a treaty changes it. 0 for a dividend, interest "
+"or licence fee that is exempt or that a treaty leaves to the other state; "
+"the form then calls the income osvobozený."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__payment_date
+msgid ""
+"ř. 23. For exempt income the form takes the year alone; it is taken from "
+"this date."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "ř. 24"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__amount_paid
+msgid "ř. 24 Částka"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__income_currency_id
+msgid "ř. 25: the currency the payee was paid in."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__exchange_rate
+msgid ""
+"ř. 26: crowns for one unit of the currency (§ 38). Proposed from the rates "
+"kept in Odoo for the date."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "ř. 27"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__tax_base
+msgid "ř. 27 Základ daně"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "ř. 27a"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__gross_income
+msgid "ř. 27a Zdanitelný příjem"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "ř. 27b"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__insurance
+msgid "ř. 27b Povinné pojistné"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid "ř. 28"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__tax_withheld
+msgid "ř. 28 Daň"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__withholding_date
+msgid "ř. 29 Datum povinnosti daň srazit"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__due_date
+msgid "ř. 29a Datum splatnosti"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice_payment__date
+msgid "ř. 32 Datum platby"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__payment_ids
+msgid ""
+"ř. 32 to 34: the payments of the tax to the tax office. Not filled for "
+"exempt income."
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice_payment__amount
+msgid "ř. 33 Částka"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice_payment__account
+msgid "ř. 34 Účet správce daně"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__total_paid
+msgid "ř. 4 Na dani bylo odvedeno"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__balance
+msgid "ř. 5 (ř. 4 − ř. 1)"
+msgstr ""
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid ""
+"The date the securing was paid to the tax office (ř. 12) is missing; the "
+"hlášení is filed with the payment (§ 38e odst. 6)."
+msgstr ""

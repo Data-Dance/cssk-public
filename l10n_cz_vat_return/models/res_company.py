@@ -701,6 +701,14 @@ class ResCompanyCzAssetAcquisition(models.Model):
                 ).tag_ids.mapped("name"))
                 if not (names & CZ_ASSET_SOURCE_TAGS):
                     continue
+                if base_tag in (
+                        source.invoice_repartition_line_ids
+                        | source.refund_repartition_line_ids).filtered(
+                        lambda r: r.repartition_type == "base").tag_ids:
+                    # It reports on ř. 47 already: a tax another module
+                    # made FROM a twin (a car under § 72 odst. 3). A twin of
+                    # it would be a second tax for the same purchase.
+                    continue
                 if source.amount_type == "group" or source.children_tax_ids:
                     # A group tax's children carry the repartition, and
                     # ``copy()`` points the twin at the ORIGINAL children — so

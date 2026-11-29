@@ -416,3 +416,50 @@ msgid ""
 "reporting + invoice modules, with optional workflow pieces selectable in "
 "Settings."
 msgstr ""
+
+#. module: l10n_cz_datadance
+#: model:ir.model.fields,field_description:l10n_cz_datadance.field_res_config_settings__module_l10n_cz_vehicle_expense
+msgid "Vybraný osobní automobil (§ 72 odst. 3 ZDPH, § 30e ZDP)"
+msgstr ""
+
+#. module: l10n_cz_datadance
+#: model:ir.model.fields,field_description:l10n_cz_datadance.field_res_config_settings__module_l10n_cz_vehicle_logbook
+#: model_terms:ir.ui.view,arch_db:l10n_cz_datadance.res_config_settings_view_form_cz_dd
+msgid "Kniha jízd a cestovní příkazy"
+msgstr ""
+
+#. module: l10n_cz_datadance
+#: model:ir.model.fields,field_description:l10n_cz_datadance.field_res_config_settings__module_l10n_cz_withholding
+msgid "Vyúčtování daně vybírané srážkou (DPSVD2)"
+msgstr ""
+
+#. module: l10n_cz_datadance
+#: model_terms:ir.ui.view,arch_db:l10n_cz_datadance.res_config_settings_view_form_cz_dd
+msgid "Vybraný osobní automobil"
+msgstr ""
+
+#. module: l10n_cz_datadance
+#: model_terms:ir.ui.view,arch_db:l10n_cz_datadance.res_config_settings_view_form_cz_dd
+msgid ""
+"Limit odpočtu DPH 420 000 Kč a limit daňových odpisů 2 000 000 Kč u osobního"
+" automobilu kategorie M1."
+msgstr ""
+
+#. module: l10n_cz_datadance
+#: model_terms:ir.ui.view,arch_db:l10n_cz_datadance.res_config_settings_view_form_cz_dd
+msgid ""
+"Kniha jízd vozidla a tuzemské i zahraniční cestovní příkazy se stravným, "
+"kapesným a náhradou za použití vozidla."
+msgstr ""
+
+#. module: l10n_cz_datadance
+#: model_terms:ir.ui.view,arch_db:l10n_cz_datadance.res_config_settings_view_form_cz_dd
+msgid "Vyúčtování srážkové daně (DPSVD2)"
+msgstr ""
+
+#. module: l10n_cz_datadance
+#: model_terms:ir.ui.view,arch_db:l10n_cz_datadance.res_config_settings_view_form_cz_dd
+msgid ""
+"Roční vyúčtování daně vybírané srážkou podle zvláštní sazby, po měsících z "
+"účtu srážkové daně, s exportem pro EPO."
+msgstr ""

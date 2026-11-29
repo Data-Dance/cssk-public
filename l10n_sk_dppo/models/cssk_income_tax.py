@@ -106,6 +106,19 @@ class CSSKIncomeTaxReturn(models.Model):
     # ------------------------------------------------------------------
     # Which vzor: by the last day of the filing deadline
     # ------------------------------------------------------------------
+    l10n_sk_no_par50 = fields.Boolean(
+        string="Neuplatňujem postup podľa § 50 zákona", default=True,
+        help="VII. časť of the return. Ticked, the return says that no "
+             "share of the paid tax is assigned (§ 50). Finančná správa's "
+             "form refuses a return that has neither this tick nor rows 1 "
+             "to 5 of the part; the rows are not filled here, so untick it "
+             "only to complete them in the form.")
+    l10n_sk_attachment_count = fields.Integer(
+        string="Počet príloh", default=5,
+        help="The number of attachments that are part of the return. The "
+             "form counts the annexes printed with it also when they are "
+             "empty, and for a period ending in 2022 or later it objects to "
+             "fewer than 5. Raise it by what you attach besides.")
     l10n_sk_legacy_advance_relief = fields.Boolean(
         string="Legacy section 35/35a relief: leave row 1110 blank")
     l10n_sk_legacy_advance_evidence = fields.Text(string="Legacy advance-tax relief evidence")
@@ -314,7 +327,35 @@ class CSSKIncomeTaxReturn(models.Model):
         ctx = super()._cssk_render_context()
         ctx["hdr"] = self._l10n_sk_dppo_header()
         ctx["values_tab"] = self._l10n_sk_dppo_table_values()
+        ctx["tab_f"] = self._l10n_sk_dppo_xml_table_f()
         return ctx
+
+    def _l10n_sk_dppo_xml_table_f(self):
+        """Tabuľka F for the XML: výnosy, náklady and their difference.
+
+        The form checks r. 100 against r. 3 of this table and refuses a
+        return of a double-entry unit that leaves it empty. The figures are
+        those the official PDF prints (``_l10n_sk_table_fl_payload``). Where
+        they do not add up to r. 100 the table stays empty, as before, and
+        the form says so when the file is loaded: a wrong table would pass
+        its check.
+        """
+        self.ensure_one()
+        if not self._is_sk_dppo_form_version() \
+                or not hasattr(self, "_l10n_sk_table_fl_payload"):
+            return {}
+        try:
+            payload = self._l10n_sk_table_fl_payload(compare_row=False)
+        except UserError:
+            return {}
+        if self.currency_id.is_zero(payload["revenue"]) \
+                and self.currency_id.is_zero(payload["cost"]):
+            return {}
+        return {
+            "r01": "%.2f" % payload["revenue"],
+            "r02": "%.2f" % payload["cost"],
+            "r03": "%.2f" % payload["profit"],
+        }
 
     def _l10n_sk_dppo_table_rows(self):
         """The Table A/B lines of this return (codes ``a01``…, ``b01``…)."""

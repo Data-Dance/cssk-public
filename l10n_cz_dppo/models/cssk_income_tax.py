@@ -171,6 +171,19 @@ class CSSKIncomeTaxReturn(models.Model):
         string="Účetní závěrka nebyla ověřena auditorem",
         help="VetaD/neaudit_uz: the figures come from a závěrka the auditor "
              "has not verified yet.")
+    l10n_cz_unit_category = fields.Selection(
+        [("M", "M – mikro účetní jednotka"),
+         ("L", "L – malá účetní jednotka"),
+         ("S", "S – střední účetní jednotka"),
+         ("V", "V – velká účetní jednotka")],
+        string="Kategorie účetní jednotky",
+        help="VetaD/kat_uj, § 1b zákona o účetnictví. The tax portal reports "
+             "a return of a unit keeping accounts without it as a serious "
+             "error. Proposed from the company's last return.")
+    l10n_cz_audit_duty = fields.Selection(
+        [("A", "Ano"), ("N", "Ne")],
+        string="Zákonná povinnost ověření účetní závěrky auditorem",
+        help="VetaD/audit. Proposed from the company's last return.")
     l10n_cz_notes_attachment_ids = fields.Many2many(
         "ir.attachment", "l10n_cz_dppdp9_notes_att_rel", "return_id",
         "attachment_id", string="Příloha účetní závěrky", copy=False,
@@ -206,6 +219,14 @@ class CSSKIncomeTaxReturn(models.Model):
         if self._l10n_cz_is_dppdp9() and self.date_from:
             computed = dict(computed, period_start_year=self.date_from.year)
         return super()._eval_aggregate(formula, computed)
+
+    l10n_cz_table_b_missing = fields.Monetary(
+        string="Daňové odpisy mimo tabulku B", readonly=True, copy=False,
+        currency_field="currency_id",
+        help="Tax depreciation of the period that the register holds and "
+             "ř. 11 of Příloha č. 1 tabulka B does not: on assets with no "
+             "Czech odpisová skupina 1 to 6, counted in ř. 50 / ř. 150. Set "
+             "when the return is computed.")
 
     def _eval_asset_diff(self, which):
         """ř. 50 / ř. 150 from the tax asset register, calendar years only.
@@ -283,7 +304,35 @@ class CSSKIncomeTaxReturn(models.Model):
                     "kept by calendar year. Enter the difference between "
                     "accounting and tax depreciation on one of the two rows "
                     "by override."))
+            rec._l10n_cz_note_ungrouped_depreciation()
         return res
+
+    def _l10n_cz_note_ungrouped_depreciation(self):
+        """Keep, for the form to show, what tabulka B does not hold.
+
+        Rows 1 and 3 to 7 are the Czech depreciation groups 1 to 6. Tax
+        depreciation of an asset with no such group is in ř. 50 / ř. 150
+        and on no row of the table, and nobody would see the two disagree.
+        Measured against ř. 11, so that typing the amount on ř. 8, 9 or 10,
+        where such depreciation belongs, settles it.
+        """
+        self.ensure_one()
+        company = self.company_id
+        missing = 0.0
+        total = self.line_ids.filtered(lambda l: l.code == "b11")
+        if (total and self._l10n_cz_is_dppdp9()
+                and self.date_from and self.date_to
+                and self.date_from.year == self.date_to.year
+                and hasattr(company, "_cssk_asset_book_tax_difference")):
+            data = company._cssk_asset_book_tax_difference(
+                self.date_from, self.date_to)
+            missing = (data.get("tax") or 0.0) - total.value
+            # Whole crowns per row: six rows can be half a crown off each.
+            if company.currency_id.compare_amounts(missing, 3.0) <= 0:
+                missing = 0.0
+        if company.currency_id.compare_amounts(
+                missing, self.l10n_cz_table_b_missing) != 0:
+            self.l10n_cz_table_b_missing = missing
 
     # ------------------------------------------------------------------
     # Sbírka listin (§ 21b zákona o účetnictví)
@@ -292,6 +341,7 @@ class CSSKIncomeTaxReturn(models.Model):
     def create(self, vals_list):
         records = super().create(vals_list)
         records._l10n_cz_bind_attachments()
+        records._l10n_cz_propose_unit_category()
         return records
 
     def write(self, vals):
@@ -743,9 +793,61 @@ class CSSKIncomeTaxReturn(models.Model):
             "uv_mena": self.company_id.currency_id.name,
             "uz_rad": "T",
             "d_uv": self.date_to.strftime("%d.%m.%Y"),
+            # "Účetní závěrka ... přiloženy": the Rozvaha and the Výkaz
+            # zisku a ztráty are in the file. Without the tick the
+            # portal's check warns (chyba 180).
+            "uc_zav": "A",
         } if linked else {}
         ctx["vykazy_header"] = dict(ctx["vykazy_header"], **header)
+        if self._l10n_cz_is_dppdp9():
+            if self.l10n_cz_unit_category:
+                ctx["vykazy_header"]["kat_uj"] = self.l10n_cz_unit_category
+            if self.l10n_cz_audit_duty:
+                ctx["vykazy_header"]["audit"] = self.l10n_cz_audit_duty
+        ctx["veta_p"] = self._l10n_cz_dppdp9_veta_p()
         return ctx
+
+    #: VetaP of dppdp9_epo2.xsd. The company's block is the one the DPH
+    #: forms use; this form has no typ_ds, c_ufo, e-mail or preparer.
+    _L10N_CZ_DPPDP9_VETA_P = frozenset((
+        "c_obce", "c_orient", "c_pop", "c_pracufo", "c_telef", "dic",
+        "k_stat", "naz_obce", "opr_jmeno", "opr_postaveni", "opr_prijmeni",
+        "psc", "rod_c", "stat", "ulice", "zast_dat_nar", "zast_ev_cislo",
+        "zast_ic", "zast_jmeno", "zast_kod", "zast_nazev", "zast_prijmeni",
+        "zast_typ", "zkrobchjm"))
+
+    def _l10n_cz_dppdp9_veta_p(self):
+        """The payer with its seat and the person entitled to sign: the
+        tax portal reports a legal entity's return without the name and
+        the relation of that person as a serious error (chyby 99 to 101)."""
+        self.ensure_one()
+        company = self.company_id
+        attrs = {
+            key: value
+            for key, value in company._l10n_cz_epo_vetap().items()
+            if key in self._L10N_CZ_DPPDP9_VETA_P and value}
+        attrs["dic"] = attrs.get("dic") or ""
+        attrs["zkrobchjm"] = (company.name or "")[:20]
+        return attrs
+
+    def _l10n_cz_propose_unit_category(self):
+        """Propose the category and the audit duty from the company's last
+        return: they rarely change, and a return without the category is
+        one the tax office asks about."""
+        for rec in self:
+            if not rec._l10n_cz_is_dppdp9() or (
+                    rec.l10n_cz_unit_category and rec.l10n_cz_audit_duty):
+                continue
+            last = self.search([
+                ("company_id", "=", rec.company_id.id),
+                ("id", "!=", rec.id),
+                ("l10n_cz_unit_category", "!=", False),
+            ], order="date_to desc, id desc", limit=1)
+            if last:
+                rec.l10n_cz_unit_category = (
+                    rec.l10n_cz_unit_category or last.l10n_cz_unit_category)
+                rec.l10n_cz_audit_duty = (
+                    rec.l10n_cz_audit_duty or last.l10n_cz_audit_duty)
 
     def action_export_xml(self):
         res = super().action_export_xml()
@@ -758,6 +860,18 @@ class CSSKIncomeTaxReturn(models.Model):
                     "The příloha is part of every závěrka (§ 18 odst. 1 "
                     "zákona o účetnictví); attach it and export again, or "
                     "file it with the rejstříkový soud yourself."))
+            if rec._l10n_cz_is_dppdp9() and not rec.l10n_cz_unit_category:
+                rec.message_post(body=_(
+                    "Exported without the kategorie účetní jednotky. The "
+                    "tax portal reports that as a serious error for a unit "
+                    "that keeps accounts; set it on the return and export "
+                    "again."))
+            if rec._l10n_cz_is_dppdp9() \
+                    and not rec.company_id.partner_id.nace_code:
+                rec.message_post(body=_(
+                    "Exported without the hlavní (převažující) činnost: the "
+                    "company has no CZ-NACE code on its contact. The tax "
+                    "portal reports that as a serious error."))
             if rec._l10n_cz_is_dppdp9() and not rec._l10n_cz_vykaz_statements():
                 # Legal, and worth saying: a return without its výkazy is
                 # complete only if the závěrka goes as an E-příloha.

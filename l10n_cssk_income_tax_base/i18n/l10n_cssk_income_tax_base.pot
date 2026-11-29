@@ -299,6 +299,12 @@ msgid "Filed XML"
 msgstr ""
 
 #. module: l10n_cssk_income_tax_base
+#: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__statement_type_id
+#: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_version__statement_type_ids
+msgid "Filing Type"
+msgstr ""
+
+#. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__country_id
 msgid "Fiscal Country"
 msgstr ""
@@ -758,12 +764,6 @@ msgstr ""
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__state
 msgid "State"
-msgstr ""
-
-#. module: l10n_cssk_income_tax_base
-#: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__statement_type_id
-#: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_version__statement_type_ids
-msgid "Statement Type"
 msgstr ""
 
 #. module: l10n_cssk_income_tax_base

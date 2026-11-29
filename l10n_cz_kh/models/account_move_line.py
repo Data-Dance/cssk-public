@@ -24,8 +24,10 @@ _DP_ROWS_A1 = frozenset({25})
 # Import of goods (§ 23, ř. 7/8). Not part of the kontrolní hlášení at all —
 # Metodická informace k vyplnění KH (1. 1. 2024), bod 1.2: "Do kontrolního
 # hlášení se neuvádí údaje týkající se dovozu zboží (§ 23), řádek daňového
-# přiznání: 7, 8".
-_DP_ROWS_IMPORT = frozenset({7, 8})
+# přiznání: 7, 8". An import the customs office assessed (ř. 42, § 73 odst. 1
+# písm. d)) is the same import seen from its deduction: B.2 and B.3 are the
+# deduction of ř. 40 and 41 only.
+_DP_ROWS_IMPORT = frozenset({7, 8, 42})
 
 
 class AccountMoveLine(models.Model):

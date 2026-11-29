@@ -1,7 +1,7 @@
 ---
 title: CZ Hlášení zdravotním pojišťovnám (PPPZ, HOZ)
 summary: Dvě hlášení zaměstnavatele zdravotním pojišťovnám — měsíční přehled o platbě pojistného (PPPZ) sečtený z výplatních pásek a hromadné oznámení zaměstnavatele (HOZ) o nástupech a odchodech zaměstnanců — jako XML za každou pojišťovnu.
-verified: 19.0.1.1.3
+verified: 19.0.1.2.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -76,7 +76,7 @@ pojišťovně společnosti.
 *Mzdová hlášení → CZ PPPZ (zdravotní)*, pak *Nový*.
 
 1. Zvolte **Zdravotní pojišťovnu**, **Rok** a **Měsíc**.
-2. *Typ opravy* (Correction Type) ponechte na *Řádný*, nebo pro opravný
+2. *Typ přehledu* ponechte na *Řádný*, nebo pro opravný
    přehled zvolte *Opravný*. Opravný přehled lze vygenerovat jen tehdy,
    existuje-li přehled téže společnosti za stejný rok a měsíc odeslaný téže
    pojišťovně.

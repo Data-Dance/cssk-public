@@ -1,7 +1,7 @@
 ---
 title: SK EC Sales List (Súhrnný výkaz)
 summary: The Slovak EC sales list — súhrnný výkaz — computed from the intra-EU supply taxes of Odoo's Slovak chart and exported as Finančná správa XML in the vzor in force for the period.
-verified: 19.0.1.5.1
+verified: 19.0.1.7.0
 ---
 
 ## What it is for {#purpose}
@@ -151,7 +151,12 @@ before the deadline, still lists the whole period.
 - **Corrections of the taxable amount** are reported for the period of the
   credit note's taxable supply date or *VAT period declared* — set it to the
   period in which the correction was notified to the customer (ods. 7).
-- The 50 000 eur threshold for quarterly filing is not checked.
+- The 50 000 eur threshold for quarterly filing is checked from the books
+  only, and only warns: on export of a quarterly výkaz, a quarter (this one
+  or one of the four before it) whose goods (codes 0 and 1) exceed it is
+  listed in the warning banner. Supplies made before the first period kept
+  in Odoo, or booked elsewhere, are not counted, so the export is not
+  refused.
 - A service supplied to a customer who has applied for, but not yet received,
   a VAT number (the last sentence of ods. 6) is not handled; a line without a
   VAT number blocks the export.

@@ -430,6 +430,12 @@ msgstr ""
 "sazbu, která už neplatí."
 
 #. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_cssk_vat_return__statement_type_id
+#: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_cssk_vat_return_version__statement_type_ids
+msgid "Filing Type"
+msgstr "Druh podání"
+
+#. module: l10n_cssk_vat_return_base
 #: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_cssk_vat_return__country_id
 msgid "Fiscal Country"
 msgstr "Fiskální země"
@@ -1025,12 +1031,6 @@ msgid "State"
 msgstr "Stav"
 
 #. module: l10n_cssk_vat_return_base
-#: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_cssk_vat_return__statement_type_id
-#: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_cssk_vat_return_version__statement_type_ids
-msgid "Statement Type"
-msgstr "Typ výkazu"
-
-#. module: l10n_cssk_vat_return_base
 #: model:ir.model.fields,help:l10n_cssk_vat_return_base.field_cssk_vat_return__activity_state
 msgid ""
 "Status based on activities\n"
@@ -1149,12 +1149,6 @@ msgstr ""
 #: model:ir.model.fields,help:l10n_cssk_vat_return_base.field_cssk_vat_return__submitted_attachment_id
 msgid "The exact XML that was submitted; preserved across reset-to-draft."
 msgstr "Přesné XML, které bylo podáno; zachováno i po vrácení do konceptu."
-
-#. module: l10n_cssk_vat_return_base
-#. odoo-python
-#: code:addons/l10n_cssk_vat_return_base/models/cssk_vat_return.py:0
-msgid "The form version %(version)s cannot be filed for a %(period)s period."
-msgstr "Verzi tiskopisu %(version)s nelze podat za %(period)s období."
 
 #. module: l10n_cssk_vat_return_base
 #. odoo-python

@@ -38,7 +38,7 @@ Setting it up
 
 - **Employee names and addresses.** The annex takes the employee's private street (its house number split off the same way), ZIP and city. The **last word of the name is the surname** and everything before it the first name, so record names as "Ján Peter Novák", not "Novák Ján". With ``hr_employee_firstname`` installed, its separate first and last name fields are used instead.
 
-- The form vintage **Annual tax reconciliation statement 2023+** (the ``HLASENIEv23`` schema, valid from 1 January 2023) is installed with the module and selected automatically.
+- The form vintage **Hlásenie o vyúčtovaní dane a o úhrne príjmov (vzor od 2023)** (the ``HLASENIEv23`` schema, valid from 1 January 2023) is installed with the module and selected automatically.
 
 Filing a year
 ===============
@@ -47,7 +47,7 @@ Filing a year
 
 1. Choose the **Year**. The period is always 1 January to 31 December.
 
-2. Leave **Correction Type** on *Regular* for the ordinary filing.
+2. Leave **Druh hlásenia** on *Riadne* for the ordinary filing.
 
 3. Click **Generate**. The module collects every non-cancelled payslip of the company whose period lies in the year — **confirmed payslips only** — builds one annex column per employee, renders the XML and validates it against the official schema ``rh2023.xsd``. If an employee lacks a birth number, the error names them and nothing is generated.
 
@@ -73,7 +73,7 @@ Tests exercise native OCA payroll, XML/XSD, independent sections, proper row mea
 Corrections
 =============
 
-The report accepts *riadne*, *opravné* and *dodatočné* filings. Set **Correction Type** to *Corrective* or *Supplementary*. The module refuses an amending report unless a regular one is already marked submitted — but see `Limitations <#limitations>`__: it currently looks for that original in the **same month** in which the new record was created.
+The report accepts *riadne*, *opravné* and *dodatočné* filings. Set **Druh hlásenia** to *Opravné* or *Dodatočné*. The module refuses an amending report unless a regular one is already marked submitted — but see `Limitations <#limitations>`__: it currently looks for that original in the **same month** in which the new record was created.
 
 Form edition cutoff
 =====================
@@ -93,7 +93,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_hr_payroll_annual_tax_report``
-- **Version:** 19.0.2.1.1
+- **Version:** 19.0.2.2.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_payroll_declaration_base``, ``l10n_sk_base``

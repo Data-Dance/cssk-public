@@ -74,6 +74,11 @@ msgid "Display Name"
 msgstr ""
 
 #. module: l10n_sk_vat_return
+#: model_terms:ir.ui.view,arch_db:l10n_sk_vat_return.cssk_vat_return_view_form_filing_type_sk
+msgid "Druh priznania"
+msgstr ""
+
+#. module: l10n_sk_vat_return
 #. odoo-python
 #: code:addons/l10n_sk_vat_return/models/l10n_sk_par53b.py:0
 msgid "Faktúra %s nebola opravená podľa § 53b."

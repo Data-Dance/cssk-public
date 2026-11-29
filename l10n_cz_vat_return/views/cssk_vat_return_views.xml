@@ -19,4 +19,23 @@
             </field>
         </field>
     </record>
+
+    <!-- The kind of filing as the DPHDP3 names it: tiskopis 25 5401 marks "řádné / dodatečné / opravné" without a caption; EPO's own term for the choice is "Typ daňového přiznání" (DPPDP9, dapdpp_forma).
+         Shown for CZ statements only, in place of the shared field's
+         neutral "Filing Type"; untranslated, being the form's own wording. -->
+    <record id="cssk_vat_return_view_form_filing_type_cz" model="ir.ui.view">
+        <field name="name">cssk.vat.return.form.cz.filing.type</field>
+        <field name="model">cssk.vat.return</field>
+        <field name="inherit_id" ref="l10n_cssk_vat_return_base.cssk_vat_return_view_form"/>
+        <field name="arch" type="xml">
+            <field name="statement_type_id" position="attributes">
+                <attribute name="invisible" add="country_code == 'CZ'" separator=" or "/>
+            </field>
+            <field name="statement_type_id" position="after">
+                <field name="statement_type_id" string="Typ daňového přiznání"
+                       invisible="country_code != 'CZ'"/>
+            </field>
+        </field>
+    </record>
+
 </odoo>

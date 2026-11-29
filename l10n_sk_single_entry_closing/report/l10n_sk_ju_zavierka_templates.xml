@@ -73,7 +73,7 @@
                     <cislo t-out="uzfo['cislo']"/>
                     <psc t-out="(company.zip or '').replace(' ','')"/>
                     <obec t-out="company.city or ''"/>
-                    <telefon t-out="company.phone or ''"/>
+                    <telefon t-out="company._cssk_form_phone(company.phone)"/>
                     <email t-out="company.email or ''"/>
                 </miestoPodnikania>
                 <zostaveneDna t-out="uzfo['zostavena']"/>

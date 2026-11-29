@@ -16,6 +16,17 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: l10n_sk_ec_sales
+#. odoo-python
+#: code:addons/l10n_sk_ec_sales/models/cssk_ec_summary_statement.py:0
+msgid "A quarterly súhrnný výkaz is allowed only while goods stay at or under 50 000 eur in the quarter and in each of the four before it (§ 80 ods. 2)"
+msgstr ""
+
+#. module: l10n_sk_ec_sales
+#: model_terms:ir.ui.view,arch_db:l10n_sk_ec_sales.cssk_ec_summary_statement_view_form_filing_type_sk
+msgid "Druh súhrnného výkazu"
+msgstr ""
+
+#. module: l10n_sk_ec_sales
 #: model_terms:ir.ui.view,arch_db:l10n_sk_ec_sales.sdv_2025
 msgid "SK"
 msgstr ""
@@ -112,4 +123,10 @@ msgstr ""
 #. module: l10n_sk_ec_sales
 #: model_terms:ir.ui.view,arch_db:l10n_sk_ec_sales.cssk_ec_summary_statement_view_form_sk
 msgid "E-mail"
+msgstr ""
+
+#. module: l10n_sk_ec_sales
+#. odoo-python
+#: code:addons/l10n_sk_ec_sales/models/cssk_ec_summary_statement.py:0
+msgid "the books show goods of %(value).2f eur from %(first)s to %(last)s. If so, the výkaz is due for each month of the quarter in which the limit was exceeded. Computed only from the documents kept in Odoo: supplies before the first period recorded here, or booked elsewhere, are not counted."
 msgstr ""

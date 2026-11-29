@@ -22,6 +22,11 @@ msgid "(bez čísla)"
 msgstr ""
 
 #. module: l10n_cssk_kv_kh_base
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_kv_kh_base.cssk_control_statement_view_form
+msgid "<span>–</span>"
+msgstr ""
+
+#. module: l10n_cssk_kv_kh_base
 #: model:ir.model,name:l10n_cssk_kv_kh_base.model_account_chart_template
 msgid "Account Chart Template"
 msgstr ""
@@ -310,6 +315,11 @@ msgid "Date To"
 msgstr ""
 
 #. module: l10n_cssk_kv_kh_base
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_kv_kh_base.cssk_control_statement_view_form
+msgid "Dates"
+msgstr ""
+
+#. module: l10n_cssk_kv_kh_base
 #: model:ir.model.fields,field_description:l10n_cssk_kv_kh_base.field_cssk_control_statement_section_mixin__deducted_amount
 msgid "Deducted Amount"
 msgstr ""
@@ -423,6 +433,11 @@ msgstr ""
 #. module: l10n_cssk_kv_kh_base
 #: model:ir.model.fields,field_description:l10n_cssk_kv_kh_base.field_cssk_control_statement__filed_history_ids
 msgid "Filed history"
+msgstr ""
+
+#. module: l10n_cssk_kv_kh_base
+#: model:ir.model.fields,field_description:l10n_cssk_kv_kh_base.field_cssk_control_statement__statement_type_id
+msgid "Filing Type"
 msgstr ""
 
 #. module: l10n_cssk_kv_kh_base
@@ -728,6 +743,11 @@ msgid "Per row (above threshold)"
 msgstr ""
 
 #. module: l10n_cssk_kv_kh_base
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_kv_kh_base.cssk_control_statement_view_form
+msgid "Period"
+msgstr ""
+
+#. module: l10n_cssk_kv_kh_base
 #: model:ir.model.fields,field_description:l10n_cssk_kv_kh_base.field_cssk_control_statement__period_type
 msgid "Period Type"
 msgstr ""
@@ -913,11 +933,6 @@ msgid "Statement"
 msgstr ""
 
 #. module: l10n_cssk_kv_kh_base
-#: model:ir.model.fields,field_description:l10n_cssk_kv_kh_base.field_cssk_control_statement__statement_type_id
-msgid "Statement Type"
-msgstr ""
-
-#. module: l10n_cssk_kv_kh_base
 #: model:ir.model.fields,help:l10n_cssk_kv_kh_base.field_cssk_control_statement__activity_state
 msgid ""
 "Status based on activities\n"
@@ -1018,12 +1033,6 @@ msgstr ""
 #. module: l10n_cssk_kv_kh_base
 #: model:ir.model.fields,help:l10n_cssk_kv_kh_base.field_cssk_control_statement__submitted_attachment_id
 msgid "The exact XML that was submitted; preserved across reset-to-draft."
-msgstr ""
-
-#. module: l10n_cssk_kv_kh_base
-#. odoo-python
-#: code:addons/l10n_cssk_kv_kh_base/models/cssk_control_statement.py:0
-msgid "The form version %(version)s cannot be filed for a %(period)s period."
 msgstr ""
 
 #. module: l10n_cssk_kv_kh_base

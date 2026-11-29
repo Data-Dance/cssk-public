@@ -71,11 +71,6 @@ msgid "Correction Reference"
 msgstr "Reference opravy"
 
 #. module: l10n_sk_hr_payroll_annual_tax_report
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_annual_tax_report.field_l10n_sk_hlasenie__correction_type
-msgid "Correction Type"
-msgstr "Typ opravy"
-
-#. module: l10n_sk_hr_payroll_annual_tax_report
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_annual_tax_report.field_l10n_sk_hlasenie__country_id
 msgid "Country"
 msgstr "Země"
@@ -119,6 +114,11 @@ msgstr "Doručení"
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_annual_tax_report.field_l10n_sk_hlasenie__display_name
 msgid "Display Name"
 msgstr "Zobrazovaný název"
+
+#. module: l10n_sk_hr_payroll_annual_tax_report
+#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_annual_tax_report.field_l10n_sk_hlasenie__correction_type
+msgid "Druh hlásenia"
+msgstr "Druh hlásenia"
 
 #. module: l10n_sk_hr_payroll_annual_tax_report
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_annual_tax_report.field_l10n_sk_hlasenie__line_ids

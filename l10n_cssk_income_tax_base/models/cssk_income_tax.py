@@ -39,6 +39,9 @@ class CSSKIncomeTaxReturn(models.Model):
     country_id = fields.Many2one(
         related="company_id.account_fiscal_country_id", store=True
     )
+    # Lets the country modules show the kind of filing under their own
+    # form's name, one country at a time.
+    country_code = fields.Char(related="country_id.code")
 
     version_id = fields.Many2one(
         "cssk.income.tax.version",
@@ -55,8 +58,12 @@ class CSSKIncomeTaxReturn(models.Model):
     )
     date_from = fields.Date(required=True)
     date_to = fields.Date(required=True)
+    # "Filing Type", neutral: the kind of filing is named differently on each
+    # form (Druh priznania, Druh kontrolného výkazu, Typ daňového přiznání,
+    # ...), and the country modules show it under that name.
     statement_type_id = fields.Many2one(
         "cssk.income.tax.type",
+        string="Filing Type",
         domain="[('version_id', '=', version_id)]",
         required=True,
     )

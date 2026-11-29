@@ -1,7 +1,7 @@
 ---
 title: SK Annual Tax Report (Hlásenie)
 summary: The employer's annual report on employment income, withheld tax advances and the child tax bonus, with one annex column per employee, generated from the year's payslips as XML for the Slovak financial administration.
-verified: 19.0.2.1.1
+verified: 19.0.2.2.0
 ---
 
 ## What it is for {#purpose}
@@ -56,7 +56,7 @@ príjmov*). Statutory terms are given in Slovak.
   word of the name is the surname** and everything before it the first name,
   so record names as "Ján Peter Novák", not "Novák Ján". With `hr_employee_firstname` installed, its separate first
   and last name fields are used instead.
-- The form vintage **Annual tax reconciliation statement 2023+** (the
+- The form vintage **Hlásenie o vyúčtovaní dane a o úhrne príjmov (vzor od 2023)** (the
   `HLASENIEv23` schema, valid from 1 January 2023) is installed with the module
   and selected automatically.
 
@@ -65,7 +65,7 @@ príjmov*). Statutory terms are given in Slovak.
 *Payroll Declarations → SK annual tax reconciliation statement*, then *New*.
 
 1. Choose the **Year**. The period is always 1 January to 31 December.
-2. Leave **Correction Type** on *Regular* for the ordinary filing.
+2. Leave **Druh hlásenia** on *Riadne* for the ordinary filing.
 3. Click **Generate**. The module collects every non-cancelled payslip of the
    company whose period lies in the year — **confirmed payslips only** — builds one
    annex column per employee, renders the XML and validates it against the
@@ -112,7 +112,7 @@ adapter fixture; production annual calculation belongs to the engine bridge.
 ## Corrections {#corrections}
 
 The report accepts *riadne*, *opravné* and *dodatočné* filings. Set
-**Correction Type** to *Corrective* or *Supplementary*. The module refuses an
+**Druh hlásenia** to *Opravné* or *Dodatočné*. The module refuses an
 amending report unless a regular one is already marked submitted — but see
 [Limitations](#limitations): it currently looks for that original in the
 **same month** in which the new record was created.

@@ -2,7 +2,7 @@
 <odoo>
     <data noupdate="1">
         <record id="dppo_version_2026" model="cssk.income.tax.version">
-            <field name="name">DPPO MF/014309/2026-721 (published form)</field>
+            <field name="name">DPPO 2026 (vzor MF/014309/2026-721)</field>
             <field name="country_id" ref="base.sk" />
             <field name="valid_from">2026-01-01</field>
             <field name="xml_template_ref_id" ref="l10n_sk_dppo.dppo2026_pending_xml" />

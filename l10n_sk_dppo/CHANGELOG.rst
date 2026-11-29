@@ -8,6 +8,37 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Added
+~~~~~
+
+- **The XML carries tabuľka F, the § 50 tick and the number of attachments**
+  (19.0.1.7.0), so that a plain return passes Finančná správa's own form
+  (DPPOv25) without being completed there:
+
+  - tabuľka F (výnosy, náklady, result) from the figures the official PDF
+    already prints; the form refuses a return whose r. 100 is not r. 3 of
+    this table. Where the ledger does not add up to r. 100 the table stays
+    empty.
+  - *Neuplatňujem postup podľa § 50 zákona* on the return, ticked by
+    default; the form refuses the VII. časť with neither the tick nor rows.
+    The rows are still not filled here.
+  - *Počet príloh* on the return, 5 by default: the form counts the annexes
+    printed with the return and, for a period ending in 2022 or later,
+    objects to fewer.
+
+  Loaded into the form after the change, a return of a test company gets
+  one message, the legal form.
+
+Fixed
+~~~~~
+
+- **The tax rate on r. 550 is written as a whole number** (19.0.1.6.2). A return was
+  loaded into Finančná správa's own form (DPPOv25) and checked there: the
+  form takes two characters and refused "10.00".
+
+The rest of what the form reported is settled in 19.0.1.7.0, except the
+legal form, which is empty where the company has none on record.
+
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
 
@@ -26,6 +57,18 @@ Carry-over to 18.0
   lines, r130/r150/r250 derived from them, the table export check, the
   two-digit row fix and its migration. Needs ``l10n_cssk_income_tax_base``
   19.0.1.6.0 (dependency-ordered aggregates) first.
+
+[19.0.1.8.0] — 2026-11-29
+-------------------------
+
+Changed
+~~~~~~~
+
+- The kind of return shows as *Druh daňového priznania*, as tlačivo DPPOv26
+  prints it, instead of the shared *Filing Type*.
+- The 2026 version reads *DPPO 2026 (vzor MF/014309/2026-721)*, like the
+  other vintages, instead of *… (published form)*. Renamed by a
+  post-migration on an installed database, unless somebody edited the name.
 
 [19.0.1.6.1] — 2026-11-17
 -------------------------

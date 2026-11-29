@@ -8,6 +8,13 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Fixed
+~~~~~
+
+- **The phone number is written without spaces** (19.0.1.1.2), as Finančná správa's
+  forms count them into a limit of 13 characters. Not loaded into the form
+  itself; the same field of the Úč POD was.
+
 [19.0.1.1.1] — 2026-10-27
 -------------------------
 

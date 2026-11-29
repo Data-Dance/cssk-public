@@ -11,8 +11,81 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
 
+- **19.0.2.5.0 (2026-11-25), not yet on 18.0:** the hook for a tax filed as
+  deducted (``_cssk_statement_reads_deducted_tax``).
+- **19.0.2.4.3 (2026-11-25), not yet on 18.0:** the posted tax of mixed-sign
+  documents and of self-assessed taxes, and the posted deducted part.
 - **19.0.2.4.2 (2026-11-05), not yet on 18.0:** drop the "Country modules
   inject per-section tabs here." note from the *Sections* tab.
+
+[19.0.2.6.0] — 2026-11-29
+-------------------------
+
+Changed
+~~~~~~~
+
+- **The period is picked as a month or a quarter, first on the form**, as on
+  the VAT return. The form now reads company, period type, period, version,
+  statement type; *Period* is one control (widget ``cssk_period``) showing
+  "October 2026" or "Q4 2026", and the two dates are shown beneath it and
+  follow from it.
+- **A new statement opens on the last closed period**, monthly or quarterly
+  as the company's last VAT return, where VAT returns are kept here — the
+  statement is filed for the VAT return's tax period (SK § 78a ods. 1, CZ
+  § 101e odst. 2 for a natural person), and this follows a change of it —
+  else as its previous control statement. A cancelled statement does not
+  count.
+- **The version follows from the period**, and the regular statement type is
+  preselected; the kinds of statement belong to the country, so a move to
+  another vintage keeps the very same one. ``create()`` does the same for a
+  caller that gives only the company and the period
+  (``cssk.statutory.period.mixin``, ``l10n_cssk_core`` 19.0.1.24.0).
+- *Submission Reference* is hidden until the XML is exported, and the period
+  is read-only once it is.
+
+- The XML export refuses a period that is not a whole month or quarter, or a
+  version not valid for it (``l10n_cssk_core`` 19.0.1.24.0).
+
+- The kind of statement is labelled *Filing Type*, the country modules show
+  it under their form's own name.
+  The translated labels a database already holds would survive the upgrade
+  (reflection rewrites only the English one, and the catalogues load without
+  overwriting), so a post-migration drops the old *Typ výkazu* where a field still
+  carries exactly that; the catalogues then fill the new ones in.
+
+[19.0.2.5.0] — 2026-11-25
+-------------------------
+
+Added
+~~~~~
+
+- **A tax can be filed as deducted.** ``account.tax.
+  _cssk_statement_reads_deducted_tax`` is False for every tax; a
+  localization returns True for a tax whose statement amount is by rule
+  only the tax that may be deducted, and the row then reads the deduction
+  legs of the posted tax alone. Used by the Czech limit on a passenger car
+  (§ 72 odst. 3 ZDPH). Nothing changes for any existing tax.
+
+[19.0.2.4.3] — 2026-11-25
+-------------------------
+
+Fixed
+~~~~~
+
+- **The tax of a row is the tax the document posted, also where its lines
+  have mixed signs.** A document carrying a discount line, a returned item or
+  a deposit given back was computed line by line instead of read, so a VAT
+  pinned to the supplier's printed figure, or rounded once for the document,
+  was filed a cent off the ledger and off the VAT return of the same period.
+  Each line now keeps the tax of its own base and the cents left over go to
+  the largest line, so the lines of a document add up to its tax lines.
+- **A self-assessed tax is read from its posted output leg** (reverse
+  charge, intra-EU acquisition). It was the rate times the summed base: an
+  acquisition of 8.50 + 3.24 at 23 % posts 1.96 + 0.75 = 2.71 and was reported
+  as 2.70. Without a posted leg the figure is still derived.
+- **The deducted VAT shown per journal item is the part the document posted
+  on the VAT account**, so the odd cent of a 50 % deduction is on the side
+  the ledger put it. Both countries' statements use this module's amounts.
 
 [19.0.2.4.2] — 2026-11-05
 -------------------------

@@ -67,6 +67,10 @@ v spoločnosti pridanej neskôr ho nastavte ručne. Pri zahraničnej ceste je
 zamestnávateľ povinný poskytnúť preddavok, ak sa ho zamestnanec nevzdá (§ 36
 ods. 1), a formulár na to upozorní.
 
+S účtovníctvom Enterprise je vyplatený preddavok v stave *V platbe*, kým sa
+nespáruje jeho riadok bankového výpisu, a nevyčerpaný zvyšok možno vrátiť až
+potom.
+
 ## Zahraničné cesty {#foreign}
 
 Zahraničný cestovný príkaz má navyše čas odchodu zo Slovenska a návratu naň

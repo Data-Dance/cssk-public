@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Účetní závěrka for the sbírka listin: statutory text, Czech
+         throughout (zákon č. 563/1991 Sb. § 18, vyhláška č. 500/2002 Sb.
+         § 4 odst. 9 and § 39). -->
+    <record id="paperformat_l10n_cz_fs_filing" model="report.paperformat">
+        <field name="name">Účetní závěrka (A4)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">14</field>
+        <field name="margin_bottom">14</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_l10n_cz_fs_filing" model="ir.actions.report">
+        <field name="name">Účetní závěrka</field>
+        <field name="model">l10n.cz.fs.filing</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_cz_fs.report_l10n_cz_fs_filing</field>
+        <field name="report_file">l10n_cz_fs.report_l10n_cz_fs_filing</field>
+        <field name="paperformat_id" ref="paperformat_l10n_cz_fs_filing"/>
+        <field name="print_report_name">'ucetni_zaverka_%s' % object.date_to.strftime('%Y%m%d')</field>
+    </record>
+
+    <template id="report_l10n_cz_fs_filing_heading">
+        <table class="table table-sm table-borderless" style="width:100%;">
+            <tr><td style="width:34%;"><b>Obchodní firma nebo název</b></td>
+                <td><span t-field="o.company_id.name"/><t t-if="o.in_liquidation">, v likvidaci</t></td></tr>
+            <tr><td><b>Sídlo</b></td>
+                <td><span t-field="o.company_id.street"/><t t-if="o.company_id.street2">, <span t-field="o.company_id.street2"/></t>,
+                    <span t-field="o.company_id.zip"/> <span t-field="o.company_id.city"/></td></tr>
+            <tr><td><b>Identifikační číslo osoby</b></td>
+                <td><span t-field="o.company_id.company_registry"/></td></tr>
+            <tr t-if="o.register_entry"><td><b>Zápis ve veřejném rejstříku</b></td>
+                <td><span t-field="o.register_entry"/></td></tr>
+            <tr><td><b>Právní forma</b></td>
+                <td><span t-field="o.legal_form"/></td></tr>
+            <tr><td><b>Předmět podnikání</b></td>
+                <td><span t-field="o.business"/></td></tr>
+            <tr><td><b>Účetní období</b></td>
+                <td><span t-field="o.date_from"/> – <span t-field="o.date_to"/></td></tr>
+            <tr><td><b>Rozvahový den</b></td>
+                <td><span t-field="o.date_to"/></td></tr>
+            <tr><td><b>Okamžik sestavení účetní závěrky</b></td>
+                <td><span t-field="o.compiled_on"/></td></tr>
+        </table>
+    </template>
+
+    <template id="report_l10n_cz_fs_filing">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page" style="font-size:10px;">
+                        <h2 style="text-align:center;">Účetní závěrka</h2>
+                        <p style="text-align:center;">
+                            ke dni <span t-field="o.date_to"/>
+                            <t t-out="'(%s)' % o._units_label()"/>
+                        </p>
+                        <t t-call="l10n_cz_fs.report_l10n_cz_fs_filing_heading"/>
+                        <p>Účetní závěrku tvoří:
+                            <t t-foreach="o._parts()" t-as="part"><t t-out="part[1]"/>, </t>Příloha.</p>
+
+                        <t t-foreach="o._parts()" t-as="part">
+                            <t t-set="statement" t-value="part[0]"/>
+                            <div style="page-break-before:always;"/>
+                            <h3 t-out="part[1]"/>
+                            <p>
+                                <span t-field="o.company_id.name"/>,
+                                IČO <span t-field="o.company_id.company_registry"/>,
+                                ke dni <span t-field="o.date_to"/>
+                                <t t-out="'(%s)' % o._units_label()"/><br/>
+                                <span t-field="statement.version_id.name"/>
+                            </p>
+                            <t t-foreach="o._rows(statement)" t-as="table">
+                                <h4 t-if="table['title']" t-out="table['title']"/>
+                                <table class="table table-sm" style="width:100%;">
+                                    <thead>
+                                        <tr>
+                                            <th>Označení a text položky</th>
+                                            <th t-foreach="table['columns']" t-as="column"
+                                                style="text-align:right;white-space:nowrap;"
+                                                t-out="column"/>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="table['rows']" t-as="row"
+                                            t-att-style="'font-weight:bold;' if row['level'] &lt;= 1 else None">
+                                            <td t-att-style="'padding-left:%dpx;' % (8 * row['level'])"
+                                                t-out="row['name']"/>
+                                            <td t-foreach="row['values']" t-as="value"
+                                                style="text-align:right;white-space:nowrap;">
+                                                <t t-out="'{:,}'.format(value).replace(',', ' ')"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </t>
+                        </t>
+
+                        <div style="page-break-before:always;"/>
+                        <h3>Příloha v účetní závěrce</h3>
+                        <p>
+                            <span t-field="o.company_id.name"/>,
+                            ke dni <span t-field="o.date_to"/>
+                            <t t-out="'(%s)' % o._units_label()"/>;
+                            sestavena podle § 39 vyhlášky č. 500/2002 Sb.
+                        </p>
+                        <h4>Obecné údaje</h4>
+                        <t t-call="l10n_cz_fs.report_l10n_cz_fs_filing_heading"/>
+                        <p><b>Kategorie účetní jednotky:</b>
+                            <span t-field="o.category"/></p>
+                        <p><b>Průměrný počet zaměstnanců v průběhu účetního období:</b>
+                            <span t-out="('%g' % o.average_employees).replace('.', ',')"/></p>
+                        <t t-foreach="o._notes()" t-as="note">
+                            <h4 t-out="note[0]"/>
+                            <p style="white-space:pre-wrap;" t-out="note[1]"/>
+                        </t>
+
+                        <div style="margin-top:40px;page-break-inside:avoid;">
+                            <p><b>Podpisový záznam statutárního orgánu účetní jednotky</b></p>
+                            <p>Sestaveno dne <span t-field="o.compiled_on"/></p>
+                            <p style="margin-top:50px;">
+                                ........................................................<br/>
+                                <span t-field="o.signatory"/><t t-if="o.signatory_position">,
+                                <span t-field="o.signatory_position"/></t>
+                            </p>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -119,7 +119,13 @@ class TestCzAssetAcquisition(AccountTestInvoicingCommon):
             lambda t: t.type_tax_use == "purchase"
             and not t.cssk_historic_valid_from
             and not t.cz_asset_source_tax_id
-            and (self._base_tags(t) & CZ_ASSET_SOURCE_TAGS))
+            and (self._base_tags(t) & CZ_ASSET_SOURCE_TAGS)
+            # ...and does not report on ř. 47 by itself already, as a tax
+            # another module copied from a twin does.
+            and "VAT 47 Base" not in self._names(
+                (t.invoice_repartition_line_ids
+                 | t.refund_repartition_line_ids).filtered(
+                    lambda r: r.repartition_type == "base")))
         self.assertTrue(sources, "no deductible purchase tax was examined")
         twinned = self.company._cz_asset_acquisition_taxes().mapped(
             "cz_asset_source_tax_id")

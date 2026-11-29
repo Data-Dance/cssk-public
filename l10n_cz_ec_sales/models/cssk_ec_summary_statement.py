@@ -7,7 +7,7 @@ Source: the DPHSHV EPO structure (``data/dphshv_epo2.xsd``) and § 102 zákona
 """
 import math
 
-from odoo import _, models
+from odoo import _, api, models
 from odoo.exceptions import UserError
 
 #: k_pln_eu codes that report GOODS (0 dodání zboží, 1 přemístění, 2 třístranný
@@ -18,6 +18,17 @@ CZ_SH_GOODS_CODES = ("0", "1", "2")
 
 class CSSKEcSummaryStatement(models.Model):
     _inherit = "cssk.ec.summary.statement"
+
+    @api.model
+    def _cssk_ec_code_labels(self, country_code):
+        if country_code == "CZ":
+            return {
+                "0": "dodání zboží do jiného členského státu (§ 64)",
+                "1": "přemístění obchodního majetku (§ 64 odst. 4)",
+                "2": "třístranný obchod — prostřední osoba (§ 17)",
+                "3": "poskytnutí služby (§ 9 odst. 1)",
+            }
+        return super()._cssk_ec_code_labels(country_code)
 
     def _cz_sh_vies_codes(self):
         """Member-state codes as the DPHSHV table lists them: the EU's ISO
@@ -46,6 +57,37 @@ class CSSKEcSummaryStatement(models.Model):
         Rounded to cents first so float noise (1 000.0000001) is not a crown.
         """
         return int(math.ceil(round(value or 0.0, 2)))
+
+    def _cssk_preflight_export(self):
+        """§ 102 odst. 6 ZDPH: only a payer whose supplies are all services
+        (odst. 1 písm. d) files on the deadline of its VAT return, so
+        quarterly; a supply of goods (písm. a) to c) puts it on calendar
+        months (odst. 5, 7). A quarterly hlášení with a goods row is
+        therefore refused."""
+        for rec in self:
+            if rec.country_id.code != "CZ" or rec.period_type != "quarter":
+                continue
+            # A storno row withdraws a goods row filed before, which is
+            # exactly how a wrongly filed one is put right; it reports none.
+            goods = rec.line_ids.filtered(
+                lambda line: line.transaction_code in CZ_SH_GOODS_CODES
+                and not line.is_storno)
+            if goods:
+                raise UserError(_(
+                    "%(statement)s cannot be exported: a quarterly souhrnné "
+                    "hlášení is for services only (§ 102 odst. 6 ZDPH), and "
+                    "%(count)d row(s) report goods (k_pln_eu 0, 1 or 2): "
+                    "%(rows)s. A supply of goods is reported for each "
+                    "calendar month, from the month of that supply to the end "
+                    "of the year (§ 102 odst. 7) — file monthly statements.",
+                    statement=rec.display_name, count=len(goods),
+                    rows=", ".join(
+                        "%s / %s (%s)" % (line.partner_country_code or "??",
+                                          line.partner_vat or "—",
+                                          line.transaction_code)
+                        for line in goods[:5])
+                    + (", …" if len(goods) > 5 else "")))
+        return super()._cssk_preflight_export()
 
     def _cssk_ec_is_delta(self):
         # Every later hlášení for a period is "N" (následné); it reports the

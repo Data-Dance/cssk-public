@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Vyhláška č. 573/2025 Sb. (§ 1, § 2, § 4) as published, and its two
+         changes within the year: č. 78/2026 Sb. (nafta from 1. 6. 2026) and
+         č. 175/2026 Sb. (benzin 95 from 1. 10. 2026). A consolidated text
+         shows only the last of the three. -->
+    <record id="travel_rate_2026_01" model="l10n.cz.travel.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="meal_5_12">155</field>
+        <field name="meal_12_18">236</field>
+        <field name="meal_18">370</field>
+        <field name="km_car">5.90</field>
+        <field name="km_two_wheel">1.60</field>
+        <field name="fuel_petrol_95">34.70</field>
+        <field name="fuel_petrol_98">39.00</field>
+        <field name="fuel_diesel">34.10</field>
+        <field name="fuel_electricity">7.20</field>
+        <field name="source">Vyhláška č. 573/2025 Sb.</field>
+    </record>
+    <record id="travel_rate_2026_06" model="l10n.cz.travel.rate">
+        <field name="date_from">2026-06-01</field>
+        <field name="meal_5_12">155</field>
+        <field name="meal_12_18">236</field>
+        <field name="meal_18">370</field>
+        <field name="km_car">5.90</field>
+        <field name="km_two_wheel">1.60</field>
+        <field name="fuel_petrol_95">34.70</field>
+        <field name="fuel_petrol_98">39.00</field>
+        <field name="fuel_diesel">44.50</field>
+        <field name="fuel_electricity">7.20</field>
+        <field name="source">Vyhláška č. 573/2025 Sb. ve znění vyhlášky č. 78/2026 Sb.</field>
+    </record>
+    <record id="travel_rate_2026_10" model="l10n.cz.travel.rate">
+        <field name="date_from">2026-10-01</field>
+        <field name="meal_5_12">155</field>
+        <field name="meal_12_18">236</field>
+        <field name="meal_18">370</field>
+        <field name="km_car">5.90</field>
+        <field name="km_two_wheel">1.60</field>
+        <field name="fuel_petrol_95">41.80</field>
+        <field name="fuel_petrol_98">39.00</field>
+        <field name="fuel_diesel">44.50</field>
+        <field name="fuel_electricity">7.20</field>
+        <field name="source">Vyhláška č. 573/2025 Sb. ve znění vyhlášek č. 78/2026 Sb. a č. 175/2026 Sb.</field>
+    </record>
+</odoo>

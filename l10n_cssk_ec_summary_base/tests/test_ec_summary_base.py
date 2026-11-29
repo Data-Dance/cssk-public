@@ -78,6 +78,14 @@ class TestEcSummaryBase(TransactionCase):
             msg="the correction case must still come out negative, by "
                 "arithmetic rather than by a second rule")
 
+    def _neutral_country(self):
+        """The company's own fiscal country, given one that is neither
+        Slovak nor Czech where it has none: no country module's checks."""
+        company = self.env.company
+        if not company.account_fiscal_country_id:
+            company.account_fiscal_country_id = self.env.ref("base.us")
+        return company.account_fiscal_country_id
+
     def test_vies_preflight_blocks_invalid(self):
         template = self.env["ir.ui.view"].create({
             "name": "cssk ec summary test template",
@@ -85,7 +93,9 @@ class TestEcSummaryBase(TransactionCase):
             "arch": "<t t-name='cssk_ec_summary_test_template'><SDV/></t>",
         })
         version = self.env["cssk.ec.summary.statement.version"].create({
-            "name": "T", "country_id": self.env.ref("base.sk").id,
+            # The company's own country: a version of another one is refused
+            # at export before the master-data preflight this test is about.
+            "name": "T", "country_id": self._neutral_country().id,
             "valid_from": "2025-01-01",
             "xml_template_ref_id": template.id,
             "xml_root_element": "SDV",

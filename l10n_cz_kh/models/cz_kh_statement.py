@@ -1,7 +1,7 @@
 # Copyright 2026 Data Dance s.r.o.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import _, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 # Master-data preflight scope — derived from the OFFICIAL dphkh1_epo2.xsd +
@@ -48,6 +48,18 @@ class CSSKControlStatement(models.Model):
         "The hlášení then carries no rows at all, only the taxpayer and the "
         "header, and the č.j. výzvy is required.")
 
+    @api.model
+    def _cssk_default_period_type(self, company):
+        """§ 101e odst. 1 ZDPH: a legal person files its kontrolní hlášení
+        for each calendar month, whatever its VAT period. Only a natural
+        person (odst. 2) files on the deadline of its VAT return, so
+        quarterly where that is quarterly. A company whose person type is
+        not set is left to the general rule."""
+        if (company.account_fiscal_country_id.code == "CZ"
+                and company.l10n_cssk_person_type_id.is_legal_entity):
+            return "month"
+        return super()._cssk_default_period_type(company)
+
     def _collect_sections_by_code(self):
         self.ensure_one()
         if self.country_id.code == "CZ":
@@ -90,6 +102,26 @@ class CSSKControlStatement(models.Model):
         return detail
 
     def _cssk_preflight_export(self):
+        # The period type first: no master data makes a quarterly statement
+        # of a legal person fileable.
+        for rec in self:
+            if rec.country_id.code != "CZ":
+                continue
+            # § 101e odst. 1 ZDPH: a legal person files for each calendar
+            # month. "Legal person" is what the XML itself says the filer is
+            # (VetaP typ_ds, l10n_cz_statutory's l10n_cz_epo_natural_person),
+            # so a statement cannot be quarterly and filed as a legal
+            # person's at once.
+            if (rec.period_type == "quarter"
+                    and not rec.company_id.l10n_cz_epo_natural_person):
+                raise UserError(_(
+                    "%(statement)s cannot be exported: a legal person files "
+                    "its kontrolní hlášení for each calendar month (§ 101e "
+                    "odst. 1 ZDPH), whatever its VAT period. Change the period "
+                    "type to Monthly and file one statement per month — or, if "
+                    "%(company)s is a natural person, set its person type.",
+                    statement=rec.display_name,
+                    company=rec.company_id.display_name))
         res = super()._cssk_preflight_export()
         for rec in self:
             if rec.country_id.code != "CZ":

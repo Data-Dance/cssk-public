@@ -1,7 +1,7 @@
 ---
 title: CZ/SK EC Sales List
 summary: The shared screens and workflow behind the Slovak súhrnný výkaz and the Czech souhrnné hlášení — one line per customer, VAT number and transaction code, checked and exported as XML.
-verified: 19.0.1.7.2
+verified: 19.0.1.9.0
 ---
 
 ## What it is for {#purpose}
@@ -45,10 +45,18 @@ pages. This page describes the screens both countries share.
 
 *Accounting → Reporting → Statutory Reports → EC Sales List*, then *New*.
 
-1. Fill in the period (*Date From*, *Date To*), the **Period Type** (monthly or
-   quarterly), the **Version** and the **Statement Type** (regular, corrective,
-   supplementary — the names come from the country module). Only versions
-   valid for the period are offered; see [Versions](#versions).
+1. Pick the **Period Type** (monthly or quarterly) and the **Period**: one
+   control in which you move between years with the arrows and choose the
+   month or the quarter. A new list opens on the last closed period, monthly
+   or quarterly as the company's previous list — monthly for the first one,
+   which is the rule; quarterly is the exception a filer has to qualify for.
+   *Dates* below shows the first and last day that follow from it. The
+   **Version** valid for the period is selected for you (see
+   [Versions](#versions)), and with it the regular kind of filing (*Druh súhrnného výkazu*, *Druh souhrnného hlášení*);
+   corrective and supplementary are the other choices, their names coming from
+   the country module. Once the list is exported the period can no longer be
+   changed; reset it to draft first. *Submission Reference* appears once the
+   XML has been exported.
 2. Click **Compute**. The list moves to *Preview* and shows one line per
    **country, customer VAT number and transaction code**, with the number of
    documents and the total value.
@@ -107,7 +115,7 @@ group *Accounting / Administrator* may do it; the filed copy is kept.
 ## Corrections {#corrections}
 
 On a submitted list, **Dodatočný / opravný** creates a copy linked to the
-original (*Amends*) and opens it in draft. Change its **Statement Type** to
+original (*Amends*) and opens it in draft. Change its kind of filing to
 the corrective or supplementary type, then compute and export as usual. The
 copy starts with no lines and is recomputed from the current bookings.
 

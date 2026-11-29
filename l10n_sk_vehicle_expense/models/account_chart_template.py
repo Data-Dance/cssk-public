@@ -11,6 +11,9 @@ from .res_company import SK_VEHICLE_NONDEDUCTIBLE_ACCOUNT
 
 _logger = logging.getLogger(__name__)
 
+SK_VEHICLE_TAXES = (
+    "vs_auto_23", "vs_auto_19", "vs_auto_23_asset", "vs_auto_19_asset")
+
 
 class AccountChartTemplate(models.AbstractModel):
     _inherit = "account.chart.template"
@@ -101,6 +104,54 @@ class AccountChartTemplate(models.AbstractModel):
                     "vs_auto_19 of %s: %s line(s) moved to 343110",
                     company.display_name, len(lines))
         return moved
+
+    def _l10n_sk_vehicle_order_repartition(self, companies):
+        """Put the undeducted half BEFORE the deducted one on the vehicle taxes.
+
+        The order decides who gets the odd cent. Odoo rounds each leg of a
+        repartition on its own and hands what is left over to the first of
+        equal legs (``_add_accounting_data_in_base_lines_tax_details`` and
+        ``_distribute_delta_amount_smoothly``): on a VAT of 32.91 both halves
+        round to 16.46, one cent too many, and the FIRST leg gives it back.
+        With the deducted leg first the company deducted 16.45 and expensed
+        16.46; Slovak practice, and the accountants' software, deducts the
+        half rounded up and expenses the remainder.
+
+        Up to 19.0.1.2.0 the taxes shipped deducted-leg first. Only the four
+        shipped taxes are touched, by xmlid, and only while they still have
+        the shipped shape — one leg the VAT closing settles and one it does
+        not, per document type; a tax somebody rebuilt is theirs. Sequences
+        only: no leg is created, removed or re-pointed, so nothing posted
+        changes and nothing is duplicated. Returns the number of taxes
+        reordered.
+        """
+        reordered = 0
+        for company in companies:
+            loader = self.sudo().with_company(company)
+            for xmlid in SK_VEHICLE_TAXES:
+                tax = loader.ref(xmlid, raise_if_not_found=False)
+                if not tax:
+                    continue
+                changed = False
+                for legs in (tax.invoice_repartition_line_ids,
+                             tax.refund_repartition_line_ids):
+                    legs = legs.filtered(
+                        lambda line: line.repartition_type == "tax")
+                    deducted = legs.filtered("use_in_tax_closing")
+                    undeducted = legs - deducted
+                    if len(deducted) != 1 or len(undeducted) != 1:
+                        break
+                    if legs[0] == undeducted:
+                        continue
+                    undeducted.sequence = 1
+                    deducted.sequence = 2
+                    changed = True
+                if changed:
+                    reordered += 1
+                    _logger.info(
+                        "%s of %s: the undeducted half now precedes the "
+                        "deducted one", xmlid, company.display_name)
+        return reordered
 
     @template("sk", "res.company")
     def _get_sk_res_company_vehicle(self):

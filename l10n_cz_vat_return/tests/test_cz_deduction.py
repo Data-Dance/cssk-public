@@ -72,8 +72,11 @@ class TestCzSelfAssessedDeduction(AccountTestInvoicingCommon):
                 lambda r: r.repartition_type == "base"))
             if "VAT 43 Base" in names:
                 self.assertTrue(
+                    # ř. 9, a new means of transport, has the základní
+                    # rate only; the chart's own tax for it deducts
+                    # nothing, the car tax of l10n_cz_vehicle_expense does.
                     names & {"VAT 3 Base", "VAT 5 Base", "VAT 7 Base",
-                             "VAT 10 Base", "VAT 12 Base"},
+                             "VAT 9 Base", "VAT 10 Base", "VAT 12 Base"},
                     "%s claims the základní deduction without declaring on a "
                     "základní line" % tax.name)
             if "VAT 44 Base" in names:

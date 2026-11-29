@@ -19,6 +19,30 @@ Carry-over to 18.0
   ``res.company`` before porting. Nothing on 18.0 is broken without it -
   18.0 users post the closing by hand as before.
 
+[19.0.1.14.1] — 2026-11-29
+--------------------------
+
+Changed
+~~~~~~~
+
+- The period picker, the version and kind of return that follow from the
+  period, and the check that a version can be filed for the period type now
+  come from ``cssk.statutory.period.mixin`` (``l10n_cssk_core``
+  19.0.1.24.0), shared with the control statement and the EC sales list. The
+  behaviour is the same, except that a move to another vintage keeps the kind
+  of return by its code before its XML value.
+
+- The XML export refuses a period that is not a whole month or quarter, or a
+  version not valid for it (``l10n_cssk_core`` 19.0.1.24.0).
+
+- The kind of return is labelled *Filing Type* (*Druh podania* / *Druh
+  podání*), not *Statement Type* (*Typ výkazu*); the country modules show it
+  under their form's own name (``country_code`` added for that).
+  The translated labels a database already holds would survive the upgrade
+  (reflection rewrites only the English one, and the catalogues load without
+  overwriting), so a post-migration drops the old *Typ výkazu* where a field still
+  carries exactly that; the catalogues then fill the new ones in.
+
 [19.0.1.14.0] — 2026-11-22
 --------------------------
 

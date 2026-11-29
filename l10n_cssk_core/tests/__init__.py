@@ -9,3 +9,4 @@ from . import test_vat_deferral
 from . import test_round2_fixes
 from . import test_field_domains
 from . import test_partner_form
+from . import test_filing_type_labels

@@ -40,7 +40,7 @@ How a transaction is matched
 
 Only incoming transactions in the company currency are considered. They are compared with the company's advance invoices that are not cancelled and still have something unpaid. If the bank transaction already knows the customer (for example from the account number), only that customer's advances are considered.
 
-The transaction is searched in three tiers, strongest first, and the first tier that finds anything decides:
+The transaction is searched in five tiers, strongest first, and the first tier that finds anything decides:
 
 .. list-table::
    :header-rows: 1
@@ -54,15 +54,21 @@ The transaction is searched in three tiers, strongest first, and the first tier 
    * - Variable symbol
      - the transaction's variable symbol, compared with the digits of the advance number, **ignoring leading zeros** (``42`` = ``00042``)
      - the amount does not exceed what is unpaid
+   * - Quotation number
+     - the number of the quotation the advance was issued from (``S00203``), written in the label or the reference. When that quotation has several open advances, only the one whose unpaid amount equals the transaction counts
+     - the amount **equals** what is unpaid
    * - Digits
      - any run of 3 to 10 digits in the label or reference, compared the same way
+     - the amount **equals** what is unpaid
+   * - Customer and amount
+     - nothing in the text; the bank transaction already knows the customer, and exactly one of that customer's open advances has exactly this unpaid amount. Skipped while the customer has any open invoice or other receivable (the advance clearing account aside), since the money may pay that, or several of them together
      - the amount **equals** what is unpaid
 
 The variable symbol tier needs a variable symbol on the bank transaction. ``l10n_cssk_payment_symbols`` reads it out of bank statements. Without that module the tier is skipped.
 
 If a tier finds **more than one** advance, nothing is matched. An advance number is unique only per issuer, so the pass never guesses. Partial payments are accepted in the first two tiers. A payment larger than what is unpaid is never applied automatically.
 
-Ask your customers to quote the advance number, or its digits as the variable symbol: for ``ADV00042``, the variable symbol ``42`` or ``00042``.
+Ask your customers to quote the advance number, or its digits as the variable symbol: for ``ADV00042``, the variable symbol ``42`` or ``00042``. Quoting the quotation number works too, but only for the exact amount.
 
 What a match does
 ===================
@@ -98,7 +104,7 @@ Limitations
 
 - Incoming transactions only, in the company currency, paying an advance in the same currency.
 
-- No tie-break by amount: two advances that both fit the same tier are left to you, even if only one of them has the right amount. This differs from the invoice matching of ``l10n_cssk_payment_symbols``.
+- No tie-break by amount, except in the quotation tier: two advances that both fit the same tier are left to you, even if only one of them has the right amount. This differs from the invoice matching of ``l10n_cssk_payment_symbols``.
 
 - An overpayment is never split. Register the payment and the surplus by hand.
 
@@ -108,7 +114,7 @@ Module facts
 ============
 
 - **Technical name:** ``sale_order_advance_invoice_payment_match``
-- **Version:** 19.0.1.1.0
+- **Version:** 19.0.1.2.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``sale_order_advance_invoice``

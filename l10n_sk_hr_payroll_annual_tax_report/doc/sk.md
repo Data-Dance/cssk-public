@@ -1,7 +1,7 @@
 ---
 title: SK Hlásenie o vyúčtovaní dane a o úhrne príjmov zo závislej činnosti
 summary: Ročné hlásenie zamestnávateľa o príjmoch zo závislej činnosti, zrazených preddavkoch na daň a daňovom bonuse, s údajmi o každom zamestnancovi, zostavené z výplatných pások roka ako XML pre finančnú správu.
-verified: 19.0.2.1.1
+verified: 19.0.2.2.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -52,7 +52,7 @@ Odkazy sú na [zákon o dani z príjmov](law:sk/2003/595).
   priezvisko** a všetko pred ním meno, preto mená zapisujte ako „Ján Peter Novák“, nie „Novák Ján“. Ak je
   nainštalovaný `hr_employee_firstname`, použijú sa jeho samostatné polia pre
   meno a priezvisko.
-- Verzia tlačiva **Annual tax reconciliation statement 2023+** (schéma
+- Verzia tlačiva **Hlásenie o vyúčtovaní dane a o úhrne príjmov (vzor od 2023)** (schéma
   `HLASENIEv23`, platná od 1. 1. 2023) sa nainštaluje spolu s modulom a
   vyberie automaticky.
 
@@ -61,7 +61,7 @@ Odkazy sú na [zákon o dani z príjmov](law:sk/2003/595).
 *Mzdové hlásenia → SK hlásenie o vyúčtovaní dane*, potom *Nové*.
 
 1. Zvoľte **Rok**. Obdobím je vždy 1. január až 31. december.
-2. **Typ opravy** nechajte na *Regular* (riadne hlásenie).
+2. **Druh hlásenia** nechajte na *Riadne*.
 3. Kliknite na **Generovať**. Modul zoberie všetky nezrušené výplatné pásky
    spoločnosti, ktorých obdobie leží v danom roku — **iba potvrdené pásky** —,
    pre každého zamestnanca vytvorí stĺpec prílohy, vykreslí XML a overí ho

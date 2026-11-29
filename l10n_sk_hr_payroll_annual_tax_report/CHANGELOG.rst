@@ -8,6 +8,20 @@ Unreleased
 - *18.0 carry-over:* the Part IV / Part V routing, the row mapping and the
   2025 cutoff of rh2023 of 19.0.2.1.1 are not on 18.0 yet.
 
+[19.0.2.2.0] — 2026-11-29
+-------------------------
+
+Changed
+~~~~~~~
+
+- **The kind of filing reads as the form prints it**: *Druh hlásenia* with
+  *Riadne* / *Opravné* / *Dodatočné* (rh2023.xsd ``druhHlaseniaType``:
+  ``rh``, ``oh``, ``dh``), untranslated.
+- **The form version carries the official title**, *Hlásenie o vyúčtovaní
+  dane a o úhrne príjmov (vzor od 2023)*; it read *Annual tax reconciliation
+  statement 2023+*. Renamed by a post-migration on an installed database,
+  unless somebody edited the name.
+
 [19.0.2.1.1] — 2026-11-08
 -------------------------
 

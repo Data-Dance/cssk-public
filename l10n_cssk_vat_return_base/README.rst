@@ -53,8 +53,8 @@ Preparing a return
      - The month or the quarter, picked in one control: click it, move between years with the arrows and choose the month or quarter. A new return opens on the last closed period. *Dates* below shows the first and last day that follow from it.
    * - Version
      - The form vintage. It is selected for you from the period; the list offers only versions of the company's fiscal country valid in the period, see `Form versions <#versions>`__.
-   * - Statement Type
-     - Regular, corrective or supplementary — the choices come from the version, and the regular one is preselected.
+   * - Filing Type
+     - Regular, corrective or supplementary — the choices come from the version, and the regular one is preselected. The country module shows it under the name its form prints: *Druh priznania* on the Slovak return, *Typ daňového přiznání* on the Czech one.
 
 Once the return is exported or submitted the period can no longer be changed; reset the return to draft first. *Submission Reference*, the confirmation number the portal gives you, appears once the XML has been exported.
 
@@ -154,7 +154,7 @@ Corrections and supplementary returns
 
 On a submitted return, **Amended / corrective** creates a new draft linked to it (*Amends*), carrying over its manual overrides. On the new return:
 
-1. choose the right **Statement Type** — the copy starts with the original's;
+1. choose the right kind of return (**Filing Type**, *Druh priznania*, *Typ daňového přiznání*) — the copy starts with the original's;
 
 2. for a supplementary return, fill in the **Difference identification date** (it defaults to today). The field shows only for that kind of return: a corrective return states no such date;
 
@@ -194,7 +194,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_vat_return_base``
-- **Version:** 19.0.1.14.0
+- **Version:** 19.0.1.14.1
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``account``, ``mail``, ``l10n_cssk_core``, ``l10n_cssk_submission_base``

@@ -104,6 +104,24 @@ msgstr ""
 
 #. module: l10n_cssk_core
 #. odoo-python
+#: code:addons/l10n_cssk_core/models/cssk_statutory_period.py:0
+msgid "%(filing)s cannot be exported: a %(period)s period starting on %(start)s runs from %(first)s to %(last)s, not to %(end)s. Pick the period again."
+msgstr "%(filing)s nelze exportovat: při typu období „%(period)s“ trvá období začínající %(start)s od %(first)s do %(last)s, ne do %(end)s. Vyberte období znovu."
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/cssk_statutory_period.py:0
+msgid "%(filing)s cannot be exported: its period must start on the first day of a month, not on %(date)s."
+msgstr "%(filing)s nelze exportovat: období musí začínat prvním dnem měsíce, ne %(date)s."
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/cssk_statutory_period.py:0
+msgid "%(filing)s cannot be exported: the form version %(version)s is not valid for a %(period)s period from %(first)s to %(last)s in %(country)s. Pick the period again, and the version valid for it is selected."
+msgstr "%(filing)s nelze exportovat: verze tiskopisu %(version)s neplatí pro typ období „%(period)s“ od %(first)s do %(last)s v zemi %(country)s. Vyberte období znovu a vybere se verze, která pro ně platí."
+
+#. module: l10n_cssk_core
+#. odoo-python
 #: code:addons/l10n_cssk_core/models/account_move.py:0
 msgid "%s filings cover this period"
 msgstr "Toto období pokrývá %s podání"
@@ -1178,6 +1196,12 @@ msgstr "Kódy skupiny daňových zemí"
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_tax_authority__property_account_position_id
 msgid "Fiscal Position"
 msgstr "Fiskální pozice"
+
+#. module: l10n_cssk_core
+#. odoo-javascript
+#: code:addons/l10n_cssk_core/static/src/period_field/period_field.js:0
+msgid "Fixed period type (month or quarter)"
+msgstr "Pevný typ období (měsíc nebo čtvrtletí)"
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_filing_comparison__message_follower_ids
@@ -2388,6 +2412,11 @@ msgid "Statutory Reports"
 msgstr "Zákonné výkazy"
 
 #. module: l10n_cssk_core
+#: model:ir.model,name:l10n_cssk_core.model_cssk_statutory_period_mixin
+msgid "Statutory filing period (month or quarter)"
+msgstr "Období zákonného podání (měsíc nebo čtvrtletí)"
+
+#. module: l10n_cssk_core
 #: model:ir.model,name:l10n_cssk_core.model_cssk_statutory_submission_mixin
 msgid "Statutory filing submission / retention"
 msgstr "Podání / uchování zákonného výkazu"
@@ -2612,6 +2641,12 @@ msgstr "Podání, přepočítané"
 msgid ""
 "The fiscal position determines the taxes/accounts used for this contact."
 msgstr "Fiskální pozice určuje daně/účty použité pro tento kontakt."
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/cssk_statutory_period.py:0
+msgid "The form version %(version)s cannot be filed for a %(period)s period."
+msgstr "Verzi tiskopisu %(version)s nelze podat za %(period)s období."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_tax_authority__user_id

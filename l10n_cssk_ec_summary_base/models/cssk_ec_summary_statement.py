@@ -1,6 +1,6 @@
 from odoo import _, api, fields, models
 from odoo.tools.translate import LazyTranslate
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import UserError
 
 _lt = LazyTranslate(__name__)
 
@@ -19,7 +19,10 @@ class CSSKEcSummaryStatement(models.Model):
     # the doručenka, which only the second can produce.
     _inherit = ["mail.thread", "mail.activity.mixin",
                 "cssk.statutory.submission.mixin",
-                "cssk.submittable.mixin"]
+                "cssk.submittable.mixin",
+                # Filed for a month or a quarter: the period is picked as
+                # one, and the version and the kind of filing follow from it.
+                "cssk.statutory.period.mixin"]
     _order = "date_from desc, id desc"
 
     name = fields.Char(compute="_compute_name")
@@ -30,6 +33,9 @@ class CSSKEcSummaryStatement(models.Model):
     country_id = fields.Many2one(
         related="company_id.account_fiscal_country_id", store=True
     )
+    # Lets the country modules show the kind of filing under their own
+    # form's name, one country at a time.
+    country_code = fields.Char(related="country_id.code")
 
     version_id = fields.Many2one(
         "cssk.ec.summary.statement.version",
@@ -50,8 +56,12 @@ class CSSKEcSummaryStatement(models.Model):
     period_type = fields.Selection(
         [("month", "Monthly"), ("quarter", "Quarterly")], required=True
     )
+    # "Filing Type", neutral: the kind of filing is named differently on each
+    # form (Druh priznania, Druh kontrolného výkazu, Typ daňového přiznání,
+    # ...), and the country modules show it under that name.
     statement_type_id = fields.Many2one(
         "cssk.ec.summary.statement.type",
+        string="Filing Type",
         domain="[('version_id', '=', version_id)]",
         required=True,
     )
@@ -86,25 +96,6 @@ class CSSKEcSummaryStatement(models.Model):
         help="The originally-filed statement this amended / corrective statement amends.")
     amendment_ids = fields.One2many(
         "cssk.ec.summary.statement", "original_return_id", string="Amendments")
-
-    @api.constrains("period_type", "version_id")
-    def _check_period_type_allowed(self):
-        """The version's ``allow_monthly`` / ``allow_quarterly`` say which
-        periods its vzor can be filed for; a period it does not allow is
-        refused rather than exported."""
-        for rec in self:
-            version = rec.version_id
-            if not version or not rec.period_type:
-                continue
-            if ((rec.period_type == "month" and not version.allow_monthly)
-                    or (rec.period_type == "quarter"
-                        and not version.allow_quarterly)):
-                raise ValidationError(_(
-                    "The form version %(version)s cannot be filed for a "
-                    "%(period)s period.",
-                    version=version.display_name,
-                    period=dict(rec._fields["period_type"]._description_selection(
-                        rec.env))[rec.period_type].lower()))
 
     @api.depends("date_from", "date_to")
     def _compute_name(self):
@@ -333,6 +324,18 @@ class CSSKEcSummaryStatement(models.Model):
     # ------------------------------------------------------------------
     # kontrolné pravidlá (content checks the XSD cannot perform)
     # ------------------------------------------------------------------
+    @api.model
+    def _cssk_ec_code_labels(self, country_code):
+        """``{transaction code: what it means}`` for one country's form.
+
+        The code alone is a bare digit, and the same digit means different
+        things on the two forms (2 is a service in SK, trojstranný obchod in
+        CZ), so every screen that shows one shows this next to it. Country
+        modules return their own table; the labels are the form's statutory
+        wording and stay untranslated.
+        """
+        return {}
+
     def _kontroly_valid_codes(self):
         """Country modules return the set of allowed kód plnenia, or None."""
         return None
@@ -428,6 +431,9 @@ class CSSKEcSummaryStatementLine(models.Model):
     partner_country_code = fields.Char(size=2, required=True)
     partner_vat = fields.Char(required=True)
     transaction_code = fields.Char(required=True)
+    transaction_code_label = fields.Char(
+        string="Transaction type", compute="_compute_transaction_code_label",
+        help="What the transaction code means on this country's form.")
     total_amount = fields.Monetary(
         currency_field="company_currency_id",
         help="Effective reported value: the computed aggregate, or the "
@@ -454,6 +460,14 @@ class CSSKEcSummaryStatementLine(models.Model):
         currency_field="company_currency_id",
         help="Manual value applied when 'Override' is ticked.",
     )
+
+    @api.depends("transaction_code", "statement_id.country_id")
+    def _compute_transaction_code_label(self):
+        statements = self.env["cssk.ec.summary.statement"]
+        for line in self:
+            labels = statements._cssk_ec_code_labels(
+                line.statement_id.country_id.code or "")
+            line.transaction_code_label = labels.get(line.transaction_code or "")
 
     def _cssk_ec_override_key(self):
         """What identifies 'the same row' across recomputes."""

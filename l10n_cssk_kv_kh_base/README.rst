@@ -75,7 +75,7 @@ Preparing and filing a statement
 
 *Accounting → Reporting → Statutory Reports → VAT Control Statement*, then *New*.
 
-1. Fill in the **company**, the **period** (*Date From*, *Date To*) and whether it is a **monthly or quarterly** filing; then pick the **version** (only versions valid for the period are offered) and the **statement type**. A period the version does not allow (its *Allow Monthly* / *Allow Quarterly*) is refused.
+1. Check the **company**, pick the **Period Type** (monthly or quarterly) and the **Period**: one control in which you move between years with the arrows and choose the month or the quarter. A new statement opens on the last closed period, monthly or quarterly as the company's last VAT return (the statement is filed for the tax period of the return), or as its previous control statement where no VAT return is kept in Odoo. *Dates* below shows the first and last day that follow from it. The **version** valid for the period is selected for you, and the regular **statement type** with it. A period the version does not allow (its *Allow Monthly* / *Allow Quarterly*) is refused. Once the statement is exported the period can no longer be changed; reset it to draft first.
 
 2. Click **Compute**. The sections are filled from the posted documents of the period and the statement moves to *Preview*. Each section has its own tab. You can compute again as often as needed while the statement is in draft or preview; every compute rebuilds the sections from the books.
 
@@ -117,7 +117,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_kv_kh_base``
-- **Version:** 19.0.2.4.2
+- **Version:** 19.0.2.6.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``account``, ``mail``, ``l10n_cssk_core``, ``l10n_cssk_submission_base``

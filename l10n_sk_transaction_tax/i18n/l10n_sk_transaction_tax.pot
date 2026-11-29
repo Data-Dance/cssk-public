@@ -18,6 +18,18 @@ msgstr ""
 #. module: l10n_sk_transaction_tax
 #. odoo-python
 #: code:addons/l10n_sk_transaction_tax/models/dft.py:0
+msgid "%(notice)s cannot be exported: its period must be the first day of the reported month, not %(date)s."
+msgstr ""
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft.py:0
+msgid "%(notice)s cannot be exported: the OZNDFTv26 form applies from January 2026, and %(month)s is earlier."
+msgstr ""
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft.py:0
 msgid "A DFT adjustment cannot exceed its actual posted tax source."
 msgstr ""
 

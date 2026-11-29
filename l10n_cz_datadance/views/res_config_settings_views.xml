@@ -57,6 +57,18 @@
                          help="Načtení přijatých faktur z PDF a vytvoření návrhu dodavatelské faktury. Součást předplatného Data Dance.">
                     <field name="module_account_invoice_ai_extract" />
                 </setting>
+                <setting id="cz_dd_vehicle_expense" string="Vybraný osobní automobil"
+                         help="Limit odpočtu DPH 420 000 Kč a limit daňových odpisů 2 000 000 Kč u osobního automobilu kategorie M1.">
+                    <field name="module_l10n_cz_vehicle_expense" />
+                </setting>
+                <setting id="cz_dd_vehicle_logbook" string="Kniha jízd a cestovní příkazy"
+                         help="Kniha jízd vozidla a tuzemské i zahraniční cestovní příkazy se stravným, kapesným a náhradou za použití vozidla.">
+                    <field name="module_l10n_cz_vehicle_logbook" />
+                </setting>
+                <setting id="cz_dd_withholding" string="Vyúčtování srážkové daně (DPSVD2)"
+                         help="Roční vyúčtování daně vybírané srážkou podle zvláštní sazby, po měsících z účtu srážkové daně, s exportem pro EPO.">
+                    <field name="module_l10n_cz_withholding" />
+                </setting>
                 <!-- Roční podání. Nejsou součástí veřejného repozitáře; přepínač
                      zůstává neaktivní, dokud modul není v addons path. -->
                 <setting id="cz_dd_fs" string="Účetní závěrka (Rozvaha, VZZ)"

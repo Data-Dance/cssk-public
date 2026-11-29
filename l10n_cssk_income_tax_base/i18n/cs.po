@@ -306,6 +306,12 @@ msgid "Filed XML"
 msgstr "Podané XML"
 
 #. module: l10n_cssk_income_tax_base
+#: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__statement_type_id
+#: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_version__statement_type_ids
+msgid "Filing Type"
+msgstr "Druh podání"
+
+#. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__country_id
 msgid "Fiscal Country"
 msgstr "Fiskální země"
@@ -766,12 +772,6 @@ msgstr "Stabilní kód řádku, např. 'r100'."
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__state
 msgid "State"
 msgstr "Stav"
-
-#. module: l10n_cssk_income_tax_base
-#: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__statement_type_id
-#: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_version__statement_type_ids
-msgid "Statement Type"
-msgstr "Typ výkazu"
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,help:l10n_cssk_income_tax_base.field_cssk_income_tax_return__activity_state

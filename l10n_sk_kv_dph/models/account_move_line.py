@@ -398,6 +398,18 @@ class AccountMoveLine(models.Model):
         taxes = self._cssk_taxes_for_amounts()
         if not taxes:
             return 0.0, 0.0
+        # Read from the document where it posted the tax: ``charged`` is then
+        # this line's share of the posted VAT (what D files) and ``deductible``
+        # the part of it on the tax lines the closing settles. Summed over a
+        # document they are its posted tax lines exactly, so O equals the
+        # ledger — and row 21 of the DP DPH — to the cent, including which
+        # half of a 50 % deduction took the odd cent. Signed like D here (a
+        # discount line is negative), so the legs of a mixed-sign document sum
+        # instead of piling up.
+        ratio = self._cssk_posted_deductible_ratio()
+        if ratio is not None:
+            charged = self._cssk_base_and_tax_amounts()[1]
+            return charged * ratio, charged
         document = self.move_id._cssk_vat_document()
         res = taxes.compute_all(
             self.balance,

@@ -7,7 +7,7 @@
             <list string="EDI Messages"
                 decoration-danger="state == 'error' or blocking_level == 'error'"
                 decoration-warning="blocking_level == 'warning' or is_test_mode"
-                decoration-muted="state == 'done'">
+                decoration-muted="state in ('done', 'cancelled')">
                 <field name="message_date"/>
                 <field name="create_date" optional="hide"/>
                 <field name="provider"/>
@@ -35,6 +35,10 @@
                         groups="edi_base.group_edi_manager"/>
                     <button name="action_send" string="Send" type="object"
                         invisible="direction != 'out' or state not in ('draft', 'ready', 'queued', 'error')"
+                        groups="edi_base.group_edi_manager"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                        invisible="direction != 'out' or state not in ('draft', 'ready', 'queued', 'error')"
+                        confirm="This message will not be sent, and cannot be sent later. Cancel it?"
                         groups="edi_base.group_edi_manager"/>
                     <field name="state" widget="statusbar"
                         statusbar_visible="draft,ready,queued,sent,done"/>
@@ -115,7 +119,9 @@
                 <separator/>
                 <filter string="Errors" name="errors" domain="[('state', '=', 'error')]"/>
                 <filter string="Pending" name="pending" domain="[('state', 'in', ('draft', 'ready', 'received'))]"/>
+                <filter string="Waiting to Send" name="waiting_to_send" domain="[('direction', '=', 'out'), ('state', 'in', ('draft', 'ready', 'queued'))]"/>
                 <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
                 <group>
                     <filter string="Provider" name="by_provider" context="{'group_by': 'provider'}"/>
                     <filter string="Message Type" name="by_type" context="{'group_by': 'message_type'}"/>

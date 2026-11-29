@@ -115,11 +115,6 @@ msgid "Correction Reference"
 msgstr "Reference opravy"
 
 #. module: l10n_sk_hr_payroll_vpp
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_vpp.field_l10n_sk_vpp__correction_type
-msgid "Correction Type"
-msgstr "Typ opravy"
-
-#. module: l10n_sk_hr_payroll_vpp
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_vpp.field_l10n_sk_vpp__country_id
 msgid "Country"
 msgstr "Země"
@@ -448,6 +443,11 @@ msgid ""
 msgstr ""
 "Reference úřadu na opravované podání, pokud ji přijímající systém potřebuje "
 "ke spárování obou."
+
+#. module: l10n_sk_hr_payroll_vpp
+#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_vpp.field_l10n_sk_vpp__correction_type
+msgid "Typ výkazu"
+msgstr "Typ výkazu"
 
 #. module: l10n_sk_hr_payroll_vpp
 #: model:ir.model.fields,help:l10n_sk_hr_payroll_vpp.field_l10n_sk_vpp__activity_exception_decoration

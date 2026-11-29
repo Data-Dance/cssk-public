@@ -1,7 +1,7 @@
 ---
 title: Kontrolný výkaz DPH (KV DPH)
 summary: Slovenský kontrolný výkaz DPH — oddiely A.1 až D.2 vypočítané z účtovníctva, skontrolované podľa požiadaviek tlačiva a exportované ako XML Finančnej správy vo vzore platnom pre dané obdobie.
-verified: 19.0.2.12.0
+verified: 19.0.2.13.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -159,7 +159,10 @@ zdaniteľného plnenia*, je to *Dátum dodania*, ak je vyplnený, lebo dátum
 zdaniteľného plnenia vtedy určuje obdobie. Odpočítaná daň v
 B.1, B.2, C.2 a B.3 je tá časť dane, ktorú jej rozúčtovanie posiela na účet
 DPH: daň pri vozidle s odpočtom 50 % vykáže polovicu. Koeficient podľa § 50
-sa zohľadní rovnako, ale len ak je nastavený v rozúčtovaní dane.
+sa zohľadní rovnako, ale len ak je nastavený v rozúčtovaní dane. Daň aj
+odpočítaná daň riadku sú sumy zaúčtované na daňových riadkoch dokladu, na cent
+presne — aj keď bola DPH faktúry ručne opravená na sumu vytlačenú
+dodávateľom —, takže výkaz súhlasí s daňovým priznaním za to isté obdobie.
 
 Ťarchopis sa považuje za opravu, ak je vystavený tlačidlom **Debit Note**
 (modul `account_debit_note`), ktoré ho prepojí s opravovanou faktúrou.

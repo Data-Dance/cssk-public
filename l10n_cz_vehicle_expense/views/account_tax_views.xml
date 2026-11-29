@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tax_form_l10n_cz_par72" model="ir.ui.view">
+        <field name="name">account.tax.form.l10n_cz_par72</field>
+        <field name="model">account.tax</field>
+        <field name="inherit_id" ref="account.view_tax_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tax_scope']" position="after">
+                <field name="l10n_cz_par72"
+                       invisible="country_code != 'CZ' or type_tax_use != 'purchase'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

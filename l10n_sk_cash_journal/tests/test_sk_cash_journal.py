@@ -441,6 +441,17 @@ class TestSkCashJournal(AccountTestInvoicingCommon):
         from openpyxl import load_workbook
 
         self._pay(self._invoice(amount=1000.0))
+        # With Enterprise accounting a payment posts an entry only where
+        # its method has an outstanding account; Community posts one
+        # anyway. Give the till what the bank journal has.
+        outgoing = self.cash_journal.outbound_payment_method_line_ids
+        if not outgoing.payment_account_id:
+            outgoing.payment_account_id = (
+                self.bank_journal.outbound_payment_method_line_ids
+                .payment_account_id[:1]
+                or self.env["account.chart.template"].with_company(
+                    self.company).ref(
+                    "account_journal_payment_credit_account_id"))
         self._pay(self._invoice(move_type="in_invoice", amount=200.0,
                                 account=self.expense_account),
                   journal=self.cash_journal)

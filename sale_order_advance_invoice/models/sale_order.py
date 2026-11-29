@@ -298,16 +298,88 @@ class SaleOrder(models.Model):
             empty_sections.with_context(sale_no_log_for_new_lines=True).unlink()
 
     def _get_fallback_provider(self):
+        """Provider for a transaction recorded after the fact: a payment
+        registered by hand or matched from a bank statement, which is a
+        bank transfer as often as not.
+
+        Wire transfer goes first (``payment_custom``, duck-typed since it
+        is not a dependency). A provider with code ``none`` is not an
+        offline provider: Odoo keeps one such placeholder for every
+        provider module that is not installed (SEPA Direct Debit, Stripe,
+        ...), and picking the first of them labelled bank transfers
+        "SEPA Direct Debit". They are the last resort, enabled ones first.
+        """
         self.ensure_one()
-        provider = self.env["payment.provider"].search([
-            ("code", "=", "none"),
-            ("company_id", "=", self.company_id.id),
-        ], limit=1)
+        Provider = self.env["payment.provider"]
+        company = [("company_id", "=", self.company_id.id)]
+
+        def best(providers):
+            return providers.sorted(
+                lambda p: (p.state != "enabled", p.state != "test", p.sequence, p.id)
+            )[:1]
+
+        if "custom_mode" in Provider._fields:
+            provider = best(Provider.search(company + [
+                ("code", "=", "custom"),
+                ("custom_mode", "=", "wire_transfer"),
+            ]))
+            if provider:
+                return provider
+        provider = best(Provider.search(company + [("code", "=", "none")]))
         if provider:
             return provider
-        return self.env["payment.provider"].search([
-            ("company_id", "=", self.company_id.id),
-        ], limit=1)
+        return best(Provider.search(company))
+
+    def _get_pending_transfer_transaction(self, payment):
+        """The customer's own transfer that ``payment`` settles: an offline
+        (custom provider, e.g. wire transfer) transaction of this order,
+        still draft or pending, not yet tied to a payment, for the same
+        currency and amount. A customer who chose *Wire Transfer* on the
+        portal leaves exactly that behind."""
+        self.ensure_one()
+        if payment.payment_type != "inbound":
+            return self.env["payment.transaction"]
+        return self._open_transfer_transactions().filtered(
+            lambda tx: tx.currency_id == payment.currency_id
+            and not tx.currency_id.compare_amounts(tx.amount, abs(payment.amount))
+        ).sorted("id")[-1:]
+
+    def _open_transfer_transactions(self):
+        """This order's own wire transfers still waiting for money: draft or
+        pending, not tied to a payment, and not shared with another order
+        (a transfer for several orders is not this order's to settle).
+        Cash on Delivery is a custom provider too, but not a transfer."""
+        self.ensure_one()
+        return self.transaction_ids.filtered(
+            lambda tx: tx.state in ("draft", "pending")
+            and tx.provider_code == "custom"
+            and getattr(tx.provider_id, "custom_mode", "wire_transfer") == "wire_transfer"
+            and not tx.payment_id
+            and tx.sale_order_ids == self
+        )
+
+    def _cancel_settled_transfer_transactions(self):
+        """Once the order is fully paid, the offline transactions still
+        waiting for money will never get it: cancel them, or they stay
+        "pending" on the order and in the portal for good.
+
+        Summed from the transactions rather than read from ``amount_paid``,
+        which depends on ``transaction_ids`` only and so is not recomputed
+        when a transaction changes state in the same transaction. Only the
+        order's own transactions count: one shared with other orders pays
+        them too, so its full amount is not this order's."""
+        for order in self:
+            paid = sum(
+                tx.amount for tx in order.transaction_ids
+                if tx.state in ("authorized", "done") and tx.sale_order_ids == order
+            )
+            if order.currency_id.compare_amounts(paid, order.amount_total) < 0:
+                continue
+            leftovers = order._open_transfer_transactions()
+            if leftovers:
+                leftovers.sudo()._set_canceled(
+                    state_message=_("The order was paid by another payment.")
+                )
 
     def _get_payment_method_for_provider(self, provider):
         payment_method = provider.with_context(active_test=False).payment_method_ids[:1]
@@ -374,7 +446,32 @@ class SaleOrder(models.Model):
                     tx_values["invoice_ids"] = [Command.set(invoices.ids)]
             tx.sudo().write(tx_values)
             return tx
-        return self._create_transaction_from_payment(payment)
+        tx = self._get_pending_transfer_transaction(payment)
+        if tx:
+            # done and already post-processed, as a transaction created
+            # from the payment is: post-processing would create a second
+            # payment for a done transaction without one
+            tx_values = {
+                "payment_id": payment.id,
+                "state": "done",
+                "is_post_processed": True,
+                "last_state_change": fields.Datetime.now(),
+            }
+            if "invoice_ids" in tx._fields:
+                invoices = self.invoice_ids.filtered(
+                    lambda inv: inv.move_type == "out_invoice" and inv.state != "cancel"
+                )
+                if invoices:
+                    tx_values["invoice_ids"] = [Command.set(invoices.ids)]
+            tx.sudo().write(tx_values)
+            # the order's transaction_ids did not change, so nothing that
+            # depends on them (amount_paid, the advance statuses) would be
+            # recomputed: say they did
+            self.modified(["transaction_ids"])
+        else:
+            tx = self._create_transaction_from_payment(payment)
+        self._cancel_settled_transfer_transactions()
+        return tx
 
     def _move_advance_payment_to_clearing(self, payment):
         """Carry a payment booked to the customer's receivable over to the
@@ -529,19 +626,38 @@ class SaleOrder(models.Model):
         "transaction_ids.state",
         "transaction_ids.amount",
         "transaction_ids.last_state_change",
+        "transaction_ids.payment_id.date",
     )
     def _compute_advance_invoice_paid_date(self):
+        """The day the money was received: the date of the transaction's
+        payment, and only without one the day the transaction turned done.
+
+        That moment is when someone registered or matched the payment, not
+        when it reached the bank: a transfer that arrived on the 26th and
+        was matched on the 28th must not date the tax document, and with it
+        the VAT liability (§ 19 ods. 4 ZDPH), the 28th."""
+
+        def received(order, tx):
+            if tx.payment_id.date:
+                return tx.payment_id.date
+            # a UTC timestamp: take the day where the user is, not in UTC
+            return tx.last_state_change and fields.Date.context_today(
+                order, tx.last_state_change
+            )
+
         for order in self:
             if not order.is_advance_invoice:
                 order.advance_invoice_paid_date = False
                 continue
-            done = order.transaction_ids.filtered(lambda t: t.state == "done").sorted(
-                "last_state_change", reverse=True
-            )
+            done = order.transaction_ids.filtered(lambda t: t.state == "done")
+            # money in: a refund does not move the day the payment arrived
+            dates = [
+                d for d in (received(order, tx) for tx in done if tx.amount > 0) if d
+            ]
             done_amount = sum(done.mapped("amount"))
             order.advance_invoice_paid_date = (
-                done[0].last_state_change.date()
-                if done and done[0].last_state_change and not order.currency_id.is_zero(done_amount)
+                max(dates)
+                if dates and not order.currency_id.is_zero(done_amount)
                 else False
             )
             parent = order.advance_invoice_parent_order_id
@@ -1167,8 +1283,16 @@ class SaleOrder(models.Model):
                     'date_maturity': False,
                 })
 
-        paid_date = format_date(self.env, self.advance_invoice_paid_date) if self.advance_invoice_paid_date else ""
-        description = _(
+        # Stored on the line and printed for the customer, so it is written in
+        # the customer's language (and date format), not the clicking user's.
+        customer_env = self.with_context(
+            lang=invoice.partner_id.lang or self.env.lang
+        ).env
+        paid_date = (
+            format_date(customer_env, self.advance_invoice_paid_date)
+            if self.advance_invoice_paid_date else ""
+        )
+        description = customer_env._(
             "Payment received for Advance Invoice %(name)s on %(paid_date)s",
             name=self.name,
             paid_date=paid_date,

@@ -11,7 +11,9 @@ Only these codes are accepted; any other value is portal-rejected.
 """
 import re
 
-from odoo import _, fields, models
+from dateutil.relativedelta import relativedelta
+
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 from odoo.addons.l10n_cssk_core.tools import split_street, statutory_whole
@@ -67,6 +69,84 @@ class CSSKEcSummaryStatement(models.Model):
         if self.country_id.code == "SK":
             return self._sv_whole(value)
         return super()._cssk_ec_whole(value)
+
+    @api.model
+    def _cssk_ec_code_labels(self, country_code):
+        if country_code == "SK":
+            # 0 is our internal mark for goods; the tlačivo leaves the kód
+            # EMPTY for them (see the template), so the label says so.
+            return {
+                "0": "dodanie tovaru (§ 43) — v tlačive bez kódu",
+                "1": "trojstranný obchod — prostredná osoba (§ 45)",
+                "2": "dodanie služby (§ 9 ods. 1)",
+            }
+        return super()._cssk_ec_code_labels(country_code)
+
+    #: § 80 ods. 2: the quarterly výkaz is allowed while the goods of ods. 1
+    #: písm. a) to c) stay at or under this, in eur, in the quarter and in
+    #: each of the four before it.
+    SV_QUARTERLY_GOODS_LIMIT = 50000.0
+
+    def _sv_goods_value(self, date_from, date_to):
+        """The value of the goods (kód plnenia 0 and 1) the books hold for a
+        period, on the same basis as the výkaz itself."""
+        self.ensure_one()
+        lines = self.env["account.move.line"].search([
+            ("parent_state", "=", "posted"),
+            ("company_id", "=", self.company_id.id),
+            ("move_id", "in", self._cssk_period_move_ids(
+                self.company_id, date_from, date_to)),
+            ("tax_ids.cssk_ec_summary_code", "!=", False),
+        ])
+        # Net of credit notes, as the výkaz itself reports the period.
+        value = sum(line._cssk_ec_amount() for line in lines
+                    if line._cssk_ec_transaction_code() in SK_SV_GOODS_CODES)
+        eur = self.env.ref("base.EUR")
+        currency = self.company_id.currency_id
+        if currency and currency != eur:
+            value = currency._convert(value, eur, self.company_id, date_to)
+        return value
+
+    def _sv_quarterly_goods_over_limit(self):
+        """``[(first day, last day, value)]`` of the quarters — this one and
+        the four before it — whose goods exceed the § 80 ods. 2 limit."""
+        self.ensure_one()
+        over = []
+        start = self._cssk_period_dates("quarter", self.date_from)[0]
+        for back in range(5):
+            first, last = self._cssk_period_dates(
+                "quarter", start - relativedelta(months=3 * back))
+            value = self._sv_goods_value(first, last)
+            if value > self.SV_QUARTERLY_GOODS_LIMIT:
+                over.append((first, last, value))
+        return over
+
+    def check_kontroly(self):
+        """A WARNING, not an error, for a quarterly výkaz of a payer whose
+        goods exceeded 50 000 eur in the quarter or one of the four before
+        it (§ 80 ods. 2): the books here may begin after those quarters, or
+        miss supplies made outside them, so they cannot prove the right to
+        file quarterly either way. The accountant decides."""
+        out = super().check_kontroly()
+        if (self.country_id.code == "SK" and self.period_type == "quarter"
+                and self.date_from):
+            for first, last, value in self._sv_quarterly_goods_over_limit():
+                out.append({
+                    "code": "SV_QUARTER_50K", "severity": "warning",
+                    "desc": _("A quarterly súhrnný výkaz is allowed only while "
+                              "goods stay at or under 50 000 eur in the "
+                              "quarter and in each of the four before it "
+                              "(§ 80 ods. 2)"),
+                    "detail": _(
+                        "the books show goods of %(value).2f eur from "
+                        "%(first)s to %(last)s. If so, the výkaz is due for "
+                        "each month of the quarter in which the limit was "
+                        "exceeded. Computed only from the documents kept in "
+                        "Odoo: supplies before the first period recorded "
+                        "here, or booked elsewhere, are not counted.",
+                        value=value, first=first, last=last),
+                })
+        return out
 
     def _kontroly_valid_codes(self):
         if self.country_id.code == "SK":

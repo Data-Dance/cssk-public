@@ -8,6 +8,53 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.9.0] — 2026-11-29
+-------------------------
+
+Changed
+~~~~~~~
+
+- **The period is picked as a month or a quarter, first on the form**, as on
+  the VAT return. The form asked for two free dates and the period type in its
+  second column, while *Version* and *Statement Type* above them offered
+  nothing until both dates were typed. It now reads company, period type,
+  period, version, statement type; *Period* is one control (widget
+  ``cssk_period``) showing "October 2026" or "Q4 2026", and the two dates are
+  shown beneath it and follow from it. A new statement opens on the last
+  closed period, monthly or quarterly as the company's previous statement was
+  — monthly when there is none, the rule of § 80 ods. 1 ZDPH (SK) and § 102
+  odst. 5 ZDPH (CZ).
+- **The version and the statement type follow from the period**: the version
+  valid for the period and allowed for its period type, and its regular
+  statement type; moving to a period under another vintage keeps the kind of
+  statement. ``create()`` does the same for a caller that gives only the
+  company and the period (``cssk.statutory.period.mixin``, ``l10n_cssk_core``
+  19.0.1.24.0).
+- All lines are on one screen; the list was paged by 40.
+- *Submission Reference* is hidden until the XML is exported, and the period
+  is read-only once it is.
+- The XML export refuses a period that is not a whole month or quarter, or a
+  version not valid for it (``l10n_cssk_core`` 19.0.1.24.0).
+- The kind of statement is labelled *Filing Type*, the country modules show
+  it under their form's own name (``country_code`` added for that).
+  The translated labels a database already holds would survive the upgrade
+  (reflection rewrites only the English one, and the catalogues load without
+  overwriting), so a post-migration drops the old *Typ výkazu* where a field still
+  carries exactly that; the catalogues then fill the new ones in.
+
+[19.0.1.8.0] — 2026-11-29
+-------------------------
+
+Added
+~~~~~
+
+- **The transaction code says what it means.** Each line of the statement shows
+  a *Transaction type* next to the bare code, from a per-country table
+  (``_cssk_ec_code_labels``) — the same digit means different things on the
+  two forms. The statutory footprint of an invoice now describes its EC sales
+  list row as that meaning plus the row's country and VAT number, instead of
+  repeating the report's name.
+
 [19.0.1.7.2] — 2026-11-05
 -------------------------
 

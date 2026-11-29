@@ -88,6 +88,13 @@ class TestCzPar74b(AccountTestInvoicingCommon):
         self.assertEqual(deadline(date(2027, 8, 31)), date(2028, 2, 29))
         self.assertFalse(deadline(False))
 
+    def test_a_bill_due_at_a_month_end_is_found_on_its_last_day(self):
+        """Due 31. 8. 2025, six months out on 28. 2. 2026: six months back
+        from that day is the 28th of August, before the due date."""
+        bill = self._bill(bill_date="2025-08-01", due="2025-08-31")
+        self.assertFalse(self._wizard(on="2026-02-27").bill_ids)
+        self.assertEqual(self._wizard(on="2026-02-28").bill_ids, bill)
+
     def test_which_bills_are_offered(self):
         overdue = self._bill()
         not_yet = self._bill(bill_date="2025-03-01", due="2025-03-15",
@@ -291,8 +298,9 @@ class TestCzPar74b(AccountTestInvoicingCommon):
         self.assertAlmostEqual(correction.amount_tax, deducted / 2, 2)
         self.assertEqual(correction.currency_id, self.company.currency_id)
 
-    def test_a_bill_in_instalments_is_shown_not_corrected(self):
-        """Each instalment has its own six months."""
+    def _instalment_bill(self):
+        """1 210 Kč in two halves, due 24. 1. 2025 and 11. 3. 2025: the six
+        months run out on 31. 7. and on 30. 9. 2025."""
         term = self.env["account.payment.term"].create({
             "name": "2 splátky", "line_ids": [
                 Command.create({"value": "percent", "value_amount": 50,
@@ -309,11 +317,104 @@ class TestCzPar74b(AccountTestInvoicingCommon):
                 "tax_ids": [Command.set(self.purchase21.ids)]})],
         })
         bill.action_post()
-        wizard = self._wizard(on="2025-12-31")
-        self.assertFalse(wizard.bill_ids)
+        return bill
+
+    def test_each_instalment_has_its_own_six_months(self):
+        bill = self._instalment_bill()
+        self.assertEqual(
+            [maturity for maturity, _l in bill._l10n_cz_par74b_debts()],
+            [date(2025, 1, 24), date(2025, 3, 11)])
+        self.assertEqual(bill.l10n_cz_par74b_deadline, date(2025, 7, 31))
+        self.assertFalse(self._wizard(on="2025-07-30").bill_ids)
+        wizard = self._wizard(on="2025-08-15")
+        self.assertEqual(wizard.bill_ids, bill)
         self.assertEqual(wizard.instalment_bill_ids, bill)
-        with self.assertRaisesRegex(UserError, "No bill meets"):
-            wizard.action_generate()
+        first = self._correct(on="2025-08-15")
+        self.assertEqual(len(first), 1, "only the first instalment is late")
+        self.assertEqual(first.l10n_cz_par74b_maturity, date(2025, 1, 24))
+        self.assertEqual(first.date, date(2025, 7, 31))
+        self.assertEqual(first.amount_total, 0.0)
+        self.assertEqual(first.amount_tax, 105.0, "half of the 210 deducted")
+        self.assertFalse(self._wizard(on="2025-08-15").bill_ids,
+                         "a draft counts")
+        first.action_post()
+        self.assertEqual(bill.l10n_cz_par74b_deadline, date(2025, 9, 30))
+        self.assertFalse(self._wizard(on="2025-09-29").bill_ids)
+        second = self._correct(on="2025-10-15")
+        self.assertEqual(second.l10n_cz_par74b_maturity, date(2025, 3, 11))
+        self.assertEqual(second.date, date(2025, 9, 30))
+        self.assertEqual(second.amount_tax, 105.0)
+        second.action_post()
+        self.assertFalse(self._wizard(on="2026-12-31").bill_ids)
+        self.assertEqual(bill._l10n_cz_par74b_posted_vat(reclaim=False),
+                         210.0, "never more than was deducted (odst. 6)")
+
+    def test_two_instalments_late_at_once_get_a_document_each(self):
+        bill = self._instalment_bill()
+        both = self._correct(on="2025-12-31")
+        self.assertEqual(len(both), 2)
+        self.assertEqual(
+            sorted(both.mapped("date")), [date(2025, 7, 31),
+                                          date(2025, 9, 30)])
+        self.assertEqual(sum(both.mapped("amount_tax")), 210.0)
+        self.assertEqual(set(both.mapped("ref")), {"SPL-1"})
+        self.assertEqual(bill.l10n_cz_par74b_state, "draft")
+
+    def test_a_paid_instalment_is_not_corrected(self):
+        """A payment settles the oldest instalment first; what it leaves
+        of the next one is what the next correction is measured from."""
+        bill = self._instalment_bill()
+        self._pay(bill, 605.0, "2025-02-01")      # the first instalment
+        self.assertFalse(self._wizard(on="2025-08-15").bill_ids)
+        self._pay(bill, 302.5, "2025-04-01")      # half of the second
+        correction = self._correct(on="2025-10-15")
+        self.assertEqual(len(correction), 1)
+        self.assertEqual(correction.l10n_cz_par74b_maturity,
+                         date(2025, 3, 11))
+        self.assertEqual(correction.amount_tax, 52.5)
+
+    def test_an_instalment_gives_back_what_was_paid_on_it(self):
+        """§ 74b odst. 4. The second instalment, unpaid but not late yet,
+        does not hold back the deduction of the first."""
+        bill = self._instalment_bill()
+        self._correct(on="2025-08-15").action_post()        # 105 corrected
+        with self.assertRaisesRegex(UserError, "nothing to give back"):
+            bill.action_l10n_cz_par74b_reclaim()
+        self._pay(bill, 605.0, "2025-08-20")      # the first instalment
+        reclaim = self.env["account.move"].browse(
+            bill.action_l10n_cz_par74b_reclaim()["res_id"])
+        self.assertEqual(reclaim.amount_tax, 105.0)
+        reclaim.action_post()
+        with self.assertRaisesRegex(UserError, "nothing to give back"):
+            bill.action_l10n_cz_par74b_reclaim()
+        # the second instalment still gets its own correction
+        second = self._correct(on="2025-10-15")
+        self.assertEqual(second.amount_tax, 105.0)
+        second.action_post()
+        self._pay(bill, 302.5, "2025-11-05")
+        again = self.env["account.move"].browse(
+            bill.action_l10n_cz_par74b_reclaim()["res_id"])
+        self.assertEqual(again.amount_tax, 52.5)
+
+    def test_changed_due_dates_stop_the_automatic_correction(self):
+        """A correction that names an instalment the bill no longer has
+        cannot be matched to a debt; nothing more is corrected by itself."""
+        bill = self._instalment_bill()
+        self._correct(on="2025-08-15").action_post()
+        bill._l10n_cz_par74b_payable_lines().filtered(
+            lambda l: l.date_maturity == date(2025, 1, 24)
+        ).date_maturity = date(2025, 2, 5)
+        self.assertFalse(bill._l10n_cz_par74b_open_debts())
+        self.assertFalse(self._wizard(on="2026-06-30").bill_ids)
+
+    def test_a_quarterly_payer_and_an_instalment(self):
+        """The first instalment's six months end on 31. 7.; a quarterly
+        payer has until 30. 9. to pay it."""
+        bill = self._instalment_bill()
+        self._pay(bill, 605.0, "2025-09-20")
+        wizard = self._wizard(on="2025-10-15", period_type="quarter")
+        self.assertEqual(wizard._due_debts(bill),
+                         [(date(2025, 3, 11), date(2025, 9, 30), 0.5)])
 
     def test_a_closed_period_is_refused_not_moved(self):
         """Odoo would move the document past the lock and put the
@@ -329,6 +430,186 @@ class TestCzPar74b(AccountTestInvoicingCommon):
         self._bill()
         self.company.account_fiscal_country_id = self.env.ref("base.sk")
         self.assertFalse(self._wizard().bill_ids)
+
+
+@tagged("post_install", "-at_install")
+class TestCzPar74bCreditor(TestCzPar74b):
+    """§ 74b odst. 1 a 2: after the creditor's correction (§ 46)."""
+
+    def _creditor(self, bill, tax, direction="decrease", on="2026-03-10",
+                  document="OPR-2026-7", **vals):
+        return self.env["l10n.cz.par74b.creditor.wizard"].create(dict({
+            "bill_id": bill.id, "direction": direction, "date": on,
+            "tax_amount": tax, "creditor_document": document,
+            "correction_account_id": self.cost.id}, **vals))
+
+    def _made(self, wizard):
+        return self.env["account.move"].browse(
+            wizard.action_generate()["res_id"])
+
+    def test_the_wizard_shows_where_the_deduction_stands(self):
+        bill = self._bill()
+        wizard = self._creditor(bill, 210.0)
+        self.assertEqual(wizard.deducted, 210.0)
+        self.assertEqual(wizard.net_corrected, 0.0)
+        self.assertEqual(wizard.limit, 210.0)
+        self.assertFalse(wizard.before_2025)
+        self.assertEqual(wizard.correction_account_id, self.cost)
+        self.assertTrue(self._creditor(
+            self._bill(bill_date="2024-12-10", due="2024-12-24",
+                       ref="FV-2024-9"), 1.0).before_2025)
+
+    def test_odst_1_reduces_the_deduction_under_the_creditors_number(self):
+        bill = self._bill()
+        move = self._made(self._creditor(bill, 210.0))
+        self.assertEqual(move.move_type, "in_refund")
+        self.assertEqual(move.state, "draft")
+        self.assertEqual(move.ref, "OPR-2026-7")
+        self.assertEqual(move.date, date(2026, 3, 10))
+        self.assertEqual(move.l10n_cz_bad_debt, "P")
+        self.assertTrue(move.l10n_cz_par74b_creditor)
+        self.assertFalse(move.l10n_cz_par74b_is_reclaim)
+        self.assertEqual(move.amount_total, 0.0)
+        self.assertEqual(move.amount_tax, 210.0)
+        move.action_post()
+        self.assertEqual(bill.l10n_cz_par74b_state, "corrected")
+        rows = self._return("2026-03-01", "2026-03-31")
+        self.assertEqual(rows["odp_tuz23_nar"], -210.0, "ř. 40")
+        self.assertEqual(rows["opr_dluz"], 210.0, "ř. 34")
+
+    def test_without_a_document_the_bills_number_is_used(self):
+        bill = self._bill()
+        move = self._made(self._creditor(bill, 100.0, document=False))
+        self.assertEqual(move.ref, "FV-2025-001")
+        self.assertEqual(move.amount_tax, 100.0)
+
+    def test_odst_6_never_more_than_was_deducted(self):
+        bill = self._bill()
+        with self.assertRaisesRegex(UserError, "odst. 6"):
+            self._creditor(bill, 210.01).action_generate()
+        self._made(self._creditor(bill, 150.0))         # a draft counts
+        with self.assertRaisesRegex(UserError, "odst. 6"):
+            self._creditor(bill, 60.01).action_generate()
+        self._made(self._creditor(bill, 60.0))
+
+    def test_what_odst_3_took_is_not_taken_again(self):
+        """The usual order from 2025 on: the six months run out long before
+        the receivable is unrecoverable, so the creditor's correction finds
+        the deduction already reduced."""
+        bill = self._bill()
+        self._correct().action_post()                   # 210 by odst. 3
+        wizard = self._creditor(bill, 210.0)
+        self.assertEqual(wizard.limit, 0.0)
+        with self.assertRaisesRegex(UserError, "changes nothing"):
+            wizard.action_generate()
+
+    def test_odst_3_takes_only_what_is_left_after_the_creditor(self):
+        """The other order: the creditor corrected half of the tax first."""
+        bill = self._bill()
+        self._made(self._creditor(bill, 105.0, on="2025-06-10")).action_post()
+        correction = self._correct()
+        self.assertEqual(correction.amount_tax, 105.0)
+        self.assertFalse(correction.l10n_cz_par74b_creditor)
+        correction.action_post()
+        self.assertFalse(self._wizard(on="2026-12-31").bill_ids)
+        self.assertEqual(bill._l10n_cz_par74b_net_corrected(), 210.0)
+
+    def test_odst_3_finds_nothing_after_a_full_creditor_correction(self):
+        bill = self._bill()
+        self._made(self._creditor(bill, 210.0, on="2025-06-10")).action_post()
+        self.assertFalse(self._wizard().bill_ids)
+        self.assertTrue(bill)
+
+    def test_odst_2_raises_what_odst_1_took(self):
+        bill = self._bill()
+        with self.assertRaisesRegex(UserError, "odst. 2"):
+            self._creditor(bill, 50.0, direction="increase").action_generate()
+        self._made(self._creditor(bill, 210.0)).action_post()
+        wizard = self._creditor(bill, 80.0, direction="increase",
+                                on="2026-09-05", document="OPR-2026-31")
+        self.assertEqual(wizard.limit, 210.0)
+        move = self._made(wizard)
+        self.assertEqual(move.move_type, "in_invoice")
+        self.assertTrue(move.l10n_cz_par74b_is_reclaim)
+        self.assertTrue(move.l10n_cz_par74b_creditor)
+        self.assertEqual(move.ref, "OPR-2026-31")
+        self.assertEqual(move.amount_total, 0.0)
+        self.assertEqual(move.amount_tax, 80.0)
+        with self.assertRaisesRegex(UserError, "odst. 2"):
+            self._creditor(bill, 130.01,
+                           direction="increase").action_generate()
+        move.action_post()
+        self.assertEqual(bill.l10n_cz_par74b_state, "reclaimed")
+        self.assertEqual(bill._l10n_cz_par74b_net_corrected(), 130.0)
+
+    def test_odst_2_does_not_give_back_what_odst_3_took(self):
+        """That comes back with the payment, by odst. 4."""
+        bill = self._bill()
+        self._correct().action_post()
+        with self.assertRaisesRegex(UserError, "odst. 4"):
+            self._creditor(bill, 50.0, direction="increase").action_generate()
+
+    def test_odst_4_does_not_give_back_what_odst_1_took(self):
+        bill = self._bill()
+        self._made(self._creditor(bill, 210.0)).action_post()
+        self._pay(bill, 1210.0, "2026-04-01")
+        with self.assertRaisesRegex(UserError, "no posted correction"):
+            bill.action_l10n_cz_par74b_reclaim()
+
+    def test_odst_8_two_calendar_years(self):
+        """Counted from the creditor's correction, whatever day the raised
+        deduction is claimed on; never before that correction."""
+        bill = self._bill()
+        self._made(self._creditor(bill, 210.0)).action_post()
+        with self.assertRaisesRegex(UserError, "odst. 8"):
+            self._creditor(bill, 50.0, direction="increase", on="2026-09-05",
+                           book_date="2029-01-01").action_generate()
+        with self.assertRaisesRegex(UserError, "at the earliest"):
+            self._creditor(bill, 50.0, direction="increase", on="2026-09-05",
+                           book_date="2026-08-31").action_generate()
+        move = self._made(self._creditor(
+            bill, 50.0, direction="increase", on="2026-09-05",
+            book_date="2028-12-31"))
+        self.assertEqual(move.date, date(2028, 12, 31))
+
+    def test_a_draft_give_back_leaves_no_room_to_reduce_again(self):
+        bill = self._bill()
+        self._made(self._creditor(bill, 210.0)).action_post()
+        self._made(self._creditor(bill, 80.0, direction="increase",
+                                  on="2026-09-05"))          # stays a draft
+        with self.assertRaisesRegex(UserError, "odst. 6"):
+            self._creditor(bill, 80.0, on="2026-10-01").action_generate()
+
+    def test_a_reduction_given_back_cannot_be_reset(self):
+        bill = self._bill()
+        reduction = self._made(self._creditor(bill, 210.0))
+        reduction.action_post()
+        back = self._made(self._creditor(bill, 80.0, direction="increase",
+                                         on="2026-09-05"))
+        back.action_post()
+        with self.assertRaisesRegex(UserError, "given back since"):
+            reduction.button_draft()
+        back.button_draft()
+        reduction.button_draft()
+        self.assertEqual(bill.l10n_cz_par74b_state, "draft")
+
+    def test_a_closed_period_is_refused(self):
+        bill = self._bill()
+        self.company.tax_lock_date = "2026-03-31"
+        with self.assertRaisesRegex(UserError, "closed period"):
+            self._creditor(bill, 210.0).action_generate()
+
+    def test_a_reverse_charge_bill_has_nothing_to_correct(self):
+        tax = self.env["account.tax"].search([
+            ("company_id", "=", self.company.id),
+            ("type_tax_use", "=", "purchase"), ("amount", ">", 0)]).filtered(
+            lambda t: any(r.factor_percent < 0 for r in
+                          t.invoice_repartition_line_ids))[:1]
+        if not tax:
+            self.skipTest("the chart has no reverse-charge purchase tax")
+        bill = self._bill(tax=tax)
+        with self.assertRaisesRegex(UserError, "claimed no deduction"):
+            self._creditor(bill, 10.0).action_generate()
 
 
 @tagged("post_install", "-at_install")

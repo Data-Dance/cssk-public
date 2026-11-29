@@ -6,3 +6,4 @@ from . import test_eu_services
 from . import test_exempt_rows_and_debit_notes
 from . import test_row_names
 from . import test_translation_catalogs
+from . import test_return_kinds

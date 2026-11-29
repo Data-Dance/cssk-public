@@ -29,7 +29,7 @@ All references are to the VAT Act, zákon č. 235/2004 Sb., o dani z přidané h
 
 - **Electronically, in the prescribed structure.** The kontrolní hlášení must be filed electronically; a filing not made in the prescribed manner, format or structure is ineffective — `§ 101a <https://e-sbirka.gov.cz/sb/2004/235>`__.
 
-- **Deadlines.** A legal person files for each calendar month, within 25 days after its end. A natural person files within the deadline for its VAT return, so monthly or quarterly according to its tax period. The deadlines cannot be extended — `§ 101e <https://e-sbirka.gov.cz/sb/2004/235>`__.
+- **Deadlines.** A legal person files for each calendar month, within 25 days after its end. A natural person files within the deadline for its VAT return, so monthly or quarterly according to its tax period. The deadlines cannot be extended — `§ 101e <https://e-sbirka.gov.cz/sb/2004/235>`__. A new statement of a company whose person type is a legal person therefore opens monthly, whatever its previous statements were, and a quarterly statement of a legal person is refused at export. "Legal person" is what the XML states (*typ_ds* from the person type in ``l10n_cz_statutory``); a company with no person type set is filed, and so checked, as one.
 
 - **Corrections.** Before the deadline, a filed statement can be replaced by an **opravné** kontrolní hlášení, and the previous one is disregarded. An error found after the deadline must be corrected by a **následné** kontrolní hlášení within 5 working days of finding it — `§ 101f <https://e-sbirka.gov.cz/sb/2004/235>`__. The tax office's request to change, complete or confirm the data is also answered by a následné hlášení: within 17 days of its delivery to a data box, otherwise within 5 working days — `§ 101g <https://e-sbirka.gov.cz/sb/2004/235>`__.
 
@@ -144,7 +144,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_kh``
-- **Version:** 19.0.1.12.0
+- **Version:** 19.0.1.13.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_kv_kh_base``, ``l10n_cz``, ``l10n_cz_statutory``

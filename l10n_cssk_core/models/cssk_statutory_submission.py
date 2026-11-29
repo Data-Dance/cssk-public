@@ -1144,6 +1144,15 @@ class CSSKStatutorySubmissionMixin(models.AbstractModel):
         self._ensure_not_submitted()
         if self.state == "draft":
             raise UserError(self._cssk_export_draft_error())
+        # A filing for a month or a quarter (cssk.statutory.period.mixin, or
+        # a form with a period check of its own): refuse a period the form
+        # cannot be filed for, before anything about its content. Looked up
+        # rather than defined here as a no-op: this mixin precedes the period
+        # mixin in the concrete models' ``_inherit``, so a no-op here would
+        # shadow the real check.
+        check_period = getattr(self, "_cssk_check_period_for_export", None)
+        if check_period:
+            check_period()
         self._cssk_preflight_export()
         # A form whose checks are a no-op must not keep the last export's.
         self.cssk_export_warnings = False

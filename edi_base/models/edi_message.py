@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 from odoo import _, api, fields, models
 
 from ..exceptions import RetryableJobError
-from odoo.exceptions import UserError
+from odoo.exceptions import LockError, UserError
 
 _logger = logging.getLogger(__name__)
 
@@ -199,6 +199,7 @@ class EdiMessage(models.Model):
             ("received", "Received"),
             ("error", "Error"),
             ("done", "Done"),
+            ("cancelled", "Cancelled"),
         ],
         string="State",
         default="draft",
@@ -1191,6 +1192,104 @@ class EdiMessage(models.Model):
             rec._lookup_related_records()
 
     SENDABLE_STATES = ("draft", "ready", "queued", "error")
+    # What a document that was generated and must not go out can be withdrawn
+    # from. Not ``sent`` / ``done``: those left, and nothing here recalls them.
+    CANCELLABLE_STATES = ("draft", "ready", "queued", "error")
+
+    def _edi_was_transmitted(self):
+        """Whether the provider took this outbound message.
+
+        ``sent`` and ``done`` say so themselves. ``error`` does not: it is
+        where a send that never got through ends up, and equally where a
+        delivered document lands once the partner rejects it. The provider's
+        own id, stamped when it accepts the transmission, tells them apart.
+        """
+        self.ensure_one()
+        return self.state in ("sent", "done") or bool(
+            self.state == "error" and self.provider_interchange_id
+        )
+
+    def _edi_cancel(self, reason=None):
+        """Withdraw outbound messages that have not left: state ``cancelled``,
+        which no send path picks up, with the reason on the message and on
+        the document it was generated for. The caller decides which messages
+        qualify; :meth:`action_cancel` is the checked entry point."""
+        from markupsafe import Markup, escape
+
+        for rec in self:
+            rec.write({
+                "state": "cancelled",
+                "blocking_level": False,
+                "send_retry_after": False,
+            })
+            note = reason or _("Cancelled by %s", self.env.user.name)
+            rec.message_post(body=_(
+                "Cancelled, will not be sent. %(reason)s", reason=note,
+            ))
+            link = Markup(
+                '<a href="#" data-oe-model="edi.message" data-oe-id="%d">%s</a>'
+            ) % (rec.id, escape(rec.name or str(rec.id)))
+            body = Markup(_(
+                "%(msg_type)s %(link)s cancelled, it will not be sent. %(reason)s"
+            )) % {
+                "msg_type": rec.message_type or _("EDI message"),
+                "link": link,
+                "reason": note,
+            }
+            try:
+                docs = rec._edi_related_documents()
+            except Exception:
+                _logger.exception(
+                    "Could not resolve related documents for edi.message %s",
+                    rec.id,
+                )
+                docs = []
+            for doc in docs:
+                if doc and hasattr(doc, "message_post"):
+                    doc.message_post(body=body)
+
+    def action_cancel(self):
+        """Withdraw generated outbound messages that were never transmitted,
+        so that neither the Send button nor a bulk send can put them out
+        later. Refuses anything inbound or already with the provider.
+
+        The rows are locked first, and a connector locks them before it
+        sends: a message being transmitted at this very moment is refused
+        here instead of being marked cancelled while it goes out, and one
+        cancelled first is seen as such by the send that was about to start.
+        """
+        try:
+            self.lock_for_update(allow_referencing=True)
+        except LockError:
+            raise UserError(_(
+                "One of these messages is being sent or updated right now. "
+                "Try again in a moment."
+            )) from None
+        self.invalidate_recordset(["state", "provider_interchange_id"])
+        refused = self.filtered(
+            lambda r: r.direction != "out"
+            or r.state not in self.CANCELLABLE_STATES
+            or r._edi_was_transmitted()
+        )
+        if refused:
+            raise UserError(_(
+                "Only outbound messages that have not been transmitted can "
+                "be cancelled. Not possible for: %s",
+                ", ".join(r.name or str(r.id) for r in refused[:10]),
+            ))
+        self._edi_cancel()
+        return True
+
+    def _edi_supersede_unsent(self, reason):
+        """Cancel the messages in ``self`` that are still waiting for someone
+        to send them (``draft`` / ``ready``), because a newer one for the same
+        document replaces them. One already queued or failed in transit is
+        left alone: it may be at the provider, and is a person's call."""
+        stale = self.filtered(
+            lambda r: r.direction == "out" and r.state in ("draft", "ready")
+        )
+        stale._edi_cancel(reason=reason)
+        return stale
 
     def _enqueue_send(self, connector=None, max_retries=5):
         """Dispatch this outbound message via queue_job and move state to

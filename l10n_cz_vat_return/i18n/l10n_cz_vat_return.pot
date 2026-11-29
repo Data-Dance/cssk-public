@@ -27,7 +27,30 @@ msgstr ""
 #. module: l10n_cz_vat_return
 #. odoo-python
 #: code:addons/l10n_cz_vat_return/models/l10n_cz_par74b.py:0
+msgid "%(label)s, splátka splatná %(due)s"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par74b.py:0
+msgid ""
+"%(move)s reduced the deduction of %(bill)s and %(amount)s of it was given "
+"back since. Reset the document that gave it back first."
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par74b.py:0
 msgid "%s claimed no deduction that § 74b could correct."
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par74b.py:0
+msgid ""
+"%s falls in a closed period. Reopen the period and file a dodatečné "
+"přiznání; Odoo would otherwise move the document to a later period by "
+"itself."
 msgstr ""
 
 #. module: l10n_cz_vat_return
@@ -81,13 +104,15 @@ msgid "Asset Twin Of"
 msgstr ""
 
 #. module: l10n_cz_vat_return
-#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_wizard__bill_ids
-msgid "Bill"
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__before_2025
+msgid "Before 2025"
 msgstr ""
 
 #. module: l10n_cz_vat_return
-#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_wizard__bill_count
-msgid "Bill Count"
+#: model:ir.model.fields,help:l10n_cz_vat_return.field_l10n_cz_par74b_wizard__instalment_bill_ids
+msgid ""
+"Bills in the list that are payable in instalments. Each instalment is a debt"
+" with its own six months (§ 74b odst. 3) and gets a document of its own."
 msgstr ""
 
 #. module: l10n_cz_vat_return
@@ -96,13 +121,26 @@ msgid "Bills whose six months ran out by this day are offered."
 msgstr ""
 
 #. module: l10n_cz_vat_return
+#: model:ir.model.fields,help:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__net_corrected
+msgid ""
+"By how much the deduction of this bill stands reduced by the documents made "
+"so far, drafts included."
+msgstr ""
+
+#. module: l10n_cz_vat_return
 #: model:ir.model,name:l10n_cz_vat_return.model_res_company
 msgid "Companies"
 msgstr ""
 
 #. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__company_id
 #: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_wizard__company_id
 msgid "Company"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__currency_id
+msgid "Company Currency"
 msgstr ""
 
 #. module: l10n_cz_vat_return
@@ -111,11 +149,13 @@ msgid "Country Code"
 msgstr ""
 
 #. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__create_uid
 #: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_wizard__create_uid
 msgid "Created by"
 msgstr ""
 
 #. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__create_date
 #: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_wizard__create_date
 msgid "Created on"
 msgstr ""
@@ -123,6 +163,16 @@ msgstr ""
 #. module: l10n_cz_vat_return
 #: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_wizard__book_on
 msgid "Datum opravy"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__tax_amount
+msgid "Daň podle opravy věřitele"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__date
+msgid "Den opravy věřitele"
 msgstr ""
 
 #. module: l10n_cz_vat_return
@@ -135,9 +185,15 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cz_vat_return.field_account_move__display_name
 #: model:ir.model.fields,field_description:l10n_cz_vat_return.field_account_tax__display_name
 #: model:ir.model.fields,field_description:l10n_cz_vat_return.field_cssk_vat_return__display_name
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__display_name
 #: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_wizard__display_name
 #: model:ir.model.fields,field_description:l10n_cz_vat_return.field_res_company__display_name
 msgid "Display Name"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__net_corrected
+msgid "Dosud sníženo (§ 74b odst. 1 až 4)"
 msgstr ""
 
 #. module: l10n_cz_vat_return
@@ -146,8 +202,29 @@ msgid "Důvody zjištěny dne"
 msgstr ""
 
 #. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par74b.py:0
+msgid "Enter the tax of the creditor's correction as a positive amount."
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__creditor_document
+msgid "Evidenční číslo opravného daňového dokladu"
+msgstr ""
+
+#. module: l10n_cz_vat_return
 #: model:ir.model.fields,field_description:l10n_cz_vat_return.field_cssk_vat_return__cz_filing_code
 msgid "Fa Xml Value"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__bill_id
+msgid "Faktura"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_wizard__bill_ids
+msgid "Faktury"
 msgstr ""
 
 #. module: l10n_cz_vat_return
@@ -160,6 +237,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cz_vat_return.field_account_move__id
 #: model:ir.model.fields,field_description:l10n_cz_vat_return.field_account_tax__id
 #: model:ir.model.fields,field_description:l10n_cz_vat_return.field_cssk_vat_return__id
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__id
 #: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_wizard__id
 #: model:ir.model.fields,field_description:l10n_cz_vat_return.field_res_company__id
 msgid "ID"
@@ -176,11 +254,13 @@ msgid "Ke dni"
 msgstr ""
 
 #. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__write_uid
 #: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_wizard__write_uid
 msgid "Last Updated by"
 msgstr ""
 
 #. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__write_date
 #: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_wizard__write_date
 msgid "Last Updated on"
 msgstr ""
@@ -197,19 +277,75 @@ msgid "Měsíc"
 msgstr ""
 
 #. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__limit
+msgid "Nejvýše lze opravit"
+msgstr ""
+
+#. module: l10n_cz_vat_return
 #. odoo-python
 #: code:addons/l10n_cz_vat_return/models/l10n_cz_par74b.py:0
 msgid "No bill meets the conditions of § 74b odst. 3 on %s."
 msgstr ""
 
 #. module: l10n_cz_vat_return
+#: model_terms:ir.ui.view,arch_db:l10n_cz_vat_return.view_l10n_cz_par74b_creditor_wizard_form
+msgid ""
+"Nárok na odpočet z této faktury vznikl před 1. 1. 2025.\n"
+"                    § 74b ve znění od tohoto dne se na něj nepoužije (zákon\n"
+"                    č. 461/2024 Sb., čl. II bod 17); oprava se řídí dřívějším\n"
+"                    zněním zákona. Doklad má stejnou podobu, podmínky ověřte."
+msgstr ""
+
+#. module: l10n_cz_vat_return
 #: model:ir.model.fields.selection,name:l10n_cz_vat_return.selection__account_move__l10n_cz_par74b_state__corrected
-msgid "Odpočet snížen (§ 74b odst. 3)"
+msgid "Odpočet snížen (§ 74b)"
 msgstr ""
 
 #. module: l10n_cz_vat_return
 #: model:ir.model.fields.selection,name:l10n_cz_vat_return.selection__account_move__l10n_cz_par74b_state__reclaimed
-msgid "Odpočet zčásti nebo zcela vrácen (§ 74b odst. 4)"
+msgid "Odpočet zčásti nebo zcela vrácen (§ 74b)"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,help:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__direction
+msgid ""
+"Odst. 1: the creditor corrected the tax base of the unrecoverable receivable"
+" (or changed or added to the correction) so that your deduction goes down. "
+"Odst. 2: a later change, additional correction or cancellation by the "
+"creditor raises a deduction you reduced under odst. 1."
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,help:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__date
+msgid ""
+"Odst. 1: the day you learnt, or should and could have learnt, of the "
+"creditor's correction; as a rule the day its opravný daňový doklad was "
+"delivered. The reduction goes into the tax period of this day. Odst. 2: the "
+"day the opravný daňový doklad was delivered or, without one, the day the "
+"facts occurred; the earliest period the deduction can be raised in, and the "
+"day the two calendar years of odst. 8 count from."
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,help:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__book_date
+msgid ""
+"Odst. 2 only: the day the raised deduction is claimed on, where it is "
+"claimed later than in the period of the creditor's correction. Empty means "
+"that day."
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,help:l10n_cz_vat_return.field_account_bank_statement_line__l10n_cz_par74b_maturity
+#: model:ir.model.fields,help:l10n_cz_vat_return.field_account_move__l10n_cz_par74b_maturity
+msgid ""
+"On a correction of a bill payable in instalments: the due date of the "
+"instalment this document corrects. Empty on a correction that covers the "
+"whole bill."
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__direction
+msgid "Oprava"
 msgstr ""
 
 #. module: l10n_cz_vat_return
@@ -220,13 +356,30 @@ msgid "Oprava odpočtu daně (§ 74b)"
 msgstr ""
 
 #. module: l10n_cz_vat_return
+#: model:ir.model,name:l10n_cz_vat_return.model_l10n_cz_par74b_creditor_wizard
+msgid "Oprava odpočtu daně po opravě věřitele (§ 74b odst. 1 a 2)"
+msgstr ""
+
+#. module: l10n_cz_vat_return
 #: model:ir.model,name:l10n_cz_vat_return.model_l10n_cz_par74b_wizard
 msgid "Oprava odpočtu daně u pohledávky po splatnosti (§ 74b)"
 msgstr ""
 
 #. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par74b.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_cz_vat_return.view_l10n_cz_par74b_creditor_wizard_form
+msgid "Oprava odpočtu po opravě věřitele (§ 74b odst. 1 a 2)"
+msgstr ""
+
+#. module: l10n_cz_vat_return
 #: model:ir.model.fields.selection,name:l10n_cz_vat_return.selection__account_move__l10n_cz_par74b_state__draft
 msgid "Oprava odpočtu připravena"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model_terms:ir.ui.view,arch_db:l10n_cz_vat_return.view_move_form_l10n_cz_par74b
+msgid "Oprava věřitele (§ 74b odst. 1, 2)"
 msgstr ""
 
 #. module: l10n_cz_vat_return
@@ -248,10 +401,11 @@ msgid "Opravy § 74b"
 msgstr ""
 
 #. module: l10n_cz_vat_return
-#: model:ir.model.fields,help:l10n_cz_vat_return.field_l10n_cz_par74b_wizard__instalment_bill_ids
+#: model_terms:ir.ui.view,arch_db:l10n_cz_vat_return.view_l10n_cz_par74b_creditor_wizard_form
 msgid ""
-"Overdue bills payable in instalments. Each instalment is a debt with its own"
-" six months (§ 74b odst. 3), so these are left out; correct them by hand."
+"Po postoupení pohledávky lze odpočet zvýšit jen do výše\n"
+"                    základu daně z částky, kterou jste uhradili postupníkovi\n"
+"                    (§ 74b odst. 5). Tuto podmínku průvodce nehlídá."
 msgstr ""
 
 #. module: l10n_cz_vat_return
@@ -260,10 +414,20 @@ msgid "Poslední den lhůty (§ 74b odst. 3)"
 msgstr ""
 
 #. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_wizard__bill_count
+msgid "Počet faktur"
+msgstr ""
+
+#. module: l10n_cz_vat_return
 #: model_terms:ir.ui.view,arch_db:l10n_cz_vat_return.view_move_form_l10n_cz_par74b
 msgid ""
 "Připravit doklad, který vrátí odpočet v poměru toho, co bylo od opravy "
 "uhrazeno?"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model_terms:ir.ui.view,arch_db:l10n_cz_vat_return.view_l10n_cz_par74b_creditor_wizard_form
+msgid "Připravit opravu"
 msgstr ""
 
 #. module: l10n_cz_vat_return
@@ -278,7 +442,20 @@ msgid ""
 "                    faktur, které nebyly zcela uhrazeny do posledního dne\n"
 "                    šestého kalendářního měsíce po měsíci splatnosti\n"
 "                    (§ 74b odst. 3 zákona o DPH). Oprava je v poměru\n"
-"                    neuhrazené části. Doklady vzniknou jako koncepty."
+"                    neuhrazené části. U faktury splatné ve splátkách se\n"
+"                    každá splátka posuzuje samostatně. Doklady vzniknou jako\n"
+"                    koncepty."
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields.selection,name:l10n_cz_vat_return.selection__l10n_cz_par74b_creditor_wizard__direction__decrease
+msgid "Snížení odpočtu (§ 74b odst. 1)"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_account_bank_statement_line__l10n_cz_par74b_maturity
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_account_move__l10n_cz_par74b_maturity
+msgid "Splatnost splátky (§ 74b)"
 msgstr ""
 
 #. module: l10n_cz_vat_return
@@ -309,11 +486,49 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par74b.py:0
+msgid ""
+"The creditor's correction is of %(day)s; the deduction could be raised until"
+" %(limit)s (§ 74b odst. 8: the end of the second calendar year after the tax"
+" period of the correction)."
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par74b.py:0
+msgid ""
+"The deduction can be raised at the earliest in the period of the creditor's "
+"correction (§ 74b odst. 2): %(book)s is before %(day)s."
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par74b.py:0
+msgid ""
+"The deduction of %(bill)s was %(deducted)s and stands reduced by "
+"%(corrected)s, so at most %(limit)s is left to reduce (§ 74b odst. 6). If an"
+" earlier correction for the overdue bill (odst. 3) already took this tax, "
+"the creditor's correction changes nothing."
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par74b.py:0
+msgid ""
+"The deduction of %(bill)s was reduced after the creditor's correction (§ 74b"
+" odst. 1) by %(limit)s more than was raised again; no more than that can be "
+"raised under odst. 2. What was reduced for the overdue bill comes back with "
+"the payment, by the button of odst. 4."
+msgstr ""
+
+#. module: l10n_cz_vat_return
 #: model:ir.model.fields,help:l10n_cz_vat_return.field_account_bank_statement_line__l10n_cz_par74b_deadline
 #: model:ir.model.fields,help:l10n_cz_vat_return.field_account_move__l10n_cz_par74b_deadline
 msgid ""
 "The last day of the sixth calendar month after the month in which the bill "
-"fell due."
+"fell due. On a bill payable in instalments: of the oldest instalment not "
+"corrected yet."
 msgstr ""
 
 #. module: l10n_cz_vat_return
@@ -325,10 +540,26 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cz_vat_return
+#: model:ir.model.fields,help:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__creditor_document
+msgid ""
+"The number of the creditor's opravný daňový doklad (§ 46e). The correction "
+"is reported under it in B.2 of the kontrolní hlášení. Leave empty where the "
+"creditor had no duty to issue one; the number of the bill is then used."
+msgstr ""
+
+#. module: l10n_cz_vat_return
 #: model:ir.model.fields,help:l10n_cz_vat_return.field_account_tax__cz_asset_source_tax_id
 msgid ""
 "The ordinary purchase tax this one duplicates in order to report the "
 "acquisition on ř. 47 as well. Set only on taxes generated for that purpose."
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,help:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__tax_amount
+msgid ""
+"The tax by which the creditor's document changes the tax of this bill, as a "
+"positive amount in Czech crowns (§ 46g: at the rate and the exchange rate of"
+" the original supply)."
 msgstr ""
 
 #. module: l10n_cz_vat_return
@@ -348,6 +579,15 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cz_vat_return
+#: model:ir.model.fields,help:l10n_cz_vat_return.field_account_bank_statement_line__l10n_cz_par74b_creditor
+#: model:ir.model.fields,help:l10n_cz_vat_return.field_account_move__l10n_cz_par74b_creditor
+msgid ""
+"This document follows the creditor's correction of the tax base of an "
+"unrecoverable receivable: it reduces the deduction under § 74b odst. 1 or "
+"raises it again under odst. 2."
+msgstr ""
+
+#. module: l10n_cz_vat_return
 #: model:ir.model.fields,help:l10n_cz_vat_return.field_account_bank_statement_line__l10n_cz_par74b_is_reclaim
 #: model:ir.model.fields,help:l10n_cz_vat_return.field_account_move__l10n_cz_par74b_is_reclaim
 msgid "This document gives a corrected deduction back after payment."
@@ -357,8 +597,24 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:l10n_cz_vat_return.view_l10n_cz_par74b_wizard_form
 msgid ""
 "Tyto faktury jsou splatné ve splátkách. Každá splátka má\n"
-"                    vlastní šestiměsíční lhůtu (§ 74b odst. 3), proto se pro\n"
-"                    ně oprava nepřipravuje; opravte odpočet ručně."
+"                    vlastní šestiměsíční lhůtu (§ 74b odst. 3): oprava se\n"
+"                    připraví zvlášť pro každou splátku, jejíž lhůta už\n"
+"                    uplynula, v poměru její neuhrazené části."
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model_terms:ir.ui.view,arch_db:l10n_cz_vat_return.cssk_vat_return_view_form_filing_type_cz
+msgid "Typ daňového přiznání"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__book_date
+msgid "Uplatnit ke dni"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__deducted
+msgid "Uplatněný odpočet"
 msgstr ""
 
 #. module: l10n_cz_vat_return
@@ -377,6 +633,16 @@ msgid "Vrátit odpočet (§ 74b odst. 4)"
 msgstr ""
 
 #. module: l10n_cz_vat_return
+#: model_terms:ir.ui.view,arch_db:l10n_cz_vat_return.view_l10n_cz_par74b_creditor_wizard_form
+msgid ""
+"Věřitel opravil základ daně u nedobytné pohledávky\n"
+"                    (§ 46 až § 46d zákona o DPH) a vy podle toho opravujete\n"
+"                    odpočet. Zadejte údaje z jeho opravného daňového dokladu.\n"
+"                    Vznikne koncept dokladu na nulu; zkontrolujte ho\n"
+"                    a zaúčtujte."
+msgstr ""
+
+#. module: l10n_cz_vat_return
 #: model:ir.model.fields,help:l10n_cz_vat_return.field_l10n_cz_par74b_wizard__correction_account_id
 msgid "Where the tax that is no longer deductible is booked, for example 538."
 msgstr ""
@@ -387,8 +653,14 @@ msgid "Zdaňovací období"
 msgstr ""
 
 #. module: l10n_cz_vat_return
+#: model_terms:ir.ui.view,arch_db:l10n_cz_vat_return.view_l10n_cz_par74b_creditor_wizard_form
 #: model_terms:ir.ui.view,arch_db:l10n_cz_vat_return.view_l10n_cz_par74b_wizard_form
 msgid "Zrušit"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields.selection,name:l10n_cz_vat_return.selection__l10n_cz_par74b_creditor_wizard__direction__increase
+msgid "Zvýšení opraveného odpočtu (§ 74b odst. 2)"
 msgstr ""
 
 #. module: l10n_cz_vat_return
@@ -396,6 +668,33 @@ msgstr ""
 msgid ""
 "d_zjist — the day the reasons for a dodatečné přiznání were found. Required "
 "for a dodatečné (D) or dodatečné/opravné (E) return."
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par74b.py:0
+msgid ""
+"§ 74b corrects the deduction of a posted vendor bill of a company that files"
+" Czech VAT."
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_account_bank_statement_line__l10n_cz_par74b_creditor
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_account_move__l10n_cz_par74b_creditor
+msgid "§ 74b odst. 1 a 2"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par74b.py:0
+msgid "§ 74b odst. 1: snížení odpočtu po opravě věřitele, doklad %s"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par74b.py:0
+msgid ""
+"§ 74b odst. 2: zvýšení opraveného odpočtu po opravě věřitele, doklad %s"
 msgstr ""
 
 #. module: l10n_cz_vat_return
@@ -417,6 +716,7 @@ msgid "§ 74b odst. 4: oprava odpočtu po úhradě, doklad %s"
 msgstr ""
 
 #. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__correction_account_id
 #: model:ir.model.fields,field_description:l10n_cz_vat_return.field_l10n_cz_par74b_wizard__correction_account_id
 msgid "Účet nákladu"
 msgstr ""

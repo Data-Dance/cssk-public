@@ -91,6 +91,15 @@ Optional pieces
    * - Vytěžování faktur (AI)
      - ``account_invoice_ai_extract``
      - reads vendor bills from PDF; delivered to subscribers
+   * - Vybraný osobní automobil
+     - ``l10n_cz_vehicle_expense``
+     - the 420 000 Kč cap on input VAT and the 2 000 000 Kč cap on tax depreciation of a category M1 passenger car
+   * - Kniha jízd a cestovní příkazy
+     - ``l10n_cz_vehicle_logbook``
+     - vehicle logbook and domestic and foreign travel orders
+   * - Vyúčtování srážkové daně (DPSVD2)
+     - ``l10n_cz_withholding``
+     - the annual statement of tax withheld at the special rate
    * - Účetní závěrka (Rozvaha, VZZ)
      - ``l10n_cz_fs``
      - balance sheet and profit and loss account
@@ -195,7 +204,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_datadance``
-- **Version:** 19.0.1.4.0
+- **Version:** 19.0.1.5.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cz``, ``l10n_cssk_core``, ``l10n_cz_statutory``, ``l10n_cz_kh``, ``l10n_cz_ec_sales``, ``l10n_cz_vat_return``, ``l10n_cz_invoice``, ``l10n_cssk_partner_balances``, ``l10n_cssk_vies``, ``l10n_cssk_accrual``, ``l10n_cz_inventory_verification``

@@ -1,7 +1,7 @@
 ---
 title: Súhrnný výkaz CZ/SK
 summary: Spoločné obrazovky a postup slovenského súhrnného výkazu a českého souhrnného hlášení — jeden riadok na odberateľa, IČ DPH a kód plnenia, skontrolovaný a exportovaný do XML.
-verified: 19.0.1.7.2
+verified: 19.0.1.9.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -45,10 +45,17 @@ modulov. Táto stránka opisuje obrazovky, ktoré majú obe krajiny spoločné.
 
 *Účtovníctvo → Výkazy → Zákonné výkazy → Súhrnný výkaz*, potom *Nové*.
 
-1. Vyplňte obdobie (*Dátum od*, *Dátum do*), **Typ obdobia** (mesačne alebo
-   štvrťročne), **Verziu** a **Typ výkazu** (riadny, opravný, dodatočný —
-   názvy dodáva modul krajiny). Ponúkajú sa len verzie platné pre dané
-   obdobie; pozri [Verzie](#versions).
+1. Zvoľte **Typ obdobia** (mesačne alebo štvrťročne) a **Obdobie**: jedno
+   pole, v ktorom sa šípkami presúvate medzi rokmi a vyberiete mesiac alebo
+   štvrťrok. Nový výkaz sa otvorí na poslednom uzavretom období, mesačne
+   alebo štvrťročne podľa predchádzajúceho výkazu spoločnosti — prvý mesačne,
+   lebo to je pravidlo; štvrťrok je výnimka, na ktorú musí platiteľ spĺňať
+   podmienky. *Dátumy* pod ním ukazujú prvý a posledný deň, ktoré z toho
+   vyplývajú. **Verzia** platná pre obdobie sa vyberie sama (pozri
+   [Verzie](#versions)) a s ňou riadny **Druh súhrnného výkazu**; opravný a dodatočný
+   sú ďalšie možnosti, ich názvy dodáva modul krajiny. Po exporte sa obdobie
+   už zmeniť nedá; výkaz najprv vráťte do návrhu. *Referencia podania* sa
+   zobrazí až po exporte XML.
 2. Kliknite na **Vypočítať**. Výkaz prejde do stavu *Náhľad* a zobrazí jeden
    riadok na **krajinu, IČ DPH odberateľa a kód plnenia** s počtom dokladov a
    celkovou hodnotou.
@@ -108,7 +115,7 @@ zachová.
 ## Opravy {#corrections}
 
 Na podanom výkaze tlačidlo **Dodatočný / opravný** vytvorí kópiu prepojenú s
-pôvodným výkazom (*Opravuje*) a otvorí ju ako návrh. Zmeňte jej **Typ výkazu**
+pôvodným výkazom (*Opravuje*) a otvorí ju ako návrh. Zmeňte jej **Druh súhrnného výkazu**
 na opravný alebo dodatočný a potom ju vypočítajte a exportujte ako obvykle.
 Kópia začína bez riadkov a prepočíta sa z aktuálneho stavu účtovníctva.
 

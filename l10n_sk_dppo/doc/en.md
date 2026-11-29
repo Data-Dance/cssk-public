@@ -1,7 +1,7 @@
 ---
 title: SK Corporate Income Tax Return (DPPO)
 summary: The Slovak corporate income tax return — every official form edition since 2013, the accounting result from the books, the tax computation with the rate and minimum tax of the year, and an XML file checked against the Financial Administration's schema.
-verified: 19.0.1.6.1
+verified: 19.0.1.8.0
 ---
 
 ## What it is for {#purpose}
@@ -282,7 +282,7 @@ In the XML file a table row that nobody filled is left empty.
 
 Created with **Amended / corrective** from a submitted return (see the
 [framework guide](module:l10n_cssk_income_tax_base#amendments)). Set the
-*Statement Type* to *Dodatočné*. On compute, the rows of the last known tax
+*Druh daňového priznania* to *Dodatočné*. On compute, the rows of the last known tax
 are filled from the previous return and the difference rows as *this return
 minus the previous one*:
 
@@ -341,6 +341,14 @@ says so and compares nothing.
 
 ## Limitations {#limitations}
 
+- **Checked in Finančná správa's own form, not filed.** A 2025 return of
+  a test company was loaded into the form of the public catalogue
+  (DPPOv25) on 28 November 2026 and checked there. It carries tabuľka F,
+  the tick *Neuplatňujem postup podľa § 50 zákona* (on by default; untick
+  it to fill the VII. časť in the form) and *Počet príloh* (5 by default;
+  raise it by what you attach). The form still asks for the legal form
+  where the company has none on record, and for anything this module does
+  not produce. Older editions were not loaded.
 - **The 2026 form's XML adapter is pending.** Its native calculation
   includes the 11 520 € minimum band; do not substitute the 2025 XML.
 - **2013, 2014 and 2020–2023** compute r100 and Tables A/B only; the tax is yours.

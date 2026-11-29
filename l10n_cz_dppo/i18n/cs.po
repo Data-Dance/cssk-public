@@ -56,6 +56,8 @@ msgid ""
 "%(rto)s. The výkazy filed with a return are those of its own zdaňovací "
 "období."
 msgstr ""
+"%(statement)s je za období %(from)s – %(to)s, ale přiznání je za %(rfrom)s –"
+" %(rto)s. S přiznáním se podávají výkazy za jeho vlastní zdaňovací období."
 
 #. module: l10n_cz_dppo
 #. odoo-python
@@ -76,6 +78,9 @@ msgid ""
 "It was computed on a version that is not the l10n_cz_fs Rozvaha / VZZ; "
 "filing it would report those rows as zero."
 msgstr ""
+"%(statement)s nemá řádek %(codes)s, ze kterého se výkaz DPPDP9 vyplňuje. Byl"
+" vypočten ve verzi, která není Rozvaha / VZZ modulu l10n_cz_fs; jeho podáním"
+" by se tyto řádky vykázaly jako nula."
 
 #. module: l10n_cz_dppo
 #. odoo-python
@@ -102,6 +107,10 @@ msgid ""
 "in brutto / korekce / netto. Move the correction accounts of B.I.–C.III. "
 "into the correction formula of their rows and recompute."
 msgstr ""
+"%(statement)s byl vypočten ve verzi Rozvahy, jejíž řádky neuvádějí korekce "
+"(oprávky, opravné položky) samostatně, takže aktiva DPPDP9 nelze podat v "
+"členění brutto / korekce / netto. Přesuňte korekční účty B.I.–C.III. do "
+"vzorce korekce jejich řádků a výkaz přepočítejte."
 
 #. module: l10n_cz_dppo
 #. odoo-python
@@ -174,6 +183,8 @@ msgid ""
 "A dodatečné přiznání needs the date its reasons were found (Důvody zjištěny "
 "dne, d_zjist)."
 msgstr ""
+"Dodatečné přiznání potřebuje den zjištění důvodů (Důvody zjištěny dne, "
+"d_zjist)."
 
 #. module: l10n_cz_dppo
 #: model:ir.model.fields.selection,name:l10n_cz_dppo.selection__cssk_income_tax_return__l10n_cz_return_kind__a
@@ -216,6 +227,11 @@ msgid "DPPO ↔ účetní závěrka — %s"
 msgstr ""
 
 #. module: l10n_cz_dppo
+#: model:ir.model.fields,field_description:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_table_b_missing
+msgid "Daňové odpisy mimo tabulku B"
+msgstr ""
+
+#. module: l10n_cz_dppo
 #: model:ir.model.fields,field_description:l10n_cz_dppo.field_cssk_income_tax_return__display_name
 msgid "Display Name"
 msgstr "Zobrazovaný název"
@@ -243,11 +259,14 @@ msgid ""
 "linked. Attach the účetní závěrka to the filing as an E-příloha, or link the"
 " statements and export again."
 msgstr ""
+"Exportováno bez Rozvahy a Výkazu zisku a ztráty: nejsou připojeny žádné "
+"výkazy. Účetní závěrku přiložte k podání jako e-přílohu, nebo připojte "
+"výkazy a exportujte znovu."
 
 #. module: l10n_cz_dppo
 #: model:ir.model.fields,field_description:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_filing_code
 msgid "Fa Xml Value"
-msgstr ""
+msgstr "Hodnota v XML FS"
 
 #. module: l10n_cz_dppo
 #: model:ir.model.fields,help:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_notes_attachment_ids
@@ -312,6 +331,9 @@ msgid ""
 "files the účetní závěrka as a whole (uv_rozsah covers both výkazy); one "
 "without the other is an incomplete závěrka."
 msgstr ""
+"Připojte Rozvahu i Výkaz zisku a ztráty, nebo ani jeden. DPPDP9 podává "
+"účetní závěrku jako celek (uv_rozsah platí pro oba výkazy); jeden bez "
+"druhého je neúplná závěrka."
 
 #. module: l10n_cz_dppo
 #: model:ir.model.fields.selection,name:l10n_cz_dppo.selection__cssk_income_tax_return__l10n_cz_return_kind__m
@@ -375,6 +397,11 @@ msgid "Příloha účetní závěrky"
 msgstr ""
 
 #. module: l10n_cz_dppo
+#: model_terms:ir.ui.view,arch_db:l10n_cz_dppo.cssk_income_tax_return_view_form_cz_vykazy
+msgid "Příloha č. 1, tabulka B: daňové odpisy ve výši"
+msgstr ""
+
+#. module: l10n_cz_dppo
 #: model:ir.model.fields.selection,name:l10n_cz_dppo.selection__cssk_income_tax_return__l10n_cz_return_kind__r
 msgid "R – v průběhu insolvenčního řízení"
 msgstr ""
@@ -392,6 +419,9 @@ msgid ""
 "thousand: its oprávky / opravné položky carry a debit balance. Correct the "
 "booking; DPPDP9 files korekce without a sign."
 msgstr ""
+"Řádek Rozvahy %(row)s (%(designation)s) má zápornou korekci %(value)s tisíc:"
+" jeho oprávky / opravné položky mají zůstatek na straně Má dáti. Opravte "
+"zaúčtování; DPPDP9 podává korekce bez znaménka."
 
 #. module: l10n_cz_dppo
 #: model_terms:ir.ui.view,arch_db:l10n_cz_dppo.cssk_income_tax_return_view_form_cz_vykazy
@@ -402,6 +432,17 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_cz_dppo.selection__cssk_income_tax_return__l10n_cz_return_kind__t
 msgid "T – ke dni konečné zprávy"
 msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,help:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_table_b_missing
+msgid ""
+"Tax depreciation of the period that the register holds and ř. 11 of Příloha "
+"č. 1 tabulka B does not: on assets with no Czech odpisová skupina 1 to 6, "
+"counted in ř. 50 / ř. 150. Set when the return is computed."
+msgstr ""
+"Daňové odpisy období, které evidence obsahuje a ř. 11 tabulky B Přílohy č. 1"
+" nikoli: u majetku bez české odpisové skupiny 1 až 6, započítané v ř. 50 / "
+"ř. 150. Nastaví se při výpočtu přiznání."
 
 #. module: l10n_cz_dppo
 #: model:ir.model.fields,help:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_country_code
@@ -430,6 +471,10 @@ msgid ""
 "both empty to file the return without the výkazy (the závěrka then goes as "
 "an E-příloha)."
 msgstr ""
+"Vypočtená Rozvaha podávaná s tímto přiznáním jako DPPDP9 VetaUA (aktiva) a "
+"VetaUD (pasiva). Připojte ji spolu s Výkazem zisku a ztráty, nebo nechte "
+"obojí prázdné a přiznání podejte bez výkazů (závěrka se pak podává jako "
+"e-příloha)."
 
 #. module: l10n_cz_dppo
 #: model:ir.model.fields,help:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_fs_profit_loss_id
@@ -437,6 +482,8 @@ msgid ""
 "The computed Výkaz zisku a ztráty (druhové členění) filed with this return "
 "as DPPDP9 VetaUB."
 msgstr ""
+"Vypočtený Výkaz zisku a ztráty (druhové členění) podávaný s tímto přiznáním "
+"jako DPPDP9 VetaUB."
 
 #. module: l10n_cz_dppo
 #. odoo-python
@@ -448,6 +495,11 @@ msgid ""
 "vyhláška č. 500/2002 Sb., § 3a odst. 1 and 3 — or both in the zkrácený "
 "rozsah where the unit may use it."
 msgstr ""
+"Připojená Rozvaha a Výkaz zisku a ztráty jsou vypočteny v různých rozsazích "
+"(plný a zkrácený). Přiznání DPPDP9 podává pro oba výkazy jeden rozsah "
+"(uv_rozsah). Vypočtěte oba v plném rozsahu, což je vždy přípustné (vyhláška "
+"č. 500/2002 Sb., § 3a odst. 1 a 3), nebo oba ve zkráceném rozsahu, smí-li ho"
+" účetní jednotka použít."
 
 #. module: l10n_cz_dppo
 #. odoo-python
@@ -494,9 +546,12 @@ msgid ""
 "The výkazy are kept in %(currency)s, but DPPDP9 accepts only CZK, EUR, USD "
 "or GBP as the accounting currency (uv_mena, § 24a zákona o účetnictví)."
 msgstr ""
+"Výkazy jsou vedeny v měně %(currency)s, ale DPPDP9 přijímá jako měnu "
+"účetnictví jen CZK, EUR, USD nebo GBP (uv_mena, § 24a zákona o účetnictví)."
 
 #. module: l10n_cz_dppo
 #: model:ir.model.fields,field_description:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_return_kind
+#: model_terms:ir.ui.view,arch_db:l10n_cz_dppo.cssk_income_tax_return_view_form_filing_type_cz
 msgid "Typ daňového přiznání"
 msgstr ""
 
@@ -513,12 +568,12 @@ msgstr ""
 #. module: l10n_cz_dppo
 #: model:ir.model.fields,help:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_filing_code
 msgid "Value emitted in the statutory XML for this type."
-msgstr ""
+msgstr "Hodnota uváděná pro tento typ v zákonném XML."
 
 #. module: l10n_cz_dppo
 #: model:ir.model.fields,help:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_discovery_date
 msgid "VetaD/d_zjist — required for a dodatečné přiznání."
-msgstr ""
+msgstr "VetaD/d_zjist: povinné u dodatečného přiznání."
 
 #. module: l10n_cz_dppo
 #: model:ir.model.fields,help:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_uz_not_audited
@@ -541,12 +596,12 @@ msgstr ""
 #. module: l10n_cz_dppo
 #: model:ir.model.fields,help:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_return_kind
 msgid "VetaD/typ_dapdpp. A for the ordinary return for the tax period."
-msgstr ""
+msgstr "VetaD/typ_dapdpp. A pro řádné přiznání za zdaňovací období."
 
 #. module: l10n_cz_dppo
 #: model:ir.model.fields,help:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_taxpayer_kind
 msgid "VetaD/typ_popldpp."
-msgstr ""
+msgstr "VetaD/typ_popldpp: typ poplatníka."
 
 #. module: l10n_cz_dppo
 #: model:ir.model.fields,help:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_period_kind
@@ -555,6 +610,9 @@ msgid ""
 "twelve-month year b), anything longer d). Set c) by hand for the period from"
 " a merger's decisive day."
 msgstr ""
+"VetaD/typ_zo, odvozeno z období: kalendářní rok je a), jiný dvanáctiměsíční "
+"rok b), cokoli delšího d). Písmeno c) nastavte ručně pro období od "
+"rozhodného dne fúze."
 
 #. module: l10n_cz_dppo
 #: model:ir.model.fields,field_description:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_fs_profit_loss_id
@@ -600,6 +658,15 @@ msgstr ""
 #. module: l10n_cz_dppo
 #: model:ir.model.fields.selection,name:l10n_cz_dppo.selection__cssk_income_tax_return__l10n_cz_period_kind__d
 msgid "d) účetní období delší než 12 měsíců"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model_terms:ir.ui.view,arch_db:l10n_cz_dppo.cssk_income_tax_return_view_form_cz_vykazy
+msgid ""
+"jsou u majetku bez odpisové skupiny 1 až 6. Řádky 50\n"
+"                    a 150 je započítávají, tabulka B je nemá na žádném řádku.\n"
+"                    Doplňte majetku odpisovou skupinu, nebo částku zadejte\n"
+"                    na ř. 8, 9 nebo 10 tabulky, patří-li tam."
 msgstr ""
 
 #. module: l10n_cz_dppo
@@ -665,3 +732,81 @@ msgstr ""
 "ř. 50 a ř. 150 nebyly vypočteny: období přechází přes konec kalendářního "
 "roku a daňový odpisový plán se vede po kalendářních letech. Rozdíl účetních "
 "a daňových odpisů zadejte na jeden z těchto řádků ručně (Override)."
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,field_description:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_unit_category
+msgid "Kategorie účetní jednotky"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,help:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_unit_category
+msgid ""
+"VetaD/kat_uj, § 1b zákona o účetnictví. The tax portal reports a return of a"
+" unit keeping accounts without it as a serious error. Proposed from the "
+"company's last return."
+msgstr ""
+"VetaD/kat_uj, § 1b zákona o účetnictví. Daňový portál hlásí přiznání účetní "
+"jednotky bez tohoto údaje jako závažnou chybu. Navrhuje se z posledního "
+"přiznání společnosti."
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,field_description:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_audit_duty
+msgid "Zákonná povinnost ověření účetní závěrky auditorem"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,help:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_audit_duty
+msgid "VetaD/audit. Proposed from the company's last return."
+msgstr "VetaD/audit. Navrhuje se z posledního přiznání společnosti."
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields.selection,name:l10n_cz_dppo.selection__cssk_income_tax_return__l10n_cz_unit_category__m
+msgid "M – mikro účetní jednotka"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields.selection,name:l10n_cz_dppo.selection__cssk_income_tax_return__l10n_cz_unit_category__l
+msgid "L – malá účetní jednotka"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields.selection,name:l10n_cz_dppo.selection__cssk_income_tax_return__l10n_cz_unit_category__s
+msgid "S – střední účetní jednotka"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields.selection,name:l10n_cz_dppo.selection__cssk_income_tax_return__l10n_cz_unit_category__v
+msgid "V – velká účetní jednotka"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields.selection,name:l10n_cz_dppo.selection__cssk_income_tax_return__l10n_cz_audit_duty__a
+msgid "Ano"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields.selection,name:l10n_cz_dppo.selection__cssk_income_tax_return__l10n_cz_audit_duty__n
+msgid "Ne"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#. odoo-python
+#: code:addons/l10n_cz_dppo/models/cssk_income_tax.py:0
+msgid ""
+"Exported without the kategorie účetní jednotky. The tax portal reports that "
+"as a serious error for a unit that keeps accounts; set it on the return and "
+"export again."
+msgstr ""
+"Exportováno bez kategorie účetní jednotky. Daňový portál to u jednotky, "
+"která vede účetnictví, hlásí jako závažnou chybu; doplňte ji na přiznání a "
+"exportujte znovu."
+
+#. module: l10n_cz_dppo
+#. odoo-python
+#: code:addons/l10n_cz_dppo/models/cssk_income_tax.py:0
+msgid ""
+"Exported without the hlavní (převažující) činnost: the company has no CZ-"
+"NACE code on its contact. The tax portal reports that as a serious error."
+msgstr ""
+"Exportováno bez hlavní (převažující) činnosti: společnost nemá na svém "
+"kontaktu kód CZ-NACE. Daňový portál to hlásí jako závažnou chybu."

@@ -1,7 +1,7 @@
 ---
 title: CZ VAT Return (DPHDP3)
 summary: The Czech VAT return computed from the tax tags of Odoo's Czech chart and exported as the EPO DPHDP3 XML, validated against the current official XSD for every period.
-verified: 19.0.1.19.0
+verified: 19.0.1.22.0
 ---
 
 ## What it is for {#purpose}
@@ -99,7 +99,7 @@ The payer type (*typ_platce*) is always **P** (payer) unless
 
 ## The Czech return {#usage}
 
-The statement types are **Řádné** (B), **Opravné** (O), **Dodatečné** (D) and
+The kinds of return, under *Typ daňového přiznání*, are **Řádné** (B), **Opravné** (O), **Dodatečné** (D) and
 **Dodatečné/opravné** (E). Each row's code is the attribute name in the XML
 (`obrat23`, `dan23`, `odp_tuz23_nar` …) and its name is the form's own
 caption, in Czech, as annex 1 of vyhláška č. 387/2025 Sb. states it, most
@@ -235,7 +235,19 @@ out, not fully paid on the deciding day and not corrected yet. Payments made
 after the deciding day do not remove a bill from the list; they give the
 deduction back afterwards.
 
-**Připravit opravy** creates one draft document per bill and opens them.
+**Bills payable in instalments.** Each instalment is a debt that falls due
+on its own day, so each has its own six months. Such a bill is offered as
+soon as the time limit of its oldest uncorrected instalment has run out, and
+gets one document per instalment, dated on that instalment's last day, for
+the part of the instalment still unpaid on the deciding day, as a share of
+the whole bill. A bill of 1 210 Kč in two halves due in January and in March
+is corrected by 105 Kč at the end of July and by another 105 Kč at the end
+of September. A payment is set against the oldest instalment first, as Odoo
+reconciles it. The document names its instalment under *Other Info*
+(*Splatnost splátky (§ 74b)*). The wizard names such bills below the list.
+
+**Připravit opravy** creates one draft document per bill (per instalment
+for a bill payable in instalments) and opens them.
 Check and post them. Each is a vendor credit note for **zero**:
 
 - a line with the bill's own tax, for the unpaid share of the base, which
@@ -252,12 +264,61 @@ credit.
 **Giving the deduction back.** On the corrected bill, after a payment, the
 button **Vrátit odpočet (§ 74b odst. 4)** prepares the mirror document, a
 vendor bill for zero dated today, for the tax of what was paid since the
-correction and not yet given back. It can be used after each part payment.
+correction and not yet given back. It can be used after each part payment. On a bill payable in instalments
+only what is still owed on the instalments already corrected holds the
+deduction back; an instalment whose time limit has not run out does not.
 It is refused after the end of the second calendar year following the last
 payment (odst. 9).
 
 The bill shows where it stands under *Other Info*: *Stav § 74b* and the
 documents made for it.
+
+### After the creditor's correction: odst. 1 and 2 {#par74b-creditor}
+
+When the supplier corrects the tax base of an unrecoverable receivable
+([§ 46 to § 46d](law:cz/2004/235)), you must reduce the deduction in the
+period in which you learnt of it (odst. 1), and you may raise it again when
+the supplier later changes, adds to or cancels the correction in your favour
+(odst. 2). Nothing in the books tells when that happens, so no search finds
+these cases: you start from the supplier's opravný daňový doklad. On the
+posted bill use **Oprava věřitele (§ 74b odst. 1, 2)**:
+
+| Field | Meaning |
+|---|---|
+| Oprava | *Snížení odpočtu (odst. 1)* or *Zvýšení opraveného odpočtu (odst. 2)*. |
+| Evidenční číslo opravného daňového dokladu | The number of the supplier's document. The correction is reported under it in B.2 of the kontrolní hlášení. Empty where the supplier had no duty to issue one; the number of the bill is then used. |
+| Den opravy věřitele | Odst. 1: the day you learnt of the correction, as a rule the day the document was delivered; the reduction is dated on it. Odst. 2: the day the document was delivered or the facts occurred. |
+| Uplatnit ke dni | Odst. 2 only: a later day to claim the raised deduction on. It cannot be before the supplier's correction nor after the end of the second calendar year following it (odst. 8). |
+| Daň podle opravy věřitele | The tax by which the supplier's document changes the tax of this bill, positive, in Czech crowns. |
+| Účet nákladu | As in the other wizard; the account of an earlier correction of the bill is proposed. |
+
+The right-hand side shows the deduction claimed, by how much it stands
+reduced by every § 74b document of the bill, and the most this correction
+may move. That is odst. 6, which has each correction take all the earlier
+ones into account:
+
+- a reduction is refused beyond the deduction claimed less what stands
+  reduced (drafts of reductions count, drafts that give back do not). From
+  2025 the six months of odst. 3 usually run out long before a receivable
+  becomes unrecoverable, so the supplier's correction often finds the tax
+  already given up and changes nothing;
+- raising is refused beyond what the supplier's corrections took and was
+  not raised again. What was reduced for the overdue bill comes back with
+  the payment, by *Vrátit odpočet (§ 74b odst. 4)*, not here;
+- where the supplier's correction came first, the overdue-bill wizard takes
+  only what the unpaid part still holds beyond it.
+
+**Připravit opravu** creates the draft: the same zero document as above,
+flagged P and marked *§ 74b odst. 1 a 2*. On a bill with more than one rate
+the tax entered is split between the rates in proportion to the deduction;
+compare the draft with the supplier's document and adjust it before posting.
+A posted reduction cannot be reset to draft while a document that gave it
+back is posted.
+
+For a bill whose deduction arose before 2025 the wizard warns that § 74b in
+its present wording does not apply (Act No. 461/2024 Sb., čl. II bod 17) and
+still prepares the document, which has the same shape under the earlier
+wording.
 
 ## Historical rates {#historic-rates}
 
@@ -282,12 +343,18 @@ three years between are not excluded by its dates.
 
 ## Limitations {#limitations}
 
-- **§ 74b covers the overdue bill (odst. 3 and 4) only**, not the
-  corrections that follow a creditor's correction of an unrecoverable
-  receivable (odst. 1 and 2); flag those documents by hand. Bills under
-  reverse charge are left out: no VAT is owed to the supplier there. Bills
-  payable in instalments are listed in the wizard but not corrected, because
-  each instalment has its own time limit. "Paid" means reconciled in Odoo,
+- **§ 74b odst. 1 and 2 are prepared, not found.** The module cannot know
+  that a supplier corrected an unrecoverable receivable; it builds the
+  document from what you enter and keeps the limits of odst. 6 and 8. It
+  does not check odst. 5 (after an assignment the deduction is raised only
+  up to the base of what you paid the assignee) and does not judge the
+  supplier's document.
+- **§ 74b odst. 3 and 4.** Bills under
+  reverse charge are left out: no VAT is owed to the supplier there. That
+  each instalment has its own six months is our reading of odst. 3 (the law
+  does not name instalments); so is measuring the unpaid part of an
+  instalment from the payments Odoo reconciled against that instalment's
+  line. "Paid" means reconciled in Odoo,
   dated by the later of the two entries reconciled; a supplier's credit note
   set against the bill counts as payment. Whether the bill is unpaid is read
   from the books, so reconcile payments before running the wizard.

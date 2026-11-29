@@ -320,6 +320,13 @@ class TestTravelProcess(TestExpenseCommon):
         self._post_and_pay(clearings)
         self.assertAlmostEqual(advance.clearing_residual, 56.20)
         self.assertAlmostEqual(sum(clearings.mapped("amount_to_pay")), 0.0)
+        if advance.state != "paid":
+            # Enterprise accounting: the advance is "in payment" until its
+            # bank statement line is matched, and only a paid one is
+            # returned.
+            with self.assertRaises(UserError):
+                advance.action_return_advance()
+            return
         self._register_payment(advance.action_return_advance(), 56.20)
         self.assertAlmostEqual(advance.clearing_residual, 0.0)
 

@@ -17,6 +17,8 @@ class TestEcSummaryVies(TransactionCase):
         # it — the suite reported "0 tests" rather than a failure, so nothing
         # here had run since the check was added.
         cls.env.company.vat = "SK2022334446"
+        if not cls.env.company.account_fiscal_country_id:
+            cls.env.company.account_fiscal_country_id = cls.env.ref("base.us")
         cls.env.company.vies_use_direct = True
         template = cls.env["ir.ui.view"].create({
             "name": "test sv template", "type": "qweb",
@@ -37,7 +39,10 @@ class TestEcSummaryVies(TransactionCase):
             b"</xsd:schema>"
         )
         version = cls.env["cssk.ec.summary.statement.version"].create({
-            "name": "T", "country_id": cls.env.ref("base.sk").id,
+            # The company's own country (the export refuses a version of
+            # another one) — not Slovakia, which would wake the Slovak
+            # výkaz's own export checks.
+            "name": "T", "country_id": cls.env.company.account_fiscal_country_id.id,
             "valid_from": "2025-01-01",
             "xml_template_ref_id": template.id,
             "xml_root_element": "SDV",

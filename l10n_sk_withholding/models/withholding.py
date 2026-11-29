@@ -101,8 +101,13 @@ class Withholding(models.Model):
         "res.company", required=True, default=lambda self: self.env.company
     )
     currency_id = fields.Many2one(related="company_id.currency_id")
+    # Picked as a month (widget cssk_period, l10n_cssk_core); a new notice
+    # opens on the last closed month, the one that is due.
     period = fields.Date(
-        required=True, help="First day of the reported calendar month."
+        required=True, help="First day of the reported calendar month.",
+        default=lambda self: fields.Date.subtract(
+            fields.Date.start_of(fields.Date.context_today(self), "month"),
+            months=1),
     )
     date_from = fields.Date(related="period", string="Period start")
     date_to = fields.Date(compute="_compute_date_to")
@@ -784,6 +789,27 @@ class Withholding(models.Model):
         if hashlib.sha256(schema).hexdigest() != wire4311.SCHEMA_SHA256:
             raise UserError(_("The pinned withholding schema changed unexpectedly."))
         etree.XMLSchema(etree.fromstring(schema)).assertValid(etree.fromstring(content))
+        return True
+
+    def _cssk_check_period_for_export(self):
+        """Refuse to export a notice whose month the form cannot be filed
+        for: not the first day of a month, or a month before the form
+        (OZN4311v26) applies. Checked at export, as for the other monthly and
+        quarterly filings (cssk.statutory.period.mixin), so a draft saves."""
+        for rec in self:
+            if not rec.period:
+                continue
+            if rec.period.day != 1:
+                raise UserError(_(
+                    "%(notice)s cannot be exported: its period must be the "
+                    "first day of the reported month, not %(date)s.",
+                    notice=rec.display_name, date=rec.period))
+            if rec.period.year < 2026:
+                raise UserError(_(
+                    "%(notice)s cannot be exported: the OZN4311v26 form applies "
+                    "from January 2026, and %(month)s is earlier.",
+                    notice=rec.display_name,
+                    month=rec.period.strftime("%m/%Y")))
         return True
 
     def action_export_xml(self):

@@ -1,7 +1,7 @@
 ---
 title: CZ účetní výkazy (rozvaha / VZZ)
 summary: Česká rozvaha, výkaz zisku a ztráty, přehled o peněžních tocích a přehled o změnách vlastního kapitálu sestavené z účetnictví a připravené k podání s přiznáním k dani z příjmů právnických osob.
-verified: 19.0.1.3.0
+verified: 19.0.1.4.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -131,6 +131,52 @@ a ztráty. Pro zkrácený rozsah vyberte před výpočtem v poli *Verze* verzi
   vlastního kapitálu a změny za rok po složkách; řádek *Kontrola* ukáže
   případný rozdíl.
 
+## Účetní závěrka jako jedno PDF {#pdf}
+
+Sbírka listin přijímá závěrku jako PDF. *Účetnictví → Výkazy → Zákonné
+výkazy → Účetní závěrka (PDF)*, *Nový*, spojí její části do jednoho
+dokumentu ([§ 18 zákona o účetnictví](law:cz/1991/563)):
+
+1. **Připojte výkazy.** *Rozvaha* a *Výkaz zisku a ztráty*, vypočtené, za
+   stejné období; výběr rozvahy vyplní období. *Přehled o peněžních tocích*
+   a *Přehled o změnách vlastního kapitálu* jsou nepovinné: malé a mikro
+   účetní jednotky je sestavovat nemusí.
+2. **Vyplňte údaje** na první záložce, tedy to, co vyjmenovává § 18 odst. 3.
+   Název, sídlo a IČO se berou ze společnosti. *Zápis ve veřejném rejstříku*
+   se navrhne z pole *Trade registry* společnosti, *Právní forma* z typu
+   subjektu, *podpisový záznam* z podepisující osoby českých daňových
+   tiskopisů, je-li vyplněna; vše lze zde upravit. Doplňte *Předmět
+   podnikání* a *Okamžik sestavení*.
+3. **Napište přílohu** na dalších dvou záložkách: jedno pole pro každý údaj,
+   který [§ 39 odst. 1 vyhlášky](law:cz/2002/500) žádá po každé účetní
+   jednotce (oceňování, odpisy a opravné položky, přepočet cizích měn,
+   reálná hodnota, pohledávky a dluhy se splatností nad pět let, věcné
+   záruky, zálohy a úvěry členům orgánů, mimořádné položky, závazkové
+   vztahy nevykázané v rozvaze), průměrný počet zaměstnanců, vlastní podíly
+   (odst. 2), události po rozvahovém dni a *Další informace* pro to, co
+   navíc uvádí střední a velká účetní jednotka (§ 39b, § 39c). Prázdné pole
+   netiskne ani nadpis.
+4. **Vytvořit PDF.** Dokument se uloží k záznamu a stáhne.
+
+PDF začíná údaji o účetní jednotce, následuje každý výkaz na vlastních
+stranách (rozvaha jako AKTIVA se sloupci *Brutto*, *Korekce*, *Netto*
+a netto minulého období, a PASIVA) a příloha, znovu s údaji o účetní
+jednotce a s podpisovým záznamem. Částky jsou **v celých tisících**, jak
+stanoví [§ 4 odst. 9 vyhlášky](law:cz/2002/500), každá zaokrouhlena
+samostatně, polovina od nuly; *v celých milionech* se připouští jen při
+aktivech celkem alespoň 10 000 000 000. Každá část nese označení jednotky
+a měny.
+
+Tisk se odmítne: bez obou výkazů, s výkazem nevypočteným nebo za jiné
+období, bez právní formy, předmětu podnikání, okamžiku sestavení nebo
+podepisující osoby, s okamžikem sestavení před rozvahovým dnem a tehdy,
+když se AKTIVA a PASIVA rozvahy liší.
+
+Podpis se k PDF připojuje mimo Odoo. Tentýž soubor lze podat rejstříkovému
+soudu přímo, nebo ho přiložit k žádosti v přiznání k dani z příjmů
+právnických osob ([module:l10n_cz_dppo](module:l10n_cz_dppo#registry)) jako
+*přílohu*.
+
 ## Podání {#filing}
 
 - **S přiznáním k dani z příjmů právnických osob.** Vypočtenou rozvahu a
@@ -142,10 +188,18 @@ a ztráty. Pro zkrácený rozsah vyberte před výpočtem v poli *Verze* verzi
   neexistuje, verze to uvádějí a soubor se exportuje bez ověření XSD. Není
   určen k podání; jako pracovní podklad použijte obrazovku a export do XLSX
   ([module:l10n_cssk_fs_xlsx](module:l10n_cssk_fs_xlsx)).
-- PDF výkazů pro sbírku listin modul nevytváří.
+- **Do sbírky listin přímo:** [PDF účetní závěrky](#pdf).
 
 ## Omezení {#limitations}
 
+- **PDF není tiskopis.** Úřední podoba výkazů neexistuje; dokument dodržuje
+  pořadí položek podle vyhlášky a tiskne všechny řádky daného rozsahu
+  včetně nulových. Příloha je to, co napíšete: modul neposuzuje, zda je pro
+  vaši kategorii úplná, nesestavuje přehled pohybů dlouhodobého majetku
+  (§ 39a, § 39b) a průměrný počet zaměstnanců bere tak, jak je zadán.
+  Zaokrouhlením každého řádku na tisíce se součet může od svých částí lišit
+  o tisíc; AKTIVA a PASIVA se porovnávají tak, jak se tisknou. Soubor není
+  podepsán a nikam se neodesílá.
 - **Jen umístění časového rozlišení v D.** Vyhláška dovoluje vykázat časové
   rozlišení buď v C.II.3. / C.III., nebo v D. ([§ 3 odst. 3 a
   4](law:cz/2002/500)); oba rozsahy používají D.

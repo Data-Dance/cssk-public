@@ -2010,6 +2010,205 @@ class TestSkKvDphCompute(AccountTestInvoicingCommon):
         self.assertAlmostEqual(b31.total_tax_amount, half.amount, 2)
         self.assertAlmostEqual(b31.total_deducted_amount, half.amount / 2, 2)
 
+    # --- D and O are the posted tax lines, to the cent -------------------
+    def _tax_23(self, xmlid="vs_tuz_23"):
+        tax = self.env.ref(f"account.{self.company.id}_{xmlid}")
+        self.assertEqual(tax.amount, 23.0, "fixture")
+        return tax
+
+    def _pin_vat(self, bill, amounts):
+        """Set the bill's tax lines to ``amounts`` (in line order), as a user
+        does when the supplier's printed VAT differs by a cent."""
+        tax_lines = bill.line_ids.filtered("tax_line_id").sorted(
+            lambda l: (l.tax_repartition_line_id.sequence,
+                       l.tax_repartition_line_id.id))
+        self.assertEqual(len(tax_lines), len(amounts), "fixture")
+        payable = bill.line_ids.filtered(
+            lambda l: l.account_id.account_type == "liability_payable")
+        delta = sum(amounts) - sum(tax_lines.mapped("balance"))
+        bill.write({"line_ids": [
+            Command.update(line.id, {"amount_currency": amount,
+                                     "balance": amount})
+            for line, amount in zip(tax_lines, amounts)
+        ] + [Command.update(payable.id, {
+            "amount_currency": payable.amount_currency - delta,
+            "balance": payable.balance - delta})]})
+
+    def _bill_23(self, ref, amounts, tax=None, vat=None, post=True):
+        bill = self.init_invoice(
+            "in_invoice", partner=self.partner_a, invoice_date="2026-06-12",
+            amounts=amounts, taxes=tax or self._tax_23())
+        bill.ref = ref
+        if vat is not None:
+            self._pin_vat(bill, vat)
+        if post:
+            bill.action_post()
+        return bill
+
+    def _posted_vat(self, bill, deducted_only=False):
+        lines = bill.line_ids.filtered(
+            lambda l: l.tax_line_id
+            and l.tax_repartition_line_id.factor_percent > 0)
+        if deducted_only:
+            lines = lines.filtered(
+                lambda l: l.tax_repartition_line_id.use_in_tax_closing)
+        return round(sum(lines.mapped("balance")), 2)
+
+    def test_b2_files_the_posted_vat_of_a_bill_with_discount_lines(self):
+        """Three bills as an accountant filed them, against what we computed.
+
+        Each carries negative lines (discounts, a deposit given back) and a
+        VAT pinned to the supplier's printed figure, one cent off the sum of
+        the per-line taxes. The ledger, and the VAT return that reads its
+        tags, held 78.75 / 136.49 / 3.86; B.2 filed 78.76 / 136.48 / 3.87,
+        because a document of mixed signs was re-derived line by line.
+        """
+        self.company.tax_calculation_rounding_method = "round_per_line"
+        cases = (
+            ("DF-A", [205.76, -41.15, 90.98, 77.41, 11.79, -2.36, 2.17, -2.17],
+             342.43, 78.76, 78.75),
+            ("DF-B", [593.41, 1.50, -1.50], 593.41, 136.48, 136.49),
+            ("DF-C", [12.46, 2.24, -0.45, 2.52, 1.50, -1.50], 16.77, 3.87, 3.86),
+        )
+        bills = {}
+        for ref, amounts, base, per_line, printed in cases:
+            bill = self._bill_23(ref, amounts, post=False)
+            self.assertAlmostEqual(
+                bill.amount_tax, per_line, 2,
+                msg="fixture: the per-line VAT of %s" % ref)
+            self._pin_vat(bill, [printed])
+            bill.action_post()
+            self.assertAlmostEqual(bill.amount_total, base + printed, 2)
+            bills[ref] = bill
+        st = self._make_statement()
+        st.action_compute_lines()
+        rows = {row.entry_ref: row for row in st.sk_section_b2_ids}
+        self.assertEqual(set(rows), set(bills))
+        for ref, _amounts, base, _per_line, printed in cases:
+            with self.subTest(ref=ref):
+                row = rows[ref]
+                self.assertEqual(round(row.tax_base_amount, 2), base)
+                self.assertEqual(round(row.tax_amount, 2), printed, "D")
+                self.assertEqual(round(row.deducted_amount, 2), printed, "O")
+                self.assertEqual(
+                    round(row.tax_amount, 2), self._posted_vat(bills[ref]))
+                self.assertTrue(row.source_reconciles)
+        self.assertEqual(
+            round(sum(st.sk_section_b2_ids.mapped("deducted_amount")), 2),
+            round(sum(self._posted_vat(b, True) for b in bills.values()), 2),
+            "the section adds up to the tagged tax lines the return reads")
+
+    def test_b1_files_the_self_assessed_vat_as_posted(self):
+        """8.50 + 3.24 at 23 % self-assesses 1.96 + 0.75 = 2.71 per line;
+        23 % of 11.74 is 2.70, which is in no ledger."""
+        rc = self.env["account.tax"].search([
+            ("company_id", "=", self.company.id),
+            ("type_tax_use", "=", "purchase"),
+            ("cssk_control_is_reverse_charge", "=", True),
+            ("amount", "=", 23.0)], limit=1)
+        if not rc:
+            self.skipTest("no 23 % self-assessed purchase tax in this chart")
+        self.company.tax_calculation_rounding_method = "round_per_line"
+        bill = self._bill_23("DF-EU", [8.50, 3.24], tax=rc)
+        output = bill.line_ids.filtered(
+            lambda l: l.tax_line_id
+            and l.tax_repartition_line_id.factor_percent < 0)
+        self.assertEqual(round(-sum(output.mapped("balance")), 2), 2.71,
+                         "fixture: the ledger holds 2.71")
+        st = self._make_statement()
+        st.action_compute_lines()
+        b1 = st.sk_section_b1_ids
+        self.assertEqual(len(b1), 1)
+        self.assertEqual(round(b1.tax_base_amount, 2), 11.74)
+        self.assertEqual(round(b1.tax_amount, 2), 2.71)
+        self.assertEqual(round(b1.deducted_amount, 2), 2.71)
+
+    def test_o_of_a_half_deduction_is_the_half_the_ledger_deducted(self):
+        """Which half takes the odd cent is decided on the bill.
+
+        VAT 32.91 splits 16.45 / 16.46 or 16.46 / 16.45 depending on the
+        order of the tax's legs, and a user can move the cent by hand. O is
+        the tax line on the VAT account either way, never "D times a half".
+        """
+        half = self._partial_tax(self._tax_23(), 50, "23 % 50/50 odd")
+        as_computed = self._bill_23("DF-V1", [143.09], tax=half)
+        self.assertEqual(as_computed.amount_tax, 32.91, "fixture")
+        moved = self._bill_23("DF-V2", [143.09], tax=half, post=False)
+        first = self._posted_vat(as_computed, True)
+        other = round(32.91 - first, 2)
+        self.assertEqual({first, other}, {16.45, 16.46}, "fixture")
+        # the deducted leg is the first of ``_partial_tax``'s two
+        self._pin_vat(moved, [other, first])
+        moved.action_post()
+        self.assertEqual(self._posted_vat(moved, True), other, "fixture")
+        st = self._make_statement()
+        st.action_compute_lines()
+        rows = {row.entry_ref: row for row in st.sk_section_b2_ids}
+        for ref, bill, deducted in (("DF-V1", as_computed, first),
+                                    ("DF-V2", moved, other)):
+            with self.subTest(ref=ref):
+                self.assertEqual(round(rows[ref].tax_amount, 2), 32.91)
+                self.assertEqual(round(rows[ref].deducted_amount, 2), deducted)
+
+    def test_one_row_mixing_a_full_and_a_half_deduction(self):
+        """Fuel at 50 % and goods in full on one bill, same rate, one row:
+        D is the whole VAT, O the two deducted tax lines added up."""
+        full = self._tax_23()
+        half = self._partial_tax(full, 50, "23 % 50/50 mixed")
+        bill = self.init_invoice(
+            "in_invoice", partner=self.partner_a, invoice_date="2026-06-12",
+            amounts=[143.09, -10.0], taxes=half)
+        bill.write({"invoice_line_ids": [Command.create({
+            "name": "goods", "quantity": 1, "price_unit": amount,
+            "tax_ids": [Command.set(full.ids)],
+        }) for amount in (90.98, -2.36)]})
+        bill.ref = "DF-MIX"
+        bill.action_post()
+        st = self._make_statement()
+        st.action_compute_lines()
+        b2 = st.sk_section_b2_ids
+        self.assertEqual(len(b2), 1)
+        self.assertEqual(round(b2.tax_amount, 2), self._posted_vat(bill))
+        self.assertEqual(
+            round(b2.deducted_amount, 2), self._posted_vat(bill, True))
+        self.assertLess(b2.deducted_amount, b2.tax_amount)
+
+    def test_two_rates_with_discounts_each_file_their_own_posted_vat(self):
+        self.company.tax_calculation_rounding_method = "round_per_line"
+        low = self.env.ref(f"account.{self.company.id}_vs_tuz_19")
+        self.assertEqual(low.amount, 19.0, "fixture")
+        high = self._tax_23()
+        bill = self.init_invoice(
+            "in_invoice", partner=self.partner_a, invoice_date="2026-06-12",
+            amounts=[205.76, -41.15, 2.17], taxes=high)
+        bill.write({"invoice_line_ids": [Command.create({
+            "name": "low", "quantity": 1, "price_unit": amount,
+            "tax_ids": [Command.set(low.ids)],
+        }) for amount in (12.46, -0.45, 2.52)]})
+        bill.ref = "DF-2R"
+        by_tax = {
+            line.tax_line_id: line
+            for line in bill.line_ids.filtered("tax_line_id")}
+        # one cent off on each rate, in opposite directions
+        pinned = {high: round(by_tax[high].balance - 0.01, 2),
+                  low: round(by_tax[low].balance + 0.01, 2)}
+        bill.write({"line_ids": [
+            Command.update(by_tax[tax].id, {
+                "amount_currency": amount, "balance": amount})
+            for tax, amount in pinned.items()]})
+        bill.action_post()
+        self.assertEqual(
+            {t: round(l.balance, 2) for t, l in by_tax.items()}, pinned,
+            "fixture: the pinned VAT survived posting")
+        st = self._make_statement()
+        st.action_compute_lines()
+        rows = {row.tax_rate: row for row in st.sk_section_b2_ids}
+        self.assertEqual(set(rows), {23.0, 19.0})
+        self.assertEqual(round(rows[23.0].tax_amount, 2), pinned[high])
+        self.assertEqual(round(rows[19.0].tax_amount, 2), pinned[low])
+        self.assertEqual(round(rows[23.0].deducted_amount, 2), pinned[high])
+        self.assertEqual(round(rows[19.0].deducted_amount, 2), pinned[low])
+
     # --- a credit note to a D.2 supply stays in D.2 --------------------
     def test_a_credit_note_to_a_private_individual_reduces_d2(self):
         """"Dobropis k vystavenej faktúre, ktorá patrila pôvodne do D2, patrí
@@ -3022,25 +3221,23 @@ class TestKvReportsTheInvoicedTax(AccountTestInvoicingCommon):
             (rc.flatten_taxes_hierarchy() - flat) == self.env["account.tax"],
             "flattening then subtracting must empty the set")
 
-    def test_a_mixed_sign_document_keeps_the_derived_tax(self):
-        """Apportioning by base share needs the shares to mean something.
+    def test_a_mixed_sign_document_is_not_apportioned_by_base_share(self):
+        """Base share needs the shares to mean something; mixed signs do not.
 
         A document mixing signs for one tax — goods and a return line, or an
-        invoice carrying a discount — can net to a figure that is a rounding
-        artefact of two large opposite numbers, and a line's share of it then
-        swings wildly. The shares would still sum to the document's total, so
-        a row over the whole document stays right; one whose lines land in
-        different sections would not. Refuse, and keep the stable figure.
+        invoice carrying a discount — can net to a figure that is small beside
+        its parts, and a line's base share of the tax then swings wildly:
+        100.00 and -99.97 net to 0.03, and the share of the first line would
+        be 33.33 where its own tax is 20.00.
+
+        So each line keeps the tax of its own base and only the cents the
+        document's rounding left over move, onto the largest line. The lines
+        still add up to what the document posted — it used to keep the derived
+        figures outright, which lost exactly that.
         """
         tax = self.tax_sale_a
         if tax.amount != 20.0:
             tax = tax.copy({"name": "SK 20% (test)", "amount": 20.0})
-        # 100.00 and -99.97: the net is 0.03, whose tax rounds to 0.01 where
-        # 20 %% of 0.03 is 0.006. Apportioning by base share multiplies that
-        # 0.004 by 100/0.03 — a share of 33.33 where the line's own tax is
-        # 20.00. The numbers are chosen so the instability is visible rather
-        # than theoretical; a net that rounds to no tax at all is caught
-        # earlier and would not exercise this guard.
         move = self.init_invoice(
             "out_invoice", partner=self.partner_a, invoice_date="2026-06-10",
             amounts=[100.0, -99.97], taxes=tax, post=True)
@@ -3050,18 +3247,47 @@ class TestKvReportsTheInvoicedTax(AccountTestInvoicingCommon):
         posted = sum(move.line_ids.filtered("tax_line_id").mapped("balance"))
         self.assertFalse(
             self.company.currency_id.is_zero(posted),
-            "fixture: the document must post a non-zero tax, or the guard is "
-            "never reached")
-        for line in base_lines:
-            self.assertIsNone(
-                line._cssk_posted_tax_amount(
-                    line._cssk_taxes_for_amounts().flatten_taxes_hierarchy()),
-                "a mixed-sign document must not be apportioned")
-        # ...and each line still reports its own derived tax
-        first = base_lines.filtered(lambda l: l.balance < 0)[:1]
+            "fixture: the document must post a non-zero tax")
+        shares = {
+            line: line._cssk_posted_tax_amount(
+                line._cssk_taxes_for_amounts().flatten_taxes_hierarchy())
+            for line in base_lines}
         self.assertAlmostEqual(
-            abs(first._cssk_base_and_tax_amounts()[1]),
-            abs(first.balance) * 20.0 / 100.0, places=2)
+            sum(shares.values()), posted, places=6,
+            msg="the lines must add up to the posted tax")
+        for line, share in shares.items():
+            self.assertAlmostEqual(
+                abs(share), abs(line.balance) * 20.0 / 100.0, delta=0.011,
+                msg="each line stays within a cent of its own tax")
+
+    def test_a_pinned_cent_lands_on_the_largest_line(self):
+        """The supplier printed one cent less than the lines add up to."""
+        tax = self.tax_sale_a
+        if tax.amount != 20.0:
+            tax = tax.copy({"name": "SK 20% (test)", "amount": 20.0})
+        move = self.init_invoice(
+            "in_invoice", partner=self.partner_a, invoice_date="2026-06-10",
+            amounts=[50.0, 200.0, -30.0],
+            taxes=self.tax_purchase_a.copy(
+                {"name": "SK 20% in (test)", "amount": 20.0}))
+        tax_line = move.line_ids.filtered("tax_line_id")
+        payable = move.line_ids.filtered(
+            lambda l: l.account_id.account_type == "liability_payable")
+        self.assertAlmostEqual(tax_line.balance, 44.0, 2, msg="fixture")
+        move.write({"line_ids": [
+            Command.update(tax_line.id, {
+                "amount_currency": 43.99, "balance": 43.99}),
+            Command.update(payable.id, {
+                "amount_currency": payable.amount_currency + 0.01,
+                "balance": payable.balance + 0.01})]})
+        move.action_post()
+        self.assertAlmostEqual(tax_line.balance, 43.99, 2, msg="fixture")
+        got = {
+            round(line.balance, 2):
+                round(line._cssk_base_and_tax_amounts()[1], 2)
+            for line in move.line_ids.filtered(
+                lambda l: not l.tax_line_id and l.tax_ids)}
+        self.assertEqual(got, {50.0: 10.0, 200.0: 39.99, -30.0: -6.0})
 
     def test_a_sibling_carrying_the_GROUP_is_still_a_sibling(self):
         """The denominator must not shrink because a line holds the parent.

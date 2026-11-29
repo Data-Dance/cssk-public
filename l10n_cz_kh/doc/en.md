@@ -1,7 +1,7 @@
 ---
 title: CZ VAT Control Statement (Kontrolní hlášení)
 summary: The Czech kontrolní hlášení (DPHKH1) — sections A.1 to B.3 computed from the books with the 10 000 CZK split, checked against the form's requirements and exported as the EPO XML in the current structure for any period.
-verified: 19.0.1.12.0
+verified: 19.0.1.13.0
 ---
 
 ## What it is for {#purpose}
@@ -42,7 +42,13 @@ hodnoty. Statutory terms are given in Czech, as on the form.
 - **Deadlines.** A legal person files for each calendar month, within 25 days
   after its end. A natural person files within the deadline for its VAT
   return, so monthly or quarterly according to its tax period. The deadlines
-  cannot be extended — [§ 101e](law:cz/2004/235).
+  cannot be extended — [§ 101e](law:cz/2004/235). A new statement of a
+  company whose person type is a legal person therefore opens monthly,
+  whatever its previous statements were, and a quarterly statement of a
+  legal person is refused at export. "Legal person" is what the XML states
+  (*typ_ds* from the person type in
+  [module:l10n_cz_statutory](module:l10n_cz_statutory)); a company with no
+  person type set is filed, and so checked, as one.
 - **Corrections.** Before the deadline, a filed statement can be replaced by
   an **opravné** kontrolní hlášení, and the previous one is disregarded. An
   error found after the deadline must be corrected by a **následné**

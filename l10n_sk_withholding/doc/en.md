@@ -1,7 +1,7 @@
 ---
 title: Slovak withholding tax notice
 summary: Resident dividends and author income, actual settlements, OZN4311v26 and Annex A.
-verified: 19.0.1.1.0
+verified: 19.0.1.2.0
 ---
 
 ## What it is for {#purpose}
@@ -13,7 +13,8 @@ export, retained filing and receipt workflow.
 
 ## Common case {#common-case}
 
-1. Select the company/month, actual preparation/filing dates, preparer and
+1. Select the company and the month (picked as a month; a new notice opens
+   on the last closed one), the actual preparation/filing dates, preparer and
    withholding account 342. Confirm that no other resident withholding titles
    are missing: row 01 must include all resident withholding for the month.
 2. Add the dividend recipient, completed profit period, actual decision and

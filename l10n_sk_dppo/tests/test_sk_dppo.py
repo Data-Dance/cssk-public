@@ -1,6 +1,10 @@
 # Copyright 2026 Data Dance s.r.o.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+import base64
+
+from lxml import etree
+
 from odoo import Command
 from odoo.exceptions import UserError
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
@@ -28,6 +32,51 @@ class TestSkDppo(AccountTestInvoicingCommon):
         })
         ret.action_compute_lines()
         return ret
+
+    def test_what_the_official_form_asked_for(self):
+        """A return was loaded into Finančná správa's own form (DPPOv25) on
+        2026-11-28 and checked there. The form wants tabuľka F to carry what
+        r. 100 is made of, the rate on r. 550 in two characters, the § 50
+        part ticked off or filled, and at least five attachments."""
+        income = self.company_data["default_account_revenue"]
+        expense = self.company_data["default_account_expense"]
+        receivable = self.company_data["default_account_receivable"]
+        self.env["account.move"].create({
+            "move_type": "entry", "date": "2025-06-30",
+            "journal_id": self.company_data["default_journal_misc"].id,
+            "line_ids": [
+                (0, 0, {"account_id": income.id, "credit": 50000.0}),
+                (0, 0, {"account_id": expense.id, "debit": 14000.0}),
+                (0, 0, {"account_id": receivable.id, "debit": 36000.0})],
+        }).action_post()
+        ret = self._make()
+        self.assertTrue(ret.l10n_sk_no_par50)
+        self.assertEqual(ret.l10n_sk_attachment_count, 5)
+        ret.action_export_xml()
+        root = etree.fromstring(base64.b64decode(ret.xml_attachment_id.datas))
+        table = root.find(".//tabF")
+        self.assertEqual(
+            [table.findtext(row) for row in ("r01", "r02", "r03")],
+            ["50000.00", "14000.00", "36000.00"])
+        self.assertEqual(root.findtext(".//r100"), table.findtext("r03"))
+        self.assertEqual(root.findtext(".//r550"), "10")
+        self.assertEqual(root.findtext(".//c7paragraf50"), "1")
+        self.assertEqual(root.findtext(".//pocetPriloh"), "5")
+        ret.state = "preview"
+        ret.write({"l10n_sk_no_par50": False, "l10n_sk_attachment_count": 7})
+        ret.action_export_xml()
+        root = etree.fromstring(base64.b64decode(ret.xml_attachment_id.datas))
+        self.assertEqual(root.findtext(".//c7paragraf50"), "0")
+        self.assertEqual(root.findtext(".//pocetPriloh"), "7")
+
+    def test_table_f_stays_empty_where_it_does_not_explain_row_100(self):
+        """An overridden r. 100 the ledger does not add up to: a table that
+        disagrees with it would be a wrong one, so none is written and the
+        form says so."""
+        ret = self._make()
+        line = ret.line_ids.filtered(lambda l: l.code == "r100")
+        line.write({"value": 1234.0, "is_overridden": True})
+        self.assertEqual(ret._l10n_sk_dppo_xml_table_f(), {})
 
     # ------------------------------------------------------------------
     # Oznámenie MF/014310/2026-721: the vzor follows the filing deadline.

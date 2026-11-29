@@ -204,6 +204,17 @@ Každé XML, které bylo kdy označeno jako podané, zůstává v poli **Histori
 podání**, takže i po vrácení, přepočtu a novém podání je původně podaná kopie
 k dispozici. Číslo podání z portálu zapište do pole **Reference podání**.
 
+**Období.** Přiznání k DPH, kontrolní hlášení a souhrnné hlášení se podávají
+za kalendářní měsíc nebo kalendářní čtvrtletí a vybírají ho stejně: *Typ
+období*, potom *Období* — jedno pole, které ukazuje „říjen 2026“ nebo
+„Q4 2026“ a nabízí měsíce nebo čtvrtletí roku se šipkami pro změnu roku. Nové
+podání se otevře na posledním uzavřeném období a podle něj se vybere verze
+formuláře platná pro období a s ní řádný druh podání. Slovenská hlášení
+o sražené dani a o dani z finančních transakcí, která jsou měsíční, vybírají
+měsíc ve stejném poli. Podání, jehož období není celý kalendářní měsíc nebo
+čtvrtletí, nebo jehož verze pro ně neplatí, se uloží (koncept nebo
+historické podání tak, jak bylo podáno), ale jeho XML se neexportuje.
+
 **Historická podání.** Podání převzaté z předchozího systému je ve stavu
 *Historické podání*: zaznamenává, co bylo skutečně podáno, a nelze ho
 vypočítat, exportovat ani podat. Lze k němu vytvořit dodatečné podání a lze ho

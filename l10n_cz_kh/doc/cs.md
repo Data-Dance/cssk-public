@@ -1,7 +1,7 @@
 ---
 title: Kontrolní hlášení DPH (DPHKH1)
 summary: České kontrolní hlášení (DPHKH1) — oddíly A.1 až B.3 vypočtené z účetnictví s hranicí 10 000 Kč, zkontrolované podle požadavků formuláře a exportované jako XML pro EPO v aktuální struktuře pro jakékoli období.
-verified: 19.0.1.12.0
+verified: 19.0.1.13.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -40,7 +40,12 @@ Odkazy jsou na zákon č. 235/2004 Sb., o dani z přidané hodnoty.
 - **Lhůty.** Právnická osoba podává za kalendářní měsíc, do 25 dnů po jeho
   skončení. Fyzická osoba podává ve lhůtě pro podání daňového přiznání, tedy
   měsíčně nebo čtvrtletně podle svého zdaňovacího období. Lhůty nelze
-  prodloužit — [§ 101e](law:cz/2004/235).
+  prodloužit — [§ 101e](law:cz/2004/235). Nové hlášení společnosti, jejíž
+  typ osoby je právnická osoba, se proto otevře jako měsíční bez ohledu na
+  předchozí hlášení a čtvrtletní hlášení právnické osoby se při exportu
+  odmítne. „Právnická osoba“ je to, co uvádí XML (*typ_ds* podle typu osoby
+  v [module:l10n_cz_statutory](module:l10n_cz_statutory)); společnost bez
+  nastaveného typu osoby se podává, a tedy i kontroluje, jako právnická.
 - **Opravy.** Před uplynutím lhůty lze podané hlášení nahradit **opravným**
   kontrolním hlášením; k předchozímu se nepřihlíží. Chybu zjištěnou po
   uplynutí lhůty je plátce povinen napravit **následným** kontrolním

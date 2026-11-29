@@ -8,6 +8,31 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Fixed
+~~~~~
+
+- **The phone numbers of the return are written without spaces**
+  (19.0.1.16.3). A return was loaded into Finančná správa's own form
+  (DPHv25, the public catalogue of forms) and checked there: "+421 2 1234
+  5678" was refused, "Maximálna dĺžka položky 'Telefónne číslo' musí byť:
+  13". The schema says only ``xsd:string``. Nothing else was reported.
+
+[19.0.1.17.0] — 2026-11-29
+--------------------------
+
+Changed
+~~~~~~~
+
+- **The kinds of return agree with *priznanie***: *Riadne* / *Opravné* /
+  *Dodatočné*, as tlačivo DPHv25 prints them (*Druh priznania*), not
+  *Riadny* / *Opravný* / *Dodatočný*, the gender of a výkaz. The types are
+  inline rows of each version, so a post-migration renames them in place by
+  code within the Slovak versions — a re-load would append duplicates — and
+  only where the name is still the one this module wrote. Codes and XML
+  values are unchanged.
+- The kind of return shows as *Druh priznania* instead of the shared *Filing
+  Type*.
+
 [19.0.1.16.2] — 2026-11-24
 --------------------------
 

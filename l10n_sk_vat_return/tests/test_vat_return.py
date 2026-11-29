@@ -1190,6 +1190,9 @@ class TestSkVatReturnLegacyExport(AccountTestInvoicingCommon):
         self.assertIsNotNone(root.find(".//adresa/email"))
         self.assertIsNone(root.find(".//adresa/fax"))
         self.assertIsNotNone(root.find(".//osoba/zastupca69aa"))
+        # Without the spaces: Finančná správa's own form counts them into
+        # its limit of 13 characters and refused "+421 2 1234 5678".
+        self.assertEqual(root.findtext(".//adresa/telefon"), "+421212345678")
 
     def test_a_legacy_period_computes_its_own_row_numbers(self):
         """A standard-rate sale lands on r03/r04 and drives r19/r31, not r17/r32.

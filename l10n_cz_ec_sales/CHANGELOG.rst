@@ -8,6 +8,31 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.7.0] — 2026-11-29
+-------------------------
+
+Changed
+~~~~~~~
+
+- **A quarterly souhrnné hlášení with a goods row is refused at export.**
+  Only a payer whose supplies are all services files on the deadline of its
+  VAT return, so quarterly (§ 102 odst. 6); a supply of goods (k_pln_eu 0, 1,
+  2) is reported for each calendar month (odst. 5, 7). A storno row, which
+  withdraws a goods row filed before, does not count. Saving is not refused.
+- The kind of statement shows as *Druh souhrnného hlášení* instead of the
+  shared *Filing Type* (tiskopis 25 5521/a prints *řádné / následné* without a
+  caption).
+
+[19.0.1.6.0] — 2026-11-29
+-------------------------
+
+Added
+~~~~~
+
+- The kód plnění meanings (0 dodání zboží, 1 přemístění obchodního majetku,
+  2 třístranný obchod, 3 poskytnutí služby), shown on the statement lines and
+  in an invoice's statutory footprint.
+
 [19.0.1.5.0] — 2026-11-21
 -------------------------
 

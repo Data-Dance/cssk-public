@@ -196,6 +196,8 @@ The VAT return, control statement, EC sales list and the other forms are separat
 
 Every XML ever marked submitted stays in **Filed history**, so after a reset, recompute and resubmit the originally filed copy is still there. Enter the confirmation number from the portal in **Submission reference**.
 
+**The period.** The VAT return, the control statement and the EC sales list are filed for a calendar month or a calendar quarter, and pick it the same way: *Period Type*, then *Period* — one control showing "October 2026" or "Q4 2026" that offers the months or quarters of a year, with arrows to change the year. A new filing opens on the last closed period, and the form version valid for the period, with the regular kind of filing, is selected from it. The Slovak withholding and transaction tax notices, which are monthly, pick their month in the same control. A filing whose period is not a whole calendar month or quarter, or whose version is not valid for it, saves (a draft, or a historical filing as it was filed) but its XML is not exported.
+
 **Historical filings.** A filing migrated from a previous system is in state *Historical filing*: it records what was actually filed and cannot be computed, exported or submitted. It can be amended, and it can be compared with what Odoo computes for its period (*Compare with computed*, see below).
 
 Filed vs computed
@@ -283,7 +285,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_core``
-- **Version:** 19.0.1.23.0
+- **Version:** 19.0.1.24.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``account``, ``mail``

@@ -16,6 +16,21 @@ Carry-over to 18.0
 - **19.0.1.6.0 (2026-11-09), not yet on 18.0:** dependency-ordered
   aggregate evaluation (``_cssk_evaluate_line_defs``) and its tests.
 
+[19.0.1.7.0] — 2026-11-29
+-------------------------
+
+Changed
+~~~~~~~
+
+- The kind of return is labelled *Filing Type* (*Druh podania* / *Druh
+  podání*), not *Statement Type* (*Typ výkazu*): a daňové priznanie is not a
+  výkaz. The country modules show it under their form's own name; the field
+  ``country_code`` lets them do it one country at a time.
+  The translated labels a database already holds would survive the upgrade
+  (reflection rewrites only the English one, and the catalogues load without
+  overwriting), so a post-migration drops the old *Typ výkazu* where a field still
+  carries exactly that; the catalogues then fill the new ones in.
+
 [19.0.1.6.1] — 2026-11-16
 -------------------------
 

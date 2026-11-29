@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+      CZ DPSVD2: Vyúčtování daně vybírané srážkou podle zvláštní sazby daně,
+      EPO Pisemnost / DPSVD2. The věty in the order of dpsvd2_epo2.xsd:
+      VetaD (header and Část II.), VetaP (the payer), VetaR (reasons of a
+      dodatečné vyúčtování), VetaO (Část I., one per month), VetaS (its
+      totals), VetaB (příloha of corrections). VetaA, the bank account, has
+      not been filled since zdaňovací období 2012.
+      verzePis is pinned in data/SCHEMA_VERSION.
+    -->
+    <template id="dpsvd2">
+        <Pisemnost nazevSW="Odoo / Data Dance">
+            <DPSVD2 t-att-verzePis="verze_pis">
+                <VetaD t-att="veta_d"/>
+                <VetaP t-att="veta_p"/>
+                <t t-foreach="veta_r" t-as="row"><VetaR t-att="row"/></t>
+                <t t-foreach="veta_o" t-as="row"><VetaO t-att="row"/></t>
+                <VetaS t-att="veta_s"/>
+                <t t-foreach="veta_b" t-as="row"><VetaB t-att="row"/></t>
+            </DPSVD2>
+        </Pisemnost>
+    </template>
+</odoo>

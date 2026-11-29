@@ -1,4 +1,6 @@
-from odoo import fields, models
+import re
+
+from odoo import api, fields, models
 
 
 class ResCompany(models.Model):
@@ -114,6 +116,21 @@ class ResCompany(models.Model):
         "close/reopen mechanics. Leave empty if the year is never closed in "
         "this database.",
     )
+
+    @api.model
+    def _cssk_form_phone(self, value, size=13):
+        """A phone number as a statutory form takes it: the digits and a
+        leading plus, nothing between them, cut to the field's length.
+
+        Finančná správa's own DPH form refuses "+421 2 1234 5678" ("Maximálna
+        dĺžka položky 'Telefónne číslo' musí byť: 13") where the schema says
+        only ``xsd:string``; without the spaces the same number fits.
+        """
+        value = (value or "").strip()
+        digits = re.sub(r"\D", "", value)
+        if not digits:
+            return ""
+        return (("+" if value.startswith("+") else "") + digits)[:size]
 
     def _cssk_retire_registration_info(self):
         """Copy the retired register text into ``trade_registry``.

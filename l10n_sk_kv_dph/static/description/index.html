@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_sk_kv_dph/static/description/index_sk.html">Slovenčina</a></nav>
 <h1>SK VAT Control Statement (KV DPH)</h1>
 <p class="cssk-summary">The Slovak kontrolný výkaz DPH — sections A.1 to D.2 computed from the books, checked against the form&#x27;s requirements and exported as the Finančná správa XML in the form version in force for the period.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.2.12.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/l10n_cssk_kv_kh_base/static/description/index.html"><code>l10n_cssk_kv_kh_base</code></a>, <code>l10n_sk</code></td></tr><tr><th>Extended by</th><td><a href="/l10n_sk_datadance/static/description/index.html"><code>l10n_sk_datadance</code></a>, <a href="/l10n_sk_kv_dph_pos/static/description/index.html"><code>l10n_sk_kv_dph_pos</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.2.13.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/l10n_cssk_kv_kh_base/static/description/index.html"><code>l10n_cssk_kv_kh_base</code></a>, <code>l10n_sk</code></td></tr><tr><th>Extended by</th><td><a href="/l10n_sk_datadance/static/description/index.html"><code>l10n_sk_datadance</code></a>, <a href="/l10n_sk_kv_dph_pos/static/description/index.html"><code>l10n_sk_kv_dph_pos</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>A Slovak VAT payer files a <strong>kontrolný výkaz DPH</strong> (VAT control statement)
@@ -248,7 +248,10 @@ filled in, because the taxable supply date then names the period. The
 deducted tax (<em>Odpočítaná daň</em>) on B.1, B.2, C.2 and B.3 is the part of the
 tax its repartition sends to the VAT account: a vehicle tax that deducts 50 %
 reports half. A § 50 coefficient is honoured the same way only if it is set
-in the tax's repartition.</p>
+in the tax's repartition. Both the tax and the deducted tax of a row are the
+amounts posted on the document's tax lines, cent for cent — also where the
+VAT of a bill was corrected by hand to the supplier's printed figure — so the
+statement adds up to the VAT return of the same period.</p>
 <p>A debit note counts as a correction when it is raised with Odoo's <strong>Debit
 Note</strong> button (module <code>account_debit_note</code>), which links it to the invoice it
 corrects.</p>
@@ -258,7 +261,7 @@ editable; the corrected amounts survive a recompute and are re-applied to the
 row with the same identity. D.2 files its rate-band columns, which are not
 overridable.</p>
 <h2 id="usage">Filing types and corrections</h2>
-<p>The statement types are <strong>Riadny</strong> (R), <strong>Opravný</strong> (O) and <strong>Dodatočný</strong> (D).
+<p>The kinds of statement, under <em>Druh kontrolného výkazu</em> as the tlačivo prints it, are <strong>Riadny</strong> (R), <strong>Opravný</strong> (O) and <strong>Dodatočný</strong> (D).
 Prepare and export the statement as in the
 <a href="/l10n_cssk_kv_kh_base/static/description/index.html#usage">shared guide</a>. Slovak specifics:</p>
 <ul>
@@ -351,7 +354,7 @@ the period (year and month, or year and quarter).</p>
 <p>Use the sale tax for § 69 ods. 12 písm. a) to e) on scrap, emission quotas, opted
 or forced property sales and collateral goods. Only the recipient reports these
 supplies, in B.1, so they appear nowhere in the supplier's statement.</p>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text checked against module version: 19.0.2.12.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text checked against module version: 19.0.2.13.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

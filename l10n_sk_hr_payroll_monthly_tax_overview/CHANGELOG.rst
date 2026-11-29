@@ -18,6 +18,21 @@ Unreleased
   Enterprise, which OEEL forbids from carrying it. What differs between modules
   is now whether they are published, not how they are licensed.
 
+[19.0.2.3.0] — 2026-11-29
+=========================
+
+Changed
+~~~~~~~
+
+- **The kind of filing reads as the form prints it**: *Druh prehľadu* with
+  *Riadny* / *Opravný* (prehlad2026.xsd ``druhPrehladu``: ``riadny``,
+  ``opravny``), untranslated. It read *Correction Type* (*Typ opravy*) with
+  English values.
+- **The form version carries the official title**, *Prehľad o zrazených a
+  odvedených preddavkoch (vzor 2026)*; it read *Monthly tax overview 2026*.
+  The record is noupdate, so a post-migration renames it on an installed
+  database, unless somebody edited the name.
+
 [19.0.2.2.0] — 2026-11-22
 =========================
 

@@ -8,8 +8,14 @@ _logger = logging.getLogger(__name__)
 
 # "ADV00042"-style document tokens and bare digit runs (3+ digits so a
 # stray "12" doesn't look like a symbol; dates still slip through, which is
-# why the digits tier requires an exact amount match to auto-apply).
-_EXACT_TOKEN_RE = re.compile(r"\b[A-Z]{2,6}\d{3,10}\b")
+# why the digits tier requires an exact amount match to auto-apply). One
+# letter is enough for a token: Odoo's own quotations are "S00203", and a
+# customer paying "per offer S00203" names the advance's quotation.
+_EXACT_TOKEN_RE = re.compile(r"\b[A-Z]{1,6}\d{3,10}\b")
+
+# Tiers whose evidence is too weak to apply a partial payment: the amount
+# must equal the advance's open remainder.
+_EXACT_AMOUNT_TIERS = ("quotation", "digits", "partner_amount")
 _DIGITS_RE = re.compile(r"\d{3,10}")
 
 # The cron's place in the statement lines: the highest id it has seen, and
@@ -127,11 +133,12 @@ class AccountBankStatementLine(models.Model):
                 order.name,
             )
             return False
-        if tier == "digits" and self.currency_id.compare_amounts(
+        if tier in _EXACT_AMOUNT_TIERS and self.currency_id.compare_amounts(
             self.amount, remaining
         ):
-            # a loose digit run (could be a date fragment) is only trusted
-            # when the amount matches the open remainder exactly
+            # a loose digit run (could be a date fragment), a quotation that
+            # may be paid in several instalments, or a bare amount is only
+            # trusted when it matches the open remainder exactly
             return False
         try:
             with self.env.cr.savepoint():

@@ -2,7 +2,7 @@
 <odoo noupdate="1">
 
     <record id="prehlad_version_2026" model="cssk.payroll.declaration.version">
-        <field name="name">Monthly tax overview 2026</field>
+        <field name="name">Prehľad o zrazených a odvedených preddavkoch (vzor 2026)</field>
         <field name="code">sk_prehlad</field>
         <field name="country_id" ref="base.sk"/>
         <field name="valid_from">2026-01-01</field>

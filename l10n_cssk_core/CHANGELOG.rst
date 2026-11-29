@@ -8,6 +8,14 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Added
+~~~~~
+
+- ``res.company._cssk_form_phone()`` (19.0.1.23.1): a phone number as a
+  statutory form takes it, the digits and a leading plus with nothing
+  between them, cut to the field's length. Finančná správa's own forms count
+  the spaces into a limit of 13 characters that the schema does not state.
+
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
 
@@ -20,6 +28,39 @@ Carry-over to 18.0
 - **19.0.1.20.2 (2026-11-18), not yet on 18.0:**
   ``_cssk_filer_needs_company_vat()``. Nothing on 18.0 would call it until the
   Slovak DPH return's *Postavenie osoby* is ported; port the two together.
+
+[19.0.1.24.0] — 2026-11-29
+--------------------------
+
+Added
+~~~~~
+
+- **``cssk.statutory.period.mixin``: the period of a monthly or quarterly
+  filing, and what follows from it.** What the VAT return learned in
+  ``l10n_cssk_vat_return_base`` 19.0.1.14.0, moved here so the control
+  statement and the EC sales list share it rather than copy it: the two dates
+  are the whole month or quarter the start lies in; a new filing opens on the
+  last closed period, monthly or quarterly as the company's previous filing of
+  the same kind, a cancelled or historical one not counting
+  (``_cssk_default_period_type``, a hook); the version valid for
+  the period and allowed for its period type is selected, with its regular
+  kind of filing, and ``create()`` does the same for a caller giving only the
+  company and the period; a version that cannot be filed for the period type
+  is refused. Moving to a period under another vintage keeps the kind of
+  filing by its **code** first and its XML value second: the Czech souhrnné
+  hlášení files an opravné and a následné one both as ``N``.
+- **Widget ``cssk_period``: option ``period_type``** (``month`` /
+  ``quarter``) for a filing that has only one period type and so no field to
+  name in ``period_type_field`` — the Slovak withholding and transaction tax
+  notices, which are monthly.
+
+- **The XML is not exported for a period the form cannot be filed for**
+  (``_cssk_check_period_for_export``, called by the export pipeline of
+  ``cssk.statutory.submission.mixin`` where a filing defines it): a start
+  that is not the first of a month, an end that is not the last day of the
+  month or quarter the period type implies, a version not valid for the
+  period, its period type or the company's country. Saving stays permissive,
+  so a draft or a historical filing still saves.
 
 [19.0.1.23.0] — 2026-11-24
 --------------------------
@@ -52,9 +93,8 @@ Added
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
 
-- Not ported. The move of the person types needs the same pre-migration
-  there, and the 18.0 partner form must be checked against 18.0's
-  ``l10n_sk`` / ``l10n_cz`` views first.
+- The person types and the IČO beside the VAT number. DISCHARGED 2026-11-26
+  (18.0.1.19.0) — do not port this again.
 
 [19.0.1.22.0] — 2026-11-24
 --------------------------

@@ -8,11 +8,9 @@ Changelog
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
 
-- 19.0.2.0.0 (the two-step process, access rules, advance and printed forms)
-  is not on 18.0, which is at 18.0.1.1.0. The port also needs
-  ``hr_expense_advance_clearing`` on 18.0: OCA has it there, built on
-  ``hr.expense.sheet``, so the clearing calls differ from the 19.0 module
-  vendored here.
+- 19.0.2.0.0 and 2.1.0 (the travel order process). DISCHARGED 2026-11-26
+  (18.0.2.1.0, on expense reports, with OCA's 18.0
+  ``hr_expense_advance_clearing``) — do not port this again.
 
 [19.0.2.1.0] — 2026-11-10
 -------------------------

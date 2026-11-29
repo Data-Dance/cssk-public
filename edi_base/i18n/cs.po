@@ -764,3 +764,60 @@ msgstr "zpráv(y), které lze odeslat."
 #: code:addons/edi_base/wizards/edi_message_send_wizard.py:0
 msgid "state '%s'"
 msgstr "stav '%s'"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_message.py:0
+msgid "%(msg_type)s %(link)s cancelled, it will not be sent. %(reason)s"
+msgstr "%(msg_type)s %(link)s zrušena, nebude odeslána. %(reason)s"
+
+#. module: edi_base
+#: model:ir.actions.server,name:edi_base.action_server_edi_message_bulk_cancel
+msgid "Cancel (will not be sent)"
+msgstr "Zrušit (nebude odesláno)"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_message__state__cancelled
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_message_search
+msgid "Cancelled"
+msgstr "Zrušeno"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_message.py:0
+msgid "Cancelled by %s"
+msgstr "Zrušil(a) %s"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_message.py:0
+msgid "Cancelled, will not be sent. %(reason)s"
+msgstr "Zrušeno, nebude odesláno. %(reason)s"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_message.py:0
+msgid "One of these messages is being sent or updated right now. Try again in a moment."
+msgstr "Některá z těchto zpráv se právě odesílá nebo upravuje. Zkuste to za chvíli znovu."
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_message.py:0
+msgid "Only outbound messages that have not been transmitted can be cancelled. Not possible for: %s"
+msgstr "Zrušit lze jen odchozí zprávy, které ještě nebyly odeslány. Nelze pro: %s"
+
+#. module: edi_base
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_message_form
+msgid "This message will not be sent, and cannot be sent later. Cancel it?"
+msgstr "Tato zpráva nebude odeslána a nepůjde ji odeslat ani později. Zrušit ji?"
+
+#. module: edi_base
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_message_search
+msgid "Waiting to Send"
+msgstr "Čeká na odeslání"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/wizards/edi_message_send_wizard.py:0
+msgid "cancelled"
+msgstr "zrušeno"

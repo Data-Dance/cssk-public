@@ -1,6 +1,6 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-#	* l10n_cz_fs
+# * l10n_cz_fs
 #
 msgid ""
 msgstr ""
@@ -8,11 +8,138 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: cs_CZ\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
-"Language: cs_CZ\n"
+
+#. module: l10n_cz_fs
+#. odoo-python
+#: code:addons/l10n_cz_fs/models/l10n_cz_fs_filing.py:0
+msgid ""
+"%(part)s is for %(sfrom)s – %(sto)s, the závěrka for %(dfrom)s – %(dto)s."
+msgstr ""
+"%(part)s je za období %(sfrom)s – %(sto)s, závěrka za %(dfrom)s – %(dto)s."
+
+#. module: l10n_cz_fs
+#. odoo-python
+#: code:addons/l10n_cz_fs/models/l10n_cz_fs_filing.py:0
+msgid "%(part)s is not computed."
+msgstr "%(part)s není vypočten."
+
+#. module: l10n_cz_fs
+#: model:ir.actions.report,print_report_name:l10n_cz_fs.action_report_l10n_cz_fs_filing
+msgid "'ucetni_zaverka_%s' % object.date_to.strftime('%Y%m%d')"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing
+msgid ""
+",\n"
+"                                IČO"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing
+msgid ""
+",\n"
+"                                ke dni"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing
+msgid ""
+",\n"
+"                            ke dni"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing_heading
+msgid ", v likvidaci"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing
+msgid "........................................................<br/>"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing
+msgid ""
+";\n"
+"                            sestavena podle § 39 vyhlášky č. 500/2002 Sb."
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing_heading
+msgid "<b>Identifikační číslo osoby</b>"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing
+msgid "<b>Kategorie účetní jednotky:</b>"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing_heading
+msgid "<b>Obchodní firma nebo název</b>"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing_heading
+msgid "<b>Okamžik sestavení účetní závěrky</b>"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing
+msgid "<b>Podpisový záznam statutárního orgánu účetní jednotky</b>"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing_heading
+msgid "<b>Právní forma</b>"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing
+msgid "<b>Průměrný počet zaměstnanců v průběhu účetního období:</b>"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing_heading
+msgid "<b>Předmět podnikání</b>"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing_heading
+msgid "<b>Rozvahový den</b>"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing_heading
+msgid "<b>Sídlo</b>"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing_heading
+msgid "<b>Zápis ve veřejném rejstříku</b>"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing_heading
+msgid "<b>Účetní období</b>"
+msgstr ""
+
+#. module: l10n_cz_fs
+#. odoo-python
+#: code:addons/l10n_cz_fs/models/l10n_cz_fs_filing.py:0
+msgid ""
+"AKTIVA and PASIVA of the linked Rozvaha differ. A závěrka that does not "
+"balance is not printed; see the Rozvaha."
+msgstr ""
+"AKTIVA a PASIVA připojené Rozvahy se liší. Závěrka, která není vyrovnaná, se"
+" netiskne; podívejte se do Rozvahy."
 
 #. module: l10n_cz_fs
 #: model:ir.model.fields.selection,name:l10n_cz_fs.selection__cssk_fs_statement_version__l10n_cz_fs_scope__abridged
@@ -34,6 +161,45 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__message_needaction
+msgid "Action Needed"
+msgstr "Vyžaduje akci"
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__note_other
+msgid ""
+"Anything else the příloha owes: § 39 odst. 3 to 5, § 39a, § 39b, § 39c of "
+"the decree, the going concern (§ 7 odst. 3 zákona)."
+msgstr ""
+"Vše ostatní, co má příloha obsahovat: § 39 odst. 3 až 5, § 39a, § 39b, § 39c"
+" vyhlášky, předpoklad nepřetržitého trvání (§ 7 odst. 3 zákona)."
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__message_attachment_count
+msgid "Attachment Count"
+msgstr "Počet příloh"
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__company_id
+msgid "Company"
+msgstr "Společnost"
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__create_uid
+msgid "Created by"
+msgstr "Vytvořil"
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__create_date
+msgid "Created on"
+msgstr "Vytvořeno"
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__currency_id
+msgid "Currency"
+msgstr "Měna"
+
+#. module: l10n_cz_fs
 #: model:ir.model.fields,help:l10n_cz_fs.field_cssk_fs_statement_version__l10n_cz_fs_scope
 msgid ""
 "Czech statements only (vyhláška č. 500/2002 Sb., § 3a). The full scope "
@@ -44,9 +210,15 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__note_other
+msgid "Další informace"
+msgstr ""
+
+#. module: l10n_cz_fs
 #: model:ir.model.fields,field_description:l10n_cz_fs.field_account_account__display_name
 #: model:ir.model.fields,field_description:l10n_cz_fs.field_cssk_fs_statement__display_name
 #: model:ir.model.fields,field_description:l10n_cz_fs.field_cssk_fs_statement_version__display_name
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__display_name
 msgid "Display Name"
 msgstr "Zobrazovaný název"
 
@@ -61,21 +233,313 @@ msgid "Financial Statement Version"
 msgstr "Verze účetního výkazu"
 
 #. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__message_follower_ids
+msgid "Followers"
+msgstr "Sledující"
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Sledující (partneři)"
+
+#. module: l10n_cz_fs
 #: model:ir.model.fields.selection,name:l10n_cz_fs.selection__cssk_fs_statement_version__l10n_cz_fs_scope__full
 msgid "Full (plný rozsah)"
 msgstr ""
 
 #. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__has_message
+msgid "Has Message"
+msgstr "Má zprávu"
+
+#. module: l10n_cz_fs
 #: model:ir.model.fields,field_description:l10n_cz_fs.field_account_account__id
 #: model:ir.model.fields,field_description:l10n_cz_fs.field_cssk_fs_statement__id
 #: model:ir.model.fields,field_description:l10n_cz_fs.field_cssk_fs_statement_version__id
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__id
 msgid "ID"
 msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Je-li zaškrtnuto, nové zprávy vyžadují vaši pozornost."
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__message_has_error
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Je-li zaškrtnuto, některé zprávy mají chybu doručení."
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__message_is_follower
+msgid "Is Follower"
+msgstr "Je sledující"
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__category
+msgid "Kategorie účetní jednotky"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__write_uid
+msgid "Last Updated by"
+msgstr "Naposledy upravil"
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__write_date
+msgid "Last Updated on"
+msgstr "Naposledy upraveno"
+
+#. module: l10n_cz_fs
+#. odoo-python
+#: code:addons/l10n_cz_fs/models/l10n_cz_fs_filing.py:0
+msgid ""
+"Link the Rozvaha and the Výkaz zisku a ztráty: the závěrka is one whole (§ "
+"18 odst. 1)."
+msgstr ""
+"Připojte Rozvahu a Výkaz zisku a ztráty: závěrka je nedílný celek (§ 18 "
+"odst. 1)."
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields.selection,name:l10n_cz_fs.selection__l10n_cz_fs_filing__category__small
+msgid "Malá účetní jednotka"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__message_has_error
+msgid "Message Delivery error"
+msgstr "Chyba doručení zprávy"
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__message_ids
+msgid "Messages"
+msgstr "Zprávy"
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields.selection,name:l10n_cz_fs.selection__l10n_cz_fs_filing__category__micro
+msgid "Mikro účetní jednotka"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__note_extraordinary
+msgid "Mimořádné položky výnosů a nákladů"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__note_own_shares
+msgid "Nabytí vlastních akcií nebo podílů"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__name
+msgid "Name"
+msgstr "Název"
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Počet akcí"
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__message_has_error_counter
+msgid "Number of errors"
+msgstr "Počet chyb"
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Počet zpráv vyžadujících akci"
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Počet zpráv s chybou doručení"
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing
+msgid "Obecné údaje"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__note_policies
+msgid "Obecné účetní zásady a odchylky"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__note_valuation
+msgid "Oceňování majetku a závazků"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__note_depreciation
+msgid "Odpisy a opravné položky"
+msgstr ""
+
+#. module: l10n_cz_fs
+#. odoo-python
+#: code:addons/l10n_cz_fs/models/l10n_cz_fs_filing.py:0
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__compiled_on
+msgid "Okamžik sestavení"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing
+msgid "Označení a text položky"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__pdf_attachment_id
+msgid "PDF"
+msgstr "PDF"
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__signatory_position
+msgid "Podpisový záznam: funkce"
+msgstr ""
+
+#. module: l10n_cz_fs
+#. odoo-python
+#: code:addons/l10n_cz_fs/models/l10n_cz_fs_filing.py:0
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__signatory
+msgid "Podpisový záznam: jméno"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__note_secured
+msgid "Pohledávky a dluhy kryté věcnými zárukami"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__note_long_term
+msgid "Pohledávky a dluhy se splatností nad 5 let"
+msgstr ""
+
+#. module: l10n_cz_fs
+#. odoo-python
+#: code:addons/l10n_cz_fs/models/l10n_cz_fs_filing.py:0
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__legal_form
+msgid "Právní forma"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__average_employees
+msgid "Průměrný počet zaměstnanců"
+msgstr ""
+
+#. module: l10n_cz_fs
+#. odoo-python
+#: code:addons/l10n_cz_fs/models/l10n_cz_fs_filing.py:0
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__business
+msgid "Předmět podnikání"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__cash_flow_id
+msgid "Přehled o peněžních tocích"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__equity_changes_id
+msgid "Přehled o změnách vlastního kapitálu"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__note_currency
+msgid "Přepočet cizích měn"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing
+msgid "Příloha v účetní závěrce"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing
+msgid "Příloha."
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.l10n_cz_fs_filing_view_form
+msgid "Příloha: doplňující informace"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.l10n_cz_fs_filing_view_form
+msgid "Příloha: účetní zásady a metody"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__note_fair_value
+msgid "Reálná hodnota"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__balance_sheet_id
+msgid "Rozvaha"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__date_to
+msgid "Rozvahový den"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Chyba doručení SMS"
 
 #. module: l10n_cz_fs
 #: model:ir.model.fields,field_description:l10n_cz_fs.field_cssk_fs_statement_version__l10n_cz_fs_scope
 msgid "Scope (rozsah)"
 msgstr "Rozsah"
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing
+msgid "Sestaveno dne"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields.selection,name:l10n_cz_fs.selection__l10n_cz_fs_filing__category__medium
+msgid "Střední účetní jednotka"
+msgstr ""
+
+#. module: l10n_cz_fs
+#. odoo-python
+#: code:addons/l10n_cz_fs/models/l10n_cz_fs_filing.py:0
+msgid "The company does not keep Czech accounts."
+msgstr "Společnost nevede české účetnictví."
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__signatory
+msgid ""
+"The member of the statutory body who signs. The PDF prints the name over a "
+"signature line; the signature itself is put on the document outside Odoo."
+msgstr ""
+"Člen statutárního orgánu, který podepisuje. PDF vytiskne jméno nad řádkem "
+"pro podpis; samotný podpis se k dokumentu připojuje mimo Odoo."
+
+#. module: l10n_cz_fs
+#. odoo-python
+#: code:addons/l10n_cz_fs/models/l10n_cz_fs_filing.py:0
+msgid "The period of the účetní závěrka ends before it starts."
+msgstr "Období účetní závěrky končí dříve, než začíná."
+
+#. module: l10n_cz_fs
+#. odoo-python
+#: code:addons/l10n_cz_fs/models/l10n_cz_fs_filing.py:0
+msgid "The závěrka cannot be compiled before the rozvahový den."
+msgstr "Závěrku nelze sestavit před rozvahovým dnem."
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__note_subsequent
+msgid "Události po rozvahovém dni"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__in_liquidation
+msgid "V likvidaci"
+msgstr ""
 
 #. module: l10n_cz_fs
 #: model:account.account.tag,name:l10n_cz_fs.account_tag_vzz_E_1_2
@@ -110,4 +574,282 @@ msgstr ""
 #. module: l10n_cz_fs
 #: model:account.account.tag,name:l10n_cz_fs.account_tag_vzz_VI_1
 msgid "VZZ VI.1 — výnosové úroky, ovládaná nebo ovládající osoba (662, 666)"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields.selection,name:l10n_cz_fs.selection__l10n_cz_fs_filing__category__large
+msgid "Velká účetní jednotka"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.l10n_cz_fs_filing_view_form
+msgid "Vytvořit PDF"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__profit_loss_id
+msgid "Výkaz zisku a ztráty"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__website_message_ids
+msgid "Website Messages"
+msgstr "Zprávy webu"
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__website_message_ids
+msgid "Website communication history"
+msgstr "Historie komunikace na webu"
+
+#. module: l10n_cz_fs
+#. odoo-python
+#: code:addons/l10n_cz_fs/models/l10n_cz_fs_filing.py:0
+msgid ""
+"Whole millions are for a unit with total assets (netto) of at least 10 000 "
+"000 000 (§ 4 odst. 9 vyhlášky č. 500/2002 Sb.)."
+msgstr ""
+"Celé miliony jsou pro účetní jednotku s aktivy celkem (netto) alespoň 10 000"
+" 000 000 (§ 4 odst. 9 vyhlášky č. 500/2002 Sb.)."
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__units
+msgid "Způsob vykazování"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__note_officers
+msgid "Zálohy, zápůjčky a úvěry členům orgánů"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__register_entry
+msgid "Zápis ve veřejném rejstříku"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__note_off_balance
+msgid "Závazkové vztahy nevykázané v rozvaze"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing
+msgid "ke dni"
+msgstr ""
+
+#. module: l10n_cz_fs
+#. odoo-python
+#: code:addons/l10n_cz_fs/models/l10n_cz_fs_filing.py:0
+msgid "the IČO"
+msgstr "IČO"
+
+#. module: l10n_cz_fs
+#. odoo-python
+#: code:addons/l10n_cz_fs/models/l10n_cz_fs_filing.py:0
+msgid "the seat (street, city)"
+msgstr "sídlo (ulice, obec)"
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields.selection,name:l10n_cz_fs.selection__l10n_cz_fs_filing__units__million
+msgid "v celých milionech"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields.selection,name:l10n_cz_fs.selection__l10n_cz_fs_filing__units__thousand
+msgid "v celých tisících"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__register_entry
+msgid ""
+"§ 18 odst. 3 písm. b): the entry as printed on business papers, e.g. 'C "
+"12345 vedená u Městského soudu v Praze'. Proposed from the company's Trade "
+"registry."
+msgstr ""
+"§ 18 odst. 3 písm. b): zápis tak, jak se uvádí na obchodních listinách, "
+"např. 'C 12345 vedená u Městského soudu v Praze'. Navrhne se z pole Trade "
+"registry společnosti."
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__legal_form
+msgid "§ 18 odst. 3 písm. c), e.g. 'společnost s ručením omezeným'."
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__business
+msgid ""
+"§ 18 odst. 3 písm. d): the business or other activity, or the purpose the "
+"unit was set up for."
+msgstr ""
+"§ 18 odst. 3 písm. d): předmět podnikání nebo jiné činnosti, případně účel, "
+"pro který byla jednotka zřízena."
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__date_to
+msgid ""
+"§ 18 odst. 3 písm. e) zákona o účetnictví: the day the závěrka is compiled "
+"as of; the last day of the period."
+msgstr ""
+"§ 18 odst. 3 písm. e) zákona o účetnictví: den, ke kterému se závěrka "
+"sestavuje; poslední den období."
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__compiled_on
+msgid ""
+"§ 18 odst. 3 písm. f). The závěrka counts as compiled when the podpisový "
+"záznam is attached."
+msgstr ""
+"§ 18 odst. 3 písm. f). Závěrka se považuje za sestavenou připojením "
+"podpisového záznamu."
+
+#. module: l10n_cz_fs
+#. odoo-python
+#: code:addons/l10n_cz_fs/models/l10n_cz_fs_filing.py:0
+msgid "§ 18 odst. 3 zákona o účetnictví asks for: %(missing)s."
+msgstr "§ 18 odst. 3 zákona o účetnictví vyžaduje: %(missing)s."
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__note_subsequent
+msgid ""
+"§ 19 odst. 5 zákona o účetnictví: significant events between the rozvahový "
+"den and the moment the závěrka is compiled."
+msgstr ""
+"§ 19 odst. 5 zákona o účetnictví: významné události mezi rozvahovým dnem a "
+"okamžikem sestavení závěrky."
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__category
+msgid ""
+"§ 1b zákona o účetnictví. Printed in the příloha. It does not choose what is"
+" printed: a medium or large unit owes more notes (§ 39b, § 39c of the "
+"decree), which go into 'Další informace'."
+msgstr ""
+"§ 1b zákona o účetnictví. Tiskne se v příloze. Neurčuje, co se tiskne: "
+"střední a velká účetní jednotka uvádí další údaje (§ 39b, § 39c vyhlášky), "
+"které patří do pole 'Další informace'."
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__note_valuation
+msgid "§ 39 odst. 1 písm. b) bod 1."
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__note_depreciation
+msgid ""
+"§ 39 odst. 1 písm. b) bod 2: how adjustments of the value of assets are set."
+msgstr "§ 39 odst. 1 písm. b) bod 2: způsob stanovení úprav hodnot majetku."
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__note_currency
+msgid "§ 39 odst. 1 písm. b) bod 3."
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__note_fair_value
+msgid ""
+"§ 39 odst. 1 písm. b) bod 4 and písm. c): how fair value is set, the model "
+"and technique, the changes and derivatives."
+msgstr ""
+"§ 39 odst. 1 písm. b) bod 4 a písm. c): způsob stanovení reálné hodnoty, "
+"model a technika, změny a deriváty."
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__note_policies
+msgid ""
+"§ 39 odst. 1 písm. b): the principles and methods used, and departures from "
+"them with their effect."
+msgstr ""
+"§ 39 odst. 1 písm. b): použité zásady a metody a odchylky od nich s jejich "
+"vlivem."
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__note_long_term
+msgid "§ 39 odst. 1 písm. d)."
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__note_secured
+msgid "§ 39 odst. 1 písm. e), with the nature and form of the security."
+msgstr "§ 39 odst. 1 písm. e), s uvedením povahy a formy záruk."
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__note_officers
+msgid "§ 39 odst. 1 písm. f)."
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__note_extraordinary
+msgid "§ 39 odst. 1 písm. g): items exceptional in size or origin."
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__note_off_balance
+msgid "§ 39 odst. 1 písm. h)."
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__average_employees
+msgid "§ 39 odst. 1 písm. i): the average over the period."
+msgstr "§ 39 odst. 1 písm. i): průměr za účetní období."
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__note_own_shares
+msgid "§ 39 odst. 2: small and micro units without a mandatory audit."
+msgstr "§ 39 odst. 2: malé a mikro účetní jednotky bez povinného auditu."
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,help:l10n_cz_fs.field_l10n_cz_fs_filing__units
+msgid ""
+"§ 4 odst. 9 vyhlášky č. 500/2002 Sb.: whole thousands; millions only where "
+"total assets (netto) reach 10 000 000 000."
+msgstr ""
+"§ 4 odst. 9 vyhlášky č. 500/2002 Sb.: celé tisíce; miliony jen při aktivech "
+"celkem (netto) alespoň 10 000 000 000."
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.l10n_cz_fs_filing_view_form
+msgid "Údaje podle § 18 odst. 3"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.l10n_cz_fs_filing_view_form
+msgid "Účetní období"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model.fields,field_description:l10n_cz_fs.field_l10n_cz_fs_filing__date_from
+msgid "Účetní období od"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.actions.report,name:l10n_cz_fs.action_report_l10n_cz_fs_filing
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.l10n_cz_fs_filing_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing
+msgid "Účetní závěrka"
+msgstr ""
+
+#. module: l10n_cz_fs
+#. odoo-python
+#: code:addons/l10n_cz_fs/models/l10n_cz_fs_filing.py:0
+msgid "Účetní závěrka %(company)s k %(day)s"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.actions.act_window,name:l10n_cz_fs.l10n_cz_fs_filing_action
+#: model:ir.ui.menu,name:l10n_cz_fs.menu_l10n_cz_fs_filing
+msgid "Účetní závěrka (PDF)"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model:ir.model,name:l10n_cz_fs.model_l10n_cz_fs_filing
+msgid "Účetní závěrka (rozvaha, výkaz zisku a ztráty, příloha)"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.report_l10n_cz_fs_filing
+msgid "Účetní závěrku tvoří:"
+msgstr ""
+
+#. module: l10n_cz_fs
+#: model_terms:ir.ui.view,arch_db:l10n_cz_fs.l10n_cz_fs_filing_view_form
+msgid "Části účetní závěrky"
 msgstr ""

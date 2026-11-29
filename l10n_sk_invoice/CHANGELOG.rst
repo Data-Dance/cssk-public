@@ -8,6 +8,20 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.1.2] — 2026-11-25
+-------------------------
+
+Fixed
+~~~~~
+
+- **The test that the supplier's IČ DPH is printed once says which Odoo it
+  runs on.** It failed in some databases and was put down to the Czech
+  suite being installed beside the Slovak one. No module of ours prints the
+  second number: it is core ``l10n_sk``'s own line, which Odoo removed in
+  19.0 on 2026-10-14 (135758684). On a checkout older than that the number
+  is printed twice and the test is skipped with that message; on a current
+  one it passes with both suites installed.
+
 [19.0.1.1.1] — 2026-11-24
 -------------------------
 

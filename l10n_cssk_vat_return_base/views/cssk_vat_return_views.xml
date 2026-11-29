@@ -128,6 +128,10 @@
                                        readonly="1" force_save="1"/>
                             </div>
                             <field name="version_id"/>
+                            <field name="country_code" invisible="1"/>
+                            <!-- The kind of filing, under a neutral label: each country
+                                 module shows it again under its own form's
+                                 name for its own country, and hides this. -->
                             <field name="statement_type_id"/>
                             <field name="original_return_id" readonly="1"
                                    invisible="not original_return_id"/>

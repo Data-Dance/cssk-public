@@ -19,7 +19,7 @@ Prepare a complete monthly resident withholding notice from the company's existi
 Common case
 =============
 
-1. Select the company/month, actual preparation/filing dates, preparer and withholding account 342. Confirm that no other resident withholding titles are missing: row 01 must include all resident withholding for the month.
+1. Select the company and the month (picked as a month; a new notice opens on the last closed one), the actual preparation/filing dates, preparer and withholding account 342. Confirm that no other resident withholding titles are missing: row 01 must include all resident withholding for the month.
 
 2. Add the dividend recipient, completed profit period, actual decision and payment dates, gross amount and source references. Select the posted income, payment and withholding lines. Review the actual payment evidence.
 
@@ -68,7 +68,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_withholding``
-- **Version:** 19.0.1.1.0
+- **Version:** 19.0.1.2.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_sk_base``, ``l10n_cssk_submission_base``

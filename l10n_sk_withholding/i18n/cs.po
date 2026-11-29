@@ -28,6 +28,18 @@ msgstr ""
 
 #. module: l10n_sk_withholding
 #. odoo-python
+#: code:addons/l10n_sk_withholding/models/withholding.py:0
+msgid "%(notice)s cannot be exported: its period must be the first day of the reported month, not %(date)s."
+msgstr "%(notice)s nelze exportovat: období musí být první den vykazovaného měsíce, ne %(date)s."
+
+#. module: l10n_sk_withholding
+#. odoo-python
+#: code:addons/l10n_sk_withholding/models/withholding.py:0
+msgid "%(notice)s cannot be exported: the OZN4311v26 form applies from January 2026, and %(month)s is earlier."
+msgstr "%(notice)s nelze exportovat: tiskopis OZN4311v26 platí od ledna 2026 a %(month)s je dříve."
+
+#. module: l10n_sk_withholding
+#. odoo-python
 #: code:addons/l10n_sk_withholding/wire4311.py:0
 msgid "A dividend income must be positive"
 msgstr "Příjem z dividendy musí být kladný"

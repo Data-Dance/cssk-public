@@ -89,7 +89,7 @@ On a bill for something § 85n covers — the purchase or long-term rental of th
      - 548000
      - none: it reaches no row of the return
 
-Example: fuel for 100.00 plus 23 % VAT. The bill total is 123.00; 11.50 of VAT is deducted on 343120, 11.50 goes to 548000.
+Example: fuel for 100.00 plus 23 % VAT. The bill total is 123.00; 11.50 of VAT is deducted on 343120, 11.50 goes to 548000. Where the VAT of the bill under one vehicle tax is an odd number of cents, the deducted half is the one rounded up: of 32.91, 16.46 is deducted and 16.45 goes to 548000. The half is taken of the whole bill, however many lines it has, and again when you correct the VAT in the bill's totals.
 
 Splitting the VAT in the tax itself is what keeps the return right: only the deductible half carries the tax grid. Moving half of a fully deductible VAT to an expense with a journal entry afterwards would still report the full amount as deducted.
 
@@ -161,7 +161,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_vehicle_expense``
-- **Version:** 19.0.1.2.0
+- **Version:** 19.0.1.2.1
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_sk``

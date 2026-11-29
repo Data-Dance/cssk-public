@@ -1,7 +1,7 @@
 ---
 title: Daňové odpisy (CZ/SK)
 summary: Druhý, nikdy nezaúčtovaný odpisový plán ku každému majetku pre české a slovenské daňové odpisy popri účtovných, s ročným porovnaním účtovných a daňových odpisov, odloženou daňou a registrom daňových odpisov.
-verified: 19.0.1.13.1
+verified: 19.0.1.14.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -315,6 +315,12 @@ V sprievodcovi:
   s dátumom po konci obdobia sa nezapočítajú. Zostane v stave návrh,
   ak nie je začiarknuté *Zaúčtovať odloženú daň ihneď*.
 - **Export XLSX** a **Tlač PDF** dajú tabuľku ako tabuľkový súbor alebo PDF.
+
+České priznanie k dani z príjmov právnických osôb v [module:l10n_cz_dppo](module:l10n_cz_dppo#table-b)
+si z tohto modulu vyplní riadky 1 a 3 až 7 tabuľky B prílohy č. 1: daňové
+odpisy roka podľa odpisovej skupiny nastavenej na majetku. Majetok
+s daňovým plánom bez českej skupiny nie je na žiadnom z týchto riadkov
+a priznanie na to upozorní.
 
 Slovenské daňové priznanie právnickej osoby v module
 [module:l10n_sk_dppo](module:l10n_sk_dppo) si z tohto modulu samo vyplní

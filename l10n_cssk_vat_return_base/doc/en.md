@@ -1,7 +1,7 @@
 ---
 title: CZ/SK VAT Return — Shared Engine
 summary: The screens and the workflow behind the Slovak and Czech VAT returns — compute the rows from tax tags, check them against the journal items, export the official XML and keep the filed copy.
-verified: 19.0.1.14.0
+verified: 19.0.1.14.1
 ---
 
 ## What it is for {#purpose}
@@ -44,7 +44,7 @@ is everything the two share:
 | Period Type | *Monthly* or *Quarterly*. A new return starts with the type of the company's previous return. |
 | Period | The month or the quarter, picked in one control: click it, move between years with the arrows and choose the month or quarter. A new return opens on the last closed period. *Dates* below shows the first and last day that follow from it. |
 | Version | The form vintage. It is selected for you from the period; the list offers only versions of the company's fiscal country valid in the period, see [Form versions](#versions). |
-| Statement Type | Regular, corrective or supplementary — the choices come from the version, and the regular one is preselected. |
+| Filing Type | Regular, corrective or supplementary — the choices come from the version, and the regular one is preselected. The country module shows it under the name its form prints: *Druh priznania* on the Slovak return, *Typ daňového přiznání* on the Czech one. |
 
 Once the return is exported or submitted the period can no longer be changed;
 reset the return to draft first. *Submission Reference*, the confirmation
@@ -177,7 +177,7 @@ empty ones fall back to 343000 (settlement), 548000 and 648000 (rounding).
 On a submitted return, **Amended / corrective** creates a new draft linked to
 it (*Amends*), carrying over its manual overrides. On the new return:
 
-1. choose the right **Statement Type** — the copy starts with the original's;
+1. choose the right kind of return (**Filing Type**, *Druh priznania*, *Typ daňového přiznání*) — the copy starts with the original's;
 2. for a supplementary return, fill in the **Difference identification
    date** (it defaults to today). The field shows only for that kind of
    return: a corrective return states no such date;

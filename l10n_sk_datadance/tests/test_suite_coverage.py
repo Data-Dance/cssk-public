@@ -42,6 +42,12 @@ EXPECTED_TOGGLES = {
     "l10n_sk_stock_account_method_a",
     "l10n_sk_sale_order_advance_invoice",
 }
+#: Switches whose module is delivered outside this repository: inert where
+#: the module is not on the addons path, so its absence there is not an
+#: error. Method A left for Data-Dance/stock_method_a on 2026-09-06.
+DELIVERED_SEPARATELY = {
+    "l10n_sk_stock_account_method_a",
+}
 
 
 @tagged("post_install", "-at_install")
@@ -84,12 +90,31 @@ class TestSuiteCoverage(TransactionCase):
 
     def test_every_toggle_names_a_real_installable_module(self):
         """A typo in a module_* field name fails silently — the tick does nothing."""
-        for name in EXPECTED_TOGGLES:
+        for name in sorted(EXPECTED_TOGGLES):
             manifest = self._manifest(name)
+            if manifest is None and name in DELIVERED_SEPARATELY:
+                # A switch for a module of another repository does nothing
+                # where that repository is not installed; where it is, the
+                # module is checked like any other.
+                continue
             self.assertIsNotNone(manifest, f"{name} is not on the addons path")
             self.assertTrue(
                 manifest.get("installable", True), f"{name} is not installable"
             )
+
+    def test_only_modules_of_another_repository_may_be_absent(self):
+        """The allowance above must not grow into a way of hiding a typo:
+        everything it names is a real switch, and nothing in this
+        repository is on it."""
+        self.assertLessEqual(DELIVERED_SEPARATELY, EXPECTED_TOGGLES)
+        import os
+
+        root = os.path.dirname(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__))))
+        here = {name for name in DELIVERED_SEPARATELY
+                if os.path.isdir(os.path.join(root, name))}
+        self.assertFalse(
+            here, f"in this repository, so never absent: {here}")
 
     def test_bridges_auto_install_from_their_optional_pieces(self):
         """A bridge must reach the customer without anyone knowing it exists.

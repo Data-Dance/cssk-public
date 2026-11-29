@@ -111,11 +111,6 @@ msgid "Correction Reference"
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_vpp
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_vpp.field_l10n_sk_vpp__correction_type
-msgid "Correction Type"
-msgstr ""
-
-#. module: l10n_sk_hr_payroll_vpp
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_vpp.field_l10n_sk_vpp__country_id
 msgid "Country"
 msgstr ""
@@ -483,6 +478,11 @@ msgstr ""
 msgid ""
 "The previous confirmation no longer matches the payroll sources or this "
 "declaration. Review them and confirm again."
+msgstr ""
+
+#. module: l10n_sk_hr_payroll_vpp
+#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_vpp.field_l10n_sk_vpp__correction_type
+msgid "Typ výkazu"
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_vpp

@@ -100,7 +100,7 @@ Beyond the engine's setup:
 The Slovak return
 ===================
 
-The statement types are *Riadny*, *Opravný* and *Dodatočný*. Rows ``r01`` to ``r29`` (with their lettered variants on the 2025 vzor) come from the tax tags of the Slovak chart, which are named after the rows. In addition:
+The kinds of return, under *Druh priznania* as the tlačivo prints it, are *Riadne*, *Opravné* and *Dodatočné*. Rows ``r01`` to ``r29`` (with their lettered variants on the 2025 vzor) come from the tax tags of the Slovak chart, which are named after the rows. In addition:
 
 .. list-table::
    :header-rows: 1
@@ -130,7 +130,7 @@ Rows named *(internal) …* are working rows; they are not boxes of the form.
 
 The export also stops if the company has no **Daňový úrad** with a submission code, because the schema would otherwise accept the return with the tax office empty. If no *Oprávnená osoba* is filled in, it warns: that is correct when the filer files for itself.
 
-**The amended return** carries its *Deň zistenia rozdielu* (*datumZisteniaDdp*) into the XML only when its type is *Dodatočný*.
+**The amended return** carries its *Deň zistenia rozdielu* (*datumZisteniaDdp*) into the XML only when its kind is *Dodatočné*.
 
 The first page of the form (Hlavička)
 =======================================
@@ -240,7 +240,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_vat_return``
-- **Version:** 19.0.1.16.2
+- **Version:** 19.0.1.17.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_vat_return_base``, ``l10n_sk``, ``l10n_sk_statutory``

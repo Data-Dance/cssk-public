@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_cssk_kv_kh_base/static/description/index_sk.html">Slovenčina</a> · <a href="/l10n_cssk_kv_kh_base/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ/SK VAT Control Statement</h1>
 <p class="cssk-summary">The screens and the engine shared by the Slovak kontrolný výkaz DPH and the Czech kontrolní hlášení — sections computed from posted documents, checks before export, an XSD-validated XML file and a record of what was filed.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.2.4.2</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code>, <a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="/l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Extended by</th><td><a href="/l10n_cz_kh/static/description/index.html"><code>l10n_cz_kh</code></a>, <a href="/l10n_sk_kv_dph/static/description/index.html"><code>l10n_sk_kv_dph</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.2.6.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code>, <a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="/l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Extended by</th><td><a href="/l10n_cz_kh/static/description/index.html"><code>l10n_cz_kh</code></a>, <a href="/l10n_sk_kv_dph/static/description/index.html"><code>l10n_sk_kv_dph</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>Slovakia and Czechia both require VAT payers to file, alongside the VAT
@@ -139,11 +139,17 @@ statement alone is not enough.</p>
 <p><em>Accounting → Reporting → Statutory Reports → VAT Control Statement</em>, then
 <em>New</em>.</p>
 <ol>
-<li>Fill in the <strong>company</strong>, the <strong>period</strong> (<em>Date From</em>, <em>Date To</em>) and
-   whether it is a <strong>monthly or quarterly</strong> filing; then pick the <strong>version</strong>
-   (only versions valid for the period are offered) and the <strong>statement type</strong>.
-   A period the version does not allow (its <em>Allow Monthly</em> / <em>Allow
-   Quarterly</em>) is refused.</li>
+<li>Check the <strong>company</strong>, pick the <strong>Period Type</strong> (monthly or quarterly)
+   and the <strong>Period</strong>: one control in which you move between years with the
+   arrows and choose the month or the quarter. A new statement opens on the
+   last closed period, monthly or quarterly as the company's last VAT return
+   (the statement is filed for the tax period of the return), or as its
+   previous control statement where no VAT return is kept in Odoo. <em>Dates</em> below shows
+   the first and last day that follow from it. The <strong>version</strong> valid for the
+   period is selected for you, and the regular <strong>statement type</strong> with it. A
+   period the version does not allow (its <em>Allow Monthly</em> / <em>Allow
+   Quarterly</em>) is refused. Once the statement is exported the period can no
+   longer be changed; reset it to draft first.</li>
 <li>Click <strong>Compute</strong>. The sections are filled from the posted documents of the
    period and the statement moves to <em>Preview</em>. Each section has its own tab.
    You can compute again as often as needed while the statement is in draft or
@@ -216,7 +222,7 @@ recomputed, exported or submitted.</p>
 <li>The section rules are a best effort and the country pages list what remains
   to be confirmed with an accountant. Review every statement before filing.</li>
 </ul>
-<footer><p>Text checked against module version: 19.0.2.4.2 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text checked against module version: 19.0.2.6.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

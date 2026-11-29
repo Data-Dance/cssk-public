@@ -33,6 +33,8 @@ class EdiMessageSendWizard(models.TransientModel):
             return _("already done")
         if msg.state == "sent":
             return _("already sent")
+        if msg.state == "cancelled":
+            return _("cancelled")
         return _("state '%s'") % (msg.state or "?")
 
     def _compute_counts(self):

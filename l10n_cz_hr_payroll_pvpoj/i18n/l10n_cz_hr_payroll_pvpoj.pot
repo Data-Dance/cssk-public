@@ -96,11 +96,6 @@ msgid "Correction Reference"
 msgstr ""
 
 #. module: l10n_cz_hr_payroll_pvpoj
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_pvpoj.field_l10n_cz_pvpoj__correction_type
-msgid "Correction Type"
-msgstr ""
-
-#. module: l10n_cz_hr_payroll_pvpoj
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_pvpoj.field_l10n_cz_pvpoj__country_id
 msgid "Country"
 msgstr ""
@@ -169,6 +164,11 @@ msgstr ""
 #. module: l10n_cz_hr_payroll_pvpoj
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_pvpoj.field_l10n_cz_pvpoj__filed_history_ids
 msgid "Filed history"
+msgstr ""
+
+#. module: l10n_cz_hr_payroll_pvpoj
+#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_pvpoj.field_l10n_cz_pvpoj__correction_type
+msgid "Filing Type"
 msgstr ""
 
 #. module: l10n_cz_hr_payroll_pvpoj

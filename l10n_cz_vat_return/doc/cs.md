@@ -1,7 +1,7 @@
 ---
 title: CZ Přiznání k DPH (DPHDP3)
 summary: České přiznání k DPH vypočtené z daňových štítků české účtové osnovy Odoo a exportované jako XML DPHDP3 pro EPO, pro každé období ověřené proti aktuálnímu úřednímu XSD.
-verified: 19.0.1.19.0
+verified: 19.0.1.22.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -232,8 +232,19 @@ s odpočtem, s datem uskutečnění plnění od 1. ledna 2025, s uplynulou lhůt
 k rozhodnému dni ne zcela uhrazené a dosud neopravené. Úhrada po rozhodném
 dni fakturu ze seznamu neodstraní; odpočet se díky ní vrátí až následně.
 
-**Připravit opravy** vytvoří ke každé faktuře jeden koncept dokladu a otevře
-je. Zkontrolujte je a zaúčtujte. Každý je přijatý dobropis na **nulu**:
+**Faktury splatné ve splátkách.** Každá splátka je dluh splatný ve svůj
+vlastní den, a má proto vlastní šestiměsíční lhůtu. Taková faktura se
+nabídne, jakmile uplyne lhůta její nejstarší neopravené splátky, a ke každé
+splátce vznikne samostatný doklad s datem posledního dne její lhůty, na tu
+část splátky, která k rozhodnému dni nebyla uhrazena, vyjádřenou podílem na
+celé faktuře. Faktura na 1 210 Kč ve dvou polovinách splatných v lednu
+a v březnu se opraví o 105 Kč ke konci července a o dalších 105 Kč ke konci
+září. Úhrada se započítává nejprve na nejstarší splátku, tak jak ji Odoo
+páruje. Doklad uvádí svou splátku na záložce *Další informace* (*Splatnost
+splátky (§ 74b)*). Průvodce takové faktury vyjmenuje pod seznamem.
+
+**Připravit opravy** vytvoří ke každé faktuře jeden koncept dokladu
+(u faktury splatné ve splátkách ke každé splátce) a otevře je. Zkontrolujte je a zaúčtujte. Každý je přijatý dobropis na **nulu**:
 
 - řádek s daní původní faktury na neuhrazenou část základu, který sníží
   ř. 40 / 41 o základ i daň;
@@ -249,11 +260,57 @@ pohledávky* = P, takže je jeho daň i na **ř. 34** a v kontrolním hlášení
 **Vrácení odpočtu.** Na opravené faktuře po úhradě tlačítko **Vrátit
 odpočet (§ 74b odst. 4)** připraví zrcadlový doklad, přijatou fakturu na
 nulu s dnešním datem, na daň z toho, co bylo od opravy uhrazeno a dosud
-nevráceno. Lze ho použít po každé částečné úhradě. Po konci druhého
+nevráceno. Lze ho použít po každé částečné úhradě. U faktury splatné ve
+splátkách drží odpočet zpět jen to, co se dosud dluží z již opravených
+splátek; splátka, jejíž lhůta ještě neuplynula, nikoli. Po konci druhého
 kalendářního roku následujícího po poslední úhradě je odmítnut (odst. 9).
 
 Fakturu najdete se stavem na záložce *Další informace*: *Stav § 74b*
 a doklady, které k ní vznikly.
+
+### Po opravě věřitele: odst. 1 a 2 {#par74b-creditor}
+
+Opraví-li dodavatel základ daně u nedobytné pohledávky
+([§ 46 až § 46d](law:cz/2004/235)), musíte odpočet snížit za období, ve
+kterém jste se o tom dozvěděli (odst. 1), a smíte ho znovu zvýšit, když
+dodavatel opravu později změní, doplní nebo zruší ve váš prospěch (odst. 2).
+Z účetnictví se nepozná, kdy to nastane, takže tyto případy žádné hledání
+nenajde: vycházíte z opravného daňového dokladu dodavatele. Na zaúčtované
+faktuře použijte **Oprava věřitele (§ 74b odst. 1, 2)**:
+
+| Pole | Význam |
+|---|---|
+| Oprava | *Snížení odpočtu (odst. 1)* nebo *Zvýšení opraveného odpočtu (odst. 2)*. |
+| Evidenční číslo opravného daňového dokladu | Číslo dokladu dodavatele. Pod ním se oprava vykáže v oddílu B.2 kontrolního hlášení. Prázdné, pokud dodavatel neměl povinnost doklad vystavit; použije se číslo faktury. |
+| Den opravy věřitele | Odst. 1: den, kdy jste se o opravě dozvěděli, zpravidla den doručení dokladu; snížení nese toto datum. Odst. 2: den doručení dokladu nebo den, kdy nastaly rozhodné skutečnosti. |
+| Uplatnit ke dni | Jen odst. 2: pozdější den, ke kterému zvýšený odpočet uplatníte. Nesmí předcházet opravě dodavatele ani být po konci druhého kalendářního roku, který po ní následuje (odst. 8). |
+| Daň podle opravy věřitele | Daň, o kterou doklad dodavatele mění daň této faktury, kladně, v korunách. |
+| Účet nákladu | Jako v druhém průvodci; navrhne se účet dřívější opravy této faktury. |
+
+Vpravo vidíte uplatněný odpočet, o kolik je snížen všemi doklady § 74b
+k faktuře, a kolik nejvýše lze touto opravou pohnout. To je odst. 6, podle
+něhož se při každé opravě přihlédne ke všem předchozím:
+
+- snížení se odmítne nad uplatněný odpočet zmenšený o to, o co je už snížen
+  (koncepty snížení se počítají, koncepty vrácení ne). Od roku 2025 lhůta
+  šesti měsíců podle odst. 3 zpravidla uplyne dávno předtím, než se
+  pohledávka stane nedobytnou, takže oprava dodavatele často najde daň již
+  vrácenou a nic nemění;
+- zvýšení se odmítne nad to, co opravy dodavatele vzaly a co dosud nebylo
+  zvýšeno. Co bylo sníženo kvůli faktuře po splatnosti, se vrací s úhradou
+  tlačítkem *Vrátit odpočet (§ 74b odst. 4)*, ne zde;
+- přišla-li oprava dodavatele dřív, vezme průvodce pro faktury po
+  splatnosti jen to, co neuhrazená část nad ni ještě nese.
+
+**Připravit opravu** vytvoří koncept: stejný doklad na nulu jako výše,
+s příznakem P a označením *§ 74b odst. 1 a 2*. U faktury s více sazbami se
+zadaná daň rozdělí mezi sazby v poměru odpočtu; koncept porovnejte
+s dokladem dodavatele a před zaúčtováním upravte. Zaúčtované snížení nelze
+vrátit do konceptu, dokud je zaúčtován doklad, který ho vrátil.
+
+U faktury, z níž nárok na odpočet vznikl před rokem 2025, průvodce upozorní,
+že se § 74b v dnešním znění nepoužije (zákon č. 461/2024 Sb., čl. II
+bod 17), a doklad přesto připraví; podle dřívějšího znění má stejnou podobu.
 
 ## Historické sazby {#historic-rates}
 
@@ -278,12 +335,17 @@ mezi nimi její data nevylučují.
 
 ## Omezení {#limitations}
 
-- **§ 74b řeší jen fakturu po splatnosti (odst. 3 a 4)**, nikoli opravy
-  navazující na opravu základu daně věřitelem u nedobytné pohledávky
-  (odst. 1 a 2); takové doklady označte ručně. Faktury v režimu přenesení
+- **Opravy podle § 74b odst. 1 a 2 modul připraví, ale nenajde.** Nemůže
+  vědět, že dodavatel opravil nedobytnou pohledávku; doklad sestaví z toho,
+  co zadáte, a hlídá meze odst. 6 a 8. Nehlídá odst. 5 (po postoupení
+  pohledávky se odpočet zvyšuje jen do výše základu daně z částky uhrazené
+  postupníkovi) a doklad dodavatele neposuzuje.
+- **§ 74b odst. 3 a 4.** Faktury v režimu přenesení
   daňové povinnosti se vynechávají: dodavateli se z nich žádná daň nedluží.
-  Faktury splatné ve splátkách průvodce vypíše, ale neopraví, protože každá
-  splátka má vlastní lhůtu. „Uhrazeno“ znamená spárováno v Odoo, s datem
+  Že má každá splátka vlastní šestiměsíční lhůtu, je náš výklad odst. 3
+  (zákon splátky nejmenuje); stejně tak to, že se neuhrazená část splátky
+  měří podle plateb, které Odoo spárovalo s řádkem této splátky.
+  „Uhrazeno“ znamená spárováno v Odoo, s datem
   pozdějšího ze dvou spárovaných zápisů; dodavatelský dobropis započtený
   proti faktuře se počítá jako úhrada. Zda je faktura neuhrazená, se čte
   z účetnictví, proto před spuštěním průvodce spárujte platby.

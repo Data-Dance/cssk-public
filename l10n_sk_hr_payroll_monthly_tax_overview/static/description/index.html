@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_sk_hr_payroll_monthly_tax_overview/static/description/index_sk.html">Slovenčina</a></nav>
 <h1>SK Monthly Tax Overview (Prehľad)</h1>
 <p class="cssk-summary">The monthly overview of income-tax advances withheld from employees and the child tax bonus paid, generated from the month&#x27;s payslips as XML for the Slovak financial administration.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.2.2.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/l10n_cssk_payroll_declaration_base/static/description/index.html"><code>l10n_cssk_payroll_declaration_base</code></a>, <a href="/l10n_sk_base/static/description/index.html"><code>l10n_sk_base</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.2.3.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/l10n_cssk_payroll_declaration_base/static/description/index.html"><code>l10n_cssk_payroll_declaration_base</code></a>, <a href="/l10n_sk_base/static/description/index.html"><code>l10n_sk_base</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>Every Slovak employer that withholds income tax from wages files, each month, a
@@ -81,7 +81,7 @@ príjmov</em>). Statutory terms are given in Slovak.</p>
 <li><strong>Bank account.</strong> The first bank account of the company's partner is
   written into Part III as the account for a refund. It is required when you
   request one (see <a href="#bonus-refund">Claiming the bonus difference back</a>).</li>
-<li>The form vintage <strong>Monthly tax overview 2026</strong> (valid from 1 January 2026)
+<li>The form vintage <strong>Prehľad o zrazených a odvedených preddavkoch (vzor 2026)</strong> (valid from 1 January 2026)
   is installed with the module and selected automatically. It is listed under
   <em>Payroll Declarations → Configuration → Declaration Versions</em>.</li>
 </ul>
@@ -90,7 +90,7 @@ príjmov</em>). Statutory terms are given in Slovak.</p>
 <ol>
 <li>Choose the <strong>Year</strong> and <strong>Month</strong>. <em>Payment Date</em> is the payout date
    reported on row 01; it defaults to the last day of the month if left empty.</li>
-<li>Leave <strong>Correction Type</strong> on <em>Regular</em> for the ordinary filing.</li>
+<li>Leave <strong>Druh prehľadu</strong> on <em>Riadny</em> for the ordinary filing.</li>
 <li>Click <strong>Generate</strong>. The module collects every payslip of the company whose
    period falls within the month and that is <strong>not cancelled</strong> — drafts
    included — sums the rule totals, renders the XML and validates it against
@@ -198,7 +198,7 @@ was corrected. Drafts are not counted. Generation stops when an earlier month
 of the quarter has no generated overview.</p>
 <h2 id="corrections">Corrections</h2>
 <p>The overview accepts two kinds of filing: <em>riadny</em> and <em>opravný</em>. Set
-<strong>Correction Type</strong> to <em>Corrective</em> to produce an <em>opravný prehľad</em>. The
+<strong>Druh prehľadu</strong> to <em>Opravný</em> to produce an <em>opravný prehľad</em>. The
 module refuses to generate a corrective overview unless a regular one for the
 same company, year and month is already marked submitted. A <em>dodatočný</em> or
 cancelling overview cannot be produced.</p>
@@ -230,7 +230,7 @@ cancelling overview cannot be produced.</p>
 <li>Nothing is sent to the authority: <em>Mark Submitted</em> only records that you
   filed it.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/">Zákon č. 595/2003 Z. z. o dani z príjmov</a></li></ul><p>Text checked against module version: 19.0.2.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/">Zákon č. 595/2003 Z. z. o dani z príjmov</a></li></ul><p>Text checked against module version: 19.0.2.3.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

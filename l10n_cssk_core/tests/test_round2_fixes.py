@@ -115,7 +115,12 @@ class TestExportWarningsReachTheUser(TransactionCase):
             cls.skipTest(cls, "needs l10n_cssk_vat_return_base")
         cls.company = cls.env.company
         cls.company.vat = "SK2023456787"
-        sk = cls.env.ref("base.sk")
+        # The version of the company's own country: the export refuses a
+        # version of another one, and making the company Slovak would wake
+        # the Slovak return's own export checks, which this test is not about.
+        if not cls.company.account_fiscal_country_id:
+            cls.company.account_fiscal_country_id = cls.env.ref("base.us")
+        sk = cls.company.account_fiscal_country_id
         template = cls.env["ir.ui.view"].create({
             "name": "cssk warnings test", "type": "qweb",
             "arch": "<t t-name='cssk_core_warnings_test'><DPH/></t>"})

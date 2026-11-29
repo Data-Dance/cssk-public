@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/l10n_cz_vat_return/static/description/index.html">English</a> · <b>Čeština</b></nav>
 <h1>CZ Přiznání k DPH (DPHDP3)</h1>
 <p class="cssk-summary">České přiznání k DPH vypočtené z daňových štítků české účtové osnovy Odoo a exportované jako XML DPHDP3 pro EPO, pro každé období ověřené proti aktuálnímu úřednímu XSD.</p>
-<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.19.0</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cssk_vat_return_base/static/description/index_cs.html"><code>l10n_cssk_vat_return_base</code></a>, <code>l10n_cz</code>, <a href="/l10n_cz_statutory/static/description/index_cs.html"><code>l10n_cz_statutory</code></a></td></tr><tr><th>Rozšiřují jej</th><td><a href="/l10n_cz_datadance/static/description/index_cs.html"><code>l10n_cz_datadance</code></a>, <a href="/l10n_cz_vat_status/static/description/index_cs.html"><code>l10n_cz_vat_status</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.22.0</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cssk_vat_return_base/static/description/index_cs.html"><code>l10n_cssk_vat_return_base</code></a>, <code>l10n_cz</code>, <a href="/l10n_cz_statutory/static/description/index_cs.html"><code>l10n_cz_statutory</code></a></td></tr><tr><th>Rozšiřují jej</th><td><a href="/l10n_cz_datadance/static/description/index_cs.html"><code>l10n_cz_datadance</code></a>, <a href="/l10n_cz_vat_status/static/description/index_cs.html"><code>l10n_cz_vat_status</code></a>, <a href="/l10n_cz_vehicle_expense/static/description/index_cs.html"><code>l10n_cz_vehicle_expense</code></a></td></tr></table>
 
 <h2 id="purpose">K čemu slouží</h2>
 <p>Česká vrstva <a href="/l10n_cssk_vat_return_base/static/description/index_cs.html">společného základu přiznání k DPH</a>.
@@ -327,8 +327,18 @@ na odpočet vzniklý před rokem 2025 (zákon č. 461/2024 Sb., čl. II bod 17).
 s odpočtem, s datem uskutečnění plnění od 1. ledna 2025, s uplynulou lhůtou,
 k rozhodnému dni ne zcela uhrazené a dosud neopravené. Úhrada po rozhodném
 dni fakturu ze seznamu neodstraní; odpočet se díky ní vrátí až následně.</p>
-<p><strong>Připravit opravy</strong> vytvoří ke každé faktuře jeden koncept dokladu a otevře
-je. Zkontrolujte je a zaúčtujte. Každý je přijatý dobropis na <strong>nulu</strong>:</p>
+<p><strong>Faktury splatné ve splátkách.</strong> Každá splátka je dluh splatný ve svůj
+vlastní den, a má proto vlastní šestiměsíční lhůtu. Taková faktura se
+nabídne, jakmile uplyne lhůta její nejstarší neopravené splátky, a ke každé
+splátce vznikne samostatný doklad s datem posledního dne její lhůty, na tu
+část splátky, která k rozhodnému dni nebyla uhrazena, vyjádřenou podílem na
+celé faktuře. Faktura na 1 210 Kč ve dvou polovinách splatných v lednu
+a v březnu se opraví o 105 Kč ke konci července a o dalších 105 Kč ke konci
+září. Úhrada se započítává nejprve na nejstarší splátku, tak jak ji Odoo
+páruje. Doklad uvádí svou splátku na záložce <em>Další informace</em> (<em>Splatnost
+splátky (§ 74b)</em>). Průvodce takové faktury vyjmenuje pod seznamem.</p>
+<p><strong>Připravit opravy</strong> vytvoří ke každé faktuře jeden koncept dokladu
+(u faktury splatné ve splátkách ke každé splátce) a otevře je. Zkontrolujte je a zaúčtujte. Každý je přijatý dobropis na <strong>nulu</strong>:</p>
 <ul>
 <li>řádek s daní původní faktury na neuhrazenou část základu, který sníží
   ř. 40 / 41 o základ i daň;</li>
@@ -343,10 +353,77 @@ pohledávky</em> = P, takže je jeho daň i na <strong>ř. 34</strong> a v kontr
 <p><strong>Vrácení odpočtu.</strong> Na opravené faktuře po úhradě tlačítko <strong>Vrátit
 odpočet (§ 74b odst. 4)</strong> připraví zrcadlový doklad, přijatou fakturu na
 nulu s dnešním datem, na daň z toho, co bylo od opravy uhrazeno a dosud
-nevráceno. Lze ho použít po každé částečné úhradě. Po konci druhého
+nevráceno. Lze ho použít po každé částečné úhradě. U faktury splatné ve
+splátkách drží odpočet zpět jen to, co se dosud dluží z již opravených
+splátek; splátka, jejíž lhůta ještě neuplynula, nikoli. Po konci druhého
 kalendářního roku následujícího po poslední úhradě je odmítnut (odst. 9).</p>
 <p>Fakturu najdete se stavem na záložce <em>Další informace</em>: <em>Stav § 74b</em>
 a doklady, které k ní vznikly.</p>
+<h3 id="par74b-creditor">Po opravě věřitele: odst. 1 a 2</h3>
+<p>Opraví-li dodavatel základ daně u nedobytné pohledávky
+(<a href="https://e-sbirka.gov.cz/sb/2004/235">§ 46 až § 46d</a>), musíte odpočet snížit za období, ve
+kterém jste se o tom dozvěděli (odst. 1), a smíte ho znovu zvýšit, když
+dodavatel opravu později změní, doplní nebo zruší ve váš prospěch (odst. 2).
+Z účetnictví se nepozná, kdy to nastane, takže tyto případy žádné hledání
+nenajde: vycházíte z opravného daňového dokladu dodavatele. Na zaúčtované
+faktuře použijte <strong>Oprava věřitele (§ 74b odst. 1, 2)</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Pole</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oprava</td>
+<td><em>Snížení odpočtu (odst. 1)</em> nebo <em>Zvýšení opraveného odpočtu (odst. 2)</em>.</td>
+</tr>
+<tr>
+<td>Evidenční číslo opravného daňového dokladu</td>
+<td>Číslo dokladu dodavatele. Pod ním se oprava vykáže v oddílu B.2 kontrolního hlášení. Prázdné, pokud dodavatel neměl povinnost doklad vystavit; použije se číslo faktury.</td>
+</tr>
+<tr>
+<td>Den opravy věřitele</td>
+<td>Odst. 1: den, kdy jste se o opravě dozvěděli, zpravidla den doručení dokladu; snížení nese toto datum. Odst. 2: den doručení dokladu nebo den, kdy nastaly rozhodné skutečnosti.</td>
+</tr>
+<tr>
+<td>Uplatnit ke dni</td>
+<td>Jen odst. 2: pozdější den, ke kterému zvýšený odpočet uplatníte. Nesmí předcházet opravě dodavatele ani být po konci druhého kalendářního roku, který po ní následuje (odst. 8).</td>
+</tr>
+<tr>
+<td>Daň podle opravy věřitele</td>
+<td>Daň, o kterou doklad dodavatele mění daň této faktury, kladně, v korunách.</td>
+</tr>
+<tr>
+<td>Účet nákladu</td>
+<td>Jako v druhém průvodci; navrhne se účet dřívější opravy této faktury.</td>
+</tr>
+</tbody>
+</table>
+<p>Vpravo vidíte uplatněný odpočet, o kolik je snížen všemi doklady § 74b
+k faktuře, a kolik nejvýše lze touto opravou pohnout. To je odst. 6, podle
+něhož se při každé opravě přihlédne ke všem předchozím:</p>
+<ul>
+<li>snížení se odmítne nad uplatněný odpočet zmenšený o to, o co je už snížen
+  (koncepty snížení se počítají, koncepty vrácení ne). Od roku 2025 lhůta
+  šesti měsíců podle odst. 3 zpravidla uplyne dávno předtím, než se
+  pohledávka stane nedobytnou, takže oprava dodavatele často najde daň již
+  vrácenou a nic nemění;</li>
+<li>zvýšení se odmítne nad to, co opravy dodavatele vzaly a co dosud nebylo
+  zvýšeno. Co bylo sníženo kvůli faktuře po splatnosti, se vrací s úhradou
+  tlačítkem <em>Vrátit odpočet (§ 74b odst. 4)</em>, ne zde;</li>
+<li>přišla-li oprava dodavatele dřív, vezme průvodce pro faktury po
+  splatnosti jen to, co neuhrazená část nad ni ještě nese.</li>
+</ul>
+<p><strong>Připravit opravu</strong> vytvoří koncept: stejný doklad na nulu jako výše,
+s příznakem P a označením <em>§ 74b odst. 1 a 2</em>. U faktury s více sazbami se
+zadaná daň rozdělí mezi sazby v poměru odpočtu; koncept porovnejte
+s dokladem dodavatele a před zaúčtováním upravte. Zaúčtované snížení nelze
+vrátit do konceptu, dokud je zaúčtován doklad, který ho vrátil.</p>
+<p>U faktury, z níž nárok na odpočet vznikl před rokem 2025, průvodce upozorní,
+že se § 74b v dnešním znění nepoužije (zákon č. 461/2024 Sb., čl. II
+bod 17), a doklad přesto připraví; podle dřívějšího znění má stejnou podobu.</p>
 <h2 id="historic-rates">Historické sazby</h2>
 <p>Při instalaci a vždy, když společnost načte českou osnovu, se sazby, které už
 neplatí, vytvoří jako archivované daně (viz
@@ -403,12 +480,17 @@ základní sazbu (ř. 1/2, odpočet ř. 40) od snížené (ř. 3/4, ř. 41):</p>
 mezi nimi její data nevylučují.</p>
 <h2 id="limitations">Omezení</h2>
 <ul>
-<li><strong>§ 74b řeší jen fakturu po splatnosti (odst. 3 a 4)</strong>, nikoli opravy
-  navazující na opravu základu daně věřitelem u nedobytné pohledávky
-  (odst. 1 a 2); takové doklady označte ručně. Faktury v režimu přenesení
+<li><strong>Opravy podle § 74b odst. 1 a 2 modul připraví, ale nenajde.</strong> Nemůže
+  vědět, že dodavatel opravil nedobytnou pohledávku; doklad sestaví z toho,
+  co zadáte, a hlídá meze odst. 6 a 8. Nehlídá odst. 5 (po postoupení
+  pohledávky se odpočet zvyšuje jen do výše základu daně z částky uhrazené
+  postupníkovi) a doklad dodavatele neposuzuje.</li>
+<li><strong>§ 74b odst. 3 a 4.</strong> Faktury v režimu přenesení
   daňové povinnosti se vynechávají: dodavateli se z nich žádná daň nedluží.
-  Faktury splatné ve splátkách průvodce vypíše, ale neopraví, protože každá
-  splátka má vlastní lhůtu. „Uhrazeno“ znamená spárováno v Odoo, s datem
+  Že má každá splátka vlastní šestiměsíční lhůtu, je náš výklad odst. 3
+  (zákon splátky nejmenuje); stejně tak to, že se neuhrazená část splátky
+  měří podle plateb, které Odoo spárovalo s řádkem této splátky.
+  „Uhrazeno“ znamená spárováno v Odoo, s datem
   pozdějšího ze dvou spárovaných zápisů; dodavatelský dobropis započtený
   proti faktuře se počítá jako úhrada. Zda je faktura neuhrazená, se čte
   z účetnictví, proto před spuštěním průvodce spárujte platby.</li>
@@ -426,7 +508,7 @@ mezi nimi její data nevylučují.</p>
 <li>Řádky se řídí štítky <code>l10n_cz</code>. Daň založená ručně bez správných štítků
   skončí ve špatném řádku nebo v žádném.</li>
 </ul>
-<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/2009/280">Zákon č. 280/2009 Sb., daňový řád</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.19.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/2009/280">Zákon č. 280/2009 Sb., daňový řád</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.22.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

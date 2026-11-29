@@ -8,6 +8,30 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.2.0] — 2026-11-28
+-------------------------
+
+Added
+~~~~~
+
+- Quotation-number tier: a transaction that quotes the quotation an advance
+  was issued from ("per offer S00203") matches that advance. Several open
+  advances of one quotation are narrowed to the one whose unpaid amount
+  equals the transaction. Applied automatically only on an exact amount.
+- Customer-and-amount tier, last: when the transaction already knows the
+  customer and exactly one of their open advances has exactly this unpaid
+  amount, it matches, unless the customer has any open invoice or other
+  receivable (the advance clearing account aside). Applied automatically
+  only on an exact amount.
+
+Changed
+~~~~~~~
+
+- A document token now needs only one letter before its digits, so Odoo's
+  own ``S00203`` quotation numbers are recognised.
+- A transaction with no number in its text at all is no longer dismissed
+  before the customer-and-amount tier has looked at it.
+
 [19.0.1.1.0] — 2026-10-27
 -------------------------
 

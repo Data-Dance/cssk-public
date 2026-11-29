@@ -205,6 +205,13 @@ hlavní knihy. Viz
 - **Deník je jen tak dobrý jako přiřazení účtů.** Každý nepřiřazený účet
   vytváří řádky ke kontrole; před každým tiskem zkontrolujte *Ke kontrole*.
 - **Generuje se ručně.** Deník sám nové úhrady nesleduje.
+- **S účetnictvím Enterprise úhrada bez účtu nevyrovnaných plateb v deníku
+  není.** Zaregistrovaná úhrada tam vytvoří účetní zápis jen tehdy, má-li
+  její způsob platby účet nevyrovnaných plateb; pokladní deník ho obvykle
+  nemá, takže faktura uhrazená z pokladny tlačítkem *Zaplatit* v účetnictví
+  nepohne penězi, dokud nezapíšete a nespárujete pokladní transakci.
+  Nastavte účet na způsobech platby deníku nebo transakci zapište.
+  V Community vytvoří zápis každá úhrada.
 - **Úprava vygenerovaného řádku nevydrží.** Generování ho nahradí. Označíte-li
   ho *Ručně*, váš řádek zůstane, ale generování vedle něj přesto vytvoří nový
   řádek pro tutéž úhradu — opravte proto raději účet nebo řádek dokladu.

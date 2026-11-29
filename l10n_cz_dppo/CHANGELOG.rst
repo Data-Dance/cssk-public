@@ -8,6 +8,63 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Fixed
+~~~~~
+
+- **The main activity is written as EPO's code list has it** (19.0.1.10.1,
+  with ``l10n_cz_statutory`` 19.0.1.3.5). A return with the statements, the
+  register request and tabulka B was loaded into the tax portal's form, and
+  the portal refused the file: ``c_nace`` 62101 is not in its číselník,
+  which holds six digits (621010). A critical error, so no return of a
+  company with a five-digit CZ-NACE code could have been filed.
+- **The "účetní závěrka přiložena" tick** (``uc_zav``) is set where the
+  Rozvaha and the Výkaz zisku a ztráty are in the file; the portal warned
+  without it (chyba 180).
+
+With both, that return loads with warnings only: no územní pracoviště, and
+ř. 1 and ř. 2 of Příloha č. 1 tabulka K.
+
+[19.0.1.11.0] — 2026-11-29
+--------------------------
+
+Changed
+~~~~~~~
+
+- The kind of return shows as *Typ daňového přiznání* (DPPDP9
+  ``dapdpp_forma``) instead of the shared *Filing Type*.
+
+[19.0.1.10.0] — 2026-11-26
+--------------------------
+
+A simple return was loaded into the tax portal's own form and its
+*Protokol chyb* read; nothing was filed. It reported nine serious errors and
+nine warnings on a file the XSD passes. What was ours:
+
+Added
+~~~~~
+
+- **ř. 220 and ř. 330.** The form checks ř. 250, 270, 290, 310 and 340
+  against them, so without them every one of those rows was reported as not
+  matching its formula. ř. 220 is ř. 200 (the module has no ř. 201 or 210)
+  and ř. 330 is ř. 310 (no ř. 319, 319a or 320). A loss on ř. 220 files no
+  ř. 330. A migration adds the two rows to an installed version.
+- **The day of the result** (``d_hospvysl``), the last day of the period.
+- **Kategorie účetní jednotky** (``kat_uj``) and **the audit duty**
+  (``audit``) on the return, proposed from the company's last return. A
+  return exported without the category, or by a company without a CZ-NACE
+  code, gets a reminder in its chatter: the portal reports both as serious.
+
+Fixed
+~~~~~
+
+- **The payer block was the DIČ and the name alone.** It now carries the
+  seat and the person entitled to sign with their relation to the company,
+  from the same company fields as the VAT forms; the portal reports a legal
+  entity's return without them as a serious error.
+
+Not built: ř. 1 and ř. 2 of Příloha č. 1, tabulka K (annual net turnover,
+average number of employees), which the portal warns about.
+
 Changed
 ~~~~~~~
 
@@ -21,11 +78,32 @@ Changed
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
 
-- **ř. 50 / ř. 150 of 19.0.1.7.0 are not on 18.0.** Port the row
+- DISCHARGED 2026-11-26 on branch 18.0-todo-30-gaps (reaches 18.0 when that
+  branch lands) — do not port this again. What stood here:
+  **ř. 50 / ř. 150 of 19.0.1.7.0 are not on 18.0.** Port the row
   definitions, the two XML attributes, the calendar-year guard, the
   migration and the tests together.
 - **The sbírka listin request of 19.0.1.8.0 is not on 18.0.** Port the
   fields, the checks, the template records and the tests together.
+- **Tabulka B of 19.0.1.9.0 is not on 18.0.** Port the eleven rows, the
+  migration, ``VetaF``, the warning field and the tests, after
+  ``account_asset_tax`` 19.0.1.14.0 (the split by group).
+
+[19.0.1.9.0] — 2026-11-25
+-------------------------
+
+Added
+~~~~~
+
+- **Příloha č. 1 II. oddílu, tabulka B: tax depreciation by group.** Eleven
+  rows (ř. 1 and ř. 3 to ř. 12; ř. 2 of the form is not used), numbered as
+  on the tiskopis 25 5404 MFin 5404 vzor č. 35 and č. 36. The depreciation
+  groups 1 to 6 (ř. 1, ř. 3 to ř. 7) come from the tax depreciation
+  register where ``account_asset_tax`` 19.0.1.14.0 or later is installed;
+  ř. 8, 9, 10 and 12 are typed; ř. 11 is the total. Filed as ``VetaF``,
+  left out when empty. A migration adds the rows to an installed version.
+- A warning on the return when the register holds more tax depreciation
+  than ř. 11: an asset with a tax plan and no Czech group 1 to 6.
 
 [19.0.1.8.0] — 2026-11-24
 -------------------------

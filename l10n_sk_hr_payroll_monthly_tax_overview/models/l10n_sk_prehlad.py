@@ -63,6 +63,10 @@ class L10nSkPrehlad(models.Model):
     # The FS Prehľad wire format carries a riadny/opravný pair and nothing
     # else — no dodatočný, no storno — so only those two are offered.
     _supported_correction_types = ("regular", "corrective")
+    # The box as the form names it, untranslated: prehlad2026.xsd,
+    # druhPrehladu: riadny / opravny (the prehľad, masculine).
+    correction_type = fields.Selection(string="Druh prehľadu")
+    _correction_type_labels = {"regular": "Riadny", "corrective": "Opravný"}
     _country_code = "SK"
     _xml_name_fallback = "prehlad"
 

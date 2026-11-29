@@ -1,0 +1,239 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cz_vehicle_expense
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-25 18:46+0000\n"
+"PO-Revision-Date: 2026-11-25 18:46+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: sk_SK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_cz_vehicle_expense
+#. odoo-python
+#: code:addons/l10n_cz_vehicle_expense/models/account_move.py:0
+msgid ""
+"%(bill)s deducts %(deducted).2f of the VAT of a vybraný osobní automobil "
+"where %(allowed).2f is left of the car's limit of 420 000 Kč (§ 72 odst. 3 a"
+" 4). The car, or another bill of it, changed since the tax was computed: use"
+" Přepočítat limit § 72 on the bill."
+msgstr ""
+"%(bill)s odpočítava %(deducted).2f z dane vybraného osobného automobilu, "
+"pričom z limitu automobilu 420 000 Kč (§ 72 odst. 3 a 4) zostáva "
+"%(allowed).2f. Automobil alebo iný jeho doklad sa od výpočtu dane zmenil: "
+"použite na doklade Přepočítat limit § 72."
+
+#. module: l10n_cz_vehicle_expense
+#. odoo-python
+#: code:addons/l10n_cz_vehicle_expense/models/account_move.py:0
+msgid ""
+"%(bill)s is a bill of the car %(car)s, and later bills of the same car were "
+"split against it (§ 72 odst. 4): %(later)s. Reset those first, the latest "
+"first."
+msgstr ""
+"%(bill)s je doklad automobilu %(car)s a neskoršie doklady toho istého "
+"automobilu boli rozdelené podľa neho (§ 72 odst. 4): %(later)s. Najprv "
+"vráťte do konceptu tie, od najnovšieho."
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model,name:l10n_cz_vehicle_expense.model_account_chart_template
+msgid "Account Chart Template"
+msgstr "Účtovná osnova"
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_l10n_cz_selected_car__active
+msgid "Active"
+msgstr "Aktívne"
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model,name:l10n_cz_vehicle_expense.model_res_company
+msgid "Companies"
+msgstr "Spoločnosti"
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_l10n_cz_selected_car__company_id
+msgid "Company"
+msgstr "Spoločnosť"
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_l10n_cz_selected_car__create_uid
+msgid "Created by"
+msgstr "Vytvoril"
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_l10n_cz_selected_car__create_date
+msgid "Created on"
+msgstr "Vytvorené"
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_l10n_cz_selected_car__currency_id
+msgid "Currency"
+msgstr "Mena"
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_l10n_cz_selected_car__vat_charged
+msgid "Daň na vstupu podle dokladů"
+msgstr ""
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_account_chart_template__display_name
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_account_tax__display_name
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_l10n_cz_selected_car__display_name
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_res_company__display_name
+msgid "Display Name"
+msgstr "Zobrazovaný názov"
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_l10n_cz_selected_car__move_ids
+msgid "Doklady"
+msgstr ""
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,help:l10n_cz_vehicle_expense.field_l10n_cz_selected_car__name
+msgid "How you tell the car apart: registration plate, VIN, model."
+msgstr "Podľa čoho automobil rozoznáte: evidenčné číslo, VIN, model."
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_account_chart_template__id
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_account_tax__id
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_l10n_cz_selected_car__id
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,help:l10n_cz_vehicle_expense.field_account_tax__l10n_cz_par72
+msgid ""
+"Input VAT of this tax counts only up to 420 000 Kč per car, acquisition and "
+"technical improvements together. The rest goes to the tax's undeducted leg "
+"and into the cost of the car."
+msgstr ""
+"Daň na vstupe z tejto dane sa počíta len do 420 000 Kč na automobil, "
+"obstaranie a technické zhodnotenia spolu. Zvyšok ide na neodpočítanú časť "
+"dane a do ceny automobilu."
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model,name:l10n_cz_vehicle_expense.model_account_move
+msgid "Journal Entry"
+msgstr "Účtovný záznam"
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_l10n_cz_selected_car__write_uid
+msgid "Last Updated by"
+msgstr "Naposledy upravil"
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_l10n_cz_selected_car__write_date
+msgid "Last Updated on"
+msgstr "Naposledy upravené"
+
+#. module: l10n_cz_vehicle_expense
+#: model_terms:ir.ui.view,arch_db:l10n_cz_vehicle_expense.l10n_cz_selected_car_view_form
+msgid "Limit daně na vstupu (§ 72 odst. 3 a 4)"
+msgstr ""
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_l10n_cz_selected_car__note
+#: model_terms:ir.ui.view,arch_db:l10n_cz_vehicle_expense.l10n_cz_selected_car_view_form
+msgid "Poznámka"
+msgstr ""
+
+#. module: l10n_cz_vehicle_expense
+#: model_terms:ir.ui.view,arch_db:l10n_cz_vehicle_expense.view_move_form_l10n_cz_selected_car
+msgid "Přepočítat limit § 72"
+msgstr ""
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model,name:l10n_cz_vehicle_expense.model_account_tax
+msgid "Tax"
+msgstr "Daň"
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,help:l10n_cz_vehicle_expense.field_account_bank_statement_line__l10n_cz_selected_car_id
+#: model:ir.model.fields,help:l10n_cz_vehicle_expense.field_account_move__l10n_cz_selected_car_id
+msgid ""
+"The car this bill belongs to, where it carries a car tax (§ 72 odst. 3). The"
+" acquisition and every technical improvement of one car share one limit of "
+"420 000 Kč of input VAT (odst. 4), so the later bills need the car to know "
+"what the earlier ones used. Without a car the bill is capped on its own."
+msgstr ""
+"Automobil, ku ktorému tento doklad patrí, ak nesie daň pre automobil (§ 72 "
+"odst. 3). Obstaranie a každé technické zhodnotenie jedného automobilu majú "
+"spoločný limit 420 000 Kč dane na vstupe (odst. 4), preto neskoršie doklady "
+"potrebujú automobil, aby vedeli, koľko vyčerpali skoršie. Bez automobilu sa "
+"doklad obmedzí sám za seba."
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,help:l10n_cz_vehicle_expense.field_l10n_cz_selected_car__vat_charged
+msgid ""
+"The input VAT charged on the posted bills of the car, less its credit notes:"
+" what § 72 odst. 4 adds up."
+msgstr ""
+"Daň na vstupe uvedená na zaúčtovaných dokladoch automobilu po odpočítaní "
+"dobropisov: to, čo sčítava § 72 odst. 4."
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,help:l10n_cz_vehicle_expense.field_account_tax__l10n_cz_par72_source_tax_id
+msgid ""
+"The purchase tax this car tax was copied from; how the module recognises a "
+"tax it already made."
+msgstr ""
+"Daň na vstupe, z ktorej bola táto daň pre automobil skopírovaná; podľa nej "
+"modul spozná daň, ktorú už vytvoril."
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_l10n_cz_selected_car__vat_deducted
+msgid "Uplatněný odpočet"
+msgstr ""
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_l10n_cz_selected_car__name
+msgid "Vozidlo"
+msgstr ""
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.actions.act_window,name:l10n_cz_vehicle_expense.l10n_cz_selected_car_action
+#: model:ir.ui.menu,name:l10n_cz_vehicle_expense.menu_l10n_cz_selected_car
+msgid "Vybrané osobní automobily (§ 72)"
+msgstr ""
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_account_bank_statement_line__l10n_cz_selected_car_id
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_account_move__l10n_cz_selected_car_id
+#: model_terms:ir.ui.view,arch_db:l10n_cz_vehicle_expense.l10n_cz_selected_car_view_form
+msgid "Vybraný osobní automobil"
+msgstr ""
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model,name:l10n_cz_vehicle_expense.model_l10n_cz_selected_car
+msgid "Vybraný osobní automobil (§ 72 odst. 3 ZDPH)"
+msgstr ""
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_account_tax__l10n_cz_par72
+msgid "Vybraný osobní automobil (§ 72 odst. 3)"
+msgstr ""
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_account_tax__l10n_cz_par72_source_tax_id
+msgid "Vytvořeno z daně"
+msgstr ""
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,help:l10n_cz_vehicle_expense.field_l10n_cz_selected_car__vat_room
+msgid "What a further technical improvement may still deduct."
+msgstr "Koľko si ešte môže odpočítať ďalšie technické zhodnotenie."
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_l10n_cz_selected_car__vat_room
+msgid "Zbývá do limitu 420 000 Kč"
+msgstr ""

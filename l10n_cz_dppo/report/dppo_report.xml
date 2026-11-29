@@ -3,7 +3,7 @@
     <!--
       CZ DPPDP9 (daň z příjmů právnických osob) — EPO Pisemnost / DPPDP9 format.
       Pisemnost > DPPDP9 > VetaD (povinná hlavička) > VetaP (poplatník) >
-      VetaO (II. oddíl — výpočet daně). The II. oddíl řádky go to their official
+      VetaO (II. oddíl — výpočet daně) > VetaF (Příloha č. 1, tabulka B). The II. oddíl řádky go to their official
       VetaO/@kc_ii* attributes; only non-zero spine lines are emitted. Validated
       against data/dppdp9_epo2.xsd.
 
@@ -31,13 +31,11 @@
                     t-att-d_zjist="statement.l10n_cz_discovery_date.strftime('%d.%m.%Y') if statement.l10n_cz_discovery_date else None"
                     t-att-dapdpp_forma="statement.statement_type_id.fa_xml_value"
                     t-att-c_ufo_cil="company.l10n_cssk_tax_authority_id.submission_code or ''"
-                    t-att-c_nace="company.partner_id.nace_code or None"
+                    t-att-c_nace="company._l10n_cz_epo_nace()"
                     t-att-c_pracufo="company.l10n_cz_tax_office_id.workplace_code or None"
                     t-att-zdobd_od="statement.date_from.strftime('%d.%m.%Y')"
                     t-att-zdobd_do="statement.date_to.strftime('%d.%m.%Y')"/>
-                <VetaP
-                    t-att-dic="(company.vat or '')[2:] if (company.vat or '')[:2].upper() == 'CZ' else (company.vat or '')"
-                    t-att-zkrobchjm="(company.name or '')[:20]"/>
+                <VetaP t-att="veta_p"/>
                 <!-- typ_ds belongs to the DPH forms; DPPDP9's VetaP carries
                      typ_popldpp instead (statutory enumeration — set once the
                      accountant confirms the taxpayer-type value). -->
@@ -48,6 +46,7 @@
                     t-att-kc_ii170_150="('%.0f' % values['r150']) if values.get('r150') else None"
                     t-att-kc_ii190_170="('%.0f' % values['r170']) if values.get('r170') else None"
                     t-att-kc_ii200_200="('%.0f' % values['r200']) if values.get('r200') else None"
+                    t-att-kc_ii_220="('%.0f' % values['r220']) if values.get('r220') else None"
                     t-att-kc_ii210_230="('%.0f' % values['r230']) if values.get('r230') else None"
                     t-att-kc_ii220_240="('%.0f' % values['r240']) if values.get('r240') else None"
                     t-att-kc_ii_242="('%.0f' % values['r242']) if values.get('r242') else None"
@@ -59,7 +58,24 @@
                     t-att-kc_ii280_290="('%.0f' % values['r290']) if values.get('r290') else None"
                     t-att-kc_ii290_300="('%.0f' % values['r300']) if values.get('r300') else None"
                     t-att-kc_ii300_310="('%.0f' % values['r310']) if values.get('r310') else None"
+                    t-att-kc_ii320_330="('%.0f' % values.get('r330', 0.0)) if (values.get('r220') or 0.0) > 0 else None"
+                    t-att-d_hospvysl="statement.date_to.strftime('%d.%m.%Y')"
                     t-att-kc_ii_340="('%.0f' % values['r340']) if values.get('r340') else None"/>
+                <!-- Příloha č. 1 II. oddílu, tabulka B: row → attribute as in
+                     the DPPDP9 popis struktury (ř. 2 is not used). A typed
+                     row is filed half up, as ř. 11 adds it. -->
+                <VetaF t-if="any(values.get(code) for code in ('b01', 'b03', 'b04', 'b05', 'b06', 'b07', 'b08', 'b09', 'b10', 'b11', 'b12'))"
+                    t-att-kc_dppb1="('%.0f' % values['b01']) if values.get('b01') else None"
+                    t-att-kc_dppb2="('%.0f' % values['b03']) if values.get('b03') else None"
+                    t-att-kc_dppb3="('%.0f' % values['b04']) if values.get('b04') else None"
+                    t-att-kc_dppb4="('%.0f' % values['b05']) if values.get('b05') else None"
+                    t-att-kc_dppb5="('%.0f' % values['b06']) if values.get('b06') else None"
+                    t-att-kc_dpp_b_6odsk="('%.0f' % values['b07']) if values.get('b07') else None"
+                    t-att-kc_dpp_b6="('%d' % int(values['b08'] + 0.5)) if values.get('b08') else None"
+                    t-att-kc_dpp_b_ohm_30_6="('%d' % int(values['b09'] + 0.5)) if values.get('b09') else None"
+                    t-att-kc_dpp_b_onm="('%d' % int(values['b10'] + 0.5)) if values.get('b10') else None"
+                    t-att-kc_dppb6_b8="('%.0f' % values['b11']) if values.get('b11') else None"
+                    t-att-kc_dpp_b10="('%d' % int(values['b12'] + 0.5)) if values.get('b12') else None"/>
                 <t t-foreach="vykazy.get('UA', [])" t-as="row"><VetaUA t-att="row"/></t>
                 <t t-foreach="vykazy.get('UB', [])" t-as="row"><VetaUB t-att="row"/></t>
                 <t t-foreach="vykazy.get('UD', [])" t-as="row"><VetaUD t-att="row"/></t>

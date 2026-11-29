@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- DPSHL1: Oznámení o příjmech plynoucích do zahraničí (§ 38da) -->
+    <record id="l10n_cz_withholding_notice_view_form" model="ir.ui.view">
+        <field name="name">l10n.cz.withholding.notice.form</field>
+        <field name="model">l10n.cz.withholding.notice</field>
+        <field name="arch" type="xml">
+            <form string="Oznámení o příjmech plynoucích do zahraničí">
+                <header>
+                    <button name="action_check" type="object" string="Check"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_export_xml" type="object" string="Export XML"
+                            invisible="state not in ('draft', 'preview', 'exported')"/>
+                    <button name="action_download_xml" type="object" string="Download XML"
+                            invisible="not xml_attachment_id"/>
+                    <button name="action_submit" type="object" string="Mark as Submitted"
+                            invisible="state != 'exported'"/>
+                    <button name="action_create_amendment" type="object" string="Následné oznámení"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft"
+                            invisible="state in ('draft', 'legacy')"
+                            groups="account.group_account_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,preview,exported,submitted"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <div class="alert alert-info" role="alert"
+                         invisible="not is_exempt or income_type != '9'">
+                        Exempt interest is notified only for the months in which it
+                        exceeds 300 000 Kč for the payee (§ 38da odst. 5 písm. a).
+                    </div>
+                    <group>
+                        <group string="Oznámení">
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="notice_type" readonly="state == 'submitted'"/>
+                            <field name="original_return_id" invisible="notice_type != 'N'"
+                                   readonly="state == 'submitted'"/>
+                            <field name="discovery_date" invisible="notice_type != 'N'"
+                                   required="notice_type == 'N'" readonly="state == 'submitted'"/>
+                            <field name="move_id" readonly="state == 'submitted'"/>
+                            <field name="filing_deadline"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="is_exempt" invisible="1"/>
+                        </group>
+                        <group string="Poplatník">
+                            <field name="partner_id" readonly="state == 'submitted'"/>
+                            <field name="payee_type" readonly="state == 'submitted'"/>
+                            <field name="payee_is_person" invisible="1"/>
+                            <field name="payee_first_name" invisible="not payee_is_person"
+                                   required="payee_is_person" readonly="state == 'submitted'"/>
+                            <field name="payee_last_name" invisible="not payee_is_person"
+                                   required="payee_is_person" readonly="state == 'submitted'"/>
+                            <field name="payee_company_name" invisible="payee_is_person"
+                                   required="not payee_is_person" readonly="state == 'submitted'"/>
+                            <field name="payee_birth_date" invisible="not payee_is_person" readonly="state == 'submitted'"/>
+                            <field name="birth_place" invisible="not payee_is_person" readonly="state == 'submitted'"/>
+                            <field name="birth_country_id" invisible="not payee_is_person" readonly="state == 'submitted'"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Daňová rezidence a adresa">
+                            <field name="residence_country_id" required="1" readonly="state == 'submitted'"/>
+                            <field name="payee_tax_id" readonly="state == 'submitted'"/>
+                            <field name="tax_id_type" invisible="not payee_tax_id" readonly="state == 'submitted'"/>
+                            <field name="tax_id_country_id" invisible="not payee_tax_id" readonly="state == 'submitted'"/>
+                            <field name="address_type" readonly="state == 'submitted'"/>
+                            <field name="payee_street" readonly="state == 'submitted'"/>
+                            <field name="payee_city" required="1" readonly="state == 'submitted'"/>
+                            <field name="payee_zip" readonly="state == 'submitted'"/>
+                        </group>
+                        <group string="Příjem">
+                            <field name="income_type" readonly="state == 'submitted'"/>
+                            <field name="income_kind_code"/>
+                            <field name="tax_rate" readonly="state == 'submitted'"/>
+                            <field name="payment_way" readonly="state == 'submitted'"/>
+                            <field name="payment_date" readonly="state == 'submitted'"/>
+                            <field name="income_currency_id" readonly="state == 'submitted'"/>
+                            <field name="income_amount" readonly="state == 'submitted'"/>
+                            <field name="exchange_rate" invisible="income_currency_id == currency_id"
+                                   readonly="state == 'submitted'"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Základ daně a daň">
+                            <field name="amount_paid" readonly="state == 'submitted'"/>
+                            <field name="tax_base" readonly="state == 'submitted'"/>
+                            <field name="gross_income" readonly="state == 'submitted'"/>
+                            <field name="insurance" readonly="state == 'submitted'"/>
+                            <field name="tax_withheld" invisible="is_exempt" readonly="state == 'submitted'"/>
+                        </group>
+                        <group string="Lhůty">
+                            <field name="withholding_date" invisible="is_exempt" readonly="state == 'submitted'"/>
+                            <field name="due_date" invisible="is_exempt" readonly="state == 'submitted'"/>
+                            <field name="note" readonly="state == 'submitted'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Informace o úhradě" name="payments" invisible="is_exempt">
+                            <field name="payment_ids" readonly="state == 'submitted'">
+                                <list editable="bottom">
+                                    <field name="date"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="account"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="l10n_cz_withholding_notice_view_list" model="ir.ui.view">
+        <field name="name">l10n.cz.withholding.notice.list</field>
+        <field name="model">l10n.cz.withholding.notice</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="payment_date"/>
+                <field name="residence_country_id"/>
+                <field name="income_type"/>
+                <field name="tax_rate"/>
+                <field name="tax_base" sum="Total"/>
+                <field name="tax_withheld" sum="Total"/>
+                <field name="filing_deadline"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="l10n_cz_withholding_notice_view_search" model="ir.ui.view">
+        <field name="name">l10n.cz.withholding.notice.search</field>
+        <field name="model">l10n.cz.withholding.notice</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="residence_country_id"/>
+                <filter name="to_file" string="To File" domain="[('state', 'in', ('draft', 'preview', 'exported'))]"/>
+                <filter name="exempt" string="Exempt Income" domain="[('tax_rate', '=', 0)]"/>
+                <separator/>
+                <filter name="by_month" string="Month" domain="[]" context="{'group_by': 'payment_date:month'}"/>
+                <filter name="by_country" string="State of Residence" domain="[]" context="{'group_by': 'residence_country_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="l10n_cz_withholding_notice_action" model="ir.actions.act_window">
+        <field name="name">Oznámení o příjmech plynoucích do zahraničí</field>
+        <field name="res_model">l10n.cz.withholding.notice</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_l10n_cz_withholding_notice"
+              name="Oznámení o příjmech do zahraničí"
+              parent="l10n_cssk_core.menu_cssk_reports_root"
+              action="l10n_cz_withholding_notice_action" sequence="69"/>
+
+    <!-- DPSZD1: Hlášení o provedení srážky zajištění daně (§ 38e odst. 6) -->
+    <record id="l10n_cz_withholding_securing_view_form" model="ir.ui.view">
+        <field name="name">l10n.cz.withholding.securing.form</field>
+        <field name="model">l10n.cz.withholding.securing</field>
+        <field name="arch" type="xml">
+            <form string="Hlášení o provedení srážky zajištění daně">
+                <header>
+                    <button name="action_check" type="object" string="Check"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_export_xml" type="object" string="Export XML"
+                            invisible="state not in ('draft', 'preview', 'exported')"/>
+                    <button name="action_download_xml" type="object" string="Download XML"
+                            invisible="not xml_attachment_id"/>
+                    <button name="action_submit" type="object" string="Mark as Submitted"
+                            invisible="state != 'exported'"/>
+                    <button name="action_create_amendment" type="object" string="Následné hlášení"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft"
+                            invisible="state in ('draft', 'legacy')"
+                            groups="account.group_account_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,preview,exported,submitted"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Hlášení">
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="notice_type" readonly="state == 'submitted'"/>
+                            <field name="original_return_id" invisible="notice_type != 'N'"
+                                   readonly="state == 'submitted'"/>
+                            <field name="move_id" readonly="state == 'submitted'"/>
+                            <field name="filing_deadline"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Poplatník">
+                            <field name="partner_id" readonly="state == 'submitted'"/>
+                            <field name="payee_is_person" readonly="state == 'submitted'"/>
+                            <field name="payee_first_name" invisible="not payee_is_person"
+                                   required="payee_is_person" readonly="state == 'submitted'"/>
+                            <field name="payee_last_name" invisible="not payee_is_person"
+                                   required="payee_is_person" readonly="state == 'submitted'"/>
+                            <field name="payee_company_name" invisible="payee_is_person"
+                                   required="not payee_is_person" readonly="state == 'submitted'"/>
+                            <field name="payee_tax_id" readonly="state == 'submitted'"/>
+                            <field name="payee_birth_date" invisible="not payee_is_person" readonly="state == 'submitted'"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Adresa v zahraničí">
+                            <field name="residence_country_id" required="1" readonly="state == 'submitted'"/>
+                            <field name="payee_street" readonly="state == 'submitted'"/>
+                            <field name="payee_city" required="1" readonly="state == 'submitted'"/>
+                            <field name="payee_zip" readonly="state == 'submitted'"/>
+                            <field name="establishment_address" readonly="state == 'submitted'"/>
+                        </group>
+                        <group string="Zajištění daně">
+                            <field name="income_description" required="1" readonly="state == 'submitted'"/>
+                            <field name="rate_code" readonly="state == 'submitted'"/>
+                            <field name="income_amount" readonly="state == 'submitted'"/>
+                            <field name="securing_amount" readonly="state == 'submitted'"/>
+                            <field name="accounting_date" required="1" readonly="state == 'submitted'"/>
+                            <field name="decisive_date" readonly="state == 'submitted'"/>
+                            <field name="payment_date" readonly="state == 'submitted'"/>
+                            <field name="note" readonly="state == 'submitted'"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="l10n_cz_withholding_securing_view_list" model="ir.ui.view">
+        <field name="name">l10n.cz.withholding.securing.list</field>
+        <field name="model">l10n.cz.withholding.securing</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="decisive_date"/>
+                <field name="residence_country_id"/>
+                <field name="rate_code"/>
+                <field name="income_amount" sum="Total"/>
+                <field name="securing_amount" sum="Total"/>
+                <field name="filing_deadline"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="l10n_cz_withholding_securing_view_search" model="ir.ui.view">
+        <field name="name">l10n.cz.withholding.securing.search</field>
+        <field name="model">l10n.cz.withholding.securing</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="residence_country_id"/>
+                <filter name="to_file" string="To File" domain="[('state', 'in', ('draft', 'preview', 'exported'))]"/>
+                <separator/>
+                <filter name="by_month" string="Month" domain="[]" context="{'group_by': 'decisive_date:month'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="l10n_cz_withholding_securing_action" model="ir.actions.act_window">
+        <field name="name">Hlášení o provedení srážky zajištění daně</field>
+        <field name="res_model">l10n.cz.withholding.securing</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_l10n_cz_withholding_securing"
+              name="Hlášení o zajištění daně"
+              parent="l10n_cssk_core.menu_cssk_reports_root"
+              action="l10n_cz_withholding_securing_action" sequence="70"/>
+</odoo>

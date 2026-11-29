@@ -175,11 +175,11 @@
                     'aggregate_formula': 'max(0.0, r32 - r34)', 'sequence': 83}),
         ]"/>
         <field name="statement_type_ids" eval="[
-            (0, 0, {'code': 'rdp', 'name': 'Riadny', 'fa_xml_value': 'R',
+            (0, 0, {'code': 'rdp', 'name': 'Riadne', 'fa_xml_value': 'R',
                     'sequence': 10}),
-            (0, 0, {'code': 'odp', 'name': 'Opravný', 'fa_xml_value': 'O',
+            (0, 0, {'code': 'odp', 'name': 'Opravné', 'fa_xml_value': 'O',
                     'sequence': 20}),
-            (0, 0, {'code': 'ddp', 'name': 'Dodatočný', 'fa_xml_value': 'D',
+            (0, 0, {'code': 'ddp', 'name': 'Dodatočné', 'fa_xml_value': 'D',
                     'sequence': 30}),
         ]"/>
     </record>

@@ -8,10 +8,19 @@ class AccountMoveLine(models.Model):
         res = super()._cssk_statutory_footprint()
         code = self._cssk_ec_transaction_code()
         if code is not False:
+            # The Description names what the code means and which row of the
+            # výkaz / hlášení the document lands on — (country, VAT, code) is
+            # the row's identity there, and "code 2" alone said neither.
+            label = self.env["cssk.ec.summary.statement"]._cssk_ec_code_labels(
+                self._cssk_footprint_country().code or "").get(code)
+            row = " / ".join(filter(None, (
+                self.partner_id.commercial_partner_id.country_id.code,
+                self._cssk_ec_partner_vat())))
             res.append({
                 "form": _("EC Sales List"),
                 "code": _("code %s") % code,
-                "name": _("EC Sales List (SV / SHV)"),
+                "name": " — ".join(filter(None, (label, row)))
+                or _("EC Sales List (SV / SHV)"),
                 "res_model": "cssk.ec.summary.statement"})
         return res
 

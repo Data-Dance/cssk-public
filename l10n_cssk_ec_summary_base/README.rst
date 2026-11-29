@@ -40,7 +40,7 @@ Preparing a list
 
 *Accounting → Reporting → Statutory Reports → EC Sales List*, then *New*.
 
-1. Fill in the period (*Date From*, *Date To*), the **Period Type** (monthly or quarterly), the **Version** and the **Statement Type** (regular, corrective, supplementary — the names come from the country module). Only versions valid for the period are offered; see `Versions <#versions>`__.
+1. Pick the **Period Type** (monthly or quarterly) and the **Period**: one control in which you move between years with the arrows and choose the month or the quarter. A new list opens on the last closed period, monthly or quarterly as the company's previous list — monthly for the first one, which is the rule; quarterly is the exception a filer has to qualify for. *Dates* below shows the first and last day that follow from it. The **Version** valid for the period is selected for you (see `Versions <#versions>`__), and with it the regular kind of filing (*Druh súhrnného výkazu*, *Druh souhrnného hlášení*); corrective and supplementary are the other choices, their names coming from the country module. Once the list is exported the period can no longer be changed; reset it to draft first. *Submission Reference* appears once the XML has been exported.
 
 2. Click **Compute**. The list moves to *Preview* and shows one line per **country, customer VAT number and transaction code**, with the number of documents and the total value.
 
@@ -92,7 +92,7 @@ Upload the file to the tax authority's portal, or file it through a channel (bel
 Corrections
 =============
 
-On a submitted list, **Dodatočný / opravný** creates a copy linked to the original (*Amends*) and opens it in draft. Change its **Statement Type** to the corrective or supplementary type, then compute and export as usual. The copy starts with no lines and is recomputed from the current bookings.
+On a submitted list, **Dodatočný / opravný** creates a copy linked to the original (*Amends*) and opens it in draft. Change its kind of filing to the corrective or supplementary type, then compute and export as usual. The copy starts with no lines and is recomputed from the current bookings.
 
 A corrective list that replaces the original reports the **full list**. A later filing that reports changes only — the Slovak *dodatočný* výkaz, the Czech *následné* hlášení — is reduced on **Compute** to what changed against the filings recorded for the period (submitted or historical, in filing order): new rows as they are, changed rows corrected, rows that are gone withdrawn. How a row is withdrawn is the country's: Slovakia files it with value 0, the Czech form with a storno row, shown greyed out with *Cancels a filed row* ticked. Such a filing with no recorded filing of its period is refused. See the country pages.
 
@@ -137,7 +137,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_ec_summary_base``
-- **Version:** 19.0.1.7.2
+- **Version:** 19.0.1.9.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``account``, ``mail``, ``l10n_cssk_core``, ``l10n_cssk_submission_base``

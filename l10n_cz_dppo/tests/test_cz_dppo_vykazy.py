@@ -430,8 +430,11 @@ class TestCzDppoVykazy(AccountTestInvoicingCommon):
         root = etree.fromstring(base64.b64decode(ret.xml_attachment_id.datas))
 
         head = root.find(".//VetaD")
-        # c_nace: EPO's critical check wants an existing CZ-NACE code.
-        self.assertEqual(head.get("c_nace"), "62101")
+        # c_nace: EPO's critical check wants a code of its číselník, which
+        # holds six digits: 62.10.1 is 621010 (the portal refused 62101).
+        self.assertEqual(head.get("c_nace"), "621010")
+        # The statements are in the file, so the form's tick says so.
+        self.assertEqual(head.get("uc_zav"), "A")
         self.assertEqual(head.get("uv_vyhl"), "500")
         self.assertEqual(head.get("uv_rozsah"), "Z")
         self.assertEqual(head.get("uv_mena"), "CZK")

@@ -19,7 +19,7 @@ Every module of the Czech and Slovak localization has its own guide. This module
 Opening it
 ============
 
-*Accounting → Configuration → Guides* opens the page in a new tab.
+*Guides* in the user menu (your avatar, top right) opens the page in a new tab.
 
 - It is in your language when that is English, Slovak or Czech; the switch at the top changes it.
 

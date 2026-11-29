@@ -8,6 +8,27 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Carry-over to 18.0
+~~~~~~~~~~~~~~~~~~
+
+- DISCHARGED 2026-11-26 on branch 18.0-todo-30-gaps (reaches 18.0 when that
+  branch lands) — do not port this again. What stood here:
+  **The split by depreciation group of 19.0.1.14.0 is not on 18.0**
+  (``_cssk_asset_tax_by_group``); the Czech return's tabulka B needs it.
+
+[19.0.1.14.0] — 2026-11-25
+--------------------------
+
+Added
+~~~~~
+
+- **Tax depreciation of a period by depreciation group.**
+  ``res.company._cssk_asset_book_tax_difference`` also returns
+  ``tax_group_<number>`` for every group that has depreciation in the
+  period and ``tax_ungrouped`` for assets with a tax board and no group.
+  The keys add up to ``tax``. The Czech income tax return reads Příloha
+  č. 1 tabulka B from them.
+
 [19.0.1.13.1] — 2026-11-18
 --------------------------
 

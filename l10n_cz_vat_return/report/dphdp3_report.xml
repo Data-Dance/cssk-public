@@ -5,7 +5,7 @@
       <DPHDP3 verzePis="03.01.04">
         <VetaD
             dokument="DP3"
-            t-att-c_okec="company.partner_id.nace_code or None"
+            t-att-c_okec="company._l10n_cz_epo_nace()"
             t-att-d_poddp="datetime.date.today().strftime('%d.%m.%Y')"
             t-att-rok="statement.date_from.strftime('%Y')"
             t-att-mesic="('%d' % statement.date_from.month) if statement.period_type == 'month' else None"
@@ -80,14 +80,17 @@
                     t-att-odp_tuz5_nar="cz_epo.get('odp_tuz5_nar', '0')"
                     t-att-pln23="cz_epo.get('pln23', '0')"
                     t-att-pln5="cz_epo.get('pln5', '0')"/>
+                <!-- ř. 53 (vypořádací koeficient, změna odpočtu) only where
+                     it has an amount: the portal's check reports a written
+                     zero outside the last period of the year (chyba 35). -->
                 <Veta5
                     t-att-koef_p20_nov="cz_epo.get('koef_p20_nov', '0')"
-                    t-att-koef_p20_vypor="cz_epo.get('koef_p20_vypor', '0')"
+                    t-att-koef_p20_vypor="cz_epo.get('koef_p20_vypor') if float(cz_epo.get('koef_p20_vypor') or 0) else None"
                     t-att-odp_uprav_kf="cz_epo.get('odp_uprav_kf', '0')"
                     t-att-pln_nkf="cz_epo.get('pln_nkf', '0')"
                     t-att-plnosv_kf="cz_epo.get('plnosv_kf', '0')"
                     t-att-plnosv_nkf="cz_epo.get('plnosv_nkf', '0')"
-                    t-att-vypor_odp="cz_epo.get('vypor_odp', '0')"/>
+                    t-att-vypor_odp="cz_epo.get('vypor_odp') if float(cz_epo.get('vypor_odp') or 0) else None"/>
                 <Veta6
                     t-att-dan_vrac="cz_epo.get('dan_vrac', '0')"
                     t-att-dan_zocelk="cz_epo.get('dan_zocelk', '0')"

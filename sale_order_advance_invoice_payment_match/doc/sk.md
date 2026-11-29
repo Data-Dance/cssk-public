@@ -1,7 +1,7 @@
 ---
 title: Zálohové faktúry — párovanie bankových výpisov
 summary: Páruje prijaté bankové platby s otvorenými zálohovými faktúrami podľa čísla preddavku alebo variabilného symbolu, zaeviduje platbu a podľa nastavenia vytvorí faktúru k prijatej platbe.
-verified: 19.0.1.1.0
+verified: 19.0.1.2.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -44,14 +44,16 @@ so zálohovými faktúrami spoločnosti, ktoré nie sú zrušené a majú ešte 
 neuhradené. Ak bankový pohyb už pozná zákazníka (napríklad podľa čísla účtu),
 berú sa do úvahy len preddavky tohto zákazníka.
 
-Pohyb sa hľadá v troch úrovniach od najsilnejšej a rozhoduje prvá úroveň,
+Pohyb sa hľadá v piatich úrovniach od najsilnejšej a rozhoduje prvá úroveň,
 ktorá niečo nájde:
 
 | Úroveň | Čo sa porovnáva | Kedy sa uplatní automaticky |
 |---|---|---|
 | Číslo preddavku | `ADV00042` v popise, referencii alebo podrobnostiach transakcie od banky | suma neprevyšuje neuhradenú časť |
 | Variabilný symbol | variabilný symbol pohybu s číslicami čísla preddavku, **bez ohľadu na úvodné nuly** (`42` = `00042`) | suma neprevyšuje neuhradenú časť |
+| Číslo ponuky | číslo cenovej ponuky, z ktorej bol preddavok vystavený (`S00203`), v popise alebo referencii. Ak má ponuka viac otvorených preddavkov, počíta sa len ten, ktorého neuhradená časť sa rovná sume pohybu | suma sa **rovná** neuhradenej časti |
 | Číslice | ktorýkoľvek reťazec 3 až 10 číslic v popise alebo referencii, porovnaný rovnako | suma sa **rovná** neuhradenej časti |
+| Zákazník a suma | v texte nič; bankový pohyb už pozná zákazníka a práve jeden z jeho otvorených preddavkov má presne túto neuhradenú časť. Preskočí sa, kým má zákazník akúkoľvek otvorenú faktúru alebo inú pohľadávku (okrem zúčtovacieho účtu preddavkov), lebo platba môže uhrádzať tú, prípadne viac z nich naraz | suma sa **rovná** neuhradenej časti |
 
 Úroveň variabilného symbolu potrebuje variabilný symbol na bankovom pohybe.
 Z výpisov ho číta modul
@@ -65,6 +67,7 @@ než neuhradená časť sa automaticky nikdy neuplatní.
 
 Požiadajte zákazníkov, aby uvádzali číslo preddavku alebo jeho číslice ako
 variabilný symbol: pri `ADV00042` variabilný symbol `42` alebo `00042`.
+Poslúži aj číslo cenovej ponuky, ale len pri presnej sume.
 
 ## Čo spárovanie urobí {#applying}
 
@@ -114,7 +117,7 @@ Spárované pohyby sa v oboch widgetoch zobrazia ako spárované.
 
 - Len prijaté platby v mene spoločnosti, ktoré uhrádzajú preddavok v tej
   istej mene.
-- Žiadne rozhodovanie podľa sumy: dva preddavky, ktoré sa hodia do tej istej
+- Žiadne rozhodovanie podľa sumy, okrem úrovne čísla ponuky: dva preddavky, ktoré sa hodia do tej istej
   úrovne, ostanú na vás, aj keby správnu sumu mal len jeden z nich. V tom sa
   líši od párovania faktúr v module
   [module:l10n_cssk_payment_symbols](module:l10n_cssk_payment_symbols#bank-matching).

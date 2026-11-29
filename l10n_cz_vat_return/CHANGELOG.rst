@@ -8,12 +8,116 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Fixed
+~~~~~
+
+- **The main activity (``c_okec``) is written as EPO's code list has it**
+  (19.0.1.21.3, with ``l10n_cz_statutory`` 19.0.1.3.5): six digits, 621010
+  for CZ-NACE 62.10.1. The same list refused the five-digit code on the
+  income tax return as a critical error.
+
+Fixed
+~~~~~
+
+- **ř. 53 is left out where it is empty** (19.0.1.21.2). The export wrote the
+  vypořádací koeficient and the změna odpočtu as 0 in every period, and the
+  tax portal's check reports that outside the last period of the year
+  (chyba 35, a warning). Found by loading a return into the portal's form;
+  nothing was filed.
+
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
 
 - **The § 74b wizard of 19.0.1.19.0 is not on 18.0.** Port ``models/l10n_cz_par74b.py``, its views, access row
   and tests; check ``account.partial.reconcile`` field names and the lock
-  date helper there.
+  date helper there. With it the instalments of 19.0.1.20.0: check that
+  18.0 also puts one payable line per instalment on the bill and that
+  ``invoice_date_due`` is the last of them. And the creditor wizard of
+  19.0.1.21.0 with its access row and the ``button_draft`` guard.
+
+[19.0.1.22.0] — 2026-11-29
+--------------------------
+
+Changed
+~~~~~~~
+
+- The kind of return shows as *Typ daňového přiznání* instead of the shared
+  *Filing Type* (tiskopis 25 5401 prints the boxes without a caption; this is
+  EPO's term for the choice).
+
+[19.0.1.21.1] — 2026-11-25
+--------------------------
+
+Fixed
+~~~~~
+
+- **A purchase tax that already reports on ř. 47 gets no "Majetek" twin.**
+  The twin generator took every deductible purchase tax that was not a twin
+  for a source; a tax another module copies from a twin (the car taxes of
+  ``l10n_cz_vehicle_expense``) carries the ř. 47 tags itself and would have
+  been twinned again; the tag is looked for on the refund side as well.
+  Found by installing the two modules together.
+
+[19.0.1.21.0] — 2026-11-25
+--------------------------
+
+Added
+~~~~~
+
+- **§ 74b odst. 1 and 2: the deduction after the creditor's correction.**
+  *Oprava věřitele (§ 74b odst. 1, 2)* on a posted vendor bill prepares the
+  document that reduces the deduction after the supplier corrected the tax
+  base of an unrecoverable receivable, or raises it again after the
+  supplier's later change, from the number of the supplier's opravný
+  daňový doklad, the day and the tax entered. The module cannot find these
+  cases, the trigger is outside the books; it keeps the arithmetic of
+  odst. 6 over all four kinds of correction and the two calendar years of
+  odst. 8. Odst. 5 (assignment) is not checked.
+- The overdue-bill wizard takes only what the unpaid part still holds
+  where a creditor's correction already reduced the deduction (odst. 6).
+
+Changed
+~~~~~~~
+
+- A posted § 74b reduction cannot be reset to draft while a posted document
+  gives it back.
+- *Stav § 74b* reads "Odpočet snížen (§ 74b)" and "Odpočet zčásti nebo
+  zcela vrácen (§ 74b)": it now covers both pairs of paragraphs.
+
+[19.0.1.20.0] — 2026-11-25
+--------------------------
+
+Added
+~~~~~
+
+- **§ 74b for bills payable in instalments.** Each instalment has its own
+  six months, counted from the month it fell due. The wizard prepares one
+  document per instalment whose time limit ran out, dated on that
+  instalment's last day, for the part of the instalment unpaid on the
+  deciding day as a share of the whole bill. The document names its
+  instalment (*Splatnost splátky (§ 74b)*); the bill stays in the wizard
+  for its later instalments.
+
+Changed
+~~~~~~~
+
+- **Vrátit odpočet (§ 74b odst. 4)** measures what is still owed on the
+  corrected debts only, so paying a corrected instalment gives its deduction
+  back although a later instalment is unpaid. Nothing changes for a bill
+  due on one day.
+- *Lhůta § 74b odst. 3* on a bill in instalments is that of its oldest
+  instalment not corrected yet (it was that of the last instalment).
+- The reclaim never exceeds the deduction claimed on the bill, and an
+  exchange difference reconciled against the bill no longer moves the
+  two-year limit of odst. 9.
+
+Fixed
+~~~~~
+
+- **A bill due on the last days of a month was not offered on the last day
+  of its six months** when that month is shorter (due 31. 8., asked on
+  28. 2.): the search went six months back to the day. It was found from
+  the next day on, so a correction could only be late, not lost.
 
 [19.0.1.19.0] — 2026-11-24
 --------------------------

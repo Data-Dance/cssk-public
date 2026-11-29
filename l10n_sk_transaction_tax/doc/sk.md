@@ -1,7 +1,7 @@
 ---
 title: Daň z finančných transakcií
 summary: Natívne účtovné zdroje, overené zaradenie transakcií a oznámenie OZNDFTv26.
-verified: 19.0.1.0.0
+verified: 19.0.1.1.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -13,7 +13,8 @@ náhradnú účtovnú knihu.
 
 ## Bežný prípad {#common-case}
 
-1. Vyberte mesiac, zaúčtovaný kredit zahraničného bankového účtu, skutočný deň
+1. Vyberte mesiac (vyberá sa ako mesiac; nové oznámenie sa otvorí na
+   poslednom uzavretom), zaúčtovaný kredit zahraničného bankového účtu, skutočný deň
    a podklad dôvodu c. Overte vypočítanú lehotu.
 2. Overte zdroje a zaúčtujte daň natívnym zápisom 538/345 bez duplicity.
 3. Exportujte XML; uchová sa spoločná snímka údajov a presné bajty prílohy.

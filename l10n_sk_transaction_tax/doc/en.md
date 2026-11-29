@@ -1,7 +1,7 @@
 ---
 title: Slovak financial transaction tax
 summary: Native ledger sources, reviewed DFT classifications and OZNDFTv26 reporting.
-verified: 19.0.1.0.0
+verified: 19.0.1.1.0
 ---
 
 ## What it is for {#purpose}
@@ -13,7 +13,8 @@ notice and does not replace the native accounting ledger.
 
 ## Common case {#common-case}
 
-1. Select the month and a posted foreign-account bank credit, its actual date
+1. Select the month (picked as a month; a new notice opens on the last closed
+   one) and a posted foreign-account bank credit, its actual date
    and the evidence for self-assessment grounds c. Review the computed deadline.
 2. Review sources, then Post tax to create the native 538/345 liability once.
 3. Export XML; the retained payload and exact attachment are frozen together.

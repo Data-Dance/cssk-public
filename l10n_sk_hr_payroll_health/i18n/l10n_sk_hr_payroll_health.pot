@@ -90,11 +90,6 @@ msgid "Correction Reference"
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_health
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_health.field_l10n_sk_health__correction_type
-msgid "Correction Type"
-msgstr ""
-
-#. module: l10n_sk_hr_payroll_health
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_health.field_l10n_sk_health__country_id
 msgid "Country"
 msgstr ""
@@ -186,6 +181,11 @@ msgstr ""
 #. module: l10n_sk_hr_payroll_health
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_health.field_l10n_sk_health__filed_history_ids
 msgid "Filed history"
+msgstr ""
+
+#. module: l10n_sk_hr_payroll_health
+#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_health.field_l10n_sk_health__correction_type
+msgid "Filing Type"
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_health

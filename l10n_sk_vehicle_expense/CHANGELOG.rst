@@ -8,7 +8,33 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Carry-over to 18.0: the leg order of 19.0.1.2.1 (the deducted half takes the odd cent).
+
 Carry-over to 18.0: 19.0.1.2.0 (§ 52zzzk vehicle VAT). DISCHARGED (18.0.1.1.0).
+
+[19.0.1.2.1] — 2026-11-25
+-------------------------
+
+Fixed
+~~~~~
+
+- **The deducted half of an odd VAT is the larger one.** On a VAT of 32.91
+  the bill deducted 16.45 and expensed 16.46; Slovak practice deducts the
+  half rounded up, 16.46, and expenses the remainder. Odoo gives the odd
+  cent to the second of two equal legs, so the four vehicle taxes now list
+  the undeducted leg first.
+- **The half is taken of the VAT of the document, not of each bill line.**
+  A bill with several lines rounded every line's half up: of 75.46 on two
+  lines it deducted 37.74, and of 78.27 on three lines 39.15. It now deducts
+  37.73 and 39.14, per vehicle tax, under both rounding methods, on credit
+  notes and in a foreign currency. The VAT of the bill does not change.
+- **A VAT corrected in the tax totals keeps the split.** Odoo put the
+  corrected cents on one leg; the corrected VAT is now divided again, half
+  rounded up deducted. Tax lines edited directly in the journal items are
+  left as entered.
+- Upgrade reorders the legs of the vehicle taxes that already exist (by
+  sequence only, and only while they have the shipped two legs). Posted
+  bills keep their amounts.
 
 [19.0.1.2.0] — 2026-11-11
 -------------------------

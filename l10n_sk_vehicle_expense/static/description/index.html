@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_sk_vehicle_expense/static/description/index_sk.html">Slovenčina</a></nav>
 <h1>SK Vehicles and Fuel — VAT and Income-Tax Flat Rates</h1>
 <p class="cssk-summary">The 50 % VAT deduction on passenger vehicles used also privately (§ 85n) as purchase taxes, and the 80 % fuel flat rate for income tax as a split on the vendor bill — two independent Slovak regimes.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.2.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>l10n_sk</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.2.1</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>l10n_sk</code></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>A passenger car used for business and private purposes is restricted
@@ -187,7 +187,11 @@ tax. The supplier's full VAT is still charged and paid; the tax splits it:</p>
 </tbody>
 </table>
 <p>Example: fuel for 100.00 plus 23 % VAT. The bill total is 123.00; 11.50 of
-VAT is deducted on 343120, 11.50 goes to 548000.</p>
+VAT is deducted on 343120, 11.50 goes to 548000. Where the VAT of the
+bill under one vehicle tax is an odd number of cents, the deducted half is
+the one rounded up: of 32.91, 16.46 is deducted and 16.45 goes to 548000. The
+half is taken of the whole bill, however many lines it has, and again when
+you correct the VAT in the bill's totals.</p>
 <p>Splitting the VAT in the tax itself is what keeps the return right: only the
 deductible half carries the tax grid. Moving half of a fully deductible VAT
 to an expense with a journal entry afterwards would still report the full
@@ -287,7 +291,7 @@ stays the same either way.</p>
 <li>Whether the 80 % flat rate may be used — the reasonable mileage per the
   odometer, vehicle by vehicle — is the accountant's call, not the module's.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/">Zákon č. 595/2003 Z. z. o dani z príjmov</a></li></ul><p>Text checked against module version: 19.0.1.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/">Zákon č. 595/2003 Z. z. o dani z príjmov</a></li></ul><p>Text checked against module version: 19.0.1.2.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

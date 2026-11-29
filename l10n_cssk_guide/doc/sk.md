@@ -12,7 +12,7 @@ všetky návody zoradené podľa tém.
 
 ## Ako ju otvoriť {#use}
 
-*Účtovníctvo → Konfigurácia → Návody* otvorí stránku na novej karte.
+Položka *Návody* v ponuke používateľa (váš avatar vpravo hore) otvorí stránku na novej karte.
 
 - Je vo vašom jazyku, ak je to angličtina, slovenčina alebo čeština;
   prepínač hore ho zmení.

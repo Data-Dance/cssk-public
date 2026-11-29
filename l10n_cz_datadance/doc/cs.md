@@ -1,7 +1,7 @@
 ---
 title: Česká účetní lokalizace — kompletní sada
 summary: Nainstaluje českou zákonnou lokalizaci jedním krokem, volitelné části nabídne jako přepínače v nastavení a porovná podání k DPH mezi sebou a s účetnictvím.
-verified: 19.0.1.4.0
+verified: 19.0.1.5.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -48,6 +48,9 @@ Odškrtnutím ho zase odinstaluje.
 | *Protokoly k majetku* | [module:l10n_cz_asset_protocol_oca](module:l10n_cz_asset_protocol_oca) | protokoly o zařazení a vyřazení dlouhodobého majetku |
 | *Manažerské výkazy* | [module:l10n_cz_mis_reports](module:l10n_cz_mis_reports) | manažerská výsledovka na MIS Builderu; není to zákonný výkaz |
 | *Vytěžování faktur (AI)* | `account_invoice_ai_extract` | načte přijaté faktury z PDF; dodává se předplatitelům |
+| *Vybraný osobní automobil* | [module:l10n_cz_vehicle_expense](module:l10n_cz_vehicle_expense) | limit odpočtu DPH 420 000 Kč a limit daňových odpisů 2 000 000 Kč u osobního automobilu kategorie M1 |
+| *Kniha jízd a cestovní příkazy* | [module:l10n_cz_vehicle_logbook](module:l10n_cz_vehicle_logbook) | kniha jízd vozidla a tuzemské i zahraniční cestovní příkazy |
+| *Vyúčtování srážkové daně (DPSVD2)* | [module:l10n_cz_withholding](module:l10n_cz_withholding) | roční vyúčtování daně vybírané srážkou podle zvláštní sazby |
 | *Účetní závěrka (Rozvaha, VZZ)* | [module:l10n_cz_fs](module:l10n_cz_fs) | rozvaha a výkaz zisku a ztráty |
 | *Přiznání k dani z příjmů (DPPDP9)* | [module:l10n_cz_dppo](module:l10n_cz_dppo) | přiznání k dani z příjmů právnických osob |
 

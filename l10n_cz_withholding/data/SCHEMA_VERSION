@@ -1,0 +1,40 @@
+DPSVD2  09.04.01  ze dne 21. 10. 2025
+DPSHL1  02.02.02  ze dne 11. 9. 2023
+DPSZD1  01.01.03  ze dne 11. 9. 2023
+
+dpsvd2_epo2.xsd   92222  0ebb620a2f87ce9256cb32037e37e659
+dpshl1_epo2.xsd   62014  471d6394a2e4e87ede4023a60132b7e6
+dpszd1_epo2.xsd   42276  991195abfab9d32ca5332764c709440c
+
+Structure versions of the bundled schemas, pinned by hand. DPSHL1 is the
+oznámení o příjmech plynoucích do zahraničí (§ 38da), DPSZD1 the hlášení o
+provedení srážky zajištění daně (§ 38e odst. 6); both fetched 2026-11-26.
+What follows is written for dpsvd2_epo2.xsd and holds for all three: put
+the form's own name in the two addresses.
+
+WHY A FILE AND NOT A FIELD IN THE SCHEMA: there isn't one. `verzePis` is a
+bare xs:string with no fixed value and the XSD carries no stamp of its own;
+the Finanční správa keeps ONE file and overwrites it in place (it serves
+every zdaňovací období from 2010 on). A stale copy validates as cleanly as a
+current one. This file is the only thing that makes a refresh visible;
+tests/test_cz_withholding.py checks the digest and the template's `verzePis`
+against it.
+
+The version and its date are on the structure description,
+  https://adisspr.mfcr.cz/dpr/adis/idpr_pub/epo2_info/popis_struktury_detail.faces?zkratka=DPSVD2
+("Verze: 09.04.01", "Ze dne: 21. 10. 2025"), read 2026-11-25.
+
+REFRESH PROCEDURE
+1. curl -o dpsvd2_epo2.xsd https://adisspr.mfcr.cz/adis/jepo/schema/dpsvd2_epo2.xsd
+   Test the answer by its status code: a missing file is a 404 with a short
+   HTML page, and must not be saved as a schema.
+2. Read the version and date off the structure description above.
+3. Update the form's two lines at the top of this file (version; size in
+   bytes and md5) and its version in the model (VERZE_PIS for DPSVD2,
+   `_l10n_cz_verze_pis` for the other two).
+4. Compare the attribute lists of the věty with the model
+   (models/l10n_cz_withholding_statement.py, or
+   models/l10n_cz_withholding_document.py for DPSHL1 and DPSZD1) and run the
+   module's tests. For DPSHL1 also compare the číselník of income kinds,
+   https://mojedane.gov.cz/dpr/epo_ciselnik?C=k_rozl_prij&M=500 , with
+   INCOME_TYPES.

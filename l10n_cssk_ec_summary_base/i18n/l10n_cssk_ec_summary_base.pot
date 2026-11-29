@@ -16,6 +16,11 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: l10n_cssk_ec_summary_base
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_ec_summary_base.cssk_ec_summary_statement_view_form
+msgid "<span>–</span>"
+msgstr ""
+
+#. module: l10n_cssk_ec_summary_base
 #: model:ir.model.fields,field_description:l10n_cssk_ec_summary_base.field_cssk_ec_summary_statement__message_needaction
 msgid "Action Needed"
 msgstr ""
@@ -133,6 +138,11 @@ msgid "Date To"
 msgstr ""
 
 #. module: l10n_cssk_ec_summary_base
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_ec_summary_base.cssk_ec_summary_statement_view_form
+msgid "Dates"
+msgstr ""
+
+#. module: l10n_cssk_ec_summary_base
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_ec_summary_base.view_move_line_ec_audit
 msgid "Description"
 msgstr ""
@@ -247,6 +257,12 @@ msgstr ""
 #. module: l10n_cssk_ec_summary_base
 #: model:ir.model.fields,field_description:l10n_cssk_ec_summary_base.field_cssk_ec_summary_statement__submitted_attachment_id
 msgid "Filed XML"
+msgstr ""
+
+#. module: l10n_cssk_ec_summary_base
+#: model:ir.model.fields,field_description:l10n_cssk_ec_summary_base.field_cssk_ec_summary_statement__statement_type_id
+#: model:ir.model.fields,field_description:l10n_cssk_ec_summary_base.field_cssk_ec_summary_statement_version__statement_type_ids
+msgid "Filing Type"
 msgstr ""
 
 #. module: l10n_cssk_ec_summary_base
@@ -435,6 +451,11 @@ msgid "Partner Vat"
 msgstr ""
 
 #. module: l10n_cssk_ec_summary_base
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_ec_summary_base.cssk_ec_summary_statement_view_form
+msgid "Period"
+msgstr ""
+
+#. module: l10n_cssk_ec_summary_base
 #: model:ir.model.fields,field_description:l10n_cssk_ec_summary_base.field_cssk_ec_summary_statement__period_type
 msgid "Period Type"
 msgstr ""
@@ -508,12 +529,6 @@ msgstr ""
 #. module: l10n_cssk_ec_summary_base
 #: model:ir.model.fields,field_description:l10n_cssk_ec_summary_base.field_cssk_ec_summary_statement_line__statement_id
 msgid "Statement"
-msgstr ""
-
-#. module: l10n_cssk_ec_summary_base
-#: model:ir.model.fields,field_description:l10n_cssk_ec_summary_base.field_cssk_ec_summary_statement__statement_type_id
-#: model:ir.model.fields,field_description:l10n_cssk_ec_summary_base.field_cssk_ec_summary_statement_version__statement_type_ids
-msgid "Statement Type"
 msgstr ""
 
 #. module: l10n_cssk_ec_summary_base
@@ -817,12 +832,6 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cssk_ec_summary_base
-#. odoo-python
-#: code:addons/l10n_cssk_ec_summary_base/models/cssk_ec_summary_statement.py:0
-msgid "The form version %(version)s cannot be filed for a %(period)s period."
-msgstr ""
-
-#. module: l10n_cssk_ec_summary_base
 #: model:ir.model.fields,field_description:l10n_cssk_ec_summary_base.field_cssk_ec_summary_statement__cssk_export_warnings
 msgid "Export warnings"
 msgstr ""
@@ -833,4 +842,14 @@ msgid ""
 "Content checks that did not block the last export but need a look before "
 "filing, one per line. Refreshed on every export; empty when the last export "
 "raised none."
+msgstr ""
+
+#. module: l10n_cssk_ec_summary_base
+#: model:ir.model.fields,field_description:l10n_cssk_ec_summary_base.field_cssk_ec_summary_statement_line__transaction_code_label
+msgid "Transaction type"
+msgstr ""
+
+#. module: l10n_cssk_ec_summary_base
+#: model:ir.model.fields,help:l10n_cssk_ec_summary_base.field_cssk_ec_summary_statement_line__transaction_code_label
+msgid "What the transaction code means on this country's form."
 msgstr ""

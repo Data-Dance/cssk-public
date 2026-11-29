@@ -12,10 +12,11 @@ const { DateTime } = luxon;
  *
  * Bound to the DATE the period starts on. Whether months or quarters are
  * offered comes from a sibling selection field (`period_type_field`, value
- * `month` / `quarter`). The core date picker can be limited to months
- * (`min_precision`), but it still shows a day ("1 Oct 2026") and knows no
- * quarters; a statutory period is named "October 2026" or "Q4 2026", and
- * that is what this shows and offers.
+ * `month` / `quarter`), or, for a filing that knows only one of the two (a
+ * monthly notice), from the fixed option `period_type`. The core date
+ * picker can be limited to months (`min_precision`), but it still shows a
+ * day ("1 Oct 2026") and knows no quarters; a statutory period is named
+ * "October 2026" or "Q4 2026", and that is what this shows and offers.
  */
 export class CsskPeriodField extends Component {
     static template = "l10n_cssk_core.PeriodField";
@@ -23,6 +24,7 @@ export class CsskPeriodField extends Component {
     static props = {
         ...standardFieldProps,
         periodTypeField: { type: String, optional: true },
+        periodType: { type: String, optional: true },
     };
     static defaultProps = { periodTypeField: "period_type" };
 
@@ -36,6 +38,9 @@ export class CsskPeriodField extends Component {
     }
 
     get isQuarter() {
+        if (this.props.periodType) {
+            return this.props.periodType === "quarter";
+        }
         return this.props.record.data[this.props.periodTypeField] === "quarter";
     }
 
@@ -105,13 +110,21 @@ export const csskPeriodField = {
             type: "field",
             availableTypes: ["selection"],
         },
+        {
+            label: _t("Fixed period type (month or quarter)"),
+            name: "period_type",
+            type: "string",
+        },
     ],
     extractProps: ({ options }) => ({
         periodTypeField: options.period_type_field,
+        periodType: options.period_type,
     }),
-    fieldDependencies: ({ options }) => [
-        { name: options.period_type_field || "period_type", type: "selection" },
-    ],
+    // A fixed period type needs no sibling field, and the model may have none.
+    fieldDependencies: ({ options }) =>
+        options.period_type && !options.period_type_field
+            ? []
+            : [{ name: options.period_type_field || "period_type", type: "selection" }],
 };
 
 registry.category("fields").add("cssk_period", csskPeriodField);

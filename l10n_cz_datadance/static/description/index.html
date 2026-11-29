@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_cz_datadance/static/description/index_cs.html">Čeština</a></nav>
 <h1>Czech Accounting Localization — full suite</h1>
 <p class="cssk-summary">Installs the Czech statutory localization in one step and offers the optional pieces as switches in the settings, and cross-checks the VAT filings with each other and with the ledger.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.4.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>l10n_cz</code>, <a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="/l10n_cz_statutory/static/description/index.html"><code>l10n_cz_statutory</code></a>, <a href="/l10n_cz_kh/static/description/index.html"><code>l10n_cz_kh</code></a>, <a href="/l10n_cz_ec_sales/static/description/index.html"><code>l10n_cz_ec_sales</code></a>, <a href="/l10n_cz_vat_return/static/description/index.html"><code>l10n_cz_vat_return</code></a>, <a href="/l10n_cz_invoice/static/description/index.html"><code>l10n_cz_invoice</code></a>, <a href="/l10n_cssk_partner_balances/static/description/index.html"><code>l10n_cssk_partner_balances</code></a>, <a href="/l10n_cssk_vies/static/description/index.html"><code>l10n_cssk_vies</code></a>, <a href="/l10n_cssk_accrual/static/description/index.html"><code>l10n_cssk_accrual</code></a>, <a href="/l10n_cz_inventory_verification/static/description/index.html"><code>l10n_cz_inventory_verification</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.5.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>l10n_cz</code>, <a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="/l10n_cz_statutory/static/description/index.html"><code>l10n_cz_statutory</code></a>, <a href="/l10n_cz_kh/static/description/index.html"><code>l10n_cz_kh</code></a>, <a href="/l10n_cz_ec_sales/static/description/index.html"><code>l10n_cz_ec_sales</code></a>, <a href="/l10n_cz_vat_return/static/description/index.html"><code>l10n_cz_vat_return</code></a>, <a href="/l10n_cz_invoice/static/description/index.html"><code>l10n_cz_invoice</code></a>, <a href="/l10n_cssk_partner_balances/static/description/index.html"><code>l10n_cssk_partner_balances</code></a>, <a href="/l10n_cssk_vies/static/description/index.html"><code>l10n_cssk_vies</code></a>, <a href="/l10n_cssk_accrual/static/description/index.html"><code>l10n_cssk_accrual</code></a>, <a href="/l10n_cz_inventory_verification/static/description/index.html"><code>l10n_cz_inventory_verification</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>The Czech localization is split into many modules so that each company
@@ -159,6 +159,21 @@ it uninstalls the module again.</p>
 <td>Vytěžování faktur (AI)</td>
 <td><code>account_invoice_ai_extract</code></td>
 <td>reads vendor bills from PDF; delivered to subscribers</td>
+</tr>
+<tr>
+<td>Vybraný osobní automobil</td>
+<td><a href="/l10n_cz_vehicle_expense/static/description/index.html"><code>l10n_cz_vehicle_expense</code></a></td>
+<td>the 420 000 Kč cap on input VAT and the 2 000 000 Kč cap on tax depreciation of a category M1 passenger car</td>
+</tr>
+<tr>
+<td>Kniha jízd a cestovní příkazy</td>
+<td><a href="/l10n_cz_vehicle_logbook/static/description/index.html"><code>l10n_cz_vehicle_logbook</code></a></td>
+<td>vehicle logbook and domestic and foreign travel orders</td>
+</tr>
+<tr>
+<td>Vyúčtování srážkové daně (DPSVD2)</td>
+<td><a href="/l10n_cz_withholding/static/description/index.html"><code>l10n_cz_withholding</code></a></td>
+<td>the annual statement of tax withheld at the special rate</td>
 </tr>
 <tr>
 <td>Účetní závěrka (Rozvaha, VZZ)</td>
@@ -305,7 +320,7 @@ third when it is not explained by payments of the tax.</p>
 <li>The setting help for <em>Method A inventory</em> says perpetual inventory is
   required for audited companies; this guide does not confirm that statement.</li>
 </ul>
-<footer><p>Text checked against module version: 19.0.1.4.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text checked against module version: 19.0.1.5.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Slovak financial transaction tax</title>
 <meta name="cssk-guide-topic" content="statements">
-<meta name="cssk-guide-order" content="9">
+<meta name="cssk-guide-order" content="10">
 <meta name="cssk-guide-country" content="sk">
 <style>
 body{margin:0;background:#fff;color:#1f2328;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_sk_transaction_tax/static/description/index_sk.html">Slovenčina</a></nav>
 <h1>Slovak financial transaction tax</h1>
 <p class="cssk-summary">Native ledger sources, reviewed DFT classifications and OZNDFTv26 reporting.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.0.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/l10n_sk_base/static/description/index.html"><code>l10n_sk_base</code></a>, <a href="/l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a>, <code>base_iban</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.1.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/l10n_sk_base/static/description/index.html"><code>l10n_sk_base</code></a>, <a href="/l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a>, <code>base_iban</code></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>Prepare a corporate self-assessment notice from posted journal items and
@@ -41,7 +41,8 @@ statutory retention and delivery workflow. It does not inherit the dividend
 notice and does not replace the native accounting ledger.</p>
 <h2 id="common-case">Common case</h2>
 <ol>
-<li>Select the month and a posted foreign-account bank credit, its actual date
+<li>Select the month (picked as a month; a new notice opens on the last closed
+   one) and a posted foreign-account bank credit, its actual date
    and the evidence for self-assessment grounds c. Review the computed deadline.</li>
 <li>Review sources, then Post tax to create the native 538/345 liability once.</li>
 <li>Export XML; the retained payload and exact attachment are frozen together.</li>
@@ -132,7 +133,7 @@ verify the effective law and form before using a future period.</p>
 <p>Primary references are the <a href="https://pfseform.financnasprava.sk/Formulare/eFormVzor/DP/form.629.html">official form</a>,
 <a href="https://www.financnasprava.sk/sk/aktualne-dan-clo/faq/dan-financne-transakcie">FS FAQ</a>
 and the original XSD pinned in <code>data/SCHEMA_VERSION</code>.</p>
-<footer><p>Text checked against module version: 19.0.1.0.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text checked against module version: 19.0.1.1.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

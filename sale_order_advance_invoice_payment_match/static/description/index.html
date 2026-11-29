@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/sale_order_advance_invoice_payment_match/static/description/index_sk.html">Slovenčina</a> · <a href="/sale_order_advance_invoice_payment_match/static/description/index_cs.html">Čeština</a></nav>
 <h1>Advance Invoices — Bank Statement Matching</h1>
 <p class="cssk-summary">Matches incoming bank transactions to open advance invoices by the advance number or variable symbol, registers the payment and optionally creates the tax document.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.1.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/sale_order_advance_invoice/static/description/index.html"><code>sale_order_advance_invoice</code></a></td></tr><tr><th>Extended by</th><td><code>sale_order_advance_invoice_payment_match_ee</code>, <code>sale_order_advance_invoice_payment_match_oca</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.2.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/sale_order_advance_invoice/static/description/index.html"><code>sale_order_advance_invoice</code></a></td></tr><tr><th>Extended by</th><td><code>sale_order_advance_invoice_payment_match_ee</code>, <code>sale_order_advance_invoice_payment_match_oca</code></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>An advance invoice from
@@ -77,7 +77,7 @@ compared with the company's advance invoices that are not cancelled and still
 have something unpaid. If the bank transaction already knows the customer
 (for example from the account number), only that customer's advances are
 considered.</p>
-<p>The transaction is searched in three tiers, strongest first, and the first
+<p>The transaction is searched in five tiers, strongest first, and the first
 tier that finds anything decides:</p>
 <table>
 <thead>
@@ -99,8 +99,18 @@ tier that finds anything decides:</p>
 <td>the amount does not exceed what is unpaid</td>
 </tr>
 <tr>
+<td>Quotation number</td>
+<td>the number of the quotation the advance was issued from (<code>S00203</code>), written in the label or the reference. When that quotation has several open advances, only the one whose unpaid amount equals the transaction counts</td>
+<td>the amount <strong>equals</strong> what is unpaid</td>
+</tr>
+<tr>
 <td>Digits</td>
 <td>any run of 3 to 10 digits in the label or reference, compared the same way</td>
+<td>the amount <strong>equals</strong> what is unpaid</td>
+</tr>
+<tr>
+<td>Customer and amount</td>
+<td>nothing in the text; the bank transaction already knows the customer, and exactly one of that customer's open advances has exactly this unpaid amount. Skipped while the customer has any open invoice or other receivable (the advance clearing account aside), since the money may pay that, or several of them together</td>
 <td>the amount <strong>equals</strong> what is unpaid</td>
 </tr>
 </tbody>
@@ -113,7 +123,8 @@ number is unique only per issuer, so the pass never guesses. Partial payments
 are accepted in the first two tiers. A payment larger than what is unpaid is
 never applied automatically.</p>
 <p>Ask your customers to quote the advance number, or its digits as the variable
-symbol: for <code>ADV00042</code>, the variable symbol <code>42</code> or <code>00042</code>.</p>
+symbol: for <code>ADV00042</code>, the variable symbol <code>42</code> or <code>00042</code>. Quoting the
+quotation number works too, but only for the exact amount.</p>
 <h2 id="applying">What a match does</h2>
 <ol>
 <li>A customer payment for the transaction's amount and date is created in the
@@ -162,8 +173,9 @@ statements</em>:</p>
 <ul>
 <li>Incoming transactions only, in the company currency, paying an advance in
   the same currency.</li>
-<li>No tie-break by amount: two advances that both fit the same tier are left
-  to you, even if only one of them has the right amount. This differs from
+<li>No tie-break by amount, except in the quotation tier: two advances that
+  both fit the same tier are left to you, even if only one of them has the
+  right amount. This differs from
   the invoice matching of
   <a href="/l10n_cssk_payment_symbols/static/description/index.html#bank-matching"><code>l10n_cssk_payment_symbols</code></a>.</li>
 <li>An overpayment is never split. Register the payment and the surplus by
@@ -172,7 +184,7 @@ statements</em>:</p>
   date or an account number. That is why it applies a match only on an exact
   amount.</li>
 </ul>
-<footer><p>Text checked against module version: 19.0.1.1.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text checked against module version: 19.0.1.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

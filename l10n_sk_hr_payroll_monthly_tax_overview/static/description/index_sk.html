@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/l10n_sk_hr_payroll_monthly_tax_overview/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>SK Prehľad o zrazených a odvedených preddavkoch na daň</h1>
 <p class="cssk-summary">Mesačný prehľad o preddavkoch na daň zrazených zamestnancom a o vyplatenom daňovom bonuse, zostavený z výplatných pások mesiaca ako XML pre finančnú správu.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.2.2.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cssk_payroll_declaration_base/static/description/index_sk.html"><code>l10n_cssk_payroll_declaration_base</code></a>, <a href="/l10n_sk_base/static/description/index_sk.html"><code>l10n_sk_base</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.2.3.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cssk_payroll_declaration_base/static/description/index_sk.html"><code>l10n_cssk_payroll_declaration_base</code></a>, <a href="/l10n_sk_base/static/description/index_sk.html"><code>l10n_sk_base</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Každý zamestnávateľ, ktorý zráža zamestnancom preddavky na daň zo mzdy,
@@ -77,7 +77,7 @@ prostredníctvom
 <li><strong>Bankový účet.</strong> Do III. časti sa ako účet na vrátenie zapíše prvý bankový
   účet partnera spoločnosti. Ak o poukázanie žiadate, je povinný (pozri
   <a href="#bonus-refund">Vrátenie rozdielu daňového bonusu</a>).</li>
-<li>Verzia tlačiva <strong>Monthly tax overview 2026</strong> (platná od 1. 1. 2026) sa
+<li>Verzia tlačiva <strong>Prehľad o zrazených a odvedených preddavkoch (vzor 2026)</strong> (platná od 1. 1. 2026) sa
   nainštaluje spolu s modulom a vyberie automaticky. Nájdete ju v
   <em>Mzdové hlásenia → Konfigurácia → Verzie hlásenia</em>.</li>
 </ul>
@@ -86,7 +86,7 @@ prostredníctvom
 <ol>
 <li>Zvoľte <strong>Rok</strong> a <strong>Mesiac</strong>. <em>Dátum výplaty</em> je dátum výplaty uvedený v
    r. 01; ak ho nevyplníte, použije sa posledný deň mesiaca.</li>
-<li><strong>Typ opravy</strong> nechajte na <em>Regular</em> (riadny prehľad).</li>
+<li><strong>Druh prehľadu</strong> nechajte na <em>Riadny</em>.</li>
 <li>Kliknite na <strong>Generovať</strong>. Modul zoberie všetky výplatné pásky
    spoločnosti, ktorých obdobie spadá do mesiaca a ktoré <strong>nie sú zrušené</strong> —
    vrátane konceptov —, sčíta výsledky pravidiel, vykreslí XML a overí ho
@@ -194,7 +194,7 @@ mesiac opravený. Koncepty sa nezapočítavajú. Ak za niektorý skorší mesiac
 štvrťroka vygenerovaný prehľad nie je, prehľad sa nevygeneruje.</p>
 <h2 id="corrections">Opravy</h2>
 <p>Prehľad pozná dva druhy: <em>riadny</em> a <em>opravný</em>. Na opravný prehľad nastavte
-<strong>Typ opravy</strong> na <em>Corrective</em>. Modul opravný prehľad nevygeneruje, kým nie je
+<strong>Druh prehľadu</strong> na <em>Opravný</em>. Modul opravný prehľad nevygeneruje, kým nie je
 riadny prehľad za tú istú spoločnosť, rok a mesiac označený ako odoslaný.
 Dodatočný ani stornovací prehľad vytvoriť nemožno.</p>
 <h2 id="limitations">Obmedzenia</h2>
@@ -223,7 +223,7 @@ Dodatočný ani stornovací prehľad vytvoriť nemožno.</p>
 <li>Úradu sa nič neposiela: <em>Označiť ako odoslané</em> len zaznamená, že ste
   prehľad podali.</li>
 </ul>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/">Zákon č. 595/2003 Z. z. o dani z príjmov</a></li></ul><p>Text overený voči verzii modulu: 19.0.2.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/">Zákon č. 595/2003 Z. z. o dani z príjmov</a></li></ul><p>Text overený voči verzii modulu: 19.0.2.3.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

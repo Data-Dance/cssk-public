@@ -77,7 +77,9 @@
           <r502><t t-out="('%.2f' % values['r502']) if values.get('r502') else ''"/></r502>
           <r503><t t-out="('%.2f' % values['r503']) if values.get('r503') else ''"/></r503>
           <r510><t t-out="('%.2f' % values['r510']) if values.get('r510') else ''"/></r510>
-          <r550><t t-out="('%.2f' % values['r550']) if values.get('r550') else ''"/></r550>
+          <!-- A whole number: the form takes two characters here and
+               refuses "10.00". -->
+          <r550><t t-out="('%g' % values['r550']) if values.get('r550') else ''"/></r550>
           <r560><t t-out="('%.2f' % values['r560']) if values.get('r560') else ''"/></r560>
           <r600><t t-out="('%.2f' % values['r600']) if values.get('r600') else ''"/></r600>
           <r610>
@@ -238,9 +240,9 @@
             <r10/>
           </tabE>
           <tabF>
-            <r01/>
-            <r02/>
-            <r03/>
+            <r01 t-out="tab_f.get('r01', '')"/>
+            <r02 t-out="tab_f.get('r02', '')"/>
+            <r03 t-out="tab_f.get('r03', '')"/>
           </tabF>
           <tabG1>
             <r01/>
@@ -590,7 +592,7 @@
               <s2/>
             </r14>
           </vynosyZoStatnychDlhopisov>
-          <c7paragraf50>0</c7paragraf50>
+          <c7paragraf50 t-out="'1' if statement.l10n_sk_no_par50 else '0'"/>
           <suhlasZasl>0</suhlasZasl>
           <c7r1/>
           <c7r2/>
@@ -622,7 +624,7 @@
               <emailFax/>
             </trvalyPobyt>
           </opravnenaOsoba>
-          <pocetPriloh/>
+          <pocetPriloh t-out="str(statement.l10n_sk_attachment_count) if statement.l10n_sk_attachment_count else ''"/>
           <datumVyhlasenia><t t-out="hdr['datum_vyhlasenia']"/></datumVyhlasenia>
           <platenieDanePar17f>
             <ziadam17f>0</ziadam17f>

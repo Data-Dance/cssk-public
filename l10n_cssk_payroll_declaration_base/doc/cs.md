@@ -1,7 +1,7 @@
 ---
 title: Mzdová hlášení CZ/SK
 summary: Společný základ českých a slovenských mzdových hlášení — nabídka Mzdová hlášení, postup Vygenerovat / Označit jako odeslané, opravná hlášení, verze tiskopisů a čtení výplatních pásek z obou mzdových jader.
-verified: 19.0.1.7.0
+verified: 19.0.1.8.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -42,8 +42,9 @@ nic.
 Každý tiskopis má v nabídce *Mzdová hlášení* vlastní položku. Jedno hlášení
 patří jedné společnosti a jednomu období:
 
-1. **Nové**, pak zvolte **Rok** a **Měsíc**. Předvolen je aktuální měsíc,
-   proto ho u hlášení za minulý měsíc změňte. Hlášení zobrazí první a poslední
+1. **Nové**, pak zvolte **Rok** a **Měsíc**. Předvolen je poslední uzavřený
+   měsíc — ten, za který se podává; v lednu prosinec předchozího roku.
+   Hlášení zobrazí první a poslední
    den období. *Datum výplaty* je den výplaty, který se uvádí tam, kde ho
    tiskopis vyžaduje (na slovenských tiskopisech *denVyplaty*); není-li
    vyplněno, použije se konec období.
@@ -73,15 +74,18 @@ krok se zapíše do chatteru.
 ## Opravná hlášení {#corrections}
 
 Úřady přijímají opravy již podaných hlášení a každý je nazývá jinak —
-*opravné*, *dodatečné*, *storno*. Hlášení má pole **Typ opravy** s nejvýše
-čtyřmi hodnotami, zobrazenými anglicky:
+*opravné*, *dodatečné*, *storno*. Hlášení má pole **Druh podání** s nejvýše
+čtyřmi hodnotami v jazyce uživatele. Hlášení, které opravy přijímá, je místo
+toho ukazuje pod vlastním názvem a s vlastními hodnotami, jak je tiskne jeho
+tiskopis (*Druh prehľadu: riadny / opravný*, *Typ podání: řádné / opravné /
+storno*, ...):
 
 | Hodnota | Význam |
 |---|---|
-| Regular | řádné hlášení za období |
-| Corrective | opravné — nahrazuje již podané hlášení |
-| Supplementary | dodatečné — doplňuje již podané hlášení, které nadále platí |
-| Cancellation | storno — ruší hlášení, které nemělo být podáno |
+| Řádné | řádné hlášení za období |
+| Opravné | nahrazuje již podané hlášení |
+| Dodatečné | doplňuje již podané hlášení, které nadále platí |
+| Storno | ruší hlášení, které nemělo být podáno |
 
 Tiskopis nabízí jen ty hodnoty, které jeho úřad přijímá a které byly ověřeny
 proti pravidlům úřadu. V současnosti:

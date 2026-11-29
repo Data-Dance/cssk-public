@@ -82,11 +82,6 @@ msgid "Correction Reference"
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_monthly_tax_overview
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_monthly_tax_overview.field_l10n_sk_prehlad__correction_type
-msgid "Correction Type"
-msgstr ""
-
-#. module: l10n_sk_hr_payroll_monthly_tax_overview
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_monthly_tax_overview.field_l10n_sk_prehlad__country_id
 msgid "Country"
 msgstr ""
@@ -136,6 +131,11 @@ msgstr ""
 #. module: l10n_sk_hr_payroll_monthly_tax_overview
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_monthly_tax_overview.field_l10n_sk_prehlad__display_name
 msgid "Display Name"
+msgstr ""
+
+#. module: l10n_sk_hr_payroll_monthly_tax_overview
+#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_monthly_tax_overview.field_l10n_sk_prehlad__correction_type
+msgid "Druh prehľadu"
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_monthly_tax_overview

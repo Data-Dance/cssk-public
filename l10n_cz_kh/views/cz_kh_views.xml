@@ -204,4 +204,23 @@
             </field>
         </field>
     </record>
+
+    <!-- The kind of filing as the kontrolní hlášení names it: DPHKH1, khdph_forma: "Druh kontrolního hlášení".
+         Shown for CZ statements only, in place of the shared field's
+         neutral "Filing Type"; untranslated, being the form's own wording. -->
+    <record id="cssk_control_statement_view_form_filing_type_cz" model="ir.ui.view">
+        <field name="name">cssk.control.statement.form.cz.filing.type</field>
+        <field name="model">cssk.control.statement</field>
+        <field name="inherit_id" ref="l10n_cssk_kv_kh_base.cssk_control_statement_view_form"/>
+        <field name="arch" type="xml">
+            <field name="statement_type_id" position="attributes">
+                <attribute name="invisible" add="country_code == 'CZ'" separator=" or "/>
+            </field>
+            <field name="statement_type_id" position="after">
+                <field name="statement_type_id" string="Druh kontrolního hlášení"
+                       invisible="country_code != 'CZ'"/>
+            </field>
+        </field>
+    </record>
+
 </odoo>

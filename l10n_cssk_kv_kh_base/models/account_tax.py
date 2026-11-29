@@ -60,3 +60,17 @@ class AccountTax(models.Model):
         if len(legs) < 2:
             return False
         return float_is_zero(sum(legs.mapped("factor_percent")), precision_digits=2)
+
+    def _cssk_statement_reads_deducted_tax(self):
+        """Whether a control statement files this tax as DEDUCTED rather
+        than as charged.
+
+        A statement row carries the tax the document posted, both legs of a
+        partial deduction together: the Slovak KV DPH has a column of its
+        own for what was deducted. A tax whose statement amount is by rule
+        only what may be deducted (the Czech limit on a passenger car,
+        § 72 odst. 3 ZDPH: base in full, tax up to the limit) says so here,
+        and the row then reads its deduction legs alone.
+        """
+        self.ensure_one()
+        return False

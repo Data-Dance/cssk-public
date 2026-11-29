@@ -1,7 +1,7 @@
 ---
 title: CZ/SK Corporate Income Tax Return
 summary: The screen on which the corporate income tax return (DPPO) is prepared — the accounting result from the books, the accountant's adjustments, the tax computation, a schema-checked XML file and the year-end tax entry.
-verified: 19.0.1.6.1
+verified: 19.0.1.7.0
 ---
 
 ## What it is for {#purpose}
@@ -36,7 +36,7 @@ version to choose.
 1. **Header.** Choose the period (*Date From*, *Date To*), then the
    **Version** — the edition of the official form (*vzor* / *tiskopis*). The
    list offers only versions of the company's fiscal country that are valid
-   for some part of the period. Then the **Statement Type**: ordinary,
+   for some part of the period. Then the kind of return (**Filing Type**; *Druh daňového priznania* on the Slovak DPPO, *Typ daňového přiznání* on the Czech one): ordinary,
    corrective or supplementary return, as the country module names them.
    Save. If no installed version covers the period — the authority has not
    published the form yet, or it has but the installed modules do not
@@ -87,7 +87,7 @@ stays listed on the return even after a new one replaces it.
 
 On a submitted return, **Amended / corrective** creates a new draft return
 linked to it (*Amends*), carrying over the original's lines and your
-overrides as the starting point. Change its *Statement Type* to the
+overrides as the starting point. Change its kind of return to the
 corrective or supplementary type, correct what changed, and compute it
 again. The country module fills the rows that compare the two returns where
 its form has them (on the Slovak return, the *posledná známa daň* and the

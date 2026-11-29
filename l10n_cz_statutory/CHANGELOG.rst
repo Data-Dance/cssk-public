@@ -8,6 +8,15 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Added
+~~~~~
+
+- ``res.company._l10n_cz_epo_nace()`` (19.0.1.3.5): the company's main
+  activity as EPO's číselník Činnosti has it, a number of six digits (the
+  CZ-NACE code filled up with zeros on the right). The income tax return and
+  the VAT return wrote the code as CZ-NACE writes it, and the tax portal
+  refuses such a file as a whole.
+
 [19.0.1.3.4] — 2026-11-24
 -------------------------
 

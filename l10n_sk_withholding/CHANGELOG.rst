@@ -7,6 +7,20 @@ All notable changes to **l10n_sk_withholding** are documented here.
 [Unreleased]
 ------------
 
+[19.0.1.2.0] — 2026-11-29
+-------------------------
+
+Changed
+~~~~~~~
+
+- **The reported month is picked as a month** (widget ``cssk_period`` of
+  ``l10n_cssk_core`` 19.0.1.24.0, showing "October 2026"), not typed as the
+  date of its first day, and a new notice opens on the last closed month.
+
+- The XML export refuses a period that is not the first of a month or lies
+  before 2026, the first month of OZN4311v26, with a translated message
+  before anything is rendered.
+
 [19.0.1.1.0] — 2026-11-16
 --------------------------
 

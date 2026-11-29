@@ -1,0 +1,1604 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Příloha k vyhlášce č. 489/2025 Sb., o stanovení výše základních sazeb
+         zahraničního stravného pro rok 2026: 174 states of their own, the three
+         group rows spread over the territories their footnotes name (the
+         Velikonoční ostrov has no country of its own here; the Midwayské
+         ostrovy and the Ostrov Wake are one record), and the row for the
+         states the annex does not list, kept with no country. -->
+    <record id="foreign_rate_2026_ad" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ad"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Andorra)</field>
+    </record>
+    <record id="foreign_rate_2026_ae" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ae"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Spojené arabské emiráty)</field>
+    </record>
+    <record id="foreign_rate_2026_af" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.af"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Afghánistán)</field>
+    </record>
+    <record id="foreign_rate_2026_ag" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ag"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Karibik - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_ai" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ai"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Karibik - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_al" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.al"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Albánie)</field>
+    </record>
+    <record id="foreign_rate_2026_am" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.am"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Arménie)</field>
+    </record>
+    <record id="foreign_rate_2026_ao" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ao"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Angola)</field>
+    </record>
+    <record id="foreign_rate_2026_ar" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ar"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Argentina)</field>
+    </record>
+    <record id="foreign_rate_2026_as" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.as"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_at" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.at"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Rakousko)</field>
+    </record>
+    <record id="foreign_rate_2026_aw" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.aw"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Karibik - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_az" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.az"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Ázerbájdžán)</field>
+    </record>
+    <record id="foreign_rate_2026_ba" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ba"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Bosna a Hercegovina)</field>
+    </record>
+    <record id="foreign_rate_2026_bb" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.bb"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Karibik - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_bd" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Bangladéš)</field>
+    </record>
+    <record id="foreign_rate_2026_be" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.be"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Belgie)</field>
+    </record>
+    <record id="foreign_rate_2026_bf" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.bf"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Burkina Faso)</field>
+    </record>
+    <record id="foreign_rate_2026_bg" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.bg"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Bulharsko)</field>
+    </record>
+    <record id="foreign_rate_2026_bh" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.bh"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Bahrajn)</field>
+    </record>
+    <record id="foreign_rate_2026_bi" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.bi"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Burundi)</field>
+    </record>
+    <record id="foreign_rate_2026_bj" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.bj"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Benin)</field>
+    </record>
+    <record id="foreign_rate_2026_bl" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.bl"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Francouzská zámořská území)</field>
+    </record>
+    <record id="foreign_rate_2026_bm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.bm"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Bermudy)</field>
+    </record>
+    <record id="foreign_rate_2026_bn" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.bn"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Brunej)</field>
+    </record>
+    <record id="foreign_rate_2026_bo" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.bo"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Bolívie)</field>
+    </record>
+    <record id="foreign_rate_2026_br" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.br"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Brazílie)</field>
+    </record>
+    <record id="foreign_rate_2026_bs" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.bs"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Bahamy)</field>
+    </record>
+    <record id="foreign_rate_2026_bt" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.bt"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Bhútán)</field>
+    </record>
+    <record id="foreign_rate_2026_bw" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.bw"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Botswana)</field>
+    </record>
+    <record id="foreign_rate_2026_by" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.by"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Bělorusko)</field>
+    </record>
+    <record id="foreign_rate_2026_bz" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.bz"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Belize)</field>
+    </record>
+    <record id="foreign_rate_2026_ca" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ca"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Kanada)</field>
+    </record>
+    <record id="foreign_rate_2026_cc" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.cc"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_cd" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.cd"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Konžská demokratická republika)</field>
+    </record>
+    <record id="foreign_rate_2026_cf" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.cf"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Středoafrická republika)</field>
+    </record>
+    <record id="foreign_rate_2026_cg" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.cg"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Konžská republika)</field>
+    </record>
+    <record id="foreign_rate_2026_ch" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ch"/>
+        <field name="currency_id" ref="base.CHF"/>
+        <field name="rate">75</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Švýcarsko)</field>
+    </record>
+    <record id="foreign_rate_2026_ci" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ci"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Pobřeží Slonoviny)</field>
+    </record>
+    <record id="foreign_rate_2026_ck" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ck"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_cl" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.cl"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Chile)</field>
+    </record>
+    <record id="foreign_rate_2026_cm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.cm"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Kamerun)</field>
+    </record>
+    <record id="foreign_rate_2026_cn" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.cn"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Čína)</field>
+    </record>
+    <record id="foreign_rate_2026_co" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.co"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Kolumbie)</field>
+    </record>
+    <record id="foreign_rate_2026_cr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.cr"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Kostarika)</field>
+    </record>
+    <record id="foreign_rate_2026_cu" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.cu"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Kuba)</field>
+    </record>
+    <record id="foreign_rate_2026_cv" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.cv"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Kapverdy)</field>
+    </record>
+    <record id="foreign_rate_2026_cw" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.cw"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Karibik - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_cy" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.cy"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Kypr)</field>
+    </record>
+    <record id="foreign_rate_2026_de" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.de"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Německo)</field>
+    </record>
+    <record id="foreign_rate_2026_dj" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.dj"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Džibutsko)</field>
+    </record>
+    <record id="foreign_rate_2026_dk" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.dk"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Dánsko)</field>
+    </record>
+    <record id="foreign_rate_2026_dm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.dm"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Karibik - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_do" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.do"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Karibik - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_dz" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.dz"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Alžírsko)</field>
+    </record>
+    <record id="foreign_rate_2026_ec" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ec"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Ekvádor)</field>
+    </record>
+    <record id="foreign_rate_2026_ee" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ee"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Estonsko)</field>
+    </record>
+    <record id="foreign_rate_2026_eg" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.eg"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Egypt)</field>
+    </record>
+    <record id="foreign_rate_2026_er" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.er"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Eritrea)</field>
+    </record>
+    <record id="foreign_rate_2026_es" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.es"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Španělsko)</field>
+    </record>
+    <record id="foreign_rate_2026_et" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.et"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Etiopie)</field>
+    </record>
+    <record id="foreign_rate_2026_fi" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.fi"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Finsko)</field>
+    </record>
+    <record id="foreign_rate_2026_fj" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.fj"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_fm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.fm"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_fr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.fr"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Francie)</field>
+    </record>
+    <record id="foreign_rate_2026_ga" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ga"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Gabon)</field>
+    </record>
+    <record id="foreign_rate_2026_gb" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.uk"/>
+        <field name="currency_id" ref="base.GBP"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Velká Británie)</field>
+    </record>
+    <record id="foreign_rate_2026_gd" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.gd"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Karibik - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_ge" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ge"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Gruzie)</field>
+    </record>
+    <record id="foreign_rate_2026_gf" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.gf"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Francouzská zámořská území)</field>
+    </record>
+    <record id="foreign_rate_2026_gh" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.gh"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Ghana)</field>
+    </record>
+    <record id="foreign_rate_2026_gi" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.gi"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Gibraltar)</field>
+    </record>
+    <record id="foreign_rate_2026_gm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.gm"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Gambie)</field>
+    </record>
+    <record id="foreign_rate_2026_gn" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.gn"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Guinea)</field>
+    </record>
+    <record id="foreign_rate_2026_gp" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.gp"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Francouzská zámořská území)</field>
+    </record>
+    <record id="foreign_rate_2026_gq" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.gq"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Rovníková Guinea)</field>
+    </record>
+    <record id="foreign_rate_2026_gr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.gr"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Řecko)</field>
+    </record>
+    <record id="foreign_rate_2026_gt" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.gt"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Guatemala)</field>
+    </record>
+    <record id="foreign_rate_2026_gu" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.gu"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_gw" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.gw"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Guinea-Bissau)</field>
+    </record>
+    <record id="foreign_rate_2026_gy" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.gy"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Guyana)</field>
+    </record>
+    <record id="foreign_rate_2026_hk" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.hk"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Hongkong)</field>
+    </record>
+    <record id="foreign_rate_2026_hn" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.hn"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Honduras)</field>
+    </record>
+    <record id="foreign_rate_2026_hr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.hr"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Chorvatsko)</field>
+    </record>
+    <record id="foreign_rate_2026_ht" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ht"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Karibik - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_hu" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.hu"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Maďarsko)</field>
+    </record>
+    <record id="foreign_rate_2026_id" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.id"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Indonésie)</field>
+    </record>
+    <record id="foreign_rate_2026_ie" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ie"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Irsko)</field>
+    </record>
+    <record id="foreign_rate_2026_il" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.il"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Izrael)</field>
+    </record>
+    <record id="foreign_rate_2026_in" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.in"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Indie)</field>
+    </record>
+    <record id="foreign_rate_2026_iq" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.iq"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Irák)</field>
+    </record>
+    <record id="foreign_rate_2026_ir" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ir"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Írán)</field>
+    </record>
+    <record id="foreign_rate_2026_is" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.is"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Island)</field>
+    </record>
+    <record id="foreign_rate_2026_it" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.it"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Itálie)</field>
+    </record>
+    <record id="foreign_rate_2026_jm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.jm"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Karibik - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_jo" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.jo"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Jordánsko)</field>
+    </record>
+    <record id="foreign_rate_2026_jp" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.jp"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Japonsko)</field>
+    </record>
+    <record id="foreign_rate_2026_ke" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ke"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Keňa)</field>
+    </record>
+    <record id="foreign_rate_2026_kg" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.kg"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Kyrgyzstán)</field>
+    </record>
+    <record id="foreign_rate_2026_kh" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.kh"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Kambodža)</field>
+    </record>
+    <record id="foreign_rate_2026_ki" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ki"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_km" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.km"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Komory)</field>
+    </record>
+    <record id="foreign_rate_2026_kn" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.kn"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Karibik - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_kp" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.kp"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Korejská lidově demokratická republika)</field>
+    </record>
+    <record id="foreign_rate_2026_kr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.kr"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Korejská republika)</field>
+    </record>
+    <record id="foreign_rate_2026_kw" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.kw"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Kuvajt)</field>
+    </record>
+    <record id="foreign_rate_2026_ky" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ky"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Karibik - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_kz" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.kz"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Kazachstán)</field>
+    </record>
+    <record id="foreign_rate_2026_la" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.la"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Laos)</field>
+    </record>
+    <record id="foreign_rate_2026_lb" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.lb"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Libanon)</field>
+    </record>
+    <record id="foreign_rate_2026_lc" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.lc"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Karibik - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_li" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.li"/>
+        <field name="currency_id" ref="base.CHF"/>
+        <field name="rate">75</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Lichtenštejnsko)</field>
+    </record>
+    <record id="foreign_rate_2026_lk" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.lk"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Srí Lanka)</field>
+    </record>
+    <record id="foreign_rate_2026_lr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.lr"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Libérie)</field>
+    </record>
+    <record id="foreign_rate_2026_ls" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ls"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Lesotho)</field>
+    </record>
+    <record id="foreign_rate_2026_lt" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.lt"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Litva)</field>
+    </record>
+    <record id="foreign_rate_2026_lu" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.lu"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Lucembursko)</field>
+    </record>
+    <record id="foreign_rate_2026_lv" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.lv"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Lotyšsko)</field>
+    </record>
+    <record id="foreign_rate_2026_ly" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ly"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Libye)</field>
+    </record>
+    <record id="foreign_rate_2026_ma" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ma"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Maroko)</field>
+    </record>
+    <record id="foreign_rate_2026_mc" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.mc"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Monako)</field>
+    </record>
+    <record id="foreign_rate_2026_md" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.md"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Moldavsko)</field>
+    </record>
+    <record id="foreign_rate_2026_me" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.me"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Černá Hora)</field>
+    </record>
+    <record id="foreign_rate_2026_mf" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.mf"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Francouzská zámořská území)</field>
+    </record>
+    <record id="foreign_rate_2026_mg" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.mg"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Madagaskar)</field>
+    </record>
+    <record id="foreign_rate_2026_mh" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.mh"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_mk" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.mk"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Severní Makedonie)</field>
+    </record>
+    <record id="foreign_rate_2026_ml" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ml"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Mali)</field>
+    </record>
+    <record id="foreign_rate_2026_mm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.mm"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Myanmar)</field>
+    </record>
+    <record id="foreign_rate_2026_mn" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.mn"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Mongolsko)</field>
+    </record>
+    <record id="foreign_rate_2026_mo" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.mo"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Macao)</field>
+    </record>
+    <record id="foreign_rate_2026_mp" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.mp"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_mq" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.mq"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Francouzská zámořská území)</field>
+    </record>
+    <record id="foreign_rate_2026_mr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.mr"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Mauretánie)</field>
+    </record>
+    <record id="foreign_rate_2026_ms" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ms"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Karibik - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_mt" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.mt"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Malta)</field>
+    </record>
+    <record id="foreign_rate_2026_mu" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.mu"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Mauricius)</field>
+    </record>
+    <record id="foreign_rate_2026_mv" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.mv"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Maledivy)</field>
+    </record>
+    <record id="foreign_rate_2026_mw" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.mw"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Malawi)</field>
+    </record>
+    <record id="foreign_rate_2026_mx" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.mx"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Mexiko)</field>
+    </record>
+    <record id="foreign_rate_2026_my" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.my"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Malajsie)</field>
+    </record>
+    <record id="foreign_rate_2026_mz" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.mz"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Mosambik)</field>
+    </record>
+    <record id="foreign_rate_2026_na" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.na"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Namibie)</field>
+    </record>
+    <record id="foreign_rate_2026_nc" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.nc"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Francouzská zámořská území)</field>
+    </record>
+    <record id="foreign_rate_2026_ne" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ne"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Niger)</field>
+    </record>
+    <record id="foreign_rate_2026_nf" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.nf"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_ng" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ng"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Nigérie)</field>
+    </record>
+    <record id="foreign_rate_2026_ni" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ni"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Nikaragua)</field>
+    </record>
+    <record id="foreign_rate_2026_nl" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.nl"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Nizozemsko)</field>
+    </record>
+    <record id="foreign_rate_2026_no" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.no"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Norsko)</field>
+    </record>
+    <record id="foreign_rate_2026_np" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.np"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Nepál)</field>
+    </record>
+    <record id="foreign_rate_2026_nr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.nr"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_nu" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.nu"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_nz" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.nz"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Nový Zéland)</field>
+    </record>
+    <record id="foreign_rate_2026_om" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.om"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Omán)</field>
+    </record>
+    <record id="foreign_rate_2026_pa" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.pa"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Panama)</field>
+    </record>
+    <record id="foreign_rate_2026_pe" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.pe"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">52</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Peru)</field>
+    </record>
+    <record id="foreign_rate_2026_pf" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.pf"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Francouzská zámořská území)</field>
+    </record>
+    <record id="foreign_rate_2026_pg" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.pg"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_ph" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ph"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Filipíny)</field>
+    </record>
+    <record id="foreign_rate_2026_pk" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.pk"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Pákistán)</field>
+    </record>
+    <record id="foreign_rate_2026_pl" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.pl"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Polsko)</field>
+    </record>
+    <record id="foreign_rate_2026_pm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.pm"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Francouzská zámořská území)</field>
+    </record>
+    <record id="foreign_rate_2026_pn" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.pn"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_pr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.pr"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Karibik - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_pt" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.pt"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Portugalsko)</field>
+    </record>
+    <record id="foreign_rate_2026_pw" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.pw"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_py" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.py"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Paraguay)</field>
+    </record>
+    <record id="foreign_rate_2026_qa" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.qa"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Katar)</field>
+    </record>
+    <record id="foreign_rate_2026_re" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.re"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Francouzská zámořská území)</field>
+    </record>
+    <record id="foreign_rate_2026_ro" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ro"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Rumunsko)</field>
+    </record>
+    <record id="foreign_rate_2026_rs" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.rs"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Srbsko)</field>
+    </record>
+    <record id="foreign_rate_2026_ru" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ru"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Rusko)</field>
+    </record>
+    <record id="foreign_rate_2026_rw" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.rw"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Rwanda)</field>
+    </record>
+    <record id="foreign_rate_2026_sa" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.sa"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Saúdská Arábie)</field>
+    </record>
+    <record id="foreign_rate_2026_sb" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.sb"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_sc" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.sc"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Seychely)</field>
+    </record>
+    <record id="foreign_rate_2026_sd" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.sd"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Súdán)</field>
+    </record>
+    <record id="foreign_rate_2026_se" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.se"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Švédsko)</field>
+    </record>
+    <record id="foreign_rate_2026_sg" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.sg"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Singapur)</field>
+    </record>
+    <record id="foreign_rate_2026_si" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.si"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Slovinsko)</field>
+    </record>
+    <record id="foreign_rate_2026_sk" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.sk"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Slovensko)</field>
+    </record>
+    <record id="foreign_rate_2026_sl" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.sl"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Sierra Leone)</field>
+    </record>
+    <record id="foreign_rate_2026_sm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.sm"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (San Marino)</field>
+    </record>
+    <record id="foreign_rate_2026_sn" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.sn"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Senegal)</field>
+    </record>
+    <record id="foreign_rate_2026_so" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.so"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Somálsko)</field>
+    </record>
+    <record id="foreign_rate_2026_sr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.sr"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Surinam)</field>
+    </record>
+    <record id="foreign_rate_2026_ss" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ss"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Jižní Súdán)</field>
+    </record>
+    <record id="foreign_rate_2026_st" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.st"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Svatý Tomáš a Princův ostrov)</field>
+    </record>
+    <record id="foreign_rate_2026_sv" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.sv"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Salvador)</field>
+    </record>
+    <record id="foreign_rate_2026_sy" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.sy"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Sýrie)</field>
+    </record>
+    <record id="foreign_rate_2026_sz" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.sz"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Svazijsko)</field>
+    </record>
+    <record id="foreign_rate_2026_tc" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.tc"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Karibik - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_td" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.td"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Čad)</field>
+    </record>
+    <record id="foreign_rate_2026_tg" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.tg"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Togo)</field>
+    </record>
+    <record id="foreign_rate_2026_th" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.th"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Thajsko)</field>
+    </record>
+    <record id="foreign_rate_2026_tj" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.tj"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Tádžikistán)</field>
+    </record>
+    <record id="foreign_rate_2026_tk" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.tk"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_tl" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.tl"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_tm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.tm"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Turkmenistán)</field>
+    </record>
+    <record id="foreign_rate_2026_tn" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.tn"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Tunisko)</field>
+    </record>
+    <record id="foreign_rate_2026_to" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.to"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_tr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.tr"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Turecko)</field>
+    </record>
+    <record id="foreign_rate_2026_tt" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.tt"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Karibik - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_tv" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.tv"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_tw" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.tw"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Tchaj-wan)</field>
+    </record>
+    <record id="foreign_rate_2026_tz" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.tz"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Tanzanie)</field>
+    </record>
+    <record id="foreign_rate_2026_ua" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ua"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Ukrajina)</field>
+    </record>
+    <record id="foreign_rate_2026_ug" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ug"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Uganda)</field>
+    </record>
+    <record id="foreign_rate_2026_um" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.um"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_us" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.us"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Spojené státy americké)</field>
+    </record>
+    <record id="foreign_rate_2026_uy" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.uy"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Uruguay)</field>
+    </record>
+    <record id="foreign_rate_2026_uz" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.uz"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Uzbekistán)</field>
+    </record>
+    <record id="foreign_rate_2026_va" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.va"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Vatikán)</field>
+    </record>
+    <record id="foreign_rate_2026_vc" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.vc"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Karibik - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_ve" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ve"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Venezuela)</field>
+    </record>
+    <record id="foreign_rate_2026_vg" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.vg"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Karibik - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_vn" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Vietnam)</field>
+    </record>
+    <record id="foreign_rate_2026_vu" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.vu"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_wf" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.wf"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Francouzská zámořská území)</field>
+    </record>
+    <record id="foreign_rate_2026_ws" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ws"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Austrálie a Oceánie - ostrovní státy)</field>
+    </record>
+    <record id="foreign_rate_2026_xk" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.xk"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Kosovo)</field>
+    </record>
+    <record id="foreign_rate_2026_ye" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.ye"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">35</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Jemen)</field>
+    </record>
+    <record id="foreign_rate_2026_yt" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.yt"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Francouzská zámořská území)</field>
+    </record>
+    <record id="foreign_rate_2026_za" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.za"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Jihoafrická republika)</field>
+    </record>
+    <record id="foreign_rate_2026_zm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.zm"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Zambie)</field>
+    </record>
+    <record id="foreign_rate_2026_zw" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="country_id" ref="base.zw"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Zimbabwe)</field>
+    </record>
+    <record id="foreign_rate_2026_other" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2026-01-01</field>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">35</field>
+        <field name="source">Vyhláška č. 489/2025 Sb. (Ostatní země neuvedené v příloze)</field>
+    </record>
+</odoo>

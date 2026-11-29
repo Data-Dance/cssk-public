@@ -51,6 +51,12 @@
              celé tisícikoruny dolů. ř.201/210/241/251 are not modelled
              (ř.220 = ř.200 here). Dary used to sit on ř.240 and ř.270
              ignored them. -->
+        <!-- Příloha č. 1 II. oddílu, tabulka B (b01–b12). The row numbers
+             are those of the tiskopis 25 5404 MFin 5404, vzor č. 35 and
+             č. 36, which agree: ř. 2 is "(neobsazeno)", so the odpisové
+             skupiny 2 to 6 sit on ř. 3 to 7 and there is no b02. Rows 1 and
+             3 to 7 come from the tax depreciation register by group; 8, 9,
+             10 and 12 are typed. -->
         <field name="line_def_ids" eval="[
             (0,0,{'code':'r10','name':'ř.10 Výsledek hospodaření před zdaněním',
                   'kind':'account',
@@ -69,6 +75,8 @@
                   'kind':'aggregate','aggregate_formula':'r170_other + r150','sequence':30}),
             (0,0,{'code':'r200','name':'ř.200 Základ daně',
                   'kind':'aggregate','aggregate_formula':'r10 + r70 - r170','sequence':40}),
+            (0,0,{'code':'r220','name':'ř.220 Základ daně po úpravě o část připadající na komplementáře a o příjmy vyňaté ze zdanění (ř.200 − 201 − 210) nebo daňová ztráta',
+                  'kind':'aggregate','aggregate_formula':'r200','sequence':45}),
             (0,0,{'code':'r230','name':'ř.230 Odečet daňové ztráty (§ 34 odst. 1)',
                   'kind':'manual','sequence':50}),
             (0,0,{'code':'r240','name':'ř.240 Odečet podle § 34 odst. 3 až 10 a 12 ve znění do 31. 12. 2004',
@@ -91,8 +99,32 @@
                   'kind':'manual','sequence':110}),
             (0,0,{'code':'r310','name':'ř.310 Daň po slevách',
                   'kind':'aggregate','aggregate_formula':'r290 - r300','sequence':120}),
+            (0,0,{'code':'r330','name':'ř.330 Daň po snížení na ř.319, 319a a po zápočtu na ř.320',
+                  'kind':'aggregate','aggregate_formula':'r310','sequence':125}),
             (0,0,{'code':'r340','name':'ř.340 Celková daňová povinnost',
                   'kind':'aggregate','aggregate_formula':'r310','sequence':130}),
+            (0,0,{'code':'b01','name':'Příloha č. 1, tab. B ř.1 Odpisy hmotného a nehmotného majetku zařazeného do odpisové skupiny 1',
+                  'kind':'asset_diff','account_formula':'tax_group_1','sequence':200}),
+            (0,0,{'code':'b03','name':'Příloha č. 1, tab. B ř.3 Odpisy hmotného a nehmotného majetku zařazeného do odpisové skupiny 2',
+                  'kind':'asset_diff','account_formula':'tax_group_2','sequence':210}),
+            (0,0,{'code':'b04','name':'Příloha č. 1, tab. B ř.4 Odpisy hmotného a nehmotného majetku zařazeného do odpisové skupiny 3',
+                  'kind':'asset_diff','account_formula':'tax_group_3','sequence':220}),
+            (0,0,{'code':'b05','name':'Příloha č. 1, tab. B ř.5 Odpisy hmotného majetku zařazeného do odpisové skupiny 4',
+                  'kind':'asset_diff','account_formula':'tax_group_4','sequence':230}),
+            (0,0,{'code':'b06','name':'Příloha č. 1, tab. B ř.6 Odpisy hmotného majetku zařazeného do odpisové skupiny 5',
+                  'kind':'asset_diff','account_formula':'tax_group_5','sequence':240}),
+            (0,0,{'code':'b07','name':'Příloha č. 1, tab. B ř.7 Odpisy hmotného majetku zařazeného do odpisové skupiny 6',
+                  'kind':'asset_diff','account_formula':'tax_group_6','sequence':250}),
+            (0,0,{'code':'b08','name':'Příloha č. 1, tab. B ř.8 Odpisy hmotného majetku podle § 30 odst. 4 zákona, ve znění účinném do 31. prosince 2007 (zadává se ručně)',
+                  'kind':'manual','sequence':260}),
+            (0,0,{'code':'b09','name':'Příloha č. 1, tab. B ř.9 Odpisy hmotného majetku podle § 30 odst. 4 až 6 a § 30b zákona (zadává se ručně)',
+                  'kind':'manual','sequence':270}),
+            (0,0,{'code':'b10','name':'Příloha č. 1, tab. B ř.10 Odpisy nehmotného majetku podle § 32a zákona, ve znění účinném do 31. prosince 2020 (zadává se ručně)',
+                  'kind':'manual','sequence':280}),
+            (0,0,{'code':'b11','name':'Příloha č. 1, tab. B ř.11 Daňové odpisy hmotného a nehmotného majetku celkem',
+                  'kind':'aggregate','aggregate_formula':'b01 + b03 + b04 + b05 + b06 + b07 + int(b08 + 0.5) + int(b09 + 0.5) + int(b10 + 0.5)','sequence':290}),
+            (0,0,{'code':'b12','name':'Příloha č. 1, tab. B ř.12 Účetní odpisy uplatněné podle § 24 odst. 2 písm. v) zákona (zadává se ručně)',
+                  'kind':'manual','sequence':300}),
         ]"/>
     </record>
 

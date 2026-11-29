@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="l10n_cz_withholding_statement_view_form" model="ir.ui.view">
+        <field name="name">l10n.cz.withholding.statement.form</field>
+        <field name="model">l10n.cz.withholding.statement</field>
+        <field name="arch" type="xml">
+            <form string="Vyúčtování daně vybírané srážkou">
+                <header>
+                    <button name="action_compute" type="object" string="Compute"
+                            class="btn-primary" invisible="state not in ('draft', 'preview', 'exported')"/>
+                    <button name="action_export_xml" type="object" string="Export XML"
+                            invisible="state not in ('preview', 'exported')"/>
+                    <button name="action_download_xml" type="object" string="Download XML"
+                            invisible="not xml_attachment_id"/>
+                    <button name="action_submit" type="object" string="Mark as Submitted"
+                            invisible="state != 'exported'"/>
+                    <button name="action_create_amendment" type="object" string="Dodatečné vyúčtování"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft"
+                            invisible="state in ('draft', 'legacy')"
+                            groups="account.group_account_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,preview,exported,submitted"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_ledger" type="object" class="oe_stat_button"
+                                icon="fa-list" invisible="not account_ids">
+                            <span>Withholding Account</span>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Vyúčtování">
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="income_kind" readonly="state != 'draft'"/>
+                            <field name="date_from" readonly="state != 'draft'"/>
+                            <field name="date_to" readonly="state != 'draft'"/>
+                            <field name="filing_type" readonly="state in ('submitted', 'legacy')"/>
+                            <field name="original_return_id" invisible="filing_type not in ('D', 'E')"
+                                   readonly="state in ('submitted', 'legacy')"/>
+                            <field name="discovery_date" invisible="filing_type not in ('D', 'E')"
+                                   required="filing_type in ('D', 'E')" readonly="state in ('submitted', 'legacy')"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Zdroj v účetnictví">
+                            <field name="account_ids" widget="many2many_tags" readonly="state in ('submitted', 'legacy')"/>
+                            <field name="payment_cutoff" readonly="state in ('submitted', 'legacy')"/>
+                            <field name="opening_due"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Část II.">
+                            <field name="total_should_withhold"/>
+                            <field name="total_paid"/>
+                            <field name="balance"/>
+                        </group>
+                        <group string="Zvláštní případy">
+                            <field name="reason_code" readonly="state in ('submitted', 'legacy')"/>
+                            <field name="event_date" invisible="not reason_code" readonly="state in ('submitted', 'legacy')"/>
+                            <field name="return_deadline" readonly="state in ('submitted', 'legacy')"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Část I." name="months">
+                            <field name="line_ids" readonly="state in ('draft', 'submitted', 'legacy')">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="month" column_invisible="1"/>
+                                    <field name="month_name" string="Měsíc"/>
+                                    <field name="manual"/>
+                                    <field name="should_withhold" sum="Total"/>
+                                    <field name="withheld" sum="Total"/>
+                                    <field name="early_due" optional="hide" sum="Total"/>
+                                    <field name="declaration" optional="hide" sum="Total"
+                                           column_invisible="parent.income_kind == '771'"/>
+                                    <field name="assessed_ref" optional="hide"/>
+                                    <field name="assessed" optional="hide" sum="Total"/>
+                                    <field name="accounted" sum="Total"/>
+                                    <field name="additional_diff" sum="Total"
+                                           column_invisible="parent.filing_type not in ('D', 'E')"/>
+                                    <field name="paid" sum="Total"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Příloha: opravy (§ 38d)" name="corrections"
+                              invisible="income_kind == '771'">
+                            <field name="correction_ids" readonly="state in ('submitted', 'legacy')">
+                                <list editable="bottom">
+                                    <field name="wrong_year"/>
+                                    <field name="wrong_month"/>
+                                    <field name="fix_year"/>
+                                    <field name="fix_month"/>
+                                    <field name="amount"/>
+                                    <field name="withheld_on"/>
+                                    <field name="refunded_on"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Důvody dodatečného vyúčtování" name="reasons"
+                              invisible="filing_type not in ('D', 'E')">
+                            <field name="additional_reason" readonly="state in ('submitted', 'legacy')"/>
+                        </page>
+                        <page string="Filing" name="filing">
+                            <group>
+                                <field name="xml_attachment_id"/>
+                                <field name="submitted_date"/>
+                                <field name="submission_reference"/>
+                                <field name="submitted_attachment_id"/>
+                                <field name="filed_history_ids" widget="many2many_tags"/>
+                                <field name="cssk_export_warnings" invisible="not cssk_export_warnings"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="l10n_cz_withholding_statement_view_list" model="ir.ui.view">
+        <field name="name">l10n.cz.withholding.statement.list</field>
+        <field name="model">l10n.cz.withholding.statement</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="income_kind"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="total_should_withhold"/>
+                <field name="total_paid"/>
+                <field name="balance"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="l10n_cz_withholding_statement_action" model="ir.actions.act_window">
+        <field name="name">Vyúčtování daně vybírané srážkou</field>
+        <field name="res_model">l10n.cz.withholding.statement</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_l10n_cz_withholding_statement"
+              name="Vyúčtování daně vybírané srážkou"
+              parent="l10n_cssk_core.menu_cssk_reports_root"
+              action="l10n_cz_withholding_statement_action" sequence="68"/>
+</odoo>

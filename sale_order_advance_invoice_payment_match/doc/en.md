@@ -1,7 +1,7 @@
 ---
 title: Advance Invoices — Bank Statement Matching
 summary: Matches incoming bank transactions to open advance invoices by the advance number or variable symbol, registers the payment and optionally creates the tax document.
-verified: 19.0.1.1.0
+verified: 19.0.1.2.0
 ---
 
 ## What it is for {#purpose}
@@ -42,14 +42,16 @@ have something unpaid. If the bank transaction already knows the customer
 (for example from the account number), only that customer's advances are
 considered.
 
-The transaction is searched in three tiers, strongest first, and the first
+The transaction is searched in five tiers, strongest first, and the first
 tier that finds anything decides:
 
 | Tier | What is compared | When it is applied automatically |
 |---|---|---|
 | Advance number | `ADV00042` written in the label, the reference or the bank's transaction details | the amount does not exceed what is unpaid |
 | Variable symbol | the transaction's variable symbol, compared with the digits of the advance number, **ignoring leading zeros** (`42` = `00042`) | the amount does not exceed what is unpaid |
+| Quotation number | the number of the quotation the advance was issued from (`S00203`), written in the label or the reference. When that quotation has several open advances, only the one whose unpaid amount equals the transaction counts | the amount **equals** what is unpaid |
 | Digits | any run of 3 to 10 digits in the label or reference, compared the same way | the amount **equals** what is unpaid |
+| Customer and amount | nothing in the text; the bank transaction already knows the customer, and exactly one of that customer's open advances has exactly this unpaid amount. Skipped while the customer has any open invoice or other receivable (the advance clearing account aside), since the money may pay that, or several of them together | the amount **equals** what is unpaid |
 
 The variable symbol tier needs a variable symbol on the bank transaction.
 [module:l10n_cssk_payment_symbols](module:l10n_cssk_payment_symbols#bank-statements)
@@ -61,7 +63,8 @@ are accepted in the first two tiers. A payment larger than what is unpaid is
 never applied automatically.
 
 Ask your customers to quote the advance number, or its digits as the variable
-symbol: for `ADV00042`, the variable symbol `42` or `00042`.
+symbol: for `ADV00042`, the variable symbol `42` or `00042`. Quoting the
+quotation number works too, but only for the exact amount.
 
 ## What a match does {#applying}
 
@@ -113,8 +116,9 @@ Matched transactions show as reconciled in either widget.
 
 - Incoming transactions only, in the company currency, paying an advance in
   the same currency.
-- No tie-break by amount: two advances that both fit the same tier are left
-  to you, even if only one of them has the right amount. This differs from
+- No tie-break by amount, except in the quotation tier: two advances that
+  both fit the same tier are left to you, even if only one of them has the
+  right amount. This differs from
   the invoice matching of
   [module:l10n_cssk_payment_symbols](module:l10n_cssk_payment_symbols#bank-matching).
 - An overpayment is never split. Register the payment and the surplus by

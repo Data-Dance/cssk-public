@@ -17,6 +17,9 @@ class TestCzFs(AccountTestInvoicingCommon):
     @AccountTestInvoicingCommon.setup_country("cz")
     def setUpClass(cls):
         super().setUpClass()
+        # Two tests read English messages; with sk_SK or cs_CZ loaded the
+        # test user would get them translated.
+        cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
         cls.company = cls.company_data["company"]
         cls.company.vat = "CZ25663585"
         # l10n_cz_statutory, where it is installed alongside, adds a preflight

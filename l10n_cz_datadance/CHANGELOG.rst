@@ -14,6 +14,17 @@ Carry-over to 18.0
 - **The cross-checks of 19.0.1.3.0 are not on 18.0.** Port the engine, the
   three actions, the buttons and the tests together.
 
+[19.0.1.5.0] — 2026-11-26
+-------------------------
+
+Added
+~~~~~
+
+- **Three more switches** in the settings: *Vybraný osobní automobil*
+  (``l10n_cz_vehicle_expense``), *Kniha jízd a cestovní příkazy*
+  (``l10n_cz_vehicle_logbook``) and *Vyúčtování srážkové daně (DPSVD2)*
+  (``l10n_cz_withholding``).
+
 [19.0.1.4.0] — 2026-11-24
 -------------------------
 

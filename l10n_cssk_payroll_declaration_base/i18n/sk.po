@@ -66,6 +66,12 @@ msgstr ""
 "Kalendárne dni, za ktoré zamestnávateľ odvádza poistné (príloha pocDni)."
 
 #. module: l10n_cssk_payroll_declaration_base
+#. odoo-python
+#: code:addons/l10n_cssk_payroll_declaration_base/models/hr_payroll_declaration.py:0
+msgid "Cancellation"
+msgstr "Storno"
+
+#. module: l10n_cssk_payroll_declaration_base
 #: model:ir.model.fields,field_description:l10n_cssk_payroll_declaration_base.field_cssk_payroll_declaration_version__code
 msgid "Code"
 msgstr "Kód"
@@ -105,9 +111,10 @@ msgid "Correction Reference"
 msgstr "Referencia opravy"
 
 #. module: l10n_cssk_payroll_declaration_base
-#: model:ir.model.fields,field_description:l10n_cssk_payroll_declaration_base.field_cssk_payroll_declaration_mixin__correction_type
-msgid "Correction Type"
-msgstr "Typ opravy"
+#. odoo-python
+#: code:addons/l10n_cssk_payroll_declaration_base/models/hr_payroll_declaration.py:0
+msgid "Corrective"
+msgstr "Opravné"
 
 #. module: l10n_cssk_payroll_declaration_base
 #: model:ir.model.fields,field_description:l10n_cssk_payroll_declaration_base.field_cssk_payroll_declaration_mixin__country_id
@@ -238,6 +245,11 @@ msgstr "Podané XML"
 #: model:ir.model.fields,field_description:l10n_cssk_payroll_declaration_base.field_cssk_payroll_declaration_mixin__filed_history_ids
 msgid "Filed history"
 msgstr "História podaní"
+
+#. module: l10n_cssk_payroll_declaration_base
+#: model:ir.model.fields,field_description:l10n_cssk_payroll_declaration_base.field_cssk_payroll_declaration_mixin__correction_type
+msgid "Filing Type"
+msgstr "Druh podania"
 
 #. module: l10n_cssk_payroll_declaration_base
 #. odoo-python
@@ -485,6 +497,12 @@ msgstr "Zapíšte overený dôvod použitia pôvodného výpočtu z hrubej odmen
 #. module: l10n_cssk_payroll_declaration_base
 #. odoo-python
 #: code:addons/l10n_cssk_payroll_declaration_base/models/hr_payroll_declaration.py:0
+msgid "Regular"
+msgstr "Riadne"
+
+#. module: l10n_cssk_payroll_declaration_base
+#. odoo-python
+#: code:addons/l10n_cssk_payroll_declaration_base/models/hr_payroll_declaration.py:0
 msgid "Rendered XML root <%(got)s> does not match expected <%(exp)s>."
 msgstr "Vykreslený koreň XML <%(got)s> nezodpovedá očakávanému <%(exp)s>."
 
@@ -576,6 +594,12 @@ msgid ""
 msgstr ""
 "Technický názov modulu dodávajúceho XSD vo svojom adresári data/ (aby sa "
 "relatívne schemaLocation v xs:import vyriešili na disku)."
+
+#. module: l10n_cssk_payroll_declaration_base
+#. odoo-python
+#: code:addons/l10n_cssk_payroll_declaration_base/models/hr_payroll_declaration.py:0
+msgid "Supplementary"
+msgstr "Dodatočné"
 
 #. module: l10n_cssk_payroll_declaration_base
 #: model:ir.model.fields,help:l10n_cssk_payroll_declaration_base.field_cssk_payroll_declaration_mixin__is_correction

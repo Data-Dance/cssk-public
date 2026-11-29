@@ -1,7 +1,7 @@
 ---
 title: Souhrnné hlášení CZ
 summary: České souhrnné hlášení — tiskopis EPO DPHSHV — vypočtené z daní pro plnění do EU v české účtové osnově Odoo a exportované jako XML pro EPO.
-verified: 19.0.1.5.0
+verified: 19.0.1.7.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -137,5 +137,7 @@ Než se na export spolehnete při ostrém podání, prověřte:
 - **Kódy se nekontrolují.** Export propustí jakoukoli jednu číslici; existují
   jen kódy 0–3.
 - Režim skladu (§ 102 odst. 2) není podporován.
-- Volba měsíčního či čtvrtletního podávání a přechod na měsíční po prvním
-  dodání zboží (odst. 7) jsou na vás; modul je nekontroluje.
+- Čtvrtletní hlášení s řádkem zboží (kódy 0, 1, 2) se při exportu odmítne:
+  čtvrtletně podává jen plátce, který poskytuje pouze služby (odst. 6). Zda
+  smí plátce služeb podávat čtvrtletně — podle svého zdaňovacího období — a
+  přechod na měsíční od měsíce prvního dodání zboží (odst. 7) jsou na vás.

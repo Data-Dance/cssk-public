@@ -244,6 +244,14 @@ class TestCzKhXmlValues(AccountTestInvoicingCommon):
                           [(50000.0, ex_g, None)], ref="IMPORT-1")
         self.assertFalse(bill.invoice_line_ids.cssk_control_section_code)
 
+    def test_an_import_assessed_by_customs_is_not_reported(self):
+        """ř. 42 is the deduction of an import; B.2 and B.3 are ř. 40 and
+        41. It used to land in B.3 with a base and no tax."""
+        customs = self._tax("l10n_cz_import_goods_tax_authority")
+        bill = self._move("in_invoice", self.us_partner,
+                          [(50000.0, customs, None)], ref="JSD-1")
+        self.assertFalse(bill.invoice_line_ids.cssk_control_section_code)
+
     def test_greece_is_el_in_a2(self):
         eu21 = self._tax("l10n_cz_21_acquisition_goods_eu")
         self._move("in_invoice", self.gr_partner, [(9000.0, eu21, None)],

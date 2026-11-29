@@ -1,7 +1,7 @@
 ---
 title: Kontrolný výkaz DPH / kontrolní hlášení CZ/SK
 summary: Obrazovky a výpočet spoločné pre slovenský kontrolný výkaz DPH a české kontrolní hlášení — oddiely z zaúčtovaných dokladov, kontroly pred exportom, XML overené voči XSD a záznam o podaní.
-verified: 19.0.2.4.2
+verified: 19.0.2.6.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -99,10 +99,17 @@ prepočítať správca; prepočet samotného výkazu nestačí.
 
 *Účtovníctvo → Výkazy → Zákonné výkazy → Kontrolný výkaz DPH*, potom *Nové*.
 
-1. Vyplňte **spoločnosť**, **obdobie** (*Dátum od*, *Dátum do*) a **typ
-   obdobia** (mesačne alebo štvrťročne); potom zvoľte **verziu** (ponúknu sa
-   len verzie platné pre obdobie) a **typ výkazu**. Obdobie, ktoré verzia
-   nepripúšťa (jej *Povoliť mesačné* / *Povoliť štvrťročné*), sa odmietne.
+1. Skontrolujte **spoločnosť**, zvoľte **Typ obdobia** (mesačne alebo
+   štvrťročne) a **Obdobie**: jedno pole, v ktorom sa šípkami presúvate
+   medzi rokmi a vyberiete mesiac alebo štvrťrok. Nový výkaz sa otvorí na
+   poslednom uzavretom období, mesačne alebo štvrťročne podľa posledného
+   daňového priznania spoločnosti (výkaz sa podáva za zdaňovacie obdobie
+   priznania), alebo podľa predchádzajúceho kontrolného výkazu, ak sa
+   priznania v Odoo nevedú. *Dátumy* pod ním ukazujú prvý a posledný deň, ktoré z toho
+   vyplývajú. **Verzia** platná pre obdobie sa vyberie sama a s ňou riadny
+   **typ výkazu**. Obdobie, ktoré verzia nepripúšťa (jej *Povoliť mesačné* /
+   *Povoliť štvrťročné*), sa odmietne. Po exporte sa obdobie už zmeniť nedá;
+   výkaz najprv vráťte do návrhu.
 2. Kliknite na **Vypočítať**. Oddiely sa naplnia zo zaúčtovaných dokladov
    obdobia a výkaz prejde do stavu *Náhľad*. Každý oddiel má vlastnú kartu.
    Kým je výkaz v návrhu alebo náhľade, môžete počítať znova, koľkokrát

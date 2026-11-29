@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_cz_fs/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ Financial Statements (Rozvaha / VZZ)</h1>
 <p class="cssk-summary">The Czech rozvaha, výkaz zisku a ztráty, přehled o peněžních tocích and přehled o změnách vlastního kapitálu computed from the ledger, ready to be filed with the corporate income tax return.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.3.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/l10n_cssk_fs_base/static/description/index.html"><code>l10n_cssk_fs_base</code></a>, <code>l10n_cz</code></td></tr><tr><th>Extended by</th><td><a href="/l10n_cz_dppo/static/description/index.html"><code>l10n_cz_dppo</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.4.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/l10n_cssk_fs_base/static/description/index.html"><code>l10n_cssk_fs_base</code></a>, <code>l10n_cz</code></td></tr><tr><th>Extended by</th><td><a href="/l10n_cz_dppo/static/description/index.html"><code>l10n_cz_dppo</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>The Czech country layer of the financial statements described in
@@ -211,6 +211,47 @@ in the <em>Version</em> field before computing. Click
 <li><strong>Přehled o změnách vlastního kapitálu.</strong> Opening and closing equity and
   the year's movements by component; <em>Kontrola</em> shows any difference.</li>
 </ul>
+<h2 id="pdf">The účetní závěrka as one PDF</h2>
+<p>The <em>sbírka listin</em> takes the závěrka as a PDF. <em>Accounting → Reporting →
+Statutory Reports → Účetní závěrka (PDF)</em>, <em>New</em>, puts its parts into one
+document (<a href="https://e-sbirka.gov.cz/sb/1991/563">§ 18 of the Accounting Act</a>):</p>
+<ol>
+<li><strong>Link the statements.</strong> <em>Rozvaha</em> and <em>Výkaz zisku a ztráty</em>, computed,
+   for the same period; picking the rozvaha fills the period. The <em>Přehled
+   o peněžních tocích</em> and the <em>Přehled o změnách vlastního kapitálu</em> are
+   optional: small and micro units need not compile them.</li>
+<li><strong>Fill the heading</strong> on the first tab, the facts § 18 odst. 3 lists.
+   Name, seat and IČO come from the company. <em>Zápis ve veřejném rejstříku</em>
+   is proposed from the company's <em>Trade registry</em>, <em>Právní forma</em> from its
+   entity type, the <em>podpisový záznam</em> from the signatory of the Czech tax
+   forms where that is set; all stay editable here. Add <em>Předmět podnikání</em>
+   and <em>Okamžik sestavení</em>.</li>
+<li><strong>Write the příloha</strong> on the two other tabs: one field for each item
+   <a href="https://e-sbirka.gov.cz/sb/2002/500">§ 39 odst. 1 of the decree</a> asks of every unit
+   (valuation, depreciation and adjustments, foreign currency, fair value,
+   receivables and debts due after more than five years, security,
+   advances and loans to members of the bodies, exceptional items,
+   commitments not in the rozvaha), the average number of employees, own
+   shares (odst. 2), events after the rozvahový den, and <em>Další informace</em>
+   for what a medium or large unit owes beyond that (§ 39b, § 39c). A field
+   left empty prints no heading.</li>
+<li><strong>Vytvořit PDF.</strong> The document is kept on the record and downloaded.</li>
+</ol>
+<p>The PDF opens with the heading, then each statement on its own pages (the
+rozvaha as AKTIVA with <em>Brutto</em>, <em>Korekce</em>, <em>Netto</em> and the netto of the
+previous period, and PASIVA), then the příloha with the heading again and
+the signature block. Amounts are in <strong>whole thousands</strong>, as <a href="https://e-sbirka.gov.cz/sb/2002/500">§ 4 odst. 9 of
+the decree</a> says, each rounded on its own, a half away
+from zero; <em>v celých milionech</em> is accepted only where total assets reach
+10 000 000 000. Every part is headed with the unit and the currency.</p>
+<p>It refuses to print: without both statements, with a statement not computed
+or of another period, without the legal form, the business, the moment of
+compilation or the signatory, with a moment of compilation before the
+rozvahový den, and where AKTIVA and PASIVA of the rozvaha differ.</p>
+<p>The signature is put on the PDF outside Odoo. The same file can go to the
+register court directly or be attached to the request in the corporate tax
+return (<a href="/l10n_cz_dppo/static/description/index.html#registry"><code>l10n_cz_dppo</code></a>) as the
+<em>příloha</em>.</p>
 <h2 id="filing">Filing</h2>
 <ul>
 <li><strong>With the corporate income tax return.</strong> Link the computed rozvaha and
@@ -223,10 +264,18 @@ in the <em>Version</em> field before computing. Click
   the versions declare that and the file is exported without XSD validation.
   It is not a filing format; use the screen and the XLSX export
   (<a href="/l10n_cssk_fs_xlsx/static/description/index.html"><code>l10n_cssk_fs_xlsx</code></a>) as working papers.</li>
-<li>The module produces no PDF of the statements for the <em>sbírka listin</em>.</li>
+<li><strong>To the sbírka listin directly:</strong> the <a href="#pdf">PDF of the závěrka</a>.</li>
 </ul>
 <h2 id="limitations">Limitations</h2>
 <ul>
+<li><strong>The PDF is not a form.</strong> No official layout of the statements exists;
+  the document follows the decree's order of items and prints every row of
+  the scope, zero rows included. The příloha is what you write: the module
+  does not judge whether it is complete for your category, compiles no
+  table of movements of fixed assets (§ 39a, § 39b) and takes the average
+  number of employees as typed. Rounding each row to thousands on its own
+  can leave a sum one thousand off its parts; AKTIVA and PASIVA are
+  compared as printed. The file is not signed and not sent anywhere.</li>
 <li><strong>Only the D. placement of accruals.</strong> The decree lets an entity report
   accruals either in C.II.3. / C.III. or in D. (<a href="https://e-sbirka.gov.cz/sb/2002/500">§ 3 odst. 3 and
   4</a>); both scopes use D.</li>
@@ -257,7 +306,7 @@ in the <em>Version</em> field before computing. Click
   with your accountant, especially the split of receivables and payables and
   the allocation of opravné položky.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/1991/563">Zákon č. 563/1991 Sb., o účetnictví</a></li><li><a href="https://e-sbirka.gov.cz/sb/2002/500">Vyhláška č. 500/2002 Sb., kterou se provádějí některá ustanovení zákona č. 563/1991 Sb., o účetnictví, ve znění pozdějších předpisů, pro účetní jednotky, které jsou podnikateli účtujícími v soustavě podvojného účetnictví</a></li></ul><p>Text checked against module version: 19.0.1.3.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/1991/563">Zákon č. 563/1991 Sb., o účetnictví</a></li><li><a href="https://e-sbirka.gov.cz/sb/2002/500">Vyhláška č. 500/2002 Sb., kterou se provádějí některá ustanovení zákona č. 563/1991 Sb., o účetnictví, ve znění pozdějších předpisů, pro účetní jednotky, které jsou podnikateli účtujícími v soustavě podvojného účetnictví</a></li></ul><p>Text checked against module version: 19.0.1.4.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

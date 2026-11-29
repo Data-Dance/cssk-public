@@ -207,6 +207,18 @@ Každé XML, ktoré bolo kedy označené ako podané, zostáva v poli **Históri
 takže aj po vrátení, prepočte a novom podaní je pôvodne podaná kópia k
 dispozícii. Číslo potvrdenky z portálu zapíšte do poľa **Referencia podania**.
 
+**Obdobie.** Daňové priznanie k DPH, kontrolný výkaz a súhrnný výkaz sa
+podávajú za kalendárny mesiac alebo kalendárny štvrťrok a vyberajú ho
+rovnako: *Typ obdobia*, potom *Obdobie* — jedno pole, ktoré ukazuje „október
+2026“ alebo „Q4 2026“ a ponúka mesiace alebo štvrťroky roka so šípkami na
+zmenu roka. Nové podanie sa otvorí na poslednom uzavretom období a podľa
+neho sa vyberie verzia tlačiva platná pre obdobie a s ňou riadny druh
+podania. Slovenské oznámenie o zrazení dane a oznámenie k dani z finančných
+transakcií, ktoré sú mesačné, vyberajú mesiac v tom istom poli. Podanie,
+ktorého obdobie nie je celý kalendárny mesiac alebo štvrťrok, alebo ktorého
+verzia preň neplatí, sa uloží (návrh alebo historické podanie tak, ako bolo
+podané), ale jeho XML sa neexportuje.
+
 **Historické podania.** Podanie prenesené z predchádzajúceho systému je v stave
 *Historické podanie*: zaznamenáva, čo bolo skutočne podané, a nedá sa
 vypočítať, exportovať ani podať. Dá sa k nemu vytvoriť dodatočné podanie a dá

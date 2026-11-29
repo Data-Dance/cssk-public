@@ -66,6 +66,11 @@ class L10nCzPppz(models.Model):
     # The zdravotní pojišťovny accept a corrective overview but no dodatečný
     # or storno, so only those two are offered.
     _supported_correction_types = ("regular", "corrective")
+    # The box as the form names it, untranslated: the VZP form "Přehled o
+    # platbě pojistného na zdravotní pojištění zaměstnavatele": "Typ přehledu
+    # — řádný / opravný"; PPPZ_2025_v8.xsd typPrehledu radny / opravny.
+    correction_type = fields.Selection(string="Typ přehledu")
+    _correction_type_labels = {"regular": "Řádný", "corrective": "Opravný"}
     # Filed separately to each insurer: an amendment amends the filing sent
     # to the SAME insurer, never one sent to another.
     _amendment_scope_fields = ("insurer_code",)

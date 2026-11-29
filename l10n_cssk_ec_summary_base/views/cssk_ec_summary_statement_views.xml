@@ -85,29 +85,59 @@
                         <group>
                             <field name="company_id"/>
                             <field name="country_id"/>
+                            <!-- Period first, as on the VAT return: the
+                                 version and the kind of filing are chosen
+                                 FOR a period, and stayed empty while the two
+                                 dates sat in the other column. The period is
+                                 a month or a quarter, picked in one control
+                                 (widget cssk_period, l10n_cssk_core); the two
+                                 dates are shown as what the choice means and
+                                 saved from it (cssk.statutory.period.mixin). -->
+                            <field name="period_type"
+                                   readonly="state not in ('draft', 'preview')"/>
+                            <field name="date_from" string="Period"
+                                   widget="cssk_period"
+                                   options="{'period_type_field': 'period_type'}"
+                                   readonly="state not in ('draft', 'preview')"/>
+                            <label for="date_to" string="Dates"/>
+                            <div class="o_row text-muted" name="period_dates">
+                                <field name="date_from" nolabel="1"
+                                       readonly="1" force_save="1"/>
+                                <span>–</span>
+                                <field name="date_to" nolabel="1"
+                                       readonly="1" force_save="1"/>
+                            </div>
                             <field name="version_id"/>
+                            <field name="country_code" invisible="1"/>
+                            <!-- The kind of filing, under a neutral label: each country
+                                 module shows it again under its own form's
+                                 name for its own country, and hides this. -->
                             <field name="statement_type_id"/>
                             <field name="original_return_id" readonly="1"
                                    invisible="not original_return_id"/>
                         </group>
                         <group>
-                            <field name="date_from"/>
-                            <field name="date_to"/>
-                            <field name="period_type"/>
                             <field name="xml_attachment_id"/>
                             <field name="submitted_attachment_id"
                                    invisible="not submitted_attachment_id"/>
                             <field name="submitted_date"
                                    invisible="not submitted_date"/>
-                            <field name="submission_reference"/>
+                            <!-- The portal's confirmation number: there is
+                                 none before a file exists to be sent. -->
+                            <field name="submission_reference"
+                                   invisible="state in ('draft', 'preview')"/>
                             <field name="filed_history_ids" widget="many2many_tags"
                                    invisible="not filed_history_ids"/>
                         </group>
                     </group>
                     <notebook>
                         <page string="Lines" name="lines">
+                            <!-- Every row at once, as on the VAT return:
+                                 a list of customers is checked top to
+                                 bottom, and the default page of 40 cut it. -->
                             <field name="line_ids">
                                 <list editable="bottom" create="false"
+                                      limit="500"
                                       delete="false"
                                       decoration-warning="is_overridden"
                                       decoration-muted="is_storno">
@@ -115,6 +145,7 @@
                                            readonly="1"/>
                                     <field name="partner_vat" readonly="1"/>
                                     <field name="transaction_code" readonly="1"/>
+                                    <field name="transaction_code_label"/>
                                     <field name="supplies_count" readonly="1"/>
                                     <field name="total_amount" readonly="1"/>
                                     <field name="is_storno" optional="show"/>

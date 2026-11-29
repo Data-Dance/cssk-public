@@ -1,7 +1,7 @@
 ---
 title: Kontrolní hlášení / kontrolný výkaz DPH CZ/SK
 summary: Obrazovky a výpočet společné pro české kontrolní hlášení a slovenský kontrolný výkaz DPH — oddíly ze zaúčtovaných dokladů, kontroly před exportem, XML ověřené proti XSD a záznam o podání.
-verified: 19.0.2.4.2
+verified: 19.0.2.6.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -99,10 +99,18 @@ správce; přepočet samotného hlášení nestačí.
 
 *Účetnictví → Výkazy → Zákonné výkazy → Kontrolní hlášení*, potom *Nový*.
 
-1. Vyplňte **společnost**, **období** (*Datum od*, *Datum do*) a **typ
-   období** (měsíčně, nebo čtvrtletně); potom zvolte **verzi** (nabídnou se
-   jen verze platné pro období) a **typ výkazu**. Období, které verze
-   nepřipouští (její *Povolit měsíční* / *Povolit čtvrtletní*), se odmítne.
+1. Zkontrolujte **společnost**, zvolte **Typ období** (měsíčně, nebo
+   čtvrtletně) a **Období**: jedno pole, v němž se šipkami přesouváte mezi
+   roky a vyberete měsíc nebo čtvrtletí. Nové hlášení se otevře na posledním
+   uzavřeném období, měsíčně nebo čtvrtletně podle posledního přiznání k DPH
+   společnosti, nebo podle předchozího kontrolního hlášení, pokud se přiznání
+   v Odoo nevedou.
+   Právnická osoba podává kontrolní hlášení vždy za kalendářní měsíc,
+   viz [module:l10n_cz_kh](module:l10n_cz_kh). *Data* pod ním ukazují první
+   a poslední den, které z toho plynou. **Verze** platná pro období se vybere
+   sama a s ní řádný **typ výkazu**. Období, které verze nepřipouští (její
+   *Povolit měsíční* / *Povolit čtvrtletní*), se odmítne. Po exportu už
+   období změnit nelze; hlášení nejprve vraťte do konceptu.
 2. Klikněte na **Vypočítat**. Oddíly se naplní ze zaúčtovaných dokladů
    období a hlášení přejde do stavu *Náhled*. Každý oddíl má vlastní kartu.
    Dokud je hlášení v konceptu nebo náhledu, můžete počítat znovu, kolikrát

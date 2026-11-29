@@ -11,6 +11,15 @@
                         invisible="l10n_cz_country_code != 'CZ' or state == 'draft'"/>
             </button>
             <xpath expr="//group[@name='provision']" position="before">
+                <div class="alert alert-warning" role="alert"
+                     invisible="l10n_cz_country_code != 'CZ' or not l10n_cz_table_b_missing">
+                    Příloha č. 1, tabulka B: daňové odpisy ve výši
+                    <field name="l10n_cz_table_b_missing" class="oe_inline"/>
+                    jsou u majetku bez odpisové skupiny 1 až 6. Řádky 50
+                    a 150 je započítávají, tabulka B je nemá na žádném řádku.
+                    Doplňte majetku odpisovou skupinu, nebo částku zadejte
+                    na ř. 8, 9 nebo 10 tabulky, patří-li tam.
+                </div>
                 <field name="l10n_cz_country_code" invisible="1"/>
                 <field name="l10n_cz_filing_code" invisible="1"/>
                 <group string="Druh přiznání" name="l10n_cz_return_header"
@@ -20,6 +29,10 @@
                     <field name="l10n_cz_period_kind"
                            readonly="state not in ('draft', 'preview')"/>
                     <field name="l10n_cz_taxpayer_kind"
+                           readonly="state not in ('draft', 'preview')"/>
+                    <field name="l10n_cz_unit_category"
+                           readonly="state not in ('draft', 'preview')"/>
+                    <field name="l10n_cz_audit_duty"
                            readonly="state not in ('draft', 'preview')"/>
                     <field name="l10n_cz_discovery_date"
                            invisible="l10n_cz_filing_code not in ('D', 'E')"
@@ -68,4 +81,24 @@
             </xpath>
         </field>
     </record>
+
+    <!-- The kind of filing as the DPPO names it: DPPDP9, dapdpp_forma: "Typ daňového přiznání".
+         Shown for CZ statements only, in place of the shared field's
+         neutral "Filing Type"; untranslated, being the form's own wording. -->
+    <record id="cssk_income_tax_return_view_form_filing_type_cz" model="ir.ui.view">
+        <field name="name">cssk.income.tax.return.form.cz.filing.type</field>
+        <field name="model">cssk.income.tax.return</field>
+        <field name="inherit_id" ref="l10n_cssk_income_tax_base.cssk_income_tax_return_view_form"/>
+        <field name="arch" type="xml">
+            <field name="statement_type_id" position="attributes">
+                <attribute name="invisible" add="country_code == 'CZ'" separator=" or "/>
+            </field>
+            <field name="statement_type_id" position="after">
+                <field name="statement_type_id" string="Typ daňového přiznání"
+                       invisible="country_code != 'CZ'"
+                       readonly="state != 'draft'"/>
+            </field>
+        </field>
+    </record>
+
 </odoo>

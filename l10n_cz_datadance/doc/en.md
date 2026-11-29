@@ -1,7 +1,7 @@
 ---
 title: Czech Accounting Localization — full suite
 summary: Installs the Czech statutory localization in one step and offers the optional pieces as switches in the settings, and cross-checks the VAT filings with each other and with the ledger.
-verified: 19.0.1.4.0
+verified: 19.0.1.5.0
 ---
 
 ## What it is for {#purpose}
@@ -48,6 +48,9 @@ it uninstalls the module again.
 | Protokoly k majetku | [module:l10n_cz_asset_protocol_oca](module:l10n_cz_asset_protocol_oca) | commissioning and disposal protocols for fixed assets |
 | Manažerské výkazy | [module:l10n_cz_mis_reports](module:l10n_cz_mis_reports) | management profit and loss on MIS Builder; not a statutory statement |
 | Vytěžování faktur (AI) | `account_invoice_ai_extract` | reads vendor bills from PDF; delivered to subscribers |
+| Vybraný osobní automobil | [module:l10n_cz_vehicle_expense](module:l10n_cz_vehicle_expense) | the 420 000 Kč cap on input VAT and the 2 000 000 Kč cap on tax depreciation of a category M1 passenger car |
+| Kniha jízd a cestovní příkazy | [module:l10n_cz_vehicle_logbook](module:l10n_cz_vehicle_logbook) | vehicle logbook and domestic and foreign travel orders |
+| Vyúčtování srážkové daně (DPSVD2) | [module:l10n_cz_withholding](module:l10n_cz_withholding) | the annual statement of tax withheld at the special rate |
 | Účetní závěrka (Rozvaha, VZZ) | [module:l10n_cz_fs](module:l10n_cz_fs) | balance sheet and profit and loss account |
 | Přiznání k dani z příjmů (DPPDP9) | [module:l10n_cz_dppo](module:l10n_cz_dppo) | corporate income-tax return |
 

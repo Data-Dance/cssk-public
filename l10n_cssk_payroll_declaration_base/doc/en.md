@@ -1,7 +1,7 @@
 ---
 title: CZ/SK Payroll Declarations
 summary: The common ground of the Czech and Slovak payroll filings — the Payroll Declarations menu, the Generate / Mark Submitted workflow, corrections, form versions, and how payslips are read from either payroll engine.
-verified: 19.0.1.7.0
+verified: 19.0.1.8.0
 ---
 
 ## What it is for {#purpose}
@@ -45,8 +45,9 @@ The Slovak payroll as a whole is described in
 Every form appears under *Payroll Declarations* as its own menu item. A
 filing record covers one company and one period:
 
-1. **New**, then choose the **Year** and **Month**. Both default to the
-   current month, so change them when preparing last month's filing. The
+1. **New**, then choose the **Year** and **Month**. They default to the
+   last closed month — the one that is due; in January, December of the
+   year before. The
    record shows the period's first and last day. *Payment Date* is the payday
    reported where the form asks for one (on the Slovak forms *denVyplaty*);
    left empty, the period end is used.
@@ -77,7 +78,10 @@ logged in the chatter.
 
 The authorities accept amendments to a filing they already have, and each
 spells them differently — *opravný*, *dodatočný*, *storno*. The record has a
-**Correction Type** with up to four values, shown in English:
+**Filing Type** with up to four values, in the reader's language. A form
+that accepts amendments shows the field under its own name and with its own
+wording instead, as its tlačivo or tiskopis prints it (*Druh prehľadu:
+riadny / opravný*, *Typ podání: řádné / opravné / storno*, ...):
 
 | Value | Meaning |
 |---|---|

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rate_list" model="ir.ui.view">
+        <field name="name">l10n.cz.travel.rate.list</field>
+        <field name="model">l10n.cz.travel.rate</field>
+        <field name="arch" type="xml">
+            <list editable="top">
+                <field name="date_from"/>
+                <field name="meal_5_12"/>
+                <field name="meal_12_18"/>
+                <field name="meal_18"/>
+                <field name="km_car"/>
+                <field name="km_two_wheel"/>
+                <field name="fuel_petrol_95"/>
+                <field name="fuel_petrol_98"/>
+                <field name="fuel_diesel"/>
+                <field name="fuel_electricity"/>
+                <field name="source"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_rate" model="ir.actions.act_window">
+        <field name="name">Travel Rates</field>
+        <field name="res_model">l10n.cz.travel.rate</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="view_foreign_rate_list" model="ir.ui.view">
+        <field name="name">l10n.cz.travel.foreign.rate.list</field>
+        <field name="model">l10n.cz.travel.foreign.rate</field>
+        <field name="arch" type="xml">
+            <list editable="top">
+                <field name="country_id"/>
+                <field name="date_from"/>
+                <field name="currency_id"/>
+                <field name="rate"/>
+                <field name="source" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_foreign_rate_search" model="ir.ui.view">
+        <field name="name">l10n.cz.travel.foreign.rate.search</field>
+        <field name="model">l10n.cz.travel.foreign.rate</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="country_id"/>
+                <field name="currency_id"/>
+                <filter name="other_states" string="States not listed" domain="[('country_id', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_foreign_rate" model="ir.actions.act_window">
+        <field name="name">Foreign Meal Rates</field>
+        <field name="res_model">l10n.cz.travel.foreign.rate</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

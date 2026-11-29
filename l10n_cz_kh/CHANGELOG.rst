@@ -11,8 +11,16 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
 
-- **``pomer`` from the taxes (below) is not on 18.0.** Port the tax field,
-  the row field with its override, the template attribute and the tests.
+- ``pomer`` from the taxes (below). DISCHARGED 2026-11-26 (18.0.1.10.0) —
+  do not port this again. ř. 42 out of the statement: 18.0.1.10.1.
+
+Fixed
+~~~~~
+
+- **An import the customs office assessed (ř. 42) is not reported**
+  (19.0.1.12.1). A bill with the chart's *0% EX G.Custom* was listed in B.3
+  with its base and no tax; the kontrolní hlášení does not carry imports,
+  and B.2 and B.3 are the deduction of ř. 40 and 41.
 
 Added
 ~~~~~
@@ -33,6 +41,12 @@ Changed
 
 Fixed
 ~~~~~
+
+- **The tax of a row is the tax the bill or invoice posted**, also on a
+  document with a discount line and on self-assessed acquisitions (A.2,
+  B.1), through ``l10n_cssk_kv_kh_base`` 19.0.2.4.3. They were computed line
+  by line and could differ from the ledger, and from the DPH return, by a
+  haléř.
 
 - **Installing Slovak or Czech failed.** One code message (the bad-debt correction on A.4) had no ``#. module:``
   comment in the template and both catalogues, and Odoo 19's PoFileReader
@@ -69,6 +83,27 @@ Carry-over to 18.0
 - **19.0.1.6.6 (2026-09-21), not yet on 18.0.** The resolver reads a
   cash-basis entry through ``_cssk_vat_document`` (commit 02eda35); ports with
   the ``l10n_cssk_kv_kh_base`` change it depends on.
+
+[19.0.1.13.0] — 2026-11-29
+--------------------------
+
+Changed
+~~~~~~~
+
+- **A legal person's new kontrolní hlášení opens monthly**, whatever its VAT
+  period and its previous statements: § 101e odst. 1 ZDPH has it filed for
+  each calendar month. A natural person's follows its previous statement or
+  VAT return (odst. 2). A company whose person type is not set is left to the
+  general rule. Only the default: a quarterly statement of a legal person is
+  still not refused.
+
+- **A quarterly statement of a legal person is refused at export**
+  (§ 101e odst. 1). "Legal person" is what the XML states, ``typ_ds`` from
+  ``l10n_cz_statutory``'s ``l10n_cz_epo_natural_person``; a company with no
+  person type is filed, and so checked, as one. Saving is not refused.
+
+- The kind of statement shows as *Druh kontrolního hlášení* (DPHKH1
+  ``khdph_forma``) instead of the shared *Filing Type*.
 
 [19.0.1.11.0] — 2026-11-09
 --------------------------

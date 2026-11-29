@@ -11,7 +11,9 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
 
-- **The closing template of 19.0.2.0.0 is not on 18.0.** Port the template
+- DISCHARGED 2026-11-26 on branch 18.0-todo-30-gaps (reaches 18.0 when that
+  branch lands) — do not port this again. What stood here:
+  **The closing template of 19.0.2.0.0 is not on 18.0.** Port the template
   data, the engine overrides, the pre-close list, the two views and the
   tests together, as the Slovak twin has them.
 

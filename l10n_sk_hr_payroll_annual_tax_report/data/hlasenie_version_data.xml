@@ -2,7 +2,7 @@
 <odoo noupdate="1">
 
     <record id="hlasenie_version_2023" model="cssk.payroll.declaration.version">
-        <field name="name">Annual tax reconciliation statement 2023+</field>
+        <field name="name">Hlásenie o vyúčtovaní dane a o úhrne príjmov (vzor od 2023)</field>
         <field name="code">sk_hlasenie</field>
         <field name="country_id" ref="base.sk"/>
         <field name="valid_from">2023-01-01</field>

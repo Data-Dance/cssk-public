@@ -48,6 +48,7 @@ from markupsafe import Markup
 from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import file_path
+from odoo.tools.translate import LazyTranslate
 
 _logger = logging.getLogger(__name__)
 
@@ -152,11 +153,17 @@ class CSSKPayrollEmployeeDeclaration(models.Model):
 # Not every authority accepts all four. A form declares what it supports in
 # ``_supported_correction_types`` and the selection narrows to that, so a user
 # cannot pick a type the receiving system will reject.
+_lt = LazyTranslate(__name__)
+
+# LAZY labels: a selection given as a method is not translated from the .po
+# the way a static one is — the method's return value is shown as it is — so
+# ``_selection_correction_type`` renders them in the reader's language. A form
+# with statutory wording of its own sets ``_correction_type_labels`` instead.
 CORRECTION_TYPES = [
-    ("regular", "Regular"),
-    ("corrective", "Corrective"),
-    ("supplementary", "Supplementary"),
-    ("cancellation", "Cancellation"),
+    ("regular", _lt("Regular")),
+    ("corrective", _lt("Corrective")),
+    ("supplementary", _lt("Supplementary")),
+    ("cancellation", _lt("Cancellation")),
 ]
 
 # Anything other than a plain regular filing amends something already sent.
@@ -210,12 +217,22 @@ class CSSKPayrollDeclarationMixin(models.AbstractModel):
     country_id = fields.Many2one(
         related="company_id.country_id", store=True)
     currency_id = fields.Many2one(related="company_id.currency_id")
+    def _default_period_month(self):
+        """The first day of the last closed month: a declaration is filed
+        after the month it reports, so a new one opens on the month that is
+        due — December of the previous year in January. In the user's time
+        zone, not the server's."""
+        today = fields.Date.context_today(self)
+        return fields.Date.subtract(fields.Date.start_of(today, "month"),
+                                    months=1)
+
     year = fields.Selection(
         selection="_get_year_selection", required=True,
-        default=lambda self: str(datetime.now().year))
+        default=lambda self: str(self._default_period_month().year))
     month = fields.Selection(
         [(str(i), "%02d" % i) for i in range(1, 13)],
-        required=True, default=lambda self: str(datetime.now().month))
+        required=True,
+        default=lambda self: str(self._default_period_month().month))
     date_from = fields.Date(compute="_compute_period", store=True)
     date_to = fields.Date(compute="_compute_period", store=True)
     payment_date = fields.Date(
@@ -249,8 +266,11 @@ class CSSKPayrollDeclarationMixin(models.AbstractModel):
         return ("generated", "submitted")
 
     # --- Corrections ---------------------------------------------------
+    # "Filing Type", not "Correction Type": the regular filing is the first
+    # choice, and it corrects nothing. Each form names the box as its own
+    # tlačivo / tiskopis does (Druh prehľadu, Typ podání, ...).
     correction_type = fields.Selection(
-        selection="_selection_correction_type",
+        selection="_selection_correction_type", string="Filing Type",
         default="regular", required=True, tracking=True,
         help="Whether this is the ordinary filing for the period or an "
         "amendment to one already sent. The choices are limited to what this "
@@ -303,10 +323,16 @@ class CSSKPayrollDeclarationMixin(models.AbstractModel):
     # corrective filing finds only the original sent to that same recipient.
     _amendment_scope_fields = ()
 
+    # The form's own wording for each kind it supports, in the national
+    # language and untranslated, as the statute's terminology is (see the
+    # module docs): {"regular": "Riadny", ...}. Empty: the generic labels.
+    _correction_type_labels = {}
+
     def _selection_correction_type(self):
         supported = self._supported_correction_types
-        return [(key, label) for key, label in CORRECTION_TYPES
-                if key in supported]
+        own = self._correction_type_labels
+        return [(key, own.get(key) or self.env._(label))
+                for key, label in CORRECTION_TYPES if key in supported]
 
     @api.depends("correction_type")
     def _compute_is_correction(self):

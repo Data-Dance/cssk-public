@@ -41,7 +41,9 @@ class ResCompany(models.Model):
         (=max(diff,0), SK r. 150 / CZ ř. 50), "deduction" (=max(−diff,0),
         SK r. 250 / CZ ř. 150), "vehicle_addback" (SK § 17 ods. 34 — the
         add-back IF the statutory tax-base condition is met; the caller
-        decides)}``. Tax = the annual tax-board lines in the
+        decides)}``, the SK Table B keys of ``_cssk_asset_table_b`` and the
+        split of ``tax`` by depreciation group of
+        ``_cssk_asset_tax_by_group``. Tax = the annual tax-board lines in the
         period; book = the **posted** accounting depreciation of the same assets
         over the period (``_tax_accounting_depreciation_for_period``, the same
         source the reconciliation wizard uses) — NOT the draft-inclusive
@@ -53,7 +55,7 @@ class ResCompany(models.Model):
         empty = {"book": 0.0, "tax": 0.0, "difference": 0.0,
                  "addback": 0.0, "deduction": 0.0, "vehicle_addback": 0.0,
                  "b_book": 0.0, "b_tax": 0.0, "b_tax_gross": 0.0,
-                 "b_suspended": 0.0, "b_sale": 0.0}
+                 "b_suspended": 0.0, "b_sale": 0.0, "tax_ungrouped": 0.0}
         Line = self.env["account.asset.tax.line"]
         if "asset_id" not in Line._fields:
             return empty
@@ -75,7 +77,30 @@ class ResCompany(models.Model):
             "vehicle_addback": sum(lines.mapped("vehicle_addback")),
         }
         result.update(self._cssk_asset_table_b(lines, book_by_asset))
+        result.update(self._cssk_asset_tax_by_group(lines))
         return result
+
+    def _cssk_asset_tax_by_group(self, lines):
+        """The period's tax depreciation split by the asset's depreciation
+        group: ``tax_group_<number>`` per group that has any, and
+        ``tax_ungrouped`` for assets with a board and no group.
+
+        A form that lists tax depreciation by group (CZ DPPO, Příloha č. 1
+        tabulka B) reads its rows from here. The keys add up to ``tax``.
+        A group of another country than the company files in is no group
+        of that country's form, so it counts as ungrouped.
+        """
+        country = self.account_fiscal_country_id.code
+        totals = {"tax_ungrouped": 0.0}
+        for line in lines:
+            group = line.asset_id.tax_class_id
+            if group.country_code != country:
+                group = group.browse()
+            key = "tax_group_%d" % group.group_number if group \
+                else "tax_ungrouped"
+            totals[key] = totals.get(key, 0.0) + line.amount
+        rnd = self.currency_id.round
+        return {key: rnd(amount) for key, amount in totals.items()}
 
     def _cssk_asset_table_b(self, lines, book_by_asset):
         """The SK DPPO Table B rows the register can state, tangible assets only.

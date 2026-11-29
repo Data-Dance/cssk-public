@@ -100,11 +100,11 @@
             ['r13', 'r14', [10.0, 19.0, 20.0]],
         ]"/>
         <field name="statement_type_ids" eval="[
-            (0, 0, {'code': 'rdp', 'name': 'Riadny', 'fa_xml_value': 'R',
+            (0, 0, {'code': 'rdp', 'name': 'Riadne', 'fa_xml_value': 'R',
                     'sequence': 10}),
-            (0, 0, {'code': 'odp', 'name': 'Opravný', 'fa_xml_value': 'O',
+            (0, 0, {'code': 'odp', 'name': 'Opravné', 'fa_xml_value': 'O',
                     'sequence': 20}),
-            (0, 0, {'code': 'ddp', 'name': 'Dodatočný', 'fa_xml_value': 'D',
+            (0, 0, {'code': 'ddp', 'name': 'Dodatočné', 'fa_xml_value': 'D',
                     'sequence': 30}),
         ]"/>
         <field name="line_def_ids" eval="[
@@ -180,11 +180,11 @@
             ['r13', 'r14', [10.0, 19.0, 20.0]],
         ]"/>
         <field name="statement_type_ids" eval="[
-            (0, 0, {'code': 'rdp', 'name': 'Riadny', 'fa_xml_value': 'R',
+            (0, 0, {'code': 'rdp', 'name': 'Riadne', 'fa_xml_value': 'R',
                     'sequence': 10}),
-            (0, 0, {'code': 'odp', 'name': 'Opravný', 'fa_xml_value': 'O',
+            (0, 0, {'code': 'odp', 'name': 'Opravné', 'fa_xml_value': 'O',
                     'sequence': 20}),
-            (0, 0, {'code': 'ddp', 'name': 'Dodatočný', 'fa_xml_value': 'D',
+            (0, 0, {'code': 'ddp', 'name': 'Dodatočné', 'fa_xml_value': 'D',
                     'sequence': 30}),
         ]"/>
         <field name="line_def_ids" eval="[
@@ -260,11 +260,11 @@
             ['r13', 'r14', [10.0, 19.0, 20.0]],
         ]"/>
         <field name="statement_type_ids" eval="[
-            (0, 0, {'code': 'rdp', 'name': 'Riadny', 'fa_xml_value': 'R',
+            (0, 0, {'code': 'rdp', 'name': 'Riadne', 'fa_xml_value': 'R',
                     'sequence': 10}),
-            (0, 0, {'code': 'odp', 'name': 'Opravný', 'fa_xml_value': 'O',
+            (0, 0, {'code': 'odp', 'name': 'Opravné', 'fa_xml_value': 'O',
                     'sequence': 20}),
-            (0, 0, {'code': 'ddp', 'name': 'Dodatočný', 'fa_xml_value': 'D',
+            (0, 0, {'code': 'ddp', 'name': 'Dodatočné', 'fa_xml_value': 'D',
                     'sequence': 30}),
         ]"/>
         <field name="line_def_ids" eval="[

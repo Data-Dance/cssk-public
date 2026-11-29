@@ -21,6 +21,9 @@ EXPECTED_TOGGLES = {
     "l10n_cz_asset_protocol_oca",
     "l10n_cz_mis_reports",
     "account_invoice_ai_extract",
+    "l10n_cz_vehicle_expense",
+    "l10n_cz_vehicle_logbook",
+    "l10n_cz_withholding",
     "l10n_cz_fs",
     "l10n_cz_dppo",
 }

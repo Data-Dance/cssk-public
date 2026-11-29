@@ -21,7 +21,8 @@ msgid "CZ/SK User Guides"
 msgstr ""
 
 #. module: l10n_cssk_guide
-#: model:ir.ui.menu,name:l10n_cssk_guide.menu_cssk_guide
+#. odoo-javascript
+#: code:addons/l10n_cssk_guide/static/src/js/user_menu.js:0
 msgid "Guides"
 msgstr ""
 

@@ -2,7 +2,7 @@
 <odoo noupdate="1">
 
     <record id="vyuctovani_version_dpzvd6" model="cssk.payroll.declaration.version">
-        <field name="name">Annual Tax Settlement Statement (DPZVD6)</field>
+        <field name="name">Vyúčtování daně z příjmů ze závislé činnosti (DPZVD6)</field>
         <field name="code">cz_vyuctovani</field>
         <field name="country_id" ref="base.cz"/>
         <field name="valid_from">2020-01-01</field>

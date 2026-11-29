@@ -1,7 +1,7 @@
 ---
 title: SK Prehľad o zrazených a odvedených preddavkoch na daň
 summary: Mesačný prehľad o preddavkoch na daň zrazených zamestnancom a o vyplatenom daňovom bonuse, zostavený z výplatných pások mesiaca ako XML pre finančnú správu.
-verified: 19.0.2.2.0
+verified: 19.0.2.3.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -51,7 +51,7 @@ Odkazy sú na [zákon o dani z príjmov](law:sk/2003/595).
 - **Bankový účet.** Do III. časti sa ako účet na vrátenie zapíše prvý bankový
   účet partnera spoločnosti. Ak o poukázanie žiadate, je povinný (pozri
   [Vrátenie rozdielu daňového bonusu](#bonus-refund)).
-- Verzia tlačiva **Monthly tax overview 2026** (platná od 1. 1. 2026) sa
+- Verzia tlačiva **Prehľad o zrazených a odvedených preddavkoch (vzor 2026)** (platná od 1. 1. 2026) sa
   nainštaluje spolu s modulom a vyberie automaticky. Nájdete ju v
   *Mzdové hlásenia → Konfigurácia → Verzie hlásenia*.
 
@@ -61,7 +61,7 @@ Odkazy sú na [zákon o dani z príjmov](law:sk/2003/595).
 
 1. Zvoľte **Rok** a **Mesiac**. *Dátum výplaty* je dátum výplaty uvedený v
    r. 01; ak ho nevyplníte, použije sa posledný deň mesiaca.
-2. **Typ opravy** nechajte na *Regular* (riadny prehľad).
+2. **Druh prehľadu** nechajte na *Riadny*.
 3. Kliknite na **Generovať**. Modul zoberie všetky výplatné pásky
    spoločnosti, ktorých obdobie spadá do mesiaca a ktoré **nie sú zrušené** —
    vrátane konceptov —, sčíta výsledky pravidiel, vykreslí XML a overí ho
@@ -139,7 +139,7 @@ mesiac opravený. Koncepty sa nezapočítavajú. Ak za niektorý skorší mesiac
 ## Opravy {#corrections}
 
 Prehľad pozná dva druhy: *riadny* a *opravný*. Na opravný prehľad nastavte
-**Typ opravy** na *Corrective*. Modul opravný prehľad nevygeneruje, kým nie je
+**Druh prehľadu** na *Opravný*. Modul opravný prehľad nevygeneruje, kým nie je
 riadny prehľad za tú istú spoločnosť, rok a mesiac označený ako odoslaný.
 Dodatočný ani stornovací prehľad vytvoriť nemožno.
 

@@ -58,6 +58,12 @@ msgid "Calendar days the employer owes insurance for (annex pocDni)."
 msgstr ""
 
 #. module: l10n_cssk_payroll_declaration_base
+#. odoo-python
+#: code:addons/l10n_cssk_payroll_declaration_base/models/hr_payroll_declaration.py:0
+msgid "Cancellation"
+msgstr ""
+
+#. module: l10n_cssk_payroll_declaration_base
 #: model:ir.model.fields,field_description:l10n_cssk_payroll_declaration_base.field_cssk_payroll_declaration_version__code
 msgid "Code"
 msgstr ""
@@ -96,8 +102,9 @@ msgid "Correction Reference"
 msgstr ""
 
 #. module: l10n_cssk_payroll_declaration_base
-#: model:ir.model.fields,field_description:l10n_cssk_payroll_declaration_base.field_cssk_payroll_declaration_mixin__correction_type
-msgid "Correction Type"
+#. odoo-python
+#: code:addons/l10n_cssk_payroll_declaration_base/models/hr_payroll_declaration.py:0
+msgid "Corrective"
 msgstr ""
 
 #. module: l10n_cssk_payroll_declaration_base
@@ -225,6 +232,11 @@ msgstr ""
 #. module: l10n_cssk_payroll_declaration_base
 #: model:ir.model.fields,field_description:l10n_cssk_payroll_declaration_base.field_cssk_payroll_declaration_mixin__filed_history_ids
 msgid "Filed history"
+msgstr ""
+
+#. module: l10n_cssk_payroll_declaration_base
+#: model:ir.model.fields,field_description:l10n_cssk_payroll_declaration_base.field_cssk_payroll_declaration_mixin__correction_type
+msgid "Filing Type"
 msgstr ""
 
 #. module: l10n_cssk_payroll_declaration_base
@@ -450,6 +462,12 @@ msgstr ""
 #. module: l10n_cssk_payroll_declaration_base
 #. odoo-python
 #: code:addons/l10n_cssk_payroll_declaration_base/models/hr_payroll_declaration.py:0
+msgid "Regular"
+msgstr ""
+
+#. module: l10n_cssk_payroll_declaration_base
+#. odoo-python
+#: code:addons/l10n_cssk_payroll_declaration_base/models/hr_payroll_declaration.py:0
 msgid "Rendered XML root <%(got)s> does not match expected <%(exp)s>."
 msgstr ""
 
@@ -536,6 +554,12 @@ msgstr ""
 msgid ""
 "Technical name of the module shipping the XSD in its data/ directory (so "
 "relative xs:import schemaLocations resolve on disk)."
+msgstr ""
+
+#. module: l10n_cssk_payroll_declaration_base
+#. odoo-python
+#: code:addons/l10n_cssk_payroll_declaration_base/models/hr_payroll_declaration.py:0
+msgid "Supplementary"
 msgstr ""
 
 #. module: l10n_cssk_payroll_declaration_base

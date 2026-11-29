@@ -1,6 +1,6 @@
 {
     "name": "CZ Localization — Statutory Reference Data",
-    "version": "19.0.1.3.4",
+    "version": "19.0.1.3.5",
     "summary": "Czech statutory reference registries: finanční úřady (seeded "
                "from the official l10n_cz.tax_office codelist).",
     "description": """
@@ -16,7 +16,7 @@ Czech-specific seed data for the country-neutral registries defined in
 
 This keeps the Czech tax offices out of the shared ``l10n_cssk_core`` so they
 never load on a Slovak database. The Czech person types (FO / PO) were here
-until 19.0.1.3.4 and are core data now: a Slovak database has Czech customers,
+until 19.0.1.3.5 and are core data now: a Slovak database has Czech customers,
 and they need a type too.
 """,
     "author": "Data Dance s.r.o.",

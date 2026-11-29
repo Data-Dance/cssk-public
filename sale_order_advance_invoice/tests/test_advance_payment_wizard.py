@@ -1,8 +1,9 @@
-from odoo.tests import Form
+from odoo.tests import Form, tagged
 
 from .common import AdvanceInvoiceCommon
 
 
+@tagged("post_install", "-at_install")
 class TestAdvancePaymentWizard(AdvanceInvoiceCommon):
 
     def test_payment_method_prefilled(self):
@@ -28,6 +29,7 @@ class TestAdvancePaymentWizard(AdvanceInvoiceCommon):
             wizard.journal_id._get_available_payment_method_lines("inbound"))
 
 
+@tagged("post_install", "-at_install")
 class TestAdvanceProductName(AdvanceInvoiceCommon):
 
     def test_lazily_created_product_named_from_catalogue(self):

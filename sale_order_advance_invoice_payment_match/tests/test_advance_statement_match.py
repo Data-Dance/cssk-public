@@ -56,10 +56,23 @@ class TestAdvanceStatementMatch(AccountTestInvoicingCommon):
             "company_id": company.id,
         })
 
-    def _advance(self, price=1000.0, partner=None):
+    def _quotation(self, partner=None):
+        return self.env["sale.order"].create({
+            "partner_id": (partner or self.partner_a).id,
+            "order_line": [
+                Command.create({
+                    "product_id": self.product_a.id,
+                    "product_uom_qty": 1,
+                    "price_unit": 5000.0,
+                })
+            ],
+        })
+
+    def _advance(self, price=1000.0, partner=None, parent=None):
         return self.env["sale.order"].create({
             "partner_id": (partner or self.partner_a).id,
             "is_advance_invoice": True,
+            "advance_invoice_parent_order_id": parent and parent.id,
             "order_line": [
                 Command.create({
                     "product_id": self.product_a.id,
@@ -250,3 +263,158 @@ class TestAdvanceStatementMatch(AccountTestInvoicingCommon):
         self.assertEqual(
             advance.advance_invoice_accounting_status, "waiting"
         )
+
+    # ------------------------------------------------------------------
+    # quotation tier
+    # ------------------------------------------------------------------
+    def _wizard_order(self, line):
+        """The advance the wizard proposes for ``line`` (or nothing)."""
+        values = (
+            self.env["advance.statement.match.wizard"]
+            .with_context(
+                active_model="account.bank.statement.line",
+                active_id=line.id,
+            )
+            .default_get(["statement_line_id", "order_id"])
+        )
+        return self.env["sale.order"].browse(values.get("order_id"))
+
+    def test_quotation_number_matches_its_advance(self):
+        """The label quotes the offer, not the advance: "Zaloha 30 %
+        podla ponuky S00203 KS:0000" is how a real customer paid. A
+        one-letter document prefix must count as a token."""
+        quotation = self._quotation()
+        advance = self._advance(parent=quotation)
+        self.assertRegex(quotation.name, r"^[A-Z]\d+$")
+        line = self._st_line(
+            advance.amount_total,
+            f"Zaloha 30 ? z pevnej ceny (20 000 ? bez DPH) "
+            f"podla ponuky {quotation.name} KS:0000",
+        )
+        self.assertTrue(line._cssk_try_match_advance())
+        self.assertTrue(line.is_reconciled)
+        self.assertEqual(advance.advance_invoice_payment_status, "paid_fully")
+
+    def test_quotation_tier_needs_exact_amount_to_auto_apply(self):
+        quotation = self._quotation()
+        advance = self._advance(parent=quotation)
+        line = self._st_line(
+            advance.amount_total / 2, f"offer {quotation.name}"
+        )
+        self.assertFalse(line._cssk_try_match_advance())
+        self.assertFalse(line.is_reconciled)
+        # ... but the wizard still proposes it
+        self.assertEqual(self._wizard_order(line), advance)
+
+    def test_quotation_with_two_advances_narrowed_by_amount(self):
+        quotation = self._quotation()
+        first = self._advance(price=1000.0, parent=quotation)
+        second = self._advance(price=1500.0, parent=quotation)
+        line = self._st_line(second.amount_total, f"offer {quotation.name}")
+        self.assertTrue(line._cssk_try_match_advance())
+        self.assertEqual(second.advance_invoice_payment_status, "paid_fully")
+        self.assertNotEqual(
+            first.advance_invoice_payment_status, "paid_fully"
+        )
+
+    def test_quotation_with_two_advances_same_amount_bails_out(self):
+        quotation = self._quotation()
+        self._advance(price=1000.0, parent=quotation)
+        advance = self._advance(price=1000.0, parent=quotation)
+        line = self._st_line(advance.amount_total, f"offer {quotation.name}")
+        self.assertFalse(line._cssk_try_match_advance())
+
+    # ------------------------------------------------------------------
+    # partner + amount tier
+    # ------------------------------------------------------------------
+    def test_partner_and_exact_amount_match(self):
+        advance = self._advance()
+        line = self._st_line(
+            advance.amount_total,
+            "thank you",
+            partner_id=self.partner_a.id,
+        )
+        self.assertTrue(line._cssk_try_match_advance())
+        self.assertEqual(advance.advance_invoice_payment_status, "paid_fully")
+
+    def test_partner_amount_needs_a_partner(self):
+        advance = self._advance()
+        line = self._st_line(advance.amount_total, "thank you")
+        self.assertFalse(line._cssk_try_match_advance())
+
+    def test_partner_amount_needs_exact_amount(self):
+        advance = self._advance()
+        line = self._st_line(
+            advance.amount_total / 2,
+            "thank you",
+            partner_id=self.partner_a.id,
+        )
+        self.assertFalse(line._cssk_try_match_advance())
+        self.assertFalse(self._wizard_order(line))
+
+    def test_partner_amount_two_advances_same_amount_bails_out(self):
+        self._advance()
+        advance = self._advance()
+        line = self._st_line(
+            advance.amount_total,
+            "thank you",
+            partner_id=self.partner_a.id,
+        )
+        self.assertFalse(line._cssk_try_match_advance())
+
+    def test_partner_amount_yields_to_open_invoice_of_same_amount(self):
+        """An open invoice for the same money is the likelier target; the
+        advance pass runs before the reconciliation widget's invoice
+        matching and must not take the payment from it."""
+        advance = self._advance()
+        invoice = self._create_invoice_one_line(
+            price_unit=advance.amount_total,
+            tax_ids=[],
+            partner_id=self.partner_a,
+            post=True,
+        )
+        self.assertEqual(invoice.amount_residual, advance.amount_total)
+        line = self._st_line(
+            advance.amount_total,
+            "thank you",
+            partner_id=self.partner_a.id,
+        )
+        self.assertFalse(line._cssk_try_match_advance())
+        self.assertFalse(line.is_reconciled)
+
+    def test_partner_amount_yields_to_any_open_invoice(self):
+        """Two invoices may add up to the payment; any open debt of the
+        customer keeps the bare-amount tier out of the way."""
+        advance = self._advance()
+        self._create_invoice_one_line(
+            price_unit=advance.amount_total / 3,
+            tax_ids=[],
+            partner_id=self.partner_a,
+            post=True,
+        )
+        line = self._st_line(
+            advance.amount_total,
+            "thank you",
+            partner_id=self.partner_a.id,
+        )
+        self.assertFalse(line._cssk_try_match_advance())
+        self.assertFalse(line.is_reconciled)
+
+    def test_partner_amount_ignores_open_clearing_items(self):
+        """An earlier advance of the customer, paid but not yet settled by
+        its tax document, leaves an open item on the clearing account
+        (a receivable-type account). That is not a debt the money pays."""
+        self.env.company.advance_invoice_auto_tax_doc = "none"
+        paid = self._advance(price=400.0)
+        self.assertTrue(
+            self._st_line(paid.amount_total, paid.name)
+            ._cssk_try_match_advance()
+        )
+        advance = self._advance()
+        line = self._st_line(
+            advance.amount_total,
+            "thank you",
+            partner_id=self.partner_a.id,
+        )
+        self.assertTrue(line._cssk_try_match_advance())
+        self.assertEqual(advance.advance_invoice_payment_status, "paid_fully")

@@ -61,7 +61,7 @@ Monthly overview (PPPZ)
 
 1. Choose the **Health insurer**, the **Year** and the **Month**.
 
-2. Leave **Correction Type** on *Regular*, or choose *Corrective* for a corrective overview. A corrective overview can be generated only when a submitted overview to the same insurer, for the same company, year and month exists.
+2. Leave **Typ přehledu** on *Řádný*, or choose *Opravný* for a corrective overview. A corrective overview can be generated only when a submitted overview to the same insurer, for the same company, year and month exists.
 
 3. Click **Generate**. The module takes the month's confirmed payslips (those whose period ends in the month) of the employees who belong to that insurer, validates the XML and attaches it.
 
@@ -119,7 +119,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_hr_payroll_health``
-- **Version:** 19.0.1.1.3
+- **Version:** 19.0.1.2.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_payroll_declaration_base``

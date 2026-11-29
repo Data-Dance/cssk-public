@@ -1,7 +1,7 @@
 ---
 title: SK daňové priznanie k dani z príjmov PO (DPPO)
 summary: Slovenské daňové priznanie k dani z príjmov právnických osôb — všetky vzory od roku 2013, výsledok hospodárenia z účtovníctva, výpočet dane so sadzbou a minimálnou daňou daného roka a XML overené proti schéme finančnej správy.
-verified: 19.0.1.6.1
+verified: 19.0.1.8.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -277,7 +277,7 @@ Riadok tabuľky, ktorý nikto nevyplnil, zostane v súbore XML prázdny.
 
 Vytvorí sa tlačidlom **Dodatočné / opravné** z podaného priznania (pozri
 [návod k spoločnému modulu](module:l10n_cssk_income_tax_base#amendments)).
-*Typ výkazu* nastavte na *Dodatočné*. Pri výpočte sa riadky poslednej známej
+*Druh daňového priznania* nastavte na *Dodatočné*. Pri výpočte sa riadky poslednej známej
 dane vyplnia z predchádzajúceho priznania a riadky rozdielu ako *toto
 priznanie mínus predchádzajúce*:
 
@@ -335,6 +335,14 @@ Výsledok sa uloží pri priznaní ako porovnanie — otvorí ho tlačidlo
 
 ## Obmedzenia {#limitations}
 
+- **Skontrolované vo formulári Finančnej správy, nepodané.** Priznanie
+  skúšobnej spoločnosti za rok 2025 bolo 28. novembra 2026 načítané do
+  formulára verejného katalógu (DPPOv25) a tam skontrolované. Obsahuje
+  tabuľku F, označenie *Neuplatňujem postup podľa § 50 zákona* (predvolene
+  zapnuté; vypnite ho, ak VII. časť vyplníte vo formulári) a *Počet príloh*
+  (predvolene 5; zvýšte ho o to, čo prikladáte). Formulár stále žiada
+  právnu formu, ak ju spoločnosť nemá evidovanú, a všetko, čo tento modul
+  nevytvára. Staršie vzory načítané neboli.
 - **XML adaptér vzoru 2026 čaká na doplnenie.** Natívny výpočet už
   obsahuje pásmo 11 520 eur; nenahrádzajte ho XML vzoru 2025.
 - **Vzory 2013, 2014 a 2020 – 2023** počítajú len r. 100 a tabuľky A/B; daň je na vás.

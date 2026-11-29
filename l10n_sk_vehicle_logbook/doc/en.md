@@ -64,6 +64,10 @@ company with the Slovak chart and allows reconciliation on it; set it by hand
 for a company added later. On a foreign trip the employer must give an advance
 unless the employee declines it (§ 36 ods. 1), and the form says so.
 
+With Enterprise accounting a paid advance is *In Payment* until its bank
+statement line is matched, and the unused rest can be returned only after
+that.
+
 ## Foreign trips {#foreign}
 
 A foreign travel order adds the times the trip leaves and returns to Slovakia

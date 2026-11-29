@@ -40,7 +40,7 @@ Setting it up
 
 - **Bank account.** The first bank account of the company's partner is written into Part III as the account for a refund. It is required when you request one (see `Claiming the bonus difference back <#bonus-refund>`__).
 
-- The form vintage **Monthly tax overview 2026** (valid from 1 January 2026) is installed with the module and selected automatically. It is listed under *Payroll Declarations → Configuration → Declaration Versions*.
+- The form vintage **Prehľad o zrazených a odvedených preddavkoch (vzor 2026)** (valid from 1 January 2026) is installed with the module and selected automatically. It is listed under *Payroll Declarations → Configuration → Declaration Versions*.
 
 Filing a month
 ================
@@ -49,7 +49,7 @@ Filing a month
 
 1. Choose the **Year** and **Month**. *Payment Date* is the payout date reported on row 01; it defaults to the last day of the month if left empty.
 
-2. Leave **Correction Type** on *Regular* for the ordinary filing.
+2. Leave **Druh prehľadu** on *Riadny* for the ordinary filing.
 
 3. Click **Generate**. The module collects every payslip of the company whose period falls within the month and that is **not cancelled** — drafts included — sums the rule totals, renders the XML and validates it against the official schema ``prehlad2026.xsd``. If any of this fails, nothing is attached and the error says why.
 
@@ -113,7 +113,7 @@ On an overview entered by hand there are no payslips to recompute the earlier mo
 Corrections
 =============
 
-The overview accepts two kinds of filing: *riadny* and *opravný*. Set **Correction Type** to *Corrective* to produce an *opravný prehľad*. The module refuses to generate a corrective overview unless a regular one for the same company, year and month is already marked submitted. A *dodatočný* or cancelling overview cannot be produced.
+The overview accepts two kinds of filing: *riadny* and *opravný*. Set **Druh prehľadu** to *Opravný* to produce an *opravný prehľad*. The module refuses to generate a corrective overview unless a regular one for the same company, year and month is already marked submitted. A *dodatočný* or cancelling overview cannot be produced.
 
 Limitations
 =============
@@ -142,7 +142,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_hr_payroll_monthly_tax_overview``
-- **Version:** 19.0.2.2.0
+- **Version:** 19.0.2.3.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_payroll_declaration_base``, ``l10n_sk_base``

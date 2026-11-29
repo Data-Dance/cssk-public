@@ -1,7 +1,7 @@
 ---
 title: SK vozidlá a PHL — paušály pre DPH a daň z príjmov
 summary: 50 % odpočet DPH pri osobných vozidlách používaných aj na súkromné účely (§ 85n) cez sadzby dane a 80 % paušál na PHL pre daň z príjmov cez rozúčtovanie prijatej faktúry — dva nezávislé režimy.
-verified: 19.0.1.2.0
+verified: 19.0.1.2.1
 ---
 
 ## Na čo slúži {#purpose}
@@ -116,7 +116,11 @@ dostane celú DPH; sadzba ju rozdelí:
 | 50 % — neodpočítaná | 548000 | žiadna: do priznania sa nedostane |
 
 Príklad: PHL za 100,00 € plus 23 % DPH. Faktúra je na 123,00 €; 11,50 € DPH
-sa odpočíta na 343120, 11,50 € ide na 548000.
+sa odpočíta na 343120, 11,50 € ide na 548000. Ak je DPH faktúry
+pri jednej sadzbe pre vozidlá nepárny počet centov, odpočíta sa polovica
+zaokrúhlená nahor: z 32,91 € sa odpočíta 16,46 € a 16,45 € ide na 548000.
+Polovica sa počíta z celej faktúry bez ohľadu na počet riadkov, a znova aj
+vtedy, keď DPH opravíte v súčtoch faktúry.
 
 Rozdelenie DPH priamo v sadzbe dane zaručuje správne priznanie: daňovú
 mriežku nesie len odpočítateľná polovica. Keby sa polovica plne odpočítanej

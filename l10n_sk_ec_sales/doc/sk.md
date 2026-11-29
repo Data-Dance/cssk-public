@@ -1,7 +1,7 @@
 ---
 title: SK Súhrnný výkaz
 summary: Slovenský súhrnný výkaz vypočítaný z daní pre dodania do EÚ v slovenskej účtovej osnove Odoo a exportovaný do XML finančnej správy podľa vzoru platného pre dané obdobie.
-verified: 19.0.1.5.1
+verified: 19.0.1.7.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -144,7 +144,12 @@ pred uplynutím lehoty nahrádza pôvodný, naďalej obsahuje celé obdobie.
 - **Opravy základu dane** sa vykážu za obdobie podľa dátumu zdaniteľného
   plnenia dobropisu alebo jeho *Deklarovaného obdobia DPH* — nastavte ho na
   obdobie, v ktorom bola oprava oznámená odberateľovi (ods. 7).
-- Hranica 50 000 eur pre štvrťročné podávanie sa nekontroluje.
+- Hranica 50 000 eur pre štvrťročné podávanie sa kontroluje len z
+  účtovníctva a len upozornením: pri exporte štvrťročného výkazu sa štvrťrok
+  (tento alebo jeden zo štyroch predchádzajúcich), v ktorom tovar (kódy 0
+  a 1) hranicu presiahol, uvedie v pruhu upozornení. Dodávky pred prvým
+  obdobím vedeným v Odoo alebo zaúčtované inde sa nezapočítajú, preto sa
+  export neodmietne.
 - Dodanie služby príjemcovi, ktorý o IČ DPH požiadal, ale ešte ho nemá
   pridelené (posledná veta ods. 6), sa nerieši; riadok bez IČ DPH export
   zablokuje.

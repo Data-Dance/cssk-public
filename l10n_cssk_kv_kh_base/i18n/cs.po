@@ -20,6 +20,11 @@ msgid "(bez čísla)"
 msgstr "(bez čísla)"
 
 #. module: l10n_cssk_kv_kh_base
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_kv_kh_base.cssk_control_statement_view_form
+msgid "<span>–</span>"
+msgstr "<span>–</span>"
+
+#. module: l10n_cssk_kv_kh_base
 #: model:ir.model,name:l10n_cssk_kv_kh_base.model_account_chart_template
 msgid "Account Chart Template"
 msgstr "Šablona účtové osnovy"
@@ -315,6 +320,11 @@ msgid "Date To"
 msgstr "Datum do"
 
 #. module: l10n_cssk_kv_kh_base
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_kv_kh_base.cssk_control_statement_view_form
+msgid "Dates"
+msgstr "Data"
+
+#. module: l10n_cssk_kv_kh_base
 #: model:ir.model.fields,field_description:l10n_cssk_kv_kh_base.field_cssk_control_statement_section_mixin__deducted_amount
 msgid "Deducted Amount"
 msgstr "Odpočtená částka"
@@ -432,6 +442,11 @@ msgstr "Podané XML"
 #: model:ir.model.fields,field_description:l10n_cssk_kv_kh_base.field_cssk_control_statement__filed_history_ids
 msgid "Filed history"
 msgstr "Historie podání"
+
+#. module: l10n_cssk_kv_kh_base
+#: model:ir.model.fields,field_description:l10n_cssk_kv_kh_base.field_cssk_control_statement__statement_type_id
+msgid "Filing Type"
+msgstr "Druh podání"
 
 #. module: l10n_cssk_kv_kh_base
 #: model:ir.model.fields,field_description:l10n_cssk_kv_kh_base.field_cssk_control_statement__country_id
@@ -748,6 +763,11 @@ msgid "Per row (above threshold)"
 msgstr "Po řádcích (nad limitem)"
 
 #. module: l10n_cssk_kv_kh_base
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_kv_kh_base.cssk_control_statement_view_form
+msgid "Period"
+msgstr "Období"
+
+#. module: l10n_cssk_kv_kh_base
 #: model:ir.model.fields,field_description:l10n_cssk_kv_kh_base.field_cssk_control_statement__period_type
 msgid "Period Type"
 msgstr "Typ období"
@@ -945,11 +965,6 @@ msgid "Statement"
 msgstr "Výkaz"
 
 #. module: l10n_cssk_kv_kh_base
-#: model:ir.model.fields,field_description:l10n_cssk_kv_kh_base.field_cssk_control_statement__statement_type_id
-msgid "Statement Type"
-msgstr "Typ výkazu"
-
-#. module: l10n_cssk_kv_kh_base
 #: model:ir.model.fields,help:l10n_cssk_kv_kh_base.field_cssk_control_statement__activity_state
 msgid ""
 "Status based on activities\n"
@@ -1064,12 +1079,6 @@ msgstr "Země, jejíž daňové výkazy se pro tuto společnost použijí"
 #: model:ir.model.fields,help:l10n_cssk_kv_kh_base.field_cssk_control_statement__submitted_attachment_id
 msgid "The exact XML that was submitted; preserved across reset-to-draft."
 msgstr "Přesné XML, které bylo podáno; zachováno i po vrácení do konceptu."
-
-#. module: l10n_cssk_kv_kh_base
-#. odoo-python
-#: code:addons/l10n_cssk_kv_kh_base/models/cssk_control_statement.py:0
-msgid "The form version %(version)s cannot be filed for a %(period)s period."
-msgstr "Verzi tiskopisu %(version)s nelze podat za %(period)s období."
 
 #. module: l10n_cssk_kv_kh_base
 #: model:ir.model.fields,help:l10n_cssk_kv_kh_base.field_account_bank_statement_line__cssk_control_original_ref

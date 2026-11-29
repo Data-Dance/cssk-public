@@ -86,11 +86,6 @@ msgid "Correction Reference"
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_annual_tax_report
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_annual_tax_report.field_l10n_sk_hlasenie__correction_type
-msgid "Correction Type"
-msgstr ""
-
-#. module: l10n_sk_hr_payroll_annual_tax_report
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_annual_tax_report.field_l10n_sk_hlasenie__country_id
 msgid "Country"
 msgstr ""
@@ -141,6 +136,11 @@ msgstr ""
 msgid ""
 "Employee '%(name)s' needs a 9-10 digit Slovak birth number for the annual "
 "tax annex."
+msgstr ""
+
+#. module: l10n_sk_hr_payroll_annual_tax_report
+#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_annual_tax_report.field_l10n_sk_hlasenie__correction_type
+msgid "Druh hlásenia"
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_annual_tax_report

@@ -87,11 +87,6 @@ msgid "Correction Reference"
 msgstr "Referencia opravy"
 
 #. module: l10n_sk_hr_payroll_monthly_tax_overview
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_monthly_tax_overview.field_l10n_sk_prehlad__correction_type
-msgid "Correction Type"
-msgstr "Typ opravy"
-
-#. module: l10n_sk_hr_payroll_monthly_tax_overview
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_monthly_tax_overview.field_l10n_sk_prehlad__country_id
 msgid "Country"
 msgstr "Krajina"
@@ -145,6 +140,11 @@ msgstr "Doručenie"
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_monthly_tax_overview.field_l10n_sk_prehlad__display_name
 msgid "Display Name"
 msgstr "Zobrazovaný názov"
+
+#. module: l10n_sk_hr_payroll_monthly_tax_overview
+#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_monthly_tax_overview.field_l10n_sk_prehlad__correction_type
+msgid "Druh prehľadu"
+msgstr "Druh prehľadu"
 
 #. module: l10n_sk_hr_payroll_monthly_tax_overview
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_monthly_tax_overview.field_l10n_sk_prehlad__line_ids

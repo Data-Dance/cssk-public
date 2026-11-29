@@ -440,6 +440,49 @@ class TestCzKh(AccountTestInvoicingCommon):
         line.cssk_control_partner_vat_override = "cz 463 429 58"
         self.assertEqual(line._cssk_partner_vat_stripped(), "46342958")
 
+    def test_b2_files_the_posted_vat_of_a_bill_with_a_discount_line(self):
+        """B.2 reports the tax the bill POSTED, discount lines or not.
+
+        The amount logic is shared with the Slovak KV DPH, where it was
+        found: a document mixing signs for one tax was re-derived line by
+        line, so a VAT pinned to the supplier's printed figure filed a
+        haléř off the ledger — and off ř. 40 of the DPH return, which reads
+        the tags of the same tax line.
+        """
+        vat40 = self.env["account.account.tag"]._get_tax_tags(
+            "VAT 40 Base", self.env.ref("base.cz").id)
+        tax21p = self.env["account.tax"].search([
+            ("type_tax_use", "=", "purchase"), ("amount", "=", 21.0),
+            ("company_id", "=", self.company.id),
+            ("invoice_repartition_line_ids.tag_ids", "in", vat40.ids),
+        ], limit=1)
+        self.assertTrue(tax21p, "domestic 21% purchase tax not found")
+        bill = self.env["account.move"].create({
+            "move_type": "in_invoice", "partner_id": self.partner.id,
+            "invoice_date": fields.Date.context_today(self.env.user),
+            "invoice_line_ids": [Command.create({
+                "name": "x", "quantity": 1, "price_unit": amount,
+                "tax_ids": [Command.set(tax21p.ids)]})
+                for amount in (12345.67, -1234.56, 890.12)],
+        })
+        tax_line = bill.line_ids.filtered("tax_line_id")
+        payable = bill.line_ids.filtered(
+            lambda l: l.account_id.account_type == "liability_payable")
+        printed = round(tax_line.balance + 0.02, 2)
+        bill.write({"line_ids": [
+            Command.update(tax_line.id, {
+                "amount_currency": printed, "balance": printed}),
+            Command.update(payable.id, {
+                "amount_currency": payable.amount_currency - 0.02,
+                "balance": payable.balance - 0.02})]})
+        bill.action_post()
+        self.assertAlmostEqual(tax_line.balance, printed, 2, msg="fixture")
+        st = self._statement()
+        self.assertEqual(len(st.cz_b2_ids), 1)
+        self.assertAlmostEqual(st.cz_b2_ids.base_std, 12001.23, places=2)
+        self.assertEqual(round(st.cz_b2_ids.tax_std, 2), printed)
+        self.assertTrue(st.cz_b2_ids.source_reconciles)
+
     def test_credit_note_above_threshold_is_b2_detail(self):
         """A −50 000 CZK vendor credit note must be a B2 DETAIL row: the
         10 000 CZK per-document split compares the MAGNITUDE of the signed

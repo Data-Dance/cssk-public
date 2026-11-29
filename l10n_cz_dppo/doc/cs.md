@@ -1,7 +1,7 @@
 ---
 title: CZ přiznání k dani z příjmů PO (DPPDP9)
 summary: České přiznání k dani z příjmů právnických osob — ř. 10 z účetnictví, úpravy účetní, výpočet daně ve II. oddílu a soubor pro EPO ověřený proti schématu Finanční správy, včetně rozvahy a výkazu zisku a ztráty podaných uvnitř přiznání.
-verified: 19.0.1.8.0
+verified: 19.0.1.11.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -67,7 +67,7 @@ protože z nich se vyplňuje záhlaví souboru:
 
 Při vytváření přiznání je jedinou **Verzí** *DPPDP9*, platná od 1. 1. 2021
 bez konce platnosti: finanční správa přijímá každé období v aktuální
-struktuře, která přijímá období od roku 2021. **Typ výkazu** je *Řádné*, *Opravné*,
+struktuře, která přijímá období od roku 2021. **Typ daňového přiznání** je *Řádné*, *Opravné*,
 *Dodatečné* nebo *Dodatečné-opravné*.
 
 **Záhlaví** (blok *Druh přiznání*, upravitelný až do exportu):
@@ -77,6 +77,8 @@ struktuře, která přijímá období od roku 2021. **Typ výkazu** je *Řádné
 | Typ daňového přiznání | Proč se přiznání podává: *A – za zdaňovací období* (výchozí) nebo jeden ze zvláštních případů — vstup do likvidace, před fúzí, před změnou zdaňovacího období a další. |
 | Zdaňovací období (§ 21a) | Vyplní se podle dat: kalendářní rok je a), jiných dvanáct měsíců b), delší období d). Písmeno c) pro období od rozhodného dne fúze nastavte sami; kratší období ponechá, co nastavíte. |
 | Typ poplatníka | Výchozí *1 – ostatní*; změňte u daňového nerezidenta, veřejně prospěšného poplatníka, investičního fondu apod. |
+| Kategorie účetní jednotky | Mikro, malá, střední nebo velká (§ 1b zákona o účetnictví). Navrhuje se z posledního přiznání společnosti. Daňový portál hodnotí přiznání bez ní jako závažnou chybu a export na to upozorní. |
+| Zákonná povinnost ověření účetní závěrky auditorem | Ano nebo ne; navrhuje se z posledního přiznání. |
 | Důvody zjištěny dne | Zobrazí se a je povinné u přiznání *Dodatečné* nebo *Dodatečné-opravné*: den, kdy byly zjištěny důvody pro jeho podání. |
 
 **Řádky:**
@@ -227,8 +229,52 @@ zadaný mezisoučet rozdíl odpisů už obsahuje; chcete-li mezisoučet nechat
 počítat, zrušte na ř. 70 / ř. 170 *Override*, zbývající položky zadejte na
 řádek *ostatní položky* a přiznání přepočítejte.
 
+## Daňové odpisy podle skupin: Příloha č. 1, tabulka B {#table-b}
+
+Přiznání obsahuje za řádky II. oddílu řádky **tabulky B** Přílohy č. 1
+II. oddílu (*Odpisy hmotného a nehmotného majetku*). Čísla řádků odpovídají
+tiskopisu 25 5404 MFin 5404 (vzor č. 35 a č. 36): řádek 2 je neobsazen,
+odpisové skupiny 2 až 6 jsou tedy na řádcích 3 až 7.
+
+| Řádek | Obsah | Odkud |
+|---|---|---|
+| ř. 1 | Odpisová skupina 1 | z evidence majetku |
+| ř. 3 až ř. 7 | Odpisové skupiny 2 až 6 | z evidence majetku |
+| ř. 8 | § 30 odst. 4 ve znění účinném do 31. 12. 2007 | zadává se |
+| ř. 9 | § 30 odst. 4 až 6 a § 30b (časové odpisy, fotovoltaika) | zadává se |
+| ř. 10 | Nehmotný majetek podle § 32a ve znění účinném do 31. 12. 2020 | zadává se |
+| ř. 11 | Daňové odpisy celkem | vypočteno: řádky 1 až 10 |
+| ř. 12 | Účetní odpisy uplatněné podle § 24 odst. 2 písm. v) | zadává se |
+
+Řádky 1 a 3 až 7 jsou daňové odpisy, které v daném roce vycházejí z plánů
+v evidenci, podle *odpisové skupiny* nastavené na majetku
+([module:account_asset_tax](module:account_asset_tax#groups)), bez ohledu na
+způsob odpisování (rovnoměrné, zrychlené nebo mimořádné odpisy podle § 30a).
+Každý řádek je v celých korunách a ř. 11 sčítá řádky tak, jak se podávají.
+Tabulka se podává jako `VetaF`, má-li některý řádek hodnotu; prázdná se
+vynechá.
+
+Je-li v evidenci více daňových odpisů než na ř. 11, má některý majetek
+daňový plán, ale nemá českou odpisovou skupinu 1 až 6. Přiznání pak zobrazí
+upozornění s částkou: ř. 50 / ř. 150 tyto odpisy započítávají a tabulka je
+nemá na žádném řádku. Doplňte majetku skupinu a přiznání přepočítejte, nebo
+částku zadejte na ř. 8, 9 nebo 10, patří-li tam; upozornění zmizí, jakmile
+ř. 11 evidenci pokryje.
+
+Databáze aktualizovaná ze starší verze dostane řádky doplněné do své verze
+DPPDP9; stávající přiznání je zobrazí po dalším výpočtu.
+
 ## Omezení {#limitations}
 
+- **Zkontrolováno daňovým portálem, nepodáno.** Jednoduché přiznání
+  a přiznání s výkazy, s žádostí o předání do sbírky listin a s tabulkou B
+  byla 26. listopadu 2026 načtena do formuláře daňového portálu a přečten
+  jeho *Protokol chyb*. Po opravách verzí 19.0.1.10.0 a 19.0.1.10.1 nehlásí
+  ve výpočtu daně, ve výkazech ani v žádosti žádnou chybu. Dál požaduje hlavní činnost, nemá-li kontakt společnosti
+  kód CZ-NACE (závažná chyba; export na to upozorní), a upozorňuje na
+  chybějící územní pracoviště, nepřiloženou účetní závěrku a na ř. 1 a ř. 2
+  Přílohy č. 1, tabulky K (roční úhrn čistého obratu a průměrný přepočtený
+  počet zaměstnanců), které modul nevyplňuje.
 - **Žádost o předání do sbírky listin odtud portál EPO nekontroluje.**
   Soubor odpovídá schématu; vlastní kontroly portálu proběhnou až při
   načtení. Žádost je určena společnostem účtujícím podle vyhlášky
@@ -240,6 +286,12 @@ počítat, zrušte na ř. 70 / ř. 170 *Override*, zbývající položky zadejte
   Daňový odpisový plán se vede po kalendářních letech, proto u hospodářského
   roku a u každého období přecházejícího přes konec roku zůstávají oba řádky
   nulové, přiznání to uvede v historii a rozdíl zadáte ručně.
+- **Tabulka B: řádky 8, 9, 10 a 12 zadáváte sami.** Evidence odpisuje jen
+  podle skupin, proto se časové odpisy (§ 30 odst. 4 až 6), fotovoltaika
+  podle § 30b, nehmotný majetek podle dřívějšího § 32a a účetní odpisy
+  ř. 12 zadávají ručně. Skupina majetku se čte tak, jak je nastavena dnes.
+  Stejně jako ř. 50 a ř. 150 se řádky počítají jen za období shodné
+  s kalendářním rokem. Tabulky A a C až K přílohy se nepodávají.
 - **Počítá se jen majetek s daňovým plánem.** Účetní odpisy majetku bez
   daňového plánu (například odpisovaného jen účetně) v ř. 50 nejsou;
   přidejte je na řádek *ostatní položky*, nebo ř. 50 přepište.

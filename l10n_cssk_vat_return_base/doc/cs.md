@@ -1,7 +1,7 @@
 ---
 title: Přiznání k DPH CZ/SK — společný základ
 summary: Obrazovky a postup, na kterých stojí české i slovenské přiznání k DPH — výpočet řádků z daňových štítků, kontrola proti účetním záznamům, export úředního XML a uchování podané verze.
-verified: 19.0.1.14.0
+verified: 19.0.1.14.1
 ---
 
 ## K čemu slouží {#purpose}
@@ -44,7 +44,7 @@ vše, co mají obě země společné:
 | Typ období | *Měsíčně* nebo *Čtvrtletně*. Nové přiznání začíná typem předchozího přiznání společnosti. |
 | Období | Měsíc nebo čtvrtletí, vybírá se v jednom poli: klikněte na ně, šipkami přejděte na jiný rok a zvolte měsíc nebo čtvrtletí. Nové přiznání se otevře na posledním uzavřeném období. *Data* pod ním ukazují první a poslední den, které z toho plynou. |
 | Verze | Verze formuláře. Vybere se sama podle období; nabízejí se jen verze země společnosti platné v daném období, viz [Verze formuláře](#versions). |
-| Typ výkazu | Řádné, opravné nebo dodatečné — možnosti určuje verze, výchozí je řádné. |
+| Druh podání | Řádné, opravné nebo dodatečné — možnosti určuje verze, výchozí je řádné. Modul země ho ukazuje pod názvem z tiskopisu: *Typ daňového přiznání* na českém přiznání, *Druh priznania* na slovenském. |
 
 Po exportu nebo podání už období změnit nelze; přiznání nejprve vraťte do
 konceptu. *Reference podání*, potvrzení z portálu, se zobrazí až po exportu
@@ -175,7 +175,7 @@ Na podaném přiznání tlačítko **Dodatečné / opravné** založí nový kon
 propojený s původním (*Opravuje*) a přenese do něj ruční přepisy. Na novém
 přiznání:
 
-1. zvolte správný **Typ výkazu** — kopie začíná typem původního přiznání;
+1. zvolte správný typ přiznání (*Typ daňového přiznání*) — kopie začíná typem původního přiznání;
 2. u dodatečného přiznání vyplňte **Den zjištění rozdílu** (výchozí je
    dnešní den). Pole se zobrazí jen u tohoto typu: opravné přiznání takové
    datum neuvádí;

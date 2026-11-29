@@ -13,6 +13,9 @@ class TestSkJcd(AccountTestInvoicingCommon):
     @AccountTestInvoicingCommon.setup_country("sk")
     def setUpClass(cls):
         super().setUpClass()
+        # The refusals are matched in English; with Slovak loaded they
+        # come out in Slovak.
+        cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
         cls.company = cls.company_data["company"]
         cls.customs = cls.env["res.partner"].create({"name": "Colný úrad Bratislava"})
 

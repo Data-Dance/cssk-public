@@ -8,6 +8,10 @@ from odoo.exceptions import UserError
 class Vpp(models.Model):
     _inherit = 'l10n.sk.vpp'
     _supported_correction_types = ('regular', 'corrective')
+    # The box as the form names it, untranslated: VPP-v2026.xsd, typVykazu:
+    # "Typ výkazu (R-Riadny, O-Opravný)".
+    correction_type = fields.Selection(string="Typ výkazu")
+    _correction_type_labels = {"regular": "Riadny", "corrective": "Opravný"}
 
     replaced_vpp_id = fields.Many2one('l10n.sk.vpp', string='Replaces filed VPP',
                                          ondelete='restrict', copy=False, check_company=True)

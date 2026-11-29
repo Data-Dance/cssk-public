@@ -51,6 +51,11 @@ class L10nSkHlasenie(models.Model):
     # rh (riadne) / oh (opravné) / dh (dodatočné) — so the Hlásenie accepts a
     # corrective AND a supplementary filing, but there is no storno.
     _supported_correction_types = ("regular", "corrective", "supplementary")
+    # The box as the form names it, untranslated: rh2023.xsd,
+    # druhHlaseniaType: rh / oh / dh, riadne / opravné / dodatočné hlásenie
+    # (neuter).
+    correction_type = fields.Selection(string="Druh hlásenia")
+    _correction_type_labels = {"regular": "Riadne", "corrective": "Opravné", "supplementary": "Dodatočné"}
     _country_code = "SK"
     _xml_name_fallback = "hlasenie"
 

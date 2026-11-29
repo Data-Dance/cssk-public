@@ -64,6 +64,40 @@ class TestSkEcSalesCompute(AccountTestInvoicingCommon):
             "statement_type_id": self.version.statement_type_ids[0].id,
         })
 
+    def _quarterly_with_goods_before(self, earlier_goods):
+        """A quarterly výkaz for Q3 2026, with *earlier_goods* eur of goods
+        booked in Q1 2026 — one of the four quarters before it."""
+        self.init_invoice(
+            "out_invoice", partner=self.partner_eu, invoice_date="2026-02-10",
+            amounts=[earlier_goods], taxes=self.tax_ic_goods, post=True)
+        self.init_invoice(
+            "out_invoice", partner=self.partner_eu, invoice_date="2026-08-10",
+            amounts=[1000.0], taxes=self.tax_ic_goods, post=True)
+        statement = self.env["cssk.ec.summary.statement"].create({
+            "company_id": self.company.id, "version_id": self.version.id,
+            "date_from": "2026-07-01", "date_to": "2026-09-30",
+            "period_type": "quarter",
+            "statement_type_id": self.version.statement_type_ids[0].id,
+        })
+        statement.action_compute_lines()
+        return statement
+
+    def test_a_quarterly_vykaz_over_50000_eur_of_goods_warns(self):
+        """§ 80 ods. 2: quarterly only while goods stay at or under 50 000 eur
+        in the quarter and the four before it. A warning on the form, not a
+        refusal: the books here may not hold the whole history."""
+        statement = self._quarterly_with_goods_before(60000.0)
+        statement.action_export_xml()
+        self.assertEqual(statement.state, "exported")
+        self.assertIn("50 000 eur", statement.cssk_export_warnings or "")
+        self.assertIn("documents kept in Odoo",
+                      statement.cssk_export_warnings or "")
+
+    def test_a_quarterly_vykaz_under_the_limit_is_quiet(self):
+        statement = self._quarterly_with_goods_before(40000.0)
+        statement.action_export_xml()
+        self.assertNotIn("50 000", statement.cssk_export_warnings or "")
+
     def test_a_company_charted_after_the_install_has_the_codes(self):
         # setUpClass charts this company after the module was installed, which
         # the install hook cannot reach; the codes must come with the chart.
@@ -148,6 +182,25 @@ class TestSkEcSalesCompute(AccountTestInvoicingCommon):
         ctx = st._cssk_render_context()
         self.assertEqual((ctx["sk_ulica"], ctx["sk_cislo"]), ("", "45"))
 
+    def test_the_optional_konatel_fields_are_always_written(self):
+        """svdph20.xsd lets konatelTel and konatelEmail be left out, and
+        Finančná správa's own form refuses a file without them ("Formát
+        vstupného XML súboru nezodpovedá vybranému typu dokumentu",
+        2026-11-28): its loader reads both without looking."""
+        self.init_invoice(
+            "out_invoice", partner=self.partner_eu,
+            invoice_date="2026-06-10", amounts=[1000.0],
+            taxes=self.tax_ic_goods, post=True,
+        )
+        st = self._make_statement()
+        st.action_compute_lines()
+        st.action_export_xml()
+        h = etree.fromstring(
+            base64.b64decode(st.xml_attachment_id.datas)).find("hlavicka")
+        self.assertIsNotNone(h.find("konatelTel"))
+        self.assertIsNotNone(h.find("konatelEmail"))
+        self.assertFalse(h.findtext("konatelTel"))
+
     def test_the_header_names_the_konatel_and_the_date(self):
         """konatel and datumVyhlasenia were always exported empty."""
         self.init_invoice(
@@ -167,7 +220,9 @@ class TestSkEcSalesCompute(AccountTestInvoicingCommon):
         h = etree.fromstring(
             base64.b64decode(st.xml_attachment_id.datas)).find("hlavicka")
         self.assertEqual(h.findtext("konatel"), "Ján Konateľ")
-        self.assertEqual(h.findtext("konatelTel"), "+421 900 000 000")
+        # Without the spaces: Finančná správa's forms count them into the
+        # field's length.
+        self.assertEqual(h.findtext("konatelTel"), "+421900000000")
         self.assertEqual(h.findtext("konatelEmail"), "konatel@example.com")
         self.assertEqual((h.findtext("datumVyhlasenia/den"),
                           h.findtext("datumVyhlasenia/mesiac"),
@@ -238,6 +293,35 @@ class TestSkEcSalesCompute(AccountTestInvoicingCommon):
         # goods are reported BEZ KÓDU — kód column is blank (poučenie SVDPHv20),
         # even though the internal grouping/kontrola code stays "0".
         self.assertEqual(first.findtext("kod") or "", "")
+
+    def test_every_kod_says_what_it_means(self):
+        """A bare digit means nothing to the accountant, and 2 is a service
+        here but trojstranný obchod in the CZ hlášení — so each valid kód
+        carries its meaning, and the row shows it."""
+        st = self._make_statement()
+        labels = st._cssk_ec_code_labels("SK")
+        self.assertEqual(set(labels), st._kontroly_valid_codes())
+        self.assertIn("služby", labels["2"])
+
+    def test_the_footprint_names_the_supply_and_the_row(self):
+        tax_service = self.tax_ic_goods.copy({
+            "name": "Intra-EU services", "cssk_ec_summary_code": "2"})
+        move = self.init_invoice(
+            "out_invoice", partner=self.partner_eu,
+            invoice_date="2026-06-10", amounts=[500.0],
+            taxes=tax_service, post=True,
+        )
+        st = self._make_statement()
+        st.action_compute_lines()
+        self.assertEqual(st.line_ids.transaction_code_label,
+                         "dodanie služby (§ 9 ods. 1)")
+
+        action = move.action_cssk_statutory_footprint()
+        wizard = self.env[action["res_model"]].browse(action["res_id"])
+        row = wizard.line_ids.filtered(lambda r: r.form == "EC Sales List")
+        self.assertEqual(row.code, "code 2")
+        self.assertEqual(
+            row.name, "dodanie služby (§ 9 ods. 1) — BE / BE0477472701")
 
     def test_a_2019_period_exports_the_2010_vzor(self):
         """The whole point of the split: a pre-2020 period files the old shape.

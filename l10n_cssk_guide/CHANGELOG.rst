@@ -5,6 +5,17 @@ Changelog
 All notable changes to **l10n_cssk_guide** are documented here.
 Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Changelog.
 
+[19.0.1.2.0] — 2026-11-27
+-------------------------
+
+Changed
+~~~~~~~
+
+- The guide is opened from *Guides* in the user menu (the avatar, top
+  right), for every internal user, instead of *Accounting → Configuration →
+  Guides*, which only accounting administrators saw and nobody looked in.
+  The upgrade removes the old menu and its action.
+
 [19.0.1.1.0] — 2026-11-04
 -------------------------
 

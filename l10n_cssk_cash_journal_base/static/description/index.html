@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CZ/SK Cash Journal (peňažný denník / peněžní deník)</title>
 <meta name="cssk-guide-topic" content="statements">
-<meta name="cssk-guide-order" content="11">
+<meta name="cssk-guide-order" content="12">
 <meta name="cssk-guide-country" content="both">
 <style>
 body{margin:0;background:#fff;color:#1f2328;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -259,6 +259,13 @@ start and end of the year from the general ledger. See
 <li><strong>The book is only as good as the mapping.</strong> Every unmapped account produces
   rows for review; check <em>Needs Review</em> before every printout.</li>
 <li><strong>Generation is manual.</strong> The book does not follow new payments by itself.</li>
+<li><strong>With Enterprise accounting, a payment without an outstanding account is
+  not in the book.</strong> There a registered payment posts an entry only where
+  its payment method has an outstanding account; a cash journal usually has
+  none, so a bill paid from the till by <em>Pay</em> moves no money in the books
+  until its cash transaction is recorded and matched. Set an outstanding
+  account on the journal's payment methods, or record the transaction. On
+  Community every payment posts an entry.</li>
 <li><strong>Editing a generated row does not last.</strong> Regeneration replaces it. Marking
   it <em>Manual</em> keeps your row, but regeneration still writes a fresh row for the
   same payment beside it — so correct the account or the document line instead.</li>

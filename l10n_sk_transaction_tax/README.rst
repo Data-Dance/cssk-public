@@ -19,7 +19,7 @@ Prepare a corporate self-assessment notice from posted journal items and retaine
 Common case
 =============
 
-1. Select the month and a posted foreign-account bank credit, its actual date and the evidence for self-assessment grounds c. Review the computed deadline.
+1. Select the month (picked as a month; a new notice opens on the last closed one) and a posted foreign-account bank credit, its actual date and the evidence for self-assessment grounds c. Review the computed deadline.
 
 2. Review sources, then Post tax to create the native 538/345 liability once.
 
@@ -75,7 +75,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_transaction_tax``
-- **Version:** 19.0.1.0.0
+- **Version:** 19.0.1.1.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_sk_base``, ``l10n_cssk_submission_base``, ``base_iban``

@@ -119,11 +119,6 @@ msgid "Correction Reference"
 msgstr "Referencia opravy"
 
 #. module: l10n_sk_hr_payroll_eldp
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_eldp.field_l10n_sk_eldp__correction_type
-msgid "Correction Type"
-msgstr "Typ opravy"
-
-#. module: l10n_sk_hr_payroll_eldp
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_eldp.field_l10n_sk_eldp__country_id
 msgid "Country"
 msgstr "Krajina"
@@ -245,6 +240,11 @@ msgstr "Podané XML"
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_eldp.field_l10n_sk_eldp__filed_history_ids
 msgid "Filed history"
 msgstr "História podaní"
+
+#. module: l10n_sk_hr_payroll_eldp
+#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_eldp.field_l10n_sk_eldp__correction_type
+msgid "Filing Type"
+msgstr "Druh podania"
 
 #. module: l10n_sk_hr_payroll_eldp
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_eldp.field_l10n_sk_eldp__message_follower_ids

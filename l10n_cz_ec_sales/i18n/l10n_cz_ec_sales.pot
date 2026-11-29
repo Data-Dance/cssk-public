@@ -16,8 +16,19 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: l10n_cz_ec_sales
+#. odoo-python
+#: code:addons/l10n_cz_ec_sales/models/cssk_ec_summary_statement.py:0
+msgid "%(statement)s cannot be exported: a quarterly souhrnné hlášení is for services only (§ 102 odst. 6 ZDPH), and %(count)d row(s) report goods (k_pln_eu 0, 1 or 2): %(rows)s. A supply of goods is reported for each calendar month, from the month of that supply to the end of the year (§ 102 odst. 7) — file monthly statements."
+msgstr ""
+
+#. module: l10n_cz_ec_sales
 #: model:ir.model.fields,field_description:l10n_cz_ec_sales.field_cssk_ec_summary_statement__display_name
 msgid "Display Name"
+msgstr ""
+
+#. module: l10n_cz_ec_sales
+#: model_terms:ir.ui.view,arch_db:l10n_cz_ec_sales.cssk_ec_summary_statement_view_form_filing_type_cz
+msgid "Druh souhrnného hlášení"
 msgstr ""
 
 #. module: l10n_cz_ec_sales

@@ -8,6 +8,8 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Carry-over to 18.0: the posted D and O of 19.0.2.12.1.
+
 Carry-over to 18.0: the FO / FP correction of 19.0.2.6.0. DISCHARGED (18.0.2.4.0).
 
 Carry-over to 18.0: the posting check and the B.1 / B.2 rule of 19.0.2.9.0. DISCHARGED (18.0.2.7.0; debit notes not held there, as they still report in B.2).
@@ -15,6 +17,32 @@ Carry-over to 18.0: the posting check and the B.1 / B.2 rule of 19.0.2.9.0. DISC
 Carry-over to 18.0: internal credit notes left out of the statement (19.0.2.10.0). DISCHARGED (18.0.2.8.0).
 
 Carry-over to 18.0: the full IČ DPH column and the column totals of 19.0.2.11.0. DISCHARGED (18.0.2.9.0).
+
+[19.0.2.13.0] — 2026-11-29
+--------------------------
+
+Changed
+~~~~~~~
+
+- The kind of statement shows as *Druh kontrolného výkazu*, as tlačivo
+  KVDPHv23 prints it, instead of the shared *Filing Type*.
+
+[19.0.2.12.1] — 2026-11-25
+--------------------------
+
+Fixed
+~~~~~
+
+- **D and O of a row equal the posted tax lines of the document**, so the
+  statement adds up to the DP DPH of the same period. Three cases filed a
+  cent off (``l10n_cssk_kv_kh_base`` 19.0.2.4.3): a bill with discount or
+  deposit lines whose VAT was pinned to the supplier's printed figure (B.2,
+  B.3), a self-assessed acquisition rounded per line (B.1), and their
+  credit notes (C.2).
+- **O of a partial deduction is the tax line on the VAT account**, not D
+  times the share of the tax. On a VAT of 32.91 deducted at 50 % the ledger
+  holds 16.46 or 16.45 depending on the bill, and O now files that figure;
+  B.3.1 / B.3.2 and the § 78a ods. 6 limit of 3 000 € count it the same way.
 
 [19.0.2.12.0] — 2026-11-24
 --------------------------

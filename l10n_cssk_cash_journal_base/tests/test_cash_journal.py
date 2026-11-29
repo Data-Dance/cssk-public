@@ -19,6 +19,9 @@ class TestCashJournalCommon(AccountTestInvoicingCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # The reasons for review are matched in English; with Slovak
+        # loaded they come out in Slovak.
+        cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
         cls.company = cls.env.company
         cls.company.cssk_bookkeeping_regime = "de"
         cls.country = cls.company.country_id or cls.env.ref("base.sk")

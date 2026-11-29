@@ -1,7 +1,7 @@
 ---
 title: SK Vehicles and Fuel — VAT and Income-Tax Flat Rates
 summary: The 50 % VAT deduction on passenger vehicles used also privately (§ 85n) as purchase taxes, and the 80 % fuel flat rate for income tax as a split on the vendor bill — two independent Slovak regimes.
-verified: 19.0.1.2.0
+verified: 19.0.1.2.1
 ---
 
 ## What it is for {#purpose}
@@ -118,7 +118,11 @@ tax. The supplier's full VAT is still charged and paid; the tax splits it:
 | 50 % — not deducted | 548000 | none: it reaches no row of the return |
 
 Example: fuel for 100.00 plus 23 % VAT. The bill total is 123.00; 11.50 of
-VAT is deducted on 343120, 11.50 goes to 548000.
+VAT is deducted on 343120, 11.50 goes to 548000. Where the VAT of the
+bill under one vehicle tax is an odd number of cents, the deducted half is
+the one rounded up: of 32.91, 16.46 is deducted and 16.45 goes to 548000. The
+half is taken of the whole bill, however many lines it has, and again when
+you correct the VAT in the bill's totals.
 
 Splitting the VAT in the tax itself is what keeps the return right: only the
 deductible half carries the tax grid. Moving half of a fully deductible VAT

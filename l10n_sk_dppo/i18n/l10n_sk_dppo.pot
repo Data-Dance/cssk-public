@@ -369,6 +369,11 @@ msgid "Display Name"
 msgstr ""
 
 #. module: l10n_sk_dppo
+#: model_terms:ir.ui.view,arch_db:l10n_sk_dppo.cssk_income_tax_return_view_form_filing_type_sk
+msgid "Druh daňového priznania"
+msgstr ""
+
+#. module: l10n_sk_dppo
 #: model:ir.model.fields,field_description:l10n_sk_dppo.field_l10n_sk_dppo_table_e_line__eur_rate
 msgid "EUR per source-currency unit"
 msgstr ""
@@ -1424,4 +1429,32 @@ msgstr ""
 msgid ""
 "Row 910 is %(actual).2f; rows 800 and 810 and the Table K declaration give "
 "%(expected).2f. Review the override."
+msgstr ""
+
+#. module: l10n_sk_dppo
+#: model:ir.model.fields,field_description:l10n_sk_dppo.field_cssk_income_tax_return__l10n_sk_no_par50
+msgid "Neuplatňujem postup podľa § 50 zákona"
+msgstr ""
+
+#. module: l10n_sk_dppo
+#: model:ir.model.fields,help:l10n_sk_dppo.field_cssk_income_tax_return__l10n_sk_no_par50
+msgid ""
+"VII. časť of the return. Ticked, the return says that no share of the paid "
+"tax is assigned (§ 50). Finančná správa's form refuses a return that has "
+"neither this tick nor rows 1 to 5 of the part; the rows are not filled here,"
+" so untick it only to complete them in the form."
+msgstr ""
+
+#. module: l10n_sk_dppo
+#: model:ir.model.fields,field_description:l10n_sk_dppo.field_cssk_income_tax_return__l10n_sk_attachment_count
+msgid "Počet príloh"
+msgstr ""
+
+#. module: l10n_sk_dppo
+#: model:ir.model.fields,help:l10n_sk_dppo.field_cssk_income_tax_return__l10n_sk_attachment_count
+msgid ""
+"The number of attachments that are part of the return. The form counts the "
+"annexes printed with it also when they are empty, and for a period ending in"
+" 2022 or later it objects to fewer than 5. Raise it by what you attach "
+"besides."
 msgstr ""

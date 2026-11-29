@@ -17,6 +17,12 @@ Unreleased
   Enterprise, which OEEL forbids from carrying it. What differs between modules
   is now whether they are published, not how they are licensed.
 
+[19.0.1.2.0] — 2026-11-29
+=========================
+
+- The PPPZ's kind of filing reads *Typ přehledu* with *Řádný* / *Opravný*,
+  as the insurers' form prints it, untranslated.
+
 [19.0.1.1.2] — 2026-11-05
 =========================
 

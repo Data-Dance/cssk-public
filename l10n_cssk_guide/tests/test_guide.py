@@ -175,7 +175,15 @@ class TestGuideScan(TransactionCase):
                 "start", "vat", "statements", "partners", "banking", "edi",
                 "assets", "pos", "payroll"}, name)
 
-    def test_menu(self):
-        menu = self.env.ref("l10n_cssk_guide.menu_cssk_guide")
-        self.assertEqual(menu.parent_id, self.env.ref("account.menu_finance_configuration"))
-        self.assertEqual(menu.action.url, "/cssk/guide")
+
+# After install: on an upgrade, the old menu's records are removed only once
+# the at_install tests have run.
+@tagged("post_install", "-at_install")
+class TestGuideUserMenu(TransactionCase):
+    def test_user_menu(self):
+        # in the user menu, for everyone, and no longer under Accounting's
+        # configuration
+        self.assertFalse(self.env.ref("l10n_cssk_guide.menu_cssk_guide", raise_if_not_found=False))
+        self.assertFalse(self.env.ref("l10n_cssk_guide.action_cssk_guide", raise_if_not_found=False))
+        paths = [path for path, *_rest in self.env["ir.asset"]._get_asset_paths("web.assets_backend", {})]
+        self.assertTrue(any(path.endswith("/l10n_cssk_guide/static/src/js/user_menu.js") for path in paths))

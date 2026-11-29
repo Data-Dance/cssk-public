@@ -1,7 +1,7 @@
 ---
 title: CZ Corporate Income Tax Return (DPPDP9)
 summary: The Czech corporate income tax return — row 10 from the books, the accountant's adjustments, the tax computation of Part II, and an EPO file checked against the Financial Administration's schema, with the balance sheet and profit and loss statement filed inside it.
-verified: 19.0.1.8.0
+verified: 19.0.1.11.0
 ---
 
 ## What it is for {#purpose}
@@ -72,7 +72,7 @@ because the header of the file is filled from it:
 
 When you create a return, the only **Version** is *DPPDP9*, valid from
 1 January 2021 with no end date: the Finanční správa files every period in
-the current structure, which accepts periods from 2021. The **Statement Type** is one of *Řádné*,
+the current structure, which accepts periods from 2021. The **Typ daňového přiznání** is one of *Řádné*,
 *Opravné*, *Dodatečné* or *Dodatečné-opravné*.
 
 **Header** (block *Druh přiznání*, editable until the return is exported):
@@ -82,6 +82,8 @@ the current structure, which accepts periods from 2021. The **Statement Type** i
 | Typ daňového přiznání | Why the return is filed: *A – za zdaňovací období* (the default) or one of the special cases — entering liquidation, before a merger, before a change of the tax period, and so on. |
 | Zdaňovací období (§ 21a) | Filled from the dates: a calendar year is a), another twelve-month period b), a longer one d). Set c) yourself for the period from a merger's decisive day; a shorter period keeps what you set. |
 | Typ poplatníka | *1 – ostatní* by default; change it for a non-resident, a public-benefit taxpayer, an investment fund and the like. |
+| Kategorie účetní jednotky | Micro, small, medium or large (§ 1b of the Accounting Act). Proposed from the company's last return. The tax portal treats a return without it as a serious error, and the export reminds you. |
+| Zákonná povinnost ověření účetní závěrky auditorem | Yes or no; proposed from the last return. |
 | Důvody zjištěny dne | Shown and required for a *Dodatečné* or *Dodatečné-opravné* return: the day the reasons for it were found. |
 
 **Rows:**
@@ -237,8 +239,53 @@ contains the depreciation difference; to have the subtotal computed, clear
 *Override* on ř. 70 / ř. 170, type the remaining items on the *ostatní
 položky* row and compute again.
 
+## Tax depreciation by group: Příloha č. 1, tabulka B {#table-b}
+
+The return carries the rows of **tabulka B** of Příloha č. 1 II. oddílu
+(*Odpisy hmotného a nehmotného majetku*) after the rows of the II. oddíl.
+The row numbers are those of the form 25 5404 MFin 5404 (vzor č. 35 and
+č. 36): row 2 is not used, so the depreciation groups 2 to 6 are rows
+3 to 7.
+
+| Row | What it is | Where it comes from |
+|---|---|---|
+| ř. 1 | Odpisová skupina 1 | from the asset register |
+| ř. 3 to ř. 7 | Odpisové skupiny 2 to 6 | from the asset register |
+| ř. 8 | § 30 odst. 4 in the wording to 31. 12. 2007 | entered |
+| ř. 9 | § 30 odst. 4 to 6 and § 30b (time-based depreciation, solar plants) | entered |
+| ř. 10 | Intangible assets under § 32a in the wording to 31. 12. 2020 | entered |
+| ř. 11 | Tax depreciation in total | computed: rows 1 to 10 |
+| ř. 12 | Accounting depreciation claimed under § 24 odst. 2 písm. v) | entered |
+
+Rows 1 and 3 to 7 are the tax depreciation the register's boards charge in
+the year, by the *odpisová skupina* set on each asset
+([module:account_asset_tax](module:account_asset_tax#groups)), whatever the
+method (rovnoměrné, zrychlené or the mimořádné odpisy of § 30a). Each row
+is in whole crowns and ř. 11 adds the rows as filed. The table is filed as
+`VetaF` when any row has a value; an empty table is left out.
+
+If the register holds more tax depreciation than ř. 11, an asset has a tax
+plan and no Czech group 1 to 6. The return then shows a warning with the
+amount: ř. 50 / ř. 150 count that depreciation and the table has it on no
+row. Give the asset its group and compute again, or type the amount on ř. 8,
+9 or 10 if that is where it belongs; the warning goes when ř. 11 covers the
+register.
+
+A database upgraded from an earlier version gets the rows added to its
+DPPDP9 version; existing returns show them after the next computation.
+
 ## Limitations {#limitations}
 
+- **Checked by the tax portal, not filed.** A simple return, and one with
+  the statements, the register request and tabulka B, were loaded into the
+  tax portal's form on 26 November 2026 and its *Protokol chyb* read. After
+  the fixes of 19.0.1.10.0 and 19.0.1.10.1 it reports no error in the tax
+  computation, the statements or the request. It still asks for the main activity where the company's
+  contact has no CZ-NACE code (a serious error; the export reminds you),
+  and warns about a missing územní pracoviště, an unattached účetní
+  závěrka, and ř. 1 and ř. 2 of Příloha č. 1, tabulka K (annual net
+  turnover and average number of employees), which this module does not
+  fill.
 - **The register request is not checked by EPO from here.** The file
   validates against the schema; the portal's own checks run when you load
   it. The request is for companies that keep accounts under Decree
@@ -250,6 +297,12 @@ položky* row and compute again.
   plan is kept by calendar year, so for a hospodářský rok or any period that
   crosses a year end both rows stay 0, the return says so in its history,
   and you type the difference.
+- **Tabulka B: rows 8, 9, 10 and 12 are yours.** The register depreciates
+  by group only, so time-based depreciation (§ 30 odst. 4 to 6), solar
+  plants under § 30b, intangibles under the old § 32a and the accounting
+  depreciation of ř. 12 are entered. An asset's group is read as it is set
+  today. Like ř. 50 and ř. 150, the rows are computed for calendar-year
+  periods only. Tables A and C to K of the příloha are not filed.
 - **Only assets with a tax plan count.** Accounting depreciation of an asset
   that has no tax plan (for example one depreciated in the books only) is
   not in ř. 50; add it to the *ostatní položky* row or override ř. 50.

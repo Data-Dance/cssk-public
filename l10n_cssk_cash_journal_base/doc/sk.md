@@ -210,6 +210,13 @@ z hlavnej knihy. Pozri
 - **Denník je len taký dobrý ako priradenie účtov.** Každý nepriradený účet
   vytvára riadky na kontrolu; pred každou tlačou skontrolujte *Na kontrolu*.
 - **Generuje sa ručne.** Denník sám nové úhrady nesleduje.
+- **S účtovníctvom Enterprise úhrada bez účtu nevyrovnaných platieb
+  v denníku nie je.** Zaregistrovaná úhrada tam vytvorí účtovný zápis len
+  vtedy, keď má jej spôsob platby účet nevyrovnaných platieb; pokladničný
+  denník ho zvyčajne nemá, takže faktúra uhradená z pokladne tlačidlom
+  *Zaplatiť* v účtovníctve nepohne peniazmi, kým nezapíšete a nespárujete
+  pokladničnú transakciu. Nastavte účet na spôsoboch platby denníka alebo
+  transakciu zapíšte. V Community vytvorí zápis každá úhrada.
 - **Úprava vygenerovaného riadku nevydrží.** Generovanie ho nahradí. Ak ho
   označíte *Ručne*, váš riadok zostane, ale generovanie vedľa neho aj tak
   vytvorí nový riadok pre tú istú úhradu — opravte preto radšej účet alebo

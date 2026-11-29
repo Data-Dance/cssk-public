@@ -1,7 +1,7 @@
 ---
 title: CZ Health Insurance Filings (PPPZ, HOZ)
 summary: The two employer filings to Czech health insurers — the monthly přehled o platbě pojistného (PPPZ) summed from the payslips, and the hromadné oznámení zaměstnavatele (HOZ) of employees joining and leaving — as XML per insurer.
-verified: 19.0.1.1.3
+verified: 19.0.1.2.0
 ---
 
 ## What it is for {#purpose}
@@ -73,7 +73,7 @@ company's default insurer.
 *Payroll Declarations → CZ PPPZ (health)*, then *New*.
 
 1. Choose the **Health insurer**, the **Year** and the **Month**.
-2. Leave **Correction Type** on *Regular*, or choose *Corrective* for a
+2. Leave **Typ přehledu** on *Řádný*, or choose *Opravný* for a
    corrective overview. A corrective overview can be generated only when a
    submitted overview to the same insurer, for the same company, year and
    month exists.

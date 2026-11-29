@@ -37,6 +37,17 @@ Carry-over to 20.0:
   Enterprise, which OEEL forbids from carrying it. What differs between modules
   is now whether they are published, not how they are licensed.
 
+[19.0.1.2.0] — 2026-11-29
+-------------------------
+
+Changed
+~~~~~~~
+
+- **The form version carries the official title**, *Vyúčtování daně z
+  příjmů ze závislé činnosti (DPZVD6)*; it read *Annual Tax Settlement
+  Statement (DPZVD6)*. Renamed by a post-migration on an installed database,
+  unless somebody edited the name.
+
 [19.0.1.1.2] — 2026-11-07
 -------------------------
 

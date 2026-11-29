@@ -1,7 +1,7 @@
 ---
 title: Oznámenie zrážkovej dane
 summary: Rezidentské dividendy a autorské príjmy, skutočné úhrady, OZN4311v26 a príloha A.
-verified: 19.0.1.1.0
+verified: 19.0.1.2.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -12,7 +12,8 @@ platbu ani daň. Používa spoločný export, uchovanie podania a potvrdeniek.
 
 ## Bežný prípad {#common-case}
 
-1. Vyberte firmu, mesiac, skutočné dátumy vyhotovenia a podania, vyhotoviteľa
+1. Vyberte firmu a mesiac (vyberá sa ako mesiac; nové oznámenie sa otvorí
+   na poslednom uzavretom), skutočné dátumy vyhotovenia a podania, vyhotoviteľa
    a účet 342. Potvrďte, že nechýbajú iné rezidentské zrážkové tituly: riadok 01
    musí obsahovať všetku rezidentskú zrážkovú daň za mesiac.
 2. Zadajte príjemcu dividendy, ukončené ziskové obdobie, skutočné rozhodnutie,

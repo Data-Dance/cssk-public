@@ -2,7 +2,7 @@ import json
 
 from odoo import _, api, fields, models
 from odoo.tools.translate import LazyTranslate
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import UserError
 
 _lt = LazyTranslate(__name__)
 
@@ -23,7 +23,10 @@ class CSSKControlStatement(models.Model):
     # the doručenka, which only the second can produce.
     _inherit = ["mail.thread", "mail.activity.mixin",
                 "cssk.statutory.submission.mixin",
-                "cssk.submittable.mixin"]
+                "cssk.submittable.mixin",
+                # Filed for a month or a quarter: the period is picked as
+                # one, and the version and the kind of filing follow from it.
+                "cssk.statutory.period.mixin"]
     _order = "date_from desc, id desc"
 
     name = fields.Char(compute="_compute_name")
@@ -55,8 +58,12 @@ class CSSKControlStatement(models.Model):
     period_type = fields.Selection(
         [("month", "Monthly"), ("quarter", "Quarterly")], required=True
     )
+    # "Filing Type", neutral: the kind of filing is named differently on each
+    # form (Druh priznania, Druh kontrolného výkazu, Typ daňového přiznání,
+    # ...), and the country modules show it under that name.
     statement_type_id = fields.Many2one(
         "cssk.control.statement.type",
+        string="Filing Type",
         # Country, not version: riadny / opravný / dodatočný is a property of
         # the form family and does not change when a vzor does. See the type
         # model's docstring for the evidence.
@@ -97,25 +104,6 @@ class CSSKControlStatement(models.Model):
              "(before it is reduced to a delta). It is the baseline the NEXT "
              "amendment diffs against, so chained amended statements stay correct.")
 
-    @api.constrains("period_type", "version_id")
-    def _check_period_type_allowed(self):
-        """The version's ``allow_monthly`` / ``allow_quarterly`` say which
-        periods its vzor can be filed for; a period it does not allow is
-        refused rather than exported."""
-        for rec in self:
-            version = rec.version_id
-            if not version or not rec.period_type:
-                continue
-            if ((rec.period_type == "month" and not version.allow_monthly)
-                    or (rec.period_type == "quarter"
-                        and not version.allow_quarterly)):
-                raise ValidationError(_(
-                    "The form version %(version)s cannot be filed for a "
-                    "%(period)s period.",
-                    version=version.display_name,
-                    period=dict(rec._fields["period_type"]._description_selection(
-                        rec.env))[rec.period_type].lower()))
-
     @api.depends("date_from", "date_to")
     def _compute_name(self):
         for st in self:
@@ -123,6 +111,35 @@ class CSSKControlStatement(models.Model):
                 st.date_from or "",
                 st.date_to or "",
             )
+
+    # ------------------------------------------------------------------
+    # Period (cssk.statutory.period.mixin)
+    # ------------------------------------------------------------------
+    def _cssk_period_statement_types(self):
+        """Riadny / opravný / dodatočný belong to the country here, not to
+        the version (see ``cssk.control.statement.type``)."""
+        self.ensure_one()
+        if not self.country_id:
+            return self.env["cssk.control.statement.type"]
+        return self.env["cssk.control.statement.type"].search(
+            [("country_id", "=", self.country_id.id)])
+
+    @api.model
+    def _cssk_default_period_type(self, company):
+        """The control statement is filed for the tax period of the VAT
+        return (SK § 78a ods. 1; CZ § 101e odst. 2 for a natural person), so
+        the company's last VAT return says which, where the VAT return is
+        installed and kept here: it follows a change of the VAT period, which
+        the previous control statement would not. Otherwise the previous
+        control statement does."""
+        if "cssk.vat.return" in self.env:
+            VatReturn = self.env["cssk.vat.return"]
+            last = VatReturn.search(
+                VatReturn._cssk_period_history_domain(company),
+                order="date_from desc, id desc", limit=1)
+            if last.period_type:
+                return last.period_type
+        return super()._cssk_default_period_type(company)
 
     # ------------------------------------------------------------------
     # Compute

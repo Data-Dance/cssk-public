@@ -1,7 +1,7 @@
 ---
 title: Tax Depreciation (CZ/SK)
 summary: A second, never-posted depreciation board per asset for Czech and Slovak tax depreciation, next to the accounting depreciation, with the year-end book-versus-tax comparison, deferred tax and a tax depreciation register.
-verified: 19.0.1.13.1
+verified: 19.0.1.14.0
 ---
 
 ## What it is for {#purpose}
@@ -320,6 +320,12 @@ From the wizard:
   Entries dated after the period are left out. It stays in draft unless
   *Post Deferred Tax Immediately* is ticked.
 - **Export XLSX** and **Print PDF** give the table as a spreadsheet or a PDF.
+
+The Czech corporate tax return in [module:l10n_cz_dppo](module:l10n_cz_dppo#table-b)
+fills rows 1 and 3 to 7 of Příloha č. 1 tabulka B from this module: the
+year's tax depreciation by the depreciation group set on each asset. An
+asset with a tax plan and no Czech group is on none of those rows, and the
+return says so.
 
 The Slovak corporate tax return in
 [module:l10n_sk_dppo](module:l10n_sk_dppo) fills its Table B from this

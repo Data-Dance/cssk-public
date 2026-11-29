@@ -1,7 +1,7 @@
 ---
 title: Přiznání k dani z příjmů PO (CZ/SK)
 summary: Obrazovka, na které se připravuje přiznání k dani z příjmů právnických osob — výsledek hospodaření z účetnictví, úpravy účetní, výpočet daně, XML ověřené proti schématu a zaúčtování splatné daně.
-verified: 19.0.1.6.1
+verified: 19.0.1.7.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -35,7 +35,7 @@ vybrat verzi tiskopisu.
 
 1. **Záhlaví.** Zvolte období (*Datum od*, *Datum do*), potom **Verzi** —
    vydání tiskopisu. Nabídnou se jen verze státu, ve kterém je společnost
-   daňově usazena, platné alespoň pro část období. Potom **Typ výkazu**:
+   daňově usazena, platné alespoň pro část období. Potom **Typ daňového přiznání**:
    řádné, opravné nebo dodatečné přiznání, jak je pojmenovává národní modul.
    Uložte. Pokud období nepokrývá žádná nainstalovaná verze — správce daně
    tiskopis ještě nezveřejnil, nebo jej zveřejnil, ale nainstalované moduly
@@ -84,7 +84,7 @@ ho nahradí nový.
 
 U podaného přiznání vytvoří tlačítko **Dodatečné / opravné** nové přiznání v
 konceptu, propojené s původním (*Opravuje*), se zkopírovanými řádky a vašimi
-přepisy jako výchozím stavem. Změňte mu *Typ výkazu* na opravné nebo
+přepisy jako výchozím stavem. Změňte mu *Typ daňového přiznání* na opravné nebo
 dodatečné, opravte, co se změnilo, a znovu ho vypočtěte. Řádky, které obě
 přiznání porovnávají, vyplní národní modul, pokud je jeho tiskopis má.
 

@@ -1,7 +1,7 @@
 ---
 title: Daňové priznanie k dani z príjmov PO (CZ/SK)
 summary: Obrazovka, na ktorej sa pripravuje daňové priznanie k dani z príjmov právnických osôb (DPPO) — výsledok hospodárenia z účtovníctva, úpravy účtovníka, výpočet dane, XML overené proti schéme a zaúčtovanie splatnej dane.
-verified: 19.0.1.6.1
+verified: 19.0.1.7.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -35,7 +35,7 @@ vybrať verziu tlačiva.
 
 1. **Hlavička.** Zvoľte obdobie (*Dátum od*, *Dátum do*), potom **Verziu** —
    vzor tlačiva. Ponúknu sa len verzie krajiny, v ktorej je spoločnosť
-   daňovo usadená, platné aspoň pre časť obdobia. Potom **Typ výkazu**:
+   daňovo usadená, platné aspoň pre časť obdobia. Potom **Druh daňového priznania**:
    riadne, opravné alebo dodatočné priznanie, ako ich pomenúva národný modul.
    Uložte. Ak obdobie nepokrýva žiadna nainštalovaná verzia — správca dane
    vzor ešte nezverejnil, alebo ho zverejnil, ale nainštalované moduly ho
@@ -84,7 +84,7 @@ zachované: každý podaný súbor ostane pri priznaní, aj keď ho nahradí nov
 
 Pri podanom priznaní vytvorí tlačidlo **Dodatočné / opravné** nové priznanie
 v koncepte, prepojené s pôvodným (*Opravuje*), so skopírovanými riadkami a
-vašimi prepismi ako východiskom. Zmeňte mu *Typ výkazu* na opravné alebo
+vašimi prepismi ako východiskom. Zmeňte mu *Druh daňového priznania* na opravné alebo
 dodatočné, opravte, čo sa zmenilo, a znova ho vypočítajte. Riadky, ktoré
 porovnávajú obe priznania, vyplní národný modul, ak ich jeho tlačivo má (v
 slovenskom priznaní poslednú známu daň a riadky rozdielu).

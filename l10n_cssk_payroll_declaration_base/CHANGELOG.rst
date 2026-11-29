@@ -57,6 +57,28 @@ Carry-over to 18.0
   and explicitly reviewed legacy corrections. Adapt contract/engine adapters
   and rerun signed, optional-module, refund and legacy-review scenarios.
 
+[19.0.1.8.0] — 2026-11-29
+-------------------------
+
+Changed
+~~~~~~~
+
+- **A new declaration opens on the last closed month**, the one that is due
+  — December of the previous year in January — instead of the month still
+  running, in the user's time zone. The stored *Year* and *Month* fields are
+  unchanged.
+
+- **The kind of filing is labelled *Filing Type*** (*Druh podania* / *Druh
+  podání*), not *Correction Type* (*Typ opravy*): the regular filing corrects
+  nothing. Its generic values are translated — they were a plain list fed
+  to a selection method, which Odoo shows as it is, so *Regular* stood next
+  to Slovak labels. A form with wording of its own sets
+  ``_correction_type_labels`` and its field's ``string``.
+  The translated labels a database already holds would survive the upgrade
+  (reflection rewrites only the English one, and the catalogues load without
+  overwriting), so a post-migration drops the old *Typ opravy* where a field still
+  carries exactly that; the catalogues then fill the new ones in.
+
 [19.0.1.6.0] — 2026-11-11
 =========================
 

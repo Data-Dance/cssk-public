@@ -176,6 +176,8 @@ Limitations
 
 - **Generation is manual.** The book does not follow new payments by itself.
 
+- **With Enterprise accounting, a payment without an outstanding account is not in the book.** There a registered payment posts an entry only where its payment method has an outstanding account; a cash journal usually has none, so a bill paid from the till by *Pay* moves no money in the books until its cash transaction is recorded and matched. Set an outstanding account on the journal's payment methods, or record the transaction. On Community every payment posts an entry.
+
 - **Editing a generated row does not last.** Regeneration replaces it. Marking it *Manual* keeps your row, but regeneration still writes a fresh row for the same payment beside it — so correct the account or the document line instead.
 
 - **Rows added by hand get a number only at the next regeneration.**

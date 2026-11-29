@@ -1,7 +1,7 @@
 ---
 title: CZ EC Sales List (Souhrnné hlášení)
 summary: The Czech EC sales list — souhrnné hlášení, EPO form DPHSHV — computed from the intra-EU supply taxes of Odoo's Czech chart and exported as EPO XML.
-verified: 19.0.1.5.0
+verified: 19.0.1.7.0
 ---
 
 ## What it is for {#purpose}
@@ -143,5 +143,8 @@ Check the following before you rely on the export for a live filing:
   0–3 exist.
 - The call-off-stock register (*režim skladu*, § 102 odst. 2) is not
   supported.
-- Choosing monthly or quarterly filing, and switching to monthly after a
-  first supply of goods (odst. 7), is up to you; the module does not check it.
+- A quarterly hlášení with a goods row (codes 0, 1, 2) is refused at export:
+  quarterly filing is for a payer of services only (odst. 6). Whether a
+  monthly payer of services only may file quarterly — its VAT period — and
+  the switch to monthly from the month of a first supply of goods (odst. 7)
+  are up to you.

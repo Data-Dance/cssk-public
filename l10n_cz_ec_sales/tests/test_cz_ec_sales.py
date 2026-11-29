@@ -6,6 +6,7 @@ import base64
 from lxml import etree
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
+from odoo.exceptions import UserError
 from odoo.tests import tagged
 from odoo.tools import date_utils
 from odoo.tests.common import TransactionCase
@@ -175,6 +176,14 @@ class TestCzEcSales(AccountTestInvoicingCommon):
         self.assertEqual(vetar[0].get("c_vat"), "0477472701")
         self.assertEqual(vetar[0].get("pln_hodnota"), "1000")
 
+    def test_every_kod_plneni_says_what_it_means(self):
+        """The CZ digits are not the SK ones (2 is třístranný obchod here, a
+        service in SK), so the meaning is per country."""
+        labels = self._statement()._cssk_ec_code_labels("CZ")
+        self.assertEqual(set(labels), {"0", "1", "2", "3"})
+        self.assertIn("třístranný", labels["2"])
+        self.assertIn("služby", labels["3"])
+
     def test_filer_block_leaves_out_what_the_form_lacks(self):
         """The souhrnné hlášení's VetaP has no e-mail and no telephone; the
         XSD validation in the export rejects them if they appear."""
@@ -247,6 +256,40 @@ class TestCzEcSales(AccountTestInvoicingCommon):
                           amounts=[1000.0], taxes=self.tax_ic, post=True)
         st, root = self._export("B")
         self.assertEqual(root.find(".//VetaD").get("shvies_forma"), "R")
+
+    def _quarterly(self, code):
+        statement = self.env["cssk.ec.summary.statement"].create({
+            "company_id": self.company.id, "period_type": "quarter",
+            "date_from": "2026-07-01", "date_to": "2026-09-30",
+        })
+        self.env["cssk.ec.summary.statement.line"].create({
+            "statement_id": statement.id, "partner_country_code": "BE",
+            "partner_vat": "BE0477472701", "transaction_code": code,
+            "total_amount": 1000.0, "supplies_count": 1,
+        })
+        statement.state = "preview"
+        # The messages are matched in English, whatever the DB has loaded.
+        return statement.with_context(lang="en_US")
+
+    def test_a_quarterly_hlaseni_with_goods_is_refused(self):
+        """§ 102 odst. 6: only a payer whose supplies are all services files
+        quarterly; a goods row (k_pln_eu 0, 1, 2) refuses the export."""
+        for code in ("0", "1", "2"):
+            with self.assertRaisesRegex(UserError, "services only"):
+                self._quarterly(code).action_export_xml()
+
+    def test_a_quarterly_hlaseni_of_services_passes(self):
+        statement = self._quarterly("3")
+        # A storno row withdrawing a goods row filed before reports no goods.
+        self.env["cssk.ec.summary.statement.line"].create({
+            "statement_id": statement.id, "partner_country_code": "BE",
+            "partner_vat": "BE0477472701", "transaction_code": "0",
+            "total_amount": 0.0, "supplies_count": 0, "is_storno": True,
+        })
+        try:
+            statement._cssk_preflight_export()
+        except UserError as error:
+            self.assertNotIn("services only", str(error))
 
 
 @tagged("post_install", "-at_install")

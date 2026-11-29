@@ -96,11 +96,6 @@ msgid "Correction Reference"
 msgstr "Reference opravy"
 
 #. module: l10n_cz_hr_payroll_onz
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_onz.field_l10n_cz_onz__correction_type
-msgid "Correction Type"
-msgstr "Typ opravy"
-
-#. module: l10n_cz_hr_payroll_onz
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_onz.field_l10n_cz_onz__country_id
 msgid "Country"
 msgstr "Země"
@@ -212,6 +207,11 @@ msgstr "Podané XML"
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_onz.field_l10n_cz_onz__filed_history_ids
 msgid "Filed history"
 msgstr "Historie podání"
+
+#. module: l10n_cz_hr_payroll_onz
+#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_onz.field_l10n_cz_onz__correction_type
+msgid "Filing Type"
+msgstr "Druh podání"
 
 #. module: l10n_cz_hr_payroll_onz
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_onz.field_l10n_cz_onz__message_follower_ids

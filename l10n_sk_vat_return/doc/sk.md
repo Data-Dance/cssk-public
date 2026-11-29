@@ -1,7 +1,7 @@
 ---
 title: SK Daňové priznanie k DPH
 summary: Slovenské daňové priznanie k DPH vypočítané z daňových značiek slovenskej účtovej osnovy Odoo, vo vzore platnom pre dané obdobie, exportované ako XML finančnej správy a overené voči jej XSD.
-verified: 19.0.1.16.2
+verified: 19.0.1.17.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -134,7 +134,7 @@ Okrem [nastavenia spoločného základu](module:l10n_cssk_vat_return_base#setup)
 
 ## Slovenské priznanie {#usage}
 
-Typy výkazu sú *Riadny*, *Opravný* a *Dodatočný*. Riadky `r01` až `r29` (vo
+Druhy priznania (*Druh priznania*, ako ho tlačí tlačivo) sú *Riadne*, *Opravné* a *Dodatočné*. Riadky `r01` až `r29` (vo
 vzore 2025 aj s písmenovými variantmi) sa počítajú z daňových značiek
 slovenskej osnovy, ktoré sú pomenované podľa riadkov. Okrem toho:
 
@@ -163,7 +163,7 @@ je vyplnená *Oprávnená osoba*, export varuje: je to správne, ak daňový sub
 podáva sám za seba.
 
 **Dodatočné priznanie** prenesie *Deň zistenia rozdielu* (*datumZisteniaDdp*)
-do XML len vtedy, keď je typ *Dodatočný*.
+do XML len vtedy, keď je druh *Dodatočné*.
 
 ## Prvá strana tlačiva (Hlavička) {#header}
 

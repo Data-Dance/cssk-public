@@ -114,6 +114,22 @@ class ResCompany(models.Model):
         person_type = self.l10n_cssk_person_type_id
         return bool(person_type) and not person_type.is_legal_entity
 
+    def _l10n_cz_epo_nace(self):
+        """The company's main activity as EPO's číselník Činnosti (okec)
+        has it: a NUMBER of six digits, the CZ-NACE code filled up with
+        zeros on the right (62.10.1 is 621010, 01.11 is 11100).
+
+        The contact holds the code as CZ-NACE writes it, up to five digits.
+        Written like that the tax portal refuses the whole file ("číslo
+        hlavní (převažující) činnosti není v číselníku", chyba 126,
+        kritická): seen 2026-11-26 on a DPPDP9 with ``62101``.
+        """
+        self.ensure_one()
+        code = re.sub(r"\D", "", self.partner_id.nace_code or "")
+        if not code:
+            return None
+        return str(int(code[:6].ljust(6, "0")))
+
     @staticmethod
     def _l10n_cz_epo_clip(value, size):
         value = (value or "").strip()

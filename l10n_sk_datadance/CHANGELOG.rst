@@ -8,6 +8,19 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.4.6] — 2026-11-25
+-------------------------
+
+Fixed
+~~~~~
+
+- **The suite test no longer needs the Method A repository.** The switch
+  for ``l10n_sk_stock_account_method_a`` names a module delivered from
+  another repository; where that repository is not on the addons path the
+  test failed, although the switch is simply inert there. It is skipped
+  only when absent, as the Czech suite's test does, and a second test keeps
+  the allowance to modules that are not in this repository.
+
 [19.0.1.4.5] — 2026-11-24
 -------------------------
 

@@ -261,7 +261,7 @@ In the XML file a table row that nobody filled is left empty.
 Supplementary return
 ======================
 
-Created with **Amended / corrective** from a submitted return (see the framework guide). Set the *Statement Type* to *Dodatočné*. On compute, the rows of the last known tax are filled from the previous return and the difference rows as *this return minus the previous one*:
+Created with **Amended / corrective** from a submitted return (see the framework guide). Set the *Druh daňového priznania* to *Dodatočné*. On compute, the rows of the last known tax are filled from the previous return and the difference rows as *this return minus the previous one*:
 
 .. list-table::
    :header-rows: 1
@@ -311,6 +311,8 @@ The result is stored as a comparison on the return — the *Comparisons* button 
 
 Limitations
 =============
+
+- **Checked in Finančná správa's own form, not filed.** A 2025 return of a test company was loaded into the form of the public catalogue (DPPOv25) on 28 November 2026 and checked there. It carries tabuľka F, the tick *Neuplatňujem postup podľa § 50 zákona* (on by default; untick it to fill the VII. časť in the form) and *Počet príloh* (5 by default; raise it by what you attach). The form still asks for the legal form where the company has none on record, and for anything this module does not produce. Older editions were not loaded.
 
 - **The 2026 form's XML adapter is pending.** Its native calculation includes the 11 520 € minimum band; do not substitute the 2025 XML.
 
@@ -408,7 +410,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_dppo``
-- **Version:** 19.0.1.6.1
+- **Version:** 19.0.1.8.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_income_tax_base``, ``l10n_sk``, ``l10n_sk_base``

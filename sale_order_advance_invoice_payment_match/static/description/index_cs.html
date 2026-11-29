@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/sale_order_advance_invoice_payment_match/static/description/index.html">English</a> · <a href="/sale_order_advance_invoice_payment_match/static/description/index_sk.html">Slovenčina</a> · <b>Čeština</b></nav>
 <h1>Zálohové faktury — párování bankovních výpisů</h1>
 <p class="cssk-summary">Páruje přijaté bankovní platby s otevřenými zálohovými fakturami podle čísla zálohy nebo variabilního symbolu, zaeviduje platbu a podle nastavení vytvoří daňový doklad k přijaté platbě.</p>
-<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.1.0</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/sale_order_advance_invoice/static/description/index_cs.html"><code>sale_order_advance_invoice</code></a></td></tr><tr><th>Rozšiřují jej</th><td><code>sale_order_advance_invoice_payment_match_ee</code>, <code>sale_order_advance_invoice_payment_match_oca</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.2.0</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/sale_order_advance_invoice/static/description/index_cs.html"><code>sale_order_advance_invoice</code></a></td></tr><tr><th>Rozšiřují jej</th><td><code>sale_order_advance_invoice_payment_match_ee</code>, <code>sale_order_advance_invoice_payment_match_oca</code></td></tr></table>
 
 <h2 id="purpose">K čemu slouží</h2>
 <p>Zálohová faktura z modulu
@@ -77,7 +77,7 @@ způsob příchozí platby s účtem čekajících plateb.</p>
 zálohovými fakturami společnosti, které nejsou zrušené a mají ještě něco
 nezaplaceno. Zná-li bankovní pohyb už zákazníka (například podle čísla
 účtu), berou se v úvahu jen zálohy tohoto zákazníka.</p>
-<p>Pohyb se hledá ve třech úrovních od nejsilnější a rozhoduje první úroveň,
+<p>Pohyb se hledá v pěti úrovních od nejsilnější a rozhoduje první úroveň,
 která něco najde:</p>
 <table>
 <thead>
@@ -99,8 +99,18 @@ která něco najde:</p>
 <td>částka nepřevyšuje nezaplacenou část</td>
 </tr>
 <tr>
+<td>Číslo nabídky</td>
+<td>číslo nabídky, ze které byla záloha vystavena (<code>S00203</code>), v popisu nebo referenci. Má-li nabídka více otevřených záloh, počítá se jen ta, jejíž nezaplacená část se rovná částce pohybu</td>
+<td>částka se <strong>rovná</strong> nezaplacené části</td>
+</tr>
+<tr>
 <td>Číslice</td>
 <td>kterýkoli řetězec 3 až 10 číslic v popisu nebo referenci, porovnaný stejně</td>
+<td>částka se <strong>rovná</strong> nezaplacené části</td>
+</tr>
+<tr>
+<td>Zákazník a částka</td>
+<td>v textu nic; bankovní pohyb už zná zákazníka a právě jedna z jeho otevřených záloh má přesně tuto nezaplacenou část. Přeskočí se, dokud má zákazník jakoukoli otevřenou fakturu nebo jinou pohledávku (kromě zúčtovacího účtu záloh), protože platba může hradit tu, případně více z nich najednou</td>
 <td>částka se <strong>rovná</strong> nezaplacené části</td>
 </tr>
 </tbody>
@@ -114,7 +124,8 @@ jedinečné jen v rámci vystavitele, takže párování nikdy nehádá. V prvn�
 dvou úrovních se přijmou i částečné platby. Platba vyšší než nezaplacená část
 se automaticky nikdy neuplatní.</p>
 <p>Požádejte zákazníky, aby uváděli číslo zálohy nebo jeho číslice jako
-variabilní symbol: u <code>ADV00042</code> variabilní symbol <code>42</code> nebo <code>00042</code>.</p>
+variabilní symbol: u <code>ADV00042</code> variabilní symbol <code>42</code> nebo <code>00042</code>.
+Poslouží i číslo nabídky, ale jen při přesné částce.</p>
 <h2 id="applying">Co spárování udělá</h2>
 <ol>
 <li>V bankovním deníku vznikne platba zákazníka na částku a datum pohybu,
@@ -160,7 +171,7 @@ jejich základ, a oba respektují nastavení automatického párování:</p>
 <h2 id="limitations">Omezení</h2>
 <ul>
 <li>Jen přijaté platby v měně společnosti, které hradí zálohu v téže měně.</li>
-<li>Žádné rozhodování podle částky: dvě zálohy, které se hodí do téže úrovně,
+<li>Žádné rozhodování podle částky, kromě úrovně čísla nabídky: dvě zálohy, které se hodí do téže úrovně,
   zůstanou na vás, i kdyby správnou částku měla jen jedna z nich. V tom se
   liší od párování faktur v modulu
   <a href="/l10n_cssk_payment_symbols/static/description/index_cs.html#bank-matching"><code>l10n_cssk_payment_symbols</code></a>.</li>
@@ -168,7 +179,7 @@ jejich základ, a oba respektují nastavení automatického párování:</p>
 <li>Úroveň číslic může zmást číslo, které není symbolem, například datum nebo
   číslo účtu. Proto páruje jen při přesné částce.</li>
 </ul>
-<footer><p>Text ověřen vůči verzi modulu: 19.0.1.1.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text ověřen vůči verzi modulu: 19.0.1.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

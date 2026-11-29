@@ -14,13 +14,23 @@ from odoo.modules.module import get_module_path, load_script
 from odoo.tests import tagged
 
 
-def _register(book, tax):
-    """What ``res.company._cssk_asset_book_tax_difference`` returns."""
+def _register(book, tax, groups=None):
+    """What ``res.company._cssk_asset_book_tax_difference`` returns.
+
+    ``groups``: ``{group number: tax depreciation}``; the rest of ``tax``
+    is on assets with no group.
+    """
     diff = book - tax
+    groups = groups or {}
 
     def difference(self, date_from, date_to):
-        return {"book": book, "tax": tax, "difference": diff,
-                "addback": max(diff, 0.0), "deduction": max(-diff, 0.0)}
+        result = {"book": book, "tax": tax, "difference": diff,
+                  "addback": max(diff, 0.0), "deduction": max(-diff, 0.0),
+                  "tax_ungrouped": tax - sum(groups.values())}
+        result.update(
+            ("tax_group_%d" % number, amount)
+            for number, amount in groups.items())
+        return result
     return difference
 
 
@@ -51,10 +61,15 @@ class DepreciationCase(AccountTestInvoicingCommon):
         ret.line_ids.filtered(lambda l: l.code == code).write(
             {"is_overridden": True, "manual_value": value})
 
-    def _patched(self, book, tax):
+    def _patched(self, book, tax, groups=None):
         return patch.object(
             self.registry["res.company"], "_cssk_asset_book_tax_difference",
-            _register(book, tax), create=True)
+            _register(book, tax, groups), create=True)
+
+    def _veta_f(self, ret):
+        ret.action_export_xml()
+        root = etree.fromstring(base64.b64decode(ret.xml_attachment_id.datas))
+        return root.find(".//VetaF")
 
     def _veta_o(self, ret):
         ret.action_export_xml()
@@ -165,6 +180,105 @@ class TestCzDppoDepreciation(DepreciationCase):
         ret.action_compute_lines()
         values = self._values(ret)
         self.assertEqual((values["r50"], values["r150"]), (0.0, 0.0))
+
+
+@tagged("post_install", "-at_install")
+class TestCzDppoTableB(DepreciationCase):
+    """Příloha č. 1 II. oddílu, tabulka B: tax depreciation by group.
+
+    The row numbers are those of the tiskopis 25 5404 MFin 5404 (vzor č. 35
+    and č. 36): ř. 2 is not used, so groups 2 to 6 are ř. 3 to 7.
+    """
+
+    GROUPS = {1: 10000.0, 2: 20000.4, 3: 30000.0, 4: 40000.0, 5: 50000.6,
+              6: 60000.0}
+
+    def test_the_rows_of_the_form(self):
+        by_code = {d.code: d for d in self.version.line_def_ids}
+        self.assertNotIn("b02", by_code, "ř. 2 je neobsazeno")
+        self.assertEqual(
+            {code: by_code[code].account_formula
+             for code in ("b01", "b03", "b04", "b05", "b06", "b07")},
+            {"b01": "tax_group_1", "b03": "tax_group_2", "b04": "tax_group_3",
+             "b05": "tax_group_4", "b06": "tax_group_5",
+             "b07": "tax_group_6"})
+        for code in ("b08", "b09", "b10", "b12"):
+            self.assertEqual(by_code[code].kind, "manual", code)
+        self.assertEqual(by_code["b11"].kind, "aggregate")
+        self.assertNotIn("b12", by_code["b11"].aggregate_formula,
+                         "ř. 12 is accounting depreciation, part b)")
+
+    def test_groups_go_to_their_rows_in_whole_crowns(self):
+        with self._patched(book=0.0, tax=sum(self.GROUPS.values()),
+                           groups=self.GROUPS):
+            ret = self._return()
+            ret.action_compute_lines()
+            self._typed(ret, "b09", 6999.5)        # filed half up
+            self._typed(ret, "b12", 900.4)
+            ret.action_compute_lines()
+            values = self._values(ret)
+            self.assertEqual(
+                [values[c] for c in ("b01", "b03", "b04", "b05", "b06",
+                                     "b07")],
+                [10000.0, 20000.0, 30000.0, 40000.0, 50001.0, 60000.0])
+            self.assertEqual(values["b11"], 217001.0,
+                             "the sum of the rows as filed, typed ř. 9 in")
+            self.assertFalse(ret.l10n_cz_table_b_missing)
+            veta_f = self._veta_f(ret)
+        self.assertEqual(
+            dict(veta_f.attrib),
+            {"kc_dppb1": "10000", "kc_dppb2": "20000", "kc_dppb3": "30000",
+             "kc_dppb4": "40000", "kc_dppb5": "50001",
+             "kc_dpp_b_6odsk": "60000", "kc_dpp_b_ohm_30_6": "7000",
+             "kc_dppb6_b8": "217001", "kc_dpp_b10": "900"})
+
+    def test_an_empty_table_is_not_filed(self):
+        with self._patched(book=0.0, tax=0.0):
+            ret = self._return()
+            ret.action_compute_lines()
+            self.assertIsNone(self._veta_f(ret))
+
+    def test_depreciation_without_a_group_is_shown(self):
+        """In ř. 150 and on no row of the table: the form says so."""
+        with self._patched(book=0.0, tax=25000.0, groups={2: 20000.0}):
+            ret = self._return()
+            ret.action_compute_lines()
+            self.assertEqual(ret.l10n_cz_table_b_missing, 5000.0)
+            self.assertEqual(self._values(ret)["b11"], 20000.0)
+            self._typed(ret, "b10", 5000.0)
+            ret.action_compute_lines()
+            self.assertFalse(ret.l10n_cz_table_b_missing,
+                             "typed where it belongs, nothing is missing")
+
+    def test_a_period_across_a_year_end_computes_no_row(self):
+        with self._patched(book=0.0, tax=30000.0, groups={3: 30000.0}):
+            ret = self._return("2025-04-01", "2026-03-31")
+            ret.action_compute_lines()
+            self.assertEqual(self._values(ret)["b04"], 0.0)
+            self.assertFalse(ret.l10n_cz_table_b_missing)
+
+    def test_the_migration_adds_the_rows_once(self):
+        codes = ("b01", "b03", "b04", "b05", "b06", "b07", "b08", "b09",
+                 "b10", "b11", "b12")
+        shipped = {d.code: (d.kind, d.account_formula, d.aggregate_formula,
+                            d.name, d.sequence)
+                   for d in self.version.line_def_ids if d.code in codes}
+        self.assertEqual(len(shipped), 11)
+        self.version.line_def_ids.filtered(
+            lambda d: d.code in codes).unlink()
+        script = load_script(
+            get_module_path("l10n_cz_dppo")
+            + "/migrations/19.0.1.9.0/post-migrate.py", "cz_dppo_1_9_0")
+        for _run in range(2):
+            script.migrate(self.env.cr, "19.0.1.8.0")
+            self.version.invalidate_recordset()
+        migrated = {d.code: (d.kind, d.account_formula, d.aggregate_formula,
+                             d.name, d.sequence)
+                    for d in self.version.line_def_ids if d.code in codes}
+        self.assertEqual(migrated, shipped,
+                         "an upgrade ends with the rows a fresh install has")
+        self.assertEqual(len(self.version.line_def_ids.filtered(
+            lambda d: d.code in codes)), 11)
 
 
 @tagged("post_install", "-at_install")
@@ -281,7 +395,11 @@ class TestCzDppoDepreciationFromRegister(DepreciationCase):
             group = self.env["account.asset.tax.class"].create({
                 "code": "T-CZ2", "name": "CZ2", "country_code": "CZ",
                 "group_number": 2, "useful_life_years": 5,
-                "allow_linear": True})
+                "allow_linear": True,
+                # § 31 odst. 1, odpisová skupina 2. Without rates the
+                # board puts the whole price in its last year, and the
+                # year under test gets nothing.
+                "linear_rate_first": 11.0, "linear_rate_next": 22.25})
         asset = self.env["account.asset"].create({
             "name": "Lis", "profile_id": profile.id,
             "company_id": self.company.id,
@@ -300,3 +418,14 @@ class TestCzDppoDepreciationFromRegister(DepreciationCase):
         self.assertAlmostEqual(values["r50"], diff["addback"], 2)
         self.assertAlmostEqual(values["r150"], diff["deduction"], 2)
         self.assertEqual(values["r170"], values["r150"])
+        key = "tax_group_%d" % group.group_number
+        self.assertEqual(diff[key], diff["tax"], "all of it in one group")
+        self.assertFalse(diff["tax_ungrouped"])
+        row = {1: "b01", 2: "b03", 3: "b04", 4: "b05", 5: "b06",
+               6: "b07"}[group.group_number]
+        self.assertAlmostEqual(values[row], diff["tax"], 0)
+        self.assertEqual(values["b11"], values[row])
+        self.assertFalse(ret.l10n_cz_table_b_missing)
+        asset.tax_class_id = False
+        ret.action_compute_lines()
+        self.assertAlmostEqual(ret.l10n_cz_table_b_missing, diff["tax"], 0)

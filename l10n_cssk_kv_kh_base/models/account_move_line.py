@@ -480,6 +480,12 @@ class AccountMoveLine(models.Model):
         taxes = self._cssk_taxes_for_amounts()
         if not taxes:
             return 0.0
+        # What the document posted comes first: the split of a partial
+        # deduction is decided on the bill, to the cent, and re-deriving it
+        # from this line's base need not land on the same cent.
+        ratio = self._cssk_posted_deductible_ratio()
+        if ratio is not None:
+            return self._cssk_base_and_tax_amounts()[1] * ratio
         # The refund repartition can differ from the invoice one — which legs
         # land on a VAT account is exactly what is being read — so a credit
         # note is computed with its own.
@@ -561,7 +567,18 @@ class AccountMoveLine(models.Model):
         tax = sum(
             t["amount"] for t in res["taxes"] if t["id"] not in recovered.ids
         )
-        tax += sum(self.balance * t.amount / 100.0 for t in recovered)
+        # ...and, like any other tax, from the DOCUMENT where it posted one:
+        # the output leg is a tax line of its own, rounded the way the ledger
+        # rounded it. base x rate of the summed base is a third figure, equal
+        # to neither the ledger nor the VAT return - an acquisition of 8.50 +
+        # 3.24 at 23 % posts 1.96 + 0.75 = 2.71 per line where 23 % of 11.74
+        # is 2.70. Derived only where there is no such leg to read.
+        self_assessed = self._cssk_posted_tax_amount(
+            recovered, self_assessed=True)
+        if self_assessed is None:
+            self_assessed = sum(
+                self.balance * t.amount / 100.0 for t in recovered)
+        tax += self_assessed
         # A rate-bearing tax that POSTED NOTHING reports nothing.
         #
         # On an invoice Odoo raises itself the two can never differ, so this
@@ -645,7 +662,7 @@ class AccountMoveLine(models.Model):
             tax = tax - derived + posted
         return sign * self.balance, sign * tax
 
-    def _cssk_posted_tax_amount(self, taxes):
+    def _cssk_posted_tax_amount(self, taxes, self_assessed=False):
         """This line's share of the tax the DOCUMENT actually posted, or None.
 
         ``None`` means "cannot be read here, keep the derived figure", and it
@@ -654,58 +671,140 @@ class AccountMoveLine(models.Model):
         * no tax line for these taxes at all. A tags-only line (an imported
           ledger recording VAT it booked itself) has none by construction, and
           so does a document whose tax was never posted separately.
-        * a tax line that posts nothing. That case is already handled above,
-          deliberately and narrowly, and must not be second-guessed here.
+        * a tax line that posts nothing. That case is already handled by the
+          caller, deliberately and narrowly, and must not be second-guessed
+          here.
 
-        Where the same tax is spread over several base lines the posted amount
-        is apportioned by BASE SHARE, which is the allocation the document
-        itself used. The shares sum back to the posted total exactly, so a
-        row aggregating them reports what the document charged rather than a
-        re-derivation of it.
+        The shares of the base lines of one document always sum back to the
+        posted total exactly, so the rows of a statement add up to the ledger
+        — which is what the VAT return of the same period reads through the
+        tags. That holds per document and tax, and so per document and rate.
+
+        Where every base line has the same sign the posted amount is
+        apportioned by BASE SHARE, the allocation the document itself used.
+        Where the signs are MIXED — a discount line, a returned item, a
+        deposit given back — base share is unstable (the net can be small
+        beside its parts), so each line keeps the tax of its own base, rounded,
+        and the difference between their sum and the posted total goes to the
+        largest line. The difference is what the document's rounding, or a
+        VAT pinned to the supplier's printed figure, left over: cents.
+
+        It used to refuse a mixed-sign document outright and keep the derived
+        figures. Three bills with discount lines then filed 78.76, 136.48 and
+        3.87 against posted tax lines — and a VAT return — of 78.75, 136.49
+        and 3.86.
+
+        ``self_assessed`` reads a tax whose legs net to zero (reverse charge,
+        intra-EU acquisition): the figure is its OUTPUT leg, the tax lines
+        with a negative repartition factor, sign flipped. Without such a leg
+        there is nothing to read.
 
         ``taxes`` must already be FLATTENED and narrowed to the percent taxes
         that are to be read — the caller does that, because it needs the same
         set to subtract the derived figure it is replacing.
         """
         self.ensure_one()
-        flat = taxes
-        if not flat:
+        if not taxes:
             return None
+        # One tax at a time: each has its own tax lines and its own set of
+        # base lines, and pooling them would hand a line a share of a tax it
+        # does not carry. All of them or none — the caller swaps the derived
+        # figure of the whole set.
+        total = 0.0
+        for tax in taxes:
+            share = self._cssk_posted_share_of(tax, self_assessed)
+            if share is None:
+                return None
+            total += share
+        return total
+
+    def _cssk_posted_share_of(self, tax, self_assessed):
+        """:meth:`_cssk_posted_tax_amount` for ONE leaf tax."""
         tax_lines = self.move_id.line_ids.filtered(
-            lambda x: x.tax_line_id in flat)
+            lambda x: x.tax_line_id == tax)
+        if self_assessed:
+            tax_lines = tax_lines.filtered(
+                lambda x: x.tax_repartition_line_id.factor_percent < 0)
+        elif tax._cssk_statement_reads_deducted_tax():
+            tax_lines = tax_lines.filtered(
+                lambda x: x.tax_repartition_line_id.use_in_tax_closing
+                and x.tax_repartition_line_id.factor_percent > 0)
         if not tax_lines:
             return None
         currency = self.company_id.currency_id
         posted = sum(tax_lines.mapped("balance"))
+        if self_assessed:
+            posted = -posted
         if currency.is_zero(posted):
-            # Left to the zero-posted rule above, which knows the difference
-            # between "posted nothing" and "a charge and its reversal".
+            # Left to the zero-posted rule of the caller, which knows the
+            # difference between "posted nothing" and "a charge and its
+            # reversal".
             return None
-        # FLATTEN THE SIBLING'S OWN TAXES BEFORE TESTING MEMBERSHIP. `flat` is
-        # flattened and a base line may carry the GROUP, so a raw intersection
-        # misses a genuine sibling — which shrinks the denominator and hands
-        # this line more than its share of the document's tax.
+        # FLATTEN THE SIBLING'S OWN TAXES BEFORE TESTING MEMBERSHIP. ``tax``
+        # is a leaf and a base line may carry the GROUP, so a raw membership
+        # test misses a genuine sibling — which shrinks the denominator and
+        # hands this line more than its share of the document's tax.
         siblings = self.move_id.line_ids.filtered(
             lambda x: not x.tax_line_id
-            and (x.tax_ids.flatten_taxes_hierarchy() & flat))
-        balances = siblings.mapped("balance")
-        total_base = sum(balances)
-        if currency.is_zero(total_base):
+            and tax in x.tax_ids.flatten_taxes_hierarchy())
+        if self not in siblings:
+            # A line reaching this tax through its tags only, in a document
+            # whose tax lines belong to other lines: not ours to share.
             return None
-        # APPORTION ONLY WHERE IT IS STABLE. Splitting by base share assumes
-        # the tax follows the base proportionally. It does not when a document
-        # mixes signs for one tax — goods and a return line, or an invoice
-        # with a discount — because the net can be a rounding artefact of two
-        # large opposite numbers, and the share of a line then swings wildly.
-        # The shares would still sum to the posted total, so a row over the
-        # whole document stays right; a document whose lines land in DIFFERENT
-        # sections would not. Refuse and keep the derived figure, which is
-        # stable if less faithful.
-        nonzero = [b for b in balances if not currency.is_zero(b)]
-        if len(nonzero) > 1 and not (
-                all(b > 0 for b in nonzero) or all(b < 0 for b in nonzero)):
+        nonzero = siblings.filtered(
+            lambda x: not currency.is_zero(x.balance))
+        if not nonzero:
             return None
-        return posted * (self.balance / total_base)
+        balances = nonzero.mapped("balance")
+        if all(b > 0 for b in balances) or all(b < 0 for b in balances):
+            return posted * (self.balance / sum(balances))
+        # MIXED SIGNS: own tax per line, the remainder on the largest line.
+        # Deterministic (largest base, then lowest id), so every line of the
+        # document agrees on who carries it.
+        rate = tax.amount / 100.0
+
+        def own(line):
+            return currency.round(line.balance * rate)
+
+        share = own(self)
+        anchor = nonzero.sorted(lambda x: (-abs(x.balance), x.id))[:1]
+        if self == anchor:
+            share += posted - sum(own(line) for line in nonzero)
+        return share
+
+    def _cssk_posted_deductible_ratio(self):
+        """Deducted part of this line's VAT as the document POSTED it, or None.
+
+        The tax lines of this line's taxes with a positive repartition factor
+        are everything the document charged; those among them that the VAT
+        closing settles (``use_in_tax_closing``) are what it deducted. Their
+        ratio is 1 for a full deduction, 0 for a tax with no right to deduct,
+        and for a partial deduction by repartition (a vehicle at 50 %)
+        whatever the ledger actually holds — 16.46 of 32.91, not "a half":
+        which half takes the odd cent is decided on the bill, and the VAT
+        return reads the tagged tax line, so the statement must read it too.
+
+        A self-assessed tax is read on its deduction legs alone; its output
+        leg carries a negative factor.
+
+        ``None`` where there is no posted tax line to read (a tags-only line,
+        an unposted tax): the caller falls back to the tax's own repartition.
+        """
+        self.ensure_one()
+        taxes = self._cssk_taxes_for_amounts().flatten_taxes_hierarchy(
+        ).filtered(lambda t: t.amount_type == "percent")
+        if not taxes:
+            return None
+        legs = self.move_id.line_ids.filtered(
+            lambda x: x.tax_line_id in taxes
+            and x.tax_repartition_line_id.factor_percent > 0)
+        charged = sum(legs.mapped("balance"))
+        if self.company_id.currency_id.is_zero(charged):
+            return None
+        deducted = sum(legs.filtered(
+            lambda x: x.tax_repartition_line_id.use_in_tax_closing
+        ).mapped("balance"))
+        return min(max(deducted / charged, 0.0), 1.0)
 
     def _cssk_tax_rate(self):
         """Percentage of the applied VAT tax (the grouping key for KV/KH rows).

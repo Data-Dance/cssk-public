@@ -18,6 +18,54 @@ Carry-over to 18.0
   / ``write_advance_account_names`` / ``adopt_advance_account_names`` in
   ``tools.py``, used by ``_ensure_advance_accounts``) — 19.0.2.8.2.
 
+[19.0.2.8.7] — 2026-11-28
+-------------------------
+
+Fixed
+~~~~~
+
+- **A payment registered later settles the customer's own wire transfer.**
+  A customer who chose *Wire Transfer* on the portal left a pending
+  transaction on the advance; the payment registered by hand or matched from
+  the bank statement then added a second, done transaction beside it, and
+  the first stayed "pending" for good. A pending wire transfer of the same
+  amount is now marked done with that payment, and once the advance is paid
+  in full the wire transfers still waiting are cancelled. Cash on Delivery
+  and transfers shared with other orders are left alone.
+- **A transaction created for such a payment is a Wire Transfer.** The
+  fallback took the first provider with code ``none``, which is a placeholder
+  Odoo keeps for every provider module that is not installed, so bank
+  transfers were labelled "SEPA Direct Debit".
+- Two test classes ran at install time, before any chart of accounts, and
+  failed creating their taxes; they run post-install like the others.
+
+[19.0.2.8.9] — 2026-11-28
+-------------------------
+
+Fixed
+~~~~~
+
+- **"Paid on" is the day the money arrived.** The advance's paid date, which
+  becomes the tax document's taxable supply date and so the day of the VAT
+  liability (§ 19 ods. 4 ZDPH), was the day the transaction was marked done:
+  the day someone registered or matched the payment. A transfer received on
+  the 26th and matched on the 28th dated its tax document the 28th. It is now
+  the payment's own date (the bank statement's, for a matched transfer);
+  without a payment, the day the transaction turned done in the user's time
+  zone, not UTC. Refunds do not move it. A migration recomputes it on every
+  advance; tax documents already raised keep their dates.
+
+[19.0.2.8.8] — 2026-11-28
+-------------------------
+
+Fixed
+~~~~~
+
+- **The tax document's line is in the customer's language.** "Payment
+  received for Advance Invoice … on …" was written in the language and date
+  format of the user who raised the document, so a Slovak customer got an
+  English line with a US date. It now uses the invoice partner's language.
+
 [19.0.2.8.5] — 2026-11-05
 -------------------------
 

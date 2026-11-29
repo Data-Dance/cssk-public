@@ -199,7 +199,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_datadance``
-- **Version:** 19.0.1.4.5
+- **Version:** 19.0.1.4.6
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_sk``, ``l10n_cssk_core``, ``l10n_sk_statutory``, ``l10n_sk_kv_dph``, ``l10n_sk_ec_sales``, ``l10n_sk_vat_return``, ``l10n_sk_invoice``, ``l10n_cssk_partner_balances``, ``l10n_cssk_vies``, ``l10n_cssk_accrual``, ``l10n_sk_inventory_verification``

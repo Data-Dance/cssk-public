@@ -1,7 +1,7 @@
 ---
 title: Mzdové hlásenia CZ/SK
 summary: Spoločný základ českých a slovenských mzdových hlásení — ponuka Mzdové hlásenia, postup Generovať / Označiť ako odoslané, opravné hlásenia, verzie tlačív a čítanie výplatných pások z oboch mzdových jadier.
-verified: 19.0.1.7.0
+verified: 19.0.1.8.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -44,8 +44,9 @@ Slovenské mzdy ako celok opisuje
 Každé tlačivo má v ponuke *Mzdové hlásenia* vlastnú položku. Jedno hlásenie
 patrí jednej spoločnosti a jednému obdobiu:
 
-1. **Nové**, potom vyberte **Rok** a **Mesiac**. Predvolený je aktuálny
-   mesiac, preto ho pri hlásení za minulý mesiac zmeňte. Hlásenie zobrazí
+1. **Nové**, potom vyberte **Rok** a **Mesiac**. Predvolený je posledný
+   uzavretý mesiac — ten, za ktorý sa podáva; v januári december
+   predchádzajúceho roka. Hlásenie zobrazí
    prvý a posledný deň obdobia. *Dátum výplaty* je deň výplaty, ktorý sa
    uvádza tam, kde ho tlačivo vyžaduje (na slovenských tlačivách
    *denVyplaty*); ak ho nevyplníte, použije sa koniec obdobia.
@@ -75,15 +76,18 @@ sa zapíše do chatteru.
 ## Opravné hlásenia {#corrections}
 
 Úrady prijímajú opravy už podaných hlásení a každý ich nazýva inak —
-*opravné*, *dodatočné*, *storno*. Hlásenie má pole **Typ opravy** s najviac
-štyrmi hodnotami, zobrazenými po anglicky:
+*opravné*, *dodatočné*, *storno*. Hlásenie má pole **Druh podania** s najviac
+štyrmi hodnotami v jazyku používateľa. Hlásenie, ktoré opravy prijíma, ho
+namiesto toho ukazuje pod vlastným názvom a s vlastnými hodnotami, ako ich
+tlačí jeho tlačivo (*Druh prehľadu: riadny / opravný*, *Typ podání: řádné /
+opravné / storno*, ...):
 
 | Hodnota | Význam |
 |---|---|
-| Regular | riadne hlásenie za obdobie |
-| Corrective | opravné — nahrádza už podané hlásenie |
-| Supplementary | dodatočné — dopĺňa už podané hlásenie, ktoré naďalej platí |
-| Cancellation | storno — ruší hlásenie, ktoré sa nemalo podať |
+| Riadne | riadne hlásenie za obdobie |
+| Opravné | nahrádza už podané hlásenie |
+| Dodatočné | dopĺňa už podané hlásenie, ktoré naďalej platí |
+| Storno | ruší hlásenie, ktoré sa nemalo podať |
 
 Tlačivo ponúka len tie hodnoty, ktoré jeho úrad prijíma a ktoré boli overené
 voči pravidlám úradu. V súčasnosti:

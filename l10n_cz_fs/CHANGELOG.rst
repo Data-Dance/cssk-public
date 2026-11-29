@@ -8,6 +8,37 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Carry-over to 18.0
+~~~~~~~~~~~~~~~~~~
+
+- DISCHARGED 2026-11-26 on branch 18.0-todo-30-gaps (reaches 18.0 when that
+  branch lands) — do not port this again. What stood here:
+  **The účetní závěrka PDF of 19.0.1.4.0 is not on 18.0.** Port the model,
+  its views, access rows, record rule, paper format, report and tests. The
+  form uses ``<chatter/>`` and ``<list>``, both fine on 18.0.
+
+[19.0.1.4.0] — 2026-11-25
+-------------------------
+
+Added
+~~~~~
+
+- **Účetní závěrka (PDF)** for a filing to the sbírka listin: one document
+  of the heading § 18 odst. 3 zákona o účetnictví lists, the linked rozvaha
+  and výkaz zisku a ztráty (and the cash-flow and equity statements where
+  compiled), the příloha with one field per item of § 39 odst. 1 vyhlášky
+  č. 500/2002 Sb., and the signature block. Amounts in whole thousands
+  (§ 4 odst. 9), the unit and currency on every part. It refuses a závěrka
+  without both statements, with a statement not computed or of another
+  period, without the heading facts, and one whose rozvaha does not
+  balance.
+
+Fixed
+~~~~~
+
+- Two tests read English messages and failed in a database with Slovak or
+  Czech loaded; the test class is pinned to English.
+
 [19.0.1.3.0] — 2026-11-12
 -------------------------
 

@@ -1,7 +1,7 @@
 ---
 title: SK VAT Return (Daňové priznanie k DPH)
 summary: The Slovak VAT return computed from the tax tags of Odoo's Slovak chart, in the form vintage of each period, exported as the Finančná správa XML and validated against its XSD.
-verified: 19.0.1.16.2
+verified: 19.0.1.17.0
 ---
 
 ## What it is for {#purpose}
@@ -134,7 +134,7 @@ Beyond the [engine's setup](module:l10n_cssk_vat_return_base#setup):
 
 ## The Slovak return {#usage}
 
-The statement types are *Riadny*, *Opravný* and *Dodatočný*. Rows `r01` to
+The kinds of return, under *Druh priznania* as the tlačivo prints it, are *Riadne*, *Opravné* and *Dodatočné*. Rows `r01` to
 `r29` (with their lettered variants on the 2025 vzor) come from the tax tags of
 the Slovak chart, which are named after the rows. In addition:
 
@@ -162,7 +162,7 @@ empty. If no *Oprávnená osoba* is filled in, it warns: that is correct when th
 filer files for itself.
 
 **The amended return** carries its *Deň zistenia rozdielu*
-(*datumZisteniaDdp*) into the XML only when its type is *Dodatočný*.
+(*datumZisteniaDdp*) into the XML only when its kind is *Dodatočné*.
 
 ## The first page of the form (Hlavička) {#header}
 

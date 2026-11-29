@@ -164,7 +164,8 @@ class CSSKFsStatement(models.Model):
             "psc": (partner.zip or "").replace(" ", ""),
             "obec": partner.city or "",
             "register": [getattr(company, "trade_registry", "") or "", ""],
-            "telefon": partner.phone or "",
+            # Without spaces: the form's limit is 13 characters.
+            "telefon": company._cssk_form_phone(partner.phone),
             "email": partner.email or "",
             # The day the statement is compiled, written as the other
             # Finančná správa forms of this repository write their dates.

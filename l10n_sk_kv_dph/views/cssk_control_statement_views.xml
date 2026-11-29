@@ -220,4 +220,22 @@
         </field>
     </record>
 
+    <!-- The kind of filing as the kontrolný výkaz DPH names it: tlačivo KVDPHv23, "Druh kontrolného výkazu: riadny / opravný / dodatočný".
+         Shown for SK statements only, in place of the shared field's
+         neutral "Filing Type"; untranslated, being the form's own wording. -->
+    <record id="cssk_control_statement_view_form_filing_type_sk" model="ir.ui.view">
+        <field name="name">cssk.control.statement.form.sk.filing.type</field>
+        <field name="model">cssk.control.statement</field>
+        <field name="inherit_id" ref="l10n_cssk_kv_kh_base.cssk_control_statement_view_form"/>
+        <field name="arch" type="xml">
+            <field name="statement_type_id" position="attributes">
+                <attribute name="invisible" add="country_code == 'SK'" separator=" or "/>
+            </field>
+            <field name="statement_type_id" position="after">
+                <field name="statement_type_id" string="Druh kontrolného výkazu"
+                       invisible="country_code != 'SK'"/>
+            </field>
+        </field>
+    </record>
+
 </odoo>

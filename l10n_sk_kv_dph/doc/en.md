@@ -1,7 +1,7 @@
 ---
 title: SK VAT Control Statement (KV DPH)
 summary: The Slovak kontrolný výkaz DPH — sections A.1 to D.2 computed from the books, checked against the form's requirements and exported as the Finančná správa XML in the form version in force for the period.
-verified: 19.0.2.12.0
+verified: 19.0.2.13.0
 ---
 
 ## What it is for {#purpose}
@@ -162,7 +162,10 @@ filled in, because the taxable supply date then names the period. The
 deducted tax (*Odpočítaná daň*) on B.1, B.2, C.2 and B.3 is the part of the
 tax its repartition sends to the VAT account: a vehicle tax that deducts 50 %
 reports half. A § 50 coefficient is honoured the same way only if it is set
-in the tax's repartition.
+in the tax's repartition. Both the tax and the deducted tax of a row are the
+amounts posted on the document's tax lines, cent for cent — also where the
+VAT of a bill was corrected by hand to the supplier's printed figure — so the
+statement adds up to the VAT return of the same period.
 
 A debit note counts as a correction when it is raised with Odoo's **Debit
 Note** button (module `account_debit_note`), which links it to the invoice it
@@ -176,7 +179,7 @@ overridable.
 
 ## Filing types and corrections {#usage}
 
-The statement types are **Riadny** (R), **Opravný** (O) and **Dodatočný** (D).
+The kinds of statement, under *Druh kontrolného výkazu* as the tlačivo prints it, are **Riadny** (R), **Opravný** (O) and **Dodatočný** (D).
 Prepare and export the statement as in the
 [shared guide](module:l10n_cssk_kv_kh_base#usage). Slovak specifics:
 
