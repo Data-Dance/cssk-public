@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../l10n_cz_dppo/static/description/index.html">English</a> · <b>Čeština</b></nav>
 <h1>CZ přiznání k dani z příjmů PO (DPPDP9)</h1>
 <p class="cssk-summary">České přiznání k dani z příjmů právnických osob — ř. 10 z účetnictví, úpravy účetní, výpočet daně ve II. oddílu a soubor pro EPO ověřený proti schématu Finanční správy, včetně rozvahy a výkazu zisku a ztráty podaných uvnitř přiznání.</p>
-<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.8.0</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_cssk_income_tax_base/static/description/index_cs.html"><code>l10n_cssk_income_tax_base</code></a>, <code>l10n_cz</code>, <a href="../../../l10n_cz_statutory/static/description/index_cs.html"><code>l10n_cz_statutory</code></a>, <a href="../../../l10n_cz_fs/static/description/index_cs.html"><code>l10n_cz_fs</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.11.0</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_cssk_income_tax_base/static/description/index_cs.html"><code>l10n_cssk_income_tax_base</code></a>, <code>l10n_cz</code>, <a href="../../../l10n_cz_statutory/static/description/index_cs.html"><code>l10n_cz_statutory</code></a>, <a href="../../../l10n_cz_fs/static/description/index_cs.html"><code>l10n_cz_fs</code></a></td></tr></table>
 
 <h2 id="purpose">K čemu slouží</h2>
 <p>Česká obchodní korporace podává jednou ročně přiznání k dani z příjmů
@@ -119,7 +119,7 @@ protože z nich se vyplňuje záhlaví souboru:</p>
 <h2 id="usage">Přiznání</h2>
 <p>Při vytváření přiznání je jedinou <strong>Verzí</strong> <em>DPPDP9</em>, platná od 1. 1. 2021
 bez konce platnosti: finanční správa přijímá každé období v aktuální
-struktuře, která přijímá období od roku 2021. <strong>Typ výkazu</strong> je <em>Řádné</em>, <em>Opravné</em>,
+struktuře, která přijímá období od roku 2021. <strong>Typ daňového přiznání</strong> je <em>Řádné</em>, <em>Opravné</em>,
 <em>Dodatečné</em> nebo <em>Dodatečné-opravné</em>.</p>
 <p><strong>Záhlaví</strong> (blok <em>Druh přiznání</em>, upravitelný až do exportu):</p>
 <table>
@@ -141,6 +141,14 @@ struktuře, která přijímá období od roku 2021. <strong>Typ výkazu</strong>
 <tr>
 <td>Typ poplatníka</td>
 <td>Výchozí <em>1 – ostatní</em>; změňte u daňového nerezidenta, veřejně prospěšného poplatníka, investičního fondu apod.</td>
+</tr>
+<tr>
+<td>Kategorie účetní jednotky</td>
+<td>Mikro, malá, střední nebo velká (§ 1b zákona o účetnictví). Navrhuje se z posledního přiznání společnosti. Daňový portál hodnotí přiznání bez ní jako závažnou chybu a export na to upozorní.</td>
+</tr>
+<tr>
+<td>Zákonná povinnost ověření účetní závěrky auditorem</td>
+<td>Ano nebo ne; navrhuje se z posledního přiznání.</td>
 </tr>
 <tr>
 <td>Důvody zjištěny dne</td>
@@ -388,8 +396,83 @@ nezmění. Takové přiznání má v historii poznámku. Zkontrolujte, zda ručn
 zadaný mezisoučet rozdíl odpisů už obsahuje; chcete-li mezisoučet nechat
 počítat, zrušte na ř. 70 / ř. 170 <em>Override</em>, zbývající položky zadejte na
 řádek <em>ostatní položky</em> a přiznání přepočítejte.</p>
+<h2 id="table-b">Daňové odpisy podle skupin: Příloha č. 1, tabulka B</h2>
+<p>Přiznání obsahuje za řádky II. oddílu řádky <strong>tabulky B</strong> Přílohy č. 1
+II. oddílu (<em>Odpisy hmotného a nehmotného majetku</em>). Čísla řádků odpovídají
+tiskopisu 25 5404 MFin 5404 (vzor č. 35 a č. 36): řádek 2 je neobsazen,
+odpisové skupiny 2 až 6 jsou tedy na řádcích 3 až 7.</p>
+<table>
+<thead>
+<tr>
+<th>Řádek</th>
+<th>Obsah</th>
+<th>Odkud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ř. 1</td>
+<td>Odpisová skupina 1</td>
+<td>z evidence majetku</td>
+</tr>
+<tr>
+<td>ř. 3 až ř. 7</td>
+<td>Odpisové skupiny 2 až 6</td>
+<td>z evidence majetku</td>
+</tr>
+<tr>
+<td>ř. 8</td>
+<td>§ 30 odst. 4 ve znění účinném do 31. 12. 2007</td>
+<td>zadává se</td>
+</tr>
+<tr>
+<td>ř. 9</td>
+<td>§ 30 odst. 4 až 6 a § 30b (časové odpisy, fotovoltaika)</td>
+<td>zadává se</td>
+</tr>
+<tr>
+<td>ř. 10</td>
+<td>Nehmotný majetek podle § 32a ve znění účinném do 31. 12. 2020</td>
+<td>zadává se</td>
+</tr>
+<tr>
+<td>ř. 11</td>
+<td>Daňové odpisy celkem</td>
+<td>vypočteno: řádky 1 až 10</td>
+</tr>
+<tr>
+<td>ř. 12</td>
+<td>Účetní odpisy uplatněné podle § 24 odst. 2 písm. v)</td>
+<td>zadává se</td>
+</tr>
+</tbody>
+</table>
+<p>Řádky 1 a 3 až 7 jsou daňové odpisy, které v daném roce vycházejí z plánů
+v evidenci, podle <em>odpisové skupiny</em> nastavené na majetku
+(<a href="../../../account_asset_tax/static/description/index_cs.html#groups"><code>account_asset_tax</code></a>), bez ohledu na
+způsob odpisování (rovnoměrné, zrychlené nebo mimořádné odpisy podle § 30a).
+Každý řádek je v celých korunách a ř. 11 sčítá řádky tak, jak se podávají.
+Tabulka se podává jako <code>VetaF</code>, má-li některý řádek hodnotu; prázdná se
+vynechá.</p>
+<p>Je-li v evidenci více daňových odpisů než na ř. 11, má některý majetek
+daňový plán, ale nemá českou odpisovou skupinu 1 až 6. Přiznání pak zobrazí
+upozornění s částkou: ř. 50 / ř. 150 tyto odpisy započítávají a tabulka je
+nemá na žádném řádku. Doplňte majetku skupinu a přiznání přepočítejte, nebo
+částku zadejte na ř. 8, 9 nebo 10, patří-li tam; upozornění zmizí, jakmile
+ř. 11 evidenci pokryje.</p>
+<p>Databáze aktualizovaná ze starší verze dostane řádky doplněné do své verze
+DPPDP9; stávající přiznání je zobrazí po dalším výpočtu.</p>
 <h2 id="limitations">Omezení</h2>
 <ul>
+<li><strong>Zkontrolováno daňovým portálem, nepodáno.</strong> Jednoduché přiznání
+  a přiznání s výkazy, s žádostí o předání do sbírky listin a s tabulkou B
+  byla 26. listopadu 2026 načtena do formuláře daňového portálu a přečten
+  jeho <em>Protokol chyb</em>. Po opravách verzí 19.0.1.10.0 a 19.0.1.10.1 nehlásí
+  ve výpočtu daně, ve výkazech ani v žádosti žádnou chybu. Dál požaduje hlavní činnost, nemá-li kontakt společnosti
+  kód CZ-NACE (závažná chyba; export na to upozorní), a upozorňuje na
+  chybějící územní pracoviště, nepřiloženou účetní závěrku a na ř. 1 a ř. 2
+  Přílohy č. 1, tabulky K (roční úhrn čistého obratu a průměrný přepočtený
+  počet zaměstnanců), které modul nevyplňuje.</li>
 <li><strong>Žádost o předání do sbírky listin odtud portál EPO nekontroluje.</strong>
   Soubor odpovídá schématu; vlastní kontroly portálu proběhnou až při
   načtení. Žádost je určena společnostem účtujícím podle vyhlášky
@@ -401,6 +484,12 @@ počítat, zrušte na ř. 70 / ř. 170 <em>Override</em>, zbývající položky 
   Daňový odpisový plán se vede po kalendářních letech, proto u hospodářského
   roku a u každého období přecházejícího přes konec roku zůstávají oba řádky
   nulové, přiznání to uvede v historii a rozdíl zadáte ručně.</li>
+<li><strong>Tabulka B: řádky 8, 9, 10 a 12 zadáváte sami.</strong> Evidence odpisuje jen
+  podle skupin, proto se časové odpisy (§ 30 odst. 4 až 6), fotovoltaika
+  podle § 30b, nehmotný majetek podle dřívějšího § 32a a účetní odpisy
+  ř. 12 zadávají ručně. Skupina majetku se čte tak, jak je nastavena dnes.
+  Stejně jako ř. 50 a ř. 150 se řádky počítají jen za období shodné
+  s kalendářním rokem. Tabulky A a C až K přílohy se nepodávají.</li>
 <li><strong>Počítá se jen majetek s daňovým plánem.</strong> Účetní odpisy majetku bez
   daňového plánu (například odpisovaného jen účetně) v ř. 50 nejsou;
   přidejte je na řádek <em>ostatní položky</em>, nebo ř. 50 přepište.</li>
@@ -441,7 +530,7 @@ počítat, zrušte na ř. 70 / ř. 170 <em>Override</em>, zbývající položky 
 <li>Kódy záhlaví (typ přiznání, typ poplatníka) a úplnou sadu úprav je třeba
   před prvním podáním potvrdit s vaší účetní.</li>
 </ul>
-<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/1992/586">Zákon č. 586/1992 Sb., o daních z příjmů</a></li><li><a href="https://e-sbirka.gov.cz/sb/1991/563">Zákon č. 563/1991 Sb., o účetnictví</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.8.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/1992/586">Zákon č. 586/1992 Sb., o daních z příjmů</a></li><li><a href="https://e-sbirka.gov.cz/sb/1991/563">Zákon č. 563/1991 Sb., o účetnictví</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.11.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../sale_order_advance_invoice_payment_match/static/description/index.html">English</a> · <b>Slovenčina</b> · <a href="../../../sale_order_advance_invoice_payment_match/static/description/index_cs.html">Čeština</a></nav>
 <h1>Zálohové faktúry — párovanie bankových výpisov</h1>
 <p class="cssk-summary">Páruje prijaté bankové platby s otvorenými zálohovými faktúrami podľa čísla preddavku alebo variabilného symbolu, zaeviduje platbu a podľa nastavenia vytvorí faktúru k prijatej platbe.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.1.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../sale_order_advance_invoice/static/description/index_sk.html"><code>sale_order_advance_invoice</code></a></td></tr><tr><th>Rozširujú ho</th><td><code>sale_order_advance_invoice_payment_match_ee</code>, <code>sale_order_advance_invoice_payment_match_oca</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.2.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../sale_order_advance_invoice/static/description/index_sk.html"><code>sale_order_advance_invoice</code></a></td></tr><tr><th>Rozširujú ho</th><td><code>sale_order_advance_invoice_payment_match_ee</code>, <code>sale_order_advance_invoice_payment_match_oca</code></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Zálohová faktúra z modulu
@@ -79,7 +79,7 @@ potrebuje spôsob prijatej platby s účtom neuhradených príjmov.</p>
 so zálohovými faktúrami spoločnosti, ktoré nie sú zrušené a majú ešte niečo
 neuhradené. Ak bankový pohyb už pozná zákazníka (napríklad podľa čísla účtu),
 berú sa do úvahy len preddavky tohto zákazníka.</p>
-<p>Pohyb sa hľadá v troch úrovniach od najsilnejšej a rozhoduje prvá úroveň,
+<p>Pohyb sa hľadá v piatich úrovniach od najsilnejšej a rozhoduje prvá úroveň,
 ktorá niečo nájde:</p>
 <table>
 <thead>
@@ -101,8 +101,18 @@ ktorá niečo nájde:</p>
 <td>suma neprevyšuje neuhradenú časť</td>
 </tr>
 <tr>
+<td>Číslo ponuky</td>
+<td>číslo cenovej ponuky, z ktorej bol preddavok vystavený (<code>S00203</code>), v popise alebo referencii. Ak má ponuka viac otvorených preddavkov, počíta sa len ten, ktorého neuhradená časť sa rovná sume pohybu</td>
+<td>suma sa <strong>rovná</strong> neuhradenej časti</td>
+</tr>
+<tr>
 <td>Číslice</td>
 <td>ktorýkoľvek reťazec 3 až 10 číslic v popise alebo referencii, porovnaný rovnako</td>
+<td>suma sa <strong>rovná</strong> neuhradenej časti</td>
+</tr>
+<tr>
+<td>Zákazník a suma</td>
+<td>v texte nič; bankový pohyb už pozná zákazníka a práve jeden z jeho otvorených preddavkov má presne túto neuhradenú časť. Preskočí sa, kým má zákazník akúkoľvek otvorenú faktúru alebo inú pohľadávku (okrem zúčtovacieho účtu preddavkov), lebo platba môže uhrádzať tú, prípadne viac z nich naraz</td>
 <td>suma sa <strong>rovná</strong> neuhradenej časti</td>
 </tr>
 </tbody>
@@ -116,7 +126,8 @@ preddavku je jedinečné len v rámci vystaviteľa, takže párovanie nikdy
 nehádá. V prvých dvoch úrovniach sa prijmú aj čiastočné platby. Platba vyššia
 než neuhradená časť sa automaticky nikdy neuplatní.</p>
 <p>Požiadajte zákazníkov, aby uvádzali číslo preddavku alebo jeho číslice ako
-variabilný symbol: pri <code>ADV00042</code> variabilný symbol <code>42</code> alebo <code>00042</code>.</p>
+variabilný symbol: pri <code>ADV00042</code> variabilný symbol <code>42</code> alebo <code>00042</code>.
+Poslúži aj číslo cenovej ponuky, ale len pri presnej sume.</p>
 <h2 id="applying">Čo spárovanie urobí</h2>
 <ol>
 <li>V bankovom denníku vznikne platba zákazníka na sumu a dátum pohybu,
@@ -163,7 +174,7 @@ prítomný ich základ, a oba rešpektujú nastavenie automatického párovania:
 <ul>
 <li>Len prijaté platby v mene spoločnosti, ktoré uhrádzajú preddavok v tej
   istej mene.</li>
-<li>Žiadne rozhodovanie podľa sumy: dva preddavky, ktoré sa hodia do tej istej
+<li>Žiadne rozhodovanie podľa sumy, okrem úrovne čísla ponuky: dva preddavky, ktoré sa hodia do tej istej
   úrovne, ostanú na vás, aj keby správnu sumu mal len jeden z nich. V tom sa
   líši od párovania faktúr v module
   <a href="../../../l10n_cssk_payment_symbols/static/description/index_sk.html#bank-matching"><code>l10n_cssk_payment_symbols</code></a>.</li>
@@ -171,7 +182,7 @@ prítomný ich základ, a oba rešpektujú nastavenie automatického párovania:
 <li>Úroveň číslic môže pomýliť číslo, ktoré nie je symbolom, napríklad dátum
   alebo číslo účtu. Preto spáruje len pri presnej sume.</li>
 </ul>
-<footer><p>Text overený voči verzii modulu: 19.0.1.1.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text overený voči verzii modulu: 19.0.1.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

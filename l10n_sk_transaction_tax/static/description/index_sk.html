@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daň z finančných transakcií</title>
 <meta name="cssk-guide-topic" content="statements">
-<meta name="cssk-guide-order" content="9">
+<meta name="cssk-guide-order" content="10">
 <meta name="cssk-guide-country" content="sk">
 <style>
 body{margin:0;background:#fff;color:#1f2328;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../l10n_sk_transaction_tax/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>Daň z finančných transakcií</h1>
 <p class="cssk-summary">Natívne účtovné zdroje, overené zaradenie transakcií a oznámenie OZNDFTv26.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.0.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_sk_base/static/description/index_sk.html"><code>l10n_sk_base</code></a>, <a href="../../../l10n_cssk_submission_base/static/description/index_sk.html"><code>l10n_cssk_submission_base</code></a>, <code>base_iban</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.1.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_sk_base/static/description/index_sk.html"><code>l10n_sk_base</code></a>, <a href="../../../l10n_cssk_submission_base/static/description/index_sk.html"><code>l10n_cssk_submission_base</code></a>, <code>base_iban</code></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Pripraviť vlastné oznámenie právnickej osoby zo zaúčtovaných položiek a dokladov
@@ -42,7 +42,8 @@ archivácie a evidencie doručenia. Nededí dividendový formulár a nevytvára
 náhradnú účtovnú knihu.</p>
 <h2 id="common-case">Bežný prípad</h2>
 <ol>
-<li>Vyberte mesiac, zaúčtovaný kredit zahraničného bankového účtu, skutočný deň
+<li>Vyberte mesiac (vyberá sa ako mesiac; nové oznámenie sa otvorí na
+   poslednom uzavretom), zaúčtovaný kredit zahraničného bankového účtu, skutočný deň
    a podklad dôvodu c. Overte vypočítanú lehotu.</li>
 <li>Overte zdroje a zaúčtujte daň natívnym zápisom 538/345 bez duplicity.</li>
 <li>Exportujte XML; uchová sa spoločná snímka údajov a presné bajty prílohy.</li>
@@ -128,7 +129,7 @@ zákon; pred budúcim obdobím overte účinný predpis a formulár.</p>
 <p>Podklady: <a href="https://pfseform.financnasprava.sk/Formulare/eFormVzor/DP/form.629.html">formulár FS</a>,
 <a href="https://www.financnasprava.sk/sk/aktualne-dan-clo/faq/dan-financne-transakcie">FAQ FS</a>
 a pôvodný XSD zaznamenaný v <code>data/SCHEMA_VERSION</code>.</p>
-<footer><p>Text overený voči verzii modulu: 19.0.1.0.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text overený voči verzii modulu: 19.0.1.1.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

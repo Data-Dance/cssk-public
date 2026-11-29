@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../l10n_cz_fs/static/description/index.html">English</a> · <b>Čeština</b></nav>
 <h1>CZ účetní výkazy (rozvaha / VZZ)</h1>
 <p class="cssk-summary">Česká rozvaha, výkaz zisku a ztráty, přehled o peněžních tocích a přehled o změnách vlastního kapitálu sestavené z účetnictví a připravené k podání s přiznáním k dani z příjmů právnických osob.</p>
-<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.3.0</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_cssk_fs_base/static/description/index_cs.html"><code>l10n_cssk_fs_base</code></a>, <code>l10n_cz</code></td></tr><tr><th>Rozšiřují jej</th><td><a href="../../../l10n_cz_dppo/static/description/index_cs.html"><code>l10n_cz_dppo</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.4.0</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_cssk_fs_base/static/description/index_cs.html"><code>l10n_cssk_fs_base</code></a>, <code>l10n_cz</code></td></tr><tr><th>Rozšiřují jej</th><td><a href="../../../l10n_cz_dppo/static/description/index_cs.html"><code>l10n_cz_dppo</code></a></td></tr></table>
 
 <h2 id="purpose">K čemu slouží</h2>
 <p>Česká národní vrstva účetních výkazů popsaných v
@@ -211,6 +211,48 @@ a ztráty. Pro zkrácený rozsah vyberte před výpočtem v poli <em>Verze</em> 
   vlastního kapitálu a změny za rok po složkách; řádek <em>Kontrola</em> ukáže
   případný rozdíl.</li>
 </ul>
+<h2 id="pdf">Účetní závěrka jako jedno PDF</h2>
+<p>Sbírka listin přijímá závěrku jako PDF. <em>Účetnictví → Výkazy → Zákonné
+výkazy → Účetní závěrka (PDF)</em>, <em>Nový</em>, spojí její části do jednoho
+dokumentu (<a href="https://e-sbirka.gov.cz/sb/1991/563">§ 18 zákona o účetnictví</a>):</p>
+<ol>
+<li><strong>Připojte výkazy.</strong> <em>Rozvaha</em> a <em>Výkaz zisku a ztráty</em>, vypočtené, za
+   stejné období; výběr rozvahy vyplní období. <em>Přehled o peněžních tocích</em>
+   a <em>Přehled o změnách vlastního kapitálu</em> jsou nepovinné: malé a mikro
+   účetní jednotky je sestavovat nemusí.</li>
+<li><strong>Vyplňte údaje</strong> na první záložce, tedy to, co vyjmenovává § 18 odst. 3.
+   Název, sídlo a IČO se berou ze společnosti. <em>Zápis ve veřejném rejstříku</em>
+   se navrhne z pole <em>Trade registry</em> společnosti, <em>Právní forma</em> z typu
+   subjektu, <em>podpisový záznam</em> z podepisující osoby českých daňových
+   tiskopisů, je-li vyplněna; vše lze zde upravit. Doplňte <em>Předmět
+   podnikání</em> a <em>Okamžik sestavení</em>.</li>
+<li><strong>Napište přílohu</strong> na dalších dvou záložkách: jedno pole pro každý údaj,
+   který <a href="https://e-sbirka.gov.cz/sb/2002/500">§ 39 odst. 1 vyhlášky</a> žádá po každé účetní
+   jednotce (oceňování, odpisy a opravné položky, přepočet cizích měn,
+   reálná hodnota, pohledávky a dluhy se splatností nad pět let, věcné
+   záruky, zálohy a úvěry členům orgánů, mimořádné položky, závazkové
+   vztahy nevykázané v rozvaze), průměrný počet zaměstnanců, vlastní podíly
+   (odst. 2), události po rozvahovém dni a <em>Další informace</em> pro to, co
+   navíc uvádí střední a velká účetní jednotka (§ 39b, § 39c). Prázdné pole
+   netiskne ani nadpis.</li>
+<li><strong>Vytvořit PDF.</strong> Dokument se uloží k záznamu a stáhne.</li>
+</ol>
+<p>PDF začíná údaji o účetní jednotce, následuje každý výkaz na vlastních
+stranách (rozvaha jako AKTIVA se sloupci <em>Brutto</em>, <em>Korekce</em>, <em>Netto</em>
+a netto minulého období, a PASIVA) a příloha, znovu s údaji o účetní
+jednotce a s podpisovým záznamem. Částky jsou <strong>v celých tisících</strong>, jak
+stanoví <a href="https://e-sbirka.gov.cz/sb/2002/500">§ 4 odst. 9 vyhlášky</a>, každá zaokrouhlena
+samostatně, polovina od nuly; <em>v celých milionech</em> se připouští jen při
+aktivech celkem alespoň 10 000 000 000. Každá část nese označení jednotky
+a měny.</p>
+<p>Tisk se odmítne: bez obou výkazů, s výkazem nevypočteným nebo za jiné
+období, bez právní formy, předmětu podnikání, okamžiku sestavení nebo
+podepisující osoby, s okamžikem sestavení před rozvahovým dnem a tehdy,
+když se AKTIVA a PASIVA rozvahy liší.</p>
+<p>Podpis se k PDF připojuje mimo Odoo. Tentýž soubor lze podat rejstříkovému
+soudu přímo, nebo ho přiložit k žádosti v přiznání k dani z příjmů
+právnických osob (<a href="../../../l10n_cz_dppo/static/description/index_cs.html#registry"><code>l10n_cz_dppo</code></a>) jako
+<em>přílohu</em>.</p>
 <h2 id="filing">Podání</h2>
 <ul>
 <li><strong>S přiznáním k dani z příjmů právnických osob.</strong> Vypočtenou rozvahu a
@@ -222,10 +264,18 @@ a ztráty. Pro zkrácený rozsah vyberte před výpočtem v poli <em>Verze</em> 
   neexistuje, verze to uvádějí a soubor se exportuje bez ověření XSD. Není
   určen k podání; jako pracovní podklad použijte obrazovku a export do XLSX
   (<a href="../../../l10n_cssk_fs_xlsx/static/description/index_cs.html"><code>l10n_cssk_fs_xlsx</code></a>).</li>
-<li>PDF výkazů pro sbírku listin modul nevytváří.</li>
+<li><strong>Do sbírky listin přímo:</strong> <a href="#pdf">PDF účetní závěrky</a>.</li>
 </ul>
 <h2 id="limitations">Omezení</h2>
 <ul>
+<li><strong>PDF není tiskopis.</strong> Úřední podoba výkazů neexistuje; dokument dodržuje
+  pořadí položek podle vyhlášky a tiskne všechny řádky daného rozsahu
+  včetně nulových. Příloha je to, co napíšete: modul neposuzuje, zda je pro
+  vaši kategorii úplná, nesestavuje přehled pohybů dlouhodobého majetku
+  (§ 39a, § 39b) a průměrný počet zaměstnanců bere tak, jak je zadán.
+  Zaokrouhlením každého řádku na tisíce se součet může od svých částí lišit
+  o tisíc; AKTIVA a PASIVA se porovnávají tak, jak se tisknou. Soubor není
+  podepsán a nikam se neodesílá.</li>
 <li><strong>Jen umístění časového rozlišení v D.</strong> Vyhláška dovoluje vykázat časové
   rozlišení buď v C.II.3. / C.III., nebo v D. (<a href="https://e-sbirka.gov.cz/sb/2002/500">§ 3 odst. 3 a
   4</a>); oba rozsahy používají D.</li>
@@ -256,7 +306,7 @@ a ztráty. Pro zkrácený rozsah vyberte před výpočtem v poli <em>Verze</em> 
   odsouhlasit s účetním, zejména rozdělení pohledávek a závazků a přiřazení
   opravných položek.</li>
 </ul>
-<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/1991/563">Zákon č. 563/1991 Sb., o účetnictví</a></li><li><a href="https://e-sbirka.gov.cz/sb/2002/500">Vyhláška č. 500/2002 Sb., kterou se provádějí některá ustanovení zákona č. 563/1991 Sb., o účetnictví, ve znění pozdějších předpisů, pro účetní jednotky, které jsou podnikateli účtujícími v soustavě podvojného účetnictví</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.3.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/1991/563">Zákon č. 563/1991 Sb., o účetnictví</a></li><li><a href="https://e-sbirka.gov.cz/sb/2002/500">Vyhláška č. 500/2002 Sb., kterou se provádějí některá ustanovení zákona č. 563/1991 Sb., o účetnictví, ve znění pozdějších předpisů, pro účetní jednotky, které jsou podnikateli účtujícími v soustavě podvojného účetnictví</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.4.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

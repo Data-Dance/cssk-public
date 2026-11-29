@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../l10n_cssk_ec_summary_base/static/description/index.html">English</a> · <b>Slovenčina</b> · <a href="../../../l10n_cssk_ec_summary_base/static/description/index_cs.html">Čeština</a></nav>
 <h1>Súhrnný výkaz CZ/SK</h1>
 <p class="cssk-summary">Spoločné obrazovky a postup slovenského súhrnného výkazu a českého souhrnného hlášení — jeden riadok na odberateľa, IČ DPH a kód plnenia, skontrolovaný a exportovaný do XML.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.7.2</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <code>mail</code>, <a href="../../../l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a>, <a href="../../../l10n_cssk_submission_base/static/description/index_sk.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="../../../l10n_cssk_ec_summary_vies/static/description/index_sk.html"><code>l10n_cssk_ec_summary_vies</code></a>, <a href="../../../l10n_cz_ec_sales/static/description/index.html"><code>l10n_cz_ec_sales</code></a>, <a href="../../../l10n_sk_ec_sales/static/description/index_sk.html"><code>l10n_sk_ec_sales</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.9.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <code>mail</code>, <a href="../../../l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a>, <a href="../../../l10n_cssk_submission_base/static/description/index_sk.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="../../../l10n_cssk_ec_summary_vies/static/description/index_sk.html"><code>l10n_cssk_ec_summary_vies</code></a>, <a href="../../../l10n_cz_ec_sales/static/description/index.html"><code>l10n_cz_ec_sales</code></a>, <a href="../../../l10n_sk_ec_sales/static/description/index_sk.html"><code>l10n_sk_ec_sales</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Platiteľ DPH, ktorý dodáva tovar alebo služby odberateľom identifikovaným pre
@@ -72,10 +72,17 @@ modulov. Táto stránka opisuje obrazovky, ktoré majú obe krajiny spoločné.<
 <h2 id="usage">Príprava výkazu</h2>
 <p><em>Účtovníctvo → Výkazy → Zákonné výkazy → Súhrnný výkaz</em>, potom <em>Nové</em>.</p>
 <ol>
-<li>Vyplňte obdobie (<em>Dátum od</em>, <em>Dátum do</em>), <strong>Typ obdobia</strong> (mesačne alebo
-   štvrťročne), <strong>Verziu</strong> a <strong>Typ výkazu</strong> (riadny, opravný, dodatočný —
-   názvy dodáva modul krajiny). Ponúkajú sa len verzie platné pre dané
-   obdobie; pozri <a href="#versions">Verzie</a>.</li>
+<li>Zvoľte <strong>Typ obdobia</strong> (mesačne alebo štvrťročne) a <strong>Obdobie</strong>: jedno
+   pole, v ktorom sa šípkami presúvate medzi rokmi a vyberiete mesiac alebo
+   štvrťrok. Nový výkaz sa otvorí na poslednom uzavretom období, mesačne
+   alebo štvrťročne podľa predchádzajúceho výkazu spoločnosti — prvý mesačne,
+   lebo to je pravidlo; štvrťrok je výnimka, na ktorú musí platiteľ spĺňať
+   podmienky. <em>Dátumy</em> pod ním ukazujú prvý a posledný deň, ktoré z toho
+   vyplývajú. <strong>Verzia</strong> platná pre obdobie sa vyberie sama (pozri
+   <a href="#versions">Verzie</a>) a s ňou riadny <strong>Druh súhrnného výkazu</strong>; opravný a dodatočný
+   sú ďalšie možnosti, ich názvy dodáva modul krajiny. Po exporte sa obdobie
+   už zmeniť nedá; výkaz najprv vráťte do návrhu. <em>Referencia podania</em> sa
+   zobrazí až po exporte XML.</li>
 <li>Kliknite na <strong>Vypočítať</strong>. Výkaz prejde do stavu <em>Náhľad</em> a zobrazí jeden
    riadok na <strong>krajinu, IČ DPH odberateľa a kód plnenia</strong> s počtom dokladov a
    celkovou hodnotou.</li>
@@ -143,7 +150,7 @@ urobiť len používatelia v skupine <em>Účtovníctvo / Správca</em>; podaná
 zachová.</p>
 <h2 id="corrections">Opravy</h2>
 <p>Na podanom výkaze tlačidlo <strong>Dodatočný / opravný</strong> vytvorí kópiu prepojenú s
-pôvodným výkazom (<em>Opravuje</em>) a otvorí ju ako návrh. Zmeňte jej <strong>Typ výkazu</strong>
+pôvodným výkazom (<em>Opravuje</em>) a otvorí ju ako návrh. Zmeňte jej <strong>Druh súhrnného výkazu</strong>
 na opravný alebo dodatočný a potom ju vypočítajte a exportujte ako obvykle.
 Kópia začína bez riadkov a prepočíta sa z aktuálneho stavu účtovníctva.</p>
 <p>Opravný výkaz, ktorý pôvodný nahrádza, vykáže <strong>celý výkaz</strong>. Neskoršie
@@ -206,7 +213,7 @@ sa staré obdobia nedali podať. Bežne tu nič nemeníte.</p>
 <li>Bez doplnku VIES je kontrola pred exportom len kontrolou formátu, nie
   platnosti.</li>
 </ul>
-<footer><p>Text overený voči verzii modulu: 19.0.1.7.2 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text overený voči verzii modulu: 19.0.1.9.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

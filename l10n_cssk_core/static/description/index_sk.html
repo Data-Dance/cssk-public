@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../l10n_cssk_core/static/description/index.html">English</a> · <b>Slovenčina</b> · <a href="../../../l10n_cssk_core/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ/SK lokalizácia — spoločné jadro</h1>
 <p class="cssk-summary">Spoločný základ českých a slovenských štatutárnych modulov — nastavenia, daňové úrady, kontrola IČO, obdobie DPH dokladu, životný cyklus podania a porovnanie podaného s vypočítaným.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.23.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <code>mail</code></td></tr><tr><th>Rozširujú ho</th><td><code>account_edi_isdoc</code>, <code>l10n_cssk_account_financial_report</code>, <code>l10n_cssk_accrual</code>, <code>l10n_cssk_cash_journal_base</code>, <code>l10n_cssk_ec_summary_base</code>, <code>l10n_cssk_fs_base</code>, <code>l10n_cssk_guide</code>, <code>l10n_cssk_income_tax_base</code>, <code>l10n_cssk_intrastat_footprint</code>, <code>l10n_cssk_kv_kh_base</code>, <code>l10n_cssk_oss_base</code>, <code>l10n_cssk_partner_balances</code>, <code>l10n_cssk_payment_reliability</code>, <code>l10n_cssk_receipt_capture</code>, <code>l10n_cssk_registry_verify</code>, <code>l10n_cssk_reports_footprint_ee</code>, <code>l10n_cssk_submission_base</code>, <code>l10n_cssk_vat_return_base</code>, <code>l10n_cz_datadance</code>, <code>l10n_cz_invoice</code>, <code>l10n_cz_statutory</code>, <code>l10n_cz_vat_status</code>, <code>l10n_sk_datadance</code>, <code>l10n_sk_invoice</code>, <code>l10n_sk_statutory</code>, <code>l10n_sk_vehicle_tax</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.24.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <code>mail</code></td></tr><tr><th>Rozširujú ho</th><td><code>account_edi_isdoc</code>, <code>l10n_cssk_account_financial_report</code>, <code>l10n_cssk_accrual</code>, <code>l10n_cssk_cash_journal_base</code>, <code>l10n_cssk_ec_summary_base</code>, <code>l10n_cssk_fs_base</code>, <code>l10n_cssk_guide</code>, <code>l10n_cssk_income_tax_base</code>, <code>l10n_cssk_intrastat_footprint</code>, <code>l10n_cssk_kv_kh_base</code>, <code>l10n_cssk_oss_base</code>, <code>l10n_cssk_partner_balances</code>, <code>l10n_cssk_payment_reliability</code>, <code>l10n_cssk_receipt_capture</code>, <code>l10n_cssk_registry_verify</code>, <code>l10n_cssk_reports_footprint_ee</code>, <code>l10n_cssk_submission_base</code>, <code>l10n_cssk_vat_return_base</code>, <code>l10n_cz_datadance</code>, <code>l10n_cz_invoice</code>, <code>l10n_cz_statutory</code>, <code>l10n_cz_vat_status</code>, <code>l10n_sk_datadance</code>, <code>l10n_sk_invoice</code>, <code>l10n_sk_statutory</code>, <code>l10n_sk_vehicle_tax</code></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Na tomto module stavia každý český a slovenský štatutárny modul lokalizácie —
@@ -288,6 +288,17 @@ samostatné moduly, ale majú jeden spoločný životný cyklus:</p>
 <p>Každé XML, ktoré bolo kedy označené ako podané, zostáva v poli <strong>História podaní</strong>,
 takže aj po vrátení, prepočte a novom podaní je pôvodne podaná kópia k
 dispozícii. Číslo potvrdenky z portálu zapíšte do poľa <strong>Referencia podania</strong>.</p>
+<p><strong>Obdobie.</strong> Daňové priznanie k DPH, kontrolný výkaz a súhrnný výkaz sa
+podávajú za kalendárny mesiac alebo kalendárny štvrťrok a vyberajú ho
+rovnako: <em>Typ obdobia</em>, potom <em>Obdobie</em> — jedno pole, ktoré ukazuje „október
+2026“ alebo „Q4 2026“ a ponúka mesiace alebo štvrťroky roka so šípkami na
+zmenu roka. Nové podanie sa otvorí na poslednom uzavretom období a podľa
+neho sa vyberie verzia tlačiva platná pre obdobie a s ňou riadny druh
+podania. Slovenské oznámenie o zrazení dane a oznámenie k dani z finančných
+transakcií, ktoré sú mesačné, vyberajú mesiac v tom istom poli. Podanie,
+ktorého obdobie nie je celý kalendárny mesiac alebo štvrťrok, alebo ktorého
+verzia preň neplatí, sa uloží (návrh alebo historické podanie tak, ako bolo
+podané), ale jeho XML sa neexportuje.</p>
 <p><strong>Historické podania.</strong> Podanie prenesené z predchádzajúceho systému je v stave
 <em>Historické podanie</em>: zaznamenáva, čo bolo skutočne podané, a nedá sa
 vypočítať, exportovať ani podať. Dá sa k nemu vytvoriť dodatočné podanie a dá

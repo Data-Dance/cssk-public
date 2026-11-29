@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="../../../l10n_sk_dppo/static/description/index_sk.html">Slovenčina</a></nav>
 <h1>SK Corporate Income Tax Return (DPPO)</h1>
 <p class="cssk-summary">The Slovak corporate income tax return — every official form edition since 2013, the accounting result from the books, the tax computation with the rate and minimum tax of the year, and an XML file checked against the Financial Administration&#x27;s schema.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.6.1</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="../../../l10n_cssk_income_tax_base/static/description/index.html"><code>l10n_cssk_income_tax_base</code></a>, <code>l10n_sk</code>, <a href="../../../l10n_sk_base/static/description/index.html"><code>l10n_sk_base</code></a></td></tr><tr><th>Extended by</th><td><a href="../../../l10n_sk_dppo_annexes/static/description/index.html"><code>l10n_sk_dppo_annexes</code></a>, <a href="../../../l10n_sk_dppo_fs/static/description/index.html"><code>l10n_sk_dppo_fs</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.8.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="../../../l10n_cssk_income_tax_base/static/description/index.html"><code>l10n_cssk_income_tax_base</code></a>, <code>l10n_sk</code>, <a href="../../../l10n_sk_base/static/description/index.html"><code>l10n_sk_base</code></a></td></tr><tr><th>Extended by</th><td><a href="../../../l10n_sk_dppo_annexes/static/description/index.html"><code>l10n_sk_dppo_annexes</code></a>, <a href="../../../l10n_sk_dppo_fs/static/description/index.html"><code>l10n_sk_dppo_fs</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>Every Slovak company files the <em>daňové priznanie k dani z príjmov
@@ -472,7 +472,7 @@ row and leaves Table B empty is exported as before.</p>
 <h2 id="amendments">Supplementary return</h2>
 <p>Created with <strong>Amended / corrective</strong> from a submitted return (see the
 <a href="../../../l10n_cssk_income_tax_base/static/description/index.html#amendments">framework guide</a>). Set the
-<em>Statement Type</em> to <em>Dodatočné</em>. On compute, the rows of the last known tax
+<em>Druh daňového priznania</em> to <em>Dodatočné</em>. On compute, the rows of the last known tax
 are filled from the previous return and the difference rows as <em>this return
 minus the previous one</em>:</p>
 <table>
@@ -551,6 +551,14 @@ same return. If no financial statements exist for the period, the button
 says so and compares nothing.</p>
 <h2 id="limitations">Limitations</h2>
 <ul>
+<li><strong>Checked in Finančná správa's own form, not filed.</strong> A 2025 return of
+  a test company was loaded into the form of the public catalogue
+  (DPPOv25) on 28 November 2026 and checked there. It carries tabuľka F,
+  the tick <em>Neuplatňujem postup podľa § 50 zákona</em> (on by default; untick
+  it to fill the VII. časť in the form) and <em>Počet príloh</em> (5 by default;
+  raise it by what you attach). The form still asks for the legal form
+  where the company has none on record, and for anything this module does
+  not produce. Older editions were not loaded.</li>
 <li><strong>The 2026 form's XML adapter is pending.</strong> Its native calculation
   includes the 11 520 € minimum band; do not substitute the 2025 XML.</li>
 <li><strong>2013, 2014 and 2020–2023</strong> compute r100 and Tables A/B only; the tax is yours.</li>
@@ -755,7 +763,7 @@ increase the statutory credit capacity. An overridden row 910 or row 1000 that
 differs from the declared Table K calculation produces a warning, shown with
 the form checks when the working PDF is produced; review such overrides before
 posting the tax as well.</p>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/">Zákon č. 595/2003 Z. z. o dani z príjmov</a></li></ul><p>Text checked against module version: 19.0.1.6.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/">Zákon č. 595/2003 Z. z. o dani z príjmov</a></li></ul><p>Text checked against module version: 19.0.1.8.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

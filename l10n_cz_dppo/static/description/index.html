@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="../../../l10n_cz_dppo/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ Corporate Income Tax Return (DPPDP9)</h1>
 <p class="cssk-summary">The Czech corporate income tax return — row 10 from the books, the accountant&#x27;s adjustments, the tax computation of Part II, and an EPO file checked against the Financial Administration&#x27;s schema, with the balance sheet and profit and loss statement filed inside it.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.8.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="../../../l10n_cssk_income_tax_base/static/description/index.html"><code>l10n_cssk_income_tax_base</code></a>, <code>l10n_cz</code>, <a href="../../../l10n_cz_statutory/static/description/index.html"><code>l10n_cz_statutory</code></a>, <a href="../../../l10n_cz_fs/static/description/index.html"><code>l10n_cz_fs</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.11.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="../../../l10n_cssk_income_tax_base/static/description/index.html"><code>l10n_cssk_income_tax_base</code></a>, <code>l10n_cz</code>, <a href="../../../l10n_cz_statutory/static/description/index.html"><code>l10n_cz_statutory</code></a>, <a href="../../../l10n_cz_fs/static/description/index.html"><code>l10n_cz_fs</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>A Czech company files the <em>přiznání k dani z příjmů právnických osob</em>
@@ -120,7 +120,7 @@ because the header of the file is filled from it:</p>
 <h2 id="usage">The return</h2>
 <p>When you create a return, the only <strong>Version</strong> is <em>DPPDP9</em>, valid from
 1 January 2021 with no end date: the Finanční správa files every period in
-the current structure, which accepts periods from 2021. The <strong>Statement Type</strong> is one of <em>Řádné</em>,
+the current structure, which accepts periods from 2021. The <strong>Typ daňového přiznání</strong> is one of <em>Řádné</em>,
 <em>Opravné</em>, <em>Dodatečné</em> or <em>Dodatečné-opravné</em>.</p>
 <p><strong>Header</strong> (block <em>Druh přiznání</em>, editable until the return is exported):</p>
 <table>
@@ -142,6 +142,14 @@ the current structure, which accepts periods from 2021. The <strong>Statement Ty
 <tr>
 <td>Typ poplatníka</td>
 <td><em>1 – ostatní</em> by default; change it for a non-resident, a public-benefit taxpayer, an investment fund and the like.</td>
+</tr>
+<tr>
+<td>Kategorie účetní jednotky</td>
+<td>Micro, small, medium or large (§ 1b of the Accounting Act). Proposed from the company's last return. The tax portal treats a return without it as a serious error, and the export reminds you.</td>
+</tr>
+<tr>
+<td>Zákonná povinnost ověření účetní závěrky auditorem</td>
+<td>Yes or no; proposed from the last return.</td>
 </tr>
 <tr>
 <td>Důvody zjištěny dne</td>
@@ -394,8 +402,84 @@ Such a return carries a note. Check whether your typed subtotal already
 contains the depreciation difference; to have the subtotal computed, clear
 <em>Override</em> on ř. 70 / ř. 170, type the remaining items on the <em>ostatní
 položky</em> row and compute again.</p>
+<h2 id="table-b">Tax depreciation by group: Příloha č. 1, tabulka B</h2>
+<p>The return carries the rows of <strong>tabulka B</strong> of Příloha č. 1 II. oddílu
+(<em>Odpisy hmotného a nehmotného majetku</em>) after the rows of the II. oddíl.
+The row numbers are those of the form 25 5404 MFin 5404 (vzor č. 35 and
+č. 36): row 2 is not used, so the depreciation groups 2 to 6 are rows
+3 to 7.</p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>What it is</th>
+<th>Where it comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ř. 1</td>
+<td>Odpisová skupina 1</td>
+<td>from the asset register</td>
+</tr>
+<tr>
+<td>ř. 3 to ř. 7</td>
+<td>Odpisové skupiny 2 to 6</td>
+<td>from the asset register</td>
+</tr>
+<tr>
+<td>ř. 8</td>
+<td>§ 30 odst. 4 in the wording to 31. 12. 2007</td>
+<td>entered</td>
+</tr>
+<tr>
+<td>ř. 9</td>
+<td>§ 30 odst. 4 to 6 and § 30b (time-based depreciation, solar plants)</td>
+<td>entered</td>
+</tr>
+<tr>
+<td>ř. 10</td>
+<td>Intangible assets under § 32a in the wording to 31. 12. 2020</td>
+<td>entered</td>
+</tr>
+<tr>
+<td>ř. 11</td>
+<td>Tax depreciation in total</td>
+<td>computed: rows 1 to 10</td>
+</tr>
+<tr>
+<td>ř. 12</td>
+<td>Accounting depreciation claimed under § 24 odst. 2 písm. v)</td>
+<td>entered</td>
+</tr>
+</tbody>
+</table>
+<p>Rows 1 and 3 to 7 are the tax depreciation the register's boards charge in
+the year, by the <em>odpisová skupina</em> set on each asset
+(<a href="../../../account_asset_tax/static/description/index.html#groups"><code>account_asset_tax</code></a>), whatever the
+method (rovnoměrné, zrychlené or the mimořádné odpisy of § 30a). Each row
+is in whole crowns and ř. 11 adds the rows as filed. The table is filed as
+<code>VetaF</code> when any row has a value; an empty table is left out.</p>
+<p>If the register holds more tax depreciation than ř. 11, an asset has a tax
+plan and no Czech group 1 to 6. The return then shows a warning with the
+amount: ř. 50 / ř. 150 count that depreciation and the table has it on no
+row. Give the asset its group and compute again, or type the amount on ř. 8,
+9 or 10 if that is where it belongs; the warning goes when ř. 11 covers the
+register.</p>
+<p>A database upgraded from an earlier version gets the rows added to its
+DPPDP9 version; existing returns show them after the next computation.</p>
 <h2 id="limitations">Limitations</h2>
 <ul>
+<li><strong>Checked by the tax portal, not filed.</strong> A simple return, and one with
+  the statements, the register request and tabulka B, were loaded into the
+  tax portal's form on 26 November 2026 and its <em>Protokol chyb</em> read. After
+  the fixes of 19.0.1.10.0 and 19.0.1.10.1 it reports no error in the tax
+  computation, the statements or the request. It still asks for the main activity where the company's
+  contact has no CZ-NACE code (a serious error; the export reminds you),
+  and warns about a missing územní pracoviště, an unattached účetní
+  závěrka, and ř. 1 and ř. 2 of Příloha č. 1, tabulka K (annual net
+  turnover and average number of employees), which this module does not
+  fill.</li>
 <li><strong>The register request is not checked by EPO from here.</strong> The file
   validates against the schema; the portal's own checks run when you load
   it. The request is for companies that keep accounts under Decree
@@ -407,6 +491,12 @@ položky</em> row and compute again.</p>
   plan is kept by calendar year, so for a hospodářský rok or any period that
   crosses a year end both rows stay 0, the return says so in its history,
   and you type the difference.</li>
+<li><strong>Tabulka B: rows 8, 9, 10 and 12 are yours.</strong> The register depreciates
+  by group only, so time-based depreciation (§ 30 odst. 4 to 6), solar
+  plants under § 30b, intangibles under the old § 32a and the accounting
+  depreciation of ř. 12 are entered. An asset's group is read as it is set
+  today. Like ř. 50 and ř. 150, the rows are computed for calendar-year
+  periods only. Tables A and C to K of the příloha are not filed.</li>
 <li><strong>Only assets with a tax plan count.</strong> Accounting depreciation of an asset
   that has no tax plan (for example one depreciated in the books only) is
   not in ř. 50; add it to the <em>ostatní položky</em> row or override ř. 50.</li>
@@ -444,7 +534,7 @@ položky</em> row and compute again.</p>
   adjustments should be confirmed with your accountant before the first
   filing.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/1992/586">Zákon č. 586/1992 Sb., o daních z příjmů</a></li><li><a href="https://e-sbirka.gov.cz/sb/1991/563">Zákon č. 563/1991 Sb., o účetnictví</a></li></ul><p>Text checked against module version: 19.0.1.8.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/1992/586">Zákon č. 586/1992 Sb., o daních z příjmů</a></li><li><a href="https://e-sbirka.gov.cz/sb/1991/563">Zákon č. 563/1991 Sb., o účetnictví</a></li></ul><p>Text checked against module version: 19.0.1.11.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

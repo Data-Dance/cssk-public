@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../l10n_cssk_kv_kh_base/static/description/index.html">English</a> · <b>Slovenčina</b> · <a href="../../../l10n_cssk_kv_kh_base/static/description/index_cs.html">Čeština</a></nav>
 <h1>Kontrolný výkaz DPH / kontrolní hlášení CZ/SK</h1>
 <p class="cssk-summary">Obrazovky a výpočet spoločné pre slovenský kontrolný výkaz DPH a české kontrolní hlášení — oddiely z zaúčtovaných dokladov, kontroly pred exportom, XML overené voči XSD a záznam o podaní.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.2.4.2</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <code>mail</code>, <a href="../../../l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a>, <a href="../../../l10n_cssk_submission_base/static/description/index_sk.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="../../../l10n_cz_kh/static/description/index.html"><code>l10n_cz_kh</code></a>, <a href="../../../l10n_sk_kv_dph/static/description/index_sk.html"><code>l10n_sk_kv_dph</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.2.6.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <code>mail</code>, <a href="../../../l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a>, <a href="../../../l10n_cssk_submission_base/static/description/index_sk.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="../../../l10n_cz_kh/static/description/index.html"><code>l10n_cz_kh</code></a>, <a href="../../../l10n_sk_kv_dph/static/description/index_sk.html"><code>l10n_sk_kv_dph</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Na Slovensku aj v Česku podáva platiteľ popri daňovom priznaní aj prehľad
@@ -135,10 +135,17 @@ prepočítať správca; prepočet samotného výkazu nestačí.</p>
 <h2 id="usage">Príprava a podanie výkazu</h2>
 <p><em>Účtovníctvo → Výkazy → Zákonné výkazy → Kontrolný výkaz DPH</em>, potom <em>Nové</em>.</p>
 <ol>
-<li>Vyplňte <strong>spoločnosť</strong>, <strong>obdobie</strong> (<em>Dátum od</em>, <em>Dátum do</em>) a <strong>typ
-   obdobia</strong> (mesačne alebo štvrťročne); potom zvoľte <strong>verziu</strong> (ponúknu sa
-   len verzie platné pre obdobie) a <strong>typ výkazu</strong>. Obdobie, ktoré verzia
-   nepripúšťa (jej <em>Povoliť mesačné</em> / <em>Povoliť štvrťročné</em>), sa odmietne.</li>
+<li>Skontrolujte <strong>spoločnosť</strong>, zvoľte <strong>Typ obdobia</strong> (mesačne alebo
+   štvrťročne) a <strong>Obdobie</strong>: jedno pole, v ktorom sa šípkami presúvate
+   medzi rokmi a vyberiete mesiac alebo štvrťrok. Nový výkaz sa otvorí na
+   poslednom uzavretom období, mesačne alebo štvrťročne podľa posledného
+   daňového priznania spoločnosti (výkaz sa podáva za zdaňovacie obdobie
+   priznania), alebo podľa predchádzajúceho kontrolného výkazu, ak sa
+   priznania v Odoo nevedú. <em>Dátumy</em> pod ním ukazujú prvý a posledný deň, ktoré z toho
+   vyplývajú. <strong>Verzia</strong> platná pre obdobie sa vyberie sama a s ňou riadny
+   <strong>typ výkazu</strong>. Obdobie, ktoré verzia nepripúšťa (jej <em>Povoliť mesačné</em> /
+   <em>Povoliť štvrťročné</em>), sa odmietne. Po exporte sa obdobie už zmeniť nedá;
+   výkaz najprv vráťte do návrhu.</li>
 <li>Kliknite na <strong>Vypočítať</strong>. Oddiely sa naplnia zo zaúčtovaných dokladov
    obdobia a výkaz prejde do stavu <em>Náhľad</em>. Každý oddiel má vlastnú kartu.
    Kým je výkaz v návrhu alebo náhľade, môžete počítať znova, koľkokrát
@@ -205,7 +212,7 @@ prepočítať, exportovať ani podať.</p>
 <li>Pravidlá zaradenia sú najlepším možným odhadom a stránky krajín uvádzajú, čo
   treba ešte potvrdiť s účtovníkom. Každý výkaz pred podaním skontrolujte.</li>
 </ul>
-<footer><p>Text overený voči verzii modulu: 19.0.2.4.2 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text overený voči verzii modulu: 19.0.2.6.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>
