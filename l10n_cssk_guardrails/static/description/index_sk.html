@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../l10n_cssk_guardrails/static/description/index.html">English</a> · <b>Slovenčina</b> · <a href="../../../l10n_cssk_guardrails/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ/SK zákonné kontroly</h1>
 <p class="cssk-summary">Nájde doklady, partnerov a nastavenia, kvôli ktorým by slovenské alebo české podanie k DPH alebo účtovníctvo vyšlo nesprávne, skôr než to ukáže samotné podanie, a povie, ktorý záznam a prečo.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.4.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <code>mail</code></td></tr><tr><th>Rozširujú ho</th><td><code>l10n_cssk_guardrails_ec_summary</code>, <code>l10n_cssk_guardrails_kv_kh</code>, <code>l10n_cssk_guardrails_purchase</code>, <code>l10n_cssk_guardrails_vat_return</code>, <code>l10n_cz_reports_guardrails</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.4.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <code>mail</code></td></tr><tr><th>Rozširujú ho</th><td><code>l10n_cssk_guardrails_ec_summary</code>, <code>l10n_cssk_guardrails_kv_kh</code>, <a href="../../../l10n_cssk_guardrails_purchase/static/description/index_sk.html"><code>l10n_cssk_guardrails_purchase</code></a>, <code>l10n_cssk_guardrails_vat_return</code>, <code>l10n_cz_reports_guardrails</code></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Chyba v kmeňových údajoch alebo v doklade sa zvyčajne prejaví, až keď podanie
@@ -101,7 +101,7 @@ vám niektoré robí šum, stiahnite ho cez <strong>Na upozornení</strong>):</p
 <li>Faktúra uhradená hneď po zaúčtovaní;</li>
 <li>Riadok faktúry bez dane;</li>
 <li>Daň sa líši od tej, ktorú navrhuje Odoo;</li>
-<li>s modulom <code>l10n_cssk_guardrails_purchase</code>:
+<li>s modulom <a href="../../../l10n_cssk_guardrails_purchase/static/description/index_sk.html"><code>l10n_cssk_guardrails_purchase</code></a>:
   Fakturované množstvo nie je prijaté a Fakturovaná cena sa líši od nákupnej
   objednávky.</li>
 </ul>
@@ -277,7 +277,7 @@ vedľa nej je chyba. Taký riadok bez partnera sa hlási vždy; platba, ku ktore
 nie je čo spárovať (záloha), nie. Funguje s párovaním Odoo aj OCA. Len v
 kontrole obdobia.</p>
 <h3 id="purchase">Prijaté faktúry voči nákupnej objednávke</h3>
-<p><code>l10n_cssk_guardrails_purchase</code>
+<p><a href="../../../l10n_cssk_guardrails_purchase/static/description/index_sk.html"><code>l10n_cssk_guardrails_purchase</code></a>
 sa nainštaluje sám s modulmi Nákup a Sklad a pridá dve kontroly faktúr
 vytvorených z nákupnej objednávky: vyfakturované viac, než bolo prijaté („po
 spárovaní PO a faktúry nedosiahne množstvo a čiastky na faktúru: tovar nie je
@@ -289,7 +289,9 @@ doklady, ktoré vyzerajú, že do podania patria, ale nie sú v ňom, aj s dôvo
 <li><code>l10n_cssk_guardrails_ec_summary</code>
   pre náš súhrnný výkaz (nainštaluje sa sám spolu s ním);</li>
 <li><code>l10n_cz_reports_guardrails</code> pre
-  české výkazy Odoo Enterprise (souhrnné a kontrolní hlášení).</li>
+  české výkazy Odoo Enterprise (souhrnné a kontrolní hlášení);</li>
+<li><code>l10n_cssk_guardrails_3way_match</code>,
+  aby sa kontroly nákupu riadili trojcestným párovaním Odoo Enterprise.</li>
 </ul>
 <h2 id="filing-panels">Na paneloch pripravenosti podaní</h2>
 <p>Každé pravidlo uvádza podania, ktoré jeho chyba pokazí (<strong>Podania</strong> na pravidle). Panel pripravenosti každého nášho podania vypíše po jednom riadku na pravidlo, čo tieto pravidlá nájdu v spoločnosti a období podania, s počtom dotknutých záznamov a odkazom na ne:</p>

@@ -30,7 +30,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="../../../l10n_cssk_guardrails_purchase/static/description/index_sk.html">Slovenčina</a> · <a href="../../../l10n_cssk_guardrails_purchase/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ/SK Statutory Guardrails — Purchase</h1>
 <p class="cssk-summary">Warns on a vendor bill that bills more than was received on its purchase order, or at another price than ordered, and says what to check.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.0.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Installs itself when these are installed</th><td><a href="../../../l10n_cssk_guardrails/static/description/index.html"><code>l10n_cssk_guardrails</code></a>, <code>purchase_stock</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.0.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Installs itself when these are installed</th><td><a href="../../../l10n_cssk_guardrails/static/description/index.html"><code>l10n_cssk_guardrails</code></a>, <code>purchase_stock</code></td></tr><tr><th>Extended by</th><td><code>l10n_cssk_guardrails_3way_match</code></td></tr></table>
 <div class="cssk-family">This module is part of a family documented in one place. The full guide: <a href="../../../l10n_cssk_guardrails/static/description/index.html#purchase"><code>l10n_cssk_guardrails</code></a></div>
 <p>This module installs itself when both the statutory checks (<a href="../../../l10n_cssk_guardrails/static/description/index.html"><code>l10n_cssk_guardrails</code></a>) and Purchase with Inventory (<code>purchase_stock</code>) are installed. It adds two accounting checks for vendor bills created from a purchase order. Both show on the bill's warning once the company switches <strong>Statutory warnings on documents</strong> on, and in the period sweep.</p>
 <h3 id="bill-qty-not-received">Billed quantity not received</h3>
@@ -46,6 +46,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <p>A bill line whose unit price after discount differs from its purchase order line's by more than the currency's rounding. The order's price is converted to the bill's unit of measure. A bill in another currency than the order is left alone.</p>
 <p>What to check: which price is right? If the supplier's, correct the purchase order (and the vendor pricelist on the product, for the next orders) and create the bill from the order again. If the order's, ask the supplier for a corrected invoice or a credit note.</p>
 <p>These checks make the books and the stock valuation wrong, not a VAT filing, so no filing readiness panel lists them.</p>
+<p>Where Odoo Enterprise's 3-way match (<em>Release to Pay</em>) is installed, both checks follow its verdict on each bill line instead: see <code>l10n_cssk_guardrails_3way_match</code>.</p>
 <footer><p>Text checked against module version: 19.0.1.0.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
