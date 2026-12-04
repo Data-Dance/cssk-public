@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../l10n_sk_ec_sales/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>SK Súhrnný výkaz</h1>
 <p class="cssk-summary">Slovenský súhrnný výkaz vypočítaný z daní pre dodania do EÚ v slovenskej účtovej osnove Odoo a exportovaný do XML finančnej správy podľa vzoru platného pre dané obdobie.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.7.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_cssk_ec_summary_base/static/description/index_sk.html"><code>l10n_cssk_ec_summary_base</code></a>, <code>l10n_sk</code>, <a href="../../../l10n_sk_statutory/static/description/index_sk.html"><code>l10n_sk_statutory</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="../../../l10n_sk_datadance/static/description/index_sk.html"><code>l10n_sk_datadance</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.8.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_cssk_ec_summary_base/static/description/index_sk.html"><code>l10n_cssk_ec_summary_base</code></a>, <code>l10n_sk</code>, <a href="../../../l10n_sk_statutory/static/description/index_sk.html"><code>l10n_sk_statutory</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="../../../l10n_sk_datadance/static/description/index_sk.html"><code>l10n_sk_datadance</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Slovenský platiteľ DPH, ktorý dodáva tovar alebo služby osobám identifikovaným
@@ -140,6 +140,14 @@ modulu, alebo ju dostala neskôr, ak tam kód ešte nie je:</p>
 </table>
 <p>Pozor na názvy: v anglickom rozhraní je tá istá daň pre tovar <em>0% EU M</em> a
 <em>0% EU T</em> znamená trojstranný obchod.</p>
+<p>Daň z predaja 0 % s kódom <strong>1</strong> alebo <strong>2</strong> nepatrí do žiadneho riadku DP
+DPH: riadky 13 až 15 priznania sú oslobodené dodania, tovar podľa § 43
+a preprava či vývoz, kým služba s miestom dodania v inom členskom štáte je
+mimo slovenskej DPH a hodnotu tovaru fakturovanú druhému odberateľovi prvý
+odberateľ v trojstrannom obchode do priznania tiež neuvádza. Taká daň preto
+nepotrebuje značku priznania k DPH a nehlási ju ako chýbajúcu ani panel
+pripravenosti priznania, ani zákonná kontrola daní bez značiek. Daň
+s kódom <strong>0</strong> (tovar) do priznania patrí a bez značky sa hlási.</p>
 <p>Export potrebuje aj IČ DPH spoločnosti a daňový úrad v nastavení
 <strong>Predvolený správca dane</strong> — pozri
 <a href="../../../l10n_cssk_ec_summary_base/static/description/index_sk.html#setup">nastavenie spoločného modulu</a>.
@@ -203,7 +211,7 @@ pred uplynutím lehoty nahrádza pôvodný, naďalej obsahuje celé obdobie.</p>
   zablokuje.</li>
 <li>Ulica, ktorá nekončí číslom, sa zapíše celá a číslo zostane prázdne.</li>
 </ul>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.7.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.8.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

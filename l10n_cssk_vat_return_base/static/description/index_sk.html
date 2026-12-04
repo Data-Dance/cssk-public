@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../l10n_cssk_vat_return_base/static/description/index.html">English</a> · <b>Slovenčina</b> · <a href="../../../l10n_cssk_vat_return_base/static/description/index_cs.html">Čeština</a></nav>
 <h1>Daňové priznanie k DPH CZ/SK — spoločný základ</h1>
 <p class="cssk-summary">Obrazovky a postup, na ktorých stojí slovenské aj české daňové priznanie k DPH — výpočet riadkov z daňových značiek, kontrola voči účtovným zápisom, export úradného XML a uchovanie podanej verzie.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.14.1</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <code>mail</code>, <a href="../../../l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a>, <a href="../../../l10n_cssk_submission_base/static/description/index_sk.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="../../../l10n_cz_vat_return/static/description/index.html"><code>l10n_cz_vat_return</code></a>, <a href="../../../l10n_sk_vat_return/static/description/index_sk.html"><code>l10n_sk_vat_return</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.18.2</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <code>mail</code>, <a href="../../../l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a>, <a href="../../../l10n_cssk_submission_base/static/description/index_sk.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="../../../l10n_cssk_guardrails_vat_return/static/description/index_sk.html"><code>l10n_cssk_guardrails_vat_return</code></a>, <a href="../../../l10n_cz_vat_return/static/description/index.html"><code>l10n_cz_vat_return</code></a>, <a href="../../../l10n_sk_vat_return/static/description/index_sk.html"><code>l10n_sk_vat_return</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Modul je spoločným jadrom daňového priznania k DPH (na Slovensku <em>daňové
@@ -58,7 +58,8 @@ všetko, čo majú obe krajiny spoločné:</p>
 <ul>
 <li><strong>Spoločnosť</strong> musí mať vyplnené IČ DPH (v poli <em>DIČ</em>) — bez neho export
   neprebehne — a svoj daňový úrad: <em>Účtovníctvo → Konfigurácia → Nastavenia</em>,
-  pole <strong>Daňový úrad</strong>, prípadne to isté pole na karte spoločnosti.</li>
+  pole <strong>Daňový úrad</strong>, prípadne to isté pole na karte spoločnosti. Čo chýba,
+  ukáže <a href="#readiness">panel pripravenosti</a> na priznaní.</li>
 <li><strong>Modul krajiny</strong> musí byť nainštalovaný. Prináša verzie tlačiva, bez ktorých
   sa nedá nič vypočítať.</li>
 <li><strong>Prístupové práva.</strong> Účtovník môže priznania zakladať, počítať a
@@ -175,7 +176,10 @@ krajiny; záložka žiadny riadok tlačiva nemení.</p>
 <p><strong>Exportovať XML</strong> (v stave <em>Náhľad</em> alebo <em>Exportované</em>) vykoná v tomto
 poradí:</p>
 <ol>
-<li>kontrolu, či má spoločnosť IČ DPH;</li>
+<li>kontrolu, či je obdobie celý mesiac alebo štvrťrok a či preň verzia
+   platí;</li>
+<li>kontroly označené <em>Bráni exportu</em> na <a href="#readiness">paneli pripravenosti</a>:
+   IČ DPH spoločnosti a to, čo pridá modul krajiny (napríklad daňový úrad);</li>
 <li>obsahové kontroly, ktoré definuje modul krajiny (kontrolné pravidlá);
    chyba export zastaví a pomenuje porušené pravidlo;</li>
 <li>vygenerovanie XML podľa šablóny verzie;</li>
@@ -188,6 +192,28 @@ ako podané.</p>
 <p><strong>Upozornenia exportu.</strong> Kontroly, ktoré export nezastavia (napríklad sadzba
 DPH, ktorá nezodpovedá žiadnej zákonnej), sa zobrazia v žltom pruhu navrchu
 formulára a v chatteri až do ďalšieho exportu.</p>
+<h2 id="readiness">Čo spoločnosti ešte chýba</h2>
+<p>Žltý panel navrchu priznania vymenúva, čo spoločnosti ešte chýba na jeho
+podanie, každú položku s odkazom na záznam, ktorý treba opraviť. Položky
+označené <strong>Bráni exportu</strong> sú kontroly, ktoré vynucuje export (vyššie);
+položky označené <strong>Skontrolovať</strong> sú len upozornenia a export nezastavia.
+Panel a jeho súhrn v Nastaveniach opisuje
+<a href="../../../l10n_cssk_core/static/description/index_sk.html#readiness">stránka jadra</a>. Na priznaní k DPH navyše
+uvádza:</p>
+<ul>
+<li><strong>daň použitú v období, ktorá nesiaha do žiadneho riadku priznania</strong>:
+  žiadna z jej daňových značiek nie je riadkom verzie priznania, takže jej
+  sumy v priznaní chýbajú. Nastavte dani daňové značky, alebo položku
+  ignorujte pri plnení mimo predmetu DPH. Daň na nákup s 0 % bez značiek
+  (letenka, zahraničné mýto) a plnenie, ktoré priznanie krajiny zo zákona
+  vynecháva (slovenská služba do EÚ, ktorá patrí len do súhrnného výkazu), sa
+  neuvádzajú;</li>
+<li><strong>zmenu zdaňovacieho obdobia</strong>: priznanie je mesačné, hoci predchádzajúce
+  priznanie k DPH spoločnosti bolo štvrťročné, alebo naopak.</li>
+</ul>
+<p>Ak je nainštalovaný <a href="../../../l10n_cssk_guardrails/static/description/index_sk.html"><code>l10n_cssk_guardrails</code></a>,
+panel priznania, ktoré ešte nie je podané, uvádza aj to, čo v období našli
+zákonné kontroly, jeden riadok upozornenia na pravidlo.</p>
 <h2 id="submission">Podanie a podaná verzia</h2>
 <p>XML podajte na portáli finančnej správy alebo cez modul podacieho kanála. Potom:</p>
 <ul>
@@ -202,6 +228,40 @@ formulára a v chatteri až do ďalšieho exportu.</p>
   zmazať. <strong>Vrátiť do návrhu</strong> (len administrátor) ho znova otvorí; podaná
   verzia a história zostanú zachované.</li>
 </ul>
+<h2 id="period-lock">Uzamknutie podaného obdobia</h2>
+<p>Ak je zapnuté <strong>Podané priznanie k DPH uzamkne svoje obdobie</strong> (<em>Účtovníctvo →
+Konfigurácia → Nastavenia</em>, blok <strong>Česká / slovenská lokalizácia</strong>;
+predvolene zapnuté), označenie priznania ako podaného — ručne alebo cez
+podací kanál — nastaví spoločnosti <strong>dátum uzamknutia daňového priznania</strong> na
+posledný deň obdobia, nikdy nie skôr, než už je. Doklady s daňami datovanými v
+období potom nemožno zaúčtovať, zmeniť ani vrátiť do návrhu. Uzamkne sa len
+spoločnosť samotného priznania a chatter uvedie, čo sa uzamklo.</p>
+<ul>
+<li><strong>Uzamknúť obdobie pri podaní</strong> na každom priznaní pod <em>Druhom podania</em>
+  preberá predvolenú hodnotu z tohto nastavenia a dá sa zmeniť, kým priznanie
+  nie je podané; zmeny sa zaznamenávajú v chatteri. Ak nie je zaškrtnuté,
+  podanie neuzamyká a chatter zaznamená, že obdobie zostalo zámerne otvorené a
+  kto priznanie podal.</li>
+<li>Zrušenie priznania ani jeho vrátenie do návrhu obdobie <strong>neodomkne</strong>.</li>
+<li><strong>Povoliť zmeny v tomto období</strong> (administrátori účtovníctva) na podanom
+  priznaní udelí výnimku z dátumu uzamknutia, akú pozná samotné Odoo a pre
+  ktorú Community nemá inú obrazovku: pre <em>Len ja</em> alebo <em>Všetci</em>, na 5 minút
+  až 24 hodín, s dôvodom. Zaznamená sa na spoločnosti aj v chatteri
+  priznania. Výnimka posunie dátum uzamknutia na deň pred obdobím, takže
+  otvorí všetky obdobia od tohto po súčasný dátum uzamknutia, nie len toto.
+  Zmena podaného obdobia sa potom uvádza v opravnom alebo dodatočnom
+  priznaní.</li>
+<li><strong>Odomknúť obdobie</strong> (administrátori účtovníctva, s dôvodom) vráti
+  uzamknutie, ktoré nastavilo podanie tohto priznania. Ponúka sa len, kým je
+  toto uzamknutie platné; keď ho posunie neskoršie priznanie, tlačidlo zmizne.
+  Dátum uzamknutia sa vráti na koniec obdobia posledného iného podaného
+  priznania, ktoré obdobie uzamyká, alebo sa zruší, ak také nie je.</li>
+</ul>
+<p><strong>Opravné priznanie</strong> za uzamknuté obdobie, ktoré je ešte v
+<a href="#amendments">lehote na podanie</a>, ukáže modrý pruh s lehotou a tlačidlo
+<strong>Povoliť zmeny v tomto období</strong>, aby sa doklady dali opraviť skôr, než sa
+opravné priznanie vypočíta. Po lehote ho neukáže: podajte namiesto neho
+dodatočné priznanie.</p>
 <h2 id="vat-closing">Uzávierka DPH</h2>
 <p>Keď je priznanie <em>Exportované</em> alebo <em>Podané</em>, tlačidlo <strong>Uzávierka DPH</strong>
 pripraví doklad, ktorý zúčtuje účty DPH obdobia (analytické účty 343 podľa
@@ -242,6 +302,13 @@ priznaní:</p>
 </ol>
 <p>Čo ďalej vyžaduje tlačivo konkrétnej krajiny (napríklad slovenský riadok
 rozdielu), opisuje stránka modulu krajiny.</p>
+<p>Opravné priznanie nahrádza podané len do uplynutia <strong>lehoty na podanie</strong>:
+25 dní po skončení obdobia, a ak tento deň pripadne na sobotu, nedeľu alebo
+deň pracovného pokoja krajiny spoločnosti, najbližší nasledujúci pracovný
+deň (SK § 27 ods. 4 daňového poriadku, CZ § 33 odst. 4 daňového řádu).
+Priznanie za november 2026 sa tak podáva do 28. decembra, nie na prvý
+sviatok vianočný. Dovtedy priznanie ponúka výnimku z uzamknutia, ktorú
+oprava potrebuje (pozri <a href="#period-lock">Uzamknutie podaného obdobia</a>).</p>
 <h2 id="versions">Verzie tlačiva</h2>
 <p><em>Účtovníctvo → Konfigurácia → CZ/SK lokalizácia → Verzie priznania k DPH</em>
 zobrazuje vzory dodané modulmi krajín. Každý obsahuje obdobie platnosti,
@@ -274,16 +341,18 @@ Podané vs vypočítané</em>. Ak treba také obdobie opraviť, založte z neho 
 priznanie; to je už bežné priznanie.</p>
 <h2 id="limitations">Obmedzenia</h2>
 <ul>
-<li>Verziu za vás nikto nevyberie: zvoľte ju na každom priznaní. Nekontroluje sa,
-  či dátumy tvoria celý mesiac alebo štvrťrok. <em>Typ obdobia</em> sa kontroluje len
-  voči obdobiam, ktoré verzia pripúšťa (každá dodaná verzia pripúšťa obe).</li>
+<li>Registrované zdaňovacie obdobie spoločnosti nikto nepozná: <em>Typ obdobia</em>,
+  ktorý sa líši od predchádzajúceho priznania, je len upozornením na
+  <a href="#readiness">paneli pripravenosti</a>. Voči verzii sa kontroluje len podľa
+  období, ktoré verzia pripúšťa (každá dodaná verzia pripúšťa obe).</li>
 <li>Stĺpec ✓ porovnáva absolútne sumy, chybu v znamienku teda neukáže.</li>
-<li>Dodatočné priznanie preberie typ výkazu pôvodného; zmeniť ho musíte sami.</li>
+<li>Dodatočné priznanie preberie <em>Druh podania</em> pôvodného; zmeniť ho musíte
+  sami.</li>
 <li>Výpočet ukáže to, čo hovoria značky. Daň so zlými značkami alebo doklad bez
   značiek skončí v zlom riadku alebo v žiadnom; pred podaním si prejdite
   preklik <strong>Doklady</strong>.</li>
 </ul>
-<footer><p>Text overený voči verzii modulu: 19.0.1.14.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text overený voči verzii modulu: 19.0.1.18.2 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

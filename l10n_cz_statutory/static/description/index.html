@@ -32,8 +32,8 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <p class="cssk-note"><a href="../../../index.html">← User guide</a></p>
 <nav class="cssk-lang"><b>English</b> · <a href="../../../l10n_cz_statutory/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ Statutory Reference Data</h1>
-<p class="cssk-summary">The Czech tax offices, taxpayer types and filer details that every Czech electronic filing (EPO) needs, and the bad-debt correction flag on invoices.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.3.5</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>l10n_cz</code>, <a href="../../../l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="../../../partner_nace/static/description/index.html"><code>partner_nace</code></a></td></tr><tr><th>Extended by</th><td><a href="../../../l10n_cz_datadance/static/description/index.html"><code>l10n_cz_datadance</code></a>, <a href="../../../l10n_cz_dppo/static/description/index.html"><code>l10n_cz_dppo</code></a>, <a href="../../../l10n_cz_ec_sales/static/description/index.html"><code>l10n_cz_ec_sales</code></a>, <a href="../../../l10n_cz_epo/static/description/index.html"><code>l10n_cz_epo</code></a>, <a href="../../../l10n_cz_kh/static/description/index.html"><code>l10n_cz_kh</code></a>, <a href="../../../l10n_cz_vat_return/static/description/index.html"><code>l10n_cz_vat_return</code></a>, <a href="../../../l10n_cz_vat_status/static/description/index.html"><code>l10n_cz_vat_status</code></a>, <a href="../../../l10n_cz_withholding/static/description/index.html"><code>l10n_cz_withholding</code></a></td></tr></table>
+<p class="cssk-summary">The Czech tax offices and filer details that every Czech electronic filing (EPO) needs, and the bad-debt correction flag on invoices.</p>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.4.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>l10n_cz</code>, <a href="../../../l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="../../../partner_nace/static/description/index.html"><code>partner_nace</code></a></td></tr><tr><th>Extended by</th><td><a href="../../../l10n_cz_datadance/static/description/index.html"><code>l10n_cz_datadance</code></a>, <a href="../../../l10n_cz_dppo/static/description/index.html"><code>l10n_cz_dppo</code></a>, <a href="../../../l10n_cz_ec_sales/static/description/index.html"><code>l10n_cz_ec_sales</code></a>, <a href="../../../l10n_cz_epo/static/description/index.html"><code>l10n_cz_epo</code></a>, <a href="../../../l10n_cz_kh/static/description/index.html"><code>l10n_cz_kh</code></a>, <a href="../../../l10n_cz_vat_return/static/description/index.html"><code>l10n_cz_vat_return</code></a>, <a href="../../../l10n_cz_vat_status/static/description/index.html"><code>l10n_cz_vat_status</code></a>, <a href="../../../l10n_cz_withholding/static/description/index.html"><code>l10n_cz_withholding</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>Every Czech filing sent through the tax administration's EPO portal — the VAT
@@ -44,19 +44,22 @@ it and who prepared it. This module supplies that data once, for all of
 those forms:</p>
 <ul>
 <li><strong>the Czech tax offices</strong> (<em>finanční úřady</em>) with their codes;</li>
-<li><strong>the taxpayer types</strong> <em>Natural person</em> and <em>Legal entity</em> (<em>Fyzická
-  osoba</em> and <em>Právnická osoba</em> in Slovak and Czech);</li>
 <li><strong>the filer details</strong> on the company: the authorised signatory, who
   prepared the filing, and a representative such as a tax adviser;</li>
-<li>a <strong>check before export</strong> that the company's tax office can be filed;</li>
+<li>a <strong>check before export</strong> that the company's tax office can be filed,
+  shown in advance on each form's readiness panel;</li>
 <li>the <strong>bad-debt correction flag</strong> on invoices and credit notes, which the
   VAT return and the control statement read.</li>
 </ul>
 <p>It also installs <code>partner_nace</code>, from which the VAT return and the DPPO take
 the company's main economic activity (NACE code).</p>
 <p>The registers themselves (<em>Tax Authorities</em>, <em>Person / Entity Types</em>) come
-from <a href="../../../l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>; this module fills them
-with Czech data so that none of it loads on a Slovak database.</p>
+from <a href="../../../l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>; this module fills the
+tax offices with Czech data so that none of it loads on a Slovak database.
+The taxpayer types <em>Natural person</em> and <em>Legal entity</em> (<em>Fyzická osoba</em> and
+<em>Právnická osoba</em> in Slovak and Czech) are part of
+<a href="../../../l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a> itself, because a Slovak
+database has Czech customers too.</p>
 <h2 id="legal">Legal background</h2>
 <ul>
 <li><strong>Bad-debt correction.</strong> A creditor may correct the tax base when a
@@ -65,7 +68,7 @@ with Czech data so that none of it loads on a Slovak database.</p>
   insolvency proceedings, among others). A debtor who is a VAT payer must
   then reduce the input tax it deducted —
   <a href="https://e-sbirka.gov.cz/sb/2004/235">§ 74b of the VAT Act</a>. Neither is an ordinary credit
-  note: the VAT return reports them on separate rows and the control
+  note: the VAT return reports them on separate rows as well and the control
   statement lists them whatever their amount, which is why the document has
   to say so.</li>
 </ul>
@@ -93,7 +96,7 @@ with Czech data so that none of it loads on a Slovak database.</p>
 </tr>
 <tr>
 <td>NACE (main activity)</td>
-<td>On the company's contact; filed as the activity code.</td>
+<td>On the company's contact. Filed as the activity code in the form EPO's code list (<em>číselník Činnosti</em>) expects: six digits, the CZ-NACE code filled up with zeros on the right (62.10.1 is filed as 621010).</td>
 </tr>
 </tbody>
 </table>
@@ -164,7 +167,19 @@ and the export stops with an explanation if:</p>
   the regional office to choose.</li>
 </ul>
 <p>The check applies to companies whose fiscal country is the Czech Republic,
-and not to the OSS return, which carries no tax office.</p>
+and not to the OSS return or the financial statements, which carry no tax
+office.</p>
+<p>The same checks are shown before you export, on the readiness panel at the
+top of each form (see <a href="../../../l10n_cssk_core/static/description/index.html#readiness">what the company still lacks</a>),
+marked <em>Blocks export</em> and linked to the company or the office to fix. For
+the VAT return, the control statement and the EC sales list the panel also
+asks, as advisory items that never stop the export, who files:</p>
+<ul>
+<li>the company's <strong>Entity Type</strong>, when it is empty (empty is filed as a legal
+  entity);</li>
+<li>for a natural person, <strong>Jméno</strong> and <strong>Příjmení</strong> on page <em>EPO podání</em>;</li>
+<li>for a legal entity, the <strong>Oprávněná osoba</strong> (first name and surname).</li>
+</ul>
 <h2 id="bad-debt">Bad-debt corrections on invoices</h2>
 <p>On a customer or vendor invoice or credit note of a Czech company, tab
 <em>Další informace</em>, the field <strong>Oprava u nedobytné pohledávky</strong> marks a
@@ -189,8 +204,8 @@ correction of tax on an unrecoverable receivable:</p>
 </table>
 <p>Use the ordinary taxes on the document; the flag is what moves it to the
 right rows. With <a href="../../../l10n_cz_vat_return/static/description/index.html"><code>l10n_cz_vat_return</code></a> the
-tax goes to row 33 (creditor) or row 34 (debtor) of the VAT return instead of
-the ordinary rows, and with <a href="../../../l10n_cz_kh/static/description/index.html"><code>l10n_cz_kh</code></a> the
+document stays on its ordinary rows of the VAT return and its tax is also
+shown on row 33 (creditor) or row 34 (debtor), and with <a href="../../../l10n_cz_kh/static/description/index.html"><code>l10n_cz_kh</code></a> the
 document is reported in section A.4 or B.2 of the control statement whatever
 its amount.</p>
 <p>The field can be changed only while the document is a draft, and changes are
@@ -209,7 +224,7 @@ refuses the flag altogether on a company that does not file Czech VAT.</p>
 <li>The bad-debt flag does not check the § 46 conditions themselves (time
   limits, proceedings); it only records which procedure the document follows.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text checked against module version: 19.0.1.3.2 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text checked against module version: 19.0.1.4.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

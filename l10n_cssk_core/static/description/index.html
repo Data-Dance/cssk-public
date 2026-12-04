@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="../../../l10n_cssk_core/static/description/index_sk.html">Slovenčina</a> · <a href="../../../l10n_cssk_core/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ/SK Localization — Shared Core</h1>
 <p class="cssk-summary">The common foundation of the Czech and Slovak statutory modules — settings, tax offices, IČO checking, the VAT period of a document, the life cycle of a statutory filing and the filed-versus-computed comparison.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.24.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code></td></tr><tr><th>Extended by</th><td><code>account_edi_isdoc</code>, <code>l10n_cssk_account_financial_report</code>, <code>l10n_cssk_accrual</code>, <code>l10n_cssk_cash_journal_base</code>, <code>l10n_cssk_ec_summary_base</code>, <code>l10n_cssk_fs_base</code>, <code>l10n_cssk_guide</code>, <code>l10n_cssk_income_tax_base</code>, <code>l10n_cssk_intrastat_footprint</code>, <code>l10n_cssk_kv_kh_base</code>, <code>l10n_cssk_oss_base</code>, <code>l10n_cssk_partner_balances</code>, <code>l10n_cssk_payment_reliability</code>, <code>l10n_cssk_receipt_capture</code>, <code>l10n_cssk_registry_verify</code>, <code>l10n_cssk_reports_footprint_ee</code>, <code>l10n_cssk_submission_base</code>, <code>l10n_cssk_vat_return_base</code>, <code>l10n_cz_datadance</code>, <code>l10n_cz_invoice</code>, <code>l10n_cz_statutory</code>, <code>l10n_cz_vat_status</code>, <code>l10n_sk_datadance</code>, <code>l10n_sk_invoice</code>, <code>l10n_sk_statutory</code>, <code>l10n_sk_vehicle_tax</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.28.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code></td></tr><tr><th>Extended by</th><td><code>account_edi_isdoc</code>, <code>l10n_cssk_account_financial_report</code>, <code>l10n_cssk_accrual</code>, <code>l10n_cssk_cash_journal_base</code>, <code>l10n_cssk_ec_summary_base</code>, <code>l10n_cssk_fs_base</code>, <code>l10n_cssk_guide</code>, <code>l10n_cssk_income_tax_base</code>, <code>l10n_cssk_intrastat_footprint</code>, <code>l10n_cssk_kv_kh_base</code>, <code>l10n_cssk_oss_base</code>, <code>l10n_cssk_partner_balances</code>, <code>l10n_cssk_payment_reliability</code>, <a href="../../../l10n_cssk_public_holidays/static/description/index.html"><code>l10n_cssk_public_holidays</code></a>, <code>l10n_cssk_receipt_capture</code>, <code>l10n_cssk_registry_verify</code>, <code>l10n_cssk_reports_footprint_ee</code>, <code>l10n_cssk_submission_base</code>, <code>l10n_cssk_vat_return_base</code>, <code>l10n_cz_datadance</code>, <code>l10n_cz_invoice</code>, <code>l10n_cz_statutory</code>, <code>l10n_cz_vat_status</code>, <code>l10n_sk_datadance</code>, <code>l10n_sk_invoice</code>, <code>l10n_sk_statutory</code>, <code>l10n_sk_vehicle_tax</code>, <code>purchase_order_advance_invoice</code>, <a href="../../../sale_order_advance_invoice/static/description/index.html"><code>sale_order_advance_invoice</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>Every Czech and Slovak statutory module of this localization — VAT returns,
@@ -51,7 +51,9 @@ first of them, or with the full suites
   date on documents, with optional VAT deferral entries;</li>
 <li>the <strong>statutory footprint</strong> of a posted document;</li>
 <li>the <strong>life cycle shared by all statutory filings</strong> — compute, export,
-  mark submitted, amend — and the <strong>filed vs computed</strong> comparison screens;</li>
+  mark submitted, amend — with a <strong>readiness panel</strong> saying what the company
+  still lacks to export each form, and the <strong>filed vs computed</strong> comparison
+  screens;</li>
 <li>a <strong>statement account mapping</strong> for charts that do not use the standard
   account codes.</li>
 </ul>
@@ -89,6 +91,10 @@ Localization</strong>:</p>
 <td>The date that puts a vendor bill, refund or receipt into a VAT period: its <em>accounting date</em> (the default) or its <em>taxable supply date</em> — see <a href="#vat-period-declared">VAT period declared</a>.</td>
 </tr>
 <tr>
+<td>Filing readiness</td>
+<td>Read-only: what the company still lacks for each installed statutory form — see <a href="#readiness">Filing readiness</a>.</td>
+</tr>
+<tr>
 <td>Year-end closing journals</td>
 <td>The journals holding the year-end closing and reopening entries (e.g. <em>UZAVIERKA</em>, <em>OTVORENIE</em>). Their entries are left out of the financial statements, the income-tax return and the financial reports, so that closing the year does not wipe out the balance sheet and the profit and loss. Leave empty if the year is never closed in this database.</td>
 </tr>
@@ -115,9 +121,13 @@ entered there into <em>Trade Registry</em> if that was empty.</p>
 <h2 id="partners">Contacts and the IČO</h2>
 <p>On contacts whose country is the Czech Republic or Slovakia:</p>
 <ul>
-<li>The company registry field is labelled <strong>IČO</strong>, and it is shown on
-  individuals too (Odoo normally shows it only on companies), because a
-  sole trader buying online is created as a person and still has an IČO.</li>
+<li>The <strong>IČO</strong> is shown beside the VAT number, whichever country's Odoo
+  localization is installed: a Czech customer on a Slovak database has it
+  there as well. It is shown on individuals too (Odoo normally shows it only
+  on companies), because a sole trader buying online is created as a person
+  and still has an IČO, and on a contact person of a company, read-only,
+  because there it is the company's own number. The copy Odoo keeps under
+  <em>Sales &amp; Purchase → Misc</em> is hidden for these partners.</li>
 <li>The IČO is <strong>checked when you save</strong>: it must have 6 to 8 digits and a
   valid check digit (the weighted modulo-11 used by both countries). A wrong
   value is refused with a message naming the company — typing the company name,
@@ -125,7 +135,8 @@ entered there into <em>Trade Registry</em> if that was empty.</p>
 <li>A valid IČO is stored <strong>with leading zeros to eight digits</strong>: <code>580007</code>
   becomes <code>00580007</code>.</li>
 <li><strong>Entity Type</strong> appears before the VAT number, for classifying the partner
-  in statutory forms.</li>
+  in statutory forms. It offers only the types of the partner's country, and
+  is hidden for partners of other countries.</li>
 </ul>
 <p>Contacts of other countries are not checked: a German <code>HRB 12345</code> is accepted
 as it is.</p>
@@ -139,8 +150,9 @@ as it is.</p>
   normally only pick one. The offices listed are those of the fiscal
   countries of the companies currently <strong>selected</strong> in the company switcher:
   working in a Czech and a Slovak company at once, you see both.</li>
-<li><strong>Person / Entity Types</strong> — legal entity, natural person and similar
-  categories per country, loaded the same way.</li>
+<li><strong>Person / Entity Types</strong> — legal entity and natural person for each of
+  the two countries (codes SK-PO, SK-FO, CZ-PO, CZ-FO), installed with this
+  module, so they exist whichever country's statutory module is installed.</li>
 <li><strong>Statement account mapping</strong> — see <a href="#account-mapping">below</a>. Visible to
   accounting administrators.</li>
 </ul>
@@ -298,10 +310,60 @@ The Slovak withholding and transaction tax notices, which are monthly, pick
 their month in the same control. A filing whose period is not a whole
 calendar month or quarter, or whose version is not valid for it, saves (a
 draft, or a historical filing as it was filed) but its XML is not exported.</p>
+<p><strong>Filing deadlines.</strong> Where a form computes its filing deadline (the VAT
+return, for instance), a deadline falling on a Saturday, a Sunday or a public
+holiday of the country moves to the next working day:
+<a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/#paragraf-27.odsek-4">§ 27 ods. 4 of the daňový poriadok No. 563/2009 Z. z.</a>
+and <a href="https://e-sbirka.gov.cz/sb/2009/280">§ 33 odst. 4 of the daňový řád No. 280/2009 Sb.</a>. A
+memorial day (<em>pamätný deň</em> / <em>významný den</em>) is a working day. The OSS
+return is the exception: its deadline is set by EU law and does not move.</p>
 <p><strong>Historical filings.</strong> A filing migrated from a previous system is in state
 <em>Historical filing</em>: it records what was actually filed and cannot be
 computed, exported or submitted. It can be amended, and it can be compared
 with what Odoo computes for its period (<em>Compare with computed</em>, see below).</p>
+<h2 id="readiness">Filing readiness</h2>
+<p>The VAT return, the control statement, the EC sales list, the OSS return, the
+income-tax return, the financial statements and several forms of the country
+modules show a yellow panel at the top of the form when the company is not
+ready to file it: <em>What this company still lacks for this form</em>, one line per
+item, each with a link that opens the record to fix (the company, a tax).</p>
+<table>
+<thead>
+<tr>
+<th>Mark</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Blocks export</strong></td>
+<td>A check the export enforces. While it stands, <em>Export XML</em> refuses with the same words — the company's VAT number, for instance, or the tax office the country module requires.</td>
+</tr>
+<tr>
+<td><strong>Check</strong></td>
+<td>Advisory; it never stops the export.</td>
+</tr>
+</tbody>
+</table>
+<p>The advisory items this module adds: the company's fiscal country is not the
+Czech Republic or Slovakia; a form that identifies the company by its IČO
+finds no valid one; a form that differs between a legal entity and a natural
+person finds no <em>Entity Type</em> on the company; a VAT return or control
+statement is monthly while the company's previous VAT return was quarterly,
+or the other way round. Each form adds the taxes used in its period that it
+cannot read; its own page says which. With
+<a href="../../../l10n_cssk_guardrails/static/description/index.html"><code>l10n_cssk_guardrails</code></a> installed, the VAT
+return, the control statement and the EC sales list also list what the
+statutory checks find in their period, as advisory items.</p>
+<p>The panel covers the company's master data and the set-up of the taxes it
+used. Checks on the statement's own rows (a missing customer VAT number, the
+form's control rules) still run at export, as before. A historical filing
+shows no panel.</p>
+<p><em>Accounting → Configuration → Settings</em>, block <strong>Czech / Slovak
+Localization</strong>, <strong>Filing readiness</strong> shows the same for every installed form
+at once: one line per form, either <em>nothing missing in the master data</em> or the
+number of items, which unfolds to the items with their links. No period is
+chosen there, so the tax checks read the documents of the last twelve months.</p>
 <h2 id="comparisons">Filed vs computed</h2>
 <p><em>Accounting → Reporting → Statutory Reports → Filed vs computed</em>:</p>
 <ul>
@@ -427,10 +489,11 @@ mapping applies to the preview, the XML and the drill-down alike.</p>
 <li><em>VAT period declared</em> is not checked against the statutory time limits.</li>
 <li>VAT deferral entries go to the first miscellaneous journal of the company;
   the journal cannot be chosen. A company with none gets an error on posting.</li>
-<li><em>Export warnings</em> are shown on the filing's chatter and in the export
-  notification; the filing forms do not yet show them as a banner.</li>
+<li>The readiness panel says what the company's master data and taxes lack. It
+  does not promise that the export will pass: the checks on the statement's
+  rows and the schema validation come only at export.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text checked against module version: 19.0.1.22.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/">Zákon č. 563/2009 Z. z. o správe daní (daňový poriadok) a o zmene a doplnení niektorých zákonov</a></li><li><a href="https://e-sbirka.gov.cz/sb/2009/280">Zákon č. 280/2009 Sb., daňový řád</a></li></ul><p>Text checked against module version: 19.0.1.28.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

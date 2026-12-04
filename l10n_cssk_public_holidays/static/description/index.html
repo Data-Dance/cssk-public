@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Public Holidays: Slovakia and Czech Republic</title>
 <meta name="cssk-guide-topic" content="payroll">
-<meta name="cssk-guide-order" content="22">
+<meta name="cssk-guide-order" content="23">
 <meta name="cssk-guide-country" content="both">
 <style>
 body{margin:0;background:#fff;color:#1f2328;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="../../../l10n_cssk_public_holidays/static/description/index_sk.html">Slovenčina</a> · <a href="../../../l10n_cssk_public_holidays/static/description/index_cs.html">Čeština</a></nav>
 <h1>Public Holidays: Slovakia and Czech Republic</h1>
 <p class="cssk-summary">Generates the Slovak and Czech days of rest into the OCA public holiday calendar, year by year, with the statutory exceptions, and keeps the Slovak ones as public holidays of the working schedules.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.0.2</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>calendar_public_holiday</code>, <code>resource</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.1.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>calendar_public_holiday</code>, <code>resource</code>, <a href="../../../l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a></td></tr><tr><th>Extended by</th><td><a href="../../../l10n_sk_hr_payroll_base/static/description/index.html"><code>l10n_sk_hr_payroll_base</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>Leave counting and attendance must not count a day of rest as a working day.
@@ -60,6 +60,10 @@ module applies:</p>
 <p><strong>Czech Republic</strong> — <a href="https://e-sbirka.gov.cz/sb/2000/245">§ 1 to § 3 of Act No. 245/2000 Coll.</a>:
 1 January, Good Friday (since 2016), Easter Monday, 1 May, 8 May, 5 July,
 6 July, 28 September, 28 October, 17 November and 24–26 December.</p>
+<p>The rules themselves live in <code>l10n_cssk_core</code>, which this module requires,
+because the statutory filing deadlines of the localization move past the
+same days of rest. Editing or deleting a line here changes leave and
+attendance, never a filing deadline.</p>
 <h2 id="usage">How it runs</h2>
 <ul>
 <li>At installation the current and the next year are generated for both
@@ -128,7 +132,7 @@ from the previous month on, the holidays of a country taken off the list.</p>
 <li>Sundays are not generated: the calendar lists holidays, and working time is
   defined by the employee's working schedule.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/">Zákon Národnej rady Slovenskej republiky č. 241/1993 Z. z. o štátnych sviatkoch, dňoch pracovného pokoja a pamätných dňoch</a></li><li><a href="https://e-sbirka.gov.cz/sb/2000/245">Zákon č. 245/2000 Sb., o státních svátcích, o ostatních svátcích, o významných dnech a o dnech pracovního klidu</a></li></ul><p>Text checked against module version: 19.0.1.0.2 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1993/241/">Zákon Národnej rady Slovenskej republiky č. 241/1993 Z. z. o štátnych sviatkoch, dňoch pracovného pokoja a pamätných dňoch</a></li><li><a href="https://e-sbirka.gov.cz/sb/2000/245">Zákon č. 245/2000 Sb., o státních svátcích, o ostatních svátcích, o významných dnech a o dnech pracovního klidu</a></li></ul><p>Text checked against module version: 19.0.1.1.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="../../../edi_epostak_peppol/static/description/index_sk.html">Slovenčina</a></nav>
 <h1>ePošťák — Peppol e-invoicing</h1>
 <p class="cssk-summary">Sends and receives Peppol e-invoices and business responses through the Slovak access point ePošťák, with your own ePošťák contract or through the Data Dance hosted service.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.1.1</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="../../../edi_base_peppol/static/description/index.html"><code>edi_base_peppol</code></a>, <a href="../../../edi_epostak_base/static/description/index.html"><code>edi_epostak_base</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.2.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="../../../edi_base_peppol/static/description/index.html"><code>edi_base_peppol</code></a>, <a href="../../../edi_epostak_base/static/description/index.html"><code>edi_epostak_base</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p><strong>ePošťák</strong> is a Slovak Peppol access point. These modules connect Odoo to
@@ -151,7 +151,7 @@ broker</strong>:</p>
 <tbody>
 <tr>
 <td>Broker URL</td>
-<td>Setting it switches the database to broker mode; clearing it returns to a direct ePošťák contract</td>
+<td>Setting it switches the database to broker mode; once saved, it can no longer be changed on this page</td>
 </tr>
 <tr>
 <td>Broker key ID</td>
@@ -167,6 +167,18 @@ broker</strong>:</p>
 Firm ID are then neither used nor needed — the broker decides which companies
 the database may act for. <strong>Test Connection</strong> asks the broker exactly that
 and reports an error if it lists no company for this database.</p>
+<p>Once the Broker URL is saved, the connection is managed by Data Dance and the
+section is read-only: the Broker URL and Broker key ID cannot be edited, the
+Broker key is not shown, and the settings that only configure a direct
+contract — the credentials, the Firm ID, <em>Configured key</em>, the OAuth scope —
+are hidden, as is the transfer tuning (poll page sizes, timeouts, failure
+thresholds, delivery-status tracking). The environment is shown but cannot
+be changed: it is the broker account's. In the sandbox the warning says that
+invoices go to the Data Dance test partner and come back as a vendor bill
+from the same customer, and that live operation starts once the company
+chooses Data Dance as its provider on the Finančná správa portal and the
+registration completes. To return to a direct ePošťák contract, ask Data
+Dance.</p>
 <p>Everything else — documents, statuses, collection, the reachability check —
 works the same. Failures arrive already classified: the database's key was
 refused, the document or address was refused (fix it, it will fail the same
@@ -368,13 +380,14 @@ participant is reported as not network-ready.</p>
 <li>A send that fails permanently is not retried automatically. A temporary
   failure is retried after ePošťák's Retry-After or a growing pause, at most
   five times (see <a href="../../../edi_base/static/description/index.html#sending">sending</a>).</li>
-<li><em>Configured key</em> reads "No secret configured yet" in broker mode, which is
-  expected there.</li>
+<li>A Peppol document with its attachments may be up to <strong>22 MB</strong>, ePošťák's
+  limit (instead of the general 10 MB); a larger one is refused before it is
+  sent (see <a href="../../../edi_base_peppol/static/description/index.html#sending">attachments</a>).</li>
 <li>Whether ePošťák is a certified provider of the delivery service under
   § 76a of the VAT Act is a question for ePošťák; this module does not check
   it.</li>
 </ul>
-<footer><p>Text checked against module version: 19.0.1.1.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text checked against module version: 19.0.1.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

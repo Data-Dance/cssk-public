@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daňové priznanie k DPH OSS — úprava pre Úniu (DPOSS_EU)</title>
 <meta name="cssk-guide-topic" content="vat">
-<meta name="cssk-guide-order" content="12">
+<meta name="cssk-guide-order" content="13">
 <meta name="cssk-guide-country" content="sk">
 <style>
 body{margin:0;background:#fff;color:#1f2328;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../l10n_sk_oss/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>Daňové priznanie k DPH OSS — úprava pre Úniu (DPOSS_EU)</h1>
 <p class="cssk-summary">Slovenské daňové priznanie v osobitnej úprave pre Úniu ako eFormulár Finančnej správy DPOSS_EUv01 v celoeurópskej štruktúre, overené voči úradnej schéme.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.0.1</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_cssk_oss_base/static/description/index_sk.html"><code>l10n_cssk_oss_base</code></a>, <code>l10n_sk</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.1.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_cssk_oss_base/static/description/index_sk.html"><code>l10n_cssk_oss_base</code></a>, <code>l10n_sk</code></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Slovenská zdaniteľná osoba, ktorá uplatňuje <strong>osobitnú úpravu pre Úniu</strong>,
@@ -151,7 +151,9 @@ validáciou, ale do formulára na portáli sa nahrá ako prázdne priznanie.</p>
 <h2 id="setup">Nastavenie</h2>
 <ul>
 <li><strong>DIČ</strong> (<em>Tax ID</em>) spoločnosti musí byť IČ DPH: <code>SK</code> a 10 číslic (číslo
-  zadané bez predpony sa prijme a zapíše s ňou). Export čokoľvek iné odmietne.</li>
+  zadané bez predpony sa prijme a zapíše s ňou). Export čokoľvek iné
+  odmietne a <a href="../../../l10n_cssk_oss_base/static/description/index_sk.html#export">panel pripravenosti</a> priznania
+  to ukáže vopred ako položku, ktorá blokuje export.</li>
 <li>Verzia tlačiva sa nainštaluje s modulom. Na každom priznaní zvoľte
   <em>DP DPH — úprava pre Úniu (DPOSS_EUv01)</em>.</li>
 <li>Dane OSS v Odoo nastavte podľa
@@ -183,7 +185,7 @@ nevytvára.</p>
   <a href="../../../l10n_cssk_oss_base/static/description/index_sk.html#limitations">spoločný návod</a>; vlastné kontroly
   portálu prebehnú až po nahraní súboru tam.</li>
 </ul>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.0.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.1.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

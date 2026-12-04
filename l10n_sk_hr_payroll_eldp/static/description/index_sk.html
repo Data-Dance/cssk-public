@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SK ELDP — evidenčný list dôchodkového poistenia</title>
 <meta name="cssk-guide-topic" content="payroll">
-<meta name="cssk-guide-order" content="15">
+<meta name="cssk-guide-order" content="16">
 <meta name="cssk-guide-country" content="sk">
 <style>
 body{margin:0;background:#fff;color:#1f2328;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../l10n_sk_hr_payroll_eldp/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>SK ELDP — evidenčný list dôchodkového poistenia</h1>
 <p class="cssk-summary">Evidenčný list dôchodkového poistenia za kalendárny rok — vymeriavací základ a obdobie poistenia každého zamestnanca zostavené z výplatných pások roka a vyexportované ako hromadné XML pre Sociálnu poisťovňu.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.1.5</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_cssk_payroll_declaration_base/static/description/index_sk.html"><code>l10n_cssk_payroll_declaration_base</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.1.5</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_cssk_payroll_declaration_base/static/description/index_sk.html"><code>l10n_cssk_payroll_declaration_base</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="../../../l10n_sk_hr_payroll_bundle/static/description/index_sk.html"><code>l10n_sk_hr_payroll_bundle</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p><strong>Iba obdobia pred 1. januárom 2026.</strong> Povinnosť predkladať ELDP za nové
@@ -145,6 +145,12 @@ priezvisko</strong>, všetko pred ním meno; ak je nainštalovaný
 <p>Generovanie sa zastaví, ak údaje spoločnosti nie sú úplné, ak zamestnanec
 nemá platné rodné číslo alebo dátum narodenia, alebo ak za rok neexistuje
 žiadna výplatná páska.</p>
+<p>Na oboch mzdových jadrách ELDP kontroluje poistné základy, ktoré si každá
+výplatná páska uložila pri výpočte. Žiadna suma sa nemení. Jeho obdobia
+končia rokom 2025 a výplatné pásky vypočítané vtedy uložené základy nemajú,
+takže ELDP sa vygeneruje ako doteraz a ukáže upozornenie, ktoré ich menuje.
+Opravný variant nemá a pre chýbajúce záznamy sa nikdy nezastaví. Pozri
+<a href="../../../l10n_sk_hr_payroll_base/static/description/index_sk.html#recorded-funds">Uchované poistné základy</a>.</p>
 <h2 id="output">Obsah záznamu</h2>
 <table>
 <thead>
@@ -200,7 +206,7 @@ nemá platné rodné číslo alebo dátum narodenia, alebo ak za rok neexistuje
   (verzia 1.3).</li>
 <li>Overenie voči schéme kontroluje tvar súboru, nie sumy.</li>
 </ul>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/461/">Zákon č. 461/2003 Z. z. o sociálnom poistení</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.1.4 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/461/">Zákon č. 461/2003 Z. z. o sociálnom poistení</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.1.5 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

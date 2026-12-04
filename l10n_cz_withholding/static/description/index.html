@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="../../../l10n_cz_withholding/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ Withholding Tax — Statement, Notice of Income Paid Abroad, Tax Securing Report</h1>
 <p class="cssk-summary">The annual vyúčtování daně vybírané srážkou podle zvláštní sazby daně (§ 38d odst. 9 of the Income Tax Act), month by month from the withholding account, exported as the EPO DPSVD2 XML; the notice of income paid abroad (§ 38da, DPSHL1) and the report of tax secured (§ 38e, DPSZD1), one per payee and payment. Each is validated against the official XSD.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.1.2</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="../../../l10n_cz_statutory/static/description/index.html"><code>l10n_cz_statutory</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.2.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="../../../l10n_cz_statutory/static/description/index.html"><code>l10n_cz_statutory</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>A payer who withholds tax at the special rate (on dividends and other
@@ -244,6 +244,10 @@ payment.</p>
 </tr>
 </tbody>
 </table>
+<p>A deadline that falls on a Saturday, a Sunday or a svátek moves to the next
+working day (§ 33 odst. 4 of the daňový řád): the exempt income of 2025 was
+due on Monday 2 February 2026. The deadline shown moves; ř. 29a keeps the
+splatnost as § 38d odst. 3 states it.</p>
 <p>Exempt interest is notified only for the months in which it exceeds
 300 000 Kč for the payee (§ 38da odst. 5 písm. a); the form reminds you,
 it does not add the month up. A <strong>Následné oznámení</strong> is made from a
@@ -265,12 +269,30 @@ tiskopis 25 5477).</p>
    it.</li>
 <li>Fill the day of the accounting event (ř. 10), the decisive day (ř. 11)
    and, once paid, the day of the payment (ř. 12). The deadline shown is
-   the end of the month after the decisive day.</li>
+   the end of the month after the decisive day, moved off a Saturday, a
+   Sunday or a svátek to the next working day.</li>
 <li><strong>Check</strong>, <strong>Export XML</strong>, load, <strong>Mark as Submitted</strong>.</li>
 </ol>
 <p>A regular report for a resident of the Union or the EEA is refused. The
 rate <strong>E</strong> (0 %) exists for a <strong>Následné hlášení</strong> that takes back a
 securing made wrongly, and only there.</p>
+<h2 id="readiness">Filing readiness</h2>
+<p>The statement and both documents show, above the sheet, what the company still
+lacks for them. Settings → Accounting → Filing readiness shows one
+line per form.</p>
+<ul>
+<li>Blocks the export: no competent finanční úřad (c_ufo_cil) or one that cannot
+  be filed, and no DIČ. The export refused these before; the documents' Check
+  now names the same items, word for word, instead of a second test of the tax
+  office.</li>
+<li>Check: who files (legal entity or natural person) is not set, and the name of
+  the natural person or of the person entitled to sign is missing, as on the
+  DPH forms, since all three carry the same filer block.</li>
+<li>Check, the statement only: journal entries still in draft on its withholding
+  accounts between the start of the period and the payment cutoff, which the
+  computation leaves out; and an account shared with the statement of the other
+  kind of income in the same year, which would count the same tax in both.</li>
+</ul>
 <h2 id="limitations">Limitations</h2>
 <ul>
 <li><strong>One kind of tax per account.</strong> The statement cannot tell the tax
@@ -305,7 +327,7 @@ securing made wrongly, and only there.</p>
   that took the duties over under § 38c odst. 3, and the statement of
   advance tax on wages, which is a different form.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/1992/586">Zákon č. 586/1992 Sb., o daních z příjmů</a></li></ul><p>Text checked against module version: 19.0.1.1.2 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/1992/586">Zákon č. 586/1992 Sb., o daních z příjmů</a></li></ul><p>Text checked against module version: 19.0.1.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

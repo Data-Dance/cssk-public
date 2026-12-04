@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../l10n_sk_fiscal_year_closing/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>SK účtovná závierka — závierkové účty 701 / 702 / 710</h1>
 <p class="cssk-summary">Uzavretie účtovných kníh na konci roka cez závierkové účty 710, 702 a 701 — a predovšetkým to, aby sa na tieto účty vôbec dalo účtovať.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.1.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Nainštaluje sa sám, keď sú nainštalované</th><td><code>l10n_sk</code>, <code>account_fiscal_year_closing</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.2.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Nainštaluje sa sám, keď sú nainštalované</th><td><code>l10n_sk</code>, <code>account_fiscal_year_closing</code></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>V podvojnom účtovníctve sa účtovné knihy na konci roka uzatvárajú cez tri
@@ -177,18 +177,25 @@ takže zostatok každého partnera sa prenesie do nového roka; ostatné účty 
 uzatvárajú zostatkom.</p>
 <p>Pred prvou uzávierkou:</p>
 <ul>
-<li><strong>Založte denník pre uzávierku</strong>, napríklad <em>UZAV</em> typu <em>Rôzne</em>, a nastavte
-  ho ako <em>Journal</em> každého kroku — v šablóne alebo priamo v uzávierke. Bez
-  neho modul použije denník s kódom <code>MISC</code> alebo prvý denník typu <em>Rôzne</em>.</li>
-<li><strong>Zaraďte tento denník medzi denníky koncoročnej uzávierky spoločnosti</strong>
-  (pole <em>Denníky koncoročnej uzávierky</em>, ktoré pridáva
-  <a href="../../../l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a>). Štatutárna účtovná
+<li><strong>Denník pre uzávierku je pripravený.</strong> Každá slovenská spoločnosť dostane
+  vlastný denník <strong>Year-end closing</strong> (kód <em>UZAV</em>) pri inštalácii či
+  aktualizácii modulu aj pri neskoršom načítaní slovenskej účtovej osnovy.
+  Kroky uzávierky ho predvolene použijú namiesto <code>MISC</code>. Zároveň sa zaradí
+  medzi <strong>denníky koncoročnej uzávierky</strong> spoločnosti (pole <em>Denníky
+  koncoročnej uzávierky</em>, ktoré pridáva
+  <a href="../../../l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a>): štatutárna účtovná
   závierka aj daňové priznanie k dani z príjmov zápisy v týchto denníkoch
   vynechávajú a <a href="../../../l10n_cssk_account_financial_report/static/description/index_sk.html"><code>l10n_cssk_account_financial_report</code></a>
-  to vie urobiť aj v účtovných zostavách. Inak sa uzávierkové zápisy počítajú
-  ako bežné účtovné prípady a k poslednému dňu roka je každý uzavretý účet
-  nulový. V tejto verzii pole nie je na žiadnom formulári; nastaví ho
-  administrátor, napríklad importom do zoznamu spoločností.</li>
+  to vie urobiť aj v účtovných zostavách. Inak by sa uzávierkové zápisy
+  počítali ako bežné účtovné prípady a k poslednému dňu roka by bol každý
+  uzavretý účet nulový.</li>
+<li><strong>Bežné zápisy do tohto denníka nepatria.</strong> Ak už spoločnosť mala denník
+  s kódom <em>UZAV</em> s bežnými zápismi, predvolene sa nepoužije ani sa
+  z výkazov nevynechá — vypadli by s ním aj bežné zápisy. Zaúčtovaná
+  uzávierka zaradí svoj denník medzi denníky koncoročnej uzávierky, len ak
+  obsahuje iba uzávierky, a zoznam pred uzávierkou upozorní, keď má
+  uzávierka účtovať do denníka, v ktorom sú aj bežné zápisy. Uzávierka, ktorú
+  staršia verzia zaúčtovala do <code>MISC</code>, sa nepresúva.</li>
 <li><strong>Šablónu si prejdite s účtovníkom.</strong> Do každej uzávierky sa skopíruje,
   takže úpravy v uzávierke platia len pre ňu.</li>
 </ul>
@@ -259,9 +266,10 @@ naň má predkontácie <em>Preúčtovanie schváleného zisku (431 na 428)</em> 
 <h2 id="pre-close">Pred uzavretím roka</h2>
 <p>Formulár závierky uvedie, čo treba najprv skontrolovať: nezaúčtované doklady,
 medzery v číslovaní, zostatky na účtoch 431, 395 a 261, koncepty výplatných
-listín, nezaúčtované odpisy a nepodané priznanie k DPH za posledné obdobie.
-Zoznam je len informatívny.</p>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/431/">Zákon č. 431/2002 Z. z. o účtovníctve</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/740/">Oznámenie Ministerstva financií Slovenskej republiky č. 740/2002 Z. z. o vydaní opatrenia, ktorým sa ustanovujú podrobnosti o postupoch účtovania a rámcovej účtovej osnove pre podnikateľov účtujúcich v sústave podvojného účtovníctva</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.1.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+listín, nezaúčtované odpisy, nepodané priznanie k DPH za posledné obdobie
+a denník uzávierky, v ktorom sú aj bežné zápisy. Zoznam je len
+informatívny.</p>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/431/">Zákon č. 431/2002 Z. z. o účtovníctve</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/740/">Oznámenie Ministerstva financií Slovenskej republiky č. 740/2002 Z. z. o vydaní opatrenia, ktorým sa ustanovujú podrobnosti o postupoch účtovania a rámcovej účtovej osnove pre podnikateľov účtujúcich v sústave podvojného účtovníctva</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

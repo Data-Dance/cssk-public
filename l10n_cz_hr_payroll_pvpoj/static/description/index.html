@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CZ Social Insurance Overview (PVPOJ)</title>
 <meta name="cssk-guide-topic" content="payroll">
-<meta name="cssk-guide-order" content="4">
+<meta name="cssk-guide-order" content="5">
 <meta name="cssk-guide-country" content="cz">
 <style>
 body{margin:0;background:#fff;color:#1f2328;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -158,7 +158,7 @@ by then files those months. A month before 2025 is refused too: only the
 </tr>
 <tr>
 <td>employee premium (<code>pojistneZamestnance</code>)</td>
-<td>the sum of each employee's <em>Social Insurance Total (Employee)</em> (<code>SOCIALEETOT</code>), rounded <strong>up</strong> per employee</td>
+<td>the sum of each employee's <em>Social Insurance Total (Employee)</em> (<code>SOCIALEETOT</code>), rounded <strong>up</strong> per employee; for a working pensioner, the premium <strong>before</strong> the discount below</td>
 </tr>
 <tr>
 <td>total premium (<code>pojistneCelkem</code>)</td>
@@ -169,8 +169,12 @@ by then files those months. A month before 2025 is refused too: only the
 <td>count and sum of the assessment bases of the employees who have a discount; the discount itself is 5 % of that sum, rounded <strong>up</strong> (<em>§ 7b odst. 1</em>)</td>
 </tr>
 <tr>
+<td>working pensioners' discount (<code>slevyZamestnancu</code>)</td>
+<td>count and sum of the assessment bases of the employees whose payslip has a <em>Working Pensioner Discount (Employee)</em> line (<code>SOCIAL_PENSIONER</code>), and the total of those lines — 6.5 % of each employee's base, rounded <strong>up</strong> per employee on the payslip</td>
+</tr>
+<tr>
 <td>amount to pay (<code>pojistneUhrada</code>)</td>
-<td>total premium less the discount</td>
+<td>total premium less the employer's discount and the working pensioners' discount</td>
 </tr>
 <tr>
 <td>discount annex (<code>slevaZamestnanci</code>)</td>
@@ -187,7 +191,10 @@ by then files those months. A month before 2025 is refused too: only the
 </tbody>
 </table>
 <p>When no payslip of the month carries a discount, the discount block and annex
-are left out.</p>
+are left out; likewise the working pensioners' block when no payslip has the
+pensioner discount. Whether an employee gets it is set by <em>Working pensioner
+discount</em> on the contract, see the
+<a href="../../../l10n_cz_hr_payroll_base/static/description/index.html">Czech payroll guide</a>.</p>
 <h2 id="limitations">Limitations</h2>
 <ul>
 <li><strong>Not for periods from January 2026</strong> except the case described under
@@ -212,7 +219,7 @@ are left out.</p>
   overview from this module has been confirmed by a live ČSSZ submission;
   check the first one by hand.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/1992/589">Zákon č. 589/1992 Sb., o pojistném na sociální zabezpečení a příspěvku na státní politiku zaměstnanosti</a></li><li><a href="https://e-sbirka.gov.cz/sb/2025/323">Zákon č. 323/2025 Sb., o jednotném měsíčním hlášení zaměstnavatele</a></li><li><a href="https://e-sbirka.gov.cz/sb/2025/360">Zákon č. 360/2025 Sb., kterým se mění některé zákony v souvislosti s přijetím zákona o jednotném měsíčním hlášení zaměstnavatele</a></li></ul><p>Text checked against module version: 19.0.1.1.5 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/1992/589">Zákon č. 589/1992 Sb., o pojistném na sociální zabezpečení a příspěvku na státní politiku zaměstnanosti</a></li><li><a href="https://e-sbirka.gov.cz/sb/2025/323">Zákon č. 323/2025 Sb., o jednotném měsíčním hlášení zaměstnavatele</a></li><li><a href="https://e-sbirka.gov.cz/sb/2025/360">Zákon č. 360/2025 Sb., kterým se mění některé zákony v souvislosti s přijetím zákona o jednotném měsíčním hlášení zaměstnavatele</a></li></ul><p>Text checked against module version: 19.0.1.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

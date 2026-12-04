@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="../../../l10n_sk_fiscal_year_closing/static/description/index_sk.html">Slovenčina</a></nav>
 <h1>SK Year-End Closing (accounts 701 / 702 / 710)</h1>
 <p class="cssk-summary">Closes the Slovak books at year end through the closing accounts 710, 702 and 701, and makes those accounts postable in the first place.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.1.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Installs itself when these are installed</th><td><code>l10n_sk</code>, <code>account_fiscal_year_closing</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.2.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Installs itself when these are installed</th><td><code>l10n_sk</code>, <code>account_fiscal_year_closing</code></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>Slovak double-entry bookkeeping closes the year through three <strong>closing
@@ -175,20 +175,26 @@ so every partner's balance is carried into the new year; all other accounts
 are closed by their balance.</p>
 <p>Before the first closing:</p>
 <ul>
-<li><strong>Create a journal for the closing</strong>, for example <em>UZAV</em> of type
-  <em>Miscellaneous</em>, and set it as the <em>Journal</em> of each step — on the template
-  or on the closing itself. Without one, the engine uses the journal with
-  code <code>MISC</code>, or the first miscellaneous journal.</li>
-<li><strong>Register that journal as a year-end closing journal of the company</strong>
-  (field <em>Year-end closing journals</em>, <em>Denníky koncoročnej uzávierky</em> in
-  Slovak, provided by <a href="../../../l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>). The
-  statutory financial statements and the income tax return leave entries in
-  those journals out, and <a href="../../../l10n_cssk_account_financial_report/static/description/index.html"><code>l10n_cssk_account_financial_report</code></a>
-  can do the same in the ledger reports. Otherwise the closing entries count
-  as ordinary activity, and on the last day of the year every closed account
-  shows zero. In this version the field is not shown on any form; an
-  administrator sets it, for example by importing it into the list of
-  companies.</li>
+<li><strong>The closing journal is ready.</strong> Every Slovak company gets a journal of
+  its own, <strong>Year-end closing</strong> (code <em>UZAV</em>), when the module is installed or
+  upgraded and when the Slovak chart is loaded later. The closing steps use it
+  by default instead of <code>MISC</code>. It is also registered as a <strong>year-end closing
+  journal</strong> of the company (field <em>Year-end closing journals</em>, <em>Denníky
+  koncoročnej uzávierky</em> in Slovak, provided by
+  <a href="../../../l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>): the statutory financial
+  statements and the income tax return leave entries in those journals out,
+  and <a href="../../../l10n_cssk_account_financial_report/static/description/index.html"><code>l10n_cssk_account_financial_report</code></a>
+  can do the same in the ledger reports. Otherwise the closing entries would
+  count as ordinary activity, and on the last day of the year every closed
+  account would show zero.</li>
+<li><strong>Keep ordinary entries out of that journal.</strong> If a company already had a
+  journal with code <em>UZAV</em> holding ordinary entries, it is neither used by
+  default nor left out of the statements — that would drop the ordinary
+  entries too. Posting a closing hands its journal to the year-end closing
+  journals only when the journal holds nothing but closings, and the pre-close
+  list warns when a closing is set to post into a journal that also holds
+  ordinary entries. A closing posted into <code>MISC</code> by an earlier version is not
+  moved.</li>
 <li><strong>Review the template with your accountant.</strong> It is copied into each
   closing, so changes made there apply to that closing only.</li>
 </ul>
@@ -257,9 +263,10 @@ provides the templates <em>Preúčtovanie schváleného zisku (431 na 428)</em> 
 </ul>
 <h2 id="pre-close">Before closing the year</h2>
 <p>The closing form lists what needs a look first: draft entries, numbering gaps,
-balances on 431, 395 and 261, draft payslips, unposted depreciation and an
-unfiled VAT return for the last period. The list is advisory.</p>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/431/">Zákon č. 431/2002 Z. z. o účtovníctve</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/740/">Oznámenie Ministerstva financií Slovenskej republiky č. 740/2002 Z. z. o vydaní opatrenia, ktorým sa ustanovujú podrobnosti o postupoch účtovania a rámcovej účtovej osnove pre podnikateľov účtujúcich v sústave podvojného účtovníctva</a></li></ul><p>Text checked against module version: 19.0.1.1.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+balances on 431, 395 and 261, draft payslips, unposted depreciation, an
+unfiled VAT return for the last period, and a closing journal that also holds
+ordinary entries. The list is advisory.</p>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/431/">Zákon č. 431/2002 Z. z. o účtovníctve</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/740/">Oznámenie Ministerstva financií Slovenskej republiky č. 740/2002 Z. z. o vydaní opatrenia, ktorým sa ustanovujú podrobnosti o postupoch účtovania a rámcovej účtovej osnove pre podnikateľov účtujúcich v sústave podvojného účtovníctva</a></li></ul><p>Text checked against module version: 19.0.1.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

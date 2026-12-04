@@ -65,7 +65,7 @@ podľa IČO prečítaného z bločku prevezme z registra úradný názov predáv
 </tr>
 <tr>
 <td>Verified</td>
-<td>register odpovedal firmou: názov, adresa, DIČ, IČ DPH, kým je registrácia pre DPH platná, a či je firma aktívna</td>
+<td>register odpovedal firmou: názov, adresa, DIČ, IČ DPH, kým je registrácia pre DPH platná, či je firma aktívna, jej právna forma tak, ako ju uvádza register, a či ide o fyzickú osobu podnikateľa (živnostníka), a nie o spoločnosť</td>
 </tr>
 <tr>
 <td>Register unreachable</td>
@@ -79,6 +79,11 @@ rozhoduje, čo robiť, keď register nie je dostupný; výpadok nikdy nepovažuj
 <p>Ak sa zadá aj názov firmy, porovná sa s názvom v registri a výsledok je
 <em>Matches the register</em> (zhoduje sa), <em>Close, needs a look</em> (podobný, treba
 pozrieť) alebo <em>Does not match</em> (nezhoduje sa).</p>
+<p><strong>Typ subjektu kontaktu.</strong> Keď modul, ktorý overenie používa, uloží odpoveď
+<em>Verified</em> ku kontaktu, nastaví sa podľa nej <strong>Typ subjektu</strong> kontaktu:
+fyzická alebo právnická osoba štátu kontaktu. Už zvolený typ, ktorý hovorí to
+isté, zostane; typ, ktorý registru odporuje alebo patrí druhému štátu, sa
+nahradí. Odpoveď bez právnej formy nenastaví nič.</p>
 <h2 id="setup">Nastavenie</h2>
 <p>Registre sa čítajú cez poskytovateľov automatického dopĺňania partnerov, ktorých
 modul nájde za behu, no sám ich neinštaluje:</p>
@@ -91,7 +96,8 @@ nastavovať.</p>
 <h2 id="cache">Uchované odpovede</h2>
 <p><em>Účtovníctvo → Konfigurácia → CZ/SK lokalizácia → Register lookups</em> zobrazí
 uchované odpovede od najnovšej: kedy, štát, IČO, názov v registri, odpoveď, či
-je firma aktívna a ktorý register odpovedal. Filtre: <em>Verified</em>, <em>Not in the
+je firma aktívna, jej právnu formu a ktorý register odpovedal (zobraziť sa dá
+aj stĺpec <em>Natural person</em>). Filtre: <em>Verified</em>, <em>Not in the
 register</em>, <em>Dissolved</em>; zoskupenie podľa štátu alebo odpovede.</p>
 <ul>
 <li>Odpoveď <em>Verified</em> sa použije znova 24 hodín, odpoveď <em>Not in the register</em>
@@ -112,11 +118,13 @@ register</em>, <em>Dissolved</em>; zoskupenie podľa štátu alebo odpovede.</p>
   javiť ako aktívna.</li>
 <li>ARES nemá pole so stavom; česká firma sa považuje za aktívnu, ak nemá dátum
   zániku.</li>
-<li>Polia overenia, ktoré modul pridáva ku kontaktom, sa nezobrazujú na žiadnej
-  obrazovke.</li>
+<li>Polia overenia, ktoré modul pridáva ku kontaktom (právna forma, fyzická
+  osoba, platiteľ DPH v registri a ďalšie), sa nezobrazujú na žiadnej
+  obrazovke. Viditeľný je len <em>Typ subjektu</em>, ktorý vypĺňa, na formulári
+  kontaktu.</li>
 <li>Popisy na obrazovke nie sú preložené.</li>
 </ul>
-<footer><p>Text overený voči verzii modulu: 19.0.1.0.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text overený voči verzii modulu: 19.0.1.1.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

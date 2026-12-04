@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="../../../l10n_sk_ec_sales/static/description/index_sk.html">Slovenčina</a></nav>
 <h1>SK EC Sales List (Súhrnný výkaz)</h1>
 <p class="cssk-summary">The Slovak EC sales list — súhrnný výkaz — computed from the intra-EU supply taxes of Odoo&#x27;s Slovak chart and exported as Finančná správa XML in the vzor in force for the period.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.7.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="../../../l10n_cssk_ec_summary_base/static/description/index.html"><code>l10n_cssk_ec_summary_base</code></a>, <code>l10n_sk</code>, <a href="../../../l10n_sk_statutory/static/description/index.html"><code>l10n_sk_statutory</code></a></td></tr><tr><th>Extended by</th><td><a href="../../../l10n_sk_datadance/static/description/index.html"><code>l10n_sk_datadance</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.8.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="../../../l10n_cssk_ec_summary_base/static/description/index.html"><code>l10n_cssk_ec_summary_base</code></a>, <code>l10n_sk</code>, <a href="../../../l10n_sk_statutory/static/description/index.html"><code>l10n_sk_statutory</code></a></td></tr><tr><th>Extended by</th><td><a href="../../../l10n_sk_datadance/static/description/index.html"><code>l10n_sk_datadance</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>A Slovak VAT payer that supplies goods or services to customers identified for
@@ -144,6 +144,14 @@ there:</p>
 </table>
 <p>Mind the names: <em>T</em> means goods (<em>tovar</em>) in the Slovak name but triangular in
 the English one.</p>
+<p>A 0 % sale tax with code <strong>1</strong> or <strong>2</strong> is on no row of the DP DPH: rows 13
+to 15 of the return are exempt supplies, goods under § 43 and transport or
+export, while a service with its place of supply in another member state is
+outside Slovak VAT and the first buyer's part of a triangular trade is not
+reported there either. Such a tax therefore needs no tag of the VAT return,
+and neither the return's readiness panel nor the statutory check for
+untagged taxes reports it as missing. A code <strong>0</strong> (goods) tax still does
+belong on the return and is reported when it has no tag.</p>
 <p>The export also needs the company's VAT number and the tax office set as
 <strong>Default tax authority</strong> — see
 <a href="../../../l10n_cssk_ec_summary_base/static/description/index.html#setup">setting up the framework</a>. The
@@ -211,7 +219,7 @@ before the deadline, still lists the whole period.</p>
 <li>A street that does not end in a number is written whole, with the house
   number empty.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text checked against module version: 19.0.1.7.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text checked against module version: 19.0.1.8.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

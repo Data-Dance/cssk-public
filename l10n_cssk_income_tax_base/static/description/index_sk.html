@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../l10n_cssk_income_tax_base/static/description/index.html">English</a> · <b>Slovenčina</b> · <a href="../../../l10n_cssk_income_tax_base/static/description/index_cs.html">Čeština</a></nav>
 <h1>Daňové priznanie k dani z príjmov PO (CZ/SK)</h1>
 <p class="cssk-summary">Obrazovka, na ktorej sa pripravuje daňové priznanie k dani z príjmov právnických osôb (DPPO) — výsledok hospodárenia z účtovníctva, úpravy účtovníka, výpočet dane, XML overené proti schéme a zaúčtovanie splatnej dane.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.7.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <code>mail</code>, <a href="../../../l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a>, <a href="../../../l10n_cssk_submission_base/static/description/index_sk.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="../../../l10n_cz_dppo/static/description/index.html"><code>l10n_cz_dppo</code></a>, <a href="../../../l10n_sk_dppo/static/description/index_sk.html"><code>l10n_sk_dppo</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.8.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <code>mail</code>, <a href="../../../l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a>, <a href="../../../l10n_cssk_submission_base/static/description/index_sk.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="../../../l10n_cz_dppo/static/description/index.html"><code>l10n_cz_dppo</code></a>, <a href="../../../l10n_sk_dppo/static/description/index_sk.html"><code>l10n_sk_dppo</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Daňové priznanie právnickej osoby vychádza z výsledku hospodárenia v
@@ -116,14 +116,22 @@ vybrať verziu tlačiva.</p>
 <li><strong>Exportovať XML.</strong> Vytvorí súbor, overí ho proti oficiálnej schéme (XSD)
    uloženej pri verzii tlačiva a priloží ho k priznaniu; stav sa zmení na
    <em>Exportované</em>. Ak schéma súbor odmietne alebo spoločnosť nemá vyplnené
-   DIČ ani IČ DPH, nič sa nepriloží a hlásenie povie prečo. Verzia bez
-   schémy export odmietne vždy.</li>
-<li><strong>Podajte priznanie</strong> na portáli finančnej správy a potom kliknite na
+   DIČ ani IČ DPH, nič sa nepriloží a hlásenie povie prečo. České priznanie
+   potrebuje aj príslušný finančný úrad (<em>finanční úřad</em>) na spoločnosti a bez
+   neho sa odmietne so správou, ktorá ho menuje, namiesto chyby schémy.
+   Verzia bez schémy export odmietne vždy.</li>
+</ol>
+<p><strong>Čo spoločnosti ešte chýba.</strong> Žltý panel navrchu priznania vymenúva tieto
+   podmienky ešte pred exportom, každú s odkazom na záznam, ktorý treba
+   opraviť: daňová identifikácia a český finančný úrad sú označené <strong>Bráni
+   exportu</strong>; chýbajúce alebo neplatné IČO a chýbajúci <em>Typ subjektu</em> na
+   spoločnosti sú označené <strong>Skontrolovať</strong> a export nezastavia. Pozri
+   <a href="../../../l10n_cssk_core/static/description/index_sk.html#readiness">stránku jadra</a>.
+6. <strong>Podajte priznanie</strong> na portáli finančnej správy a potom kliknite na
    <strong>Označiť ako podané</strong>. Exportovaný súbor sa uloží ako podaný exemplár,
    zaznamená sa dátum a stav sa zmení na <em>Podané</em>. Tlačidlo <strong>Podať</strong> otvorí
    záznam o doručení podania, kde sa uchová potvrdenie o podaní; pri označení
-   ako podané sa takýto záznam otvorí automaticky.</li>
-</ol>
+   ako podané sa takýto záznam otvorí automaticky.</p>
 <p>Podané priznanie sa nedá vymazať. <strong>Vrátiť do konceptu</strong> ho znova otvorí —
 smie to len používateľ s právom <em>Účtovníctvo / Správca</em> — a všetky podané exempláre zostanú
 zachované: každý podaný súbor ostane pri priznaní, aj keď ho nahradí nový.</p>
@@ -168,7 +176,7 @@ len pri verziách tlačiva, ktoré riadok dane určujú.</p>
 <li>Samotné podanie prebieha na portáli finančnej správy; <em>Označiť ako podané</em>
   ho len zaznamená.</li>
 </ul>
-<footer><p>Text overený voči verzii modulu: 19.0.1.7.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text overený voči verzii modulu: 19.0.1.8.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

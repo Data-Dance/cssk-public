@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="../../../l10n_sk_withholding/static/description/index_sk.html">Slovenčina</a></nav>
 <h1>Slovak withholding tax notice</h1>
 <p class="cssk-summary">Resident dividends and author income, actual settlements, OZN4311v26 and Annex A.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.2.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="../../../l10n_sk_base/static/description/index.html"><code>l10n_sk_base</code></a>, <a href="../../../l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.3.1</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="../../../l10n_sk_base/static/description/index.html"><code>l10n_sk_base</code></a>, <a href="../../../l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>Prepare a complete monthly resident withholding notice from the company's
@@ -124,8 +124,10 @@ unlink credits or rewrite posted accounting to bypass a source check.</p>
 <p>Only remittances through the actual filing cutoff are included. Multiple dates
 remain individually retained. Annex A prints one remittance date per income;
 the accountant reviews that presentation from the actual dates.</p>
-<p>Regular filing warns after the following month's 15th, shifted for days of rest.
-The September 2026 exception and Easter are respected. A different date granted
+<p>Regular filing warns after the following month's 15th, moved to the next
+working day when it is a Saturday, a Sunday or a day of rest under Act
+241/1993 for that year (Tax Code section 27(4)). The days of rest come from
+<code>l10n_cssk_core</code>, with Easter and the 2026 exception for 15 September. A different date granted
 by the authority under section 43(11) requires its actual retained decision.</p>
 <p>The exact exported XML and payload are the filing record. Later changes to the
 ledger or recipient's address warn about a possible separate correction; they
@@ -136,6 +138,26 @@ reservations, as well as retained claims from other notices.
 Create correction copies the complete income set and retains the predecessor.
 Confirm its actual filing date against a receipt, not a planned cutoff or the
 time Odoo recorded it. Filed ownership and correction identity survive reset.</p>
+<h2 id="readiness">Filing readiness</h2>
+<p>The form shows, above the sheet, what the company still lacks for the notice.
+The same items block the XML export, with the same message, before anything
+else is checked, so the panel never calls a company ready that the export
+refuses. Settings → Accounting → Filing readiness shows the same line
+for the company.</p>
+<ul>
+<li>Blocks the export: the company is not a Slovak company keeping its books in
+  euro; its DIČ is not ten digits; its IČO is not eight digits; its registered
+  office lacks the name, town, ZIP or country; the notice's Tax Account is not
+  a 342 account. They are the checks "Review sources" has always made, now
+  named with where to fix them.</li>
+<li>Check: journal entries still in draft in the reported month on the accounts
+  the notice reads (its Tax Account and dividend account, or the company's 342
+  and 364 accounts before they are chosen). The notice takes posted entries
+  only, so a dividend or a withholding booked by a draft entry cannot be
+  reported.</li>
+</ul>
+<p>The company's VAT number is not asked for: the notice identifies the payer by
+its DIČ.</p>
 <h2 id="scope">Identity and scope</h2>
 <p>Formal Slovak birth-number checks cover length, embedded date, payment boundary
 and mod11. Nine digits refer to a birth before 1954; the two-digit year alone
@@ -152,7 +174,7 @@ are outside this adapter. OZN4311v26 does not certify a future form vintage.
 The <a href="https://pfseform.financnasprava.sk/Formulare/eFormVzor/DP/form.626.html">official form</a>
 and original schema bytes are pinned in data/SCHEMA_VERSION. Signature and
 transport are separate integrations.</p>
-<footer><p>Text checked against module version: 19.0.1.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text checked against module version: 19.0.1.3.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

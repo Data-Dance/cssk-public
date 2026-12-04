@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../l10n_cz_eet2_pos/static/description/index.html">English</a> · <b>Čeština</b></nav>
 <h1>Místo prodeje — česká EET 2.0</h1>
 <p class="cssk-summary">Eviduje každou zaplacenou objednávku Místa prodeje v českém systému EET 2.0 v okamžiku platby — jen kontaktní část platby —, tiskne potvrzovací kód na účtenku a sděluje zákazníkovi, kdy bude tržba oznámena dodatečně.</p>
-<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.3.1</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_cz_eet2/static/description/index_cs.html"><code>l10n_cz_eet2</code></a>, <code>point_of_sale</code></td></tr><tr><th>Rozšiřují jej</th><td><a href="../../../l10n_cz_eet2_pos_loyalty/static/description/index_cs.html"><code>l10n_cz_eet2_pos_loyalty</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.4.0</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_cz_eet2/static/description/index_cs.html"><code>l10n_cz_eet2</code></a>, <code>point_of_sale</code></td></tr><tr><th>Rozšiřují jej</th><td><a href="../../../l10n_cz_eet2_pos_loyalty/static/description/index_cs.html"><code>l10n_cz_eet2_pos_loyalty</code></a></td></tr></table>
 
 <h2 id="purpose">K čemu slouží</h2>
 <p>S tímto modulem oznamuje každá pokladna Místa prodeje své tržby do českého
@@ -49,7 +49,9 @@ jakým se zprávy opakují a uchovávají, popisuje
 terminály a QR kód zobrazený u pokladny jsou kontaktní platby a zůstávají
 zapnuté. Příznak vypněte u metody, která představuje peníze přijaté na dálku —
 bankovní převod přicházející později, platební bránu u objednávek k vyzvednutí
-—, aby se neevidovala.</p>
+—, aby se neevidovala. Metoda <strong>zákaznický účet</strong> (bez deníku) má příznak
+ve výchozím stavu vypnutý: zapsáním objednávky na účet se žádné peníze
+nepřijímají a tržba se zaeviduje, až zákazník účet uhradí hotově nebo kartou.</p>
 <h3 id="till">2. Pokladna</h3>
 <p><em>Místo prodeje → Konfigurace → Místo prodeje</em>, otevřete pokladnu, záložka
 <strong>EET 2.0</strong>:</p>
@@ -81,8 +83,10 @@ objednávky: objednávka zaplacená napůl hotově a napůl metodou označenou j
 vzdálená oznámí hotovostní polovinu a objednávka bez kontaktních peněz neoznámí
 nic a napíše to do své diskuse. Vrácené peníze nazpět se vyruší.</p>
 <ul>
-<li><strong>Časem tržby</strong> je čas poslední platby, tedy okamžik, na který zákon hledí
-  u platby kartou nebo QR kódem.</li>
+<li><strong>Časem tržby</strong> je čas poslední kontaktní platby, tedy okamžik, na který
+  zákon hledí u platby kartou nebo QR kódem. Řádek s vrácenými penězi se
+  nepočítá: Odoo jej přidává, až když objednávka dorazí na server, takže
+  objednávka zaplacená při výpadku spojení si ponechá čas, kdy byla zaplacena.</li>
 <li><strong>Vratka</strong> zaeviduje záporný součet peněz vrácených kontaktními metodami —
   storno v podobě, kterou zákon předepisuje.</li>
 <li><strong>Dárkové karty a elektronické peněženky</strong> prodané nebo uplatněné u pokladny
@@ -93,13 +97,14 @@ nic a napíše to do své diskuse. Vrácené peníze nazpět se vyruší.</p>
   o prodeji; opakované odeslání použije tu, kterou má.</li>
 </ul>
 <h2 id="receipt">U pokladny a na účtence</h2>
-<p>Když pokladní potvrdí platbu, pokladna se nejvýše na <strong>mezní dobu odezvy</strong>
-společnosti (výchozí 5 sekund) zastaví, dokud se zpráva odesílá. Účtenka pak
+<p>Když pokladní potvrdí platbu, objednávka se nejprve uloží na serveru a zpráva
+se odešle hned poté; pokladna se nejvýše na <strong>mezní dobu odezvy</strong> společnosti
+(výchozí 5 sekund) zastaví, dokud čeká. Účtenka pak
 tiskne blok <strong>EET 2.0</strong> s POK; na playgroundu přidá <em>NEPRODUKČNÍ / TEST</em>.</p>
 <p>Když brána včas neodpoví nebo je pokladna offline, prodej přesto proběhne
 a účtenka vytiskne <strong>Tržba bude odeslána dodatečně</strong>. Naplánovaná úloha odesílá
-dál, dokud brána nepřijme, do 48 hodin a poté každou hodinu, takže u pokladny
-není třeba nic dělat. Zpráva, kterou brána odmítla natrvalo, netiskne nic.</p>
+dál, dokud brána nepřijme, každých několik minut tak dlouho, jak je třeba,
+takže u pokladny není třeba nic dělat. Zpráva, kterou brána odmítla natrvalo, netiskne nic.</p>
 <p>Objednávka v back office (<em>Místo prodeje → Objednávky</em>) ukazuje svůj <strong>EET 2.0
 Status</strong> a <strong>EET 2.0 POK</strong> a tlačítko <strong>Resend to EET</strong> pro objednávku, jejíž
 zpráva ještě nebyla přijata.</p>
@@ -111,7 +116,7 @@ zpráva ještě nebyla přijata.</p>
   vzdálená se neeviduje nikdy, ani když zákazník stojí u pultu.</li>
 <li>Pokladna neeviduje tržby za jiného poplatníka.</li>
 </ul>
-<footer><p>Text ověřen vůči verzi modulu: 19.0.1.3.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text ověřen vůči verzi modulu: 19.0.1.4.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

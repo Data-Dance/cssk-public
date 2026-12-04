@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../l10n_cssk_kv_kh_base/static/description/index.html">English</a> · <b>Slovenčina</b> · <a href="../../../l10n_cssk_kv_kh_base/static/description/index_cs.html">Čeština</a></nav>
 <h1>Kontrolný výkaz DPH / kontrolní hlášení CZ/SK</h1>
 <p class="cssk-summary">Obrazovky a výpočet spoločné pre slovenský kontrolný výkaz DPH a české kontrolní hlášení — oddiely z zaúčtovaných dokladov, kontroly pred exportom, XML overené voči XSD a záznam o podaní.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.2.6.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <code>mail</code>, <a href="../../../l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a>, <a href="../../../l10n_cssk_submission_base/static/description/index_sk.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="../../../l10n_cz_kh/static/description/index.html"><code>l10n_cz_kh</code></a>, <a href="../../../l10n_sk_kv_dph/static/description/index_sk.html"><code>l10n_sk_kv_dph</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.2.7.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <code>mail</code>, <a href="../../../l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a>, <a href="../../../l10n_cssk_submission_base/static/description/index_sk.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="../../../l10n_cssk_guardrails_kv_kh/static/description/index_sk.html"><code>l10n_cssk_guardrails_kv_kh</code></a>, <a href="../../../l10n_cz_kh/static/description/index.html"><code>l10n_cz_kh</code></a>, <a href="../../../l10n_sk_kv_dph/static/description/index_sk.html"><code>l10n_sk_kv_dph</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Na Slovensku aj v Česku podáva platiteľ popri daňovom priznaní aj prehľad
@@ -143,7 +143,8 @@ prepočítať správca; prepočet samotného výkazu nestačí.</p>
    priznania), alebo podľa predchádzajúceho kontrolného výkazu, ak sa
    priznania v Odoo nevedú. <em>Dátumy</em> pod ním ukazujú prvý a posledný deň, ktoré z toho
    vyplývajú. <strong>Verzia</strong> platná pre obdobie sa vyberie sama a s ňou riadny
-   <strong>typ výkazu</strong>. Obdobie, ktoré verzia nepripúšťa (jej <em>Povoliť mesačné</em> /
+   <strong>druh podania</strong> (modul krajiny ho ukazuje ako <em>Druh kontrolného výkazu</em> /
+   <em>Druh kontrolního hlášení</em>). Obdobie, ktoré verzia nepripúšťa (jej <em>Povoliť mesačné</em> /
    <em>Povoliť štvrťročné</em>), sa odmietne. Po exporte sa obdobie už zmeniť nedá;
    výkaz najprv vráťte do návrhu.</li>
 <li>Kliknite na <strong>Vypočítať</strong>. Oddiely sa naplnia zo zaúčtovaných dokladov
@@ -161,8 +162,10 @@ prepočítať správca; prepočet samotného výkazu nestačí.</p>
    prepočet prežije a znova sa použije na riadok s rovnakou identitou, a tá,
    ktorej riadok zmizol, sa oznámi v chatteri.</li>
 <li>Kliknite na <strong>Exportovať XML</strong>. Pred vytvorením súboru export overí:</li>
-<li>IČ DPH spoločnosti a kmeňové údaje, ktoré úradné tlačivo vyžaduje (modul
-     krajiny vymenuje chybné doklady);</li>
+<li>či je obdobie celý mesiac alebo štvrťrok a či preň verzia platí;</li>
+<li>IČ DPH spoločnosti a kmeňové údaje, ktoré úradné tlačivo vyžaduje —
+     položky označené <em>Bráni exportu</em> na <a href="#readiness">paneli pripravenosti</a>
+     (modul krajiny vymenuje chybné doklady);</li>
 <li>vecné pravidlá: podrobný riadok, ktorého daň nezodpovedá základu ×
      sadzbe, export zastaví, ak sa líši dvojnásobne a viac, a zdaniteľný
      riadok so základom bez dane ho zastaví vždy. Menšie rozdiely
@@ -185,13 +188,33 @@ prepočítať správca; prepočet samotného výkazu nestačí.</p>
    stavov sú v tejto verzii anglicky).</p>
 <p>Výkaz označený ako podaný sa nedá vymazať. Tlačidlo <em>Porovnania</em> sa objaví,
 keď bol výkaz porovnaný s účtovníctvom alebo s iným podaním.</p>
+<h2 id="readiness">Čo spoločnosti ešte chýba</h2>
+<p>Žltý panel navrchu výkazu vymenúva, čo spoločnosti ešte chýba na jeho
+podanie, každú položku s odkazom na záznam, ktorý treba opraviť. Položky
+označené <strong>Bráni exportu</strong> sú kontroly, ktoré vynucuje export; položky
+označené <strong>Skontrolovať</strong> sú len upozornenia a export nezastavia. Panel a jeho
+súhrn v Nastaveniach opisuje <a href="../../../l10n_cssk_core/static/description/index_sk.html#readiness">stránka jadra</a>.
+Na kontrolnom výkaze navyše uvádza:</p>
+<ul>
+<li><strong>daň na nákup so samozdanením, ktorá nie je označená <em>Prenos daňovej
+  povinnosti</em></strong>, a v období sa použila na dokladoch od
+  tuzemských dodávateľov. Tieto doklady sa potom nevykážu ako tuzemské
+  prenesenie daňovej povinnosti (B.1 / B1). Ak ním je, zaškrtnite na dani
+  <em>Prenos daňovej povinnosti</em>; ak ide o nadobudnutie z iného štátu EÚ, chybná je krajina
+  dodávateľa;</li>
+<li><strong>zmenu zdaňovacieho obdobia</strong>: výkaz je mesačný, hoci predchádzajúce
+  priznanie k DPH spoločnosti bolo štvrťročné, alebo naopak.</li>
+</ul>
+<p>Ak je nainštalovaný <a href="../../../l10n_cssk_guardrails/static/description/index_sk.html"><code>l10n_cssk_guardrails</code></a>,
+panel výkazu, ktorý ešte nie je podaný, uvádza aj to, čo v období našli
+zákonné kontroly, jeden riadok upozornenia na pravidlo.</p>
 <h2 id="amendments">Opravy</h2>
 <ul>
 <li><strong>Vrátiť do návrhu</strong> znovu otvorí exportovaný alebo podaný výkaz. Smie to
   len administrátor účtovníctva. Už podané kópie zostávajú v histórii podaní.</li>
 <li><strong>Dodatočný / opravný</strong> (slovenský výkaz) alebo <strong>Opravné / následné</strong>
   (české hlásenie) na podanom výkaze vytvorí nový návrh prepojený s ním
-  (<em>Opravuje</em>). Zvoľte typ opravného podania, opravte účtovníctvo a potom
+  (<em>Opravuje</em>). Zvoľte <em>Druh podania</em> opravy, opravte účtovníctvo a potom
   počítajte a exportujte ako zvyčajne. Ako sa oprava vypočíta, závisí od
   krajiny: slovenský <em>dodatočný</em> kontrolný výkaz obsahuje len zmenené
   riadky, české <em>následné</em> kontrolní hlášení opakuje celé obdobie. Pozri
@@ -212,7 +235,7 @@ prepočítať, exportovať ani podať.</p>
 <li>Pravidlá zaradenia sú najlepším možným odhadom a stránky krajín uvádzajú, čo
   treba ešte potvrdiť s účtovníkom. Každý výkaz pred podaním skontrolujte.</li>
 </ul>
-<footer><p>Text overený voči verzii modulu: 19.0.2.6.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text overený voči verzii modulu: 19.0.2.7.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

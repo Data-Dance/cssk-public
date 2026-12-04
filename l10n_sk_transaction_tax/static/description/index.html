@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="../../../l10n_sk_transaction_tax/static/description/index_sk.html">Slovenčina</a></nav>
 <h1>Slovak financial transaction tax</h1>
 <p class="cssk-summary">Native ledger sources, reviewed DFT classifications and OZNDFTv26 reporting.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.1.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="../../../l10n_sk_base/static/description/index.html"><code>l10n_sk_base</code></a>, <a href="../../../l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a>, <code>base_iban</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.2.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="../../../l10n_sk_base/static/description/index.html"><code>l10n_sk_base</code></a>, <a href="../../../l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a>, <code>base_iban</code></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>Prepare a corporate self-assessment notice from posted journal items and
@@ -113,9 +113,28 @@ non-IBAN refund uses the company's bank account, SWIFT/BIC and actual branch
 name/city/country, rather than inferring the branch country from the BIC.
 A complete company-close reconciliation and future vintage 2027 remain open.
 The statutory deadline is computed as the end of the next month, moved to the
-next working day under Tax Code section 27(4). A date typed by an operator does
+next working day under Tax Code section 27(4): past Saturdays, Sundays and the
+days of rest of Act 241/1993 for that year, from <code>l10n_cssk_core</code>. A date typed by an operator does
 not extend the statutory limit; no general discretionary extension is offered.
 Late regular notices warn; corrections use the computed deadline.</p>
+<h2 id="readiness">Filing readiness</h2>
+<p>The form shows, above the sheet, what the company still lacks for the notice.
+The same items block the XML export (and posting the tax from an unfiled
+notice), with the same message, before anything else is checked. Settings →
+Accounting → Statutory filing readiness shows the same line for the company.</p>
+<ul>
+<li>Blocks the export: the company is not a Slovak company keeping its books in
+  euro; its IČO is not eight digits; its DIČ is not ten digits; its registered
+  office lacks the name, town, ZIP or country; the submitting person is a
+  natural person without a first name and surname on the notice. They are the
+  checks "Review sources" has always made, now named with where to fix them.</li>
+<li>Check: bank entries of the reported month (or of the exact part of it) that
+  pay money out and are still in draft. A transfer or a withdrawal is taken
+  into the notice from its posted bank entry only, so these cannot be reported
+  yet.</li>
+</ul>
+<p>The company's VAT number is not asked for: the notice identifies the payer by
+its IČO and DIČ.</p>
 <h2 id="scope">Scope</h2>
 <p>Recording a filing after its deadline does not prove that it was actually sent
 late. When the retained export claims an on-time filing date but is recorded
@@ -134,7 +153,7 @@ verify the effective law and form before using a future period.</p>
 <p>Primary references are the <a href="https://pfseform.financnasprava.sk/Formulare/eFormVzor/DP/form.629.html">official form</a>,
 <a href="https://www.financnasprava.sk/sk/aktualne-dan-clo/faq/dan-financne-transakcie">FS FAQ</a>
 and the original XSD pinned in <code>data/SCHEMA_VERSION</code>.</p>
-<footer><p>Text checked against module version: 19.0.1.1.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text checked against module version: 19.0.1.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

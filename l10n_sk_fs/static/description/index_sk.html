@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../l10n_sk_fs/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>SK účtovná závierka (Úč POD)</h1>
 <p class="cssk-summary">Účtovná závierka podnikateľa v podvojnom účtovníctve — súvaha a výkaz ziskov a strát zostavené z účtovníctva a exportované ako oficiálny súbor UZPODv14, k tomu prehľad peňažných tokov, prehľad zmien vlastného imania a poznámky.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.7.6</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_cssk_fs_base/static/description/index_sk.html"><code>l10n_cssk_fs_base</code></a>, <code>l10n_sk</code>, <a href="../../../partner_nace/static/description/index_sk.html"><code>partner_nace</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="../../../l10n_sk_dppo_fs/static/description/index_sk.html"><code>l10n_sk_dppo_fs</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.10.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_cssk_fs_base/static/description/index_sk.html"><code>l10n_cssk_fs_base</code></a>, <code>l10n_sk</code>, <a href="../../../partner_nace/static/description/index_sk.html"><code>partner_nace</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="../../../l10n_sk_dppo_fs/static/description/index_sk.html"><code>l10n_sk_dppo_fs</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Slovenská spoločnosť, ktorá vedie podvojné účtovníctvo, uzatvára každý rok
@@ -112,7 +112,7 @@ kontakte:</p>
 </tr>
 <tr>
 <td>Obchodné meno, adresa, telefón, e-mail</td>
-<td>kontakt spoločnosti; <em>číslo</em> domu je číslo na konci poľa <em>Ulica</em>, <em>Ulica 2</em> sa použije, len ak obsahuje iba číslo</td>
+<td>kontakt spoločnosti; telefón sa zapíše bez medzier (tlačivo pripúšťa najviac 13 znakov); <em>číslo</em> domu je číslo na konci poľa <em>Ulica</em>, <em>Ulica 2</em> sa použije, len ak obsahuje iba číslo</td>
 </tr>
 <tr>
 <td>Zápis v obchodnom registri</td>
@@ -150,17 +150,30 @@ výkazu ziskov a strát.</p>
 <li><strong>A.VIII. Výsledok hospodárenia za účtovné obdobie</strong> (r. 100) je pohyb
   tried 5 a 6 za obdobie, takže súvaha je vyrovnaná ešte pred uzavretím
   výsledku a rovná sa r. 61 výkazu ziskov a strát.</li>
-<li><strong>Účet 431</strong> (výsledok hospodárenia v schvaľovaní) zámerne nie je v žiadnom
-  riadku: v otvorenom účtovníctve stojí proti neuzavretému začiatočnému stavu
-  tried 5 a 6. Zostatok, ktorý je skutočným výsledkom minulých rokov, nikdy
-  neschváleným a nerozdeleným na 428 / 429, sa zobrazí v <em>Nepriradené účty</em>;
-  kam patrí, rozhodne účtovník — modul ho nepreúčtuje.</li>
+<li><strong>Výsledok minulých rokov v schvaľovaní</strong> sa vykazuje v <strong>A.VII</strong> — zisk
+  v r. 98, strata v r. 99 — kým sa nerozdelí na 428 / 429. Podľa toho, ako sa
+  rok uzavrel, stojí na účte 431 alebo ešte v začiatočných zostatkoch tried
+  5 a 6; výkaz číta oboje, takže súvaha je vyrovnaná v oboch prípadoch a po
+  rozdelení výsledku je suma nulová. Riadok, ktorý ste prepísali, si
+  ponechá vašu hodnotu. Pri prechode do Odoo preneste minuloročný výsledok
+  na 431 alebo 428 / 429, nie ako začiatočné zostatky tried 5 a 6: tie sa
+  čítajú ako výsledok bežného roka.</li>
 <li>Účty, ktoré tlačivo uvádza na oboch stranách — 316, 336, 373, 398 a 481 —
   idú do riadku aktív alebo pasív podľa znamienka zostatku.</li>
+<li><strong>Účet 374</strong> (pohľadávky z nájmu) sa delí podľa splatnosti tak ako 378:
+  374000 ide do <strong>B.III.9</strong> (r. 65, krátkodobé) a analytický účet <strong>374100</strong>
+  do <strong>B.II.7</strong> (r. 51, dlhodobé). Pre pohľadávky z nájmu so splatnosťou
+  dlhšou ako jeden rok založte účet 374100. Do verzie 19.0.1.9.0 išiel celý
+  účet 374000 do r. 51; aktualizácia zmení tieto dva riadky len tam, kde
+  majú ešte dodaný vzorec, a už vypočítaný výkaz sa zmení po prepočítaní.</li>
 <li>Podsúvahové účty triedy 7 nepatria do žiadneho výkazu; ak majú zostatok,
   môžu sa zobraziť v <em>Nepriradené účty</em> a tam ich možno ignorovať.</li>
 </ul>
 <h2 id="export">Export Úč POD</h2>
+<p>Pred exportom ukáže žltý panel navrchu výkazu, čo spoločnosti ešte chýba na
+jeho podanie, každú položku s odkazom na záznam, ktorý treba opraviť — DIČ
+alebo IČ DPH (<em>Blocks export</em>) a ako upozornenia IČO a typ subjektu. Panel
+opisuje <a href="../../../l10n_cssk_core/static/description/index_sk.html#readiness">stránka základného modulu</a>.</p>
 <p><strong>Exportovať XML</strong> na výkaze vytvorí dokument UZPODv14:</p>
 <ul>
 <li>sumy sú v <strong>celých eurách</strong>: riadky počítané z účtov sa zaokrúhlia a každý
@@ -175,8 +188,9 @@ výkazu ziskov a strát.</p>
   zostatkom nad 100 €, ktoré sa nedostali do žiadneho riadku, sa ohlásia ako
   varovanie (<em>Účty nezachytené v žiadnom riadku výkazu</em>): export nezastavia,
   ale objavia sa na zázname ako žltý pruh navrchu formulára a v jeho
-  chatteri, nielen v logu servera.
-  Účet 431 sa tam objaví vždy, keď má zostatok.</li>
+  chatteri, nielen v logu servera. Ako varovanie sa ohlási aj výsledok
+  minulých rokov, ktorý sa ešte nerozdelil (<em>Neschválený výsledok minulých
+  rokov</em>), s riadkom, do ktorého sa vykázal.</li>
 </ul>
 <p>Deň zostavenia v hlavičke je deň exportu. Podpisový záznam súčasťou súboru nie
 je.</p>
@@ -246,7 +260,7 @@ záznamu a stiahne.</p>
   účtovej osnovy; sledujte <em>Nepriradené účty</em> a pred prvým podaním dajte
   priradenie odsúhlasiť účtovníkovi.</li>
 </ul>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/431/">Zákon č. 431/2002 Z. z. o účtovníctve</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.7.6 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/431/">Zákon č. 431/2002 Z. z. o účtovníctve</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.10.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

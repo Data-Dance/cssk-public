@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="../../../l10n_cssk_kv_kh_base/static/description/index_sk.html">Slovenčina</a> · <a href="../../../l10n_cssk_kv_kh_base/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ/SK VAT Control Statement</h1>
 <p class="cssk-summary">The screens and the engine shared by the Slovak kontrolný výkaz DPH and the Czech kontrolní hlášení — sections computed from posted documents, checks before export, an XSD-validated XML file and a record of what was filed.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.2.6.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code>, <a href="../../../l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="../../../l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Extended by</th><td><a href="../../../l10n_cz_kh/static/description/index.html"><code>l10n_cz_kh</code></a>, <a href="../../../l10n_sk_kv_dph/static/description/index.html"><code>l10n_sk_kv_dph</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.2.7.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code>, <a href="../../../l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="../../../l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Extended by</th><td><a href="../../../l10n_cssk_guardrails_kv_kh/static/description/index.html"><code>l10n_cssk_guardrails_kv_kh</code></a>, <a href="../../../l10n_cz_kh/static/description/index.html"><code>l10n_cz_kh</code></a>, <a href="../../../l10n_sk_kv_dph/static/description/index.html"><code>l10n_sk_kv_dph</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>Slovakia and Czechia both require VAT payers to file, alongside the VAT
@@ -147,7 +147,9 @@ statement alone is not enough.</p>
    (the statement is filed for the tax period of the return), or as its
    previous control statement where no VAT return is kept in Odoo. <em>Dates</em> below shows
    the first and last day that follow from it. The <strong>version</strong> valid for the
-   period is selected for you, and the regular <strong>statement type</strong> with it. A
+   period is selected for you, and the regular <strong>Filing Type</strong> with it (the
+   country module shows it as <em>Druh kontrolného výkazu</em> / <em>Druh kontrolního
+   hlášení</em>). A
    period the version does not allow (its <em>Allow Monthly</em> / <em>Allow
    Quarterly</em>) is refused. Once the statement is exported the period can no
    longer be changed; reset it to draft first.</li>
@@ -166,7 +168,10 @@ statement alone is not enough.</p>
    correction survives a recompute and is re-applied to the row with the same
    identity, and one whose row disappeared is reported in the chatter.</li>
 <li>Click <strong>Export XML</strong>. Before anything is rendered the export checks:</li>
+<li>that the period is a whole month or quarter and the version is valid
+     for it;</li>
 <li>the company's VAT number and the master data the official form requires
+     — the items marked <em>Blocks export</em> on the <a href="#readiness">readiness panel</a>
      (the country module names the documents at fault);</li>
 <li>content rules: a detail row whose tax is not base × rate stops the export
      when it is off by a factor of two or more, and a taxable row with a base
@@ -191,6 +196,25 @@ statement alone is not enough.</p>
 <p>A statement marked submitted cannot be deleted. The <em>Comparisons</em> button
 appears once the statement has been compared with the books or with another
 filing.</p>
+<h2 id="readiness">What the company still lacks</h2>
+<p>A yellow panel at the top of a statement lists what the company still lacks
+to file it, each item with a link to the record to fix. Items marked <strong>Blocks
+export</strong> are checks the export enforces; items marked <strong>Check</strong> are advisory
+and never stop it. The panel and its Settings summary are described on the
+<a href="../../../l10n_cssk_core/static/description/index.html#readiness">core page</a>. On the control statement it also
+names:</p>
+<ul>
+<li><strong>a self-assessing purchase tax not marked <em>Reverse charge</em></strong>, used in the
+  period on documents from domestic suppliers. Those documents are then not
+  reported as a domestic reverse charge (B.1 / B1). If the tax is one, tick
+  <em>Reverse charge</em> on the tax; if it is an acquisition from another EU state,
+  the supplier's country is what is wrong;</li>
+<li><strong>a change of the VAT period</strong>: the statement is monthly while the company's
+  previous VAT return was quarterly, or the other way round.</li>
+</ul>
+<p>With <a href="../../../l10n_cssk_guardrails/static/description/index.html"><code>l10n_cssk_guardrails</code></a> installed, the
+panel of a statement that is not yet submitted also lists what the statutory
+checks find in the period, one advisory line per rule.</p>
 <h2 id="amendments">Corrections</h2>
 <ul>
 <li><strong>Reset to Draft</strong> reopens an exported or submitted statement. Only an
@@ -198,7 +222,7 @@ filing.</p>
   filing history.</li>
 <li><strong>Dodatočný / opravný</strong> (Slovak) or <strong>Opravné / následné</strong> (Czech), on a
   submitted statement, creates a new draft
-  linked to it (<em>Amends</em>). Choose the statement type of the correction, fix
+  linked to it (<em>Amends</em>). Choose the <em>Filing Type</em> of the correction, fix
   the accounting, then compute and export as usual. How the correction is
   computed depends on the country: a Slovak <em>dodatočný</em> statement contains
   only the changed rows, a Czech <em>následné</em> hlášení repeats the whole period.
@@ -211,9 +235,6 @@ recomputed, exported or submitted.</p>
 <ul>
 <li>Nothing is filed by this module itself; filing is done by hand on the tax
   portal or through a submission channel module.</li>
-<li>Export warnings that do not stop the export (rounding differences, opposite
-  signs of base and tax, and the country modules' warnings) are logged on the
-  server only. You see errors, not warnings.</li>
 <li>The section of a journal item is stored. After a change of fiscal country,
   or after the rules themselves change, the stored sections must be recomputed
   by an administrator before statements are computed again.</li>
@@ -223,7 +244,7 @@ recomputed, exported or submitted.</p>
 <li>The section rules are a best effort and the country pages list what remains
   to be confirmed with an accountant. Review every statement before filing.</li>
 </ul>
-<footer><p>Text checked against module version: 19.0.2.6.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text checked against module version: 19.0.2.7.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

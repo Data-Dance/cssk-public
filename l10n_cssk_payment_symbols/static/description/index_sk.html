@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../l10n_cssk_payment_symbols/static/description/index.html">English</a> · <b>Slovenčina</b> · <a href="../../../l10n_cssk_payment_symbols/static/description/index_cs.html">Čeština</a></nav>
 <h1>Platobné symboly CZ/SK (VS/KS/SS)</h1>
 <p class="cssk-summary">Variabilný, konštantný a špecifický symbol na faktúrach, platbách a bankových výpisoch a párovanie prijatých platieb podľa nich.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.5.1</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code></td></tr><tr><th>Rozširujú ho</th><td><code>account_abo_batch</code>, <code>account_multicash_batch</code>, <code>account_payment_fio_batch</code>, <code>account_payment_tatrabanka</code> <span class="cssk-note">(dodáva sa samostatne)</span>, <code>account_payment_tatrabanka_batch</code> <span class="cssk-note">(dodáva sa samostatne)</span>, <code>l10n_cssk_hr_payroll_garnishment_account</code>, <code>l10n_cssk_payment_symbols_ee</code>, <code>l10n_cssk_payment_symbols_iso20022</code>, <code>l10n_cssk_payment_symbols_oca</code>, <code>l10n_cssk_payment_symbols_payment_order</code>, <code>l10n_cz_base</code>, <code>l10n_cz_invoice</code>, <code>l10n_sk_invoice</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.6.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code></td></tr><tr><th>Rozširujú ho</th><td><code>account_abo_batch</code>, <code>account_multicash_batch</code>, <code>account_payment_fio_batch</code>, <code>account_payment_tatrabanka</code> <span class="cssk-note">(dodáva sa samostatne)</span>, <code>account_payment_tatrabanka_batch</code> <span class="cssk-note">(dodáva sa samostatne)</span>, <code>l10n_cssk_hr_payroll_garnishment_account</code>, <code>l10n_cssk_payment_symbols_ee</code>, <code>l10n_cssk_payment_symbols_iso20022</code>, <code>l10n_cssk_payment_symbols_oca</code>, <code>l10n_cssk_payment_symbols_payment_order</code>, <code>l10n_cz_base</code>, <code>l10n_cz_invoice</code>, <code>l10n_sk_invoice</code></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Platiteľ v Česku a na Slovensku neoznačuje platbu voľným textom, ale číselnými
@@ -126,10 +126,22 @@ formulára, na faktúre a dobropise odberateľovi na karte <em>Ďalšie info</em
   Konštantný symbol sa prevezme z predvolenej hodnoty spoločnosti.</li>
 <li><strong>Dobropis odberateľovi.</strong> Vlastné číslo alebo symbol pôvodnej faktúry,
   podľa nastavenia vyššie.</li>
-<li><strong>Dodávateľská faktúra.</strong> Variabilný symbol sa vezme z číslic poľa
-  <em>Referencia faktúry</em> — zvyčajne číslo faktúry dodávateľa, ktoré je zároveň
-  VS, ktorý očakáva. Ak dodávateľ žiada iný VS, prepíšte ho.</li>
+<li><strong>Dodávateľská faktúra.</strong> Variabilný symbol je ten, ktorý žiada dodávateľ
+  a ktorý sa zapisuje do poľa <em>Referencia platby</em>. Ak je v tomto poli symbol —
+  len číslice, najviac 10, medzery sa ignorujú —, stane sa variabilným
+  symbolom. Ak je v ňom niečo iné (poznámka, referencia veriteľa RF, dlhšie
+  číslo), faktúra variabilný symbol nemá. Až keď je <em>Referencia platby</em>
+  prázdna alebo obsahuje vlastné číslo faktúry, použije sa <em>Referencia
+  faktúry</em> — a opäť len vtedy, ak je sama symbolom. Číslice sa z iného textu
+  nikdy nevyberajú: faktúra bez symbolu nechá platbu na jej popise, namiesto
+  aby poslala číslo, ktoré si dodávateľ nespáruje.</li>
 </ul>
+<p>Pri aktualizácii na 19.0.1.6.0 sa symboly uložené na dodávateľských
+  dokladoch a na odchádzajúcich platbách, ktoré sú ešte v koncepte alebo
+  v spracovaní a nie sú v odoslanej dávke, prepočítali podľa tohto pravidla
+  tam, kde ešte obsahovali to, čo vytvorilo predchádzajúce pravidlo (číslice
+  z <em>Referencie faktúry</em>). Ručne zadaný symbol a symbol platby, ktorá už bola
+  odoslaná alebo uhradená, zostali bez zmeny.</p>
 <p>Všetky polia sa dajú upraviť. Hodnotu, ktorá nie je len z číslic alebo je
 dlhšia ako 10 / 4 / 10 číslic, Odoo pri uložení odmietne.</p>
 <p>Pokladničné doklady odberateľovi (<em>out_receipt</em>) symboly nezobrazujú, lebo
@@ -299,7 +311,7 @@ príjemcu.</p>
   spoločnosťami.</li>
 <li>Symboly sa z riadkov výpisu čítajú pri ich vzniku, nie neskôr.</li>
 </ul>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2011/169">Vyhláška č. 169/2011 Sb., o stanovení pravidel pro tvorbu čísla účtu v platebním styku</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.5.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2011/169">Vyhláška č. 169/2011 Sb., o stanovení pravidel pro tvorbu čísla účtu v platebním styku</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.6.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

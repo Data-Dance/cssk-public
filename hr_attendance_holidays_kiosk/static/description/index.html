@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Attendance Kiosk: Reason for Leaving (CZ/SK)</title>
 <meta name="cssk-guide-topic" content="payroll">
-<meta name="cssk-guide-order" content="21">
+<meta name="cssk-guide-order" content="22">
 <meta name="cssk-guide-country" content="both">
 <style>
 body{margin:0;background:#fff;color:#1f2328;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="../../../hr_attendance_holidays_kiosk/static/description/index_sk.html">Slovenčina</a> · <a href="../../../hr_attendance_holidays_kiosk/static/description/index_cs.html">Čeština</a></nav>
 <h1>Attendance Kiosk: Reason for Leaving (CZ/SK)</h1>
 <p class="cssk-summary">The attendance kiosk asks why an employee is leaving and turns the answer into a draft time off for HR to approve.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.0.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>hr_attendance</code>, <code>hr_holidays</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.1.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>hr_attendance</code>, <code>hr_holidays</code></td></tr><tr><th>Extended by</th><td><code>l10n_cz_hr_payroll_kiosk_ee</code>, <code>l10n_cz_hr_payroll_kiosk_oca</code>, <code>l10n_sk_hr_payroll_kiosk_ee</code>, <code>l10n_sk_hr_payroll_kiosk_oca</code></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>Out of the box the attendance kiosk only checks people in and out. In Czech and
@@ -64,22 +64,25 @@ absence is justified, and whether it is paid, is decided when the draft is
 approved and by the time off type it carries.</p>
 <h2 id="setup">Setting it up</h2>
 <p>The module creates no time off types of its own: the types, and what each
-pays, belong to the national payroll modules or to you. The Czech payroll
-modules ship <em>Paid Obstacle - Doctor Visit / Escort</em>; the Slovak ones ship
-<em>Paid Obstacle — Medical Examination</em> and <em>Paid Obstacle — Accompanying a
-Family Member</em>, each with its seven-day yearly quota. Offer a type at the kiosk by ticking <strong>Show in Attendance
-Kiosk</strong> on it (<em>Time Off › Configuration › Time Off Types</em>). The flagged types
-are listed under <strong>Time Off › Configuration › Kiosk Reasons</strong>, where you drag
-them into order, give each a colour for its button, and add new ones.
-Recommended for a kiosk reason:</p>
+pays, belong to the national payroll modules or to you. Offer a type at the
+kiosk by ticking <strong>Show in Attendance Kiosk</strong> on it (<em>Time Off › Configuration
+› Time Off Types</em>). With the Czech or Slovak payroll installed, a bridge
+installs itself and ticks the payroll's doctor's-visit types for you (see
+<a href="#payroll">Payroll time off types</a>). The flagged types are listed under
+<strong>Time Off › Configuration › Kiosk Reasons</strong>, where you drag them into order,
+give each a colour for its button, and add new ones. Recommended for a kiosk
+reason:</p>
 <ul>
 <li><strong>Duration</strong> in hours, since a departure is part of a day;</li>
 <li><strong>Requires allocation</strong> off: with it on, an employee without an allocation
   gets no draft time off (the attendance is still tagged), and the form warns
-  about it;</li>
-<li>an <strong>approval</strong> step, so the draft stays <em>To Approve</em>. With no approval the
-  time off is validated at once.</li>
+  about it.</li>
 </ul>
+<p>Whatever the type's <strong>Time Off Validation</strong>, the kiosk's time off waits as
+<em>To Approve</em>. With <em>None needed</em>, which Odoo would otherwise approve at
+once, it goes to the users under the type's <strong>Notify HR</strong>, failing those to
+the employee's <em>Time Off Approver</em>. Only a Time Off Officer can approve it;
+the approver can refuse it.</p>
 <p>The kiosk itself is set up as usual under <em>Attendances › Configuration ›
 Settings</em>. With no reason flagged, it behaves exactly as without the module.</p>
 <h2 id="usage">At the kiosk</h2>
@@ -101,6 +104,24 @@ real departure time is unknown here, so HR corrects the hours on approval.</p>
 <p>HR finds the drafts among ordinary time off requests (<em>Time Off › Management</em>).
 The reason is shown on each attendance and can be grouped by (<em>Departure
 Reason</em>).</p>
+<h2 id="payroll">Payroll time off types</h2>
+<p>Each bridge installs itself when the kiosk and its payroll engine are both
+installed, and ticks <strong>Show in Attendance Kiosk</strong> on the payroll's types once.
+Untick a type afterwards and it stays unticked; an update does not bring it
+back.</p>
+<ul>
+<li><code>l10n_cz_hr_payroll_kiosk_oca</code>,
+  <code>l10n_cz_hr_payroll_kiosk_ee</code>
+  — Czech payroll (OCA, Odoo Enterprise): <em>Paid Obstacle - Doctor Visit /
+  Escort</em>, in hours, no allocation.</li>
+<li><code>l10n_sk_hr_payroll_kiosk_oca</code>,
+  <code>l10n_sk_hr_payroll_kiosk_ee</code>
+  — Slovak payroll (OCA, Odoo Enterprise): <em>Paid Obstacle — Medical
+  Examination</em> and <em>Paid Obstacle — Accompanying a Family Member</em>. Both count
+  whole days against the seven-day yearly allocation, so the draft covers the
+  day of the departure, and an employee without that allocation gets no
+  draft.</li>
+</ul>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Shortening the draft on return works for a kiosk check-in only, not for a
@@ -113,7 +134,7 @@ Reason</em>).</p>
 <li>In a multi-company database the draft belongs to the kiosk's company; an
   approver sees it only with that company active.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2006/262">Zákon č. 262/2006 Sb., zákoník práce</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/">Zákon č. 311/2001 Z. z. Zákonník práce</a></li></ul><p>Text checked against module version: 19.0.1.0.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2006/262">Zákon č. 262/2006 Sb., zákoník práce</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/">Zákon č. 311/2001 Z. z. Zákonník práce</a></li></ul><p>Text checked against module version: 19.0.1.1.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

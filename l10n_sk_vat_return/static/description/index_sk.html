@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../l10n_sk_vat_return/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>SK Daňové priznanie k DPH</h1>
 <p class="cssk-summary">Slovenské daňové priznanie k DPH vypočítané z daňových značiek slovenskej účtovej osnovy Odoo, vo vzore platnom pre dané obdobie, exportované ako XML finančnej správy a overené voči jej XSD.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.17.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_cssk_vat_return_base/static/description/index_sk.html"><code>l10n_cssk_vat_return_base</code></a>, <code>l10n_sk</code>, <a href="../../../l10n_sk_statutory/static/description/index_sk.html"><code>l10n_sk_statutory</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="../../../l10n_sk_datadance/static/description/index_sk.html"><code>l10n_sk_datadance</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.22.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_cssk_vat_return_base/static/description/index_sk.html"><code>l10n_cssk_vat_return_base</code></a>, <code>l10n_sk</code>, <a href="../../../l10n_sk_statutory/static/description/index_sk.html"><code>l10n_sk_statutory</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="../../../l10n_sk_datadance/static/description/index_sk.html"><code>l10n_sk_datadance</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Slovenská vrstva <a href="../../../l10n_cssk_vat_return_base/static/description/index_sk.html">spoločného základu daňového priznania</a>.
@@ -49,9 +49,16 @@ Dodáva:</p>
   vlastný význam;</li>
 <li>riadok rozdielu dodatočného daňového priznania doplnený z pôvodného
   priznania;</li>
-<li>nákupné dane pre <strong>služby prijaté z EÚ</strong>, ktoré štandardná osnova nemá;</li>
+<li>nákupné dane pre <strong>služby prijaté z EÚ</strong>, ktoré štandardná osnova nemá, a
+  nákupnú daň 0 % pre <a href="#out-of-scope">nákupy mimo predmetu dane v tuzemsku</a>
+  (letenka, zahraničné mýto);</li>
 <li>sprievodcu <strong>opravou odpočítanej dane podľa § 53b</strong> pri nezaplatených
   faktúrach;</li>
+<li><strong>pomerné odpočítanie dane podľa § 50</strong>: nákupné dane, ktoré odpočítavajú
+  koeficientom, a ročný záznam koeficientu s vysporiadaním na konci roka
+  (<a href="#par50">nižšie</a>);</li>
+<li>riadky 26 a 27 na strane dobropisu pri daniach <strong>nevymožiteľnej pohľadávky
+  podľa § 25a</strong> (<a href="#par25a">nižšie</a>);</li>
 <li>archivované sadzby spred roka 2025 (20 % a 10 %) na import starších dokladov.</li>
 </ul>
 <p>Ako priznanie založiť, vypočítať, skontrolovať, exportovať a podať, opisuje
@@ -177,7 +184,8 @@ obdobie platí.</p>
 <li><strong>Údaje spoločnosti v hlavičke XML</strong>: IČ DPH z poľa <em>DIČ/IČ DPH</em> (musí to byť
   <code>SK</code> a desať číslic; <em>DIČ</em> sa do XML zapíše z poľa <strong>DIČ</strong> spoločnosti, a ak
   je prázdne, to isté číslo bez <code>SK</code>), daňový úrad z poľa <strong>Daňový úrad</strong> (jeho kód pre podanie),
-  názov, ulica a číslo, PSČ, obec, telefón a e-mail. <em>Číslo</em> je číslo na konci
+  názov, ulica a číslo, PSČ, obec, telefón (bez medzier, lebo tlačivo
+  pripúšťa najviac 13 znakov) a e-mail. <em>Číslo</em> je číslo na konci
   poľa <strong>Ulica</strong> („Mlynská 1234/5“ dá <em>ulica</em> „Mlynská“ a <em>číslo</em> „1234/5“),
   prípadne polia čísla domu, ak sa adresa vedie rozdelená. <strong>Ulica2</strong> sa ako
   číslo podá, len ak obsahuje iba číslo — budova, poschodie či c/o nikdy;
@@ -244,7 +252,10 @@ je každý riadok dane súčinom svojho riadku základu a niektorej sadzby platn
 pre vzor (vo vzore 2025 19, 5 a 23 %); táto kontrola len varuje, na formulári
 priznania.</p>
 <p>Export sa zastaví aj vtedy, ak spoločnosť nemá <strong>Daňový úrad</strong> s kódom pre
-podanie, lebo schéma by inak priznanie s prázdnym daňovým úradom prijala. Ak nie
+podanie, lebo schéma by inak priznanie s prázdnym daňovým úradom prijala. Tieto
+kontroly údajov spoločnosti (tvar IČ DPH či DIČ a daňový úrad) ukazuje vopred aj
+<a href="../../../l10n_cssk_vat_return_base/static/description/index_sk.html#readiness">panel pripravenosti</a> priznania,
+označené <em>Blocks export</em>. Ak nie
 je vyplnená <em>Oprávnená osoba</em>, export varuje: je to správne, ak daňový subjekt
 podáva sám za seba.</p>
 <p><strong>Dodatočné priznanie</strong> prenesie <em>Deň zistenia rozdielu</em> (<em>datumZisteniaDdp</em>)
@@ -294,6 +305,24 @@ skončí v zlom riadku. Modul pridáva:</p>
 dodávateľa z EÚ ju fiškálna pozícia nahradí daňou <em>EÚ S</em>; tovar si ponechá
 svoju daň a ide ďalej do riadkov 07/08. Dane sa doplnia každej slovenskej
 spoločnosti pri inštalácii a aktualizácii modulu, len ak chýbajú.</p>
+<h2 id="out-of-scope">Nákupy mimo predmetu dane v tuzemsku</h2>
+<p>Letenka sa zdaňuje tam, kde sa preprava uskutoční (§ 16 ods. 4), zahraničné
+mýto alebo diaľničná známka nesie DPH cudzieho štátu (§ 16 ods. 1): ani jedno
+nemá slovenskú DPH a ani jedno sa nesamozdaňuje. Zaúčtovaný úplne bez dane
+taký riadok vyzerá presne ako zabudnuté samozdanenie a kontroly (guardrails)
+ho označia. Modul preto pridáva nákupnú daň <strong>0 % MIMO</strong> („Nákup mimo
+predmetu dane v tuzemsku“):</p>
+<ul>
+<li>0 %, pre služby aj tovar, nemapuje ju žiadna fiškálna pozícia;</li>
+<li><strong>bez daňovej mriežky</strong> – zámerne: nákup nie je v žiadnom riadku priznania,
+  v žiadnom oddiele KV DPH ani v súhrnnom výkaze. Panel pripravenosti aj
+  kontroly považujú nákupnú daň 0 % bez mriežky za plnenie mimo predmetu
+  dane, nie za daň chýbajúcu v priznaní.</li>
+</ul>
+<p>Použite ju len na nákupy bez slovenskej DPH a bez samozdanenia. Služba od
+dodávateľa z EÚ s miestom dodania na Slovensku patrí pod <em>EÚ S</em> (vyššie), nie
+sem. Daň sa doplní každej slovenskej spoločnosti pri inštalácii a
+aktualizácii modulu, len ak chýba.</p>
 <h2 id="exempt-rows">Oslobodené plnenia: riadky 13, 14 a 15</h2>
 <ul>
 <li><strong>Riadok 14</strong> je základ dane za <strong>tovar</strong> dodaný do iného členského štátu
@@ -363,6 +392,77 @@ z toho, čo sa zaplatilo od opravy, s dnešným dátumom, nikdy viac, než sa
 opravilo. Do verzie 19.0.1.16.2 sa pri faktúre čiastočne zaplatenej pred
 opravou vrátilo priveľa; také faktúry skontrolujte. Záložka
 <em>Ďalšie informácie</em> faktúry ukazuje jej <em>Stav § 53b</em> a zápisy opráv.</p>
+<h2 id="par50">Pomerné odpočítanie dane podľa § 50</h2>
+<p>Platiteľ, ktorého nákupy slúžia na plnenia s nárokom na odpočítanie dane aj
+na plnenia oslobodené bez neho (§ 28 až § 42), odpočítava ich daň len
+pomerne: počas roka koeficientom z predchádzajúceho roka a v poslednom
+zdaňovacom období roka rok vysporiada koeficientom vypočítaným z plnení
+tohto roka (<a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/#paragraf-50">§ 50</a>).</p>
+<p>Modul pridáva nákupné dane <strong>23% K</strong>, <strong>19% K</strong> a <strong>5% K</strong> (pomerný odpočet).
+Každá rozdelí daň z faktúry: odpočítateľná časť ide na účet DPH na vstupe do
+svojho riadku odpočtu (r21, r20, r20a; pri dobropise r28), zvyšok sa pripočíta
+k nákladu na nákup. Používajte ich na faktúrach za nákupy, ktoré slúžia obom
+druhom plnení. Existujúce slovenské spoločnosti ich dostanú pri aktualizácii.</p>
+<p><em>Účtovníctvo → Účtovníctvo → Koeficient pomerného odpočtu (§ 50)</em> má jeden
+záznam na spoločnosť a rok:</p>
+<table>
+<thead>
+<tr>
+<th>Pole</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coefficient used (%)</td>
+<td>Konečný koeficient predchádzajúceho roka, použitý celý rok; v prvom roku ten, ktorý platiteľ odhadol a dohodol so správcom dane.</td>
+</tr>
+<tr>
+<td>Supplies with the right to deduct</td>
+<td>Vypočíta sa: základy dane v r01, r01a, r03, r14, r15 a r24 za rok.</td>
+</tr>
+<tr>
+<td>Exempt supplies without the right to deduct</td>
+<td>Vypočíta sa: základy oslobodených plnení podľa § 28 až § 42 (vlastná značka riadku 13).</td>
+</tr>
+<tr>
+<td>Excluded under § 50 ods. 4</td>
+<td>Zadáva sa ručne: plnenia, ktoré sa do koeficientu nezahŕňajú (predaj vlastného investičného majetku, príležitostné transakcie s nehnuteľnosťami a finančné transakcie). Kladná suma sa odpočíta od plnení s nárokom, záporná od oslobodených plnení.</td>
+</tr>
+<tr>
+<td>Final coefficient (%)</td>
+<td>Vypočíta sa z plnení roka a zaokrúhli <strong>nahor</strong> na celé percento; dá sa aj zapísať.</td>
+</tr>
+<tr>
+<td>Settlement journal, Cost account for the difference</td>
+<td>Kam sa zaúčtuje vysporiadanie.</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>Apply to the § 50 taxes</strong> zapíše použitý koeficient do troch daní. Už
+   zaúčtované faktúry si ponechajú to, s čím boli zaúčtované.</li>
+<li>Po skončení roka <strong>Compute final coefficient</strong>.</li>
+<li><strong>Post year-end settlement</strong> zaúčtuje zápis k 31. decembru: pri každej
+   sadzbe presunie rozdiel medzi daňou, ktorú dovoľuje konečný koeficient, a
+   daňou odpočítanou počas roka medzi účtom DPH na vstupe a nákladovým účtom,
+   v riadku r19, r18 alebo r18a. Zároveň založí záznam na ďalší rok s konečným
+   koeficientom ako použitým.</li>
+</ol>
+<h2 id="par25a">Oprava pri nevymožiteľnej pohľadávke podľa § 25a: riadky 26 a 27</h2>
+<p>Slovenská osnova Odoo má dane na opravu základu dane pri nevymožiteľnej
+pohľadávke (<a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/#paragraf-25a">§ 25a</a>): <em>23 % POH</em>, <em>19 % POH</em>
+a <em>5 % POH</em> (<em>23% BAD DEBT</em> … v anglickom rozhraní). Štandardná osnova im
+dáva riadky 26 a 27 len na strane faktúry, čo je neskoršie zvýšenie základu
+podľa ods. 8. Samotná oprava je opravný doklad zaúčtovaný ako dobropis
+odberateľovi a na tej strane dane nemali žiadny riadok, takže sa do priznania
+nedostala, hoci kontrolný výkaz ju už uvádzal v C.1 alebo D.2.</p>
+<p>Modul pridá riadky 26 (základ) a 27 (daň) aj na stranu dobropisu týchto daní
+vrátane archivovaných kópií so staršími sadzbami, a to pri každom načítaní
+osnovy aj pri aktualizácii. Pri aktualizácii na 19.0.1.22.0 označí aj už
+zaúčtované riadky, a to aj v uzamknutých obdobiach. Priznanie za také obdobie
+vypočítané pred aktualizáciou sa po prepočítaní zmení; ak bolo podané, opraví
+ho dodatočné priznanie.</p>
 <h2 id="historic-rates">Historické sadzby</h2>
 <p>Pri inštalácii a vždy, keď spoločnosť načíta slovenskú osnovu, modul vytvorí
 sadzby, ktoré už neplatia, ako archivované dane (pozri
@@ -407,7 +507,7 @@ znížená sadzba a druhá rodina s rovnakým názvom by s nimi kolidovala.</p>
 <li>Odtiaľto sa nič nepodáva: XML exportujte, podajte na portáli finančnej správy
   a priznanie potom označte ako podané.</li>
 </ul>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/">Zákon č. 563/2009 Z. z. o správe daní (daňový poriadok) a o zmene a doplnení niektorých zákonov</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.17.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/">Zákon č. 563/2009 Z. z. o správe daní (daňový poriadok) a o zmene a doplnení niektorých zákonov</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.22.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

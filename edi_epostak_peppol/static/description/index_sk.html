@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../edi_epostak_peppol/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>ePošťák — elektronická fakturácia Peppol</h1>
 <p class="cssk-summary">Odosiela a prijíma elektronické faktúry a obchodné odpovede Peppol cez slovenský prístupový bod ePošťák — s vlastnou zmluvou s ePošťákom alebo cez hostovanú službu Data Dance.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.1.1</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../edi_base_peppol/static/description/index_sk.html"><code>edi_base_peppol</code></a>, <a href="../../../edi_epostak_base/static/description/index_sk.html"><code>edi_epostak_base</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.2.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../edi_base_peppol/static/description/index_sk.html"><code>edi_base_peppol</code></a>, <a href="../../../edi_epostak_base/static/description/index_sk.html"><code>edi_epostak_base</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p><strong>ePošťák</strong> je slovenský prístupový bod siete Peppol. Tieto moduly k nemu
@@ -158,7 +158,7 @@ ePošťáku</strong>. V <em>Nastavenia → EDI → ePošťák</em>, blok <strong
 <tbody>
 <tr>
 <td>Broker URL</td>
-<td>Vyplnením sa databáza prepne do režimu sprostredkovateľa; vymazaním sa vráti k priamej zmluve s ePošťákom</td>
+<td>Vyplnením sa databáza prepne do režimu sprostredkovateľa; po uložení ho už na tejto stránke nemožno zmeniť</td>
 </tr>
 <tr>
 <td>Broker key ID</td>
@@ -174,6 +174,18 @@ ePošťáku</strong>. V <em>Nastavenia → EDI → ePošťák</em>, blok <strong
 ID firmy sa potom nepoužívajú ani nepotrebujú — za ktoré spoločnosti smie
 databáza konať, rozhoduje sprostredkovateľ. <strong>Test Connection</strong> sa ho na to
 spýta a ohlási chybu, ak pre túto databázu neuvádza žiadnu spoločnosť.</p>
+<p>Po uložení Broker URL spravuje pripojenie Data Dance a sekcia je len na
+čítanie: Broker URL ani Broker key ID sa nedajú upraviť, Broker key sa
+nezobrazuje a nastavenia, ktoré slúžia len priamej zmluve — prihlasovacie
+údaje, ID firmy, <em>Configured key</em>, rozsah OAuth —, sú skryté, rovnako ako
+ladenie prenosu (veľkosti strán pri vyzdvihovaní, časové limity, prahy
+zlyhaní, sledovanie stavu doručenia). Prostredie je zobrazené, ale nedá sa
+zmeniť: patrí účtu u sprostredkovateľa. V sandboxe upozornenie uvádza, že
+faktúry idú testovaciemu partnerovi Data Dance a vrátia sa ako dodávateľská
+faktúra od toho istého odberateľa a že ostrá prevádzka začne, keď si
+spoločnosť na portáli Finančnej správy zvolí Data Dance za poskytovateľa
+a registrácia sa dokončí. Návrat k priamej zmluve s ePošťákom zariadi Data
+Dance.</p>
 <p>Všetko ostatné — doklady, stavy, vyzdvihovanie, kontrola dosiahnuteľnosti —
 funguje rovnako. Chyby prichádzajú už roztriedené: kľúč databázy bol
 odmietnutý, doklad alebo adresa boli odmietnuté (opravte ich, inak zlyhajú
@@ -371,12 +383,13 @@ nie je pripravený na sieť (<em>not network-ready</em>).</p>
 <li>Trvalo neúspešné odoslanie sa automaticky neopakuje. Dočasné zlyhanie sa
   zopakuje po Retry-After od ePošťáku alebo po rastúcej pauze, najviac päťkrát
   (pozri <a href="../../../edi_base/static/description/index_sk.html#sending">odosielanie</a>).</li>
-<li><em>Configured key</em> v režime sprostredkovateľa ukazuje „No secret configured
-  yet“, čo je tam v poriadku.</li>
+<li>Doklad Peppol aj s prílohami môže mať najviac <strong>22 MB</strong>, čo je limit
+  ePošťáku (namiesto všeobecných 10 MB); väčší sa odmietne ešte pred
+  odoslaním (pozri <a href="../../../edi_base_peppol/static/description/index_sk.html#sending">prílohy</a>).</li>
 <li>Či je ePošťák certifikovaným poskytovateľom doručovacej služby podľa § 76a
   zákona o DPH, musí potvrdiť ePošťák; tento modul to neoveruje.</li>
 </ul>
-<footer><p>Text overený voči verzii modulu: 19.0.1.1.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text overený voči verzii modulu: 19.0.1.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

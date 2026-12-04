@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="../../../l10n_sk_hr_payroll_base/static/description/index_sk.html">Slovenčina</a></nav>
 <h1>Slovak Payroll</h1>
 <p class="cssk-summary">The Slovak payroll family in one place — the monthly payslip for a pracovný pomer and the three dohody on either Odoo Enterprise Payroll or the OCA payroll app, with dated statutory rates, leave, the annual tax reconciliation and posting to the general ledger.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.7.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>hr</code></td></tr><tr><th>Extended by</th><td><code>l10n_sk_hr_payroll_ee</code>, <code>l10n_sk_hr_payroll_oca</code>, <a href="../../../l10n_sk_hr_payroll_surcharges/static/description/index.html"><code>l10n_sk_hr_payroll_surcharges</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.7.1</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>hr</code>, <a href="../../../l10n_cssk_public_holidays/static/description/index.html"><code>l10n_cssk_public_holidays</code></a></td></tr><tr><th>Extended by</th><td><code>l10n_sk_hr_payroll_ee</code>, <code>l10n_sk_hr_payroll_oca</code>, <a href="../../../l10n_sk_hr_payroll_surcharges/static/description/index.html"><code>l10n_sk_hr_payroll_surcharges</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>Slovak payroll is delivered as a family of modules. This page describes the
@@ -688,8 +688,11 @@ year), accompanying a family member (7 days) and accompanying a disabled child
 <p><strong>Public holidays.</strong> Payroll and Time Off know a holiday only as a public
 holiday of the working schedules (<em>Time Off → Configuration → Public
 Holidays</em>);
-<code>l10n_cssk_public_holidays</code> keeps
-the Slovak ones there. For a monthly wage a holiday on a usual working day is
+<a href="../../../l10n_cssk_public_holidays/static/description/index.html"><code>l10n_cssk_public_holidays</code></a> keeps
+the Slovak ones there. It is installed with Slovak payroll on either engine
+and needs the OCA module <code>calendar_public_holiday</code> in the addons path; its
+scheduled action writes the holidays of the Slovak companies from the first
+day of the previous month on. For a monthly wage a holiday on a usual working day is
 inside the wage (<a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/#paragraf-122.odsek-3">§ 122 ods. 3</a>). A
 holiday inside paid leave is not a day of leave
 (<a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/#paragraf-112.odsek-3">§ 112 ods. 3</a>): the leave balance and
@@ -931,7 +934,7 @@ Payslip Lines</em> wizard. A draft payslip gets them when it is recomputed. A
 refund made with the engine's own refund is read as its original with the
 opposite sign, so the two cancel out in a statement of their month; a refund
 changed by hand counts as a payslip without records.</p>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/">Zákon č. 311/2001 Z. z. Zákonník práce</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/461/">Zákon č. 461/2003 Z. z. o sociálnom poistení</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/580/">Zákon č. 580/2004 Z. z. o zdravotnom poistení a o zmene a doplnení zákona č. 95/2002 Z. z. o poisťovníctve a o zmene a doplnení niektorých zákonov</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/">Zákon č. 595/2003 Z. z. o dani z príjmov</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2007/663/">Zákon č. 663/2007 Z. z. o minimálnej mzde</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/462/">Zákon č. 462/2003 Z. z. o náhrade príjmu pri dočasnej pracovnej neschopnosti zamestnanca</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1995/233/">Zákon Národnej rady Slovenskej republiky č. 233/1995 Z. z. o súdnych exekútoroch a exekučnej činnosti (Exekučný poriadok) a o zmene a doplnení ďalších zákonov</a></li></ul><p>Text checked against module version: 19.0.1.7.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/">Zákon č. 311/2001 Z. z. Zákonník práce</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/461/">Zákon č. 461/2003 Z. z. o sociálnom poistení</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/580/">Zákon č. 580/2004 Z. z. o zdravotnom poistení a o zmene a doplnení zákona č. 95/2002 Z. z. o poisťovníctve a o zmene a doplnení niektorých zákonov</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/">Zákon č. 595/2003 Z. z. o dani z príjmov</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2007/663/">Zákon č. 663/2007 Z. z. o minimálnej mzde</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/462/">Zákon č. 462/2003 Z. z. o náhrade príjmu pri dočasnej pracovnej neschopnosti zamestnanca</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1995/233/">Zákon Národnej rady Slovenskej republiky č. 233/1995 Z. z. o súdnych exekútoroch a exekučnej činnosti (Exekučný poriadok) a o zmene a doplnení ďalších zákonov</a></li></ul><p>Text checked against module version: 19.0.1.7.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

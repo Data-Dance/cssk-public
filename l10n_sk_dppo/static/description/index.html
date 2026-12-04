@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="../../../l10n_sk_dppo/static/description/index_sk.html">Slovenčina</a></nav>
 <h1>SK Corporate Income Tax Return (DPPO)</h1>
 <p class="cssk-summary">The Slovak corporate income tax return — every official form edition since 2013, the accounting result from the books, the tax computation with the rate and minimum tax of the year, and an XML file checked against the Financial Administration&#x27;s schema.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.8.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="../../../l10n_cssk_income_tax_base/static/description/index.html"><code>l10n_cssk_income_tax_base</code></a>, <code>l10n_sk</code>, <a href="../../../l10n_sk_base/static/description/index.html"><code>l10n_sk_base</code></a></td></tr><tr><th>Extended by</th><td><a href="../../../l10n_sk_dppo_annexes/static/description/index.html"><code>l10n_sk_dppo_annexes</code></a>, <a href="../../../l10n_sk_dppo_fs/static/description/index.html"><code>l10n_sk_dppo_fs</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.8.1</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="../../../l10n_cssk_income_tax_base/static/description/index.html"><code>l10n_cssk_income_tax_base</code></a>, <code>l10n_sk</code>, <a href="../../../l10n_sk_base/static/description/index.html"><code>l10n_sk_base</code></a></td></tr><tr><th>Extended by</th><td><a href="../../../l10n_sk_dppo_annexes/static/description/index.html"><code>l10n_sk_dppo_annexes</code></a>, <a href="../../../l10n_sk_dppo_fs/static/description/index.html"><code>l10n_sk_dppo_fs</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>Every Slovak company files the <em>daňové priznanie k dani z príjmov
@@ -260,6 +260,13 @@ extension as moving the form too. Enter the extended deadline in
 <strong>Applicable legal filing deadline</strong>; leave it empty for the ordinary
 deadline. A period ending on 30 September 2026 extended to 31 March 2027
 therefore needs the 2026 form. The day you actually file changes nothing.</p>
+<p>Either deadline, ordinary or extended, that falls on a Saturday, a Sunday
+or a day of rest moves to the next working day
+(<a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/#paragraf-27.odsek-4">§ 27 ods. 4</a> of the daňový
+poriadok), and that working day is the last day of the deadline the
+oznámenie keys on: the 2028 return is due on 3 April 2029, past Saturday
+31 March and Easter Monday. 31 December 2026 is a Thursday, so the 2026
+cutoff above does not move.</p>
 <p>Every edition that overlaps the period stays offered while the deadline
 ends by 31 December 2026, so a fiscal year 1 July 2024 – 30 June 2025 is
 offered both <em>DPPO 2024</em> and <em>DPPO 2025</em>, and you choose. Only <em>DPPO 2025</em>
@@ -763,7 +770,7 @@ increase the statutory credit capacity. An overridden row 910 or row 1000 that
 differs from the declared Table K calculation produces a warning, shown with
 the form checks when the working PDF is produced; review such overrides before
 posting the tax as well.</p>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/">Zákon č. 595/2003 Z. z. o dani z príjmov</a></li></ul><p>Text checked against module version: 19.0.1.8.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/">Zákon č. 595/2003 Z. z. o dani z príjmov</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/">Zákon č. 563/2009 Z. z. o správe daní (daňový poriadok) a o zmene a doplnení niektorých zákonov</a></li></ul><p>Text checked against module version: 19.0.1.8.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kiosk dochádzky: dôvod odchodu (CZ/SK)</title>
 <meta name="cssk-guide-topic" content="payroll">
-<meta name="cssk-guide-order" content="21">
+<meta name="cssk-guide-order" content="22">
 <meta name="cssk-guide-country" content="both">
 <style>
 body{margin:0;background:#fff;color:#1f2328;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../hr_attendance_holidays_kiosk/static/description/index.html">English</a> · <b>Slovenčina</b> · <a href="../../../hr_attendance_holidays_kiosk/static/description/index_cs.html">Čeština</a></nav>
 <h1>Kiosk dochádzky: dôvod odchodu (CZ/SK)</h1>
 <p class="cssk-summary">Kiosk dochádzky sa opýta, prečo zamestnanec odchádza, a z odpovede vytvorí návrh neprítomnosti na schválenie personalistom.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.0.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>hr_attendance</code>, <code>hr_holidays</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.1.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>hr_attendance</code>, <code>hr_holidays</code></td></tr><tr><th>Rozširujú ho</th><td><code>l10n_cz_hr_payroll_kiosk_ee</code>, <code>l10n_cz_hr_payroll_kiosk_oca</code>, <code>l10n_sk_hr_payroll_kiosk_ee</code>, <code>l10n_sk_hr_payroll_kiosk_oca</code></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Kiosk dochádzky v Odoo zamestnancov len prihlasuje a odhlasuje.
@@ -64,22 +64,25 @@ neprítomnosť ospravedlnená a či je platená, sa rozhodne pri schválení ná
 a podľa typu neprítomnosti, ktorý nesie.</p>
 <h2 id="setup">Nastavenie</h2>
 <p>Modul nevytvára vlastné typy voľných dní: typy a to, čo ktorý platí, patria
-národným mzdovým modulom alebo vám. Slovenské mzdové moduly dodávajú typy
-<em>Platená prekážka — vyšetrenie u lekára</em> a <em>Platená prekážka — sprevádzanie
-rodinného príslušníka</em>, každý so ročným limitom siedmich dní; české mzdové
-moduly typ <em>Placená překážka - lékař / doprovod</em>. Typ ponúknete na kiosku zaškrtnutím <strong>Zobraziť
-v kiosku dochádzky</strong> (<em>Voľné dni › Konfigurácia › Typy voľných dní</em>).
-Označené typy sú v <strong>Voľné dni › Konfigurácia › Dôvody pre kiosk</strong>, kde ich
-presuniete do poradia, každému dáte farbu tlačidla a pridáte nové.
-Pre dôvod na kiosku odporúčame:</p>
+národným mzdovým modulom alebo vám. Typ ponúknete na kiosku zaškrtnutím
+<strong>Zobraziť v kiosku dochádzky</strong> (<em>Voľné dni › Konfigurácia › Typy voľných
+dní</em>). Ak máte nainštalované slovenské alebo české mzdy, nainštaluje sa sám
+prepojovací modul a typy mzdového modulu pre návštevu lekára označí za vás
+(pozri <a href="#payroll">Typy neprítomnosti zo mzdových modulov</a>). Označené typy sú
+v <strong>Voľné dni › Konfigurácia › Dôvody pre kiosk</strong>, kde ich presuniete do
+poradia, každému dáte farbu tlačidla a pridáte nové. Pre dôvod na kiosku
+odporúčame:</p>
 <ul>
 <li><strong>trvanie</strong> v hodinách, lebo odchod je časť dňa;</li>
 <li><strong>vyžaduje nárok</strong> vypnuté: so zapnutým nevznikne zamestnancovi bez nároku
   návrh neprítomnosti (dôvod sa do dochádzky uloží aj tak) a formulár na to
-  upozorní;</li>
-<li><strong>schvaľovanie</strong> zapnuté, aby návrh zostal <em>Na schválenie</em>. Bez schvaľovania
-  sa neprítomnosť hneď potvrdí.</li>
+  upozorní.</li>
 </ul>
+<p>Nech má typ nastavené schvaľovanie akokoľvek, neprítomnosť z kiosku čaká
+<em>Na schválenie</em>. Typ bez schvaľovania (<em>None needed</em>), ktorý by Odoo inak
+hneď potvrdilo, ide používateľom v poli <strong>Notify HR</strong> typu, a ak tam nikto
+nie je, <em>Schvaľovateľovi voľných dní</em> zamestnanca. Schváliť ho môže len
+personalista (Time Off Officer); schvaľovateľ ho môže zamietnuť.</p>
 <p>Samotný kiosk sa nastavuje ako obvykle v <em>Dochádzky › Konfigurácia ›
 Nastavenia</em>. Kým nie je označený žiadny dôvod, kiosk sa správa presne ako
 bez modulu.</p>
@@ -103,6 +106,23 @@ personalista pri schválení.</p>
 <p>Návrhy nájde personalista medzi bežnými žiadosťami o neprítomnosť
 (<em>Voľné dni › Manažment</em>). Dôvod je uvedený pri každej dochádzke a dá sa podľa
 neho zoskupovať (<em>Dôvod odchodu</em>).</p>
+<h2 id="payroll">Typy neprítomnosti zo mzdových modulov</h2>
+<p>Každý prepojovací modul sa nainštaluje sám, keď je nainštalovaný kiosk aj
+jeho mzdový engine, a na typoch mzdového modulu raz zaškrtne <strong>Zobraziť
+v kiosku dochádzky</strong>. Ak typ neskôr odškrtnete, zostane odškrtnutý; aktualizácia
+ho nevráti.</p>
+<ul>
+<li><code>l10n_sk_hr_payroll_kiosk_oca</code>,
+  <code>l10n_sk_hr_payroll_kiosk_ee</code>
+  — slovenské mzdy (OCA, Odoo Enterprise): <em>Platená prekážka — vyšetrenie
+  u lekára</em> a <em>Platená prekážka — sprevádzanie rodinného príslušníka</em>. Oba
+  počítajú celé dni zo sedemdňového ročného nároku, takže návrh pokrýva deň
+  odchodu a zamestnanec bez tohto nároku návrh nedostane.</li>
+<li><code>l10n_cz_hr_payroll_kiosk_oca</code>,
+  <code>l10n_cz_hr_payroll_kiosk_ee</code>
+  — české mzdy (OCA, Odoo Enterprise): <em>Placená překážka - lékař /
+  doprovod</em>, v hodinách, bez nároku.</li>
+</ul>
 <h2 id="limits">Obmedzenia</h2>
 <ul>
 <li>Skrátenie návrhu pri návrate funguje len pri prihlásení na kiosku, nie
@@ -115,7 +135,7 @@ neho zoskupovať (<em>Dôvod odchodu</em>).</p>
 <li>V databáze s viacerými spoločnosťami patrí návrh spoločnosti kiosku;
   schvaľovateľ ho uvidí, len keď má túto spoločnosť aktívnu.</li>
 </ul>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/">Zákon č. 311/2001 Z. z. Zákonník práce</a></li><li><a href="https://e-sbirka.gov.cz/sb/2006/262">Zákon č. 262/2006 Sb., zákoník práce</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.0.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/">Zákon č. 311/2001 Z. z. Zákonník práce</a></li><li><a href="https://e-sbirka.gov.cz/sb/2006/262">Zákon č. 262/2006 Sb., zákoník práce</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.1.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

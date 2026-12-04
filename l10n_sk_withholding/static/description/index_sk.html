@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="../../../l10n_sk_withholding/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>Oznámenie zrážkovej dane</h1>
 <p class="cssk-summary">Rezidentské dividendy a autorské príjmy, skutočné úhrady, OZN4311v26 a príloha A.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.2.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_sk_base/static/description/index_sk.html"><code>l10n_sk_base</code></a>, <a href="../../../l10n_cssk_submission_base/static/description/index_sk.html"><code>l10n_cssk_submission_base</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.3.1</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_sk_base/static/description/index_sk.html"><code>l10n_sk_base</code></a>, <a href="../../../l10n_cssk_submission_base/static/description/index_sk.html"><code>l10n_cssk_submission_base</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Pripraví úplné mesačné oznámenie rezidentskej zrážkovej dane z existujúceho
@@ -79,8 +79,11 @@ patrí do samostatného oznámenia dohody, nie do fiktívnej nulovej zrážky tu
 <h2 id="filing">Podanie, lehoty a opravy</h2>
 <p>Zahrnú sa iba odvody do skutočného dňa podania. Viac dátumov zostáva zachovaných;
 príloha A má jeden tlačený deň odvodu na príjem, jeho zobrazenie treba overiť.</p>
-<p>Riadne podanie upozorní po 15. dni nasledujúceho mesiaca s posunom na pracovný
-deň. Rešpektuje Veľkú noc aj výnimku septembra 2026. Iná lehota určená správcom
+<p>Riadne podanie upozorní po 15. dni nasledujúceho mesiaca; ak pripadne na sobotu,
+nedeľu alebo deň pracovného pokoja podľa zákona 241/1993 Z. z. v danom roku,
+lehota sa posúva na najbližší pracovný deň (§ 27 ods. 4 daňového poriadku). Dni
+pracovného pokoja berie z <code>l10n_cssk_core</code> vrátane Veľkej noci a výnimky
+15. septembra 2026. Iná lehota určená správcom
 podľa § 43 ods. 11 vyžaduje jeho skutočné rozhodnutie s uchovaným odkazom.</p>
 <p>Podkladom podania je presný exportovaný XML a jeho údaje. Neskoršia zmena
 účtovníctva alebo adresy príjemcu upozorní na potrebu overiť samostatnú opravu;
@@ -129,6 +132,24 @@ nerozpočítavajte ich odhadom, neodpájajte dobropisy a neprepisujte posted dok
 kvôli obídeniu kontroly. Pri evidencii skutočného podania pracovné návrhy nemajú
 prednosť pred už exportovaným nárokom. Nový výpočet naďalej kontroluje všetky
 pracovné rezervácie aj uchované nároky ostatných oznámení.</p>
+<h2 id="readiness">Pripravenosť na podanie</h2>
+<p>Formulár nad hárkom ukazuje, čo spoločnosti ešte chýba pre oznámenie. Tie isté
+položky blokujú export XML, s tou istou správou, skôr než sa kontroluje
+čokoľvek iné, takže panel nikdy neoznačí za pripravenú spoločnosť, ktorej
+export odmietne. Rovnaký riadok pre spoločnosť je v Nastavenia → Účtovníctvo →
+Pripravenosť na zákonné podania.</p>
+<ul>
+<li>Blokuje export: spoločnosť nie je slovenská spoločnosť vedúca účtovníctvo v
+  eurách; jej DIČ nemá desať číslic; jej IČO nemá osem číslic; sídlu chýba
+  názov, obec, PSČ alebo štát; účet zrážkovej dane oznámenia nie je účet 342.
+  Sú to kontroly, ktoré „Overiť zdroje“ robilo vždy, teraz pomenované aj s
+  miestom, kde ich opraviť.</li>
+<li>Skontrolovať: účtovné zápisy v stave návrhu vo vykazovanom mesiaci na účtoch,
+  ktoré oznámenie číta (jeho účet zrážkovej dane a účet dividend, pred ich
+  výberom účty 342 a 364 spoločnosti). Oznámenie berie iba zaúčtované zápisy,
+  takže dividendu alebo zrazenú daň zaúčtovanú návrhom nemožno vykázať.</li>
+</ul>
+<p>IČ DPH spoločnosti sa nevyžaduje: oznámenie identifikuje platiteľa jeho DIČ.</p>
 <h2 id="scope">Identita a rozsah</h2>
 <p>Formálne kontroly rodného čísla overujú dĺžku, dátum, hranicu vyplatenia a mod11.
 Deväť číslic patrí narodeniu pred rokom 1954; samotné dvojčíslie neznamená rok
@@ -143,7 +164,7 @@ PO a zdravotné režimy dividend pred rokom 2017 nie sú podporované. OZN4311v2
 nepotvrdzuje budúci ročník. <a href="https://pfseform.financnasprava.sk/Formulare/eFormVzor/DP/form.626.html">Formulár FS</a>
 a pôvodné bajty schémy sú pripnuté v data/SCHEMA_VERSION. Podpis a doprava sú
 samostatné integrácie.</p>
-<footer><p>Text overený voči verzii modulu: 19.0.1.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text overený voči verzii modulu: 19.0.1.3.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>
