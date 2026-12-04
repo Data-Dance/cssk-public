@@ -35,7 +35,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <p class="cssk-note">Task guide</p>
 <h1>Daily bookkeeping</h1>
 <p class="cssk-summary">Issued and received invoices, credit notes, advance invoices, payments and internal documents — how each is made in Odoo, how it is posted, and what the Slovak localization adds to it.</p>
-<table class="cssk-facts"><tr><th>Country</th><td>Slovakia</td></tr><tr><th>Edition</th><td>Odoo Community</td></tr><tr><th>Covers</th><td><code>account</code>, <a href="../../../../l10n_sk_invoice/static/description/index.html"><code>l10n_sk_invoice</code></a>, <a href="../../../../l10n_sk_trade_registry/static/description/index.html"><code>l10n_sk_trade_registry</code></a>, <a href="../../../../l10n_cssk_payment_symbols/static/description/index.html"><code>l10n_cssk_payment_symbols</code></a>, <a href="../../../../l10n_cssk_payment_reliability/static/description/index.html"><code>l10n_cssk_payment_reliability</code></a>, <a href="../../../../l10n_sk_payment_reliability/static/description/index.html"><code>l10n_sk_payment_reliability</code></a>, <a href="../../../../l10n_sk_vat_registration/static/description/index.html"><code>l10n_sk_vat_registration</code></a>, <a href="../../../../l10n_sk_kv_dph/static/description/index.html"><code>l10n_sk_kv_dph</code></a>, <a href="../../../../l10n_sk_vehicle_expense/static/description/index.html"><code>l10n_sk_vehicle_expense</code></a>, <a href="../../../../sale_order_advance_invoice/static/description/index.html"><code>sale_order_advance_invoice</code></a>, <a href="../../../../l10n_sk_sale_order_advance_invoice/static/description/index.html"><code>l10n_sk_sale_order_advance_invoice</code></a>, <a href="../../../../purchase_order_advance_invoice/static/description/index.html"><code>purchase_order_advance_invoice</code></a>, <a href="../../../../l10n_sk_purchase_order_advance_invoice/static/description/index.html"><code>l10n_sk_purchase_order_advance_invoice</code></a>, <a href="../../../../l10n_cssk_internal_document/static/description/index.html"><code>l10n_cssk_internal_document</code></a>, <a href="../../../../l10n_sk_account_move_template/static/description/index.html"><code>l10n_sk_account_move_template</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Country</th><td>Slovakia</td></tr><tr><th>Edition</th><td>Odoo Community</td></tr><tr><th>Covers</th><td><code>account</code>, <a href="../../../../l10n_sk_invoice/static/description/index.html"><code>l10n_sk_invoice</code></a>, <a href="../../../../l10n_sk_trade_registry/static/description/index.html"><code>l10n_sk_trade_registry</code></a>, <a href="../../../../l10n_cssk_payment_symbols/static/description/index.html"><code>l10n_cssk_payment_symbols</code></a>, <a href="../../../../l10n_cssk_payment_reliability/static/description/index.html"><code>l10n_cssk_payment_reliability</code></a>, <a href="../../../../l10n_sk_payment_reliability/static/description/index.html"><code>l10n_sk_payment_reliability</code></a>, <a href="../../../../l10n_sk_vat_registration/static/description/index.html"><code>l10n_sk_vat_registration</code></a>, <a href="../../../../l10n_sk_kv_dph/static/description/index.html"><code>l10n_sk_kv_dph</code></a>, <a href="../../../../l10n_sk_vehicle_expense/static/description/index.html"><code>l10n_sk_vehicle_expense</code></a>, <a href="../../../../sale_order_advance_invoice/static/description/index.html"><code>sale_order_advance_invoice</code></a>, <a href="../../../../l10n_sk_sale_order_advance_invoice/static/description/index.html"><code>l10n_sk_sale_order_advance_invoice</code></a>, <a href="../../../../purchase_order_advance_invoice/static/description/index.html"><code>purchase_order_advance_invoice</code></a>, <a href="../../../../l10n_sk_purchase_order_advance_invoice/static/description/index.html"><code>l10n_sk_purchase_order_advance_invoice</code></a>, <a href="../../../../l10n_cssk_internal_document/static/description/index.html"><code>l10n_cssk_internal_document</code></a>, <a href="../../../../l10n_sk_account_move_template/static/description/index.html"><code>l10n_sk_account_move_template</code></a>, <a href="../../../../l10n_cssk_guardrails/static/description/index.html"><code>l10n_cssk_guardrails</code></a>, <a href="../../../../l10n_cssk_guardrails_purchase/static/description/index.html"><code>l10n_cssk_guardrails_purchase</code></a>, <a href="../../../../l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a></td></tr></table>
 <h2 id="purpose">What this guide is for</h2>
 <p>The documents of every day, one by one: what to click, which fields matter
 for Slovak bookkeeping and VAT, what happens when you confirm, and <strong>which
@@ -167,7 +167,9 @@ correction rows 24 and 25 of the VAT return.</p>
    overwrite it if the supplier asks for another.</li>
 <li><strong>Bill Date</strong>, <strong>Accounting Date</strong> and <strong>Taxable Supply Date</strong>. The right
    to deduct VAT follows the taxable supply date and the day you received the
-   invoice.</li>
+   invoice. The VAT return takes a bill by its accounting date; a company
+   that locks its months early can switch it to the taxable supply date
+   (<a href="../../../../l10n_cssk_guide/static/guides/sk_vat_close/index.html#period">Month-end VAT close</a>).</li>
 <li>Lines and taxes as on an issued invoice; an EU supplier gets self-assessed
    taxes through its fiscal position. Domestic reverse charge (§ 69(12)) is
    decided by the tax on the product, not by the fiscal position.</li>
@@ -186,6 +188,9 @@ correction rows 24 and 25 of the VAT return.</p>
   <a href="../../../../l10n_sk_vat_registration/static/description/index.html"><code>l10n_sk_vat_registration</code></a>.</li>
 <li><strong>Simplified invoice (KV DPH B.3)</strong> — tick it for a receipt or another
   simplified invoice, which KV DPH reports in section B.3.</li>
+<li>With purchases and receipts in Odoo, a bill that bills more than was
+  received, or at another price than ordered, gets a statutory check
+  warning (<a href="../../../../l10n_cssk_guardrails_purchase/static/description/index.html"><code>l10n_cssk_guardrails_purchase</code></a>).</li>
 <li><strong>Split fuel</strong> — on a draft fuel bill, splits the cost for the 80 % flat
   rate on fuel in income tax —
   <a href="../../../../l10n_sk_vehicle_expense/static/description/index.html"><code>l10n_sk_vehicle_expense</code></a>.</li>
@@ -437,6 +442,43 @@ lines that will be posted — accounts, debit and credit sides, and tax grids.
 Until the account assignment is set up, it is the quickest check that a
 service is not going to 604000 and an energy bill to 504000.</p>
 <p><img alt="The Journal Items tab: 311000 debit, 602000 and 343220 credit with tax grids 03 and 04" src="img/journal-items.en.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+<h2 id="guardrails">Checks on the document</h2>
+<p>Some mistakes are invisible on the invoice and show up only in a filing
+later: Slovak VAT charged to a business in another EU state, a VAT number
+VIES does not confirm, a line without a tax, a tax other than the one Odoo
+proposes, an invoice paid the moment it is posted. With <strong>Statutory warnings
+on documents</strong> switched on (<em>Accounting → Configuration → Settings</em>, block
+<em>Statutory checks</em>; it is off by default), the invoice or bill shows a
+warning above the form as soon as it is saved or posted:</p>
+<p><img alt="A warning on an invoice: domestic VAT charged to an EU business and a VAT number not confirmed in VIES, each with what to check" src="img/guardrails-banner.en.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+<p>Each finding says what is wrong, cites the statute and lists <strong>What to
+check</strong>, most likely cause first. The cause is almost always a setting, not
+the line: <strong>do not overwrite the tax on the line by hand.</strong> Correct the
+contact, the fiscal position or the product, then <strong>Reset to Draft</strong>, clear
+and reselect the customer (Odoo then chooses the fiscal position anew),
+click <strong>Update Taxes and Accounts</strong> and confirm again.</p>
+<p>When the document is right as it is — the VAT number was confirmed by other
+means, a service whose place of supply stays in Slovakia — click <strong>Dismiss
+with a reason</strong>. The reason is kept with your name and the date; if the
+document changes, the finding comes back. A finding about the partner (VIES,
+country, VAT prefix) belongs to the partner, so dismissing it takes it off
+all their documents. <strong>Findings</strong> lists everything ever found on the
+document and its partner.</p>
+<p><img alt="Dismissing a finding: the rule, the record and the reason" src="img/guardrails-dismiss.en.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+<p>The warning shows only the rules that have proven reliable on real data; all
+of them run over a whole period in <em>Accounting → Statutory checks → Run
+checks</em>, the first step of the <a href="../../../../l10n_cssk_guide/static/guides/sk_vat_close/index.html#checks">Month-end VAT close</a>.
+Which rules there are, and what each deliberately leaves alone:
+<a href="../../../../l10n_cssk_guardrails/static/description/index.html"><code>l10n_cssk_guardrails</code></a>.</p>
+<h2 id="footprint">Where a posted document goes</h2>
+<p>A posted invoice or entry has a <strong>Statutory footprint</strong> button. It lists the
+rows of every statutory report the document feeds — the VAT return, the
+control statement, the EC sales list, the balance sheet and profit and loss,
+the income-tax return — with the row code and its caption, and, where a
+filing for the period already exists, a link to it. An empty <em>Filing</em> means
+no filing for that period has been made yet. Which forms appear depends on
+the modules installed (<a href="../../../../l10n_cssk_core/static/description/index.html#footprint"><code>l10n_cssk_core</code></a>).</p>
+<p><img alt="The statutory footprint of an invoice: the forms, rows and filings the invoice feeds" src="img/footprint.en.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
 <footer><p>Walked through on Odoo 19.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>

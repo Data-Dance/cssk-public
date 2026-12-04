@@ -35,7 +35,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <p class="cssk-note">Návod k úlohe</p>
 <h1>Denná agenda</h1>
 <p class="cssk-summary">Vystavené a prijaté faktúry, dobropisy, zálohové faktúry, platby a interné doklady — ako sa ktorý vytvorí v Odoo, ako sa zaúčtuje a čo k nemu pridáva slovenská lokalizácia.</p>
-<table class="cssk-facts"><tr><th>Krajina</th><td>Slovensko</td></tr><tr><th>Edícia</th><td>Odoo Community</td></tr><tr><th>Zahŕňa</th><td><code>account</code>, <a href="../../../../l10n_sk_invoice/static/description/index_sk.html"><code>l10n_sk_invoice</code></a>, <a href="../../../../l10n_sk_trade_registry/static/description/index_sk.html"><code>l10n_sk_trade_registry</code></a>, <a href="../../../../l10n_cssk_payment_symbols/static/description/index_sk.html"><code>l10n_cssk_payment_symbols</code></a>, <a href="../../../../l10n_cssk_payment_reliability/static/description/index_sk.html"><code>l10n_cssk_payment_reliability</code></a>, <a href="../../../../l10n_sk_payment_reliability/static/description/index_sk.html"><code>l10n_sk_payment_reliability</code></a>, <a href="../../../../l10n_sk_vat_registration/static/description/index_sk.html"><code>l10n_sk_vat_registration</code></a>, <a href="../../../../l10n_sk_kv_dph/static/description/index_sk.html"><code>l10n_sk_kv_dph</code></a>, <a href="../../../../l10n_sk_vehicle_expense/static/description/index_sk.html"><code>l10n_sk_vehicle_expense</code></a>, <a href="../../../../sale_order_advance_invoice/static/description/index_sk.html"><code>sale_order_advance_invoice</code></a>, <a href="../../../../l10n_sk_sale_order_advance_invoice/static/description/index_sk.html"><code>l10n_sk_sale_order_advance_invoice</code></a>, <a href="../../../../purchase_order_advance_invoice/static/description/index_sk.html"><code>purchase_order_advance_invoice</code></a>, <a href="../../../../l10n_sk_purchase_order_advance_invoice/static/description/index_sk.html"><code>l10n_sk_purchase_order_advance_invoice</code></a>, <a href="../../../../l10n_cssk_internal_document/static/description/index_sk.html"><code>l10n_cssk_internal_document</code></a>, <a href="../../../../l10n_sk_account_move_template/static/description/index_sk.html"><code>l10n_sk_account_move_template</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Krajina</th><td>Slovensko</td></tr><tr><th>Edícia</th><td>Odoo Community</td></tr><tr><th>Zahŕňa</th><td><code>account</code>, <a href="../../../../l10n_sk_invoice/static/description/index_sk.html"><code>l10n_sk_invoice</code></a>, <a href="../../../../l10n_sk_trade_registry/static/description/index_sk.html"><code>l10n_sk_trade_registry</code></a>, <a href="../../../../l10n_cssk_payment_symbols/static/description/index_sk.html"><code>l10n_cssk_payment_symbols</code></a>, <a href="../../../../l10n_cssk_payment_reliability/static/description/index_sk.html"><code>l10n_cssk_payment_reliability</code></a>, <a href="../../../../l10n_sk_payment_reliability/static/description/index_sk.html"><code>l10n_sk_payment_reliability</code></a>, <a href="../../../../l10n_sk_vat_registration/static/description/index_sk.html"><code>l10n_sk_vat_registration</code></a>, <a href="../../../../l10n_sk_kv_dph/static/description/index_sk.html"><code>l10n_sk_kv_dph</code></a>, <a href="../../../../l10n_sk_vehicle_expense/static/description/index_sk.html"><code>l10n_sk_vehicle_expense</code></a>, <a href="../../../../sale_order_advance_invoice/static/description/index_sk.html"><code>sale_order_advance_invoice</code></a>, <a href="../../../../l10n_sk_sale_order_advance_invoice/static/description/index_sk.html"><code>l10n_sk_sale_order_advance_invoice</code></a>, <a href="../../../../purchase_order_advance_invoice/static/description/index_sk.html"><code>purchase_order_advance_invoice</code></a>, <a href="../../../../l10n_sk_purchase_order_advance_invoice/static/description/index_sk.html"><code>l10n_sk_purchase_order_advance_invoice</code></a>, <a href="../../../../l10n_cssk_internal_document/static/description/index_sk.html"><code>l10n_cssk_internal_document</code></a>, <a href="../../../../l10n_sk_account_move_template/static/description/index_sk.html"><code>l10n_sk_account_move_template</code></a>, <a href="../../../../l10n_cssk_guardrails/static/description/index_sk.html"><code>l10n_cssk_guardrails</code></a>, <a href="../../../../l10n_cssk_guardrails_purchase/static/description/index_sk.html"><code>l10n_cssk_guardrails_purchase</code></a>, <a href="../../../../l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a></td></tr></table>
 <h2 id="purpose">Na čo slúži tento návod</h2>
 <p>Doklady každého dňa jeden po druhom: kam kliknúť, ktoré polia sú dôležité
 pre slovenské účtovníctvo a DPH, čo sa stane po potvrdení a <strong>na ktoré účty
@@ -165,7 +165,10 @@ priznania k DPH.</p>
    chce iný, prepíšte ho.</li>
 <li><strong>Dátum vystavenia</strong>, <strong>Účtovný dátum</strong> a <strong>Dátum zdaniteľného
    plnenia</strong>. Právo na odpočítanie DPH sa riadi dátumom zdaniteľného plnenia
-   a dňom, keď ste faktúru dostali.</li>
+   a dňom, keď ste faktúru dostali. Daňové priznanie berie prijatú faktúru
+   podľa účtovného dátumu; spoločnosť, ktorá mesiace uzamyká skoro, to môže
+   prepnúť na dátum zdaniteľného plnenia
+   (<a href="../../../../l10n_cssk_guide/static/guides/sk_vat_close/index_sk.html#period">Mesačná uzávierka DPH</a>).</li>
 <li>Riadky a dane ako pri vystavenej faktúre; dodávateľ z EÚ dostane cez
    fiškálnu pozíciu dane so samozdanením. Tuzemské prenesenie daňovej
    povinnosti (§ 69 ods. 12) určuje daň na produkte, nie fiškálna pozícia.</li>
@@ -184,6 +187,9 @@ priznania k DPH.</p>
   <a href="../../../../l10n_sk_vat_registration/static/description/index_sk.html"><code>l10n_sk_vat_registration</code></a>.</li>
 <li><strong>Zjednodušená faktúra (KV DPH B.3)</strong> — zaškrtnite pri pokladničnom bloku
   alebo inej zjednodušenej faktúre, ktorú KV DPH vykazuje v časti B.3.</li>
+<li>Ak vediete v Odoo nákup aj príjemky, faktúra, ktorá fakturuje viac, než
+  prišlo, alebo za inú cenu, než bolo objednané, dostane upozornenie
+  zákonných kontrol (<a href="../../../../l10n_cssk_guardrails_purchase/static/description/index_sk.html"><code>l10n_cssk_guardrails_purchase</code></a>).</li>
 <li><strong>Rozúčtovanie PHL</strong> — na návrhu faktúry za palivo rozdelí náklad pre
   80 % paušál na PHL v dani z príjmov —
   <a href="../../../../l10n_sk_vehicle_expense/static/description/index_sk.html"><code>l10n_sk_vehicle_expense</code></a>.</li>
@@ -433,6 +439,44 @@ riadky, ktoré sa zaúčtujú — účty, strany MD a Dal aj daňové mriežky. 
 predkontácie nenastavia, je to najrýchlejšia kontrola, že služba nejde na
 604000 a nákup energie na 504000.</p>
 <p><img alt="Karta Položky účtovnej knihy: 311000 MD, 602000 a 343220 Dal s daňovými mriežkami 03 a 04" src="img/journal-items.sk.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+<h2 id="guardrails">Kontroly na doklade</h2>
+<p>Niektoré chyby na faktúre nevidno a prejavia sa až neskôr v podaní:
+slovenská DPH fakturovaná podnikateľovi z iného štátu EÚ, IČ DPH, ktoré VIES
+nepotvrdil, riadok bez dane, iná daň, než navrhuje Odoo, faktúra uhradená
+v okamihu zaúčtovania. So zapnutými <strong>Zákonnými upozorneniami na dokladoch</strong>
+(<em>Účtovníctvo → Konfigurácia → Nastavenia</em>, blok <em>Zákonné kontroly</em>;
+predvolene sú vypnuté) ukáže faktúra upozornenie nad formulárom hneď, ako ju
+uložíte alebo zaúčtujete:</p>
+<p><img alt="Upozornenie na faktúre: tuzemská DPH fakturovaná podnikateľovi z EÚ a IČ DPH nepotvrdené vo VIES, každé s tým, čo skontrolovať" src="img/guardrails-banner.sk.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+<p>Každé zistenie povie, čo nesedí, cituje zákon a vypíše <strong>Čo skontrolovať</strong>,
+najpravdepodobnejšiu príčinu ako prvú. Príčina je takmer vždy v nastavení,
+nie na riadku: <strong>daň na riadku neprepisujte ručne.</strong> Opravte kontakt,
+fiškálnu pozíciu alebo produkt, potom <strong>Obnoviť návrh</strong>, zákazníka vymažte
+a vyberte znova (Odoo tak vyberie fiškálnu pozíciu nanovo), kliknite na
+<strong>Aktualizácia daní a účtov</strong> a doklad znova potvrďte.</p>
+<p>Ak je doklad v poriadku tak, ako je — IČ DPH ste overili inak, služba,
+ktorej miesto dodania zostáva na Slovensku — kliknite na <strong>Zamietnuť
+s dôvodom</strong>. Dôvod sa uchová s vaším menom a dátumom; ak sa doklad zmení,
+zistenie sa vráti. Zistenie o partnerovi (VIES, krajina, prefix IČ DPH)
+patrí partnerovi, takže jeho zamietnutie ho odstráni zo všetkých jeho
+dokladov. <strong>Zistenia</strong> vypíšu všetko, čo sa kedy na doklade a jeho partnerovi
+našlo.</p>
+<p><img alt="Zamietnutie zistenia: pravidlo, záznam a dôvod" src="img/guardrails-dismiss.sk.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+<p>Upozornenie ukazuje len pravidlá, ktoré sa na reálnych dátach osvedčili;
+všetky sa spúšťajú za celé obdobie v <em>Účtovníctvo → Zákonné kontroly →
+Spustiť kontroly</em>, prvom kroku
+<a href="../../../../l10n_cssk_guide/static/guides/sk_vat_close/index_sk.html#checks">Mesačnej uzávierky DPH</a>. Aké pravidlá existujú
+a čo každé zámerne necháva bokom:
+<a href="../../../../l10n_cssk_guardrails/static/description/index_sk.html"><code>l10n_cssk_guardrails</code></a>.</p>
+<h2 id="footprint">Kam zaúčtovaný doklad vstupuje</h2>
+<p>Zaúčtovaná faktúra alebo zápis má tlačidlo <strong>Zákonná stopa</strong>. Vypíše riadky
+všetkých zákonných výkazov, do ktorých doklad vstupuje — daňové priznanie,
+kontrolný výkaz, súhrnný výkaz, súvaha a výkaz ziskov a strát, daňové
+priznanie k dani z príjmov — s kódom riadku a jeho popisom, a ak už podanie
+za obdobie existuje, odkaz naň. Prázdne <em>Podanie</em> znamená, že podanie za to
+obdobie ešte nevzniklo. Ktoré tlačivá sa ukážu, závisí od nainštalovaných
+modulov (<a href="../../../../l10n_cssk_core/static/description/index_sk.html#footprint"><code>l10n_cssk_core</code></a>).</p>
+<p><img alt="Zákonná stopa faktúry: tlačivá, riadky a podania, do ktorých faktúra vstupuje" src="img/footprint.sk.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
 <footer><p>Overené krok za krokom na Odoo 19.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>

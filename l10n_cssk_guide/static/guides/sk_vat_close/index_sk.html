@@ -34,14 +34,14 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="index.html">English</a> · <b>Slovenčina</b></nav>
 <p class="cssk-note">Návod k úlohe</p>
 <h1>Mesačná uzávierka DPH</h1>
-<p class="cssk-summary">Daňové priznanie k DPH, kontrolný výkaz a súhrnný výkaz za mesiac — výpočet, kontrola voči účtovníctvu, export XML, podanie, účtovný zápis uzávierky DPH a uzamknutie obdobia.</p>
-<table class="cssk-facts"><tr><th>Krajina</th><td>Slovensko</td></tr><tr><th>Edícia</th><td>Odoo Community</td></tr><tr><th>Zahŕňa</th><td><a href="../../../../l10n_cssk_vat_return_base/static/description/index_sk.html"><code>l10n_cssk_vat_return_base</code></a>, <a href="../../../../l10n_sk_vat_return/static/description/index_sk.html"><code>l10n_sk_vat_return</code></a>, <a href="../../../../l10n_cssk_kv_kh_base/static/description/index_sk.html"><code>l10n_cssk_kv_kh_base</code></a>, <a href="../../../../l10n_sk_kv_dph/static/description/index_sk.html"><code>l10n_sk_kv_dph</code></a>, <a href="../../../../l10n_cssk_ec_summary_base/static/description/index_sk.html"><code>l10n_cssk_ec_summary_base</code></a>, <a href="../../../../l10n_sk_ec_sales/static/description/index_sk.html"><code>l10n_sk_ec_sales</code></a>, <a href="../../../../l10n_cssk_submission_base/static/description/index_sk.html"><code>l10n_cssk_submission_base</code></a>, <a href="../../../../l10n_sk_datadance/static/description/index_sk.html"><code>l10n_sk_datadance</code></a></td></tr></table>
+<p class="cssk-summary">Daňové priznanie k DPH, kontrolný výkaz a súhrnný výkaz za mesiac — najprv zákonné kontroly, potom výpočet, kontrola voči účtovníctvu, export XML, podanie, automatické uzamknutie obdobia a účtovný zápis uzávierky DPH.</p>
+<table class="cssk-facts"><tr><th>Krajina</th><td>Slovensko</td></tr><tr><th>Edícia</th><td>Odoo Community</td></tr><tr><th>Zahŕňa</th><td><a href="../../../../l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a>, <a href="../../../../l10n_cssk_guardrails/static/description/index_sk.html"><code>l10n_cssk_guardrails</code></a>, <a href="../../../../l10n_cssk_guardrails_vat_return/static/description/index_sk.html"><code>l10n_cssk_guardrails_vat_return</code></a>, <a href="../../../../l10n_cssk_guardrails_kv_kh/static/description/index_sk.html"><code>l10n_cssk_guardrails_kv_kh</code></a>, <a href="../../../../l10n_cssk_guardrails_ec_summary/static/description/index_sk.html"><code>l10n_cssk_guardrails_ec_summary</code></a>, <a href="../../../../l10n_cssk_vat_return_base/static/description/index_sk.html"><code>l10n_cssk_vat_return_base</code></a>, <a href="../../../../l10n_sk_vat_return/static/description/index_sk.html"><code>l10n_sk_vat_return</code></a>, <a href="../../../../l10n_cssk_kv_kh_base/static/description/index_sk.html"><code>l10n_cssk_kv_kh_base</code></a>, <a href="../../../../l10n_sk_kv_dph/static/description/index_sk.html"><code>l10n_sk_kv_dph</code></a>, <a href="../../../../l10n_cssk_ec_summary_base/static/description/index_sk.html"><code>l10n_cssk_ec_summary_base</code></a>, <a href="../../../../l10n_sk_ec_sales/static/description/index_sk.html"><code>l10n_sk_ec_sales</code></a>, <a href="../../../../l10n_cssk_submission_base/static/description/index_sk.html"><code>l10n_cssk_submission_base</code></a>, <a href="../../../../l10n_sk_datadance/static/description/index_sk.html"><code>l10n_sk_datadance</code></a></td></tr></table>
 <h2 id="purpose">Na čo slúži tento návod</h2>
 <p>Návod prejde mesačnú uzávierku DPH tak, ako ju robí účtovník platiteľa
-s mesačným zdaňovacím obdobím: vypočíta daňové priznanie k DPH, kontrolný
-výkaz a súhrnný výkaz, skontroluje ich voči účtovníctvu a navzájom, vyexportuje
-XML na podanie, zaznamená podanie, zaúčtuje uzávierku účtov 343 a obdobie
-uzamkne.</p>
+s mesačným zdaňovacím obdobím: spustí zákonné kontroly, vypočíta daňové
+priznanie k DPH, kontrolný výkaz a súhrnný výkaz, skontroluje ich voči
+účtovníctvu a navzájom, vyexportuje XML na podanie, zaznamená podanie — tým
+sa obdobie uzamkne — a zaúčtuje uzávierku účtov 343.</p>
 <p>Všetky tri výkazy sú v <em>Účtovníctvo → Prehľady → Zákonné výkazy</em>. Doklady,
 z ktorých sa počítajú, vznikajú podľa návodu
 <a href="../../../../l10n_cssk_guide/static/guides/sk_documents/index_sk.html">Denná agenda</a>; dane a daňové pozície podľa návodu
@@ -49,19 +49,34 @@ z ktorých sa počítajú, vznikajú podľa návodu
 <p>Lehota na podanie daňového priznania aj kontrolného výkazu a na zaplatenie
 vlastnej daňovej povinnosti je <strong>25 dní po skončení obdobia</strong>
 (<a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/#paragraf-78">§ 78 ods. 1 a 4</a>,
-<a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/#paragraf-78a">§ 78a</a>).</p>
+<a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/#paragraf-78a">§ 78a</a>). Ak koniec lehoty pripadne na sobotu,
+nedeľu alebo sviatok, posledným dňom je najbližší pracovný deň
+(<a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/#paragraf-27.odsek-4">§ 27 ods. 4 daňového poriadku</a>):
+priznanie za november 2026 sa podáva do 28. decembra, nie na Prvý sviatok
+vianočný.</p>
 <h2 id="setup">Pred prvou uzávierkou</h2>
-<p>Raz, pred prvým podaním:</p>
+<p>Každé tlačivo sa otvorí panelom <strong>Čo ešte spoločnosti chýba pre toto
+tlačivo</strong>: jeden riadok na každú chýbajúcu vec, s odkazom na záznam, ktorý
+treba doplniť. Červená položka <em>Bráni exportu</em> zastaví XML, ostatné sú
+odporúčania. Pri novej spoločnosti uvedie tieto dve:</p>
 <ul>
 <li><strong>IČ DPH a DIČ spoločnosti</strong> — v údajoch spoločnosti (<em>Nastavenia →
   Spoločnosti</em>). Do hlavičky XML idú odtiaľ, spolu s názvom a adresou.</li>
-<li><strong>Daňový úrad</strong> — <em>Účtovníctvo → Konfigurácia → Nastavenia</em>, pole
-  <strong>Predvolený správca dane</strong>. Bez neho sa XML vyexportuje s prázdnym daňovým
-  úradom a portál finančnej správy ho odmietne.</li>
-<li><strong>Účty uzávierky DPH</strong> — v tých istých nastaveniach, blok <em>Uzávierka DPH</em>:
-  účet, na ktorý sa zúčtujú účty 343 (predvolene <strong>343000 Daň z pridanej
-  hodnoty</strong>), účty na zaokrúhlenie (548000 a 648000) a tolerancia
-  zaokrúhlenia. Prázdne účty znamenajú tieto predvolené.</li>
+<li><strong>Daňový úrad</strong> — <strong>Daňový úrad</strong> spoločnosti, aj v <em>Účtovníctvo →
+  Konfigurácia → Nastavenia</em>, pole <strong>Predvolený správca dane</strong>. Priznanie ho
+  uvádza v XML (<em>danovyUrad</em>).</li>
+</ul>
+<p><em>Účtovníctvo → Konfigurácia → Nastavenia</em>, blok <em>Česká / slovenská
+lokalizácia</em>, <strong>Pripravenosť na podanie</strong> ukáže to isté pre všetky
+nainštalované tlačivá naraz, skôr než niektoré otvoríte. Potom raz:</p>
+<ul>
+<li><strong>Účty uzávierky DPH</strong> — v <em>Účtovníctvo → Konfigurácia → Nastavenia</em>, blok
+  <em>Uzávierka DPH</em>: účet, na ktorý sa zúčtujú účty 343 (predvolene <strong>343000
+  Daň z pridanej hodnoty</strong>), účty na zaokrúhlenie (548000 a 648000)
+  a tolerancia zaokrúhlenia. Prázdne účty znamenajú tieto predvolené.</li>
+<li><strong>Uzamknutie pri podaní</strong> — v tom istom bloku je <strong>Podané priznanie k DPH
+  uzamkne svoje obdobie</strong> predvolene zapnuté (pozri
+  <a href="#lock">Uzamknutie obdobia</a>).</li>
 <li><strong>Oprávnenia</strong> — výkazy pripraví každý <em>Hlavný účtovník</em>. Podanie
   potvrdzuje len používateľ s rolou <strong>Štatutárne podania: podávať</strong> — tú
   nastavíte v <em>Nastavenia → Používatelia</em>, pole <em>Účtovníctvo</em>. Táto rola
@@ -83,7 +98,7 @@ vlastnej daňovej povinnosti je <strong>25 dní po skončení obdobia</strong>
 </tr>
 <tr>
 <td>Odpočet dane (prijaté faktúry)</td>
-<td><strong>účtovného dátumu</strong> — teda obdobia, v ktorom faktúru zaúčtujete a odpočet uplatníte</td>
+<td>predvolene <strong>účtovného dátumu</strong> — teda obdobia, v ktorom faktúru zaúčtujete a odpočet uplatníte</td>
 </tr>
 <tr>
 <td>Interné doklady, banka, pokladňa</td>
@@ -91,21 +106,53 @@ vlastnej daňovej povinnosti je <strong>25 dní po skončení obdobia</strong>
 </tr>
 </tbody>
 </table>
-<p>Ak chcete odpočet z prijatej faktúry uplatniť v inom období, než do ktorého ju
-zaúčtujete, vyplňte na faktúre pole <strong>Deklarované obdobie DPH</strong>; prednosť má
-pred účtovným dátumom.</p>
+<p>Ak mesiace uzamykáte skoro a neskoro doručenú faktúru zaúčtujete do
+otvoreného mesiaca, no odpočet uplatňujete v mesiaci, v ktorom právo vzniklo
+(<a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/#paragraf-51">§ 51 ods. 2</a>), nastavte <strong>Obdobie DPH
+prijatých dokladov</strong> (<em>Účtovníctvo → Konfigurácia → Nastavenia</em>, blok <em>Česká
+/ slovenská lokalizácia</em>) na <strong>Dátum zdaniteľného plnenia</strong>: prijaté faktúry
+potom idú podľa dátumu zdaniteľného plnenia a deň dodania zapíšete do dátumu
+dodania. Len pre jednu faktúru vyplňte na nej <strong>Deklarované obdobie DPH</strong>;
+má prednosť pred oboma dátumami.</p>
 <p>Pred výpočtom preto skontrolujte, že sú zaúčtované všetky faktúry s dátumom
 dodania v mesiaci a všetky prijaté faktúry, ktorých odpočet chcete uplatniť.</p>
+<h2 id="checks">Najprv zákonné kontroly</h2>
+<p>Nesprávna daň na faktúre sa v priznaní prejaví len ako nesprávne číslo a nič
+nepovie, ktorá faktúra ho spôsobila. Zákonné kontroly sa preto pozerajú na
+zdroj: <em>Účtovníctvo → Zákonné kontroly → Spustiť kontroly</em>, obdobie
+(ponúkne sa minulý mesiac), <strong>Spustiť kontroly</strong>.</p>
+<p><img alt="Spustenie zákonných kontrol: obdobie, prípadne len kontroly DPH alebo účtovníctva, a pravidlá" src="img/checks-run.sk.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+<p><strong>Zistenia</strong> sa otvoria zoskupené podľa pravidla. Každé pomenuje záznam
+(faktúru, kontakt, daň), povie, čo nesedí a o ktoré ustanovenie zákona sa
+opiera, a vypíše <strong>Čo skontrolovať</strong>, najpravdepodobnejšiu príčinu ako prvú.</p>
+<p><img alt="Zistenia zákonných kontrol: tuzemská DPH fakturovaná podnikateľovi z EÚ, s faktúrou, partnerom a tým, čo skontrolovať" src="img/findings.sk.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+<p>V príklade nesie faktúra nemeckému podnikateľovi slovenskú DPH. Oprava nikdy
+nie je prepísať daň na riadku ručne: opravte to, podľa čoho ju Odoo vybralo
+(kontakt, fiškálnu pozíciu, produkt), potom <strong>Obnoviť návrh</strong>, zákazníka
+vymažte a vyberte znova, <strong>Aktualizácia daní a účtov</strong> a doklad znova
+zaúčtujte. Po ďalšom spustení kontrol je zistenie <em>Vyriešené</em>. Zistenie,
+ktoré je v poriadku tak, ako je, <strong>zamietnete s dôvodom</strong>; ak sa záznam
+zmení, otvorí sa znova. Tie isté kontroly sa ukazujú priamo na doklade —
+pozri <a href="../../../../l10n_cssk_guide/static/guides/sk_documents/index_sk.html#guardrails">Kontroly na doklade</a>. Pravidlá a čo
+každé zámerne necháva bokom opisuje
+<a href="../../../../l10n_cssk_guardrails/static/description/index_sk.html"><code>l10n_cssk_guardrails</code></a>.</p>
+<p>Otvorené zistenia obdobia sa ukážu aj v paneli pripravenosti daňového
+priznania, kontrolného výkazu a súhrnného výkazu, takže tlačivo povie, čo
+ešte nesedí, skôr než ho vypočítate.</p>
 <h2 id="return">Daňové priznanie k DPH</h2>
-<p><em>Účtovníctvo → Prehľady → Zákonné výkazy → Daňové priznanie k DPH → Nové</em>:</p>
+<p><em>Účtovníctvo → Prehľady → Zákonné výkazy → Daňové priznanie k DPH → Nové</em>.
+Nové priznanie už stojí na poslednom uzavretom období:</p>
 <ol>
-<li><strong>Dátum od</strong> a <strong>Dátum do</strong> — prvý a posledný deň mesiaca (formát
-   <code>1. 10. 2026</code>).</li>
-<li><strong>Verzia</strong> — Odoo ponúkne len vzor tlačiva platný pre zvolené obdobie
-   (pre rok 2026 <em>DPH 2025</em>); vyberte ho.</li>
-<li><strong>Druh priznania</strong> <em>Riadne</em> a <strong>Typ obdobia</strong> <em>Mesačne</em>.</li>
+<li><strong>Typ obdobia</strong> <em>Mesačne</em> (alebo <em>Štvrťročne</em>), ako pri predchádzajúcom
+   priznaní.</li>
+<li><strong>Obdobie</strong> — jedno pole s textom „november 2026“. Kliknutím sa otvoria
+   mesiace roka (alebo jeho štvrťroky) so šípkami na zmenu roka. <strong>Dátumy</strong>
+   pod ním vyplývajú z výberu.</li>
+<li><strong>Verzia</strong> (pre rok 2026 <em>DPH 2025</em>) a <strong>Druh priznania</strong> <em>Riadne</em> sa pre
+   obdobie vyberú samy.</li>
 <li>Kliknite na <strong>Vypočítať</strong>.</li>
 </ol>
+<p><img alt="Nové daňové priznanie: panel pripravenosti s otvorenou zákonnou kontrolou, výber obdobia s mesiacmi roka 2026, verzia a druh priznania už vybraté" src="img/new-return.sk.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
 <p>Priznanie prejde do stavu <em>Náhľad</em> a na karte <strong>Riadky</strong> sú všetky riadky
 tlačiva s vypočítanou hodnotou: v stĺpci <em>Kód</em> číslo riadku tlačiva, v stĺpci
 <em>Názov</em> jeho popis z tlačiva, od najkonkrétnejšej časti (napríklad <code>r03</code>
@@ -154,16 +201,30 @@ a <strong>oprávnenú osobu</strong> (meno, telefón, e-mail), ktorá sa zapíš
 </table>
 <p>Prvé dva riadky sa musia zhodovať na cent. Rozdiel znamená, že daň bola
 zaúčtovaná bez daňovej mriežky (napríklad ručný zápis na 343) alebo naopak.
-Tretí riadok sa líši bežne — prijaté preddavky, výnosy bez DPH, dobropisy
-k dokladom bez dane — a je tam len pre orientáciu.</p>
-<p><img alt="Porovnanie daňového priznania s účtovníctvom" src="img/compare.sk.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+Tretí riadok sa líši bežne — prijaté preddavky, výnosy bez DPH, služby
+podnikateľom v EÚ, ktoré idú do súhrnného výkazu a nie do priznania — a je
+tam len pre orientáciu.</p>
+<p><img alt="Porovnanie daňového priznania s účtovníctvom: daň na výstupe aj odpočítaná daň sa zhodujú, informatívny riadok tržieb sa líši o službu do EÚ" src="img/compare.sk.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
 <p>Keď všetko sedí, kliknite na <strong>Exportovať XML</strong>. Odoo súbor pred uložením
 overí proti oficiálnej schéme finančnej správy, priloží ho k priznaniu (pole
-<em>XML príloha</em>) a priznanie prejde do stavu <em>Exportované</em>.</p>
+<em>XML príloha</em>) a priznanie prejde do stavu <em>Exportované</em>; jeho obdobie potom
+už zmeniť nemožno. Neúspešná kontrola export zastaví a povie prečo.
+<strong>Upozornenie</strong> ho nezastaví — napríklad nevyplnená oprávnená osoba, čo je
+správne, ak spoločnosť podáva sama za seba — ale ukáže sa, zapíše do
+histórie a zostane v <strong>Upozornenia exportu</strong> nad priznaním až do ďalšieho
+exportu. Pred podaním si ho prečítajte.</p>
+<h3 id="footprint">Od dokladu k podaniu</h3>
+<p>Opačným smerom povie každá zaúčtovaná faktúra alebo zápis, kam sa dostali:
+tlačidlo <strong>Zákonná stopa</strong> na doklade vypíše riadky všetkých zákonných
+výkazov, do ktorých doklad vstupuje — daňové priznanie, kontrolný výkaz,
+súhrnný výkaz, súvahu, daňové priznanie k dani z príjmov — a ak podanie za
+jeho obdobie existuje, odkáže naň.</p>
+<p><img alt="Zákonná stopa faktúry: riadky r03 a r04 daňového priznania, oddiel A.1 kontrolného výkazu s odkazom na podanie a riadky závierky" src="img/footprint.sk.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
 <h2 id="kv">Kontrolný výkaz DPH</h2>
-<p><em>Účtovníctvo → Prehľady → Zákonné výkazy → Kontrolný výkaz DPH → Nové</em>, rovnako
-ako priznanie: obdobie, <strong>Verzia</strong> (<em>KV DPH 2025</em>), <strong>Druh kontrolného výkazu</strong> <em>Riadny</em>,
-<strong>Typ obdobia</strong> <em>Mesačne</em> a <strong>Vypočítať</strong>.</p>
+<p><em>Účtovníctvo → Prehľady → Zákonné výkazy → Kontrolný výkaz DPH → Nové</em>.
+Obdobie sa vyberá rovnako a prevezme sa z posledného daňového priznania;
+<strong>Verzia</strong> (<em>KV DPH 2025</em>) a <strong>Druh kontrolného výkazu</strong> <em>Riadny</em> sa
+vyberú samy. <strong>Vypočítať</strong>.</p>
 <p>Doklady sa rozdelia do oddielov tlačiva, každý na vlastnej karte:</p>
 <table>
 <thead>
@@ -199,7 +260,7 @@ ako priznanie: obdobie, <strong>Verzia</strong> (<em>KV DPH 2025</em>), <strong>
 </tr>
 <tr>
 <td>D.1</td>
-<td>tržby z pokladnice eKasa</td>
+<td>tržby z pokladnice eKasa a zdanené predaje zaúčtované v pokladničnom denníku</td>
 </tr>
 <tr>
 <td>D.2</td>
@@ -210,9 +271,10 @@ ako priznanie: obdobie, <strong>Verzia</strong> (<em>KV DPH 2025</em>), <strong>
 <p>Každý riadok A.1 až C.2 nesie IČ DPH partnera, číslo faktúry, deň dodania,
 základ, sadzbu a daň. Ak odberateľ, ktorý je platiteľom, skončí v D.2
 namiesto A.1, nemá v Odoo vyplnené IČ DPH ani IČO — doplňte ich a výkaz
-vypočítajte znova. Ako zaradiť doklady do A.2, B.3 a D.1, opisuje modul
-<a href="../../../../l10n_sk_kv_dph/static/description/index_sk.html"><code>l10n_sk_kv_dph</code></a>.</p>
-<p><img alt="Kontrolný výkaz DPH, oddiel A.1" src="img/kv.sk.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+vypočítajte znova. Prijatá faktúra v B.2 od dodávateľa bez IČ DPH export
+zastaví a hlásenie faktúry vymenuje. Ako zaradiť doklady do A.2, B.3 a D.1,
+opisuje modul <a href="../../../../l10n_sk_kv_dph/static/description/index_sk.html"><code>l10n_sk_kv_dph</code></a>.</p>
+<p><img alt="Kontrolný výkaz DPH, oddiel A.1: dve faktúry s IČ DPH odberateľa, základom, sadzbou a daňou" src="img/kv.sk.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
 <p>Tlačidlo <strong>Porovnať s priznaním</strong> overí, že kontrolný výkaz a daňové
 priznanie za to isté obdobie súhlasia: výstupná daň (A.1 + C.1 voči r02 +
 r04), odpočítaná daň (B.2 + B.3 + C.2 voči odpočtom) a samozdanenie (B.1).
@@ -220,11 +282,14 @@ Potom <strong>Exportovať XML</strong>.</p>
 <h2 id="sv">Súhrnný výkaz</h2>
 <p>Súhrnný výkaz podávate len za mesiac, v ktorom ste dodali tovar alebo služby
 platiteľom v inom štáte EÚ (daňové pozície <em>EÚ</em>). <em>Účtovníctvo → Prehľady →
-Zákonné výkazy → Súhrnný výkaz → Nové</em>, obdobie a <strong>Vypočítať</strong>. Riadky sú
-zoskupené podľa IČ DPH odberateľa a kódu plnenia: dodanie tovaru (v tlačive
-bez kódu), trojstranný obchod (1) a služby (2). Tlačidlo <strong>Porovnať
-s priznaním</strong> porovná dodanie tovaru s riadkom r14 priznania.
-Podrobnosti sú v module
+Zákonné výkazy → Súhrnný výkaz → Nové</em>, obdobie ako vyššie a <strong>Vypočítať</strong>.
+Riadky sú zoskupené podľa IČ DPH odberateľa a kódu plnenia: dodanie tovaru
+(v tlačive bez kódu), trojstranný obchod (1) a služby (2).</p>
+<p><img alt="Súhrnný výkaz za november: jedna služba nemeckému odberateľovi pod kódom 2" src="img/sv.sk.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+<p>Tlačidlo <strong>Porovnať s priznaním</strong> porovná dodanie tovaru s riadkom r14
+priznania. Faktúra do EÚ, ktorá vo výkaze chýba — napríklad pre daň bez kódu
+súhrnného výkazu — je zistením zákonných kontrol (<em>Nie je v súhrnnom
+výkaze</em>) a ukáže sa v paneli pripravenosti výkazu. Podrobnosti sú v module
 <a href="../../../../l10n_sk_ec_sales/static/description/index_sk.html"><code>l10n_sk_ec_sales</code></a>.</p>
 <h2 id="filing">Podanie</h2>
 <p>Exportované XML podáte na portáli finančnej správy (<em>eDane</em>, alebo
@@ -240,17 +305,37 @@ v Odoo zaznamenáte, že bolo podané:</p>
 <li>Keď vám finančná správa doručí potvrdenie o podaní, priložte ho
    tlačidlom <strong>Potvrdenia</strong> a kliknite na <strong>Potvrdiť prijatie</strong>.</li>
 </ol>
-<p><img alt="Doručenie podania s číslom podania úradu" src="img/submission.sk.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+<p><img alt="Doručené podanie: číslo podania úradu, podaný súbor a kto podanie potvrdil" src="img/submission.sk.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
 <p>Tlačidlo <strong>Označiť ako podané</strong> urobí to isté bez otvorenia doručenia —
 doručenie v stave <em>Koncept</em> sa vytvorí na pozadí, aby mali potvrdenky kam
 prísť. Všetky podania nájdete v <em>Zákonné výkazy → Doručenia</em>.</p>
+<h2 id="lock">Uzamknutie obdobia</h2>
+<p>Keď priznanie prejde do stavu <em>Podané</em>, Odoo nastaví spoločnosti <strong>dátum
+uzamknutia daňového priznania</strong> na posledný deň jeho obdobia. Odvtedy doklady
+s daňou s dátumom v podanom období nemožno zaúčtovať, zmeniť ani vrátiť do
+konceptu a história priznania to oznámi. Faktúra, ktorá príde neskôr, sa
+zaúčtuje do otvoreného obdobia (<a href="../../../../l10n_cssk_guide/static/guides/sk_orientation/index_sk.html#lock">Uzavretie obdobia</a>).</p>
+<p><img alt="Podané daňové priznanie: v hlavičke Povoliť zmeny v tomto období, Odomknúť obdobie a Účtovný zápis uzávierky DPH, nad ním upozornenie exportu" src="img/locked.sk.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+<ul>
+<li><strong>Uzamknúť obdobie pri podaní</strong> na priznaní je zaškrtnuté podľa nastavenia
+  spoločnosti. Ak ho pred podaním zrušíte, obdobie zámerne zostane otvorené;
+  história zaznamená, kto to urobil.</li>
+<li><strong>Povoliť zmeny v tomto období</strong> (správcovia účtovníctva) udelí výnimku
+  z dátumu uzamknutia — pre vás alebo pre všetkých, najviac na 24 hodín,
+  s dôvodom, ktorý sa uchová pri spoločnosti. Výnimka posúva dátum
+  uzamknutia späť, takže otvorí všetky obdobia až po neho.</li>
+<li><strong>Odomknúť obdobie</strong> (správcovia účtovníctva, s dôvodom) vráti uzamknutie
+  na predchádzajúce podané priznanie, alebo ho zruší. Ponúka sa len na
+  priznaní, ktoré platné uzamknutie nastavilo.</li>
+</ul>
+<p>Zrušenie priznania ani jeho vrátenie do konceptu obdobie neodomkne.</p>
 <h2 id="closing">Účtovný zápis uzávierky DPH</h2>
 <p>Daň počas mesiaca sedí na analytických účtoch 343 podľa sadzby a smeru
 (napríklad 343120 vstup a 343220 výstup v základnej sadzbe). Na podanom
 priznaní kliknite na <strong>Účtovný zápis uzávierky DPH</strong>: Odoo pripraví návrh
-zápisu, ktorý ich zúčtuje na účet vysporiadania. Skontrolujte ho
-a <strong>Zaúčtujte</strong>.</p>
-<p><img alt="Návrh zápisu uzávierky DPH" src="img/closing.sk.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+zápisu k poslednému dňu obdobia, ktorý ich zúčtuje na účet vysporiadania;
+uzamknutie mu nebráni. Skontrolujte ho a <strong>Zaúčtujte</strong>.</p>
+<p><img alt="Návrh zápisu uzávierky DPH: 343220 MD 828,00, 343120 Dal 173,65, 343000 Dal 654,35" src="img/closing.sk.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
 <table>
 <thead>
 <tr>
@@ -264,32 +349,32 @@ a <strong>Zaúčtujte</strong>.</p>
 <tr>
 <td>Uzávierka DPH (interný doklad)</td>
 <td>343220 DPH základná sadzba výstup</td>
-<td>1 035,00</td>
+<td>828,00</td>
 <td></td>
 </tr>
 <tr>
 <td></td>
 <td>343120 DPH základná sadzba vstup</td>
 <td></td>
-<td>18,40</td>
+<td>173,65</td>
 </tr>
 <tr>
 <td></td>
 <td>343000 Daň z pridanej hodnoty</td>
 <td></td>
-<td>1 016,60</td>
+<td>654,35</td>
 </tr>
 <tr>
 <td>Úhrada daňovému úradu (bankový výpis)</td>
 <td>343000 Daň z pridanej hodnoty</td>
-<td>1 016,60</td>
+<td>654,35</td>
 <td></td>
 </tr>
 <tr>
 <td></td>
-<td>221004 VÚB banka</td>
+<td>221000 Bankové účty</td>
 <td></td>
-<td>1 016,60</td>
+<td>654,35</td>
 </tr>
 </tbody>
 </table>
@@ -300,24 +385,21 @@ uzávierku zastaví — vtedy priznanie nesedí s účtovníctvom a treba nájs�
 príčinu (pozri <a href="#check-ledger">Kontrola voči účtovníctvu</a>).</p>
 <p>Úhradu na výpise spárujete v <em>Párovať</em> na karte <strong>Ručná operácia</strong> s účtom
 343000 (<a href="../../../../l10n_cssk_guide/static/guides/sk_bank/index_sk.html#manual">Bankové účty</a>).</p>
-<h2 id="lock">Uzamknutie obdobia</h2>
-<p>Po podaní nastavte v <em>Účtovníctvo → Účtovníctvo → Dátumy uzamknutia</em>
-<strong>Dátum uzamknutia DPH</strong> na posledný deň mesiaca. Odoo potom nedovolí
-zaúčtovať ani zmeniť nič, čo by zmenilo DPH podaného obdobia
-(<a href="../../../../l10n_cssk_guide/static/guides/sk_orientation/index_sk.html#lock">Uzavretie obdobia</a>). Faktúra, ktorá príde
-neskôr, sa zaúčtuje do otvoreného obdobia.</p>
 <h2 id="corrections">Opravy po podaní</h2>
 <p>Chybu v podanom priznaní opravíte novým priznaním: na podanom priznaní
 kliknite na <strong>Dodatočné / opravné</strong>. Vznikne nové priznanie za to isté
 obdobie s prepojením na pôvodné:</p>
 <ul>
-<li><strong>Opravný</strong> — pred uplynutím lehoty na podanie; nahrádza pôvodné.</li>
-<li><strong>Dodatočný</strong> — po uplynutí lehoty; vyžaduje <strong>Deň zistenia rozdielu</strong>.</li>
+<li><strong>Opravné</strong> — pred uplynutím lehoty na podanie; nahrádza pôvodné. Jeho
+  obdobie uzamklo pôvodné priznanie, preto banner na ňom uvedie lehotu
+  a do nej ponúka <strong>Povoliť zmeny v tomto období</strong>, aby ste mohli zaúčtovať
+  opravný doklad.</li>
+<li><strong>Dodatočné</strong> — po uplynutí lehoty; vyžaduje <strong>Deň zistenia rozdielu</strong>.
+  Opravný doklad sa aj tu zaúčtuje s výnimkou z dátumu uzamknutia.</li>
 </ul>
 <p>Pri kontrolnom výkaze platí to isté; dodatočný kontrolný výkaz obsahuje len
-zmenené záznamy. Pred opravou posuňte dátum uzamknutia DPH späť a po
-zaúčtovaní opravného dokladu ho vráťte.</p>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Overené krok za krokom na Odoo 19.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+zmenené záznamy.</p>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/">Zákon č. 563/2009 Z. z. o správe daní (daňový poriadok) a o zmene a doplnení niektorých zákonov</a></li></ul><p>Overené krok za krokom na Odoo 19.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

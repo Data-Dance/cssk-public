@@ -34,15 +34,15 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="index_sk.html">Slovenčina</a></nav>
 <p class="cssk-note">Task guide</p>
 <h1>Month-end VAT close</h1>
-<p class="cssk-summary">The monthly VAT return, control statement and EC sales list — computing them, checking them against the books, exporting the XML, filing, the VAT closing entry and locking the period.</p>
-<table class="cssk-facts"><tr><th>Country</th><td>Slovakia</td></tr><tr><th>Edition</th><td>Odoo Community</td></tr><tr><th>Covers</th><td><a href="../../../../l10n_cssk_vat_return_base/static/description/index.html"><code>l10n_cssk_vat_return_base</code></a>, <a href="../../../../l10n_sk_vat_return/static/description/index.html"><code>l10n_sk_vat_return</code></a>, <a href="../../../../l10n_cssk_kv_kh_base/static/description/index.html"><code>l10n_cssk_kv_kh_base</code></a>, <a href="../../../../l10n_sk_kv_dph/static/description/index.html"><code>l10n_sk_kv_dph</code></a>, <a href="../../../../l10n_cssk_ec_summary_base/static/description/index.html"><code>l10n_cssk_ec_summary_base</code></a>, <a href="../../../../l10n_sk_ec_sales/static/description/index.html"><code>l10n_sk_ec_sales</code></a>, <a href="../../../../l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a>, <a href="../../../../l10n_sk_datadance/static/description/index.html"><code>l10n_sk_datadance</code></a></td></tr></table>
+<p class="cssk-summary">The monthly VAT return, control statement and EC sales list — the statutory checks first, then computing, checking against the books, exporting the XML, filing, the automatic period lock and the VAT closing entry.</p>
+<table class="cssk-facts"><tr><th>Country</th><td>Slovakia</td></tr><tr><th>Edition</th><td>Odoo Community</td></tr><tr><th>Covers</th><td><a href="../../../../l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="../../../../l10n_cssk_guardrails/static/description/index.html"><code>l10n_cssk_guardrails</code></a>, <a href="../../../../l10n_cssk_guardrails_vat_return/static/description/index.html"><code>l10n_cssk_guardrails_vat_return</code></a>, <a href="../../../../l10n_cssk_guardrails_kv_kh/static/description/index.html"><code>l10n_cssk_guardrails_kv_kh</code></a>, <a href="../../../../l10n_cssk_guardrails_ec_summary/static/description/index.html"><code>l10n_cssk_guardrails_ec_summary</code></a>, <a href="../../../../l10n_cssk_vat_return_base/static/description/index.html"><code>l10n_cssk_vat_return_base</code></a>, <a href="../../../../l10n_sk_vat_return/static/description/index.html"><code>l10n_sk_vat_return</code></a>, <a href="../../../../l10n_cssk_kv_kh_base/static/description/index.html"><code>l10n_cssk_kv_kh_base</code></a>, <a href="../../../../l10n_sk_kv_dph/static/description/index.html"><code>l10n_sk_kv_dph</code></a>, <a href="../../../../l10n_cssk_ec_summary_base/static/description/index.html"><code>l10n_cssk_ec_summary_base</code></a>, <a href="../../../../l10n_sk_ec_sales/static/description/index.html"><code>l10n_sk_ec_sales</code></a>, <a href="../../../../l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a>, <a href="../../../../l10n_sk_datadance/static/description/index.html"><code>l10n_sk_datadance</code></a></td></tr></table>
 <h2 id="purpose">What this guide is for</h2>
 <p>This guide walks through the monthly VAT close as the accountant of a
-monthly VAT payer does it: compute the VAT return (<em>daňové priznanie k DPH</em>),
-the control statement (<em>kontrolný výkaz DPH</em>) and the EC sales list
-(<em>súhrnný výkaz</em>), check them against the books and against each other,
-export the XML for filing, record the filing, post the closing of the 343
-accounts and lock the period.</p>
+monthly VAT payer does it: run the statutory checks, compute the VAT return
+(<em>daňové priznanie k DPH</em>), the control statement (<em>kontrolný výkaz DPH</em>) and
+the EC sales list (<em>súhrnný výkaz</em>), check them against the books and
+against each other, export the XML for filing, record the filing — which
+locks the period — and post the closing of the 343 accounts.</p>
 <p>All three statements are in <em>Accounting → Reporting → Statutory Reports</em>. The
 documents they are computed from come from
 <a href="../../../../l10n_cssk_guide/static/guides/sk_documents/index.html">Daily bookkeeping</a>; taxes and fiscal positions from
@@ -50,20 +50,34 @@ documents they are computed from come from
 <p>The VAT return and the control statement are due, and the VAT payable must
 be paid, <strong>25 days after the end of the period</strong>
 (<a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/#paragraf-78">§ 78(1) and (4)</a>,
-<a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/#paragraf-78a">§ 78a</a>).</p>
+<a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/#paragraf-78a">§ 78a</a>). A deadline falling on a Saturday, a
+Sunday or a public holiday moves to the next working day
+(<a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/#paragraf-27.odsek-4">§ 27(4) of the daňový poriadok</a>):
+the November 2026 return is due on 28 December, not on Christmas Day.</p>
 <h2 id="setup">Before the first close</h2>
-<p>Once, before the first filing:</p>
+<p>Every filing form opens with a panel <strong>What this company still lacks for
+this form</strong>: one line per missing item, each with a link to the record to
+fix. A red <em>Blocks export</em> item stops the XML; the others are advice. On a
+new company it names these two:</p>
 <ul>
 <li><strong>The company's IČ DPH and DIČ</strong> — in the company data (<em>Settings →
   Companies</em>). The XML header takes them from there, with the name and
   address.</li>
-<li><strong>Tax office</strong> — <em>Accounting → Configuration → Settings</em>, field <strong>Default
-  Tax Authority</strong>. Without it the XML is exported with an empty tax office and
-  the Financial Administration's portal rejects it.</li>
-<li><strong>VAT closing accounts</strong> — in the same settings, block <em>VAT Closing</em>: the
-  account the 343 accounts are cleared into (by default <strong>343000 Value added
-  tax</strong>), the rounding accounts (548000 and 648000) and the rounding
-  tolerance. Empty accounts mean these defaults.</li>
+<li><strong>Tax office</strong> — the company's <strong>Tax Authority</strong>, also under <em>Accounting
+  → Configuration → Settings</em>, field <strong>Default tax authority</strong>. The return
+  names it in its XML (<em>danovyUrad</em>).</li>
+</ul>
+<p><em>Accounting → Configuration → Settings</em>, block <em>Czech / Slovak
+Localization</em>, <strong>Filing readiness</strong> lists the same
+for every form installed, before you open any of them. Then, once:</p>
+<ul>
+<li><strong>VAT closing accounts</strong> — <em>Accounting → Configuration → Settings</em>, block
+  <em>VAT Closing</em>: the account the 343 accounts are cleared into (by default
+  <strong>343000 Value added tax</strong>), the rounding accounts (548000 and 648000) and
+  the rounding tolerance. Empty accounts mean these defaults.</li>
+<li><strong>Locking on submission</strong> — in the same block,
+  <strong>A submitted VAT return locks its period</strong> is on by default (see
+  <a href="#lock">Locking the period</a>).</li>
 <li><strong>Access</strong> — every <em>Accountant</em> can prepare the statements. Attesting a
   filing needs the role <strong>Statutory submissions: file</strong> — set it in
   <em>Settings → Users</em>, field <em>Accounting</em>. That role includes the Accountant
@@ -85,7 +99,7 @@ be paid, <strong>25 days after the end of the period</strong>
 </tr>
 <tr>
 <td>Input VAT deduction (vendor bills)</td>
-<td><strong>accounting date</strong> — the period in which you post the bill and claim the deduction</td>
+<td><strong>accounting date</strong> by default — the period in which you post the bill and claim the deduction</td>
 </tr>
 <tr>
 <td>Entries, bank, cash</td>
@@ -93,20 +107,51 @@ be paid, <strong>25 days after the end of the period</strong>
 </tr>
 </tbody>
 </table>
-<p>To claim the deduction of a vendor bill in a different period from the one
-you post it in, fill in <strong>VAT period declared</strong> on the bill; it takes
-precedence over the accounting date.</p>
+<p>If you lock each month early and post a late bill into the open month while
+still deducting it in the month the right arose
+(<a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/#paragraf-51">§ 51(2)</a>), set <strong>VAT period of received
+documents</strong> (<em>Accounting → Configuration → Settings</em>, block <em>Czech / Slovak
+Localization</em>) to <strong>Taxable supply date</strong>: vendor bills then follow their taxable supply date, and the day of
+the supply goes into the delivery date. For one bill only, fill in <strong>VAT
+period declared</strong> on it; it takes precedence over both dates.</p>
 <p>Before computing, check that every invoice with a supply date in the month is
 posted, and every vendor bill whose deduction you want to claim.</p>
+<h2 id="checks">Statutory checks first</h2>
+<p>A wrong tax on an invoice shows up in the return only as a wrong number, and
+nothing says which invoice caused it. The statutory checks look at the
+source instead: <em>Accounting → Statutory checks → Run checks</em>, the period
+(last month is offered), <strong>Run checks</strong>.</p>
+<p><img alt="Run statutory checks: the period, optionally only VAT or accounting checks, and the rules" src="img/checks-run.en.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+<p>The <strong>Findings</strong> open grouped by rule. Each names the record (invoice, bill,
+contact, tax), says what is wrong with the statute it rests on, and lists
+<strong>What to check</strong>, most likely cause first.</p>
+<p><img alt="Findings of the statutory checks: domestic VAT charged to an EU business, with the invoice, the partner and what to check" src="img/findings.en.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+<p>In the example an invoice to a German business customer carries Slovak VAT.
+The fix is never to retype the tax on the line: correct what made Odoo choose
+it (the contact, the fiscal position, the product), then <strong>Reset to Draft</strong>,
+clear and reselect the customer, <strong>Update Taxes and Accounts</strong> and confirm
+again. Run the checks again and the finding is <em>Resolved</em>. A finding that is
+right as it stands is <strong>dismissed with a reason</strong>; it re-opens if the record
+changes. The same checks appear on the document itself — see
+<a href="../../../../l10n_cssk_guide/static/guides/sk_documents/index.html#guardrails">Checks on the document</a>. The rules and what
+each deliberately leaves alone are in
+<a href="../../../../l10n_cssk_guardrails/static/description/index.html"><code>l10n_cssk_guardrails</code></a>.</p>
+<p>The open findings of the period also appear in the readiness panel of the VAT
+return, the control statement and the EC sales list, so a filing shows what
+is still wrong before you compute it.</p>
 <h2 id="return">VAT return</h2>
-<p><em>Accounting → Reporting → Statutory Reports → VAT Return → New</em>:</p>
+<p><em>Accounting → Reporting → Statutory Reports → VAT Return → New</em>. The new
+return already stands on the last closed period:</p>
 <ol>
-<li><strong>Date From</strong> and <strong>Date To</strong> — the first and last day of the month.</li>
-<li><strong>Version</strong> — Odoo offers only the form version valid for the period (for
-   2026, <em>DPH 2025</em>); select it.</li>
-<li><strong>Druh priznania</strong> <em>Riadne</em> (regular) and <strong>Period Type</strong> <em>Monthly</em>.</li>
+<li><strong>Period Type</strong> <em>Monthly</em> (or <em>Quarterly</em>), as on your previous return.</li>
+<li><strong>Period</strong> — one control showing "November 2026". Click it for the months
+   of the year (or its quarters), with arrows to change the year. The
+   <strong>Dates</strong> under it follow from your choice.</li>
+<li><strong>Version</strong> (for 2026 <em>DPH 2025</em>) and <strong>Druh priznania</strong> <em>Riadne</em> are
+   selected for the period by themselves.</li>
 <li>Click <strong>Compute</strong>.</li>
 </ol>
+<p><img alt="A new VAT return: the readiness panel with an open statutory check, the period picker with the months of 2026, version and kind of return already selected" src="img/new-return.en.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
 <p>The return moves to <em>Preview</em> and the <strong>Lines</strong> tab lists every row of the
 form with its computed value: <em>Code</em> is the form's row number and <em>Name</em> its
 caption on the form, in Slovak, most specific part first (for example <code>r03</code>
@@ -156,16 +201,29 @@ the <strong>authorised person</strong> (name, phone, e-mail) written into the XM
 <p>The first two must agree to the cent. A difference means VAT was posted
 without a tax grid (a manual entry on 343, for example) or the other way
 round. The third row routinely differs — advances received, revenue without
-VAT, credit notes of untaxed documents — and is there for orientation only.</p>
-<p><img alt="Comparing the VAT return with the books" src="img/compare.en.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+VAT, services to EU businesses, which go on the EC sales list and not into
+the return — and is there for orientation only.</p>
+<p><img alt="Comparing the VAT return with the books: output and deducted VAT agree, the informational revenue row differs by an EU service" src="img/compare.en.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
 <p>When everything agrees, click <strong>Export XML</strong>. Odoo validates the file
 against the Financial Administration's official schema before saving it,
 attaches it to the return (field <em>Xml Attachment</em>) and moves the return to
-<em>Exported</em>.</p>
+<em>Exported</em>; its period can then no longer be changed. A failed check stops
+the export with the reason. A <strong>warning</strong> does not — for example an empty
+authorised person, which is right when the company files for itself — but
+it is shown, written to the chatter and kept in <strong>Export warnings</strong> above
+the return until the next export. Read it before filing.</p>
+<h3 id="footprint">From a document to the filing</h3>
+<p>The other way round, any posted invoice or entry tells you where it went:
+the <strong>Statutory footprint</strong> button on the document lists the rows of every
+statutory report it feeds — the VAT return, the control statement, the EC
+sales list, the balance sheet, the income-tax return — and, where a filing
+for its period exists, links to it.</p>
+<p><img alt="The statutory footprint of an invoice: section A.1 of the control statement with a link to the filing, and the rows of the statements" src="img/footprint.en.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
 <h2 id="kv">VAT control statement</h2>
-<p><em>Accounting → Reporting → Statutory Reports → VAT Control Statement → New</em>,
-the same way as the return: the period, <strong>Version</strong> (<em>KV DPH 2025</em>),
-<strong>Druh kontrolného výkazu</strong> <em>Riadny</em>, <strong>Period Type</strong> <em>Monthly</em> and <strong>Compute</strong>.</p>
+<p><em>Accounting → Reporting → Statutory Reports → VAT Control Statement → New</em>.
+The period is picked the same way and taken from your last VAT return;
+<strong>Version</strong> (<em>KV DPH 2025</em>) and <strong>Druh kontrolného výkazu</strong> <em>Riadny</em> are
+selected. <strong>Compute</strong>.</p>
 <p>The documents are split into the sections of the form, each on its own tab:</p>
 <table>
 <thead>
@@ -201,7 +259,7 @@ the same way as the return: the period, <strong>Version</strong> (<em>KV DPH 202
 </tr>
 <tr>
 <td>D.1</td>
-<td>eKasa cash register sales</td>
+<td>eKasa cash register sales, and taxed sales posted in a cash journal</td>
 </tr>
 <tr>
 <td>D.2</td>
@@ -212,9 +270,10 @@ the same way as the return: the period, <strong>Version</strong> (<em>KV DPH 202
 <p>Every row of A.1 to C.2 carries the partner's IČ DPH, the invoice number, the
 supply date, the base, the rate and the VAT. A customer who is a VAT payer but
 lands in D.2 instead of A.1 has neither IČ DPH nor IČO in Odoo — add them and
-compute again. How documents get into A.2, B.3 and D.1 is described in
-<a href="../../../../l10n_sk_kv_dph/static/description/index.html"><code>l10n_sk_kv_dph</code></a>.</p>
-<p><img alt="The VAT control statement, section A.1" src="img/kv.en.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+compute again. A vendor bill in B.2 whose vendor has no IČ DPH stops the
+export, which names the bills. How documents get into A.2, B.3 and D.1 is
+described in <a href="../../../../l10n_sk_kv_dph/static/description/index.html"><code>l10n_sk_kv_dph</code></a>.</p>
+<p><img alt="The VAT control statement, section A.1: two invoices with the customer's IČ DPH, base, rate and VAT" src="img/kv.en.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
 <p>The <strong>Porovnať s priznaním</strong> button checks that the control statement and the
 VAT return of the same period agree: output VAT (A.1 + C.1 against r02 +
 r04), deducted VAT (B.2 + B.3 + C.2 against the deductions) and self-assessed
@@ -222,11 +281,16 @@ VAT (B.1). Then <strong>Export XML</strong>.</p>
 <h2 id="sv">EC sales list</h2>
 <p>You file an EC sales list only for a month in which you supplied goods or
 services to VAT payers in another EU state (the <em>EU</em> fiscal positions).
-<em>Accounting → Reporting → Statutory Reports → EC Sales List → New</em>, the period
-and <strong>Compute</strong>. Rows are grouped by the customer's VAT number and the supply
-code: goods (no code on the form), triangular trade (1) and services (2). The
-<strong>Porovnať s priznaním</strong> button compares the goods with row r14 of the
-return. Details are in <a href="../../../../l10n_sk_ec_sales/static/description/index.html"><code>l10n_sk_ec_sales</code></a>.</p>
+<em>Accounting → Reporting → Statutory Reports → EC Sales List → New</em>, the
+period as above, and <strong>Compute</strong>. Rows are grouped by the customer's VAT
+number and the supply code: goods (no code on the form), triangular trade (1)
+and services (2).</p>
+<p><img alt="The EC sales list for November: one service to a German customer under code 2" src="img/sv.en.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+<p>The <strong>Porovnať s priznaním</strong> button compares the goods with row r14 of the
+return. An intra-EU invoice that is missing from the list — a tax without an
+EC sales list code, for instance — is a finding of the statutory checks
+(<em>Not in the EC sales list</em>) and shows in the list's readiness panel.
+Details are in <a href="../../../../l10n_sk_ec_sales/static/description/index.html"><code>l10n_sk_ec_sales</code></a>.</p>
 <h2 id="filing">Filing</h2>
 <p>File the exported XML on the Financial Administration's portal (<em>eDane</em>, or
 <em>Forms → Load from file</em> on financnasprava.sk) and sign it. Then record in
@@ -241,16 +305,37 @@ Odoo that it was filed:</p>
 <li>When the Financial Administration delivers its confirmation, attach it
    with the <strong>Receipts</strong> button and click <strong>Attest acceptance</strong>.</li>
 </ol>
-<p><img alt="The submission with the authority's filing number" src="img/submission.en.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+<p><img alt="The submission, delivered: the authority's filing number, the filed file and who attested it" src="img/submission.en.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
 <p><strong>Mark Submitted</strong> does the same without opening the submission — a <em>Draft</em>
 submission is created in the background so that receipts have somewhere to
 go. All filings are in <em>Statutory Reports → Submissions</em>.</p>
+<h2 id="lock">Locking the period</h2>
+<p>When the VAT return reaches <em>Submitted</em>, Odoo sets the company's <strong>tax lock
+date</strong> to the last day of its period. From then on no document with a tax
+dated in the filed period can be posted, changed or reset to draft, and the
+chatter of the return says so. A bill that arrives later is posted into the
+open period (<a href="../../../../l10n_cssk_guide/static/guides/sk_orientation/index.html#lock">Closing a period</a>).</p>
+<p><img alt="A submitted VAT return: Allow changes in this period, Unlock period and VAT closing entry in the header, the export warning above it" src="img/locked.en.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+<ul>
+<li><strong>Lock period on submission</strong> on the return is ticked from the company
+  setting. Untick it before submitting to leave the period open on purpose;
+  the chatter records who did.</li>
+<li><strong>Allow changes in this period</strong> (accounting administrators) grants a lock
+  date exception — for you or for everyone, for up to 24 hours, with a
+  reason that is kept on the company. An exception lowers the lock date, so
+  it opens every period up to it.</li>
+<li><strong>Unlock period</strong> (accounting administrators, with a reason) moves the lock
+  back to the previous submitted return, or clears it. It is offered only on
+  the return that set the lock in force.</li>
+</ul>
+<p>Cancelling the return or resetting it to draft does not unlock the period.</p>
 <h2 id="closing">The VAT closing entry</h2>
 <p>During the month the VAT sits on 343 sub-accounts per rate and direction (for
 example 343120 input and 343220 output at the standard rate). On the
 submitted return click <strong>VAT closing entry</strong>: Odoo prepares a draft entry
-that clears them into the settlement account. Check it and <strong>Post</strong> it.</p>
-<p><img alt="The draft VAT closing entry" src="img/closing.en.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
+dated the last day of the period that clears them into the settlement
+account; the lock does not stop it. Check it and <strong>Post</strong> it.</p>
+<p><img alt="The draft VAT closing entry: 343220 debit 828.00, 343120 credit 173.65, 343000 credit 654.35" src="img/closing.en.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
 <table>
 <thead>
 <tr>
@@ -264,32 +349,32 @@ that clears them into the settlement account. Check it and <strong>Post</strong>
 <tr>
 <td>VAT closing (miscellaneous entry)</td>
 <td>343220 VAT base sales rate</td>
-<td>1,035.00</td>
+<td>828.00</td>
 <td></td>
 </tr>
 <tr>
 <td></td>
 <td>343120 VAT base purchase rate</td>
 <td></td>
-<td>18.40</td>
+<td>173.65</td>
 </tr>
 <tr>
 <td></td>
 <td>343000 Value added tax</td>
 <td></td>
-<td>1,016.60</td>
+<td>654.35</td>
 </tr>
 <tr>
 <td>Payment to the tax office (bank statement)</td>
 <td>343000 Value added tax</td>
-<td>1,016.60</td>
+<td>654.35</td>
 <td></td>
 </tr>
 <tr>
 <td></td>
-<td>221004 VÚB banka</td>
+<td>221000 Bank accounts</td>
 <td></td>
-<td>1,016.60</td>
+<td>654.35</td>
 </tr>
 </tbody>
 </table>
@@ -301,26 +386,22 @@ and the cause must be found (see
 <a href="#check-ledger">Checking against the books</a>).</p>
 <p>Match the payment on the statement in <em>Reconcile</em> on the <strong>Manual operation</strong>
 tab with account 343000 (<a href="../../../../l10n_cssk_guide/static/guides/sk_bank/index.html#manual">Bank accounts</a>).</p>
-<h2 id="lock">Locking the period</h2>
-<p>After filing, set <strong>Tax Lock Date</strong> in <em>Accounting → Accounting → Lock Dates</em>
-to the last day of the month. Odoo then refuses to post or change anything
-that would change the VAT of the filed period
-(<a href="../../../../l10n_cssk_guide/static/guides/sk_orientation/index.html#lock">Closing a period</a>). A bill that arrives later
-is posted into the open period.</p>
 <h2 id="corrections">Corrections after filing</h2>
 <p>A mistake in a filed return is corrected by a new return: on the filed
 return click <strong>Amended / corrective</strong>. A new return for the same period is
 created, linked to the original:</p>
 <ul>
-<li><strong>Opravný</strong> (corrective) — before the filing deadline; it replaces the
-  original.</li>
-<li><strong>Dodatočný</strong> (supplementary) — after the deadline; it requires the
-  <strong>Difference identification date</strong>.</li>
+<li><strong>Opravné</strong> (corrective) — before the filing deadline; it replaces the
+  original. Its period is locked by the original, so a banner on it gives
+  the deadline and offers <strong>Allow changes in this period</strong> until then, to
+  post the correcting document.</li>
+<li><strong>Dodatočné</strong> (supplementary) — after the deadline; it requires the
+  <strong>Difference identification date</strong>. Its correcting document is posted
+  under a lock date exception as well.</li>
 </ul>
 <p>The same applies to the control statement; a supplementary control
-statement holds only the changed records. Before correcting, move the tax
-lock date back, and restore it after posting the correcting document.</p>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Walked through on Odoo 19.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+statement holds only the changed records.</p>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/">Zákon č. 563/2009 Z. z. o správe daní (daňový poriadok) a o zmene a doplnení niektorých zákonov</a></li></ul><p>Walked through on Odoo 19.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>
