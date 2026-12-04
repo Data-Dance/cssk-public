@@ -130,10 +130,22 @@ faktuře a dobropisu odběrateli na kartě <em>Další informace</em>.</p>
   symbol se převezme z výchozí hodnoty společnosti.</li>
 <li><strong>Dobropis odběrateli.</strong> Vlastní číslo, nebo symbol původní faktury, podle
   nastavení výše.</li>
-<li><strong>Přijatá faktura.</strong> Variabilní symbol se vezme z číslic pole <em>Reference
-  faktury</em> — obvykle číslo faktury dodavatele, které je zároveň VS, jenž
-  očekává. Pokud dodavatel žádá jiný VS, přepište ho.</li>
+<li><strong>Přijatá faktura.</strong> Variabilní symbol je ten, který požaduje dodavatel
+  a který se zapisuje do pole <em>Payment Reference</em> (Reference platby). Je-li
+  v tomto poli symbol — jen číslice, nejvýše 10, mezery se ignorují —, stane
+  se variabilním symbolem. Je-li v něm něco jiného (poznámka, reference
+  věřitele RF, delší číslo), faktura variabilní symbol nemá. Teprve když je
+  <em>Payment Reference</em> prázdné nebo obsahuje vlastní číslo faktury, použije se
+  <em>Reference faktury</em> — a opět jen tehdy, je-li sama symbolem. Číslice se
+  z jiného textu nikdy nevybírají: faktura bez symbolu nechá platbu na jejím
+  popisu, místo aby poslala číslo, které si dodavatel nespáruje.</li>
 </ul>
+<p>Při aktualizaci na 19.0.1.6.0 se symboly uložené na přijatých dokladech a na
+  odchozích platbách, které jsou ještě v konceptu nebo ve zpracování a nejsou
+  v odeslané dávce, přepočítaly podle tohoto pravidla tam, kde ještě
+  obsahovaly to, co vytvořilo předchozí pravidlo (číslice z <em>Reference
+  faktury</em>). Ručně zadaný symbol a symbol platby, která už byla odeslána nebo
+  uhrazena, zůstaly beze změny.</p>
 <p>Všechna pole lze upravit. Hodnotu, která není jen z číslic nebo je delší než
 10 / 4 / 10 číslic, Odoo při uložení odmítne.</p>
 <p>Prodejní účtenky (<em>out_receipt</em>) symboly nezobrazují, protože Odoo u nich
@@ -302,7 +314,7 @@ výpisu příjemce.</p>
   párování více dokladů v cizí měně, nic napříč společnostmi.</li>
 <li>Symboly se z řádků výpisu čtou při jejich vzniku, ne později.</li>
 </ul>
-<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2011/169">Vyhláška č. 169/2011 Sb., o stanovení pravidel pro tvorbu čísla účtu v platebním styku</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.5.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2011/169">Vyhláška č. 169/2011 Sb., o stanovení pravidel pro tvorbu čísla účtu v platebním styku</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.6.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

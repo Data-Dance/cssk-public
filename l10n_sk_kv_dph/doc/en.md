@@ -1,7 +1,7 @@
 ---
 title: SK VAT Control Statement (KV DPH)
 summary: The Slovak kontrolný výkaz DPH — sections A.1 to D.2 computed from the books, checked against the form's requirements and exported as the Finančná správa XML in the form version in force for the period.
-verified: 19.0.2.13.1
+verified: 19.0.2.14.0
 ---
 
 ## What it is for {#purpose}
@@ -131,6 +131,15 @@ Besides the [shared setup](module:l10n_cssk_kv_kh_base#setup):
   so that they still reach A.1. With Odoo Point of Sale, install
   [module:l10n_sk_kv_dph_pos](module:l10n_sk_kv_dph_pos): the sales of every
   POS session go to D.1 without this setting.
+- **Sales booked in a cash journal (D.1).** A journal entry (not an invoice)
+  posted in a journal of type *Cash*, with *VAT direction* set to supplied and
+  a customer who is not a taxable person, is a cash voucher (*pokladničný
+  doklad*): a payer takes cash for a sale only through eKasa, so it is
+  reported as eKasa turnover in D.1 without any setting, and a refund booked
+  the same way nets against it. An invoice paid in cash stays in D.2, because
+  eKasa records that payment as *úhrada faktúry*, which is not turnover. A
+  sales journal of another type used for eKasa still needs the override
+  above.
 
 ## Sections {#sections}
 
@@ -249,10 +258,11 @@ the period (year and month, or year and quarter).
 
 ## Limitations {#limitations}
 
-- **D.1 (eKasa) is not derived from ordinary documents.** Journals set to
-  `D.1` and, with [module:l10n_sk_kv_dph_pos](module:l10n_sk_kv_dph_pos), POS
-  sessions report there; any other cash-register sale without an identified
-  business customer is reported in **D.2**. On the forms from 2021 the
+- **D.1 (eKasa) is not derived from invoices.** Journals set to `D.1`, sales
+  entries in cash journals and, with
+  [module:l10n_sk_kv_dph_pos](module:l10n_sk_kv_dph_pos), POS sessions report
+  there; any other cash-register sale without an identified business customer
+  is reported in **D.2**. On the forms from 2021 the
   poučenie asks only for the turnover; the module still fills Z / D / ZZn /
   DZn with the base and tax by rate. An accountant confirmed that the extra
   figures are not an error: nothing forbids them.

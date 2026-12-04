@@ -1,7 +1,7 @@
 ---
 title: EDI Base
 summary: The common ground of every EDI and Peppol connection — the EDI message log, its states, sending and receiving, and the partner settings all providers share.
-verified: 19.0.1.9.2
+verified: 19.0.1.10.0
 ---
 
 ## What it is for {#purpose}
@@ -69,8 +69,9 @@ Two more fields belong to the EDIFACT providers and are described
 
 *EDI → Messages* lists every message, newest first. Red rows are in error,
 orange rows carry a warning or come from a test environment, grey rows are
-done. Filters: *Inbound*, *Outbound*, *Test Mode*, *Production*, *Errors*,
-*Pending* (draft, ready or received), *Done*, *Peppol BIS3*; grouping by
+done or cancelled. Filters: *Inbound*, *Outbound*, *Test Mode*, *Production*,
+*Errors*, *Pending* (draft, ready or received), *Waiting to Send* (outbound,
+in draft, ready or queued), *Done*, *Cancelled*, *Peppol BIS3*; grouping by
 provider, message type, direction, state or partner.
 
 The message form shows:
@@ -97,7 +98,8 @@ also put an **EDI Messages** tab on those documents.
 
 A message belongs to the **company of the document it was created for**, not
 to the company the user happened to be working in, and it is sent and
-processed as that company.
+processed as that company. Users see only the messages of the companies they
+are allowed to work in, plus messages without a company.
 
 ## States {#states}
 
@@ -110,6 +112,7 @@ processed as that company.
 | Received | — | stored, waiting to be processed or being reprocessed |
 | Error | sending failed; see *Error Details* | processing failed; the document is kept |
 | Done | finished: for some providers this means delivery to the recipient was confirmed (see the provider's guide) | processed: the order, bill or response was created or recorded |
+| Cancelled | withdrawn before it was transmitted; it will not be sent ([cancelling](#cancel)) | — |
 
 What *Sent* and *Done* prove differs by provider. For ePošťák, *Sent* means
 the access point accepted the document for transport and only *Done* means
@@ -126,7 +129,8 @@ you press the provider's send button. To send or re-send a message yourself:
   *Draft*, *Ready*, *Queued* or *Error*;
 - several at once: select them in the list, *Actions → Send (queue
   dispatch)*. A dialog lists what will be sent and what will be skipped
-  (inbound messages, messages already sent or done) before anything happens.
+  (inbound messages, messages already sent, done or cancelled) before
+  anything happens.
 
 Sending clears the previous error, moves the message to **Queued** and writes
 a line on the order, delivery or invoice it belongs to ("… queued for
@@ -158,6 +162,36 @@ Each provider declares one of two ways:
 
 The choice is the provider's, not the database's, so a database with both
 never sends one message twice.
+
+Just before a message is transmitted, by either way, it is checked once more.
+A message cancelled since it was queued is not sent. A message being
+cancelled or edited at that very moment is skipped and looked at again on
+the next attempt. And a message whose document no longer allows it — for
+example a Peppol invoice that was reset to draft — is cancelled, with the
+reason, instead of sent.
+
+### Cancelling a message {#cancel}
+
+An outbound message that was generated but must not go out can be withdrawn
+(EDI Manager): **Cancel** on the message form, or select several in the list
+and choose *Actions → Cancel (will not be sent)*. This works for outbound
+messages in *Draft*, *Ready*, *Queued* or *Error* that the provider never
+took; a message in *Error* that the provider had accepted (it carries the
+provider's interchange ID) cannot be cancelled, and neither can a message
+already *Sent* or *Done* — nothing here recalls a document that left. If one
+of the selected messages does not qualify, nothing is cancelled and the error
+names it.
+
+A cancelled message moves to **Cancelled**; neither *Send* nor a bulk send
+picks it up again, and it cannot be sent later. The reason (who cancelled it)
+is noted on the message and on the order, delivery or invoice it was
+generated for.
+
+Generating the Editel INVOIC of an invoice again
+([module:edi_editel_sale](module:edi_editel_sale)) cancels the same way the
+earlier messages for that invoice still in *Draft* or *Ready*, so they are
+not sent as duplicates. One already queued or in error is left for you to
+decide.
 
 ## Receiving {#receiving}
 

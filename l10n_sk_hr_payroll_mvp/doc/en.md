@@ -1,7 +1,7 @@
 ---
 title: SK Monthly Social Insurance Statement (MVP)
 summary: The monthly výkaz poistného a príspevkov for the Sociálna poisťovňa, built from the month's payslips — fund totals and a per-employee annex, exported as XML checked against the official schema.
-verified: 19.0.1.1.3
+verified: 19.0.1.1.4
 ---
 
 ## What it is for {#purpose}
@@ -87,6 +87,13 @@ payslip — and *Generate* then rebuilds it from scratch.
 Generation stops with a message if the company has no IČO or no valid variable
 symbol, if an employee has no valid birth number, or if there are no payslips
 for the month.
+
+On both payroll engines the statement checks the insurance bases each payslip
+recorded when it was computed. It still reports the gross wage, so no figure
+changes; but a payslip computed before its engine kept those bases, or changed
+afterwards, is named in a warning on the statement. The statement is
+generated all the same: there is no corrective MVP, so it never stops for
+missing records. See [Insurance bases kept with payroll](module:l10n_sk_hr_payroll_base#recorded-funds).
 
 ## What the statement contains {#output}
 

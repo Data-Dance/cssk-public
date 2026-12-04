@@ -1,7 +1,7 @@
 ---
 title: Platební symboly CZ/SK (VS/KS/SS)
 summary: Variabilní, konstantní a specifický symbol na fakturách, platbách a bankovních výpisech a párování přijatých plateb podle nich.
-verified: 19.0.1.5.1
+verified: 19.0.1.6.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -70,9 +70,22 @@ faktuře a dobropisu odběrateli na kartě *Další informace*.
   symbol se převezme z výchozí hodnoty společnosti.
 - **Dobropis odběrateli.** Vlastní číslo, nebo symbol původní faktury, podle
   nastavení výše.
-- **Přijatá faktura.** Variabilní symbol se vezme z číslic pole *Reference
-  faktury* — obvykle číslo faktury dodavatele, které je zároveň VS, jenž
-  očekává. Pokud dodavatel žádá jiný VS, přepište ho.
+- **Přijatá faktura.** Variabilní symbol je ten, který požaduje dodavatel
+  a který se zapisuje do pole *Payment Reference* (Reference platby). Je-li
+  v tomto poli symbol — jen číslice, nejvýše 10, mezery se ignorují —, stane
+  se variabilním symbolem. Je-li v něm něco jiného (poznámka, reference
+  věřitele RF, delší číslo), faktura variabilní symbol nemá. Teprve když je
+  *Payment Reference* prázdné nebo obsahuje vlastní číslo faktury, použije se
+  *Reference faktury* — a opět jen tehdy, je-li sama symbolem. Číslice se
+  z jiného textu nikdy nevybírají: faktura bez symbolu nechá platbu na jejím
+  popisu, místo aby poslala číslo, které si dodavatel nespáruje.
+
+  Při aktualizaci na 19.0.1.6.0 se symboly uložené na přijatých dokladech a na
+  odchozích platbách, které jsou ještě v konceptu nebo ve zpracování a nejsou
+  v odeslané dávce, přepočítaly podle tohoto pravidla tam, kde ještě
+  obsahovaly to, co vytvořilo předchozí pravidlo (číslice z *Reference
+  faktury*). Ručně zadaný symbol a symbol platby, která už byla odeslána nebo
+  uhrazena, zůstaly beze změny.
 
 Všechna pole lze upravit. Hodnotu, která není jen z číslic nebo je delší než
 10 / 4 / 10 číslic, Odoo při uložení odmítne.

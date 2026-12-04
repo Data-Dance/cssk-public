@@ -1,7 +1,7 @@
 ---
 title: Elektronické faktúry ISDOC (český formát)
 summary: Odosiela faktúry a dobropisy odberateľom ako súbory ISDOC 6.0.2, vložené aj do PDF faktúry, a z prijatých súborov ISDOC vytvára koncepty dodávateľských faktúr.
-verified: 19.0.1.4.2
+verified: 19.0.1.4.4
 ---
 
 ## Na čo slúži {#purpose}

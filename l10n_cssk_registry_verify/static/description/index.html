@@ -64,7 +64,7 @@ takes a seller's official name from the register by the IČO read from a receipt
 </tr>
 <tr>
 <td>Verified</td>
-<td>the register answered with the company: name, address, DIČ, the VAT number while its VAT registration is live, and whether it is active</td>
+<td>the register answered with the company: name, address, DIČ, the VAT number while its VAT registration is live, whether it is active, its legal form as the register states it, and whether it is a natural person in business (a sole trader) rather than a company</td>
 </tr>
 <tr>
 <td>Register unreachable</td>
@@ -77,6 +77,12 @@ for itself what to do when the register cannot be reached; it never reads an
 outage as "the company does not exist".</p>
 <p>When a company name is supplied, the register's name is compared with it and the
 result is <em>Matches the register</em>, <em>Close, needs a look</em> or <em>Does not match</em>.</p>
+<p><strong>Entity type of the contact.</strong> When a module that uses the check stores a
+<em>Verified</em> answer on a contact, the contact's <strong>Entity Type</strong> is set from it:
+natural person or legal entity, of the contact's country. A type already
+chosen that says the same thing is kept; one that contradicts the register or
+belongs to the other country is replaced. An answer that carries no legal form
+sets nothing.</p>
 <h2 id="setup">Setting it up</h2>
 <p>The registers are read through the partner-autocomplete providers, which this
 module finds at run time but does not install:</p>
@@ -88,7 +94,8 @@ module finds at run time but does not install:</p>
 <h2 id="cache">Cached answers</h2>
 <p><em>Accounting → Configuration → CZ/SK Localization → Register lookups</em> lists the
 answers kept, newest first: when, country, IČO, the name in the register, the
-answer, whether the company is active and which register answered. Filters:
+answer, whether the company is active, its legal form and which register
+answered (a <em>Natural person</em> column can be shown as well). Filters:
 <em>Verified</em>, <em>Not in the register</em>, <em>Dissolved</em>; group by country or answer.</p>
 <ul>
 <li>A <em>Verified</em> answer is reused for 24 hours, a <em>Not in the register</em> answer
@@ -109,11 +116,12 @@ answer, whether the company is active and which register answered. Filters:
   still show as active.</li>
 <li>ARES has no status field; a Czech company counts as active when it has no
   date of dissolution.</li>
-<li>The verification fields this module adds to contacts are not shown on any
-  screen.</li>
+<li>The verification fields this module adds to contacts (legal form, natural
+  person, VAT payer in the register and the rest) are not shown on any screen.
+  Only the <em>Entity Type</em> it fills in is visible, on the contact form.</li>
 <li>The screen labels are not translated.</li>
 </ul>
-<footer><p>Text checked against module version: 19.0.1.0.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text checked against module version: 19.0.1.1.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

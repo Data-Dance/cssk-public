@@ -1,7 +1,7 @@
 ---
 title: CZ Přehled o výši pojistného (PVPOJ)
 summary: Měsíční přehled o výši pojistného pro ČSSZ — celkové pojistné na sociální zabezpečení zaměstnavatele za měsíc, sečtené z výplatních pásek a vyexportované do XML ve struktuře PVPOJ 2025.
-verified: 19.0.1.1.5
+verified: 19.0.1.2.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -104,16 +104,19 @@ odmítne také: dodává se jen struktura 2025.
 |---|---|
 | vyměřovací základ zaměstnavatele v pásmu A (`zakladZamestnavateleA`) | úhrn měsíčních vyměřovacích základů zaměstnanců, každý zaokrouhlený na celé koruny **nahoru** (*§ 5d*). Základ zaměstnance se bere z jeho řádku *Sociální pojištění (zaměstnavatel)* (`SOCIALER`) — hrubá mzda omezená maximálním vyměřovacím základem; zaměstnanec bez tohoto řádku (měsíc, kdy není pojištěn) nepřispívá ničím |
 | pojistné zaměstnavatele v pásmu A (`pojistneZamestnavateleA`) a celkem | 24,8 % z tohoto úhrnu, zaokrouhleno **nahoru** jednou, za celou společnost (*§ 7 odst. 1 písm. a) a odst. 3*) |
-| pojistné zaměstnanců (`pojistneZamestnance`) | součet řádků *Sociální pojištění celkem (zaměstnanec)* (`SOCIALEETOT`), zaokrouhlených **nahoru** za každého zaměstnance |
+| pojistné zaměstnanců (`pojistneZamestnance`) | součet řádků *Sociální pojištění celkem (zaměstnanec)* (`SOCIALEETOT`), zaokrouhlených **nahoru** za každého zaměstnance; u pracujícího důchodce pojistné **před** slevou níže |
 | pojistné celkem (`pojistneCelkem`) | pojistné zaměstnavatele + zaměstnanců |
 | sleva zaměstnavatele (`slevaZamestnavatele`) | počet zaměstnanců se slevou a úhrn jejich vyměřovacích základů; sleva sama je 5 % z tohoto úhrnu, zaokrouhleno **nahoru** (*§ 7b odst. 1*) |
-| pojistné k úhradě (`pojistneUhrada`) | pojistné celkem snížené o slevu |
+| sleva pracujících důchodců (`slevyZamestnancu`) | počet zaměstnanců, jejichž výplatní páska má řádek *Working Pensioner Discount (Employee)* (`SOCIAL_PENSIONER`), úhrn jejich vyměřovacích základů a součet těchto řádků — 6,5 % ze základu každého zaměstnance, zaokrouhleno **nahoru** za zaměstnance na pásce |
+| pojistné k úhradě (`pojistneUhrada`) | pojistné celkem snížené o slevu zaměstnavatele a o slevu pracujících důchodců |
 | příloha se zaměstnanci (`slevaZamestnanci`) | za každého zaměstnance se slevou: jméno, datum narození, vyměřovací základ (ne hrubá mzda), písmeno důvodu (a–g) podle kategorie slevy a týdenní rozsah pracovní doby z jeho pracovního kalendáře |
 | typ přehledu | vždy *N* (řádný) |
 | datum vyplnění | den, kdy kliknete na *Vygenerovat* |
 
 Pokud žádná výplatní páska měsíce slevu nemá, blok slevy ani příloha se
-neuvádějí.
+neuvádějí; stejně tak blok pracujících důchodců, když žádná páska slevu
+důchodce nemá. Zda ji zaměstnanec dostane, určuje *Sleva pro pracujícího
+důchodce* na smlouvě, viz [průvodce českými mzdami](module:l10n_cz_hr_payroll_base).
 
 ## Omezení {#limitations}
 

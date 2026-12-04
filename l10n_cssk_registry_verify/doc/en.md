@@ -1,7 +1,7 @@
 ---
 title: CZ/SK Company Registry Verification
 summary: Checks against the Czech or Slovak business register whether an IČO belongs to an existing, active company, and keeps the answers in a short-lived cache.
-verified: 19.0.1.0.0
+verified: 19.0.1.1.0
 ---
 
 ## What it is for {#purpose}
@@ -20,7 +20,7 @@ Every check ends in one of five answers:
 | Not a valid company number | fails the check digit; the register is not asked |
 | No register for this country | not a Czech or Slovak number, or the provider module for that country is not installed |
 | Not in the register | the register answered and holds no such subject |
-| Verified | the register answered with the company: name, address, DIČ, the VAT number while its VAT registration is live, and whether it is active |
+| Verified | the register answered with the company: name, address, DIČ, the VAT number while its VAT registration is live, whether it is active, its legal form as the register states it, and whether it is a natural person in business (a sole trader) rather than a company |
 | Register unreachable | outage, timeout or rate limit — nobody knows whether the company exists |
 
 The last two are kept strictly apart. Each module that uses the check decides
@@ -29,6 +29,13 @@ outage as "the company does not exist".
 
 When a company name is supplied, the register's name is compared with it and the
 result is *Matches the register*, *Close, needs a look* or *Does not match*.
+
+**Entity type of the contact.** When a module that uses the check stores a
+*Verified* answer on a contact, the contact's **Entity Type** is set from it:
+natural person or legal entity, of the contact's country. A type already
+chosen that says the same thing is kept; one that contradicts the register or
+belongs to the other country is replaced. An answer that carries no legal form
+sets nothing.
 
 ## Setting it up {#setup}
 
@@ -44,7 +51,8 @@ Install the one for each country you need. Nothing else has to be configured.
 
 *Accounting → Configuration → CZ/SK Localization → Register lookups* lists the
 answers kept, newest first: when, country, IČO, the name in the register, the
-answer, whether the company is active and which register answered. Filters:
+answer, whether the company is active, its legal form and which register
+answered (a *Natural person* column can be shown as well). Filters:
 *Verified*, *Not in the register*, *Dissolved*; group by country or answer.
 
 - A *Verified* answer is reused for 24 hours, a *Not in the register* answer
@@ -66,6 +74,7 @@ The lifetimes can be changed with the system parameters
   still show as active.
 - ARES has no status field; a Czech company counts as active when it has no
   date of dissolution.
-- The verification fields this module adds to contacts are not shown on any
-  screen.
+- The verification fields this module adds to contacts (legal form, natural
+  person, VAT payer in the register and the rest) are not shown on any screen.
+  Only the *Entity Type* it fills in is visible, on the contact form.
 - The screen labels are not translated.

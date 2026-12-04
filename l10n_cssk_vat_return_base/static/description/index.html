@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_cssk_vat_return_base/static/description/index_sk.html">Slovenčina</a> · <a href="/l10n_cssk_vat_return_base/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ/SK VAT Return — Shared Engine</h1>
 <p class="cssk-summary">The screens and the workflow behind the Slovak and Czech VAT returns — compute the rows from tax tags, check them against the journal items, export the official XML and keep the filed copy.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.18.1</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code>, <a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="/l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Extended by</th><td><a href="/l10n_cssk_guardrails_vat_return/static/description/index.html"><code>l10n_cssk_guardrails_vat_return</code></a>, <a href="/l10n_cz_vat_return/static/description/index.html"><code>l10n_cz_vat_return</code></a>, <a href="/l10n_sk_vat_return/static/description/index.html"><code>l10n_sk_vat_return</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.18.2</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code>, <a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="/l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Extended by</th><td><a href="/l10n_cssk_guardrails_vat_return/static/description/index.html"><code>l10n_cssk_guardrails_vat_return</code></a>, <a href="/l10n_cz_vat_return/static/description/index.html"><code>l10n_cz_vat_return</code></a>, <a href="/l10n_sk_vat_return/static/description/index.html"><code>l10n_sk_vat_return</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>This module is the common engine of the VAT return (<em>daňové priznanie k DPH</em>
@@ -56,7 +56,8 @@ is everything the two share:</p>
 <ul>
 <li><strong>The company</strong> needs its VAT number (<em>Tax ID</em>) — the export refuses to run
   without it — and its tax office: <em>Accounting → Configuration → Settings</em>,
-  field <strong>Tax Authority</strong>, or the same field on the company form.</li>
+  field <strong>Tax Authority</strong>, or the same field on the company form. The
+  <a href="#readiness">readiness panel</a> on the return names whatever is missing.</li>
 <li><strong>The country module</strong> must be installed. It brings the form versions,
   which the engine needs to compute anything.</li>
 <li><strong>Access.</strong> Accounting users can create, compute and export returns.
@@ -173,7 +174,11 @@ version; the tab does not change any row of the form itself.</p>
 <h2 id="export">Exporting the XML</h2>
 <p><strong>Export XML</strong> (from <em>Preview</em> or <em>Exported</em>) runs, in this order:</p>
 <ol>
-<li>a check that the company has a VAT number;</li>
+<li>a check that the period is a whole month or quarter and that the version
+   is valid for it;</li>
+<li>the checks marked <em>Blocks export</em> on the <a href="#readiness">readiness panel</a>:
+   the company's VAT number, and what the country module adds (the tax
+   office, for instance);</li>
 <li>the content checks the country module defines (<em>kontrolné pravidlá</em>);
    an error stops the export with the rule named;</li>
 <li>rendering of the version's XML template;</li>
@@ -186,6 +191,26 @@ marked submitted.</p>
 <p><strong>Export warnings.</strong> Checks that do not stop the export (a VAT rate that
 matches no statutory rate, for example) are listed in a yellow banner at the
 top of the form, and in the chatter, until the next export.</p>
+<h2 id="readiness">What the company still lacks</h2>
+<p>A yellow panel at the top of a return lists what the company still lacks to
+file it, each item with a link to the record to fix. Items marked <strong>Blocks
+export</strong> are the checks the export enforces (above); items marked <strong>Check</strong>
+are advisory and never stop it. The panel and its Settings summary are
+described on the <a href="/l10n_cssk_core/static/description/index.html#readiness">core page</a>. On the VAT
+return it also names:</p>
+<ul>
+<li><strong>a tax used in the period that reaches no row of the return</strong>: none of its
+  tax grids is a row of the return's version, so its amounts are left out.
+  Set the tax grids on the tax, or ignore the item for a supply outside the
+  scope of VAT. An untagged 0 % purchase tax (a flight, a foreign toll) and a
+  supply the country's return leaves out by law (a Slovak EU service, which
+  goes on the EC sales list only) are not named;</li>
+<li><strong>a change of the VAT period</strong>: the return is monthly while the company's
+  previous VAT return was quarterly, or the other way round.</li>
+</ul>
+<p>With <a href="/l10n_cssk_guardrails/static/description/index.html"><code>l10n_cssk_guardrails</code></a> installed, the
+panel of a return that is not yet submitted also lists what the statutory
+checks find in the period, one advisory line per rule.</p>
 <h2 id="submission">Filing and the filed copy</h2>
 <p>File the XML on the tax authority's portal, or through a channel module such
 as <a href="/l10n_cz_epo/static/description/index.html"><code>l10n_cz_epo</code></a>. Then:</p>
@@ -201,6 +226,41 @@ as <a href="/l10n_cz_epo/static/description/index.html"><code>l10n_cz_epo</code>
   deleted. <strong>Reset to Draft</strong> (administrators only) reopens it; the filed copy
   and the history are kept.</li>
 </ul>
+<h2 id="period-lock">Locking the filed period</h2>
+<p>With <strong>A submitted VAT return locks its period</strong> (<em>Accounting → Configuration
+→ Settings</em>, block <strong>Czech / Slovak Localization</strong>; on by default), marking a
+return submitted — by hand or through a filing channel — sets the company's
+<strong>tax return lock date</strong> to the last day of the period, never earlier than it
+already is. Documents with taxes dated in the period can then no longer be
+posted, changed or reset to draft. Only the return's own company is locked,
+and the chatter says what was locked.</p>
+<ul>
+<li><strong>Lock period on submission</strong>, on each return under <em>Filing Type</em>, takes its
+  default from that setting and can be changed until the return is
+  submitted; changes are tracked in the chatter. Unticked, submitting does not
+  lock, and the chatter records that the period was deliberately left open
+  and who submitted the return.</li>
+<li>Cancelling the return or resetting it to draft does <strong>not</strong> unlock the
+  period.</li>
+<li><strong>Allow changes in this period</strong> (accounting administrators), on a
+  submitted return, grants Odoo's own lock date exception, which Community
+  has no other screen for: for <em>Only me</em> or <em>Everyone</em>, for 5 minutes up to
+  24 hours, with a reason. It is logged on the company and in the return's
+  chatter. The exception lowers the lock date to the day before the period,
+  so it opens every period from this one up to the current lock date, not
+  this one alone. A change to a filed period is then reported on a
+  corrective or supplementary return.</li>
+<li><strong>Unlock period</strong> (accounting administrators, with a reason) undoes the
+  lock this return's submission set. It is offered only while that lock is
+  the one in force; once a later return has moved it, the button goes. The
+  lock date goes back to the end of the period of the latest other submitted
+  return that locks its period, or is cleared when there is none.</li>
+</ul>
+<p>A <strong>corrective return</strong> for a locked period that is still within the
+<a href="#amendments">filing deadline</a> shows a blue banner with the deadline and an
+<strong>Allow changes in this period</strong> button, so the documents can be corrected
+before the corrective return is computed. After the deadline it does not:
+file a supplementary return instead.</p>
 <h2 id="vat-closing">VAT closing entry</h2>
 <p>Once a return is <em>Exported</em> or <em>Submitted</em>, <strong>VAT closing entry</strong> prepares the
 entry that clears the period's VAT accounts (the 343 sub-accounts per rate,
@@ -243,7 +303,7 @@ day when that day is a Saturday, a Sunday or a public holiday of the
 company's country (SK § 27 ods. 4 of the daňový poriadok, CZ § 33 odst. 4
 of the daňový řád). A November return is therefore due on 28 December 2026,
 not on Christmas Day. Until then the return offers the lock date exception
-its correction needs.</p>
+its correction needs (see <a href="#period-lock">Locking the filed period</a>).</p>
 <h2 id="versions">Form versions</h2>
 <p><em>Accounting → Configuration → CZ/SK Localization → VAT Return Versions</em> lists
 the vintages the country modules ship. Each one holds its validity dates, the
@@ -277,18 +337,19 @@ Statutory Reports → Filed vs computed</em>. To correct such a period, create a
 amendment from it; the amendment is an ordinary return.</p>
 <h2 id="limitations">Limitations</h2>
 <ul>
-<li>The version is not chosen for you: pick it on each return. The dates are not
-  checked to form a whole month or quarter. <em>Period Type</em> is checked only
-  against the periods the version allows (every shipped version allows both).</li>
+<li>Nothing knows the company's registered VAT period: a <em>Period Type</em> that
+  differs from the previous return is only an advisory item on the
+  <a href="#readiness">readiness panel</a>. Against the version it is checked only for
+  the periods the version allows (every shipped version allows both).</li>
 <li>The ✓ column compares absolute amounts, so a sign error does not show
   there.</li>
-<li>An amendment copies the original's statement type; nothing changes it for
+<li>An amendment copies the original's <em>Filing Type</em>; nothing changes it for
   you.</li>
 <li>The engine computes what the tags say. A tax with wrong tags, or a document
   posted without tags, reaches the wrong row or none; review the
   <strong>Documents</strong> drill-down before filing.</li>
 </ul>
-<footer><p>Text checked against module version: 19.0.1.14.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text checked against module version: 19.0.1.18.2 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

@@ -40,7 +40,7 @@ The same company and employee data as the MVP:
 
 - the employee's **birth number** in *Identification No*;
 
-- the employee's *Agreement Type* (from the Slovak payroll module) set to DoVP or DoPČ — this is what puts an employee on the VPP.
+- on the contract, the *Agreement Type* (from the Slovak payroll module) set to DoVP, DoPČ or DoBPŠ with *Regular monthly income* unset — this is what puts an employee on the VPP. A dohoda with a regular monthly income is reported on the MVP instead.
 
 Preparing the statement
 =========================
@@ -49,29 +49,31 @@ Preparing the statement
 
 1. Choose the **Year** and **Month**.
 
-2. Click **Generate**. The module takes the company's payslips whose period lies within the month, keeps those of employees whose *Agreement Type* is DoVP or DoPČ, builds one row per employee, renders the XML and validates it against ``VPP-v2026.xsd``. If no such payslip exists, it stops with a message.
+2. Click **Generate**. The module takes the company's payslips whose period lies within the month, keeps those computed on a dohoda with an irregular income (read from the contract version the payslip was computed on, so a later contract change does not move a past month), builds one row per employee, renders the XML and validates it against ``VPP-v2026.xsd``. If no such payslip exists, it stops with a message.
 
 3. Download the XML, upload it to the portal and click **Mark Submitted**. **Reset to Draft** reopens it.
 
 What the statement contains
 =============================
 
-- **Header.** *Číslo výkazu* ``MM99RRRR`` and *obdobie výplaty príjmov* ``MMRRRR``, both from the chosen month; statement type R (regular) or O (corrective).
+- **Header.** *Číslo výkazu* ``MM99RRRR`` and *obdobie výplaty príjmov* ``MMRRRR``, both from the chosen month; *Typ výkazu* R (*Riadny*) or O (*Opravný*).
 
 - **Funds.** The same rule codes as on the MVP (SICK/SICKEMPLOYER, PENSION/PENSIONEMPLOYER, DISABILITY/DISABILITYEMPLOYER, UNEMPLOYMENT/UNEMPLOYMENTEMPLOYER, ACCIDENT, GUARANTEEEMPLOYER, RESERVEFUNDEMPLOYER). For an irregular income the payslip carries no sickness or unemployment amounts, so those rows are zero.
 
 - **Total** (``spoluPoistne``): the sum of the fund rows above. Health insurance is not part of it; it is owed to the health insurers.
 
-- **Annex.** Per employee: birth number, period, relationship type (*ZECD1N* for DoVP, *ZECD2N* for DoPČ — the irregular-income variants), assessment base (*GROSS*), days, hours and the amounts per fund.
+- **Annex.** Per employee: birth number, period, relationship type (*ZECD1N* for DoVP, *ZECD2N* for DoPČ, *ZECD3N* for DoBPŠ — the irregular-income variants), assessment base (*GROSS*), days, hours and the amounts per fund.
 
 Corrective filing
 ===================
 
-Generate a regular native VPP and record its filed status only after actual submission. For a correction, create a new VPP for the same company and settlement month, select Corrective and link the retained filed VPP. Generate and validate normally. The form and API prefill the original using the declaration base's filed-period lookup when exactly one retained candidate exists. With multiple candidates, choose the intended original explicitly; the program does not guess. The output uses O and the original MM99YYYY number, with every current source row for that period. It replaces the previous statement; it is not a difference. The previous filed attachment remains unchanged in its native retention history.
+Generate a regular native VPP and record its filed status only after actual submission. For a correction, create a new VPP for the same company and settlement month, choose *Opravný* in *Typ výkazu* (the form's own label, shown untranslated) and link the retained filed VPP. Generate and validate normally. The form and API prefill the original using the declaration base's filed-period lookup when exactly one retained candidate exists. With multiple candidates, choose the intended original explicitly; the program does not guess. The output uses O and the original MM99YYYY number, with every current source row for that period. It replaces the previous statement; it is not a difference. The previous filed attachment remains unchanged in its native retention history.
 
 Changing a generated report's company, period, version or correction identity requires resetting to draft. A regular report cannot carry a replacement link. The original must be marked submitted and have a retained filed attachment for the exact company/period. Marking a synthetic test report submitted does not send it anywhere.
 
 This function does not correct the underlying payroll or its posted accounting entry. Payroll correction and reconciliation remain separate workflows.
+
+**Payslips without recorded insurance bases.** On both payroll engines the VPP checks the insurance bases each payslip recorded when it was computed. Every base is still the gross wage, so no figure changes. For a month with a payslip computed before its engine kept those bases, or changed afterwards, a regular VPP is generated as before with a warning naming the payslip; a corrective VPP stops until the archived payroll has been compared with the original filing, a reason entered under *Older payroll without recorded fund bases* and *Confirm original gross-based calculation* chosen. See Insurance bases kept with payroll.
 
 Source: `SP header instructions <https://www.socpoist.sk/api/idsp/download/a4ab64fb-25b4-4321-9059-342b5945cd20>`__.
 

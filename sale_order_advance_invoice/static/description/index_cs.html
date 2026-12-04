@@ -238,6 +238,15 @@ ještě není uhrazená. Platba může přijít čtyřmi způsoby:</p>
 <li><strong>Z bankovního výpisu</strong>, automaticky nebo průvodcem, s modulem
   <a href="/sale_order_advance_invoice_payment_match/static/description/index_cs.html"><code>sale_order_advance_invoice_payment_match</code></a>.</li>
 </ul>
+<p>Zákazník, který na portálu zvolil <em>Bankovní převod</em>, zanechá na záloze
+čekající transakci. Když se platba potom zaregistruje nebo spáruje z
+bankovního výpisu, čekající převod stejné částky se s ní označí jako
+dokončený, a jakmile je záloha zaplacena celá, převody, které ještě čekají,
+se zruší. Dobírka a převody společné s jinými objednávkami zůstanou beze
+změny.</p>
+<p>Datum zaplacení zálohy je <strong>den, kdy peníze přišly</strong>: datum samotné platby,
+u převodu spárovaného z bankovního výpisu datum výpisu, ne den, kdy ji někdo
+zaregistroval nebo spároval.</p>
 <h2 id="tax-document">Daňový doklad k přijaté platbě</h2>
 <p>Jakmile je záloha alespoň částečně zaplacena, <strong>Účetní stav</strong> se změní
 z <em>Nic k zaúčtování</em> na <strong>Čeká</strong> a v záhlaví se objeví <strong>Vytvořit fakturu</strong>.
@@ -248,8 +257,9 @@ tak může mít vlastní.</p>
 <ul>
 <li>je fakturou zákazníkovi v deníku TDADV, rozdělenou podle sazeb DPH
   v poměru řádků zálohy;</li>
-<li>má jako DUZP <strong>den přijetí platby</strong> a řádek „Přijatá platba pro Zálohovou
-  fakturu ADV00042 ze dne …“;</li>
+<li>má jako DUZP <strong>den přijetí platby</strong> (den, kdy peníze přišly, viz výše) a
+  řádek „Přijatá platba pro Zálohovou fakturu ADV00042 ze dne …“ v jazyce a
+  formátu data zákazníka;</li>
 <li>účtuje částku bez DPH na účet přijatých záloh (324000, u dlouhodobé zálohy
   475000) a pohledávku na <strong>zúčtovací účet</strong>;</li>
 <li>tiskne se jako <strong>Daňový doklad</strong> s <em>Datem vystavení</em>, <em>Datem přijetí
@@ -329,7 +339,7 @@ za každou sazbu, a zbytek přijaté částky včetně DPH bez daně.</p>
   zvláštní zpracování: nevystavujte daňový doklad tam, kde přijetí úplaty
   nezakládá povinnost přiznat daň.</li>
 </ul>
-<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.2.8.5 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.2.9.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

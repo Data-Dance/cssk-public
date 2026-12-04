@@ -1,7 +1,7 @@
 ---
 title: EDI — základ
 summary: Spoločný základ každého pripojenia EDI a Peppol — evidencia EDI správ, ich stavy, odosielanie a prijímanie a nastavenia partnerov, ktoré zdieľajú všetci poskytovatelia.
-verified: 19.0.1.9.2
+verified: 19.0.1.10.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -74,10 +74,11 @@ Na formulári kontaktu, záložka *Predaj a nákup*:
 
 *EDI → Messages* zobrazuje všetky správy od najnovšej. Červené riadky sú
 chybné, oranžové majú upozornenie alebo pochádzajú z testovacieho prostredia,
-sivé sú vybavené. Filtre: *Inbound* (prijaté), *Outbound* (odoslané), *Test
-Mode*, *Production*, *Errors* (chyby), *Pending* (koncept, pripravené alebo
-prijaté), *Done*, *Peppol BIS3*; zoskupenie podľa poskytovateľa, typu správy,
-smeru, stavu alebo partnera.
+sivé sú vybavené alebo zrušené. Filtre: *Inbound* (prijaté), *Outbound*
+(odoslané), *Test Mode*, *Production*, *Errors* (chyby), *Pending* (koncept,
+pripravené alebo prijaté), *Waiting to Send* (odosielané v stave koncept,
+pripravené alebo vo fronte), *Done*, *Cancelled* (zrušené), *Peppol BIS3*;
+zoskupenie podľa poskytovateľa, typu správy, smeru, stavu alebo partnera.
 
 Formulár správy obsahuje:
 
@@ -103,7 +104,8 @@ zároveň pridajú na tieto doklady záložku **EDI Messages**.
 
 Správa patrí **spoločnosti dokladu, ku ktorému vznikla**, nie spoločnosti, v
 ktorej práve pracoval používateľ, a v mene tejto spoločnosti sa aj odosiela
-a spracúva.
+a spracúva. Používateľ vidí len správy spoločností, v ktorých smie pracovať,
+a správy bez spoločnosti.
 
 ## Stavy {#states}
 
@@ -116,6 +118,7 @@ a spracúva.
 | Received (prijatá) | — | uložená, čaká na spracovanie alebo sa spracúva znova |
 | Error (chyba) | odoslanie zlyhalo, pozri *Error Details* | spracovanie zlyhalo, doklad zostáva uložený |
 | Done (vybavená) | dokončená: pri niektorých poskytovateľoch to znamená potvrdené doručenie príjemcovi (pozri návod poskytovateľa) | spracovaná: objednávka, doklad alebo odpoveď boli vytvorené či zaznamenané |
+| Cancelled (zrušená) | stiahnutá skôr, ako bola prenesená; neodošle sa ([zrušenie](#cancel)) | — |
 
 Čo presne *Sent* a *Done* dokazujú, závisí od poskytovateľa. Pri ePošťáku
 *Sent* znamená, že prístupový bod doklad prevzal na prenos, a až *Done*, že
@@ -133,7 +136,7 @@ sami:
   správach v stave *Draft*, *Ready*, *Queued* alebo *Error*;
 - hromadne: označte správy v zozname a zvoľte *Akcie → Send (queue
   dispatch)*. Dialóg najprv ukáže, čo sa odošle a čo sa preskočí (prijaté
-  správy, správy už odoslané či vybavené).
+  správy, správy už odoslané, vybavené či zrušené).
 
 Odoslanie vymaže predchádzajúcu chybu, presunie správu do stavu **Queued** a
 zapíše na objednávku, dodávku alebo faktúru riadok „… queued for dispatch via
@@ -166,6 +169,34 @@ Každý poskytovateľ určí jeden z dvoch spôsobov:
 
 O spôsobe rozhoduje poskytovateľ, nie databáza, takže ani v databáze, kde sú
 oba, sa jedna správa neodošle dvakrát.
+
+Tesne pred prenosom sa správa pri oboch spôsoboch ešte raz skontroluje.
+Správa zrušená po zaradení do frontu sa neodošle. Správa, ktorú práve v tej
+chvíli niekto ruší alebo upravuje, sa preskočí a posúdi sa pri ďalšom pokuse.
+A správa, ktorej doklad to už nedovoľuje — napríklad faktúra Peppol vrátená do
+konceptu —, sa namiesto odoslania zruší aj s dôvodom.
+
+### Zrušenie správy {#cancel}
+
+Odchádzajúcu správu, ktorá vznikla, ale nesmie odísť, môžete stiahnuť (EDI
+Manager): tlačidlom **Cancel** na formulári správy alebo hromadne, keď ich
+označíte v zozname a zvolíte *Akcie → Cancel (will not be sent)*. Dá sa to pri
+odosielaných správach v stave *Draft*, *Ready*, *Queued* alebo *Error*, ktoré
+poskytovateľ nikdy neprevzal. Správu v stave *Error*, ktorú poskytovateľ už
+prijal (má vyplnené Provider Interchange ID), zrušiť nemožno, rovnako ako
+správu v stave *Sent* alebo *Done* — doklad, ktorý už odišiel, sa odtiaľto
+nevráti. Ak niektorá z označených správ podmienku nespĺňa, nezruší sa žiadna
+a chybové hlásenie ju uvedie.
+
+Zrušená správa prejde do stavu **Cancelled**; tlačidlo *Send* ani hromadné
+odoslanie ju už nezoberú a neskôr sa odoslať nedá. Dôvod (kto ju zrušil) sa
+zapíše do správy aj na objednávku, dodávku či faktúru, ku ktorej vznikla.
+
+Nové vygenerovanie správy INVOIC k faktúre cez Editel
+([module:edi_editel_sale](module:edi_editel_sale)) rovnako zruší staršie
+správy k tej istej faktúre, ktoré sú ešte v stave *Draft* alebo *Ready*, aby
+neodišli ako duplikáty. Správu už vo fronte alebo v chybe nechá na vašom
+rozhodnutí.
 
 ## Prijímanie {#receiving}
 

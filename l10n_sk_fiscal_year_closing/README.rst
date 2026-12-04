@@ -101,9 +101,9 @@ Receivable and payable accounts are closed **per partner** (*Un-reconciled*), so
 
 Before the first closing:
 
-- **Create a journal for the closing**, for example *UZAV* of type *Miscellaneous*, and set it as the *Journal* of each step — on the template or on the closing itself. Without one, the engine uses the journal with code ``MISC``, or the first miscellaneous journal.
+- **The closing journal is ready.** Every Slovak company gets a journal of its own, **Year-end closing** (code *UZAV*), when the module is installed or upgraded and when the Slovak chart is loaded later. The closing steps use it by default instead of ``MISC``. It is also registered as a **year-end closing journal** of the company (field *Year-end closing journals*, *Denníky koncoročnej uzávierky* in Slovak, provided by ``l10n_cssk_core``): the statutory financial statements and the income tax return leave entries in those journals out, and ``l10n_cssk_account_financial_report`` can do the same in the ledger reports. Otherwise the closing entries would count as ordinary activity, and on the last day of the year every closed account would show zero.
 
-- **Register that journal as a year-end closing journal of the company** (field *Year-end closing journals*, *Denníky koncoročnej uzávierky* in Slovak, provided by ``l10n_cssk_core``). The statutory financial statements and the income tax return leave entries in those journals out, and ``l10n_cssk_account_financial_report`` can do the same in the ledger reports. Otherwise the closing entries count as ordinary activity, and on the last day of the year every closed account shows zero. In this version the field is not shown on any form; an administrator sets it, for example by importing it into the list of companies.
+- **Keep ordinary entries out of that journal.** If a company already had a journal with code *UZAV* holding ordinary entries, it is neither used by default nor left out of the statements — that would drop the ordinary entries too. Posting a closing hands its journal to the year-end closing journals only when the journal holds nothing but closings, and the pre-close list warns when a closing is set to post into a journal that also holds ordinary entries. A closing posted into ``MISC`` by an earlier version is not moved.
 
 - **Review the template with your accountant.** It is copied into each closing, so changes made there apply to that closing only.
 
@@ -155,13 +155,13 @@ Limitations
 Before closing the year
 =========================
 
-The closing form lists what needs a look first: draft entries, numbering gaps, balances on 431, 395 and 261, draft payslips, unposted depreciation and an unfiled VAT return for the last period. The list is advisory.
+The closing form lists what needs a look first: draft entries, numbering gaps, balances on 431, 395 and 261, draft payslips, unposted depreciation, an unfiled VAT return for the last period, and a closing journal that also holds ordinary entries. The list is advisory.
 
 Module facts
 ============
 
 - **Technical name:** ``l10n_sk_fiscal_year_closing``
-- **Version:** 19.0.1.1.0
+- **Version:** 19.0.1.2.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_sk``, ``account_fiscal_year_closing``

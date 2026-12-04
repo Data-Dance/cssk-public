@@ -1,7 +1,7 @@
 ---
 title: Přiznání k DPH OSS CZ/SK (režim Unie)
 summary: Čtvrtletní přiznání ve zvláštním režimu jednoho správního místa pro prodej zboží na dálku a služby spotřebitelům v jiných státech EU — z daní OSS v Odoo, přepočtené na eura kurzem ECB, s opravami předchozích čtvrtletí.
-verified: 19.0.1.1.2
+verified: 19.0.1.2.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -148,7 +148,8 @@ nepotvrzeným kurzem. Potvrzený nebo zadaný kurz se při dalším výpočtu za
 **Exportovat XML** postupně:
 
 1. zkontroluje údaje společnosti — společnost musí mít DIČ v podobě, kterou
-   vyžaduje národní modul;
+   vyžaduje národní modul. Jsou to položky označené *Brání exportu* na panelu
+   připravenosti (níže);
 2. zkontroluje obsah: chybějící nebo nepotvrzené kurzy, záporné řádky, stát
    mimo EU, plnění do státu, ze kterého se dodává, řádek, u kterého nelze určit
    typ sazby (základní nebo snížená), a opravy mimo období nebo po lhůtě;
@@ -157,6 +158,12 @@ nepotvrzeným kurzem. Potvrzený nebo zadaný kurz se při dalším výpočtu za
 
 Každá chyba export zastaví s uvedením důvodu. Platný soubor se připojí
 k přiznání, které přejde do stavu *Exportováno*.
+
+**Co společnosti ještě chybí.** Žlutý panel nahoře na přiznání vyjmenovává,
+co kmenovým údajům společnosti ještě chybí pro toto přiznání, každou položku s
+odkazem na záznam, který je třeba opravit. Položky označené **Brání exportu**
+zastaví export se stejným textem; položky označené **Zkontrolovat** jsou jen
+upozornění. Viz [stránku jádra](module:l10n_cssk_core#readiness).
 
 XML podejte podle národního návodu a potom klikněte na **Označit jako podané**.
 Podaný soubor se tím uchová jako podaná kopie a přiznání se uzamkne. **Podat**

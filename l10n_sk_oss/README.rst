@@ -77,7 +77,7 @@ The elements carry the ``vun:`` namespace prefix. That is deliberate: the eForm'
 Setting it up
 ===============
 
-- The company's **Tax ID** must be an IČ DPH: ``SK`` followed by 10 digits (a number entered without the prefix is accepted and written with it). The export refuses anything else.
+- The company's **Tax ID** must be an IČ DPH: ``SK`` followed by 10 digits (a number entered without the prefix is accepted and written with it). The export refuses anything else, and the return's readiness panel shows it beforehand as an item that blocks export.
 
 - The form version is installed with the module. Choose *DP DPH — úprava pre Úniu (DPOSS_EUv01)* on each return.
 
@@ -113,7 +113,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_oss``
-- **Version:** 19.0.1.0.1
+- **Version:** 19.0.1.1.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_oss_base``, ``l10n_sk``

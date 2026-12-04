@@ -77,7 +77,7 @@ Two more fields belong to the EDIFACT providers and are described `below <#gs1>`
 The message log
 =================
 
-*EDI → Messages* lists every message, newest first. Red rows are in error, orange rows carry a warning or come from a test environment, grey rows are done. Filters: *Inbound*, *Outbound*, *Test Mode*, *Production*, *Errors*, *Pending* (draft, ready or received), *Done*, *Peppol BIS3*; grouping by provider, message type, direction, state or partner.
+*EDI → Messages* lists every message, newest first. Red rows are in error, orange rows carry a warning or come from a test environment, grey rows are done or cancelled. Filters: *Inbound*, *Outbound*, *Test Mode*, *Production*, *Errors*, *Pending* (draft, ready or received), *Waiting to Send* (outbound, in draft, ready or queued), *Done*, *Cancelled*, *Peppol BIS3*; grouping by provider, message type, direction, state or partner.
 
 The message form shows:
 
@@ -113,7 +113,7 @@ The message form shows:
 
 The XML is always stored as an attachment of the message; documents up to 1 MB are also shown inline. Links to the order, delivery, invoice or bill the message belongs to are added by the sale, purchase and Peppol modules, which also put an **EDI Messages** tab on those documents.
 
-A message belongs to the **company of the document it was created for**, not to the company the user happened to be working in, and it is sent and processed as that company.
+A message belongs to the **company of the document it was created for**, not to the company the user happened to be working in, and it is sent and processed as that company. Users see only the messages of the companies they are allowed to work in, plus messages without a company.
 
 States
 ========
@@ -145,6 +145,9 @@ States
    * - Done
      - finished: for some providers this means delivery to the recipient was confirmed (see the provider's guide)
      - processed: the order, bill or response was created or recorded
+   * - Cancelled
+     - withdrawn before it was transmitted; it will not be sent (`cancelling <#cancel>`__)
+     - —
 
 What *Sent* and *Done* prove differs by provider. For ePošťák, *Sent* means the access point accepted the document for transport and only *Done* means the recipient's access point received it — see delivery status.
 
@@ -155,7 +158,7 @@ Provider modules create outbound messages from documents — automatically when 
 
 - **Send** on the message form (EDI Manager), for outbound messages in *Draft*, *Ready*, *Queued* or *Error*;
 
-- several at once: select them in the list, *Actions → Send (queue dispatch)*. A dialog lists what will be sent and what will be skipped (inbound messages, messages already sent or done) before anything happens.
+- several at once: select them in the list, *Actions → Send (queue dispatch)*. A dialog lists what will be sent and what will be skipped (inbound messages, messages already sent, done or cancelled) before anything happens.
 
 Sending clears the previous error, moves the message to **Queued** and writes a line on the order, delivery or invoice it belongs to ("… queued for dispatch via …").
 
@@ -169,6 +172,17 @@ Each provider declares one of two ways:
 - **Scheduled action.** *EDI: send queued messages (no job runner)* runs every 2 minutes and sends up to 100 queued messages of the providers registered for it — ePošťák is one. Each message is sent on its own: a temporary failure (the provider unavailable, a rate limit) leaves it **Queued** with a warning in *Error Details* and a *Retry Not Before*: the provider's own Retry-After, else a pause that doubles with each attempt (2, 4, 8 … minutes, at most an hour). After five temporary failures — a rate limit does not count as one — it moves to **Error** with the last reason; so does any other failure at once. Sending it again starts the count afresh. One unsendable message does not stop or undo the others, and each message's outcome is saved before the next is sent, so a run that is interrupted keeps what the provider already accepted. When the run's time is up, the rest stay queued for the next run.
 
 The choice is the provider's, not the database's, so a database with both never sends one message twice.
+
+Just before a message is transmitted, by either way, it is checked once more. A message cancelled since it was queued is not sent. A message being cancelled or edited at that very moment is skipped and looked at again on the next attempt. And a message whose document no longer allows it — for example a Peppol invoice that was reset to draft — is cancelled, with the reason, instead of sent.
+
+Cancelling a message
+----------------------
+
+An outbound message that was generated but must not go out can be withdrawn (EDI Manager): **Cancel** on the message form, or select several in the list and choose *Actions → Cancel (will not be sent)*. This works for outbound messages in *Draft*, *Ready*, *Queued* or *Error* that the provider never took; a message in *Error* that the provider had accepted (it carries the provider's interchange ID) cannot be cancelled, and neither can a message already *Sent* or *Done* — nothing here recalls a document that left. If one of the selected messages does not qualify, nothing is cancelled and the error names it.
+
+A cancelled message moves to **Cancelled**; neither *Send* nor a bulk send picks it up again, and it cannot be sent later. The reason (who cancelled it) is noted on the message and on the order, delivery or invoice it was generated for.
+
+Generating the Editel INVOIC of an invoice again (``edi_editel_sale``) cancels the same way the earlier messages for that invoice still in *Draft* or *Ready*, so they are not sent as duplicates. One already queued or in error is left for you to decide.
 
 Receiving
 ===========
@@ -239,7 +253,7 @@ Module facts
 ============
 
 - **Technical name:** ``edi_base``
-- **Version:** 19.0.1.9.3
+- **Version:** 19.0.1.10.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``account``, ``account_add_gln``

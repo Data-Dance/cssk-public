@@ -28,7 +28,7 @@ What it gives you directly:
 
 - the **statutory footprint** of a posted document;
 
-- the **life cycle shared by all statutory filings** — compute, export, mark submitted, amend — and the **filed vs computed** comparison screens;
+- the **life cycle shared by all statutory filings** — compute, export, mark submitted, amend — with a **readiness panel** saying what the company still lacks to export each form, and the **filed vs computed** comparison screens;
 
 - a **statement account mapping** for charts that do not use the standard account codes.
 
@@ -54,6 +54,8 @@ Settings
      - An account for VAT deferral entries — see `VAT deferral <#vat-deferral>`__. Empty: off.
    * - VAT period of received documents
      - The date that puts a vendor bill, refund or receipt into a VAT period: its *accounting date* (the default) or its *taxable supply date* — see `VAT period declared <#vat-period-declared>`__.
+   * - Filing readiness
+     - Read-only: what the company still lacks for each installed statutory form — see `Filing readiness <#readiness>`__.
    * - Year-end closing journals
      - The journals holding the year-end closing and reopening entries (e.g. *UZAVIERKA*, *OTVORENIE*). Their entries are left out of the financial statements, the income-tax return and the financial reports, so that closing the year does not wipe out the balance sheet and the profit and loss. Leave empty if the year is never closed in this database.
 
@@ -77,13 +79,13 @@ Contacts and the IČO
 
 On contacts whose country is the Czech Republic or Slovakia:
 
-- The company registry field is labelled **IČO**, and it is shown on individuals too (Odoo normally shows it only on companies), because a sole trader buying online is created as a person and still has an IČO.
+- The **IČO** is shown beside the VAT number, whichever country's Odoo localization is installed: a Czech customer on a Slovak database has it there as well. It is shown on individuals too (Odoo normally shows it only on companies), because a sole trader buying online is created as a person and still has an IČO, and on a contact person of a company, read-only, because there it is the company's own number. The copy Odoo keeps under *Sales & Purchase → Misc* is hidden for these partners.
 
 - The IČO is **checked when you save**: it must have 6 to 8 digits and a valid check digit (the weighted modulo-11 used by both countries). A wrong value is refused with a message naming the company — typing the company name, the VAT number or ``Test`` into the field is no longer possible.
 
 - A valid IČO is stored **with leading zeros to eight digits**: ``580007`` becomes ``00580007``.
 
-- **Entity Type** appears before the VAT number, for classifying the partner in statutory forms.
+- **Entity Type** appears before the VAT number, for classifying the partner in statutory forms. It offers only the types of the partner's country, and is hidden for partners of other countries.
 
 Contacts of other countries are not checked: a German ``HRB 12345`` is accepted as it is.
 
@@ -94,7 +96,7 @@ Tax offices and entity types
 
 - **Tax Authorities** — the offices filings are addressed to, each with a stable code, the code written into the XML (*Submission Code*) and, for a Czech territorial workplace (*územní pracoviště*), the regional office it belongs to. The Czech and Slovak statutory modules load the offices; you normally only pick one. The offices listed are those of the fiscal countries of the companies currently **selected** in the company switcher: working in a Czech and a Slovak company at once, you see both.
 
-- **Person / Entity Types** — legal entity, natural person and similar categories per country, loaded the same way.
+- **Person / Entity Types** — legal entity and natural person for each of the two countries (codes SK-PO, SK-FO, CZ-PO, CZ-FO), installed with this module, so they exist whichever country's statutory module is installed.
 
 - **Statement account mapping** — see `below <#account-mapping>`__. Visible to accounting administrators.
 
@@ -198,7 +200,30 @@ Every XML ever marked submitted stays in **Filed history**, so after a reset, re
 
 **The period.** The VAT return, the control statement and the EC sales list are filed for a calendar month or a calendar quarter, and pick it the same way: *Period Type*, then *Period* — one control showing "October 2026" or "Q4 2026" that offers the months or quarters of a year, with arrows to change the year. A new filing opens on the last closed period, and the form version valid for the period, with the regular kind of filing, is selected from it. The Slovak withholding and transaction tax notices, which are monthly, pick their month in the same control. A filing whose period is not a whole calendar month or quarter, or whose version is not valid for it, saves (a draft, or a historical filing as it was filed) but its XML is not exported.
 
+**Filing deadlines.** Where a form computes its filing deadline (the VAT return, for instance), a deadline falling on a Saturday, a Sunday or a public holiday of the country moves to the next working day: `§ 27 ods. 4 of the daňový poriadok No. 563/2009 Z. z. <https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/#paragraf-27.odsek-4>`__ and `§ 33 odst. 4 of the daňový řád No. 280/2009 Sb. <https://e-sbirka.gov.cz/sb/2009/280>`__. A memorial day (*pamätný deň* / *významný den*) is a working day. The OSS return is the exception: its deadline is set by EU law and does not move.
+
 **Historical filings.** A filing migrated from a previous system is in state *Historical filing*: it records what was actually filed and cannot be computed, exported or submitted. It can be amended, and it can be compared with what Odoo computes for its period (*Compare with computed*, see below).
+
+Filing readiness
+==================
+
+The VAT return, the control statement, the EC sales list, the OSS return, the income-tax return, the financial statements and several forms of the country modules show a yellow panel at the top of the form when the company is not ready to file it: *What this company still lacks for this form*, one line per item, each with a link that opens the record to fix (the company, a tax).
+
+.. list-table::
+   :header-rows: 1
+
+   * - Mark
+     - Meaning
+   * - **Blocks export**
+     - A check the export enforces. While it stands, *Export XML* refuses with the same words — the company's VAT number, for instance, or the tax office the country module requires.
+   * - **Check**
+     - Advisory; it never stops the export.
+
+The advisory items this module adds: the company's fiscal country is not the Czech Republic or Slovakia; a form that identifies the company by its IČO finds no valid one; a form that differs between a legal entity and a natural person finds no *Entity Type* on the company; a VAT return or control statement is monthly while the company's previous VAT return was quarterly, or the other way round. Each form adds the taxes used in its period that it cannot read; its own page says which. With ``l10n_cssk_guardrails`` installed, the VAT return, the control statement and the EC sales list also list what the statutory checks find in their period, as advisory items.
+
+The panel covers the company's master data and the set-up of the taxes it used. Checks on the statement's own rows (a missing customer VAT number, the form's control rules) still run at export, as before. A historical filing shows no panel.
+
+*Accounting → Configuration → Settings*, block **Czech / Slovak Localization**, **Filing readiness** shows the same for every installed form at once: one line per form, either *nothing missing in the master data* or the number of items, which unfolds to the items with their links. No period is chosen there, so the tax checks read the documents of the last twelve months.
 
 Filed vs computed
 ===================
@@ -279,7 +304,7 @@ Limitations
 
 - VAT deferral entries go to the first miscellaneous journal of the company; the journal cannot be chosen. A company with none gets an error on posting.
 
-- *Export warnings* are shown on the filing's chatter and in the export notification; the filing forms do not yet show them as a banner.
+- The readiness panel says what the company's master data and taxes lack. It does not promise that the export will pass: the checks on the statement's rows and the schema validation come only at export.
 
 Module facts
 ============

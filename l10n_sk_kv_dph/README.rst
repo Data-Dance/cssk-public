@@ -94,6 +94,8 @@ Besides the shared setup:
 
 - **eKasa registers (D.1).** On the journal that records the sales of an eKasa cash register, open *Advanced Settings* and set **Control-statement section override** (block *VAT control statement*) to ``D.1``. Every VAT line of that journal is then reported as eKasa turnover in D.1 instead of D.2. Invoices issued to businesses should go through an ordinary sales journal, so that they still reach A.1. With Odoo Point of Sale, install ``l10n_sk_kv_dph_pos``: the sales of every POS session go to D.1 without this setting.
 
+- **Sales booked in a cash journal (D.1).** A journal entry (not an invoice) posted in a journal of type *Cash*, with *VAT direction* set to supplied and a customer who is not a taxable person, is a cash voucher (*pokladničný doklad*): a payer takes cash for a sale only through eKasa, so it is reported as eKasa turnover in D.1 without any setting, and a refund booked the same way nets against it. An invoice paid in cash stays in D.2, because eKasa records that payment as *úhrada faktúry*, which is not turnover. A sales journal of another type used for eKasa still needs the override above.
+
 Sections
 ==========
 
@@ -163,7 +165,7 @@ The XML carries the company's IČ DPH, name and address, the filing type and the
 Limitations
 =============
 
-- **D.1 (eKasa) is not derived from ordinary documents.** Journals set to ``D.1`` and, with ``l10n_sk_kv_dph_pos``, POS sessions report there; any other cash-register sale without an identified business customer is reported in **D.2**. On the forms from 2021 the poučenie asks only for the turnover; the module still fills Z / D / ZZn / DZn with the base and tax by rate. An accountant confirmed that the extra figures are not an error: nothing forbids them.
+- **D.1 (eKasa) is not derived from invoices.** Journals set to ``D.1``, sales entries in cash journals and, with ``l10n_sk_kv_dph_pos``, POS sessions report there; any other cash-register sale without an identified business customer is reported in **D.2**. On the forms from 2021 the poučenie asks only for the turnover; the module still fills Z / D / ZZn / DZn with the base and tax by rate. An accountant confirmed that the extra figures are not an error: nothing forbids them.
 
 - **Debit notes** reach C.1 / C.2 only when linked to the invoice they correct (the *Debit Note* button). One raised as a plain invoice is still reported in A.1 / B.2.
 

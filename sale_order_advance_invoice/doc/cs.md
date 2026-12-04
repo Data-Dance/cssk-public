@@ -1,7 +1,7 @@
 ---
 title: Zálohové faktury (prodej)
 summary: Zálohová faktura jako samostatný doklad, daňový doklad ke každé přijaté platbě a odečtení zálohy na vyúčtovací faktuře.
-verified: 19.0.2.8.5
+verified: 19.0.2.9.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -157,6 +157,17 @@ ještě není uhrazená. Platba může přijít čtyřmi způsoby:
 - **Z bankovního výpisu**, automaticky nebo průvodcem, s modulem
   [module:sale_order_advance_invoice_payment_match](module:sale_order_advance_invoice_payment_match).
 
+Zákazník, který na portálu zvolil *Bankovní převod*, zanechá na záloze
+čekající transakci. Když se platba potom zaregistruje nebo spáruje z
+bankovního výpisu, čekající převod stejné částky se s ní označí jako
+dokončený, a jakmile je záloha zaplacena celá, převody, které ještě čekají,
+se zruší. Dobírka a převody společné s jinými objednávkami zůstanou beze
+změny.
+
+Datum zaplacení zálohy je **den, kdy peníze přišly**: datum samotné platby,
+u převodu spárovaného z bankovního výpisu datum výpisu, ne den, kdy ji někdo
+zaregistroval nebo spároval.
+
 ## Daňový doklad k přijaté platbě {#tax-document}
 
 Jakmile je záloha alespoň částečně zaplacena, **Účetní stav** se změní
@@ -169,8 +180,9 @@ Daňový doklad k přijaté platbě:
 
 - je fakturou zákazníkovi v deníku TDADV, rozdělenou podle sazeb DPH
   v poměru řádků zálohy;
-- má jako DUZP **den přijetí platby** a řádek „Přijatá platba pro Zálohovou
-  fakturu ADV00042 ze dne …“;
+- má jako DUZP **den přijetí platby** (den, kdy peníze přišly, viz výše) a
+  řádek „Přijatá platba pro Zálohovou fakturu ADV00042 ze dne …“ v jazyce a
+  formátu data zákazníka;
 - účtuje částku bez DPH na účet přijatých záloh (324000, u dlouhodobé zálohy
   475000) a pohledávku na **zúčtovací účet**;
 - tiskne se jako **Daňový doklad** s *Datem vystavení*, *Datem přijetí

@@ -1,7 +1,7 @@
 ---
 title: CZ/SK VAT Return — Shared Engine
 summary: The screens and the workflow behind the Slovak and Czech VAT returns — compute the rows from tax tags, check them against the journal items, export the official XML and keep the filed copy.
-verified: 19.0.1.14.1
+verified: 19.0.1.18.2
 ---
 
 ## What it is for {#purpose}
@@ -27,7 +27,8 @@ is everything the two share:
 
 - **The company** needs its VAT number (*Tax ID*) — the export refuses to run
   without it — and its tax office: *Accounting → Configuration → Settings*,
-  field **Tax Authority**, or the same field on the company form.
+  field **Tax Authority**, or the same field on the company form. The
+  [readiness panel](#readiness) on the return names whatever is missing.
 - **The country module** must be installed. It brings the form versions,
   which the engine needs to compute anything.
 - **Access.** Accounting users can create, compute and export returns.
@@ -115,11 +116,15 @@ version; the tab does not change any row of the form itself.
 
 **Export XML** (from *Preview* or *Exported*) runs, in this order:
 
-1. a check that the company has a VAT number;
-2. the content checks the country module defines (*kontrolné pravidlá*);
+1. a check that the period is a whole month or quarter and that the version
+   is valid for it;
+2. the checks marked *Blocks export* on the [readiness panel](#readiness):
+   the company's VAT number, and what the country module adds (the tax
+   office, for instance);
+3. the content checks the country module defines (*kontrolné pravidlá*);
    an error stops the export with the rule named;
-3. rendering of the version's XML template;
-4. validation against the version's official XSD. A version without a schema
+4. rendering of the version's XML template;
+5. validation against the version's official XSD. A version without a schema
    refuses to export rather than produce an unvalidated file.
 
 The file is attached to the return (*Xml Attachment*) and the return becomes
@@ -129,6 +134,28 @@ marked submitted.
 **Export warnings.** Checks that do not stop the export (a VAT rate that
 matches no statutory rate, for example) are listed in a yellow banner at the
 top of the form, and in the chatter, until the next export.
+
+## What the company still lacks {#readiness}
+
+A yellow panel at the top of a return lists what the company still lacks to
+file it, each item with a link to the record to fix. Items marked **Blocks
+export** are the checks the export enforces (above); items marked **Check**
+are advisory and never stop it. The panel and its Settings summary are
+described on the [core page](module:l10n_cssk_core#readiness). On the VAT
+return it also names:
+
+- **a tax used in the period that reaches no row of the return**: none of its
+  tax grids is a row of the return's version, so its amounts are left out.
+  Set the tax grids on the tax, or ignore the item for a supply outside the
+  scope of VAT. An untagged 0 % purchase tax (a flight, a foreign toll) and a
+  supply the country's return leaves out by law (a Slovak EU service, which
+  goes on the EC sales list only) are not named;
+- **a change of the VAT period**: the return is monthly while the company's
+  previous VAT return was quarterly, or the other way round.
+
+With [module:l10n_cssk_guardrails](module:l10n_cssk_guardrails) installed, the
+panel of a return that is not yet submitted also lists what the statutory
+checks find in the period, one advisory line per rule.
 
 ## Filing and the filed copy {#submission}
 
@@ -145,6 +172,43 @@ as [module:l10n_cz_epo](module:l10n_cz_epo). Then:
 - A submitted return is locked: it cannot be recomputed, exported again or
   deleted. **Reset to Draft** (administrators only) reopens it; the filed copy
   and the history are kept.
+
+## Locking the filed period {#period-lock}
+
+With **A submitted VAT return locks its period** (*Accounting → Configuration
+→ Settings*, block **Czech / Slovak Localization**; on by default), marking a
+return submitted — by hand or through a filing channel — sets the company's
+**tax return lock date** to the last day of the period, never earlier than it
+already is. Documents with taxes dated in the period can then no longer be
+posted, changed or reset to draft. Only the return's own company is locked,
+and the chatter says what was locked.
+
+- **Lock period on submission**, on each return under *Filing Type*, takes its
+  default from that setting and can be changed until the return is
+  submitted; changes are tracked in the chatter. Unticked, submitting does not
+  lock, and the chatter records that the period was deliberately left open
+  and who submitted the return.
+- Cancelling the return or resetting it to draft does **not** unlock the
+  period.
+- **Allow changes in this period** (accounting administrators), on a
+  submitted return, grants Odoo's own lock date exception, which Community
+  has no other screen for: for *Only me* or *Everyone*, for 5 minutes up to
+  24 hours, with a reason. It is logged on the company and in the return's
+  chatter. The exception lowers the lock date to the day before the period,
+  so it opens every period from this one up to the current lock date, not
+  this one alone. A change to a filed period is then reported on a
+  corrective or supplementary return.
+- **Unlock period** (accounting administrators, with a reason) undoes the
+  lock this return's submission set. It is offered only while that lock is
+  the one in force; once a later return has moved it, the button goes. The
+  lock date goes back to the end of the period of the latest other submitted
+  return that locks its period, or is cleared when there is none.
+
+A **corrective return** for a locked period that is still within the
+[filing deadline](#amendments) shows a blue banner with the deadline and an
+**Allow changes in this period** button, so the documents can be corrected
+before the corrective return is computed. After the deadline it does not:
+file a supplementary return instead.
 
 ## VAT closing entry {#vat-closing}
 
@@ -192,7 +256,7 @@ day when that day is a Saturday, a Sunday or a public holiday of the
 company's country (SK § 27 ods. 4 of the daňový poriadok, CZ § 33 odst. 4
 of the daňový řád). A November return is therefore due on 28 December 2026,
 not on Christmas Day. Until then the return offers the lock date exception
-its correction needs.
+its correction needs (see [Locking the filed period](#period-lock)).
 
 ## Form versions {#versions}
 
@@ -234,12 +298,13 @@ amendment from it; the amendment is an ordinary return.
 
 ## Limitations {#limitations}
 
-- The version is not chosen for you: pick it on each return. The dates are not
-  checked to form a whole month or quarter. *Period Type* is checked only
-  against the periods the version allows (every shipped version allows both).
+- Nothing knows the company's registered VAT period: a *Period Type* that
+  differs from the previous return is only an advisory item on the
+  [readiness panel](#readiness). Against the version it is checked only for
+  the periods the version allows (every shipped version allows both).
 - The ✓ column compares absolute amounts, so a sign error does not show
   there.
-- An amendment copies the original's statement type; nothing changes it for
+- An amendment copies the original's *Filing Type*; nothing changes it for
   you.
 - The engine computes what the tags say. A tax with wrong tags, or a document
   posted without tags, reaches the wrong row or none; review the

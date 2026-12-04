@@ -1,7 +1,7 @@
 ---
 title: Účetní výkazy CZ/SK
 summary: Slovenské a české účetní výkazy sestavené z účetnictví řádek po řádku, se srovnatelným obdobím, ručně zadanými údaji tam, kde je účetnictví nedá, kontrolou, zda se každý účet dostal do některého řádku, a evidencí podání.
-verified: 19.0.1.10.3
+verified: 19.0.1.11.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -122,6 +122,13 @@ Národní modul může přidat další kontroly, které se spouštějí při exp
    XSD verze; verze, u které je uvedeno, že správce daně pro výkaz XSD
    nezveřejňuje, se exportuje bez ověření. Soubor se připojí k výkazu, který
    přejde do stavu **Exportováno**.
+
+   **Co společnosti ještě chybí.** Žlutý panel nahoře na výkazu vyjmenovává
+   tyto podmínky ještě před exportem, každou s odkazem na záznam, který je
+   třeba opravit: chybějící DIČ je označeno **Brání exportu**; chybějící nebo
+   neplatné IČO a chybějící *Typ subjektu* u společnosti jsou označeny
+   **Zkontrolovat** a export nezastaví. České výkazy finanční úřad neuvádějí
+   a neptají se na něj. Viz [stránku jádra](module:l10n_cssk_core#readiness).
 2. Soubor podejte sami.
 3. **Označit jako podané** to zaznamená: podaná kopie se uchová a výkaz se
    uzamkne — nelze jej přepočítat, znovu exportovat ani smazat.

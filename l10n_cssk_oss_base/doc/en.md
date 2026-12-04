@@ -1,7 +1,7 @@
 ---
 title: CZ/SK OSS VAT Return (Union scheme)
 summary: The quarterly One-Stop-Shop VAT return for distance sales and services to consumers in other EU states — computed from Odoo's OSS taxes, converted to euro at the ECB rate, with corrections of earlier quarters.
-verified: 19.0.1.1.2
+verified: 19.0.1.2.0
 ---
 
 ## What it is for {#purpose}
@@ -155,7 +155,8 @@ rate. A rate you have confirmed or typed is kept on the next **Compute**.
 **Export XML** runs, in order:
 
 1. the master data check — the company needs a VAT number in the form the
-   national module expects;
+   national module expects. These are the items marked *Blocks export* on the
+   readiness panel (below);
 2. the content checks: missing or unconfirmed rates, negative rows, a member
    state outside the EU, a supply to the state it is made from, a row whose
    rate type (standard or reduced) cannot be determined, and corrections out
@@ -165,6 +166,12 @@ rate. A rate you have confirmed or typed is kept on the next **Compute**.
 
 Any error stops the export with the reason. A valid file is attached to the
 return, which moves to *Exported*.
+
+**What the company still lacks.** A yellow panel at the top of the return
+lists what the company's master data still lacks for the return, each item
+with a link to the record to fix. Items marked **Blocks export** stop the
+export with the same words; items marked **Check** are advisory. See the
+[core page](module:l10n_cssk_core#readiness).
 
 File the XML as the national guide describes, then click **Mark Submitted**.
 This keeps the filed XML as the filed copy and locks the return. **File it**

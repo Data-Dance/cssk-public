@@ -1,21 +1,25 @@
 ---
 title: SK statutárne číselníky
-summary: Slovenské daňové úrady a typy daňových subjektov, aby spoločnosť mohla určiť daňový úrad, ktorému posiela elektronické podania.
-verified: 19.0.1.1.1
+summary: Slovenské daňové úrady, aby spoločnosť mohla určiť daňový úrad, ktorému posiela elektronické podania.
+verified: 19.0.1.1.2
 ---
 
 ## Na čo slúži {#purpose}
 
 Slovenské elektronické podania finančnej správe — medzi nimi daňové
 priznanie k DPH a súhrnný výkaz — uvádzajú daňový úrad, ktorému sú určené.
-Modul plní číselníky modulu [module:l10n_cssk_core](module:l10n_cssk_core)
-slovenskými údajmi:
+Modul plní číselník daňových úradov modulu
+[module:l10n_cssk_core](module:l10n_cssk_core) slovenskými údajmi:
 
 - **slovenské daňové úrady**: osem krajských úradov — Daňový úrad
   Bratislava, Trnava, Trenčín, Nitra, Žilina, Banská Bystrica, Prešov a
   Košice — a Daňový úrad pre vybrané daňové subjekty, každý s adresou a
-  telefónnym číslom ústredne;
-- **typy daňových subjektov** *Fyzická osoba* a *Právnická osoba*.
+  telefónnym číslom ústredne.
+
+Typy daňových subjektov *Fyzická osoba* a *Právnická osoba*, ktoré kedysi
+prinášal tento modul, sú priamo súčasťou
+[module:l10n_cssk_core](module:l10n_cssk_core), aby ich slovenské aj české
+kontakty mali v každej databáze.
 
 Keďže sú tieto údaje v slovenskom module, do českej databázy sa nenačítajú.
 
@@ -52,8 +56,9 @@ subjekty* a taký je aj jeho kód.
   by sa dal načítať. Ak sa úrady zlúčia alebo premenujú, upravte záznamy.
 - Adresy a telefónne čísla sa automaticky neaktualizujú; ak ich používate,
   overte ich.
-- *Typ subjektu* zatiaľ nečíta žiadne slovenské podanie; eviduje sa pre
-  úplnosť.
+- *Typ subjektu* zatiaľ nezapisuje do súboru žiadne slovenské podanie. Panel
+  pripravenosti účtovnej závierky a daňového priznania k dani z príjmov ho
+  pri prázdnom poli pripomenie ako upozornenie.
 - Záznamy sa načítajú raz a pri aktualizácii modulu sa neprepisujú, takže
   vaše úpravy zostanú — ale ani opravy z novšej verzie sa do existujúcej
   databázy nedostanú.

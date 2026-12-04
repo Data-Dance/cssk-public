@@ -1,7 +1,7 @@
 ---
 title: CZ/SK používateľské návody
 summary: Jedna stránka na začiatok — prvé kroky a potom návod ku každému modulu lokalizácie na tomto serveri, podľa tém.
-verified: 19.0.1.1.0
+verified: 19.0.1.2.0
 ---
 
 ## Načo slúži {#purpose}

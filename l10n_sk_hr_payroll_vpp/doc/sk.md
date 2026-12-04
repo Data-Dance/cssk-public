@@ -1,7 +1,7 @@
 ---
 title: SK VPP — výkaz poistného a príspevkov (dohody)
 summary: Výkaz poistného a príspevkov za zamestnancov s nepravidelným príjmom — v praxi dohody DoVP a DoPČ — zostavený z výplatných pások mesiaca a vyexportovaný do XML overeného voči oficiálnej schéme.
-verified: 19.0.1.2.1
+verified: 19.0.1.3.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -49,8 +49,10 @@ Rovnaké údaje spoločnosti a zamestnancov ako pri MVP:
   MVP, RLFO a ELDP, vypĺňa sa raz; na jeho zmenu treba právo upravovať
   spoločnosti;
 - **rodné číslo** zamestnanca v poli *Identifikačné č*;
-- *Typ dohody* zamestnanca (zo slovenského mzdového modulu) nastavený na DoVP
-  alebo DoPČ — podľa neho sa zamestnanec dostane do VPP.
+- na zmluve *Typ dohody* (zo slovenského mzdového modulu) nastavený na DoVP,
+  DoPČ alebo DoBPŠ a nezaškrtnutý *Pravidelný mesačný príjem* — podľa toho sa
+  zamestnanec dostane do VPP. Dohoda s pravidelným mesačným príjmom sa
+  vykazuje v MVP.
 
 ## Zostavenie výkazu {#usage}
 
@@ -58,8 +60,9 @@ Rovnaké údaje spoločnosti a zamestnancov ako pri MVP:
 
 1. Zvoľte **Rok** a **Mesiac**.
 2. Kliknite na **Generovať**. Modul zoberie výplatné pásky spoločnosti, ktorých
-   obdobie leží v danom mesiaci, ponechá tie, kde má zamestnanec *Typ dohody*
-   DoVP alebo DoPČ, vytvorí riadok za každého zamestnanca, vygeneruje XML
+   obdobie leží v danom mesiaci, ponechá tie, ktoré sa vypočítali na dohode s
+   nepravidelným príjmom (podľa verzie zmluvy, na ktorej sa páska vypočítala,
+   takže neskoršia zmena zmluvy nepresunie minulý mesiac), vytvorí riadok za každého zamestnanca, vygeneruje XML
    a overí ho voči `VPP-v2026.xsd`. Ak taká výplatná páska neexistuje, zastaví
    sa s hlásením.
 3. XML stiahnite, nahrajte na portál a kliknite na **Označiť ako odoslané**.
@@ -68,7 +71,7 @@ Rovnaké údaje spoločnosti a zamestnancov ako pri MVP:
 ## Obsah výkazu {#output}
 
 - **Hlavička.** *Číslo výkazu* `MM99RRRR` a *obdobie výplaty príjmov*
-  `MMRRRR`, oboje zo zvoleného mesiaca; typ výkazu R (riadny) alebo O (opravný).
+  `MMRRRR`, oboje zo zvoleného mesiaca; *Typ výkazu* R (*Riadny*) alebo O (*Opravný*).
 - **Fondy.** Rovnaké kódy pravidiel ako pri MVP (SICK/SICKEMPLOYER,
   PENSION/PENSIONEMPLOYER, DISABILITY/DISABILITYEMPLOYER,
   UNEMPLOYMENT/UNEMPLOYMENTEMPLOYER, ACCIDENT, GUARANTEEEMPLOYER,
@@ -77,7 +80,7 @@ Rovnaké údaje spoločnosti a zamestnancov ako pri MVP:
 - **Úhrn** (`spoluPoistne`): súčet riadkov fondov uvedených vyššie.
   Zdravotné poistenie doň nepatrí, odvádza sa zdravotným poisťovniam.
 - **Príloha.** Za zamestnanca: rodné číslo, obdobie, typ vzťahu (*ZECD1N* pre
-  DoVP, *ZECD2N* pre DoPČ — varianty s nepravidelným príjmom), vymeriavací
+  DoVP, *ZECD2N* pre DoPČ, *ZECD3N* pre DoBPŠ — varianty s nepravidelným príjmom), vymeriavací
   základ (*GROSS*), dni, hodiny a sumy za jednotlivé fondy.
 
 ## Opravný výkaz {#correction}
@@ -87,8 +90,8 @@ v základnom module, ak existuje práve jeden uchovaný kandidát. Pri viacerýc
 kandidátoch vyberte pôvodný výkaz výslovne; program medzi nimi neháda.
 
 Vygenerujte riadny natívny VPP; stav podaný zaznamenajte až po skutočnom podaní.
-Pre opravu vytvorte nový VPP rovnakej firmy a mesiaca zúčtovania, vyberte opravný
-typ a prepojte uchovaný podaný výkaz. Vygenerujte a overte XML štandardným postupom.
+Pre opravu vytvorte nový VPP rovnakej firmy a mesiaca zúčtovania, v poli *Typ
+výkazu* vyberte *Opravný* a prepojte uchovaný podaný výkaz. Vygenerujte a overte XML štandardným postupom.
 Výstup používa typ O, pôvodné číslo MM99RRRR a všetky aktuálne zdroje daného
 obdobia. Nahrádza celý pôvodný výkaz. Pôvodná podaná príloha zostáva v natívnej
 histórii bez zmeny.
@@ -100,6 +103,16 @@ Označenie syntetického testu ako podaného nevykonáva žiadny prenos na úrad
 
 Táto funkcia neopravuje samotnú mzdu ani jej účtovný doklad. Oprava mzdy
 a celkové odsúhlasenie sú samostatné workflow.
+
+**Výplatné pásky bez uchovaných poistných základov.** Na oboch mzdových
+jadrách VPP kontroluje poistné základy, ktoré si každá výplatná páska uložila
+pri výpočte. Každý základ je naďalej hrubá mzda, takže sa nemení žiadna suma.
+Za mesiac s výplatnou páskou vypočítanou skôr, než jej jadro začalo základy
+ukladať, alebo neskôr zmenenou, sa riadny VPP vygeneruje ako doteraz s
+upozornením, ktoré pásku menuje; opravný VPP sa zastaví, kým sa archívne mzdy
+neporovnajú s pôvodným podaním, v časti *Staršie mzdy bez uchovaných
+poistných základov* sa nezadá dôvod a nezvolí *Potvrdiť pôvodný výpočet z
+hrubej odmeny*. Pozri [Uchované poistné základy](module:l10n_sk_hr_payroll_base#recorded-funds).
 
 Zdroj: [poučenie SP k hlavičke](https://www.socpoist.sk/api/idsp/download/a4ab64fb-25b4-4321-9059-342b5945cd20).
 

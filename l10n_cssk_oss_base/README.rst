@@ -117,13 +117,15 @@ Export and filing
 
 **Export XML** runs, in order:
 
-1. the master data check — the company needs a VAT number in the form the national module expects;
+1. the master data check — the company needs a VAT number in the form the national module expects. These are the items marked *Blocks export* on the readiness panel (below);
 
 2. the content checks: missing or unconfirmed rates, negative rows, a member state outside the EU, a supply to the state it is made from, a row whose rate type (standard or reduced) cannot be determined, and corrections out of period or out of time;
 
 3. rendering the national form and validating it against the official XSD stored on the form version.
 
 Any error stops the export with the reason. A valid file is attached to the return, which moves to *Exported*.
+
+**What the company still lacks.** A yellow panel at the top of the return lists what the company's master data still lacks for the return, each item with a link to the record to fix. Items marked **Blocks export** stop the export with the same words; items marked **Check** are advisory. See the core page.
 
 File the XML as the national guide describes, then click **Mark Submitted**. This keeps the filed XML as the filed copy and locks the return. **File it** opens a submission record that tracks delivery and holds the receipts (see ``l10n_cssk_submission_base``). **Reset to Draft**, for accounting administrators only, reopens a submitted return and keeps the copy that was filed.
 
@@ -165,7 +167,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_oss_base``
-- **Version:** 19.0.1.1.2
+- **Version:** 19.0.1.2.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``account``, ``mail``, ``l10n_eu_oss``, ``l10n_cssk_core``, ``l10n_cssk_submission_base``

@@ -1,7 +1,7 @@
 ---
 title: SK ELDP — evidenčný list dôchodkového poistenia
 summary: Evidenčný list dôchodkového poistenia za kalendárny rok — vymeriavací základ a obdobie poistenia každého zamestnanca zostavené z výplatných pások roka a vyexportované ako hromadné XML pre Sociálnu poisťovňu.
-verified: 19.0.1.1.4
+verified: 19.0.1.1.5
 ---
 
 ## Na čo slúži {#purpose}
@@ -90,6 +90,13 @@ priezvisko**, všetko pred ním meno; ak je nainštalovaný
 Generovanie sa zastaví, ak údaje spoločnosti nie sú úplné, ak zamestnanec
 nemá platné rodné číslo alebo dátum narodenia, alebo ak za rok neexistuje
 žiadna výplatná páska.
+
+Na oboch mzdových jadrách ELDP kontroluje poistné základy, ktoré si každá
+výplatná páska uložila pri výpočte. Žiadna suma sa nemení. Jeho obdobia
+končia rokom 2025 a výplatné pásky vypočítané vtedy uložené základy nemajú,
+takže ELDP sa vygeneruje ako doteraz a ukáže upozornenie, ktoré ich menuje.
+Opravný variant nemá a pre chýbajúce záznamy sa nikdy nezastaví. Pozri
+[Uchované poistné základy](module:l10n_sk_hr_payroll_base#recorded-funds).
 
 ## Obsah záznamu {#output}
 

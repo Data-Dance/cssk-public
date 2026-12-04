@@ -1,7 +1,7 @@
 ---
 title: CZ/SK Corporate Income Tax Return
 summary: The screen on which the corporate income tax return (DPPO) is prepared — the accounting result from the books, the accountant's adjustments, the tax computation, a schema-checked XML file and the year-end tax entry.
-verified: 19.0.1.7.0
+verified: 19.0.1.8.0
 ---
 
 ## What it is for {#purpose}
@@ -71,7 +71,16 @@ version to choose.
    (XSD) stored on the form version, and attaches it to the return; the state
    becomes *Exported*. If the schema rejects the file, or the company has
    neither a *Tax ID* nor a Slovak *DIČ*, nothing is attached and the message
-   says why. A version without a schema refuses to export at all.
+   says why. A Czech return also needs the competent finanční úřad on the
+   company, and is refused with a message naming it rather than failing
+   the schema. A version without a schema refuses to export at all.
+
+   **What the company still lacks.** A yellow panel at the top of the return
+   lists these preconditions before you export, each with a link to the
+   record to fix: the tax identification and the Czech finanční úřad are
+   marked **Blocks export**; a missing or invalid IČO and a missing *Entity
+   Type* on the company are marked **Check** and do not stop the export. See
+   the [core page](module:l10n_cssk_core#readiness).
 6. **File the return** on the tax authority's portal, then click **Mark
    Submitted**. The exported file is frozen as the filed copy, the date is
    recorded, and the state becomes *Submitted*. **File it** opens a delivery

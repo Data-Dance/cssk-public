@@ -60,7 +60,7 @@ The Úč POD header is read from the company. Check, on the company and its cont
    * - SK NACE
      - *NACE (main activity)* on the company's contact
    * - Name, address, phone, e-mail
-     - the company's contact; the house number (*číslo*) is the number at the end of *Street*, and *Street 2* counts only when it holds nothing but a number
+     - the company's contact; the phone is written without spaces (the form takes at most 13 characters); the house number (*číslo*) is the number at the end of *Street*, and *Street 2* counts only when it holds nothing but a number
    * - Commercial register entry
      - *Trade Registry*
 
@@ -87,16 +87,18 @@ Click **Compute**, then review, drill down and correct as described in the frame
 
 - **A.VIII. Výsledok hospodárenia za účtovné obdobie** (r. 100) is the movement of classes 5 and 6 in the period, so the súvaha balances before the year's result is closed and equals r. 61 of the výkaz ziskov a strát.
 
-- **Account 431** (result awaiting approval) is deliberately on no row: in an open ledger it stands against the unclosed opening balance of classes 5 and
-
-- A balance on it that is a genuine result of earlier years never approved and distributed to 428/429 shows up under *Unmapped accounts*; deciding where it belongs is the accountant's call, and the module does not reclassify it.
+- **Last years' result awaiting approval** goes to **A.VII** — r. 98 if it is a profit, r. 99 if it is a loss — until it is distributed to 428 / 429. Depending on how the year was closed it sits on account 431 or still in the opening balances of classes 5 and 6; the statement reads both, so the súvaha balances either way, and the amount is zero once the result is distributed. A row you have overridden keeps your figure. When moving to Odoo, import last year's result on 431 or 428 / 429, not as opening balances of classes 5 and 6: those are read as this year's result.
 
 - Accounts the form names on both sides — 316, 336, 373, 398 and 481 — go to the asset or the liability row by the sign of their balance.
+
+- **Account 374** (lease receivables) is split by maturity, as 378 is: 374000 goes to **B.III.9** (r. 65, short-term) and an analytic **374100** to **B.II.7** (r. 51, long-term). Create 374100 for lease receivables due after more than a year. Until version 19.0.1.9.0 all of 374000 went to r. 51; the upgrade changes the two rows only where they still carry the shipped formula, and a statement already computed changes when it is recomputed.
 
 - Off-balance-sheet accounts of class 7 belong on neither statement; if they carry balances they can appear under *Unmapped accounts* and can be ignored there.
 
 Exporting the Úč POD
 ======================
+
+Before you export, a yellow panel at the top of the statement lists what the company still lacks to file it, each item linked to the record to fix — its DIČ or VAT number (*Blocks export*), and as advisory items its IČO and its entity type. The panel is described on the core page.
 
 **Export XML** on the statement produces the UZPODv14 document:
 
@@ -104,7 +106,7 @@ Exporting the Úč POD
 
 - the file is validated against the official ``uzpod-2014.xsd``;
 
-- the form's **kontrolné pravidlá** run first: assets (r. 001) equal liabilities and equity (r. 079), netto = brutto − korekcia on every asset row, and every subtotal equals the sum of its rows. A failed rule blocks the export and is named in the message. A statement whose assets and liabilities are both zero is refused as well, as a sign that no account reached any row. Accounts that carry more than 100 € and reach no row are reported as a warning (*Účty nezachytené v žiadnom riadku výkazu*): it does not block the export but appears on the record as a yellow banner at the top of the form and in its chatter, not only in the server log. Account 431 appears there whenever it carries a balance.
+- the form's **kontrolné pravidlá** run first: assets (r. 001) equal liabilities and equity (r. 079), netto = brutto − korekcia on every asset row, and every subtotal equals the sum of its rows. A failed rule blocks the export and is named in the message. A statement whose assets and liabilities are both zero is refused as well, as a sign that no account reached any row. Accounts that carry more than 100 € and reach no row are reported as a warning (*Účty nezachytené v žiadnom riadku výkazu*): it does not block the export but appears on the record as a yellow banner at the top of the form and in its chatter, not only in the server log. A result of earlier years not yet distributed is reported as a warning too (*Neschválený výsledok minulých rokov*), with the row it went to.
 
 The date of compilation in the header is the day of the export. The signature record is not part of the file.
 
@@ -162,7 +164,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_fs``
-- **Version:** 19.0.1.7.6
+- **Version:** 19.0.1.10.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_fs_base``, ``l10n_sk``, ``partner_nace``

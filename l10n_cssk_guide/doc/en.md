@@ -1,7 +1,7 @@
 ---
 title: CZ/SK User Guides
 summary: One page to start from — the first steps, then the guide of every localization module on this server, by topic.
-verified: 19.0.1.1.0
+verified: 19.0.1.2.0
 ---
 
 ## What it is for {#purpose}

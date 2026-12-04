@@ -31,23 +31,25 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <main class="cssk-doc">
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_sk_statutory/static/description/index_sk.html">Slovenčina</a></nav>
 <h1>SK Statutory Reference Data</h1>
-<p class="cssk-summary">The Slovak tax offices and taxpayer types, so that a company can name the tax office its electronic filings go to.</p>
+<p class="cssk-summary">The Slovak tax offices, so that a company can name the tax office its electronic filings go to.</p>
 <table class="cssk-facts"><tr><th>Version</th><td>19.0.1.1.2</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>l10n_sk</code>, <a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a></td></tr><tr><th>Extended by</th><td><a href="/l10n_sk_datadance/static/description/index.html"><code>l10n_sk_datadance</code></a>, <a href="/l10n_sk_ec_sales/static/description/index.html"><code>l10n_sk_ec_sales</code></a>, <a href="/l10n_sk_vat_return/static/description/index.html"><code>l10n_sk_vat_return</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>Slovak electronic filings to the Financial Administration — the VAT return
 (<em>daňové priznanie k DPH</em>) and the EC sales list (<em>súhrnný výkaz</em>) among them
 — name the tax office (<em>daňový úrad</em>) they are addressed to. This module fills
-the registers of <a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a> with Slovak
-data:</p>
+the tax-office register of <a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a> with
+Slovak data:</p>
 <ul>
 <li><strong>the Slovak tax offices</strong>: the eight regional offices <em>Daňový úrad
   Bratislava, Trnava, Trenčín, Nitra, Žilina, Banská Bystrica, Prešov</em> and
   <em>Košice</em>, and the <em>Daňový úrad pre vybrané daňové subjekty</em> (the office for
-  selected taxpayers), each with its address and switchboard number;</li>
-<li><strong>the taxpayer types</strong> <em>Natural person</em> and <em>Legal entity</em> (<em>Fyzická
-  osoba</em> and <em>Právnická osoba</em> in Slovak and Czech).</li>
+  selected taxpayers), each with its address and switchboard number.</li>
 </ul>
+<p>The taxpayer types <em>Natural person</em> and <em>Legal entity</em> (<em>Fyzická osoba</em> and
+<em>Právnická osoba</em> in Slovak and Czech), which used to come from this module,
+are part of <a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a> itself, so that
+Slovak and Czech contacts have them on any database.</p>
 <p>Keeping this data in a Slovak module means none of it loads on a Czech
 database.</p>
 <h2 id="setup">Setting it up</h2>
@@ -91,13 +93,14 @@ lists it as <em>Úrad pre vybrané hospodárske subjekty</em>, and that is its c
   to load it from. If offices are merged or renamed, edit the records.</li>
 <li>Addresses and telephone numbers are not maintained automatically; check
   them if you use them.</li>
-<li>No Slovak filing reads the <em>Entity Type</em> at present; it is recorded for
-  completeness.</li>
+<li>No Slovak filing writes the <em>Entity Type</em> into its file at present. The
+  readiness panel of the financial statements and of the income-tax return
+  asks for it as an advisory item when it is empty.</li>
 <li>The records are loaded once and are not overwritten on upgrade, so your
   edits are kept, but corrections made in a later version do not reach an
   existing database either.</li>
 </ul>
-<footer><p>Text checked against module version: 19.0.1.1.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text checked against module version: 19.0.1.1.2 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

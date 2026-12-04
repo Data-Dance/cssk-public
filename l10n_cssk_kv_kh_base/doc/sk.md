@@ -1,7 +1,7 @@
 ---
 title: Kontrolný výkaz DPH / kontrolní hlášení CZ/SK
 summary: Obrazovky a výpočet spoločné pre slovenský kontrolný výkaz DPH a české kontrolní hlášení — oddiely z zaúčtovaných dokladov, kontroly pred exportom, XML overené voči XSD a záznam o podaní.
-verified: 19.0.2.6.0
+verified: 19.0.2.7.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -107,7 +107,8 @@ prepočítať správca; prepočet samotného výkazu nestačí.
    priznania), alebo podľa predchádzajúceho kontrolného výkazu, ak sa
    priznania v Odoo nevedú. *Dátumy* pod ním ukazujú prvý a posledný deň, ktoré z toho
    vyplývajú. **Verzia** platná pre obdobie sa vyberie sama a s ňou riadny
-   **typ výkazu**. Obdobie, ktoré verzia nepripúšťa (jej *Povoliť mesačné* /
+   **druh podania** (modul krajiny ho ukazuje ako *Druh kontrolného výkazu* /
+   *Druh kontrolního hlášení*). Obdobie, ktoré verzia nepripúšťa (jej *Povoliť mesačné* /
    *Povoliť štvrťročné*), sa odmietne. Po exporte sa obdobie už zmeniť nedá;
    výkaz najprv vráťte do návrhu.
 2. Kliknite na **Vypočítať**. Oddiely sa naplnia zo zaúčtovaných dokladov
@@ -125,8 +126,10 @@ prepočítať správca; prepočet samotného výkazu nestačí.
    prepočet prežije a znova sa použije na riadok s rovnakou identitou, a tá,
    ktorej riadok zmizol, sa oznámi v chatteri.
 4. Kliknite na **Exportovať XML**. Pred vytvorením súboru export overí:
-   - IČ DPH spoločnosti a kmeňové údaje, ktoré úradné tlačivo vyžaduje (modul
-     krajiny vymenuje chybné doklady);
+   - či je obdobie celý mesiac alebo štvrťrok a či preň verzia platí;
+   - IČ DPH spoločnosti a kmeňové údaje, ktoré úradné tlačivo vyžaduje —
+     položky označené *Bráni exportu* na [paneli pripravenosti](#readiness)
+     (modul krajiny vymenuje chybné doklady);
    - vecné pravidlá: podrobný riadok, ktorého daň nezodpovedá základu ×
      sadzbe, export zastaví, ak sa líši dvojnásobne a viac, a zdaniteľný
      riadok so základom bez dane ho zastaví vždy. Menšie rozdiely
@@ -151,13 +154,35 @@ prepočítať správca; prepočet samotného výkazu nestačí.
 Výkaz označený ako podaný sa nedá vymazať. Tlačidlo *Porovnania* sa objaví,
 keď bol výkaz porovnaný s účtovníctvom alebo s iným podaním.
 
+## Čo spoločnosti ešte chýba {#readiness}
+
+Žltý panel navrchu výkazu vymenúva, čo spoločnosti ešte chýba na jeho
+podanie, každú položku s odkazom na záznam, ktorý treba opraviť. Položky
+označené **Bráni exportu** sú kontroly, ktoré vynucuje export; položky
+označené **Skontrolovať** sú len upozornenia a export nezastavia. Panel a jeho
+súhrn v Nastaveniach opisuje [stránka jadra](module:l10n_cssk_core#readiness).
+Na kontrolnom výkaze navyše uvádza:
+
+- **daň na nákup so samozdanením, ktorá nie je označená *Prenos daňovej
+  povinnosti***, a v období sa použila na dokladoch od
+  tuzemských dodávateľov. Tieto doklady sa potom nevykážu ako tuzemské
+  prenesenie daňovej povinnosti (B.1 / B1). Ak ním je, zaškrtnite na dani
+  *Prenos daňovej povinnosti*; ak ide o nadobudnutie z iného štátu EÚ, chybná je krajina
+  dodávateľa;
+- **zmenu zdaňovacieho obdobia**: výkaz je mesačný, hoci predchádzajúce
+  priznanie k DPH spoločnosti bolo štvrťročné, alebo naopak.
+
+Ak je nainštalovaný [module:l10n_cssk_guardrails](module:l10n_cssk_guardrails),
+panel výkazu, ktorý ešte nie je podaný, uvádza aj to, čo v období našli
+zákonné kontroly, jeden riadok upozornenia na pravidlo.
+
 ## Opravy {#amendments}
 
 - **Vrátiť do návrhu** znovu otvorí exportovaný alebo podaný výkaz. Smie to
   len administrátor účtovníctva. Už podané kópie zostávajú v histórii podaní.
 - **Dodatočný / opravný** (slovenský výkaz) alebo **Opravné / následné**
   (české hlásenie) na podanom výkaze vytvorí nový návrh prepojený s ním
-  (*Opravuje*). Zvoľte typ opravného podania, opravte účtovníctvo a potom
+  (*Opravuje*). Zvoľte *Druh podania* opravy, opravte účtovníctvo a potom
   počítajte a exportujte ako zvyčajne. Ako sa oprava vypočíta, závisí od
   krajiny: slovenský *dodatočný* kontrolný výkaz obsahuje len zmenené
   riadky, české *následné* kontrolní hlášení opakuje celé obdobie. Pozri

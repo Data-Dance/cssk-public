@@ -29,7 +29,7 @@ All references are to the VAT Act, zákon č. 235/2004 Sb., o dani z přidané h
 
 - **Electronically, in the prescribed structure.** The kontrolní hlášení must be filed electronically; a filing not made in the prescribed manner, format or structure is ineffective — `§ 101a <https://e-sbirka.gov.cz/sb/2004/235>`__.
 
-- **Deadlines.** A legal person files for each calendar month, within 25 days after its end. A natural person files within the deadline for its VAT return, so monthly or quarterly according to its tax period. The deadlines cannot be extended — `§ 101e <https://e-sbirka.gov.cz/sb/2004/235>`__. A new statement of a company whose person type is a legal person therefore opens monthly, whatever its previous statements were, and a quarterly statement of a legal person is refused at export. "Legal person" is what the XML states (*typ_ds* from the person type in ``l10n_cz_statutory``); a company with no person type set is filed, and so checked, as one.
+- **Deadlines.** A legal person files for each calendar month, within 25 days after its end. A natural person files within the deadline for its VAT return, so monthly or quarterly according to its tax period. The deadlines cannot be extended — `§ 101e <https://e-sbirka.gov.cz/sb/2004/235>`__. A new statement of a company whose person type is a legal person therefore opens monthly, whatever its previous statements were, and a quarterly statement of a legal person is refused at export; the readiness panel of the statement says so beforehand, as an item that blocks export. For a legal person the panel does not compare the statement's period with the VAT return's. "Legal person" is what the XML states (*typ_ds* from the person type in ``l10n_cz_statutory``); a company with no person type set is filed, and so checked, as one.
 
 - **Corrections.** Before the deadline, a filed statement can be replaced by an **opravné** kontrolní hlášení, and the previous one is disregarded. An error found after the deadline must be corrected by a **následné** kontrolní hlášení within 5 working days of finding it — `§ 101f <https://e-sbirka.gov.cz/sb/2004/235>`__. The tax office's request to change, complete or confirm the data is also answered by a následné hlášení: within 17 days of its delivery to a data box, otherwise within 5 working days — `§ 101g <https://e-sbirka.gov.cz/sb/2004/235>`__.
 
@@ -109,7 +109,7 @@ The control totals (*VetaC*) are computed from the sections as the form defines 
 Filing types and corrections
 ==============================
 
-The statement types are **Řádné** (B), **Opravné** (O, *řádné/opravné* on the form), **Následné** (N) and **Následné/opravné** (E). Prepare and export the statement as in the shared guide. Czech specifics:
+The statement types are **Řádné** (B), **Opravné** (O, *řádné/opravné* on the form), **Následné** (N) and **Následné/opravné** (E); on a Czech statement the field is labelled *Druh kontrolního hlášení*, as on the form. Prepare and export the statement as in the shared guide. Czech specifics:
 
 - A **následné** hlášení is not a difference against the filing it corrects: it repeats all the data of the period with the corrections applied, and the module computes it in full. Create it from the filed statement with the *Opravné / následné* button, change the type to *Následné* and compute.
 
@@ -126,6 +126,8 @@ Before rendering, the export stops and names the documents at fault when:
 - a row in A.1 or B.1 has no kód předmětu plnění;
 
 - a následné hlášení has neither the discovery date nor the č.j. výzvy, or a quick answer has no č.j. výzvy.
+
+The readiness panel also shows the filer checks of ``l10n_cz_statutory``: the finanční úřad (blocks export) and who files (advisory).
 
 To send the file to EPO from Odoo, see ``l10n_cz_epo``.
 

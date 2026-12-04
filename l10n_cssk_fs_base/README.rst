@@ -117,11 +117,7 @@ Exporting and recording the filing
 
 1. **Export XML** renders the statement in the version's XML format. It is refused while the statement is a draft, and when the company has neither a DIČ (the Slovak *DIČ* field) nor a *Tax ID*: the filer's identification is the DIČ, so a unit that is not a VAT payer exports with its DIČ alone. The file is validated against the version's XSD; a version that declares that the authority publishes no XSD for the form exports without validation. The file is attached to the statement, which moves to **Exported**.
 
-2. Submit the file on the authority's portal yourself.
-
-3. **Mark Submitted** records it: the filed copy is kept, and the statement is locked — it cannot be recomputed, re-exported or deleted.
-
-4. **File it** opens a delivery record for the filing. With only the manual channel installed, it records who filed it on the portal and holds the receipts the portal returned.
+**What the company still lacks.** A yellow panel at the top of the statement lists these preconditions before you export, each with a link to the record to fix: the missing DIČ / *Tax ID* is marked **Blocks export**; a missing or invalid IČO and a missing *Entity Type* on the company are marked **Check** and do not stop the export. The Czech statements carry no finanční úřad and do not ask for one. See the core page. 2. Submit the file on the authority's portal yourself. 3. **Mark Submitted** records it: the filed copy is kept, and the statement is locked — it cannot be recomputed, re-exported or deleted. 4. **File it** opens a delivery record for the filing. With only the manual channel installed, it records who filed it on the portal and holds the receipts the portal returned.
 
 **Corrective statement**, on a submitted statement, copies it into a new draft flagged *Corrective* (opravná závierka / závěrka) and linked to the original. Correct the accounting, compute the copy and file it like any other; there are no difference rows, the corrective statement restates the whole period.
 
@@ -155,7 +151,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_fs_base``
-- **Version:** 19.0.1.10.3
+- **Version:** 19.0.1.11.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``account``, ``mail``, ``l10n_cssk_core``, ``l10n_cssk_submission_base``

@@ -1,7 +1,7 @@
 ---
 title: ePošťák — Peppol e-invoicing
 summary: Sends and receives Peppol e-invoices and business responses through the Slovak access point ePošťák, with your own ePošťák contract or through the Data Dance hosted service.
-verified: 19.0.1.1.1
+verified: 19.0.1.2.0
 ---
 
 ## What it is for {#purpose}
@@ -87,7 +87,7 @@ broker**:
 
 | Field | What it is |
 |---|---|
-| Broker URL | Setting it switches the database to broker mode; clearing it returns to a direct ePošťák contract |
+| Broker URL | Setting it switches the database to broker mode; once saved, it can no longer be changed on this page |
 | Broker key ID | identifies the key; not secret on its own — per company |
 | Broker key | signs every request; shown once when it is issued — per company |
 
@@ -95,6 +95,19 @@ You receive these with the hosted service. The Client ID, Client Secret and
 Firm ID are then neither used nor needed — the broker decides which companies
 the database may act for. **Test Connection** asks the broker exactly that
 and reports an error if it lists no company for this database.
+
+Once the Broker URL is saved, the connection is managed by Data Dance and the
+section is read-only: the Broker URL and Broker key ID cannot be edited, the
+Broker key is not shown, and the settings that only configure a direct
+contract — the credentials, the Firm ID, *Configured key*, the OAuth scope —
+are hidden, as is the transfer tuning (poll page sizes, timeouts, failure
+thresholds, delivery-status tracking). The environment is shown but cannot
+be changed: it is the broker account's. In the sandbox the warning says that
+invoices go to the Data Dance test partner and come back as a vendor bill
+from the same customer, and that live operation starts once the company
+chooses Data Dance as its provider on the Finančná správa portal and the
+registration completes. To return to a direct ePošťák contract, ask Data
+Dance.
 
 Everything else — documents, statuses, collection, the reachability check —
 works the same. Failures arrive already classified: the database's key was
@@ -222,8 +235,9 @@ Block *Transfer Tuning*; the defaults suit most databases.
 - A send that fails permanently is not retried automatically. A temporary
   failure is retried after ePošťák's Retry-After or a growing pause, at most
   five times (see [sending](module:edi_base#sending)).
-- *Configured key* reads "No secret configured yet" in broker mode, which is
-  expected there.
+- A Peppol document with its attachments may be up to **22 MB**, ePošťák's
+  limit (instead of the general 10 MB); a larger one is refused before it is
+  sent (see [attachments](module:edi_base_peppol#sending)).
 - Whether ePošťák is a certified provider of the delivery service under
   § 76a of the VAT Act is a question for ePošťák; this module does not check
   it.

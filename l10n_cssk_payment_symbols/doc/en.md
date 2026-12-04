@@ -1,7 +1,7 @@
 ---
 title: CZ/SK Payment Symbols (VS/KS/SS)
 summary: Variable, constant and specific symbols on invoices, payments and bank statements, and matching incoming payments by them.
-verified: 19.0.1.5.1
+verified: 19.0.1.6.0
 ---
 
 ## What it is for {#purpose}
@@ -67,9 +67,21 @@ Info* tab.
   The constant symbol comes from the company default.
 - **Customer credit note.** Its own number, or the original invoice's symbol,
   as set above.
-- **Vendor bill.** The variable symbol is taken from the digits of the
-  *Bill Reference* — normally the supplier's invoice number, which is also the
-  VS they expect. If the supplier asks for a different VS, overwrite it.
+- **Vendor bill.** The variable symbol is the one the supplier asked for,
+  typed into *Payment Reference*. When that field holds a symbol — digits
+  only, at most 10, spaces ignored — it becomes the variable symbol. When it
+  holds anything else (a note, an RF creditor reference, a longer number), the
+  bill gets no variable symbol. Only when *Payment Reference* is empty, or
+  holds the bill's own number, is the *Bill Reference* used — and again only
+  if it is itself a symbol. Digits are never picked out of other text: a
+  bill without a symbol leaves the payment to its memo, rather than sending a
+  number the supplier will not match.
+
+  On the upgrade to 19.0.1.6.0, the symbols stored on vendor documents, and
+  on outgoing payments still in draft or in process and not in a sent batch,
+  were recalculated by this rule where they still held what the earlier rule
+  (the digits of the *Bill Reference*) had produced. A symbol typed by hand,
+  and the symbol of a payment already sent or paid, were left alone.
 
 Every field stays editable. Anything other than digits, or a value longer than
 10 / 4 / 10 digits, is refused when you save.

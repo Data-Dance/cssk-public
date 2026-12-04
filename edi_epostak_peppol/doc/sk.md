@@ -1,7 +1,7 @@
 ---
 title: ePošťák — elektronická fakturácia Peppol
 summary: Odosiela a prijíma elektronické faktúry a obchodné odpovede Peppol cez slovenský prístupový bod ePošťák — s vlastnou zmluvou s ePošťákom alebo cez hostovanú službu Data Dance.
-verified: 19.0.1.1.1
+verified: 19.0.1.2.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -95,7 +95,7 @@ ePošťáku**. V *Nastavenia → EDI → ePošťák*, blok **Data Dance broker**
 
 | Pole | Čo to je |
 |---|---|
-| Broker URL | Vyplnením sa databáza prepne do režimu sprostredkovateľa; vymazaním sa vráti k priamej zmluve s ePošťákom |
+| Broker URL | Vyplnením sa databáza prepne do režimu sprostredkovateľa; po uložení ho už na tejto stránke nemožno zmeniť |
 | Broker key ID | identifikuje kľúč; sám osebe nie je tajný — pre každú spoločnosť |
 | Broker key | podpisuje každú požiadavku; zobrazí sa raz pri vydaní — pre každú spoločnosť |
 
@@ -103,6 +103,19 @@ Tieto údaje dostanete spolu s hostovanou službou. Client ID, Client Secret a
 ID firmy sa potom nepoužívajú ani nepotrebujú — za ktoré spoločnosti smie
 databáza konať, rozhoduje sprostredkovateľ. **Test Connection** sa ho na to
 spýta a ohlási chybu, ak pre túto databázu neuvádza žiadnu spoločnosť.
+
+Po uložení Broker URL spravuje pripojenie Data Dance a sekcia je len na
+čítanie: Broker URL ani Broker key ID sa nedajú upraviť, Broker key sa
+nezobrazuje a nastavenia, ktoré slúžia len priamej zmluve — prihlasovacie
+údaje, ID firmy, *Configured key*, rozsah OAuth —, sú skryté, rovnako ako
+ladenie prenosu (veľkosti strán pri vyzdvihovaní, časové limity, prahy
+zlyhaní, sledovanie stavu doručenia). Prostredie je zobrazené, ale nedá sa
+zmeniť: patrí účtu u sprostredkovateľa. V sandboxe upozornenie uvádza, že
+faktúry idú testovaciemu partnerovi Data Dance a vrátia sa ako dodávateľská
+faktúra od toho istého odberateľa a že ostrá prevádzka začne, keď si
+spoločnosť na portáli Finančnej správy zvolí Data Dance za poskytovateľa
+a registrácia sa dokončí. Návrat k priamej zmluve s ePošťákom zariadi Data
+Dance.
 
 Všetko ostatné — doklady, stavy, vyzdvihovanie, kontrola dosiahnuteľnosti —
 funguje rovnako. Chyby prichádzajú už roztriedené: kľúč databázy bol
@@ -226,7 +239,8 @@ Blok *Transfer Tuning*; predvolené hodnoty vyhovujú väčšine databáz.
 - Trvalo neúspešné odoslanie sa automaticky neopakuje. Dočasné zlyhanie sa
   zopakuje po Retry-After od ePošťáku alebo po rastúcej pauze, najviac päťkrát
   (pozri [odosielanie](module:edi_base#sending)).
-- *Configured key* v režime sprostredkovateľa ukazuje „No secret configured
-  yet“, čo je tam v poriadku.
+- Doklad Peppol aj s prílohami môže mať najviac **22 MB**, čo je limit
+  ePošťáku (namiesto všeobecných 10 MB); väčší sa odmietne ešte pred
+  odoslaním (pozri [prílohy](module:edi_base_peppol#sending)).
 - Či je ePošťák certifikovaným poskytovateľom doručovacej služby podľa § 76a
   zákona o DPH, musí potvrdiť ePošťák; tento modul to neoveruje.

@@ -1,7 +1,7 @@
 ---
 title: Přiznání k dani z příjmů PO (CZ/SK)
 summary: Obrazovka, na které se připravuje přiznání k dani z příjmů právnických osob — výsledek hospodaření z účetnictví, úpravy účetní, výpočet daně, XML ověřené proti schématu a zaúčtování splatné daně.
-verified: 19.0.1.7.0
+verified: 19.0.1.8.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -67,8 +67,17 @@ vybrat verzi tiskopisu.
 5. **Exportovat XML.** Vytvoří soubor, ověří ho proti oficiálnímu schématu
    (XSD) uloženému u verze tiskopisu a připojí ho k přiznání; stav se změní
    na *Exportováno*. Pokud schéma soubor odmítne nebo společnost nemá
-   vyplněné DIČ, nic se nepřipojí a hlášení řekne proč. Verze bez schématu
-   export odmítne vždy.
+   vyplněné DIČ, nic se nepřipojí a hlášení řekne proč. České přiznání
+   potřebuje i místně příslušný finanční úřad u společnosti a bez něj se
+   odmítne se zprávou, která ho jmenuje, místo chyby schématu. Verze bez
+   schématu export odmítne vždy.
+
+   **Co společnosti ještě chybí.** Žlutý panel nahoře na přiznání vyjmenovává
+   tyto podmínky ještě před exportem, každou s odkazem na záznam, který je
+   třeba opravit: daňová identifikace a finanční úřad jsou označeny **Brání
+   exportu**; chybějící nebo neplatné IČO a chybějící *Typ subjektu* u
+   společnosti jsou označeny **Zkontrolovat** a export nezastaví. Viz
+   [stránku jádra](module:l10n_cssk_core#readiness).
 6. **Podejte přiznání** přes daňový portál a potom klikněte na **Označit
    jako podané**. Exportovaný soubor se uloží jako podaný exemplář, zaznamená
    se datum a stav se změní na *Podáno*. Tlačítko **Podat** otevře záznam o

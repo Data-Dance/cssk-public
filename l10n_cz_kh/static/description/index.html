@@ -70,7 +70,11 @@ hodnoty. Statutory terms are given in Czech, as on the form.</p>
   cannot be extended — <a href="https://e-sbirka.gov.cz/sb/2004/235">§ 101e</a>. A new statement of a
   company whose person type is a legal person therefore opens monthly,
   whatever its previous statements were, and a quarterly statement of a
-  legal person is refused at export. "Legal person" is what the XML states
+  legal person is refused at export; the
+  <a href="/l10n_cssk_kv_kh_base/static/description/index.html#readiness">readiness panel</a> of the statement
+  says so beforehand, as an item that blocks export. For a legal person the
+  panel does not compare the statement's period with the VAT return's.
+  "Legal person" is what the XML states
   (<em>typ_ds</em> from the person type in
   <a href="/l10n_cz_statutory/static/description/index.html"><code>l10n_cz_statutory</code></a>); a company with no
   person type set is filed, and so checked, as one.</li>
@@ -232,7 +236,8 @@ in A.1 / B.1, of the same kód předmětu plnění). A correction whose row
 disappears is listed in the chatter.</p>
 <h2 id="usage">Filing types and corrections</h2>
 <p>The statement types are <strong>Řádné</strong> (B), <strong>Opravné</strong> (O, <em>řádné/opravné</em> on the
-form), <strong>Následné</strong> (N) and <strong>Následné/opravné</strong> (E). Prepare and export the
+form), <strong>Následné</strong> (N) and <strong>Následné/opravné</strong> (E); on a Czech statement the
+field is labelled <em>Druh kontrolního hlášení</em>, as on the form. Prepare and export the
 statement as in the <a href="/l10n_cssk_kv_kh_base/static/description/index.html#usage">shared guide</a>. Czech
 specifics:</p>
 <ul>
@@ -256,6 +261,9 @@ specifics:</p>
 <li>a následné hlášení has neither the discovery date nor the č.j. výzvy, or a
   quick answer has no č.j. výzvy.</li>
 </ul>
+<p>The readiness panel also shows the filer checks of
+<a href="/l10n_cz_statutory/static/description/index.html#export-check"><code>l10n_cz_statutory</code></a>: the
+finanční úřad (blocks export) and who files (advisory).</p>
 <p>To send the file to EPO from Odoo, see <a href="/l10n_cz_epo/static/description/index.html"><code>l10n_cz_epo</code></a>.</p>
 <h2 id="limitations">Limitations</h2>
 <ul>
@@ -277,7 +285,7 @@ specifics:</p>
   uncollectible-receivable corrections in particular still need confirmation
   by a Czech accountant. Review each statement before filing.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text checked against module version: 19.0.1.13.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text checked against module version: 19.0.1.14.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

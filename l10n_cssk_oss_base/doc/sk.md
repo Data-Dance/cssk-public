@@ -1,7 +1,7 @@
 ---
 title: Daňové priznanie k DPH OSS CZ/SK (úprava pre Úniu)
 summary: Štvrťročné daňové priznanie v osobitnej úprave pre predaj tovaru na diaľku a služby spotrebiteľom v iných štátoch EÚ — z daní OSS v Odoo, prepočítané na eurá kurzom ECB, s opravami predchádzajúcich štvrťrokov.
-verified: 19.0.1.1.2
+verified: 19.0.1.2.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -158,7 +158,8 @@ zachová.
 **Exportovať XML** postupne:
 
 1. skontroluje údaje spoločnosti — spoločnosť musí mať IČ DPH v tvare, ktorý
-   vyžaduje národný modul;
+   vyžaduje národný modul. Sú to položky označené *Bráni exportu* na paneli
+   pripravenosti (nižšie);
 2. skontroluje obsah: chýbajúce alebo nepotvrdené kurzy, záporné riadky,
    členský štát mimo EÚ, dodanie do štátu, z ktorého sa dodáva, riadok, pri
    ktorom nemožno určiť typ sadzby (štandardná alebo znížená), a opravy mimo
@@ -168,6 +169,12 @@ zachová.
 
 Každá chyba export zastaví s uvedením dôvodu. Platný súbor sa priloží k
 priznaniu, ktoré prejde do stavu *Exportované*.
+
+**Čo spoločnosti ešte chýba.** Žltý panel navrchu priznania vymenúva, čo
+kmeňovým údajom spoločnosti ešte chýba pre toto priznanie, každú položku s
+odkazom na záznam, ktorý treba opraviť. Položky označené **Bráni exportu**
+zastavia export s rovnakým textom; položky označené **Skontrolovať** sú len
+upozornenia. Pozri [stránku jadra](module:l10n_cssk_core#readiness).
 
 XML podajte podľa národného návodu a potom kliknite na **Označiť ako podané**.
 Podaný súbor sa tým uchová ako podaná kópia a priznanie sa uzamkne. **Podať**

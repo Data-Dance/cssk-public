@@ -1,7 +1,7 @@
 ---
 title: SK účtovná závierka — závierkové účty 701 / 702 / 710
 summary: Uzavretie účtovných kníh na konci roka cez závierkové účty 710, 702 a 701 — a predovšetkým to, aby sa na tieto účty vôbec dalo účtovať.
-verified: 19.0.1.1.0
+verified: 19.0.1.2.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -110,18 +110,25 @@ uzatvárajú zostatkom.
 
 Pred prvou uzávierkou:
 
-- **Založte denník pre uzávierku**, napríklad *UZAV* typu *Rôzne*, a nastavte
-  ho ako *Journal* každého kroku — v šablóne alebo priamo v uzávierke. Bez
-  neho modul použije denník s kódom `MISC` alebo prvý denník typu *Rôzne*.
-- **Zaraďte tento denník medzi denníky koncoročnej uzávierky spoločnosti**
-  (pole *Denníky koncoročnej uzávierky*, ktoré pridáva
-  [module:l10n_cssk_core](module:l10n_cssk_core)). Štatutárna účtovná
+- **Denník pre uzávierku je pripravený.** Každá slovenská spoločnosť dostane
+  vlastný denník **Year-end closing** (kód *UZAV*) pri inštalácii či
+  aktualizácii modulu aj pri neskoršom načítaní slovenskej účtovej osnovy.
+  Kroky uzávierky ho predvolene použijú namiesto `MISC`. Zároveň sa zaradí
+  medzi **denníky koncoročnej uzávierky** spoločnosti (pole *Denníky
+  koncoročnej uzávierky*, ktoré pridáva
+  [module:l10n_cssk_core](module:l10n_cssk_core)): štatutárna účtovná
   závierka aj daňové priznanie k dani z príjmov zápisy v týchto denníkoch
   vynechávajú a [module:l10n_cssk_account_financial_report](module:l10n_cssk_account_financial_report)
-  to vie urobiť aj v účtovných zostavách. Inak sa uzávierkové zápisy počítajú
-  ako bežné účtovné prípady a k poslednému dňu roka je každý uzavretý účet
-  nulový. V tejto verzii pole nie je na žiadnom formulári; nastaví ho
-  administrátor, napríklad importom do zoznamu spoločností.
+  to vie urobiť aj v účtovných zostavách. Inak by sa uzávierkové zápisy
+  počítali ako bežné účtovné prípady a k poslednému dňu roka by bol každý
+  uzavretý účet nulový.
+- **Bežné zápisy do tohto denníka nepatria.** Ak už spoločnosť mala denník
+  s kódom *UZAV* s bežnými zápismi, predvolene sa nepoužije ani sa
+  z výkazov nevynechá — vypadli by s ním aj bežné zápisy. Zaúčtovaná
+  uzávierka zaradí svoj denník medzi denníky koncoročnej uzávierky, len ak
+  obsahuje iba uzávierky, a zoznam pred uzávierkou upozorní, keď má
+  uzávierka účtovať do denníka, v ktorom sú aj bežné zápisy. Uzávierka, ktorú
+  staršia verzia zaúčtovala do `MISC`, sa nepresúva.
 - **Šablónu si prejdite s účtovníkom.** Do každej uzávierky sa skopíruje,
   takže úpravy v uzávierke platia len pre ňu.
 
@@ -197,5 +204,6 @@ naň má predkontácie *Preúčtovanie schváleného zisku (431 na 428)* a
 
 Formulár závierky uvedie, čo treba najprv skontrolovať: nezaúčtované doklady,
 medzery v číslovaní, zostatky na účtoch 431, 395 a 261, koncepty výplatných
-listín, nezaúčtované odpisy a nepodané priznanie k DPH za posledné obdobie.
-Zoznam je len informatívny.
+listín, nezaúčtované odpisy, nepodané priznanie k DPH za posledné obdobie
+a denník uzávierky, v ktorom sú aj bežné zápisy. Zoznam je len
+informatívny.

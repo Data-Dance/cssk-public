@@ -1,7 +1,7 @@
 ---
 title: Overenie firmy v registri CZ/SK
 summary: Overí v českom alebo slovenskom registri, či IČO patrí existujúcej a aktívnej firme, a odpovede krátko uchováva vo vyrovnávacej pamäti.
-verified: 19.0.1.0.0
+verified: 19.0.1.1.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -20,7 +20,7 @@ Každé overenie skončí jednou z piatich odpovedí:
 | Not a valid company number | nesedí kontrolná číslica; register sa nepýta |
 | No register for this country | nejde o české ani slovenské číslo, alebo modul poskytovateľa pre daný štát nie je nainštalovaný |
 | Not in the register | register odpovedal a taký subjekt nevedie |
-| Verified | register odpovedal firmou: názov, adresa, DIČ, IČ DPH, kým je registrácia pre DPH platná, a či je firma aktívna |
+| Verified | register odpovedal firmou: názov, adresa, DIČ, IČ DPH, kým je registrácia pre DPH platná, či je firma aktívna, jej právna forma tak, ako ju uvádza register, a či ide o fyzickú osobu podnikateľa (živnostníka), a nie o spoločnosť |
 | Register unreachable | výpadok, časový limit alebo limit požiadaviek — nikto nevie, či firma existuje |
 
 Posledné dve sa prísne rozlišujú. Každý modul, ktorý overenie používa, sám
@@ -30,6 +30,12 @@ rozhoduje, čo robiť, keď register nie je dostupný; výpadok nikdy nepovažuj
 Ak sa zadá aj názov firmy, porovná sa s názvom v registri a výsledok je
 *Matches the register* (zhoduje sa), *Close, needs a look* (podobný, treba
 pozrieť) alebo *Does not match* (nezhoduje sa).
+
+**Typ subjektu kontaktu.** Keď modul, ktorý overenie používa, uloží odpoveď
+*Verified* ku kontaktu, nastaví sa podľa nej **Typ subjektu** kontaktu:
+fyzická alebo právnická osoba štátu kontaktu. Už zvolený typ, ktorý hovorí to
+isté, zostane; typ, ktorý registru odporuje alebo patrí druhému štátu, sa
+nahradí. Odpoveď bez právnej formy nenastaví nič.
 
 ## Nastavenie {#setup}
 
@@ -46,7 +52,8 @@ nastavovať.
 
 *Účtovníctvo → Konfigurácia → CZ/SK lokalizácia → Register lookups* zobrazí
 uchované odpovede od najnovšej: kedy, štát, IČO, názov v registri, odpoveď, či
-je firma aktívna a ktorý register odpovedal. Filtre: *Verified*, *Not in the
+je firma aktívna, jej právnu formu a ktorý register odpovedal (zobraziť sa dá
+aj stĺpec *Natural person*). Filtre: *Verified*, *Not in the
 register*, *Dissolved*; zoskupenie podľa štátu alebo odpovede.
 
 - Odpoveď *Verified* sa použije znova 24 hodín, odpoveď *Not in the register*
@@ -68,6 +75,8 @@ Dĺžku uchovania menia systémové parametre
   javiť ako aktívna.
 - ARES nemá pole so stavom; česká firma sa považuje za aktívnu, ak nemá dátum
   zániku.
-- Polia overenia, ktoré modul pridáva ku kontaktom, sa nezobrazujú na žiadnej
-  obrazovke.
+- Polia overenia, ktoré modul pridáva ku kontaktom (právna forma, fyzická
+  osoba, platiteľ DPH v registri a ďalšie), sa nezobrazujú na žiadnej
+  obrazovke. Viditeľný je len *Typ subjektu*, ktorý vypĺňa, na formulári
+  kontaktu.
 - Popisy na obrazovke nie sú preložené.

@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_cssk_oss_base/static/description/index_sk.html">Slovenčina</a> · <a href="/l10n_cssk_oss_base/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ/SK OSS VAT Return (Union scheme)</h1>
 <p class="cssk-summary">The quarterly One-Stop-Shop VAT return for distance sales and services to consumers in other EU states — computed from Odoo&#x27;s OSS taxes, converted to euro at the ECB rate, with corrections of earlier quarters.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.1.2</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code>, <code>l10n_eu_oss</code>, <a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="/l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Extended by</th><td><a href="/l10n_cz_oss/static/description/index.html"><code>l10n_cz_oss</code></a>, <a href="/l10n_sk_oss/static/description/index.html"><code>l10n_sk_oss</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.2.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code>, <code>l10n_eu_oss</code>, <a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="/l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Extended by</th><td><a href="/l10n_cz_oss/static/description/index.html"><code>l10n_cz_oss</code></a>, <a href="/l10n_sk_oss/static/description/index.html"><code>l10n_sk_oss</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>A seller registered for the <strong>One-Stop-Shop, Union scheme</strong> charges the VAT of
@@ -184,7 +184,8 @@ rate. A rate you have confirmed or typed is kept on the next <strong>Compute</st
 <p><strong>Export XML</strong> runs, in order:</p>
 <ol>
 <li>the master data check — the company needs a VAT number in the form the
-   national module expects;</li>
+   national module expects. These are the items marked <em>Blocks export</em> on the
+   readiness panel (below);</li>
 <li>the content checks: missing or unconfirmed rates, negative rows, a member
    state outside the EU, a supply to the state it is made from, a row whose
    rate type (standard or reduced) cannot be determined, and corrections out
@@ -194,6 +195,11 @@ rate. A rate you have confirmed or typed is kept on the next <strong>Compute</st
 </ol>
 <p>Any error stops the export with the reason. A valid file is attached to the
 return, which moves to <em>Exported</em>.</p>
+<p><strong>What the company still lacks.</strong> A yellow panel at the top of the return
+lists what the company's master data still lacks for the return, each item
+with a link to the record to fix. Items marked <strong>Blocks export</strong> stop the
+export with the same words; items marked <strong>Check</strong> are advisory. See the
+<a href="/l10n_cssk_core/static/description/index.html#readiness">core page</a>.</p>
 <p>File the XML as the national guide describes, then click <strong>Mark Submitted</strong>.
 This keeps the filed XML as the filed copy and locks the return. <strong>File it</strong>
 opens a submission record that tracks delivery and holds the receipts (see
@@ -246,7 +252,7 @@ export.</p>
 <li>The rate-type table and the 5 % mapping reflect rates known when the module
   was released. A later change of a standard rate needs a module update.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text checked against module version: 19.0.1.1.2 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text checked against module version: 19.0.1.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

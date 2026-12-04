@@ -76,16 +76,19 @@ and works with either Slovak payroll engine — see
   and ELDP modules, so it is filled in once; changing it needs the right to
   edit companies;</li>
 <li>the employee's <strong>birth number</strong> in <em>Identification No</em>;</li>
-<li>the employee's <em>Agreement Type</em> (from the Slovak payroll module) set to
-  DoVP or DoPČ — this is what puts an employee on the VPP.</li>
+<li>on the contract, the <em>Agreement Type</em> (from the Slovak payroll module) set
+  to DoVP, DoPČ or DoBPŠ with <em>Regular monthly income</em> unset — this is what
+  puts an employee on the VPP. A dohoda with a regular monthly income is
+  reported on the MVP instead.</li>
 </ul>
 <h2 id="usage">Preparing the statement</h2>
 <p><em>Payroll Declarations → SK VPP (work agreements)</em>, then <em>New</em>.</p>
 <ol>
 <li>Choose the <strong>Year</strong> and <strong>Month</strong>.</li>
 <li>Click <strong>Generate</strong>. The module takes the company's payslips whose period
-   lies within the month, keeps those of employees whose <em>Agreement Type</em> is
-   DoVP or DoPČ, builds one row per employee, renders the XML and validates it
+   lies within the month, keeps those computed on a dohoda with an irregular
+   income (read from the contract version the payslip was computed on, so a
+   later contract change does not move a past month), builds one row per employee, renders the XML and validates it
    against <code>VPP-v2026.xsd</code>. If no such payslip exists, it stops with a message.</li>
 <li>Download the XML, upload it to the portal and click <strong>Mark Submitted</strong>.
    <strong>Reset to Draft</strong> reopens it.</li>
@@ -93,7 +96,8 @@ and works with either Slovak payroll engine — see
 <h2 id="output">What the statement contains</h2>
 <ul>
 <li><strong>Header.</strong> <em>Číslo výkazu</em> <code>MM99RRRR</code> and <em>obdobie výplaty príjmov</em>
-  <code>MMRRRR</code>, both from the chosen month; statement type R (regular) or O (corrective).</li>
+  <code>MMRRRR</code>, both from the chosen month; <em>Typ výkazu</em> R (<em>Riadny</em>) or O
+  (<em>Opravný</em>).</li>
 <li><strong>Funds.</strong> The same rule codes as on the MVP (SICK/SICKEMPLOYER,
   PENSION/PENSIONEMPLOYER, DISABILITY/DISABILITYEMPLOYER,
   UNEMPLOYMENT/UNEMPLOYMENTEMPLOYER, ACCIDENT, GUARANTEEEMPLOYER,
@@ -102,13 +106,14 @@ and works with either Slovak payroll engine — see
 <li><strong>Total</strong> (<code>spoluPoistne</code>): the sum of the fund rows above. Health
   insurance is not part of it; it is owed to the health insurers.</li>
 <li><strong>Annex.</strong> Per employee: birth number, period, relationship type
-  (<em>ZECD1N</em> for DoVP, <em>ZECD2N</em> for DoPČ — the irregular-income variants),
+  (<em>ZECD1N</em> for DoVP, <em>ZECD2N</em> for DoPČ, <em>ZECD3N</em> for DoBPŠ — the irregular-income variants),
   assessment base (<em>GROSS</em>), days, hours and the amounts per fund.</li>
 </ul>
 <h2 id="correction">Corrective filing</h2>
 <p>Generate a regular native VPP and record its filed status only after actual submission.
 For a correction, create a new VPP for the same company and settlement month,
-select Corrective and link the retained filed VPP. Generate and validate normally.
+choose <em>Opravný</em> in <em>Typ výkazu</em> (the form's own label, shown untranslated) and
+link the retained filed VPP. Generate and validate normally.
 The form and API prefill the original using the declaration base's filed-period
 lookup when exactly one retained candidate exists. With multiple candidates,
 choose the intended original explicitly; the program does not guess.
@@ -121,6 +126,15 @@ The original must be marked submitted and have a retained filed attachment for
 the exact company/period. Marking a synthetic test report submitted does not send it anywhere.</p>
 <p>This function does not correct the underlying payroll or its posted accounting
 entry. Payroll correction and reconciliation remain separate workflows.</p>
+<p><strong>Payslips without recorded insurance bases.</strong> On both payroll engines the
+VPP checks the insurance bases each payslip recorded when it was computed.
+Every base is still the gross wage, so no figure changes. For a month with a
+payslip computed before its engine kept those bases, or changed afterwards, a
+regular VPP is generated as before with a warning naming the payslip; a
+corrective VPP stops until the archived payroll has been compared with the
+original filing, a reason entered under <em>Older payroll without recorded fund
+bases</em> and <em>Confirm original gross-based calculation</em> chosen. See
+<a href="/l10n_sk_hr_payroll_base/static/description/index.html#recorded-funds">Insurance bases kept with payroll</a>.</p>
 <p>Source: <a href="https://www.socpoist.sk/api/idsp/download/a4ab64fb-25b4-4321-9059-342b5945cd20">SP header instructions</a>.</p>
 <h2 id="limitations">Limitations</h2>
 <ul>
@@ -136,7 +150,7 @@ entry. Payroll correction and reconciliation remain separate workflows.</p>
 <li>The VPP 2026 vintage is shipped; schema success is not portal acceptance.</li>
 <li>Schema validation checks the shape of the file, not the figures.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/461/">Zákon č. 461/2003 Z. z. o sociálnom poistení</a></li></ul><p>Text checked against module version: 19.0.1.2.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/461/">Zákon č. 461/2003 Z. z. o sociálnom poistení</a></li></ul><p>Text checked against module version: 19.0.1.3.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

@@ -53,9 +53,9 @@ The return, step by step
 
 2. **Check the figures.** For a row computed from accounts, the magnifier button **Documents** lists the journal items behind it, grouped by account, and the ✓ column says whether they still add up to the row. If they do not — typically because entries were posted after the last compute — the header shows a red **Unreconciled rows** button; when everything ties out it shows a green **Rows tie out**. The *Derivation* column shows the formula of a computed row, or *manual input*.
 
-3. **Export XML.** Renders the file, checks it against the official schema (XSD) stored on the form version, and attaches it to the return; the state becomes *Exported*. If the schema rejects the file, or the company has neither a *Tax ID* nor a Slovak *DIČ*, nothing is attached and the message says why. A version without a schema refuses to export at all.
+3. **Export XML.** Renders the file, checks it against the official schema (XSD) stored on the form version, and attaches it to the return; the state becomes *Exported*. If the schema rejects the file, or the company has neither a *Tax ID* nor a Slovak *DIČ*, nothing is attached and the message says why. A Czech return also needs the competent finanční úřad on the company, and is refused with a message naming it rather than failing the schema. A version without a schema refuses to export at all.
 
-4. **File the return** on the tax authority's portal, then click **Mark Submitted**. The exported file is frozen as the filed copy, the date is recorded, and the state becomes *Submitted*. **File it** opens a delivery record for the filing, where the receipt (*potvrdenie* / *potvrzení o podání*) can be kept; one is opened automatically when you mark the return submitted.
+**What the company still lacks.** A yellow panel at the top of the return lists these preconditions before you export, each with a link to the record to fix: the tax identification and the Czech finanční úřad are marked **Blocks export**; a missing or invalid IČO and a missing *Entity Type* on the company are marked **Check** and do not stop the export. See the core page. 6. **File the return** on the tax authority's portal, then click **Mark Submitted**. The exported file is frozen as the filed copy, the date is recorded, and the state becomes *Submitted*. **File it** opens a delivery record for the filing, where the receipt (*potvrdenie* / *potvrzení o podání*) can be kept; one is opened automatically when you mark the return submitted.
 
 A submitted return cannot be deleted. **Reset to Draft** reopens it — only for an Accounting administrator — and keeps every filed copy: each filed file stays listed on the return even after a new one replaces it.
 
@@ -96,7 +96,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_income_tax_base``
-- **Version:** 19.0.1.7.0
+- **Version:** 19.0.1.8.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``account``, ``mail``, ``l10n_cssk_core``, ``l10n_cssk_submission_base``

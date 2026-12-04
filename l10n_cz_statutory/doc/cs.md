@@ -1,7 +1,7 @@
 ---
 title: CZ statutární číselníky a údaje podávajícího
-summary: Finanční úřady, typy daňových subjektů a údaje o podávajícím, které potřebuje každé české elektronické podání (EPO), a příznak opravy u nedobytné pohledávky na fakturách.
-verified: 19.0.1.3.2
+summary: Finanční úřady a údaje o podávajícím, které potřebuje každé české elektronické podání (EPO), a příznak opravy u nedobytné pohledávky na fakturách.
+verified: 19.0.1.4.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -13,10 +13,10 @@ kdo je daňový subjekt, kdo podání podepisuje a kdo ho sestavil. Modul tyto
 údaje zadává jednou pro všechny tyto formuláře:
 
 - **české finanční úřady** a jejich kódy;
-- **typy daňových subjektů** *Fyzická osoba* a *Právnická osoba*;
 - **údaje o podávajícím** na společnosti: oprávněná osoba, kdo podání
   sestavil a zástupce, například daňový poradce;
-- **kontrolu před exportem**, zda lze finanční úřad společnosti podat;
+- **kontrolu před exportem**, zda lze finanční úřad společnosti podat,
+  kterou předem ukazuje panel připravenosti každého formuláře;
 - **příznak opravy u nedobytné pohledávky** na fakturách a dobropisech,
   který čte přiznání k DPH i kontrolní hlášení.
 
@@ -24,8 +24,11 @@ Spolu s ním se nainstaluje modul `partner_nace`, ze kterého přiznání k DPH
 a DPPO berou převažující činnost společnosti (kód CZ-NACE).
 
 Samotné číselníky (*Finanční úřady*, *Typy osob / subjektů*) zavádí
-[module:l10n_cssk_core](module:l10n_cssk_core); tento modul je plní českými
-daty, aby se nic z nich nenačetlo do slovenské databáze.
+[module:l10n_cssk_core](module:l10n_cssk_core); tento modul plní finanční
+úřady českými daty, aby se nic z nich nenačetlo do slovenské databáze. Typy
+daňových subjektů *Fyzická osoba* a *Právnická osoba* jsou přímo součástí
+[module:l10n_cssk_core](module:l10n_cssk_core), protože i slovenská databáze
+má české zákazníky.
 
 ## Právní rámec {#legal}
 
@@ -35,7 +38,7 @@ daty, aby se nic z nich nenačetlo do slovenské databáze.
   exekučním nebo insolvenčním řízení). Dlužník, který je plátcem, je pak
   povinen snížit uplatněný odpočet daně —
   [§ 74b zákona o DPH](law:cz/2004/235). Ani jedno není běžný opravný daňový
-  doklad: přiznání k DPH je vykazuje na samostatných řádcích a kontrolní
+  doklad: přiznání k DPH je vykazuje také na samostatných řádcích a kontrolní
   hlášení je uvádí bez ohledu na částku, a proto to musí být na dokladu
   vyznačeno.
 
@@ -49,7 +52,7 @@ společnost:
 | Finanční úřad (*Tax Authority*) | **Krajský** finanční úřad, kterému společnost podává, např. *Finanční úřad pro Jihomoravský kraj*. Jeho kód se podává jako `c_ufo`. |
 | Finanční Úřad (CZ) | Pole samotného Odoo: **územní pracoviště**. Jeho kód se podává jako `c_pracufo`. Nepovinné. |
 | Typ subjektu | *Právnická osoba* nebo *Fyzická osoba*. Určuje, zda se podává za právnickou osobu (`typ_ds` P), nebo za fyzickou osobu (F). Nevyplněné pole se bere jako právnická osoba. |
-| NACE (main activity) | Na kontaktu společnosti; podává se jako kód převažující činnosti. |
+| NACE (main activity) | Na kontaktu společnosti. Podává se jako kód převažující činnosti v podobě, kterou očekává číselník Činnosti EPO: šest číslic, kód CZ-NACE doplněný zprava nulami (62.10.1 se podá jako 621010). |
 
 Obě pole pro finanční úřad se v češtině jmenují *Finanční úřad* a snadno se
 zamění: první je krajský úřad, druhé územní pracoviště. Výchozí finanční úřad
@@ -99,7 +102,18 @@ a export se zastaví s vysvětlením, pokud:
   třeba vybrat.
 
 Kontrola platí pro společnosti s daňovou zemí Česká republika a netýká se
-přiznání OSS, které finanční úřad nenese.
+přiznání OSS ani účetní závěrky, které finanční úřad nenesou.
+
+Tytéž kontroly se ukazují už před exportem, na panelu připravenosti v horní
+části každého formuláře (viz [co společnosti ještě chybí](module:l10n_cssk_core#readiness)),
+označené *Blocks export* a s odkazem na společnost nebo úřad, které je třeba
+opravit. U přiznání k DPH, kontrolního hlášení a souhrnného hlášení se panel
+navíc ptá, kdo podává — jako upozornění, která export nikdy nezastaví:
+
+- **Typ subjektu** společnosti, není-li vyplněn (prázdný se podává jako
+  právnická osoba);
+- u fyzické osoby **Jméno** a **Příjmení** na stránce *EPO podání*;
+- u právnické osoby **Oprávněná osoba** (jméno a příjmení).
 
 ## Oprava u nedobytné pohledávky na dokladech {#bad-debt}
 
@@ -113,9 +127,9 @@ nedobytné pohledávky:
 | Oprava podle § 44 ve znění do 31. 3. 2019 | postup podle dřívějšího § 44, jen pro plnění uskutečněná do 31. 3. 2019 |
 
 Na dokladu ponechte běžné daně; na správné řádky ho přesune právě tento
-příznak. S modulem [module:l10n_cz_vat_return](module:l10n_cz_vat_return) jde
-daň do ř. 33 (věřitel) nebo ř. 34 (dlužník) přiznání k DPH místo běžných
-řádků a s modulem [module:l10n_cz_kh](module:l10n_cz_kh) se doklad uvede v
+příznak. S modulem [module:l10n_cz_vat_return](module:l10n_cz_vat_return)
+zůstane doklad na svých běžných řádcích přiznání k DPH a jeho daň se uvede
+také na ř. 33 (věřitel) nebo ř. 34 (dlužník) a s modulem [module:l10n_cz_kh](module:l10n_cz_kh) se doklad uvede v
 oddílu A.4 nebo B.2 kontrolního hlášení bez ohledu na částku.
 
 Pole lze měnit jen u dokladu ve stavu návrh a změny se zapisují do

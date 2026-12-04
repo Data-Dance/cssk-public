@@ -1,7 +1,7 @@
 ---
 title: Daňové priznanie k DPH OSS — úprava pre Úniu (DPOSS_EU)
 summary: Slovenské daňové priznanie v osobitnej úprave pre Úniu ako eFormulár Finančnej správy DPOSS_EUv01 v celoeurópskej štruktúre, overené voči úradnej schéme.
-verified: 19.0.1.0.1
+verified: 19.0.1.1.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -95,7 +95,9 @@ validáciou, ale do formulára na portáli sa nahrá ako prázdne priznanie.
 ## Nastavenie {#setup}
 
 - **DIČ** (*Tax ID*) spoločnosti musí byť IČ DPH: `SK` a 10 číslic (číslo
-  zadané bez predpony sa prijme a zapíše s ňou). Export čokoľvek iné odmietne.
+  zadané bez predpony sa prijme a zapíše s ňou). Export čokoľvek iné
+  odmietne a [panel pripravenosti](module:l10n_cssk_oss_base#export) priznania
+  to ukáže vopred ako položku, ktorá blokuje export.
 - Verzia tlačiva sa nainštaluje s modulom. Na každom priznaní zvoľte
   *DP DPH — úprava pre Úniu (DPOSS_EUv01)*.
 - Dane OSS v Odoo nastavte podľa

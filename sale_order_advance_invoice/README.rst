@@ -151,6 +151,10 @@ The **Payment Status** of an advance (*Not Paid*, *Partially Paid*, *Fully Paid*
 
 - **From the bank statement**, automatically or with a wizard, with ``sale_order_advance_invoice_payment_match``.
 
+A customer who chose *Wire Transfer* on the portal leaves a pending transaction on the advance. When the payment is then registered or matched from the bank statement, a pending wire transfer of the same amount is marked done with it, and once the advance is fully paid the wire transfers still pending are cancelled. Cash on delivery and transfers shared with other orders are left alone.
+
+The advance's paid date is **the day the money arrived**: the payment's own date, which for a transfer matched from the bank statement is the statement's date, not the day somebody registered or matched it.
+
 The tax document for the payment
 ==================================
 
@@ -160,7 +164,7 @@ The tax document:
 
 - is a customer invoice in the TDADV journal, split by VAT rate in proportion to the advance's lines;
 
-- has the **payment date** as its taxable supply date and a line reading "Payment received for Advance Invoice ADV00042 on …";
+- has the **payment date** (the day the money arrived, see above) as its taxable supply date and a line reading "Payment received for Advance Invoice ADV00042 on …", written in the customer's language and date format;
 
 - puts the net amount on the received-advance account (324000, or 475000 for a long-term advance) and the receivable on the **clearing account**;
 

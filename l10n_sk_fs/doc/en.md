@@ -1,7 +1,7 @@
 ---
 title: SK Financial Statements (Úč POD)
 summary: The Slovak účtovná závierka of an entrepreneur in double-entry bookkeeping — the súvaha and the výkaz ziskov a strát computed from the ledger and exported as the official UZPODv14 file, plus the cash flow and equity statements and the notes.
-verified: 19.0.1.7.6
+verified: 19.0.1.10.0
 ---
 
 ## What it is for {#purpose}
@@ -69,7 +69,7 @@ contact:
 | DIČ | *DIČ* (with the Slovak base module installed), otherwise the *Tax ID*; an `SK` prefix is removed |
 | IČO | *Company ID* |
 | SK NACE | *NACE (main activity)* on the company's contact |
-| Name, address, phone, e-mail | the company's contact; the house number (*číslo*) is the number at the end of *Street*, and *Street 2* counts only when it holds nothing but a number |
+| Name, address, phone, e-mail | the company's contact; the phone is written without spaces (the form takes at most 13 characters); the house number (*číslo*) is the number at the end of *Street*, and *Street 2* counts only when it holds nothing but a number |
 | Commercial register entry | *Trade Registry* |
 
 **Related-party split of financial income and costs (optional).** Rows IX, X,
@@ -117,11 +117,24 @@ rows.
   of classes 5 and 6: those are read as this year's result.
 - Accounts the form names on both sides — 316, 336, 373, 398 and 481 — go to
   the asset or the liability row by the sign of their balance.
+- **Account 374** (lease receivables) is split by maturity, as 378 is:
+  374000 goes to **B.III.9** (r. 65, short-term) and an analytic **374100**
+  to **B.II.7** (r. 51, long-term). Create 374100 for lease receivables due
+  after more than a year. Until version 19.0.1.9.0 all of 374000 went to
+  r. 51; the upgrade changes the two rows only where they still carry the
+  shipped formula, and a statement already computed changes when it is
+  recomputed.
 - Off-balance-sheet accounts of class 7 belong on neither statement; if they
   carry balances they can appear under *Unmapped accounts* and can be ignored
   there.
 
 ## Exporting the Úč POD {#export}
+
+Before you export, a yellow panel at the top of the statement lists what the
+company still lacks to file it, each item linked to the record to fix — its
+DIČ or VAT number (*Blocks export*), and as advisory items its IČO and its
+entity type. The panel is described on the
+[core page](module:l10n_cssk_core#readiness).
 
 **Export XML** on the statement produces the UZPODv14 document:
 

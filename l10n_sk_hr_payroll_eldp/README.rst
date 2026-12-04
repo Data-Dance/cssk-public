@@ -81,6 +81,8 @@ Preparing the ELDP
 
 Generation stops if the company data above are incomplete, if an employee has no valid birth number or date of birth, or if the year has no payslips.
 
+On both payroll engines the ELDP checks the insurance bases each payslip recorded when it was computed. No figure changes. Its periods end in 2025, and payslips computed then have no recorded bases, so an ELDP is generated as before and shows a warning naming them. It has no corrective variant and never stops for missing records. See Insurance bases kept with payroll.
+
 What each record contains
 ===========================
 

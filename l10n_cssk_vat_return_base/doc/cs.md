@@ -1,7 +1,7 @@
 ---
 title: Přiznání k DPH CZ/SK — společný základ
 summary: Obrazovky a postup, na kterých stojí české i slovenské přiznání k DPH — výpočet řádků z daňových štítků, kontrola proti účetním záznamům, export úředního XML a uchování podané verze.
-verified: 19.0.1.14.1
+verified: 19.0.1.18.2
 ---
 
 ## K čemu slouží {#purpose}
@@ -27,7 +27,8 @@ vše, co mají obě země společné:
 
 - **Společnost** musí mít vyplněné DIČ (pole *DIČ*) — bez něj export neproběhne —
   a svůj finanční úřad: *Účetnictví → Konfigurace → Nastavení*, pole **Finanční
-  úřad**, případně totéž pole na kartě společnosti.
+  úřad**, případně totéž pole na kartě společnosti. Co chybí, ukáže
+  [panel připravenosti](#readiness) na přiznání.
 - **Modul země** musí být nainstalovaný. Přináší verze formuláře, bez kterých
   nelze nic vypočítat.
 - **Přístupová práva.** Účetní může přiznání zakládat, počítat a exportovat.
@@ -112,11 +113,14 @@ vlastní daň a nadměrný odpočet, určuje verze formuláře dané země; zál
 **Exportovat XML** (ve stavu *Náhled* nebo *Exportováno*) provede v tomto
 pořadí:
 
-1. kontrolu, zda má společnost DIČ;
-2. obsahové kontroly, které definuje modul země; chyba export zastaví a
+1. kontrolu, zda je období celý měsíc nebo čtvrtletí a zda pro ně verze
+   platí;
+2. kontroly označené *Brání exportu* na [panelu připravenosti](#readiness):
+   DIČ společnosti a to, co přidá modul země (například finanční úřad);
+3. obsahové kontroly, které definuje modul země; chyba export zastaví a
    pojmenuje porušené pravidlo;
-3. vygenerování XML podle šablony verze;
-4. ověření proti úřednímu XSD schématu verze. Verze bez schématu export
+4. vygenerování XML podle šablony verze;
+5. ověření proti úřednímu XSD schématu verze. Verze bez schématu export
    odmítne, místo aby vytvořila neověřený soubor.
 
 Soubor se připojí k přiznání (*XML příloha*) a přiznání přejde do stavu
@@ -126,6 +130,29 @@ neoznačíte jako podané.
 **Upozornění exportu.** Kontroly, které export nezastaví (například sazba DPH,
 která neodpovídá žádné zákonné), se zobrazí ve žlutém pruhu nahoře na
 formuláři a v chatteru až do dalšího exportu.
+
+## Co společnosti ještě chybí {#readiness}
+
+Žlutý panel nahoře na přiznání vyjmenovává, co společnosti ještě chybí k jeho
+podání, každou položku s odkazem na záznam, který je třeba opravit. Položky
+označené **Brání exportu** jsou kontroly, které vynucuje export (výše);
+položky označené **Zkontrolovat** jsou jen upozornění a export nezastaví.
+Panel a jeho souhrn v Nastavení popisuje
+[stránka jádra](module:l10n_cssk_core#readiness). U přiznání k DPH navíc
+uvádí:
+
+- **daň použitou v období, která nedosáhne na žádný řádek přiznání**: žádný
+  z jejích daňových štítků není řádkem verze přiznání, takže její částky v
+  přiznání chybějí. Nastavte dani daňové štítky, nebo položku ignorujte u
+  plnění mimo předmět DPH. Daň na nákup s 0 % bez štítků (letenka, zahraniční
+  mýto) a plnění, které přiznání země ze zákona vynechává (slovenská služba do
+  EU, která patří jen do souhrnného hlášení), se neuvádějí;
+- **změnu zdaňovacího období**: přiznání je měsíční, ačkoli předchozí
+  přiznání k DPH společnosti bylo čtvrtletní, nebo naopak.
+
+Je-li nainstalován [module:l10n_cssk_guardrails](module:l10n_cssk_guardrails),
+panel přiznání, které ještě není podané, uvádí i to, co v období našly zákonné
+kontroly, jeden řádek upozornění na pravidlo.
 
 ## Podání a podaná verze {#submission}
 
@@ -142,6 +169,41 @@ je [module:l10n_cz_epo](module:l10n_cz_epo). Potom:
 - Podané přiznání je zamčené: nelze ho přepočítat, znovu exportovat ani
   smazat. **Vrátit do konceptu** (jen administrátor) ho znovu otevře; podaná
   verze i historie zůstanou zachovány.
+
+## Uzamčení podaného období {#period-lock}
+
+Je-li zapnuto **Podané přiznání k DPH uzamkne své období** (*Účetnictví →
+Konfigurace → Nastavení*, blok **Česká / slovenská lokalizace**; ve výchozím
+stavu zapnuto), označení přiznání jako podaného — ručně nebo přes podací
+kanál — nastaví společnosti **datum uzamčení daňového přiznání** na poslední
+den období, nikdy ne dříve, než už je. Doklady s daněmi datovanými v období
+pak nelze zaúčtovat, změnit ani vrátit do konceptu. Uzamkne se jen společnost
+samotného přiznání a chatter uvede, co se uzamklo.
+
+- **Uzamknout období při podání** u každého přiznání pod *Druhem podání*
+  přebírá výchozí hodnotu z tohoto nastavení a lze ho změnit, dokud přiznání
+  není podané; změny se zaznamenávají v chatteru. Není-li zaškrtnuto, podání
+  neuzamyká a chatter zaznamená, že období zůstalo záměrně otevřené a kdo
+  přiznání podal.
+- Zrušení přiznání ani jeho vrácení do konceptu období **neodemkne**.
+- **Povolit změny v tomto období** (administrátoři účetnictví) u podaného
+  přiznání udělí výjimku z data uzamčení, jakou zná samotné Odoo a pro kterou
+  Community nemá jinou obrazovku: pro *Jen já* nebo *Všichni*, na 5 minut až
+  24 hodin, s důvodem. Zaznamená se u společnosti i v chatteru přiznání.
+  Výjimka posune datum uzamčení na den před obdobím, takže otevře všechna
+  období od tohoto po současné datum uzamčení, ne jen toto. Změna podaného
+  období se pak uvádí v opravném nebo dodatečném přiznání.
+- **Odemknout období** (administrátoři účetnictví, s důvodem) vrátí
+  uzamčení, které nastavilo podání tohoto přiznání. Nabízí se jen, dokud je
+  toto uzamčení platné; jakmile ho posune pozdější přiznání, tlačítko zmizí.
+  Datum uzamčení se vrátí na konec období posledního jiného podaného
+  přiznání, které období uzamyká, nebo se zruší, pokud takové není.
+
+**Opravné přiznání** za uzamčené období, které je ještě ve
+[lhůtě pro podání](#amendments), ukáže modrý pruh s lhůtou a tlačítko
+**Povolit změny v tomto období**, aby šly doklady opravit dříve, než se
+opravné přiznání vypočítá. Po lhůtě ho neukáže: podejte místo něj dodatečné
+přiznání.
 
 ## Uzávěrka DPH {#vat-closing}
 
@@ -190,7 +252,8 @@ Opravné přiznání nahrazuje podané jen do uplynutí **lhůty pro podání**:
 svátek země společnosti, nejblíže následující pracovní den (CZ § 33 odst. 4
 daňového řádu, SK § 27 ods. 4 daňového poriadku). Přiznání za listopad 2026
 se tak podává do 28. prosince, ne na 1. svátek vánoční. Do té doby přiznání
-nabízí výjimku ze zámku, kterou oprava potřebuje.
+nabízí výjimku ze zámku, kterou oprava potřebuje (viz
+[Uzamčení podaného období](#period-lock)).
 
 ## Verze formuláře {#versions}
 
@@ -229,11 +292,13 @@ přiznání; to už je běžné přiznání.
 
 ## Omezení {#limitations}
 
-- Verzi za vás nikdo nevybere: zvolte ji u každého přiznání. Nekontroluje se,
-  zda data tvoří celý měsíc nebo čtvrtletí. *Typ období* se kontroluje jen
-  proti obdobím, která verze připouští (každá dodaná verze připouští obě).
+- Registrované zdaňovací období společnosti nikdo nezná: *Typ období*, který
+  se liší od předchozího přiznání, je jen upozorněním na
+  [panelu připravenosti](#readiness). Vůči verzi se kontroluje jen podle
+  období, která verze připouští (každá dodaná verze připouští obě).
 - Sloupec ✓ porovnává absolutní částky, chybu ve znaménku tedy neukáže.
-- Dodatečné přiznání převezme typ výkazu původního; změnit ho musíte sami.
+- Dodatečné přiznání převezme *Druh podání* původního; změnit ho musíte
+  sami.
 - Výpočet ukáže to, co říkají štítky. Daň se špatnými štítky nebo doklad bez
   štítků skončí ve špatném řádku nebo v žádném; před podáním si projděte
   proklik **Doklady**.

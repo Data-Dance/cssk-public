@@ -1,7 +1,7 @@
 ---
 title: SK účtovná závierka (Úč POD)
 summary: Účtovná závierka podnikateľa v podvojnom účtovníctve — súvaha a výkaz ziskov a strát zostavené z účtovníctva a exportované ako oficiálny súbor UZPODv14, k tomu prehľad peňažných tokov, prehľad zmien vlastného imania a poznámky.
-verified: 19.0.1.7.6
+verified: 19.0.1.10.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -68,7 +68,7 @@ kontakte:
 | DIČ | *DIČ* (ak je nainštalovaný slovenský základný modul), inak *Tax ID*; predpona `SK` sa odstráni |
 | IČO | *IČO* |
 | SK NACE | *NACE (main activity)* na kontakte spoločnosti |
-| Obchodné meno, adresa, telefón, e-mail | kontakt spoločnosti; *číslo* domu je číslo na konci poľa *Ulica*, *Ulica 2* sa použije, len ak obsahuje iba číslo |
+| Obchodné meno, adresa, telefón, e-mail | kontakt spoločnosti; telefón sa zapíše bez medzier (tlačivo pripúšťa najviac 13 znakov); *číslo* domu je číslo na konci poľa *Ulica*, *Ulica 2* sa použije, len ak obsahuje iba číslo |
 | Zápis v obchodnom registri | *Obchodný register* |
 
 **Rozdelenie finančných výnosov a nákladov podľa prepojenia (voliteľné).**
@@ -116,10 +116,21 @@ výkazu ziskov a strát.
   čítajú ako výsledok bežného roka.
 - Účty, ktoré tlačivo uvádza na oboch stranách — 316, 336, 373, 398 a 481 —
   idú do riadku aktív alebo pasív podľa znamienka zostatku.
+- **Účet 374** (pohľadávky z nájmu) sa delí podľa splatnosti tak ako 378:
+  374000 ide do **B.III.9** (r. 65, krátkodobé) a analytický účet **374100**
+  do **B.II.7** (r. 51, dlhodobé). Pre pohľadávky z nájmu so splatnosťou
+  dlhšou ako jeden rok založte účet 374100. Do verzie 19.0.1.9.0 išiel celý
+  účet 374000 do r. 51; aktualizácia zmení tieto dva riadky len tam, kde
+  majú ešte dodaný vzorec, a už vypočítaný výkaz sa zmení po prepočítaní.
 - Podsúvahové účty triedy 7 nepatria do žiadneho výkazu; ak majú zostatok,
   môžu sa zobraziť v *Nepriradené účty* a tam ich možno ignorovať.
 
 ## Export Úč POD {#export}
+
+Pred exportom ukáže žltý panel navrchu výkazu, čo spoločnosti ešte chýba na
+jeho podanie, každú položku s odkazom na záznam, ktorý treba opraviť — DIČ
+alebo IČ DPH (*Blocks export*) a ako upozornenia IČO a typ subjektu. Panel
+opisuje [stránka základného modulu](module:l10n_cssk_core#readiness).
 
 **Exportovať XML** na výkaze vytvorí dokument UZPODv14:
 

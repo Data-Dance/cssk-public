@@ -1,7 +1,7 @@
 ---
 title: Kontrolný výkaz DPH (KV DPH)
 summary: Slovenský kontrolný výkaz DPH — oddiely A.1 až D.2 vypočítané z účtovníctva, skontrolované podľa požiadaviek tlačiva a exportované ako XML Finančnej správy vo vzore platnom pre dané obdobie.
-verified: 19.0.2.13.1
+verified: 19.0.2.14.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -129,6 +129,15 @@ Okrem [spoločného nastavenia](module:l10n_cssk_kv_kh_base#setup):
   naďalej dostali do A.1. S pokladnicou Odoo (Point of Sale) nainštalujte
   [module:l10n_sk_kv_dph_pos](module:l10n_sk_kv_dph_pos): predaje každej
   pokladničnej relácie idú do D.1 aj bez tohto nastavenia.
+- **Predaje zaúčtované v pokladničnom denníku (D.1).** Účtovný zápis (nie
+  faktúra) v denníku typu *Hotovosť* so *Smerom DPH* nastaveným na dodanie
+  a s odberateľom, ktorý nie je zdaniteľnou osobou, je pokladničný doklad:
+  platiteľ prijíma hotovosť za predaj len cez eKasu, preto sa vykáže ako
+  obrat z eKasy v D.1 bez akéhokoľvek nastavenia a vrátenie peňazí zaúčtované
+  rovnako sa s ním započíta. Faktúra uhradená v hotovosti zostáva v D.2,
+  lebo eKasa túto platbu eviduje ako *úhradu faktúry*, ktorá nie je obratom.
+  Predajný denník iného typu používaný pre eKasu stále potrebuje prepis
+  uvedený vyššie.
 
 ## Oddiely {#sections}
 
@@ -241,8 +250,8 @@ mesiac alebo rok a štvrťrok).
 
 ## Obmedzenia {#limitations}
 
-- **D.1 (eKasa) sa neodvodzuje z bežných dokladov.** Vykazujú sa tam
-  denníky nastavené na `D.1` a s modulom
+- **D.1 (eKasa) sa neodvodzuje z faktúr.** Vykazujú sa tam denníky
+  nastavené na `D.1`, predajné zápisy v pokladničných denníkoch a s modulom
   [module:l10n_sk_kv_dph_pos](module:l10n_sk_kv_dph_pos) pokladničné relácie;
   každý iný predaj cez pokladnicu bez identifikovaného odberateľa-podnikateľa
   sa vykáže v **D.2**. Na tlačivách od roku 2021 poučenie žiada len obrat;

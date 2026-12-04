@@ -238,6 +238,14 @@ potvrdený a časť ešte nie je uhradená. Platba môže prísť štyrmi spôso
 <li><strong>Z bankového výpisu</strong>, automaticky alebo sprievodcom, s modulom
   <a href="/sale_order_advance_invoice_payment_match/static/description/index_sk.html"><code>sale_order_advance_invoice_payment_match</code></a>.</li>
 </ul>
+<p>Zákazník, ktorý na portáli zvolil <em>Bankový prevod</em>, zanechá na preddavku
+čakajúcu transakciu. Keď sa platba potom zaeviduje alebo spáruje z bankového
+výpisu, čakajúci prevod rovnakej sumy sa s ňou označí ako dokončený, a keď je
+preddavok uhradený celý, prevody, ktoré ešte čakajú, sa zrušia. Dobierka a
+prevody spoločné s inými objednávkami zostanú bez zmeny.</p>
+<p>Dátum úhrady preddavku je <strong>deň, keď peniaze prišli</strong>: dátum samotnej
+platby, pri prevode spárovanom z bankového výpisu dátum výpisu, nie deň, keď
+ju niekto zaevidoval alebo spároval.</p>
 <h2 id="tax-document">Faktúra k prijatej platbe</h2>
 <p>Keď je preddavok čo i len čiastočne uhradený, <strong>Stav zaúčtovania</strong> sa zmení z
 <em>Niet čo zaúčtovať</em> na <strong>Čaká sa</strong> a v hlavičke sa objaví <strong>Vytvoriť
@@ -248,8 +256,9 @@ preddavku tak môže mať vlastnú.</p>
 <ul>
 <li>je faktúrou zákazníkovi v denníku TDADV, rozdelenou podľa sadzieb DPH v
   pomere riadkov preddavku;</li>
-<li>má ako dátum zdaniteľného plnenia <strong>dátum prijatia platby</strong> a riadok
-  „Platba zálohovej faktúry ADV00042 prijatá dňa …“;</li>
+<li>má ako dátum zdaniteľného plnenia <strong>dátum prijatia platby</strong> (deň, keď
+  peniaze prišli, pozri vyššie) a riadok „Platba zálohovej faktúry ADV00042
+  prijatá dňa …“ v jazyku a formáte dátumu zákazníka;</li>
 <li>účtuje sumu bez DPH na účet prijatých preddavkov (324000, pri dlhodobom
   preddavku 475000) a pohľadávku na <strong>zúčtovací účet</strong>;</li>
 <li>tlačí sa ako <strong>Daňový doklad</strong> s <em>Dátumom vystavenia</em>, <em>Dátumom úhrady</em>
@@ -332,7 +341,7 @@ dane, po riadku za každú sadzbu, a zvyšok prijatej sumy s DPH bez dane.</p>
   osobitné spracovanie: nevyhotovujte faktúru k platbe tam, kde platba
   daňovú povinnosť nezakladá.</li>
 </ul>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text overený voči verzii modulu: 19.0.2.8.5 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text overený voči verzii modulu: 19.0.2.9.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

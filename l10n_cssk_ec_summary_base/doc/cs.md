@@ -1,7 +1,7 @@
 ---
 title: Souhrnné hlášení CZ/SK
 summary: Společné obrazovky a postup českého souhrnného hlášení a slovenského súhrnného výkazu — jeden řádek na odběratele, DIČ a kód plnění, zkontrolovaný a exportovaný do XML.
-verified: 19.0.1.9.0
+verified: 19.0.1.11.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -86,12 +86,14 @@ neztratí potichu.
 
 Klikněte na **Exportovat XML**. Před vygenerováním se zkontroluje:
 
-1. DIČ společnosti;
-2. DIČ na každém řádku — musí být vyplněno, začínat dvěma písmeny a stát
+1. zda je období celý měsíc nebo čtvrtletí a zda pro ně verze platí;
+2. DIČ společnosti a ostatní položky označené *Brání exportu* na
+   [panelu připravenosti](#readiness);
+3. DIČ na každém řádku — musí být vyplněno, začínat dvěma písmeny a stát
    řádku musí být členským státem EU. Každá chyba export **zablokuje** a vypíše
    dotčené řádky;
-3. vlastní pravidla modulu země (například povolené kódy plnění);
-4. vygenerované XML proti oficiálnímu schématu verze.
+4. vlastní pravidla modulu země (například povolené kódy plnění);
+5. vygenerované XML proti oficiálnímu schématu verze.
 
 XML se poté přiloží k hlášení (*XML příloha*) a stav se změní na
 *Exportováno*. V tomto stavu lze hlášení exportovat znovu.
@@ -110,6 +112,23 @@ doručení.
 **Vrátit do konceptu** znovu otevře exportované nebo podané hlášení. Mohou to
 udělat jen uživatelé ve skupině *Účetnictví / Administrátor*; podaná kopie se
 zachová.
+
+## Co společnosti ještě chybí {#readiness}
+
+Žlutý panel nahoře na hlášení ukazuje, co společnosti ještě chybí k jeho
+podání, každou položku s odkazem na záznam, který je třeba opravit. Položky
+označené **Brání exportu** jsou kontroly, které vynucuje export; položky
+označené **Zkontrolovat** jsou jen upozornění a export nezastaví. Panel a jeho
+souhrn v Nastavení popisuje [stránka jádra](module:l10n_cssk_core#readiness).
+U souhrnného hlášení navíc uvádí **daň na prodej bez kódu souhrnného
+hlášení**, kterou faktury období používají bez DPH pro odběratele registrované
+k DPH v jiných státech EU: tato plnění v hlášení chybějí. Nastavte dani *Kód
+souhrnného hlášení*.
+
+Je-li nainstalován [module:l10n_cssk_guardrails](module:l10n_cssk_guardrails),
+panel hlášení, které ještě není podané, uvádí i to, co v období našly zákonné
+kontroly (pravidla o partnerech jen mezi odběrateli období), jeden řádek
+upozornění na pravidlo.
 
 ## Opravy {#corrections}
 

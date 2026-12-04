@@ -9,7 +9,7 @@ CZ Statutory Reference Data
 .. image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
    :alt: License: AGPL-3
 
-**The Czech tax offices, taxpayer types and filer details that every Czech electronic filing (EPO) needs, and the bad-debt correction flag on invoices.**
+**The Czech tax offices and filer details that every Czech electronic filing (EPO) needs, and the bad-debt correction flag on invoices.**
 
 What it is for
 ================
@@ -18,22 +18,20 @@ Every Czech filing sent through the tax administration's EPO portal — the VAT 
 
 - **the Czech tax offices** (*finanční úřady*) with their codes;
 
-- **the taxpayer types** *Natural person* and *Legal entity* (*Fyzická osoba* and *Právnická osoba* in Slovak and Czech);
-
 - **the filer details** on the company: the authorised signatory, who prepared the filing, and a representative such as a tax adviser;
 
-- a **check before export** that the company's tax office can be filed;
+- a **check before export** that the company's tax office can be filed, shown in advance on each form's readiness panel;
 
 - the **bad-debt correction flag** on invoices and credit notes, which the VAT return and the control statement read.
 
 It also installs ``partner_nace``, from which the VAT return and the DPPO take the company's main economic activity (NACE code).
 
-The registers themselves (*Tax Authorities*, *Person / Entity Types*) come from ``l10n_cssk_core``; this module fills them with Czech data so that none of it loads on a Slovak database.
+The registers themselves (*Tax Authorities*, *Person / Entity Types*) come from ``l10n_cssk_core``; this module fills the tax offices with Czech data so that none of it loads on a Slovak database. The taxpayer types *Natural person* and *Legal entity* (*Fyzická osoba* and *Právnická osoba* in Slovak and Czech) are part of ``l10n_cssk_core`` itself, because a Slovak database has Czech customers too.
 
 Legal background
 ==================
 
-- **Bad-debt correction.** A creditor may correct the tax base when a receivable becomes unrecoverable under the conditions of `§ 46 and following of the VAT Act <https://e-sbirka.gov.cz/sb/2004/235>`__ (enforcement or insolvency proceedings, among others). A debtor who is a VAT payer must then reduce the input tax it deducted — `§ 74b of the VAT Act <https://e-sbirka.gov.cz/sb/2004/235>`__. Neither is an ordinary credit note: the VAT return reports them on separate rows and the control statement lists them whatever their amount, which is why the document has to say so.
+- **Bad-debt correction.** A creditor may correct the tax base when a receivable becomes unrecoverable under the conditions of `§ 46 and following of the VAT Act <https://e-sbirka.gov.cz/sb/2004/235>`__ (enforcement or insolvency proceedings, among others). A debtor who is a VAT payer must then reduce the input tax it deducted — `§ 74b of the VAT Act <https://e-sbirka.gov.cz/sb/2004/235>`__. Neither is an ordinary credit note: the VAT return reports them on separate rows as well and the control statement lists them whatever their amount, which is why the document has to say so.
 
 Setting it up
 ===============
@@ -52,7 +50,7 @@ Setting it up
    * - Entity Type (*Typ subjektu*)
      - *Legal entity* or *Natural person*. Decides whether filings are made as a legal entity (``typ_ds`` P) or a natural person (F). Empty counts as a legal entity.
    * - NACE (main activity)
-     - On the company's contact; filed as the activity code.
+     - On the company's contact. Filed as the activity code in the form EPO's code list (*číselník Činnosti*) expects: six digits, the CZ-NACE code filled up with zeros on the right (62.10.1 is filed as 621010).
 
 Both tax-office fields show as *Finanční úřad* in Czech, which is easy to mix up: the first is the regional office, the second the workplace. The default tax office can also be set under *Accounting → Configuration → Settings*, block *Czech / Slovak Localization*, field *Default tax authority*.
 
@@ -96,7 +94,15 @@ When a Czech filing is exported, the company's tax office is checked first, and 
 
 - the code has more than three digits — typically because a territorial workplace was chosen instead of the regional office; the message then names the regional office to choose.
 
-The check applies to companies whose fiscal country is the Czech Republic, and not to the OSS return, which carries no tax office.
+The check applies to companies whose fiscal country is the Czech Republic, and not to the OSS return or the financial statements, which carry no tax office.
+
+The same checks are shown before you export, on the readiness panel at the top of each form (see what the company still lacks), marked *Blocks export* and linked to the company or the office to fix. For the VAT return, the control statement and the EC sales list the panel also asks, as advisory items that never stop the export, who files:
+
+- the company's **Entity Type**, when it is empty (empty is filed as a legal entity);
+
+- for a natural person, **Jméno** and **Příjmení** on page *EPO podání*;
+
+- for a legal entity, the **Oprávněná osoba** (first name and surname).
 
 Bad-debt corrections on invoices
 ==================================
@@ -113,7 +119,7 @@ On a customer or vendor invoice or credit note of a Czech company, tab *Další 
    * - Oprava podle § 44 ve znění do 31. 3. 2019
      - the old § 44 procedure, only for supplies made up to 31 March 2019
 
-Use the ordinary taxes on the document; the flag is what moves it to the right rows. With ``l10n_cz_vat_return`` the tax goes to row 33 (creditor) or row 34 (debtor) of the VAT return instead of the ordinary rows, and with ``l10n_cz_kh`` the document is reported in section A.4 or B.2 of the control statement whatever its amount.
+Use the ordinary taxes on the document; the flag is what moves it to the right rows. With ``l10n_cz_vat_return`` the document stays on its ordinary rows of the VAT return and its tax is also shown on row 33 (creditor) or row 34 (debtor), and with ``l10n_cz_kh`` the document is reported in section A.4 or B.2 of the control statement whatever its amount.
 
 The field can be changed only while the document is a draft, and changes are logged in the chatter. Odoo refuses the old § 44 value when the corrected invoice (the one the credit note reverses) is dated after 31 March 2019, and refuses the flag altogether on a company that does not file Czech VAT.
 
@@ -134,7 +140,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_statutory``
-- **Version:** 19.0.1.3.5
+- **Version:** 19.0.1.4.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cz``, ``l10n_cssk_core``, ``partner_nace``

@@ -1,7 +1,7 @@
 ---
 title: CZ/SK Financial Statements
 summary: The Slovak and Czech financial statements computed from the ledger, row by row, with a comparative period, figures entered by hand where the books cannot supply them, checks that every account reached a row, and the filing record.
-verified: 19.0.1.10.3
+verified: 19.0.1.11.0
 ---
 
 ## What it is for {#purpose}
@@ -127,6 +127,14 @@ POD runs the form's kontrolné pravidlá, for instance).
    that the authority publishes no XSD for the form exports without
    validation. The file is attached to the statement, which moves to
    **Exported**.
+
+   **What the company still lacks.** A yellow panel at the top of the
+   statement lists these preconditions before you export, each with a link
+   to the record to fix: the missing DIČ / *Tax ID* is marked **Blocks
+   export**; a missing or invalid IČO and a missing *Entity Type* on the
+   company are marked **Check** and do not stop the export. The Czech
+   statements carry no finanční úřad and do not ask for one. See the
+   [core page](module:l10n_cssk_core#readiness).
 2. Submit the file on the authority's portal yourself.
 3. **Mark Submitted** records it: the filed copy is kept, and the statement is
    locked — it cannot be recomputed, re-exported or deleted.

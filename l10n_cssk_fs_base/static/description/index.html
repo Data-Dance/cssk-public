@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_cssk_fs_base/static/description/index_sk.html">Slovenčina</a> · <a href="/l10n_cssk_fs_base/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ/SK Financial Statements</h1>
 <p class="cssk-summary">The Slovak and Czech financial statements computed from the ledger, row by row, with a comparative period, figures entered by hand where the books cannot supply them, checks that every account reached a row, and the filing record.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.10.3</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code>, <a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="/l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Extended by</th><td><a href="/l10n_cssk_fs_xlsx/static/description/index.html"><code>l10n_cssk_fs_xlsx</code></a>, <a href="/l10n_cz_fs/static/description/index.html"><code>l10n_cz_fs</code></a>, <a href="/l10n_sk_fs/static/description/index.html"><code>l10n_sk_fs</code></a>, <a href="/l10n_sk_single_entry_closing/static/description/index.html"><code>l10n_sk_single_entry_closing</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.11.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code>, <a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="/l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Extended by</th><td><a href="/l10n_cssk_fs_xlsx/static/description/index.html"><code>l10n_cssk_fs_xlsx</code></a>, <a href="/l10n_cz_fs/static/description/index.html"><code>l10n_cz_fs</code></a>, <a href="/l10n_sk_fs/static/description/index.html"><code>l10n_sk_fs</code></a>, <a href="/l10n_sk_single_entry_closing/static/description/index.html"><code>l10n_sk_single_entry_closing</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>The statutory financial statements in Slovakia and the Czech Republic are
@@ -182,13 +182,20 @@ POD runs the form's kontrolné pravidlá, for instance).</p>
    that the authority publishes no XSD for the form exports without
    validation. The file is attached to the statement, which moves to
    <strong>Exported</strong>.</li>
-<li>Submit the file on the authority's portal yourself.</li>
-<li><strong>Mark Submitted</strong> records it: the filed copy is kept, and the statement is
-   locked — it cannot be recomputed, re-exported or deleted.</li>
-<li><strong>File it</strong> opens a delivery record for the filing. With only the manual
-   channel installed, it records who filed it on the portal and holds the
-   receipts the portal returned.</li>
 </ol>
+<p><strong>What the company still lacks.</strong> A yellow panel at the top of the
+   statement lists these preconditions before you export, each with a link
+   to the record to fix: the missing DIČ / <em>Tax ID</em> is marked <strong>Blocks
+   export</strong>; a missing or invalid IČO and a missing <em>Entity Type</em> on the
+   company are marked <strong>Check</strong> and do not stop the export. The Czech
+   statements carry no finanční úřad and do not ask for one. See the
+   <a href="/l10n_cssk_core/static/description/index.html#readiness">core page</a>.
+2. Submit the file on the authority's portal yourself.
+3. <strong>Mark Submitted</strong> records it: the filed copy is kept, and the statement is
+   locked — it cannot be recomputed, re-exported or deleted.
+4. <strong>File it</strong> opens a delivery record for the filing. With only the manual
+   channel installed, it records who filed it on the portal and holds the
+   receipts the portal returned.</p>
 <p><strong>Corrective statement</strong>, on a submitted statement, copies it into a new
 draft flagged <em>Corrective</em> (opravná závierka / závěrka) and linked to the
 original. Correct the accounting, compute the copy and file it like any
@@ -233,7 +240,7 @@ export.</p>
 <li>The account mapping follows the standard national chart of accounts and must
   be reviewed with your accountant before the first filing.</li>
 </ul>
-<footer><p>Text checked against module version: 19.0.1.10.3 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text checked against module version: 19.0.1.11.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

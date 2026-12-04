@@ -1,7 +1,7 @@
 ---
 title: SK EC Sales List (Súhrnný výkaz)
 summary: The Slovak EC sales list — súhrnný výkaz — computed from the intra-EU supply taxes of Odoo's Slovak chart and exported as Finančná správa XML in the vzor in force for the period.
-verified: 19.0.1.7.0
+verified: 19.0.1.8.0
 ---
 
 ## What it is for {#purpose}
@@ -89,6 +89,15 @@ there:
 
 Mind the names: *T* means goods (*tovar*) in the Slovak name but triangular in
 the English one.
+
+A 0 % sale tax with code **1** or **2** is on no row of the DP DPH: rows 13
+to 15 of the return are exempt supplies, goods under § 43 and transport or
+export, while a service with its place of supply in another member state is
+outside Slovak VAT and the first buyer's part of a triangular trade is not
+reported there either. Such a tax therefore needs no tag of the VAT return,
+and neither the return's readiness panel nor the statutory check for
+untagged taxes reports it as missing. A code **0** (goods) tax still does
+belong on the return and is reported when it has no tag.
 
 The export also needs the company's VAT number and the tax office set as
 **Default tax authority** — see

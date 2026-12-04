@@ -1,7 +1,7 @@
 ---
 title: Kontrolní hlášení DPH (DPHKH1)
 summary: České kontrolní hlášení (DPHKH1) — oddíly A.1 až B.3 vypočtené z účetnictví s hranicí 10 000 Kč, zkontrolované podle požadavků formuláře a exportované jako XML pro EPO v aktuální struktuře pro jakékoli období.
-verified: 19.0.1.13.0
+verified: 19.0.1.14.1
 ---
 
 ## K čemu slouží {#purpose}
@@ -43,7 +43,10 @@ Odkazy jsou na zákon č. 235/2004 Sb., o dani z přidané hodnoty.
   prodloužit — [§ 101e](law:cz/2004/235). Nové hlášení společnosti, jejíž
   typ osoby je právnická osoba, se proto otevře jako měsíční bez ohledu na
   předchozí hlášení a čtvrtletní hlášení právnické osoby se při exportu
-  odmítne. „Právnická osoba“ je to, co uvádí XML (*typ_ds* podle typu osoby
+  odmítne; [panel připravenosti](module:l10n_cssk_kv_kh_base#readiness)
+  hlášení to oznámí předem, jako položku, která blokuje export. U právnické
+  osoby panel období hlášení s obdobím přiznání k DPH neporovnává.
+  „Právnická osoba“ je to, co uvádí XML (*typ_ds* podle typu osoby
   v [module:l10n_cz_statutory](module:l10n_cz_statutory)); společnost bez
   nastaveného typu osoby se podává, a tedy i kontroluje, jako právnická.
 - **Opravy.** Před uplynutím lhůty lze podané hlášení nahradit **opravným**
@@ -163,7 +166,8 @@ Oprava, jejíž řádek zmizí, se vypíše v chatteru.
 ## Druhy podání a opravy {#usage}
 
 Typy hlášení jsou **Řádné** (B), **Opravné** (O, ve formuláři *řádné/opravné*),
-**Následné** (N) a **Následné/opravné** (E). Hlášení připravte a exportujte
+**Následné** (N) a **Následné/opravné** (E); u českého hlášení se pole jmenuje
+*Druh kontrolního hlášení*, stejně jako ve formuláři. Hlášení připravte a exportujte
 podle [společné příručky](module:l10n_cssk_kv_kh_base#usage). České
 zvláštnosti:
 
@@ -185,6 +189,10 @@ Před vytvořením souboru export zastaví a vyjmenuje chybné doklady, pokud:
 - řádek v A.1 nebo B.1 nemá kód předmětu plnění;
 - následné hlášení nemá datum zjištění ani č.j. výzvy, nebo rychlá odpověď
   nemá č.j. výzvy.
+
+Panel připravenosti ukazuje také kontroly podávajícího z modulu
+[module:l10n_cz_statutory](module:l10n_cz_statutory#export-check): finanční
+úřad (blokuje export) a kdo podává (upozornění).
 
 Odeslání souboru na EPO přímo z Odoo popisuje [module:l10n_cz_epo](module:l10n_cz_epo).
 

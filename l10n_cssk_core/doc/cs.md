@@ -1,7 +1,7 @@
 ---
 title: CZ/SK lokalizace — společné jádro
 summary: Společný základ českých a slovenských zákonných modulů — nastavení, finanční úřady, kontrola IČO, období DPH dokladu, životní cyklus podání a porovnání podaného s vypočteným.
-verified: 19.0.1.22.0
+verified: 19.0.1.28.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -22,7 +22,9 @@ Přímo přináší:
   volitelně s přeúčtováním DPH;
 - **výskyt ve výkazech** u zaúčtovaného dokladu;
 - **společný životní cyklus zákonných podání** — výpočet, export, označení
-  jako podané, dodatečné podání — a obrazovky **Podané vs vypočtené**;
+  jako podané, dodatečné podání — s **panelem připravenosti**, který říká, co
+  společnosti ještě chybí k exportu každého formuláře, a obrazovky **Podané vs
+  vypočtené**;
 - **mapování účtů do výkazů** pro účtové rozvrhy, které nepoužívají čísla účtů
   ze směrné účtové osnovy.
 
@@ -41,6 +43,7 @@ lokalizace**:
 | Výchozí správce daně | Finanční úřad, kterému jsou podání adresována. Nabízejí se jen úřady země daňové příslušnosti společnosti. |
 | DPH přiznaná v pozdějším období | Účet pro přeúčtování DPH — viz [Přeúčtování DPH](#vat-deferral). Prázdné = vypnuto. |
 | Období DPH přijatých dokladů | Datum, podle kterého se přijatá faktura, opravný doklad nebo příjmový doklad zařadí do období DPH: *datum zaúčtování* (výchozí) nebo *DUZP* — viz [Deklarované období DPH](#vat-period-declared). |
+| Připravenost k podání | Jen pro čtení: co společnosti ještě chybí pro každý nainstalovaný zákonný formulář — viz [Připravenost k podání](#readiness). |
 | Deníky závěrky roku | Deníky se zápisy uzavření a otevření účetního roku. Jejich doklady se nezapočítávají do účetní závěrky, daňového přiznání k dani z příjmů ani do finančních výkazů, aby uzavření roku nevynulovalo rozvahu a výsledovku. Prázdné, pokud se rok v této databázi neuzavírá. |
 
 Kompletní sady přidávají do tohoto bloku vlastní přepínače, jeden pro každý
@@ -70,9 +73,13 @@ obchodním rejstříku*, pokud bylo prázdné.
 
 U kontaktů se zemí Česko nebo Slovensko:
 
-- Pole s registračním číslem se jmenuje **IČO** a zobrazuje se i u fyzických
-  osob (Odoo ho jinak ukazuje jen u společností), protože živnostník, který
-  nakoupí přes e-shop, vznikne jako osoba a IČO má.
+- **IČO** se zobrazuje vedle pole DIČ bez ohledu na to, lokalizace Odoo které
+  země je nainstalovaná: český odběratel ve slovenské databázi ho tam má také.
+  Zobrazuje se i u fyzických osob (Odoo ho jinak ukazuje jen u společností),
+  protože živnostník, který nakoupí přes e-shop, vznikne jako osoba a IČO má,
+  a u kontaktní osoby společnosti jen pro čtení, protože tam jde o číslo
+  samotné společnosti. Kopie, kterou Odoo drží v *Prodej a nákup → Různé*, je
+  u těchto partnerů skrytá.
 - IČO se **kontroluje při uložení**: musí mít 6 až 8 číslic a platnou
   kontrolní číslici (vážený součet modulo 11, stejný v obou zemích). Chybná
   hodnota se odmítne se zprávou, která jmenuje společnost — název firmy, DIČ
@@ -80,7 +87,7 @@ U kontaktů se zemí Česko nebo Slovensko:
 - Platné IČO se uloží **doplněné nulami na osm číslic**: z `580007` bude
   `00580007`.
 - Před polem DIČ je **Typ subjektu** pro zařazení partnera v zákonných
-  výkazech.
+  výkazech. Nabízí jen typy země partnera a u partnerů jiných zemí je skrytý.
 
 Kontakty jiných zemí se nekontrolují: německé `HRB 12345` se přijme tak, jak
 je.
@@ -95,8 +102,9 @@ je.
   moduly; vy obvykle jen jeden vyberete. Zobrazují se úřady zemí daňové
   příslušnosti společností právě **zvolených** v přepínači společností: kdo
   pracuje zároveň v české i slovenské společnosti, vidí obojí.
-- **Typy osob / subjektů** — právnická osoba, fyzická osoba a podobně, pro
-  každou zemi, nahrané stejně.
+- **Typy osob / subjektů** — právnická a fyzická osoba pro každou z obou zemí
+  (kódy SK-PO, SK-FO, CZ-PO, CZ-FO), instalované s tímto modulem, takže
+  existují bez ohledu na to, zákonný modul které země je nainstalován.
 - **Mapování účtů do výkazů** — viz [níže](#account-mapping). Vidí ho
   správci účetnictví.
 
@@ -215,11 +223,54 @@ měsíc ve stejném poli. Podání, jehož období není celý kalendářní mě
 čtvrtletí, nebo jehož verze pro ně neplatí, se uloží (koncept nebo
 historické podání tak, jak bylo podáno), ale jeho XML se neexportuje.
 
+**Lhůty pro podání.** Pokud formulář počítá lhůtu pro podání (například
+přiznání k DPH), lhůta, která připadne na sobotu, neděli nebo svátek země, se
+posune na nejbližší pracovní den:
+[§ 27 ods. 4 daňového poriadku č. 563/2009 Z. z.](law:sk/2009/563#paragraf-27.odsek-4)
+a [§ 33 odst. 4 daňového řádu č. 280/2009 Sb.](law:cz/2009/280). Významný den
+(*pamätný deň*) je pracovní den. Výjimkou je přiznání OSS: jeho lhůtu určuje
+právo EU a neposouvá se.
+
 **Historická podání.** Podání převzaté z předchozího systému je ve stavu
 *Historické podání*: zaznamenává, co bylo skutečně podáno, a nelze ho
 vypočítat, exportovat ani podat. Lze k němu vytvořit dodatečné podání a lze ho
 porovnat s tím, co za stejné období vypočte Odoo (*Porovnat s vypočteným*, viz
 níže).
+
+## Připravenost k podání {#readiness}
+
+Přiznání k DPH, kontrolní hlášení, souhrnné hlášení, přiznání OSS, přiznání k
+dani z příjmů, účetní závěrka a několik formulářů zemských modulů ukazují
+nahoře na formuláři žlutý panel, když společnost ještě není připravena
+formulář podat: *Co ještě společnosti chybí pro tento formulář*, jeden řádek
+na položku, každý s odkazem, který otevře záznam k opravě (společnost, daň).
+
+| Označení | Význam |
+|---|---|
+| **Brání exportu** | Kontrola, kterou vynucuje export. Dokud trvá, *Exportovat XML* odmítne se stejným textem — například DIČ společnosti nebo finanční úřad, který vyžaduje zemský modul. |
+| **Zkontrolovat** | Jen upozornění; export nikdy nezastaví. |
+
+Upozornění, která přidává tento modul: země daňové příslušnosti společnosti
+není Česko ani Slovensko; formulář, který identifikuje společnost podle IČO,
+nenajde platné IČO; formulář, který se liší pro právnickou a fyzickou osobu,
+nenajde u společnosti *Typ subjektu*; přiznání k DPH nebo kontrolní hlášení
+je měsíční, ačkoli předchozí přiznání k DPH společnosti bylo čtvrtletní, nebo
+naopak. Každý formulář přidává daně použité v jeho období, které neumí
+přečíst; které, říká jeho vlastní stránka. Je-li nainstalován
+[module:l10n_cssk_guardrails](module:l10n_cssk_guardrails), přiznání k DPH,
+kontrolní hlášení a souhrnné hlášení uvádějí jako upozornění i to, co v jejich
+období našly zákonné kontroly.
+
+Panel se týká kmenových údajů společnosti a nastavení daní, které použila.
+Kontroly samotných řádků výkazu (chybějící DIČ odběratele, kontrolní pravidla
+formuláře) probíhají jako dosud při exportu. Historické podání panel nemá.
+
+*Účetnictví → Konfigurace → Nastavení*, blok **Česká / slovenská
+lokalizace**, **Připravenost k podání** ukazuje totéž pro všechny
+nainstalované formuláře najednou: jeden řádek na formulář, buď *v kmenových
+údajích nic nechybí*, nebo počet položek, který se rozbalí na položky s
+odkazy. Období se tam nevybírá, takže kontroly daní čtou doklady posledních
+dvanácti měsíců.
 
 ## Podané vs vypočtené {#comparisons}
 
@@ -293,5 +344,6 @@ stejně pro náhled, XML i rozpad řádku.
 - Přeúčtování DPH jde do prvního deníku ostatních účetních operací
   společnosti; deník nelze vybrat. Společnost bez něj dostane při zaúčtování
   chybu.
-- *Upozornění exportu* se zobrazí v chatu podání a v oznámení po exportu;
-  formuláře podání je zatím neukazují jako pruh nad formulářem.
+- Panel připravenosti říká, co chybí kmenovým údajům a daním společnosti.
+  Neslibuje, že export projde: kontroly řádků výkazu a ověření vůči schématu
+  přijdou až při exportu.

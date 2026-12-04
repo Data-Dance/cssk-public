@@ -35,7 +35,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_guide``
-- **Version:** 19.0.1.1.0
+- **Version:** 19.0.1.2.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_core``

@@ -1,7 +1,7 @@
 ---
 title: CZ Statutory Reference Data
-summary: The Czech tax offices, taxpayer types and filer details that every Czech electronic filing (EPO) needs, and the bad-debt correction flag on invoices.
-verified: 19.0.1.3.2
+summary: The Czech tax offices and filer details that every Czech electronic filing (EPO) needs, and the bad-debt correction flag on invoices.
+verified: 19.0.1.4.0
 ---
 
 ## What it is for {#purpose}
@@ -14,11 +14,10 @@ it and who prepared it. This module supplies that data once, for all of
 those forms:
 
 - **the Czech tax offices** (*finanční úřady*) with their codes;
-- **the taxpayer types** *Natural person* and *Legal entity* (*Fyzická
-  osoba* and *Právnická osoba* in Slovak and Czech);
 - **the filer details** on the company: the authorised signatory, who
   prepared the filing, and a representative such as a tax adviser;
-- a **check before export** that the company's tax office can be filed;
+- a **check before export** that the company's tax office can be filed,
+  shown in advance on each form's readiness panel;
 - the **bad-debt correction flag** on invoices and credit notes, which the
   VAT return and the control statement read.
 
@@ -26,8 +25,12 @@ It also installs `partner_nace`, from which the VAT return and the DPPO take
 the company's main economic activity (NACE code).
 
 The registers themselves (*Tax Authorities*, *Person / Entity Types*) come
-from [module:l10n_cssk_core](module:l10n_cssk_core); this module fills them
-with Czech data so that none of it loads on a Slovak database.
+from [module:l10n_cssk_core](module:l10n_cssk_core); this module fills the
+tax offices with Czech data so that none of it loads on a Slovak database.
+The taxpayer types *Natural person* and *Legal entity* (*Fyzická osoba* and
+*Právnická osoba* in Slovak and Czech) are part of
+[module:l10n_cssk_core](module:l10n_cssk_core) itself, because a Slovak
+database has Czech customers too.
 
 ## Legal background {#legal}
 
@@ -37,7 +40,7 @@ with Czech data so that none of it loads on a Slovak database.
   insolvency proceedings, among others). A debtor who is a VAT payer must
   then reduce the input tax it deducted —
   [§ 74b of the VAT Act](law:cz/2004/235). Neither is an ordinary credit
-  note: the VAT return reports them on separate rows and the control
+  note: the VAT return reports them on separate rows as well and the control
   statement lists them whatever their amount, which is why the document has
   to say so.
 
@@ -50,7 +53,7 @@ with Czech data so that none of it loads on a Slovak database.
 | Tax Authority (*Finanční úřad*) | The **regional** tax office the company files to, e.g. *Finanční úřad pro Jihomoravský kraj*. Its code is filed as `c_ufo`. |
 | Tax Office (CZ) (*Finanční Úřad (CZ)*) | Odoo's own field: the **territorial workplace** (*územní pracoviště*). Its code is filed as `c_pracufo`. Optional. |
 | Entity Type (*Typ subjektu*) | *Legal entity* or *Natural person*. Decides whether filings are made as a legal entity (`typ_ds` P) or a natural person (F). Empty counts as a legal entity. |
-| NACE (main activity) | On the company's contact; filed as the activity code. |
+| NACE (main activity) | On the company's contact. Filed as the activity code in the form EPO's code list (*číselník Činnosti*) expects: six digits, the CZ-NACE code filled up with zeros on the right (62.10.1 is filed as 621010). |
 
 Both tax-office fields show as *Finanční úřad* in Czech, which is easy to
 mix up: the first is the regional office, the second the workplace. The
@@ -101,7 +104,19 @@ and the export stops with an explanation if:
   the regional office to choose.
 
 The check applies to companies whose fiscal country is the Czech Republic,
-and not to the OSS return, which carries no tax office.
+and not to the OSS return or the financial statements, which carry no tax
+office.
+
+The same checks are shown before you export, on the readiness panel at the
+top of each form (see [what the company still lacks](module:l10n_cssk_core#readiness)),
+marked *Blocks export* and linked to the company or the office to fix. For
+the VAT return, the control statement and the EC sales list the panel also
+asks, as advisory items that never stop the export, who files:
+
+- the company's **Entity Type**, when it is empty (empty is filed as a legal
+  entity);
+- for a natural person, **Jméno** and **Příjmení** on page *EPO podání*;
+- for a legal entity, the **Oprávněná osoba** (first name and surname).
 
 ## Bad-debt corrections on invoices {#bad-debt}
 
@@ -116,8 +131,8 @@ correction of tax on an unrecoverable receivable:
 
 Use the ordinary taxes on the document; the flag is what moves it to the
 right rows. With [module:l10n_cz_vat_return](module:l10n_cz_vat_return) the
-tax goes to row 33 (creditor) or row 34 (debtor) of the VAT return instead of
-the ordinary rows, and with [module:l10n_cz_kh](module:l10n_cz_kh) the
+document stays on its ordinary rows of the VAT return and its tax is also
+shown on row 33 (creditor) or row 34 (debtor), and with [module:l10n_cz_kh](module:l10n_cz_kh) the
 document is reported in section A.4 or B.2 of the control statement whatever
 its amount.
 

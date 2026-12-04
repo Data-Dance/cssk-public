@@ -1,7 +1,7 @@
 ---
 title: Zálohové faktúry (predaj)
 summary: Zálohová (preddavková) faktúra ako samostatný doklad, faktúra ku každej prijatej platbe a odpočet preddavku na vyúčtovacej faktúre.
-verified: 19.0.2.8.5
+verified: 19.0.2.9.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -157,6 +157,16 @@ potvrdený a časť ešte nie je uhradená. Platba môže prísť štyrmi spôso
 - **Z bankového výpisu**, automaticky alebo sprievodcom, s modulom
   [module:sale_order_advance_invoice_payment_match](module:sale_order_advance_invoice_payment_match).
 
+Zákazník, ktorý na portáli zvolil *Bankový prevod*, zanechá na preddavku
+čakajúcu transakciu. Keď sa platba potom zaeviduje alebo spáruje z bankového
+výpisu, čakajúci prevod rovnakej sumy sa s ňou označí ako dokončený, a keď je
+preddavok uhradený celý, prevody, ktoré ešte čakajú, sa zrušia. Dobierka a
+prevody spoločné s inými objednávkami zostanú bez zmeny.
+
+Dátum úhrady preddavku je **deň, keď peniaze prišli**: dátum samotnej
+platby, pri prevode spárovanom z bankového výpisu dátum výpisu, nie deň, keď
+ju niekto zaevidoval alebo spároval.
+
 ## Faktúra k prijatej platbe {#tax-document}
 
 Keď je preddavok čo i len čiastočne uhradený, **Stav zaúčtovania** sa zmení z
@@ -169,8 +179,9 @@ Faktúra k prijatej platbe:
 
 - je faktúrou zákazníkovi v denníku TDADV, rozdelenou podľa sadzieb DPH v
   pomere riadkov preddavku;
-- má ako dátum zdaniteľného plnenia **dátum prijatia platby** a riadok
-  „Platba zálohovej faktúry ADV00042 prijatá dňa …“;
+- má ako dátum zdaniteľného plnenia **dátum prijatia platby** (deň, keď
+  peniaze prišli, pozri vyššie) a riadok „Platba zálohovej faktúry ADV00042
+  prijatá dňa …“ v jazyku a formáte dátumu zákazníka;
 - účtuje sumu bez DPH na účet prijatých preddavkov (324000, pri dlhodobom
   preddavku 475000) a pohľadávku na **zúčtovací účet**;
 - tlačí sa ako **Daňový doklad** s *Dátumom vystavenia*, *Dátumom úhrady*

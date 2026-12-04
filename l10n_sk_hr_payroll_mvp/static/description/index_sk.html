@@ -116,6 +116,12 @@ pásky — a <em>Generovať</em> ho potom zostaví nanovo.</p>
 <p>Generovanie sa zastaví s hlásením, ak spoločnosti chýba IČO alebo platný
 variabilný symbol, ak zamestnanec nemá platné rodné číslo alebo ak za mesiac
 neexistuje žiadna výplatná páska.</p>
+<p>Na oboch mzdových jadrách výkaz kontroluje poistné základy, ktoré si každá
+výplatná páska uložila pri výpočte. Naďalej vykazuje hrubú mzdu, takže sa
+nemení žiadna suma; výplatnú pásku vypočítanú skôr, než jej jadro začalo
+základy ukladať, alebo neskôr zmenenú, však výkaz uvedie v upozornení. Výkaz
+sa vygeneruje aj tak: opravný MVP neexistuje, takže pre chýbajúce záznamy sa
+nikdy nezastaví. Pozri <a href="/l10n_sk_hr_payroll_base/static/description/index_sk.html#recorded-funds">Uchované poistné základy</a>.</p>
 <h2 id="output">Obsah výkazu</h2>
 <p>Každý fond sa berie z riadkov výplatných pások s pevným kódom mzdového
 pravidla:</p>
@@ -198,7 +204,7 @@ a sumy zamestnanca za jednotlivé fondy.</p>
 <li>Overenie voči schéme kontroluje tvar súboru, nie sumy. Prvý podaný výkaz
   odsúhlaste s výplatnými páskami ručne.</li>
 </ul>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/461/">Zákon č. 461/2003 Z. z. o sociálnom poistení</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.1.3 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/461/">Zákon č. 461/2003 Z. z. o sociálnom poistení</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.1.4 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

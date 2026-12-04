@@ -1,7 +1,7 @@
 ---
 title: CZ VAT Control Statement (Kontrolní hlášení)
 summary: The Czech kontrolní hlášení (DPHKH1) — sections A.1 to B.3 computed from the books with the 10 000 CZK split, checked against the form's requirements and exported as the EPO XML in the current structure for any period.
-verified: 19.0.1.13.0
+verified: 19.0.1.14.1
 ---
 
 ## What it is for {#purpose}
@@ -45,7 +45,11 @@ hodnoty. Statutory terms are given in Czech, as on the form.
   cannot be extended — [§ 101e](law:cz/2004/235). A new statement of a
   company whose person type is a legal person therefore opens monthly,
   whatever its previous statements were, and a quarterly statement of a
-  legal person is refused at export. "Legal person" is what the XML states
+  legal person is refused at export; the
+  [readiness panel](module:l10n_cssk_kv_kh_base#readiness) of the statement
+  says so beforehand, as an item that blocks export. For a legal person the
+  panel does not compare the statement's period with the VAT return's.
+  "Legal person" is what the XML states
   (*typ_ds* from the person type in
   [module:l10n_cz_statutory](module:l10n_cz_statutory)); a company with no
   person type set is filed, and so checked, as one.
@@ -173,7 +177,8 @@ disappears is listed in the chatter.
 ## Filing types and corrections {#usage}
 
 The statement types are **Řádné** (B), **Opravné** (O, *řádné/opravné* on the
-form), **Následné** (N) and **Následné/opravné** (E). Prepare and export the
+form), **Následné** (N) and **Následné/opravné** (E); on a Czech statement the
+field is labelled *Druh kontrolního hlášení*, as on the form. Prepare and export the
 statement as in the [shared guide](module:l10n_cssk_kv_kh_base#usage). Czech
 specifics:
 
@@ -196,6 +201,10 @@ Before rendering, the export stops and names the documents at fault when:
 - a row in A.1 or B.1 has no kód předmětu plnění;
 - a následné hlášení has neither the discovery date nor the č.j. výzvy, or a
   quick answer has no č.j. výzvy.
+
+The readiness panel also shows the filer checks of
+[module:l10n_cz_statutory](module:l10n_cz_statutory#export-check): the
+finanční úřad (blocks export) and who files (advisory).
 
 To send the file to EPO from Odoo, see [module:l10n_cz_epo](module:l10n_cz_epo).
 

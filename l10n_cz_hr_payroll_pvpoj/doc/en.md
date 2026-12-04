@@ -1,7 +1,7 @@
 ---
 title: CZ Social Insurance Overview (PVPOJ)
 summary: The monthly přehled o výši pojistného for the ČSSZ — the employer's total social insurance premium for a month, summed from the payslips and exported as XML in the PVPOJ 2025 structure.
-verified: 19.0.1.1.5
+verified: 19.0.1.2.0
 ---
 
 ## What it is for {#purpose}
@@ -105,16 +105,20 @@ by then files those months. A month before 2025 is refused too: only the
 |---|---|
 | employer assessment base, band A (`zakladZamestnavateleA`) | the sum of the employees' monthly assessment bases, each rounded **up** to whole koruny (*§ 5d*). An employee's base is taken from his *Social Insurance (Employer)* line (`SOCIALER`) — the gross capped at the annual maximum assessment base; an employee with no such line (a month he is not insured) adds nothing |
 | employer premium, band A (`pojistneZamestnavateleA`) and in total | 24.8 % of that total base, rounded **up** once, on the company total (*§ 7 odst. 1 písm. a) a odst. 3*) |
-| employee premium (`pojistneZamestnance`) | the sum of each employee's *Social Insurance Total (Employee)* (`SOCIALEETOT`), rounded **up** per employee |
+| employee premium (`pojistneZamestnance`) | the sum of each employee's *Social Insurance Total (Employee)* (`SOCIALEETOT`), rounded **up** per employee; for a working pensioner, the premium **before** the discount below |
 | total premium (`pojistneCelkem`) | employer + employee premium |
 | discount block (`slevaZamestnavatele`) | count and sum of the assessment bases of the employees who have a discount; the discount itself is 5 % of that sum, rounded **up** (*§ 7b odst. 1*) |
-| amount to pay (`pojistneUhrada`) | total premium less the discount |
+| working pensioners' discount (`slevyZamestnancu`) | count and sum of the assessment bases of the employees whose payslip has a *Working Pensioner Discount (Employee)* line (`SOCIAL_PENSIONER`), and the total of those lines — 6.5 % of each employee's base, rounded **up** per employee on the payslip |
+| amount to pay (`pojistneUhrada`) | total premium less the employer's discount and the working pensioners' discount |
 | discount annex (`slevaZamestnanci`) | per discounted employee: name, date of birth, assessment base (not the gross), the reason letter (a–g) from the discount category, and the weekly hours of the working schedule |
 | type of overview | always *N* (regular) |
 | date filled in | the day you click *Generate* |
 
 When no payslip of the month carries a discount, the discount block and annex
-are left out.
+are left out; likewise the working pensioners' block when no payslip has the
+pensioner discount. Whether an employee gets it is set by *Working pensioner
+discount* on the contract, see the
+[Czech payroll guide](module:l10n_cz_hr_payroll_base).
 
 ## Limitations {#limitations}
 

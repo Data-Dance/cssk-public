@@ -1,7 +1,7 @@
 ---
 title: Elektronické faktury ISDOC
 summary: Odesílá faktury a opravné daňové doklady odběratelům jako soubory ISDOC 6.0.2, vložené i do PDF faktury, a z přijatých souborů ISDOC vytváří koncepty přijatých faktur.
-verified: 19.0.1.4.2
+verified: 19.0.1.4.4
 ---
 
 ## K čemu slouží {#purpose}

@@ -1,7 +1,7 @@
 ---
 title: Přiznání k DPH OSS — režim Unie (OSSEI1)
 summary: České přiznání ve zvláštním režimu jednoho správního místa, režim Evropské unie, jako formulář EPO OSSEI1 ověřený proti úřednímu schématu.
-verified: 19.0.1.0.1
+verified: 19.0.1.1.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -71,7 +71,9 @@ Co soubor obsahuje:
 ## Nastavení {#setup}
 
 - **DIČ** společnosti musí být české: `CZ` a 8 až 10 číslic. Export jiné
-  odmítne dřív, než by to udělalo EPO.
+  odmítne dřív, než by to udělalo EPO, a
+  [panel připravenosti](module:l10n_cssk_oss_base#export) přiznání to ukáže
+  předem jako položku, která blokuje export.
 - Verze formuláře se nainstaluje s modulem. Na každém přiznání zvolte
   *DAP OSS — režim EU (OSSEI1)*.
 - Daně OSS v Odoo nastavte podle

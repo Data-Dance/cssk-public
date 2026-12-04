@@ -79,6 +79,8 @@ The module sets the transaction code on the intra-EU taxes of every company that
 
 Mind the names: *T* means goods (*tovar*) in the Slovak name but triangular in the English one.
 
+A 0 % sale tax with code **1** or **2** is on no row of the DP DPH: rows 13 to 15 of the return are exempt supplies, goods under § 43 and transport or export, while a service with its place of supply in another member state is outside Slovak VAT and the first buyer's part of a triangular trade is not reported there either. Such a tax therefore needs no tag of the VAT return, and neither the return's readiness panel nor the statutory check for untagged taxes reports it as missing. A code **0** (goods) tax still does belong on the return and is reported when it has no tag.
+
 The export also needs the company's VAT number and the tax office set as **Default tax authority** — see setting up the framework. The header of the form is filled from the company: name, street and house number, ZIP, city, phone and e-mail. The house number (*číslo*) is the number at the end of **Street** ("Hlavná 12" gives *ulica* "Hlavná" and *číslo* "12"), or the street-number fields where the address is kept split; *Street 2* is filed as the house number only when it holds nothing but a number.
 
 Preparing and filing
@@ -127,7 +129,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_ec_sales``
-- **Version:** 19.0.1.7.0
+- **Version:** 19.0.1.8.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_ec_summary_base``, ``l10n_sk``, ``l10n_sk_statutory``

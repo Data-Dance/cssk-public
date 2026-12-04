@@ -1,7 +1,7 @@
 ---
 title: SK Pension Insurance Record Sheet (ELDP)
 summary: The evidenčný list dôchodkového poistenia for a calendar year — each employee's pension assessment base and insured period, built from the year's payslips and exported as a batch XML for the Sociálna poisťovňa.
-verified: 19.0.1.1.4
+verified: 19.0.1.1.5
 ---
 
 ## What it is for {#purpose}
@@ -90,6 +90,13 @@ the name is the surname** and everything before it the first name; with
 
 Generation stops if the company data above are incomplete, if an employee has
 no valid birth number or date of birth, or if the year has no payslips.
+
+On both payroll engines the ELDP checks the insurance bases each payslip
+recorded when it was computed. No figure changes. Its periods end in 2025, and
+payslips computed then have no recorded bases, so an ELDP is generated as
+before and shows a warning naming them. It has no corrective variant and never
+stops for missing records. See
+[Insurance bases kept with payroll](module:l10n_sk_hr_payroll_base#recorded-funds).
 
 ## What each record contains {#output}
 

@@ -1,7 +1,7 @@
 ---
 title: SK MVP — mesačný výkaz poistného a príspevkov
 summary: Mesačný výkaz poistného a príspevkov pre Sociálnu poisťovňu zostavený z výplatných pások mesiaca — sumy za fondy a príloha po zamestnancoch, export do XML overený voči oficiálnej schéme.
-verified: 19.0.1.1.3
+verified: 19.0.1.1.4
 ---
 
 ## Na čo slúži {#purpose}
@@ -82,6 +82,13 @@ pásky — a *Generovať* ho potom zostaví nanovo.
 Generovanie sa zastaví s hlásením, ak spoločnosti chýba IČO alebo platný
 variabilný symbol, ak zamestnanec nemá platné rodné číslo alebo ak za mesiac
 neexistuje žiadna výplatná páska.
+
+Na oboch mzdových jadrách výkaz kontroluje poistné základy, ktoré si každá
+výplatná páska uložila pri výpočte. Naďalej vykazuje hrubú mzdu, takže sa
+nemení žiadna suma; výplatnú pásku vypočítanú skôr, než jej jadro začalo
+základy ukladať, alebo neskôr zmenenú, však výkaz uvedie v upozornení. Výkaz
+sa vygeneruje aj tak: opravný MVP neexistuje, takže pre chýbajúce záznamy sa
+nikdy nezastaví. Pozri [Uchované poistné základy](module:l10n_sk_hr_payroll_base#recorded-funds).
 
 ## Obsah výkazu {#output}
 

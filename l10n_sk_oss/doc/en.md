@@ -1,7 +1,7 @@
 ---
 title: SK OSS VAT Return (DPOSS_EU, Union scheme)
 summary: The Slovak One-Stop-Shop return for the Union scheme as the Finančná správa eForm DPOSS_EUv01, on the EU-wide return structure, validated against the official schema.
-verified: 19.0.1.0.1
+verified: 19.0.1.1.0
 ---
 
 ## What it is for {#purpose}
@@ -93,7 +93,9 @@ validates but loads into the portal form as an empty return.
 
 - The company's **Tax ID** must be an IČ DPH: `SK` followed by 10 digits (a
   number entered without the prefix is accepted and written with it). The
-  export refuses anything else.
+  export refuses anything else, and the return's
+  [readiness panel](module:l10n_cssk_oss_base#export) shows it beforehand as
+  an item that blocks export.
 - The form version is installed with the module. Choose
   *DP DPH — úprava pre Úniu (DPOSS_EUv01)* on each return.
 - Set up Odoo's OSS taxes as the

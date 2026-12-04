@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/edi_base/static/description/index_sk.html">Slovenčina</a> · <a href="/edi_base/static/description/index_cs.html">Čeština</a></nav>
 <h1>EDI Base</h1>
 <p class="cssk-summary">The common ground of every EDI and Peppol connection — the EDI message log, its states, sending and receiving, and the partner settings all providers share.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.9.3</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>account_add_gln</code></td></tr><tr><th>Extended by</th><td><code>edi_base_gs1</code>, <a href="/edi_base_peppol/static/description/index.html"><code>edi_base_peppol</code></a>, <code>edi_base_purchase</code>, <code>edi_base_queue_job</code>, <code>edi_base_sale</code>, <code>edi_editel_base</code>, <code>edi_epostak_base</code>, <code>edi_grit_base</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.10.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>account_add_gln</code></td></tr><tr><th>Extended by</th><td><code>edi_base_gs1</code>, <a href="/edi_base_peppol/static/description/index.html"><code>edi_base_peppol</code></a>, <code>edi_base_purchase</code>, <code>edi_base_queue_job</code>, <code>edi_base_sale</code>, <code>edi_editel_base</code>, <code>edi_epostak_base</code>, <code>edi_grit_base</code></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>Every electronic document Odoo exchanges with a trading partner through an
@@ -133,8 +133,9 @@ Peppol e-invoicing, <a href="/edi_base_peppol/static/description/index.html"><co
 <h2 id="messages">The message log</h2>
 <p><em>EDI → Messages</em> lists every message, newest first. Red rows are in error,
 orange rows carry a warning or come from a test environment, grey rows are
-done. Filters: <em>Inbound</em>, <em>Outbound</em>, <em>Test Mode</em>, <em>Production</em>, <em>Errors</em>,
-<em>Pending</em> (draft, ready or received), <em>Done</em>, <em>Peppol BIS3</em>; grouping by
+done or cancelled. Filters: <em>Inbound</em>, <em>Outbound</em>, <em>Test Mode</em>, <em>Production</em>,
+<em>Errors</em>, <em>Pending</em> (draft, ready or received), <em>Waiting to Send</em> (outbound,
+in draft, ready or queued), <em>Done</em>, <em>Cancelled</em>, <em>Peppol BIS3</em>; grouping by
 provider, message type, direction, state or partner.</p>
 <p>The message form shows:</p>
 <table>
@@ -201,7 +202,8 @@ message belongs to are added by the sale, purchase and Peppol modules, which
 also put an <strong>EDI Messages</strong> tab on those documents.</p>
 <p>A message belongs to the <strong>company of the document it was created for</strong>, not
 to the company the user happened to be working in, and it is sent and
-processed as that company.</p>
+processed as that company. Users see only the messages of the companies they
+are allowed to work in, plus messages without a company.</p>
 <h2 id="states">States</h2>
 <table>
 <thead>
@@ -247,6 +249,11 @@ processed as that company.</p>
 <td>finished: for some providers this means delivery to the recipient was confirmed (see the provider's guide)</td>
 <td>processed: the order, bill or response was created or recorded</td>
 </tr>
+<tr>
+<td>Cancelled</td>
+<td>withdrawn before it was transmitted; it will not be sent (<a href="#cancel">cancelling</a>)</td>
+<td>—</td>
+</tr>
 </tbody>
 </table>
 <p>What <em>Sent</em> and <em>Done</em> prove differs by provider. For ePošťák, <em>Sent</em> means
@@ -262,7 +269,8 @@ you press the provider's send button. To send or re-send a message yourself:</p>
   <em>Draft</em>, <em>Ready</em>, <em>Queued</em> or <em>Error</em>;</li>
 <li>several at once: select them in the list, <em>Actions → Send (queue
   dispatch)</em>. A dialog lists what will be sent and what will be skipped
-  (inbound messages, messages already sent or done) before anything happens.</li>
+  (inbound messages, messages already sent, done or cancelled) before
+  anything happens.</li>
 </ul>
 <p>Sending clears the previous error, moves the message to <strong>Queued</strong> and writes
 a line on the order, delivery or invoice it belongs to ("… queued for
@@ -292,6 +300,31 @@ dispatch via …").</p>
 </ul>
 <p>The choice is the provider's, not the database's, so a database with both
 never sends one message twice.</p>
+<p>Just before a message is transmitted, by either way, it is checked once more.
+A message cancelled since it was queued is not sent. A message being
+cancelled or edited at that very moment is skipped and looked at again on
+the next attempt. And a message whose document no longer allows it — for
+example a Peppol invoice that was reset to draft — is cancelled, with the
+reason, instead of sent.</p>
+<h3 id="cancel">Cancelling a message</h3>
+<p>An outbound message that was generated but must not go out can be withdrawn
+(EDI Manager): <strong>Cancel</strong> on the message form, or select several in the list
+and choose <em>Actions → Cancel (will not be sent)</em>. This works for outbound
+messages in <em>Draft</em>, <em>Ready</em>, <em>Queued</em> or <em>Error</em> that the provider never
+took; a message in <em>Error</em> that the provider had accepted (it carries the
+provider's interchange ID) cannot be cancelled, and neither can a message
+already <em>Sent</em> or <em>Done</em> — nothing here recalls a document that left. If one
+of the selected messages does not qualify, nothing is cancelled and the error
+names it.</p>
+<p>A cancelled message moves to <strong>Cancelled</strong>; neither <em>Send</em> nor a bulk send
+picks it up again, and it cannot be sent later. The reason (who cancelled it)
+is noted on the message and on the order, delivery or invoice it was
+generated for.</p>
+<p>Generating the Editel INVOIC of an invoice again
+(<code>edi_editel_sale</code>) cancels the same way the
+earlier messages for that invoice still in <em>Draft</em> or <em>Ready</em>, so they are
+not sent as duplicates. One already queued or in error is left for you to
+decide.</p>
 <h2 id="receiving">Receiving</h2>
 <p>Each provider has its own scheduled action that collects new documents. For
 every document:</p>
@@ -376,7 +409,7 @@ does not:</p>
 <li>Messages cannot be deleted from the user interface; nobody has delete
   rights on them.</li>
 </ul>
-<footer><p>Text checked against module version: 19.0.1.9.2 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text checked against module version: 19.0.1.10.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

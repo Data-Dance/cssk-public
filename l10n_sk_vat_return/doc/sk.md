@@ -1,7 +1,7 @@
 ---
 title: SK Daňové priznanie k DPH
 summary: Slovenské daňové priznanie k DPH vypočítané z daňových značiek slovenskej účtovej osnovy Odoo, vo vzore platnom pre dané obdobie, exportované ako XML finančnej správy a overené voči jej XSD.
-verified: 19.0.1.19.0
+verified: 19.0.1.22.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -24,6 +24,11 @@ Dodáva:
   (letenka, zahraničné mýto);
 - sprievodcu **opravou odpočítanej dane podľa § 53b** pri nezaplatených
   faktúrach;
+- **pomerné odpočítanie dane podľa § 50**: nákupné dane, ktoré odpočítavajú
+  koeficientom, a ročný záznam koeficientu s vysporiadaním na konci roka
+  ([nižšie](#par50));
+- riadky 26 a 27 na strane dobropisu pri daniach **nevymožiteľnej pohľadávky
+  podľa § 25a** ([nižšie](#par25a));
 - archivované sadzby spred roka 2025 (20 % a 10 %) na import starších dokladov.
 
 Ako priznanie založiť, vypočítať, skontrolovať, exportovať a podať, opisuje
@@ -120,7 +125,8 @@ Okrem [nastavenia spoločného základu](module:l10n_cssk_vat_return_base#setup)
 - **Údaje spoločnosti v hlavičke XML**: IČ DPH z poľa *DIČ/IČ DPH* (musí to byť
   `SK` a desať číslic; *DIČ* sa do XML zapíše z poľa **DIČ** spoločnosti, a ak
   je prázdne, to isté číslo bez `SK`), daňový úrad z poľa **Daňový úrad** (jeho kód pre podanie),
-  názov, ulica a číslo, PSČ, obec, telefón a e-mail. *Číslo* je číslo na konci
+  názov, ulica a číslo, PSČ, obec, telefón (bez medzier, lebo tlačivo
+  pripúšťa najviac 13 znakov) a e-mail. *Číslo* je číslo na konci
   poľa **Ulica** („Mlynská 1234/5“ dá *ulica* „Mlynská“ a *číslo* „1234/5“),
   prípadne polia čísla domu, ak sa adresa vedie rozdelená. **Ulica2** sa ako
   číslo podá, len ak obsahuje iba číslo — budova, poschodie či c/o nikdy;
@@ -160,7 +166,10 @@ pre vzor (vo vzore 2025 19, 5 a 23 %); táto kontrola len varuje, na formulári
 priznania.
 
 Export sa zastaví aj vtedy, ak spoločnosť nemá **Daňový úrad** s kódom pre
-podanie, lebo schéma by inak priznanie s prázdnym daňovým úradom prijala. Ak nie
+podanie, lebo schéma by inak priznanie s prázdnym daňovým úradom prijala. Tieto
+kontroly údajov spoločnosti (tvar IČ DPH či DIČ a daňový úrad) ukazuje vopred aj
+[panel pripravenosti](module:l10n_cssk_vat_return_base#readiness) priznania,
+označené *Blocks export*. Ak nie
 je vyplnená *Oprávnená osoba*, export varuje: je to správne, ak daňový subjekt
 podáva sám za seba.
 
@@ -274,6 +283,58 @@ z toho, čo sa zaplatilo od opravy, s dnešným dátumom, nikdy viac, než sa
 opravilo. Do verzie 19.0.1.16.2 sa pri faktúre čiastočne zaplatenej pred
 opravou vrátilo priveľa; také faktúry skontrolujte. Záložka
 *Ďalšie informácie* faktúry ukazuje jej *Stav § 53b* a zápisy opráv.
+
+## Pomerné odpočítanie dane podľa § 50 {#par50}
+
+Platiteľ, ktorého nákupy slúžia na plnenia s nárokom na odpočítanie dane aj
+na plnenia oslobodené bez neho (§ 28 až § 42), odpočítava ich daň len
+pomerne: počas roka koeficientom z predchádzajúceho roka a v poslednom
+zdaňovacom období roka rok vysporiada koeficientom vypočítaným z plnení
+tohto roka ([§ 50](law:sk/2004/222#paragraf-50)).
+
+Modul pridáva nákupné dane **23% K**, **19% K** a **5% K** (pomerný odpočet).
+Každá rozdelí daň z faktúry: odpočítateľná časť ide na účet DPH na vstupe do
+svojho riadku odpočtu (r21, r20, r20a; pri dobropise r28), zvyšok sa pripočíta
+k nákladu na nákup. Používajte ich na faktúrach za nákupy, ktoré slúžia obom
+druhom plnení. Existujúce slovenské spoločnosti ich dostanú pri aktualizácii.
+
+*Účtovníctvo → Účtovníctvo → Koeficient pomerného odpočtu (§ 50)* má jeden
+záznam na spoločnosť a rok:
+
+| Pole | Význam |
+|---|---|
+| Coefficient used (%) | Konečný koeficient predchádzajúceho roka, použitý celý rok; v prvom roku ten, ktorý platiteľ odhadol a dohodol so správcom dane. |
+| Supplies with the right to deduct | Vypočíta sa: základy dane v r01, r01a, r03, r14, r15 a r24 za rok. |
+| Exempt supplies without the right to deduct | Vypočíta sa: základy oslobodených plnení podľa § 28 až § 42 (vlastná značka riadku 13). |
+| Excluded under § 50 ods. 4 | Zadáva sa ručne: plnenia, ktoré sa do koeficientu nezahŕňajú (predaj vlastného investičného majetku, príležitostné transakcie s nehnuteľnosťami a finančné transakcie). Kladná suma sa odpočíta od plnení s nárokom, záporná od oslobodených plnení. |
+| Final coefficient (%) | Vypočíta sa z plnení roka a zaokrúhli **nahor** na celé percento; dá sa aj zapísať. |
+| Settlement journal, Cost account for the difference | Kam sa zaúčtuje vysporiadanie. |
+
+1. **Apply to the § 50 taxes** zapíše použitý koeficient do troch daní. Už
+   zaúčtované faktúry si ponechajú to, s čím boli zaúčtované.
+2. Po skončení roka **Compute final coefficient**.
+3. **Post year-end settlement** zaúčtuje zápis k 31. decembru: pri každej
+   sadzbe presunie rozdiel medzi daňou, ktorú dovoľuje konečný koeficient, a
+   daňou odpočítanou počas roka medzi účtom DPH na vstupe a nákladovým účtom,
+   v riadku r19, r18 alebo r18a. Zároveň založí záznam na ďalší rok s konečným
+   koeficientom ako použitým.
+
+## Oprava pri nevymožiteľnej pohľadávke podľa § 25a: riadky 26 a 27 {#par25a}
+
+Slovenská osnova Odoo má dane na opravu základu dane pri nevymožiteľnej
+pohľadávke ([§ 25a](law:sk/2004/222#paragraf-25a)): *23 % POH*, *19 % POH*
+a *5 % POH* (*23% BAD DEBT* … v anglickom rozhraní). Štandardná osnova im
+dáva riadky 26 a 27 len na strane faktúry, čo je neskoršie zvýšenie základu
+podľa ods. 8. Samotná oprava je opravný doklad zaúčtovaný ako dobropis
+odberateľovi a na tej strane dane nemali žiadny riadok, takže sa do priznania
+nedostala, hoci kontrolný výkaz ju už uvádzal v C.1 alebo D.2.
+
+Modul pridá riadky 26 (základ) a 27 (daň) aj na stranu dobropisu týchto daní
+vrátane archivovaných kópií so staršími sadzbami, a to pri každom načítaní
+osnovy aj pri aktualizácii. Pri aktualizácii na 19.0.1.22.0 označí aj už
+zaúčtované riadky, a to aj v uzamknutých obdobiach. Priznanie za také obdobie
+vypočítané pred aktualizáciou sa po prepočítaní zmení; ak bolo podané, opraví
+ho dodatočné priznanie.
 
 ## Historické sadzby {#historic-rates}
 

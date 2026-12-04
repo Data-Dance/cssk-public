@@ -61,7 +61,7 @@ What the file contains:
 Setting it up
 ===============
 
-- The company's **Tax ID** must be a Czech DIČ: ``CZ`` followed by 8 to 10 digits. The export refuses anything else before EPO would.
+- The company's **Tax ID** must be a Czech DIČ: ``CZ`` followed by 8 to 10 digits. The export refuses anything else before EPO would, and the return's readiness panel shows it beforehand as an item that blocks export.
 
 - The form version is installed with the module. Choose *DAP OSS — režim EU (OSSEI1)* on each return.
 
@@ -97,7 +97,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_oss``
-- **Version:** 19.0.1.0.1
+- **Version:** 19.0.1.1.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_oss_base``, ``l10n_cz``

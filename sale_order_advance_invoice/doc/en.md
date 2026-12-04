@@ -1,7 +1,7 @@
 ---
 title: Advance Invoices (Sales)
 summary: Advance (proforma) invoices as their own documents, a tax document for every payment received on them, and the deduction of the advance on the final invoice.
-verified: 19.0.2.8.5
+verified: 19.0.2.9.0
 ---
 
 ## What it is for {#purpose}
@@ -158,6 +158,17 @@ it is still unpaid. A payment can arrive in four ways:
 - **From the bank statement**, automatically or with a wizard, with
   [module:sale_order_advance_invoice_payment_match](module:sale_order_advance_invoice_payment_match).
 
+A customer who chose *Wire Transfer* on the portal leaves a pending
+transaction on the advance. When the payment is then registered or matched
+from the bank statement, a pending wire transfer of the same amount is marked
+done with it, and once the advance is fully paid the wire transfers still
+pending are cancelled. Cash on delivery and transfers shared with other orders
+are left alone.
+
+The advance's paid date is **the day the money arrived**: the payment's own
+date, which for a transfer matched from the bank statement is the
+statement's date, not the day somebody registered or matched it.
+
 ## The tax document for the payment {#tax-document}
 
 Once something is paid, the advance's **Accounting Status** moves from
@@ -170,8 +181,9 @@ The tax document:
 
 - is a customer invoice in the TDADV journal, split by VAT rate in proportion
   to the advance's lines;
-- has the **payment date** as its taxable supply date and a line reading
-  "Payment received for Advance Invoice ADV00042 on …";
+- has the **payment date** (the day the money arrived, see above) as its
+  taxable supply date and a line reading "Payment received for Advance
+  Invoice ADV00042 on …", written in the customer's language and date format;
 - puts the net amount on the received-advance account (324000, or 475000 for
   a long-term advance) and the receivable on the **clearing account**;
 - prints as **Tax Document**, with *Issue Date*, *Date Paid* in place of the

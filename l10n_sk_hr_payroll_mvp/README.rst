@@ -70,6 +70,8 @@ Preparing the statement
 
 Generation stops with a message if the company has no IČO or no valid variable symbol, if an employee has no valid birth number, or if there are no payslips for the month.
 
+On both payroll engines the statement checks the insurance bases each payslip recorded when it was computed. It still reports the gross wage, so no figure changes; but a payslip computed before its engine kept those bases, or changed afterwards, is named in a warning on the statement. The statement is generated all the same: there is no corrective MVP, so it never stops for missing records. See Insurance bases kept with payroll.
+
 What the statement contains
 =============================
 

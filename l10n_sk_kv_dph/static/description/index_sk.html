@@ -184,6 +184,15 @@ Finančnou správou. Súbor schémy neuvádza, kedy bol upravený, takže neskor
   naďalej dostali do A.1. S pokladnicou Odoo (Point of Sale) nainštalujte
   <a href="/l10n_sk_kv_dph_pos/static/description/index_sk.html"><code>l10n_sk_kv_dph_pos</code></a>: predaje každej
   pokladničnej relácie idú do D.1 aj bez tohto nastavenia.</li>
+<li><strong>Predaje zaúčtované v pokladničnom denníku (D.1).</strong> Účtovný zápis (nie
+  faktúra) v denníku typu <em>Hotovosť</em> so <em>Smerom DPH</em> nastaveným na dodanie
+  a s odberateľom, ktorý nie je zdaniteľnou osobou, je pokladničný doklad:
+  platiteľ prijíma hotovosť za predaj len cez eKasu, preto sa vykáže ako
+  obrat z eKasy v D.1 bez akéhokoľvek nastavenia a vrátenie peňazí zaúčtované
+  rovnako sa s ním započíta. Faktúra uhradená v hotovosti zostáva v D.2,
+  lebo eKasa túto platbu eviduje ako <em>úhradu faktúry</em>, ktorá nie je obratom.
+  Predajný denník iného typu používaný pre eKasu stále potrebuje prepis
+  uvedený vyššie.</li>
 </ul>
 <h2 id="sections">Oddiely</h2>
 <p>Ako modul napĺňa jednotlivé oddiely. Doklad s viacerými sadzbami dane dáva
@@ -320,8 +329,8 @@ a podajte dodatočné daňové priznanie a kontrolný výkaz.</p>
 mesiac alebo rok a štvrťrok).</p>
 <h2 id="limitations">Obmedzenia</h2>
 <ul>
-<li><strong>D.1 (eKasa) sa neodvodzuje z bežných dokladov.</strong> Vykazujú sa tam
-  denníky nastavené na <code>D.1</code> a s modulom
+<li><strong>D.1 (eKasa) sa neodvodzuje z faktúr.</strong> Vykazujú sa tam denníky
+  nastavené na <code>D.1</code>, predajné zápisy v pokladničných denníkoch a s modulom
   <a href="/l10n_sk_kv_dph_pos/static/description/index_sk.html"><code>l10n_sk_kv_dph_pos</code></a> pokladničné relácie;
   každý iný predaj cez pokladnicu bez identifikovaného odberateľa-podnikateľa
   sa vykáže v <strong>D.2</strong>. Na tlačivách od roku 2021 poučenie žiada len obrat;
@@ -351,7 +360,7 @@ mesiac alebo rok a štvrťrok).</p>
 <p>Daň pre § 69 ods. 12 písm. a) až e) použite pri šrote, emisných kvótach,
 nehnuteľnostiach a tovare ako predmete záruky. Tieto dodania uvádza len príjemca
 v B.1, vo výkaze dodávateľa sa preto neobjavia.</p>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text overený voči verzii modulu: 19.0.2.13.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text overený voči verzii modulu: 19.0.2.14.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

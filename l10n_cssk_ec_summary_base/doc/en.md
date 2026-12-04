@@ -1,7 +1,7 @@
 ---
 title: CZ/SK EC Sales List
 summary: The shared screens and workflow behind the Slovak súhrnný výkaz and the Czech souhrnné hlášení — one line per customer, VAT number and transaction code, checked and exported as XML.
-verified: 19.0.1.9.0
+verified: 19.0.1.11.0
 ---
 
 ## What it is for {#purpose}
@@ -88,12 +88,15 @@ chatter, never dropped silently.
 
 Click **Export XML**. Before anything is generated, the export checks:
 
-1. the company's VAT number;
-2. the VAT number of every line — it must be present, start with two letters,
+1. that the period is a whole month or quarter and the version is valid for
+   it;
+2. the company's VAT number and the other items marked *Blocks export* on
+   the [readiness panel](#readiness);
+3. the VAT number of every line — it must be present, start with two letters,
    and the line's country must be an EU member state. Any failure is a **hard
    block** listing the offending lines;
-3. the country module's own rules (for example the allowed transaction codes);
-4. the generated XML against the official schema of the version.
+4. the country module's own rules (for example the allowed transaction codes);
+5. the generated XML against the official schema of the version.
 
 The XML is then attached to the list (*Xml Attachment*) and the state becomes
 *Exported*. The list can be exported again while it is *Exported*.
@@ -111,6 +114,22 @@ and sent to EPO directly. The badge in the header shows the delivery state.
 
 **Reset to Draft** reopens an exported or submitted list. Only users in the
 group *Accounting / Administrator* may do it; the filed copy is kept.
+
+## What the company still lacks {#readiness}
+
+A yellow panel at the top of a list shows what the company still lacks to
+file it, each item with a link to the record to fix. Items marked **Blocks
+export** are checks the export enforces; items marked **Check** are advisory
+and never stop it. The panel and its Settings summary are described on the
+[core page](module:l10n_cssk_core#readiness). On the EC sales list it also
+names **a sale tax without an EC sales list code** that the period's invoices
+use without VAT for VAT-registered customers in other EU states: those
+supplies are left out of the list. Set *EC sales list code* on the tax.
+
+With [module:l10n_cssk_guardrails](module:l10n_cssk_guardrails) installed, the
+panel of a list that is not yet submitted also lists what the statutory checks
+find in the period (for the partner rules, among the period's customers only),
+one advisory line per rule.
 
 ## Corrections {#corrections}
 

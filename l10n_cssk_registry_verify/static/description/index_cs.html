@@ -64,7 +64,7 @@ podle IČO přečteného z účtenky převezme z registru úřední název prod�
 </tr>
 <tr>
 <td>Verified</td>
-<td>registr odpověděl firmou: název, adresa, DIČ a zda je firma aktivní; jako číslo pro DPH se DIČ vrátí, jen dokud je registrace k DPH aktivní</td>
+<td>registr odpověděl firmou: název, adresa, DIČ, zda je firma aktivní, její právní forma tak, jak ji uvádí registr, a zda jde o fyzickou osobu podnikatele (živnostníka), a ne o společnost; jako číslo pro DPH se DIČ vrátí, jen dokud je registrace k DPH aktivní</td>
 </tr>
 <tr>
 <td>Register unreachable</td>
@@ -78,6 +78,11 @@ rozhoduje, co dělat, když registr není dostupný; výpadek nikdy nepovažuje 
 <p>Zadá-li se i název firmy, porovná se s názvem v registru a výsledek je <em>Matches
 the register</em> (shoduje se), <em>Close, needs a look</em> (podobný, je třeba se
 podívat) nebo <em>Does not match</em> (neshoduje se).</p>
+<p><strong>Typ subjektu kontaktu.</strong> Když modul, který ověření používá, uloží odpověď
+<em>Verified</em> ke kontaktu, nastaví se podle ní <strong>Typ subjektu</strong> kontaktu:
+fyzická nebo právnická osoba státu kontaktu. Už zvolený typ, který říká totéž,
+zůstane; typ, který registru odporuje nebo patří druhému státu, se nahradí.
+Odpověď bez právní formy nenastaví nic.</p>
 <h2 id="setup">Nastavení</h2>
 <p>Registry se čtou přes poskytovatele automatického doplňování partnerů, které
 modul najde za běhu, ale sám je neinstaluje:</p>
@@ -90,7 +95,8 @@ nastavovat.</p>
 <h2 id="cache">Uchované odpovědi</h2>
 <p><em>Účetnictví → Konfigurace → CZ/SK lokalizace → Register lookups</em> zobrazí
 uchované odpovědi od nejnovější: kdy, stát, IČO, název v registru, odpověď, zda
-je firma aktivní a který registr odpověděl. Filtry: <em>Verified</em>, <em>Not in the
+je firma aktivní, její právní formu a který registr odpověděl (zobrazit lze i
+sloupec <em>Natural person</em>). Filtry: <em>Verified</em>, <em>Not in the
 register</em>, <em>Dissolved</em>; seskupení podle státu nebo odpovědi.</p>
 <ul>
 <li>Odpověď <em>Verified</em> se použije znovu 24 hodin, odpověď <em>Not in the register</em>
@@ -111,11 +117,12 @@ register</em>, <em>Dissolved</em>; seskupení podle státu nebo odpovědi.</p>
   jevit jako aktivní.</li>
 <li>ARES nemá pole se stavem; česká firma se považuje za aktivní, pokud nemá datum
   zániku.</li>
-<li>Pole ověření, která modul přidává ke kontaktům, se nezobrazují na žádné
-  obrazovce.</li>
+<li>Pole ověření, která modul přidává ke kontaktům (právní forma, fyzická osoba,
+  plátce DPH v registru a další), se nezobrazují na žádné obrazovce. Viditelný
+  je jen <em>Typ subjektu</em>, který vyplňuje, na formuláři kontaktu.</li>
 <li>Popisky na obrazovce nejsou přeložené.</li>
 </ul>
-<footer><p>Text ověřen vůči verzi modulu: 19.0.1.0.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text ověřen vůči verzi modulu: 19.0.1.1.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

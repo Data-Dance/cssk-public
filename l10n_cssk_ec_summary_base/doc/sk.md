@@ -1,7 +1,7 @@
 ---
 title: Súhrnný výkaz CZ/SK
 summary: Spoločné obrazovky a postup slovenského súhrnného výkazu a českého souhrnného hlášení — jeden riadok na odberateľa, IČ DPH a kód plnenia, skontrolovaný a exportovaný do XML.
-verified: 19.0.1.9.0
+verified: 19.0.1.11.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -87,12 +87,14 @@ chatteri, nikdy sa nestratí potichu.
 
 Kliknite na **Exportovať XML**. Pred vygenerovaním sa skontroluje:
 
-1. IČ DPH spoločnosti;
-2. IČ DPH na každom riadku — musí byť vyplnené, začínať dvoma písmenami a
+1. či je obdobie celý mesiac alebo štvrťrok a či preň verzia platí;
+2. IČ DPH spoločnosti a ostatné položky označené *Bráni exportu* na
+   [paneli pripravenosti](#readiness);
+3. IČ DPH na každom riadku — musí byť vyplnené, začínať dvoma písmenami a
    krajina riadku musí byť členským štátom EÚ. Každá chyba export **zablokuje**
    a vypíše dotknuté riadky;
-3. vlastné pravidlá modulu krajiny (napríklad povolené kódy plnenia);
-4. vygenerované XML voči oficiálnej schéme verzie.
+4. vlastné pravidlá modulu krajiny (napríklad povolené kódy plnenia);
+5. vygenerované XML voči oficiálnej schéme verzie.
 
 XML sa potom priloží k výkazu (*XML príloha*) a stav sa zmení na
 *Exportované*. V tomto stave možno výkaz exportovať znova.
@@ -111,6 +113,23 @@ priamo na EPO. Odznak v hlavičke ukazuje stav doručenia.
 **Vrátiť do konceptu** znovu otvorí exportovaný alebo podaný výkaz. Môžu to
 urobiť len používatelia v skupine *Účtovníctvo / Správca*; podaná kópia sa
 zachová.
+
+## Čo spoločnosti ešte chýba {#readiness}
+
+Žltý panel navrchu výkazu ukazuje, čo spoločnosti ešte chýba na jeho
+podanie, každú položku s odkazom na záznam, ktorý treba opraviť. Položky
+označené **Bráni exportu** sú kontroly, ktoré vynucuje export; položky
+označené **Skontrolovať** sú len upozornenia a export nezastavia. Panel a jeho
+súhrn v Nastaveniach opisuje [stránka jadra](module:l10n_cssk_core#readiness).
+Na súhrnnom výkaze navyše uvádza **daň na predaj bez kódu súhrnného výkazu**,
+ktorú faktúry obdobia používajú bez DPH pre odberateľov registrovaných pre
+DPH v iných štátoch EÚ: tieto dodania vo výkaze chýbajú. Nastavte dani *Kód
+súhrnného výkazu*.
+
+Ak je nainštalovaný [module:l10n_cssk_guardrails](module:l10n_cssk_guardrails),
+panel výkazu, ktorý ešte nie je podaný, uvádza aj to, čo v období našli
+zákonné kontroly (pravidlá o partneroch len medzi odberateľmi obdobia), jeden
+riadok upozornenia na pravidlo.
 
 ## Opravy {#corrections}
 

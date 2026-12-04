@@ -1,7 +1,7 @@
 ---
 title: Prijaté zálohové faktúry (nákup)
 summary: Zálohová faktúra od dodávateľa ako nákupný doklad, jej úhrada, faktúra dodávateľa k prijatej platbe a odpočet preddavku na konečnej faktúre.
-verified: 19.0.1.2.2
+verified: 19.0.1.3.0
 ---
 
 ## Na čo slúži {#purpose}

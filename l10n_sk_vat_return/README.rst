@@ -26,6 +26,10 @@ The Slovak layer of the shared VAT-return engine. It supplies:
 
 - a wizard for the **§ 53b correction** of deducted tax on unpaid bills;
 
+- the **§ 50 proportional deduction**: purchase taxes that deduct by a coefficient, and a yearly coefficient record with its year-end settlement (`below <#par50>`__);
+
+- rows 26 and 27 on the credit-note side of the **§ 25a bad-debt** taxes (`below <#par25a>`__);
+
 - the archived pre-2025 rates (20 % and 10 %) for importing older documents.
 
 How to create, compute, review, export and file a return is described on the engine's page; this page covers what is Slovak.
@@ -91,7 +95,7 @@ Setting it up
 
 Beyond the engine's setup:
 
-- **Company data used in the XML header**: the VAT number (*IČ DPH*, which must be ``SK`` and ten digits; the *DIČ* comes from the company's **DIČ** field, or is the same number without ``SK`` where that is empty), the tax office from **Daňový úrad** (its submission code), the name, the street and house number, ZIP, city, phone and e-mail. The house number (*číslo*) is the number at the end of **Street** ("Mlynská 1234/5" gives *ulica* "Mlynská" and *číslo* "1234/5"), or the street-number fields where the address is kept split. **Street 2** is filed as the house number only when it holds nothing but a number — a building, a floor or a c/o line there never is; a street that does not end in a number is written whole with *číslo* empty.
+- **Company data used in the XML header**: the VAT number (*IČ DPH*, which must be ``SK`` and ten digits; the *DIČ* comes from the company's **DIČ** field, or is the same number without ``SK`` where that is empty), the tax office from **Daňový úrad** (its submission code), the name, the street and house number, ZIP, city, phone (written without spaces, as the form allows at most 13 characters) and e-mail. The house number (*číslo*) is the number at the end of **Street** ("Mlynská 1234/5" gives *ulica* "Mlynská" and *číslo* "1234/5"), or the street-number fields where the address is kept split. **Street 2** is filed as the house number only when it holds nothing but a number — a building, a floor or a c/o line there never is; a street that does not end in a number is written whole with *číslo* empty.
 
 - **A filer with no IČ DPH**: a person who is not registered for the tax and files as *Iná osoba povinná podať priznanie* or *Zdaniteľná osoba podľa § 3 ods. 5* leaves the company's Tax ID empty and fills in the **DIČ** (a citizen the rodné číslo). The return then files the IČ DPH box empty and that number, nine or ten digits, as the form's instructions prescribe. For the other four statuses an IČ DPH is required.
 
@@ -128,7 +132,7 @@ Rows named *(internal) …* are working rows; they are not boxes of the form.
 
 **Content checks at export.** The export stops if r32 or r33 is negative, if both are positive, or if r34 is higher than r32. It also checks that each tax row is its base row times one of the rates valid for the vzor (19, 5 and 23 % on the 2025 vzor); that check only warns, on the return's form.
 
-The export also stops if the company has no **Daňový úrad** with a submission code, because the schema would otherwise accept the return with the tax office empty. If no *Oprávnená osoba* is filled in, it warns: that is correct when the filer files for itself.
+The export also stops if the company has no **Daňový úrad** with a submission code, because the schema would otherwise accept the return with the tax office empty. These master-data checks (the IČ DPH or DIČ format and the tax office) are also shown beforehand on the return's readiness panel, marked *Blocks export*. If no *Oprávnená osoba* is filled in, it warns: that is correct when the filer files for itself.
 
 **The amended return** carries its *Deň zistenia rozdielu* (*datumZisteniaDdp*) into the XML only when its kind is *Dodatočné*.
 
@@ -211,6 +215,46 @@ A debit note from a supplier corrects a deduction you have already claimed, so i
 It lists posted vendor bills, unpaid or partly paid, whose due date is at least that many days before the date, that deducted tax and have not been corrected yet. **Vygenerovať opravy** posts one entry per bill: the deducted tax times the unpaid share, credited to the input-VAT account with the row 29 tag and debited to the chosen account. Row ``r29`` of the return picks it up.
 
 Once a corrected bill is paid (fully or in part), the bill shows the button **Znovu uplatniť odpočet (§ 53b ods. 4)**: it posts the mirror entry for the tax of what was paid since the correction, dated today, never more than was corrected. Until version 19.0.1.16.2 a bill partly paid before its correction was given back too much; check such bills. The bill's *Other Info* tab shows its *Stav § 53b* and the correction entries.
+
+§ 50 proportional deduction
+=============================
+
+A payer whose purchases serve both supplies with the right to deduct and supplies exempt without it (§ 28 to § 42) deducts their VAT only in proportion: during the year by the previous year's coefficient, and in the last tax period of the year it settles the year with the coefficient computed from that year's own supplies (`§ 50 <https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/#paragraf-50>`__).
+
+The module adds the purchase taxes **23% K**, **19% K** and **5% K** (*pomerný odpočet*). Each splits the VAT of the bill: the deductible share goes to the input-VAT account on its deduction row (r21, r20, r20a; r28 on a credit note), the rest is added to the cost of the purchase. Use them on bills for purchases that serve both kinds of supplies. Existing Slovak companies get them on upgrade.
+
+*Accounting → Accounting → Koeficient pomerného odpočtu (§ 50)* keeps one record per company and year:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Field
+     - Meaning
+   * - Coefficient used (%)
+     - The previous year's final coefficient, used for the whole year; in the first year, the one estimated and agreed with the tax office.
+   * - Supplies with the right to deduct
+     - Computed: the bases on r01, r01a, r03, r14, r15 and r24 of the year.
+   * - Exempt supplies without the right to deduct
+     - Computed: the bases of § 28 to § 42 exempt supplies (row 13's own tag).
+   * - Excluded under § 50 ods. 4
+     - Entered by hand: supplies the coefficient leaves out (sale of the payer's own investment assets, incidental real-estate and financial transactions). A positive amount is taken from the supplies with the right to deduct, a negative one from the exempt supplies.
+   * - Final coefficient (%)
+     - Computed from the year's own supplies and rounded **up** to a whole percent; it can be typed.
+   * - Settlement journal, Cost account for the difference
+     - Where the settlement is posted.
+
+1. **Apply to the § 50 taxes** writes the coefficient used onto the three taxes. Bills already posted keep what they were posted with.
+
+2. After the year, **Compute final coefficient**.
+
+3. **Post year-end settlement** posts an entry dated 31 December: per rate, the difference between the tax the final coefficient allows and the tax deducted during the year moves between the input-VAT account and the cost account, on row r19, r18 or r18a. It also creates the next year's record with the final coefficient as the coefficient used.
+
+§ 25a bad-debt relief: rows 26 and 27
+=======================================
+
+Odoo's Slovak chart has taxes for correcting the tax base of an uncollectible receivable (`§ 25a <https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/#paragraf-25a>`__): *23% BAD DEBT*, *19% BAD DEBT* and *5% BAD DEBT* (*23 % POH*, *19 % POH*, *5 % POH* in Slovak). The stock chart puts rows 26 and 27 on their invoice side only, which is the later increase of the base under ods. 8. The relief itself is an opravný doklad booked as a customer credit note, and on that side the taxes carried no row, so the relief reached no row of the return, while KV DPH already listed it in C.1 or D.2.
+
+The module adds rows 26 (base) and 27 (tax) to the credit-note side of these taxes, archived older-rate copies included, whenever the chart is loaded and on upgrade. On the upgrade to 19.0.1.22.0 it also tags the lines already booked, in locked periods too. A return for such a period computed before the upgrade changes when it is recomputed; if it was filed, a dodatočné priznanie corrects it.
 
 Historical rates
 ==================

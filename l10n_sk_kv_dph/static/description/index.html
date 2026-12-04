@@ -186,6 +186,15 @@ automatically.</p>
   so that they still reach A.1. With Odoo Point of Sale, install
   <a href="/l10n_sk_kv_dph_pos/static/description/index.html"><code>l10n_sk_kv_dph_pos</code></a>: the sales of every
   POS session go to D.1 without this setting.</li>
+<li><strong>Sales booked in a cash journal (D.1).</strong> A journal entry (not an invoice)
+  posted in a journal of type <em>Cash</em>, with <em>VAT direction</em> set to supplied and
+  a customer who is not a taxable person, is a cash voucher (<em>pokladničný
+  doklad</em>): a payer takes cash for a sale only through eKasa, so it is
+  reported as eKasa turnover in D.1 without any setting, and a refund booked
+  the same way nets against it. An invoice paid in cash stays in D.2, because
+  eKasa records that payment as <em>úhrada faktúry</em>, which is not turnover. A
+  sales journal of another type used for eKasa still needs the override
+  above.</li>
 </ul>
 <h2 id="sections">Sections</h2>
 <p>How the module fills each section. A document with several VAT rates gives
@@ -328,10 +337,11 @@ a supplementary VAT return and control statement.</p>
 the period (year and month, or year and quarter).</p>
 <h2 id="limitations">Limitations</h2>
 <ul>
-<li><strong>D.1 (eKasa) is not derived from ordinary documents.</strong> Journals set to
-  <code>D.1</code> and, with <a href="/l10n_sk_kv_dph_pos/static/description/index.html"><code>l10n_sk_kv_dph_pos</code></a>, POS
-  sessions report there; any other cash-register sale without an identified
-  business customer is reported in <strong>D.2</strong>. On the forms from 2021 the
+<li><strong>D.1 (eKasa) is not derived from invoices.</strong> Journals set to <code>D.1</code>, sales
+  entries in cash journals and, with
+  <a href="/l10n_sk_kv_dph_pos/static/description/index.html"><code>l10n_sk_kv_dph_pos</code></a>, POS sessions report
+  there; any other cash-register sale without an identified business customer
+  is reported in <strong>D.2</strong>. On the forms from 2021 the
   poučenie asks only for the turnover; the module still fills Z / D / ZZn /
   DZn with the base and tax by rate. An accountant confirmed that the extra
   figures are not an error: nothing forbids them.</li>
@@ -358,7 +368,7 @@ the period (year and month, or year and quarter).</p>
 <p>Use the sale tax for § 69 ods. 12 písm. a) to e) on scrap, emission quotas, opted
 or forced property sales and collateral goods. Only the recipient reports these
 supplies, in B.1, so they appear nowhere in the supplier's statement.</p>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text checked against module version: 19.0.2.13.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text checked against module version: 19.0.2.14.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

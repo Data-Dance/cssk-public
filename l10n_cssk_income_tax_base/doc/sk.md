@@ -1,7 +1,7 @@
 ---
 title: Daňové priznanie k dani z príjmov PO (CZ/SK)
 summary: Obrazovka, na ktorej sa pripravuje daňové priznanie k dani z príjmov právnických osôb (DPPO) — výsledok hospodárenia z účtovníctva, úpravy účtovníka, výpočet dane, XML overené proti schéme a zaúčtovanie splatnej dane.
-verified: 19.0.1.7.0
+verified: 19.0.1.8.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -68,8 +68,17 @@ vybrať verziu tlačiva.
 5. **Exportovať XML.** Vytvorí súbor, overí ho proti oficiálnej schéme (XSD)
    uloženej pri verzii tlačiva a priloží ho k priznaniu; stav sa zmení na
    *Exportované*. Ak schéma súbor odmietne alebo spoločnosť nemá vyplnené
-   DIČ ani IČ DPH, nič sa nepriloží a hlásenie povie prečo. Verzia bez
-   schémy export odmietne vždy.
+   DIČ ani IČ DPH, nič sa nepriloží a hlásenie povie prečo. České priznanie
+   potrebuje aj príslušný finančný úrad (*finanční úřad*) na spoločnosti a bez
+   neho sa odmietne so správou, ktorá ho menuje, namiesto chyby schémy.
+   Verzia bez schémy export odmietne vždy.
+
+   **Čo spoločnosti ešte chýba.** Žltý panel navrchu priznania vymenúva tieto
+   podmienky ešte pred exportom, každú s odkazom na záznam, ktorý treba
+   opraviť: daňová identifikácia a český finančný úrad sú označené **Bráni
+   exportu**; chýbajúce alebo neplatné IČO a chýbajúci *Typ subjektu* na
+   spoločnosti sú označené **Skontrolovať** a export nezastavia. Pozri
+   [stránku jadra](module:l10n_cssk_core#readiness).
 6. **Podajte priznanie** na portáli finančnej správy a potom kliknite na
    **Označiť ako podané**. Exportovaný súbor sa uloží ako podaný exemplár,
    zaznamená sa dátum a stav sa zmení na *Podané*. Tlačidlo **Podať** otvorí

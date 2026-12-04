@@ -1,7 +1,7 @@
 ---
 title: Kontrolní hlášení / kontrolný výkaz DPH CZ/SK
 summary: Obrazovky a výpočet společné pro české kontrolní hlášení a slovenský kontrolný výkaz DPH — oddíly ze zaúčtovaných dokladů, kontroly před exportem, XML ověřené proti XSD a záznam o podání.
-verified: 19.0.2.6.0
+verified: 19.0.2.7.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -108,7 +108,9 @@ správce; přepočet samotného hlášení nestačí.
    Právnická osoba podává kontrolní hlášení vždy za kalendářní měsíc,
    viz [module:l10n_cz_kh](module:l10n_cz_kh). *Data* pod ním ukazují první
    a poslední den, které z toho plynou. **Verze** platná pro období se vybere
-   sama a s ní řádný **typ výkazu**. Období, které verze nepřipouští (její
+   sama a s ní řádný **druh podání** (modul země ho ukazuje jako *Druh
+   kontrolního hlášení* / *Druh kontrolného výkazu*). Období, které verze
+   nepřipouští (její
    *Povolit měsíční* / *Povolit čtvrtletní*), se odmítne. Po exportu už
    období změnit nelze; hlášení nejprve vraťte do konceptu.
 2. Klikněte na **Vypočítat**. Oddíly se naplní ze zaúčtovaných dokladů
@@ -126,8 +128,10 @@ správce; přepočet samotného hlášení nestačí.
    přežije a znovu se použije na řádek se stejnou identitou, a ta, jejíž
    řádek zmizel, se oznámí v chatteru.
 4. Klikněte na **Exportovat XML**. Před vytvořením souboru export ověří:
-   - DIČ společnosti a kmenové údaje, které úřední formulář vyžaduje (modul
-     země vyjmenuje chybné doklady);
+   - zda je období celý měsíc nebo čtvrtletí a zda pro ně verze platí;
+   - DIČ společnosti a kmenové údaje, které úřední formulář vyžaduje —
+     položky označené *Brání exportu* na [panelu připravenosti](#readiness)
+     (modul země vyjmenuje chybné doklady);
    - věcná pravidla: podrobný řádek, jehož daň neodpovídá základu × sazbě,
      export zastaví, pokud se liší dvojnásobně a víc, a zdanitelný řádek se
      základem bez daně ho zastaví vždy. Menší rozdíly (zaokrouhlení) a
@@ -152,13 +156,35 @@ správce; přepočet samotného hlášení nestačí.
 Hlášení označené jako podané nelze smazat. Tlačítko *Porovnání* se objeví,
 jakmile bylo hlášení porovnáno s účetnictvím nebo s jiným podáním.
 
+## Co společnosti ještě chybí {#readiness}
+
+Žlutý panel nahoře na hlášení vyjmenovává, co společnosti ještě chybí k jeho
+podání, každou položku s odkazem na záznam, který je třeba opravit. Položky
+označené **Brání exportu** jsou kontroly, které vynucuje export; položky
+označené **Zkontrolovat** jsou jen upozornění a export nezastaví. Panel a jeho
+souhrn v Nastavení popisuje [stránka jádra](module:l10n_cssk_core#readiness).
+U kontrolního hlášení navíc uvádí:
+
+- **daň na nákup se samovyměřením, která není označena *Přenesení daňové
+  povinnosti***, a v období se použila na dokladech od
+  tuzemských dodavatelů. Tyto doklady se pak nevykážou jako tuzemské
+  přenesení daňové povinnosti (B.1 / B1). Pokud jím je, zaškrtněte u daně
+  *Přenesení daňové povinnosti*; jde-li o pořízení z jiného státu EU, chybná je země
+  dodavatele;
+- **změnu zdaňovacího období**: hlášení je měsíční, ačkoli předchozí přiznání
+  k DPH společnosti bylo čtvrtletní, nebo naopak.
+
+Je-li nainstalován [module:l10n_cssk_guardrails](module:l10n_cssk_guardrails),
+panel hlášení, které ještě není podané, uvádí i to, co v období našly zákonné
+kontroly, jeden řádek upozornění na pravidlo.
+
 ## Opravy {#amendments}
 
 - **Vrátit do konceptu** znovu otevře exportované nebo podané hlášení. Smí to
   jen administrátor účetnictví. Už podané kopie zůstávají v historii podání.
 - **Opravné / následné** (české hlášení) nebo **Dodatočný / opravný**
   (slovenský výkaz) na podaném hlášení vytvoří nový koncept propojený s
-  ním (*Opravuje*). Zvolte typ opravného podání (u kontrolního hlášení
+  ním (*Opravuje*). Zvolte *Druh podání* opravy (u kontrolního hlášení
   *následné*), opravte účetnictví a potom počítejte a exportujte jako obvykle.
   Jak se oprava vypočte, závisí na zemi: české *následné* kontrolní hlášení
   opakuje celé období, slovenský *dodatočný* kontrolný výkaz obsahuje jen

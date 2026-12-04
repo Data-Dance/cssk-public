@@ -75,7 +75,7 @@ Preparing and filing a statement
 
 *Accounting → Reporting → Statutory Reports → VAT Control Statement*, then *New*.
 
-1. Check the **company**, pick the **Period Type** (monthly or quarterly) and the **Period**: one control in which you move between years with the arrows and choose the month or the quarter. A new statement opens on the last closed period, monthly or quarterly as the company's last VAT return (the statement is filed for the tax period of the return), or as its previous control statement where no VAT return is kept in Odoo. *Dates* below shows the first and last day that follow from it. The **version** valid for the period is selected for you, and the regular **statement type** with it. A period the version does not allow (its *Allow Monthly* / *Allow Quarterly*) is refused. Once the statement is exported the period can no longer be changed; reset it to draft first.
+1. Check the **company**, pick the **Period Type** (monthly or quarterly) and the **Period**: one control in which you move between years with the arrows and choose the month or the quarter. A new statement opens on the last closed period, monthly or quarterly as the company's last VAT return (the statement is filed for the tax period of the return), or as its previous control statement where no VAT return is kept in Odoo. *Dates* below shows the first and last day that follow from it. The **version** valid for the period is selected for you, and the regular **Filing Type** with it (the country module shows it as *Druh kontrolného výkazu* / *Druh kontrolního hlášení*). A period the version does not allow (its *Allow Monthly* / *Allow Quarterly*) is refused. Once the statement is exported the period can no longer be changed; reset it to draft first.
 
 2. Click **Compute**. The sections are filled from the posted documents of the period and the statement moves to *Preview*. Each section has its own tab. You can compute again as often as needed while the statement is in draft or preview; every compute rebuilds the sections from the books.
 
@@ -83,20 +83,33 @@ Preparing and filing a statement
 
 4. Click **Export XML**. Before anything is rendered the export checks:
 
-5. the company's VAT number and the master data the official form requires (the country module names the documents at fault);
+5. that the period is a whole month or quarter and the version is valid for it;
 
-6. content rules: a detail row whose tax is not base × rate stops the export when it is off by a factor of two or more, and a taxable row with a base but no tax stops it always. Smaller differences (rounding) and other warnings do not stop it: they are listed in a yellow banner at the top of the statement and in the chatter until the next export.
+6. the company's VAT number and the master data the official form requires — the items marked *Blocks export* on the `readiness panel <#readiness>`__ (the country module names the documents at fault);
+
+7. content rules: a detail row whose tax is not base × rate stops the export when it is off by a factor of two or more, and a taxable row with a base but no tax stops it always. Smaller differences (rounding) and other warnings do not stop it: they are listed in a yellow banner at the top of the statement and in the chatter until the next export.
 
 The XML is then validated against the official XSD held on the version and attached to the statement (*Xml Attachment*). The statement is now *Exported*. You can export again after recomputing. 5. **File the XML** with the tax authority, then click **Mark Submitted**. The filed copy is frozen (*Filed XML*, *Submitted Date*), added to the filing history, and the statement is locked against recompute and export. 6. Marking it submitted also opens a **submission** record that holds the delivery and the authority's receipts (see ``l10n_cssk_submission_base``). **File it** opens a new one and lets you choose the channel: the manual portal channel records that it was filed by hand; with ``l10n_cz_epo`` installed, a Czech filing can be signed and sent to EPO directly. The badge in the header shows the delivery state (delivered, accepted, rejected…).
 
 A statement marked submitted cannot be deleted. The *Comparisons* button appears once the statement has been compared with the books or with another filing.
+
+What the company still lacks
+==============================
+
+A yellow panel at the top of a statement lists what the company still lacks to file it, each item with a link to the record to fix. Items marked **Blocks export** are checks the export enforces; items marked **Check** are advisory and never stop it. The panel and its Settings summary are described on the core page. On the control statement it also names:
+
+- **a self-assessing purchase tax not marked Reverse charge**, used in the period on documents from domestic suppliers. Those documents are then not reported as a domestic reverse charge (B.1 / B1). If the tax is one, tick *Reverse charge* on the tax; if it is an acquisition from another EU state, the supplier's country is what is wrong;
+
+- **a change of the VAT period**: the statement is monthly while the company's previous VAT return was quarterly, or the other way round.
+
+With ``l10n_cssk_guardrails`` installed, the panel of a statement that is not yet submitted also lists what the statutory checks find in the period, one advisory line per rule.
 
 Corrections
 =============
 
 - **Reset to Draft** reopens an exported or submitted statement. Only an accounting administrator may do it. The copies already filed stay in the filing history.
 
-- **Dodatočný / opravný** (Slovak) or **Opravné / následné** (Czech), on a submitted statement, creates a new draft linked to it (*Amends*). Choose the statement type of the correction, fix the accounting, then compute and export as usual. How the correction is computed depends on the country: a Slovak *dodatočný* statement contains only the changed rows, a Czech *následné* hlášení repeats the whole period. See the country pages.
+- **Dodatočný / opravný** (Slovak) or **Opravné / následné** (Czech), on a submitted statement, creates a new draft linked to it (*Amends*). Choose the *Filing Type* of the correction, fix the accounting, then compute and export as usual. How the correction is computed depends on the country: a Slovak *dodatočný* statement contains only the changed rows, a Czech *následné* hlášení repeats the whole period. See the country pages.
 
 **Historical filings** — statements imported from a previous system as a record of what was filed — have the state *Historical filing*. They cannot be recomputed, exported or submitted.
 
@@ -104,8 +117,6 @@ Limitations
 =============
 
 - Nothing is filed by this module itself; filing is done by hand on the tax portal or through a submission channel module.
-
-- Export warnings that do not stop the export (rounding differences, opposite signs of base and tax, and the country modules' warnings) are logged on the server only. You see errors, not warnings.
 
 - The section of a journal item is stored. After a change of fiscal country, or after the rules themselves change, the stored sections must be recomputed by an administrator before statements are computed again.
 

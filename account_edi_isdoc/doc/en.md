@@ -1,7 +1,7 @@
 ---
 title: ISDOC e-invoices (Czech format)
 summary: Sends customer invoices and credit notes as ISDOC 6.0.2 files, embedded in the invoice PDF as well, and turns received ISDOC files into draft vendor bills.
-verified: 19.0.1.4.2
+verified: 19.0.1.4.4
 ---
 
 ## What it is for {#purpose}

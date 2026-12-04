@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_cssk_income_tax_base/static/description/index_sk.html">Slovenčina</a> · <a href="/l10n_cssk_income_tax_base/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ/SK Corporate Income Tax Return</h1>
 <p class="cssk-summary">The screen on which the corporate income tax return (DPPO) is prepared — the accounting result from the books, the accountant&#x27;s adjustments, the tax computation, a schema-checked XML file and the year-end tax entry.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.7.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code>, <a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="/l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Extended by</th><td><a href="/l10n_cz_dppo/static/description/index.html"><code>l10n_cz_dppo</code></a>, <a href="/l10n_sk_dppo/static/description/index.html"><code>l10n_sk_dppo</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.8.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code>, <a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="/l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Extended by</th><td><a href="/l10n_cz_dppo/static/description/index.html"><code>l10n_cz_dppo</code></a>, <a href="/l10n_sk_dppo/static/description/index.html"><code>l10n_sk_dppo</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>A company's income tax return starts from the profit or loss in its books and
@@ -118,14 +118,22 @@ version to choose.</p>
    (XSD) stored on the form version, and attaches it to the return; the state
    becomes <em>Exported</em>. If the schema rejects the file, or the company has
    neither a <em>Tax ID</em> nor a Slovak <em>DIČ</em>, nothing is attached and the message
-   says why. A version without a schema refuses to export at all.</li>
-<li><strong>File the return</strong> on the tax authority's portal, then click <strong>Mark
+   says why. A Czech return also needs the competent finanční úřad on the
+   company, and is refused with a message naming it rather than failing
+   the schema. A version without a schema refuses to export at all.</li>
+</ol>
+<p><strong>What the company still lacks.</strong> A yellow panel at the top of the return
+   lists these preconditions before you export, each with a link to the
+   record to fix: the tax identification and the Czech finanční úřad are
+   marked <strong>Blocks export</strong>; a missing or invalid IČO and a missing <em>Entity
+   Type</em> on the company are marked <strong>Check</strong> and do not stop the export. See
+   the <a href="/l10n_cssk_core/static/description/index.html#readiness">core page</a>.
+6. <strong>File the return</strong> on the tax authority's portal, then click <strong>Mark
    Submitted</strong>. The exported file is frozen as the filed copy, the date is
    recorded, and the state becomes <em>Submitted</em>. <strong>File it</strong> opens a delivery
    record for the filing, where the receipt (<em>potvrdenie</em> / <em>potvrzení o
    podání</em>) can be kept; one is opened automatically when you mark the return
-   submitted.</li>
-</ol>
+   submitted.</p>
 <p>A submitted return cannot be deleted. <strong>Reset to Draft</strong> reopens it — only
 for an Accounting administrator — and keeps every filed copy: each filed file
 stays listed on the return even after a new one replaces it.</p>
@@ -175,7 +183,7 @@ export.</p>
 <li>Filing itself happens on the authority's portal; <em>Mark Submitted</em> only
   records it.</li>
 </ul>
-<footer><p>Text checked against module version: 19.0.1.7.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text checked against module version: 19.0.1.8.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

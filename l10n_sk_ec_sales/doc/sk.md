@@ -1,7 +1,7 @@
 ---
 title: SK Súhrnný výkaz
 summary: Slovenský súhrnný výkaz vypočítaný z daní pre dodania do EÚ v slovenskej účtovej osnove Odoo a exportovaný do XML finančnej správy podľa vzoru platného pre dané obdobie.
-verified: 19.0.1.7.0
+verified: 19.0.1.8.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -85,6 +85,15 @@ modulu, alebo ju dostala neskôr, ak tam kód ešte nie je:
 
 Pozor na názvy: v anglickom rozhraní je tá istá daň pre tovar *0% EU M* a
 *0% EU T* znamená trojstranný obchod.
+
+Daň z predaja 0 % s kódom **1** alebo **2** nepatrí do žiadneho riadku DP
+DPH: riadky 13 až 15 priznania sú oslobodené dodania, tovar podľa § 43
+a preprava či vývoz, kým služba s miestom dodania v inom členskom štáte je
+mimo slovenskej DPH a hodnotu tovaru fakturovanú druhému odberateľovi prvý
+odberateľ v trojstrannom obchode do priznania tiež neuvádza. Taká daň preto
+nepotrebuje značku priznania k DPH a nehlási ju ako chýbajúcu ani panel
+pripravenosti priznania, ani zákonná kontrola daní bez značiek. Daň
+s kódom **0** (tovar) do priznania patrí a bez značky sa hlási.
 
 Export potrebuje aj IČ DPH spoločnosti a daňový úrad v nastavení
 **Predvolený správca dane** — pozri

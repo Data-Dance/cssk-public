@@ -239,6 +239,15 @@ it is still unpaid. A payment can arrive in four ways:</p>
 <li><strong>From the bank statement</strong>, automatically or with a wizard, with
   <a href="/sale_order_advance_invoice_payment_match/static/description/index.html"><code>sale_order_advance_invoice_payment_match</code></a>.</li>
 </ul>
+<p>A customer who chose <em>Wire Transfer</em> on the portal leaves a pending
+transaction on the advance. When the payment is then registered or matched
+from the bank statement, a pending wire transfer of the same amount is marked
+done with it, and once the advance is fully paid the wire transfers still
+pending are cancelled. Cash on delivery and transfers shared with other orders
+are left alone.</p>
+<p>The advance's paid date is <strong>the day the money arrived</strong>: the payment's own
+date, which for a transfer matched from the bank statement is the
+statement's date, not the day somebody registered or matched it.</p>
 <h2 id="tax-document">The tax document for the payment</h2>
 <p>Once something is paid, the advance's <strong>Accounting Status</strong> moves from
 <em>Nothing to Account</em> to <strong>Waiting</strong>, and the header shows <strong>Create Invoice</strong>.
@@ -249,8 +258,9 @@ therefore have its own.</p>
 <ul>
 <li>is a customer invoice in the TDADV journal, split by VAT rate in proportion
   to the advance's lines;</li>
-<li>has the <strong>payment date</strong> as its taxable supply date and a line reading
-  "Payment received for Advance Invoice ADV00042 on …";</li>
+<li>has the <strong>payment date</strong> (the day the money arrived, see above) as its
+  taxable supply date and a line reading "Payment received for Advance
+  Invoice ADV00042 on …", written in the customer's language and date format;</li>
 <li>puts the net amount on the received-advance account (324000, or 475000 for
   a long-term advance) and the receivable on the <strong>clearing account</strong>;</li>
 <li>prints as <strong>Tax Document</strong>, with <em>Issue Date</em>, <em>Date Paid</em> in place of the
@@ -334,7 +344,7 @@ rest of what was received gross without VAT.</p>
 <li>Reverse-charge and intra-Community supplies are not handled specially:
   do not issue a tax document where the payment does not create a tax point.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text checked against module version: 19.0.2.8.5 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text checked against module version: 19.0.2.9.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

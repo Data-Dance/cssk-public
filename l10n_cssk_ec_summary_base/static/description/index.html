@@ -127,7 +127,10 @@ chatter, never dropped silently.</p>
 <h2 id="submission">Exporting and filing</h2>
 <p>Click <strong>Export XML</strong>. Before anything is generated, the export checks:</p>
 <ol>
-<li>the company's VAT number;</li>
+<li>that the period is a whole month or quarter and the version is valid for
+   it;</li>
+<li>the company's VAT number and the other items marked <em>Blocks export</em> on
+   the <a href="#readiness">readiness panel</a>;</li>
 <li>the VAT number of every line — it must be present, start with two letters,
    and the line's country must be an EU member state. Any failure is a <strong>hard
    block</strong> listing the offending lines;</li>
@@ -147,6 +150,19 @@ portal and keeps the receipts. With
 and sent to EPO directly. The badge in the header shows the delivery state.</p>
 <p><strong>Reset to Draft</strong> reopens an exported or submitted list. Only users in the
 group <em>Accounting / Administrator</em> may do it; the filed copy is kept.</p>
+<h2 id="readiness">What the company still lacks</h2>
+<p>A yellow panel at the top of a list shows what the company still lacks to
+file it, each item with a link to the record to fix. Items marked <strong>Blocks
+export</strong> are checks the export enforces; items marked <strong>Check</strong> are advisory
+and never stop it. The panel and its Settings summary are described on the
+<a href="/l10n_cssk_core/static/description/index.html#readiness">core page</a>. On the EC sales list it also
+names <strong>a sale tax without an EC sales list code</strong> that the period's invoices
+use without VAT for VAT-registered customers in other EU states: those
+supplies are left out of the list. Set <em>EC sales list code</em> on the tax.</p>
+<p>With <a href="/l10n_cssk_guardrails/static/description/index.html"><code>l10n_cssk_guardrails</code></a> installed, the
+panel of a list that is not yet submitted also lists what the statutory checks
+find in the period (for the partner rules, among the period's customers only),
+one advisory line per rule.</p>
 <h2 id="corrections">Corrections</h2>
 <p>On a submitted list, <strong>Dodatočný / opravný</strong> creates a copy linked to the
 original (<em>Amends</em>) and opens it in draft. Change its kind of filing to
@@ -214,7 +230,7 @@ export.</p>
 <li>Without the VIES add-on, the check before export is a format check, not a
   validity check.</li>
 </ul>
-<footer><p>Text checked against module version: 19.0.1.9.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text checked against module version: 19.0.1.11.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

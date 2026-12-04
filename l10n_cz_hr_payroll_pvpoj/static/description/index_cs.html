@@ -156,7 +156,7 @@ odmítne také: dodává se jen struktura 2025.</p>
 </tr>
 <tr>
 <td>pojistné zaměstnanců (<code>pojistneZamestnance</code>)</td>
-<td>součet řádků <em>Sociální pojištění celkem (zaměstnanec)</em> (<code>SOCIALEETOT</code>), zaokrouhlených <strong>nahoru</strong> za každého zaměstnance</td>
+<td>součet řádků <em>Sociální pojištění celkem (zaměstnanec)</em> (<code>SOCIALEETOT</code>), zaokrouhlených <strong>nahoru</strong> za každého zaměstnance; u pracujícího důchodce pojistné <strong>před</strong> slevou níže</td>
 </tr>
 <tr>
 <td>pojistné celkem (<code>pojistneCelkem</code>)</td>
@@ -167,8 +167,12 @@ odmítne také: dodává se jen struktura 2025.</p>
 <td>počet zaměstnanců se slevou a úhrn jejich vyměřovacích základů; sleva sama je 5 % z tohoto úhrnu, zaokrouhleno <strong>nahoru</strong> (<em>§ 7b odst. 1</em>)</td>
 </tr>
 <tr>
+<td>sleva pracujících důchodců (<code>slevyZamestnancu</code>)</td>
+<td>počet zaměstnanců, jejichž výplatní páska má řádek <em>Working Pensioner Discount (Employee)</em> (<code>SOCIAL_PENSIONER</code>), úhrn jejich vyměřovacích základů a součet těchto řádků — 6,5 % ze základu každého zaměstnance, zaokrouhleno <strong>nahoru</strong> za zaměstnance na pásce</td>
+</tr>
+<tr>
 <td>pojistné k úhradě (<code>pojistneUhrada</code>)</td>
-<td>pojistné celkem snížené o slevu</td>
+<td>pojistné celkem snížené o slevu zaměstnavatele a o slevu pracujících důchodců</td>
 </tr>
 <tr>
 <td>příloha se zaměstnanci (<code>slevaZamestnanci</code>)</td>
@@ -185,7 +189,9 @@ odmítne také: dodává se jen struktura 2025.</p>
 </tbody>
 </table>
 <p>Pokud žádná výplatní páska měsíce slevu nemá, blok slevy ani příloha se
-neuvádějí.</p>
+neuvádějí; stejně tak blok pracujících důchodců, když žádná páska slevu
+důchodce nemá. Zda ji zaměstnanec dostane, určuje <em>Sleva pro pracujícího
+důchodce</em> na smlouvě, viz <a href="/l10n_cz_hr_payroll_base/static/description/index_cs.html">průvodce českými mzdami</a>.</p>
 <h2 id="limitations">Omezení</h2>
 <ul>
 <li><strong>Ne za období od ledna 2026</strong>, s výjimkou případu popsaného v oddílu
@@ -209,7 +215,7 @@ neuvádějí.</p>
   z tohoto modulu dosud nebyl potvrzen ostrým podáním na ČSSZ; první
   zkontrolujte ručně.</li>
 </ul>
-<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/1992/589">Zákon č. 589/1992 Sb., o pojistném na sociální zabezpečení a příspěvku na státní politiku zaměstnanosti</a></li><li><a href="https://e-sbirka.gov.cz/sb/2025/323">Zákon č. 323/2025 Sb., o jednotném měsíčním hlášení zaměstnavatele</a></li><li><a href="https://e-sbirka.gov.cz/sb/2025/360">Zákon č. 360/2025 Sb., kterým se mění některé zákony v souvislosti s přijetím zákona o jednotném měsíčním hlášení zaměstnavatele</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.1.5 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/1992/589">Zákon č. 589/1992 Sb., o pojistném na sociální zabezpečení a příspěvku na státní politiku zaměstnanosti</a></li><li><a href="https://e-sbirka.gov.cz/sb/2025/323">Zákon č. 323/2025 Sb., o jednotném měsíčním hlášení zaměstnavatele</a></li><li><a href="https://e-sbirka.gov.cz/sb/2025/360">Zákon č. 360/2025 Sb., kterým se mění některé zákony v souvislosti s přijetím zákona o jednotném měsíčním hlášení zaměstnavatele</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

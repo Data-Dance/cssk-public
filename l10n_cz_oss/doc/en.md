@@ -1,7 +1,7 @@
 ---
 title: CZ OSS VAT Return (OSSEI1, Union scheme)
 summary: The Czech One-Stop-Shop return for the Union scheme as the EPO form OSSEI1, validated against the official schema.
-verified: 19.0.1.0.1
+verified: 19.0.1.1.0
 ---
 
 ## What it is for {#purpose}
@@ -72,7 +72,9 @@ What the file contains:
 ## Setting it up {#setup}
 
 - The company's **Tax ID** must be a Czech DIČ: `CZ` followed by 8 to 10
-  digits. The export refuses anything else before EPO would.
+  digits. The export refuses anything else before EPO would, and the
+  return's [readiness panel](module:l10n_cssk_oss_base#export) shows it
+  beforehand as an item that blocks export.
 - The form version is installed with the module. Choose
   *DAP OSS — režim EU (OSSEI1)* on each return.
 - Set up Odoo's OSS taxes as the

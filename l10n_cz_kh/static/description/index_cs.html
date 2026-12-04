@@ -68,7 +68,10 @@ plátci pro podání na EPO. Funguje v edici Community i Enterprise.</p>
   prodloužit — <a href="https://e-sbirka.gov.cz/sb/2004/235">§ 101e</a>. Nové hlášení společnosti, jejíž
   typ osoby je právnická osoba, se proto otevře jako měsíční bez ohledu na
   předchozí hlášení a čtvrtletní hlášení právnické osoby se při exportu
-  odmítne. „Právnická osoba“ je to, co uvádí XML (<em>typ_ds</em> podle typu osoby
+  odmítne; <a href="/l10n_cssk_kv_kh_base/static/description/index_cs.html#readiness">panel připravenosti</a>
+  hlášení to oznámí předem, jako položku, která blokuje export. U právnické
+  osoby panel období hlášení s obdobím přiznání k DPH neporovnává.
+  „Právnická osoba“ je to, co uvádí XML (<em>typ_ds</em> podle typu osoby
   v <a href="/l10n_cz_statutory/static/description/index_cs.html"><code>l10n_cz_statutory</code></a>); společnost bez
   nastaveného typu osoby se podává, a tedy i kontroluje, jako právnická.</li>
 <li><strong>Opravy.</strong> Před uplynutím lhůty lze podané hlášení nahradit <strong>opravným</strong>
@@ -222,7 +225,8 @@ výpočtu, na řádku téhož dokladu (a v A.1 / B.1 téhož kódu předmětu pl
 Oprava, jejíž řádek zmizí, se vypíše v chatteru.</p>
 <h2 id="usage">Druhy podání a opravy</h2>
 <p>Typy hlášení jsou <strong>Řádné</strong> (B), <strong>Opravné</strong> (O, ve formuláři <em>řádné/opravné</em>),
-<strong>Následné</strong> (N) a <strong>Následné/opravné</strong> (E). Hlášení připravte a exportujte
+<strong>Následné</strong> (N) a <strong>Následné/opravné</strong> (E); u českého hlášení se pole jmenuje
+<em>Druh kontrolního hlášení</em>, stejně jako ve formuláři. Hlášení připravte a exportujte
 podle <a href="/l10n_cssk_kv_kh_base/static/description/index_cs.html#usage">společné příručky</a>. České
 zvláštnosti:</p>
 <ul>
@@ -245,6 +249,9 @@ zvláštnosti:</p>
 <li>následné hlášení nemá datum zjištění ani č.j. výzvy, nebo rychlá odpověď
   nemá č.j. výzvy.</li>
 </ul>
+<p>Panel připravenosti ukazuje také kontroly podávajícího z modulu
+<a href="/l10n_cz_statutory/static/description/index_cs.html#export-check"><code>l10n_cz_statutory</code></a>: finanční
+úřad (blokuje export) a kdo podává (upozornění).</p>
 <p>Odeslání souboru na EPO přímo z Odoo popisuje <a href="/l10n_cz_epo/static/description/index_cs.html"><code>l10n_cz_epo</code></a>.</p>
 <h2 id="limitations">Omezení</h2>
 <ul>
@@ -265,7 +272,7 @@ zvláštnosti:</p>
   podle § 92a a opravy u nedobytných pohledávek ještě musí potvrdit český
   účetní. Každé hlášení před podáním zkontrolujte.</li>
 </ul>
-<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.13.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.14.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>
