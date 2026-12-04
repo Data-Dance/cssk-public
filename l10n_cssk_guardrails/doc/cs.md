@@ -299,7 +299,9 @@ doklady, které vypadají, že do podání patří, ale nejsou v něm, i s důvo
 - [module:l10n_cssk_guardrails_ec_summary](module:l10n_cssk_guardrails_ec_summary)
   pro naše souhrnné hlášení (nainstaluje se samo spolu s ním);
 - [module:l10n_cz_reports_guardrails](module:l10n_cz_reports_guardrails) pro
-  české výkazy Odoo Enterprise (souhrnné a kontrolní hlášení).
+  české výkazy Odoo Enterprise (souhrnné a kontrolní hlášení);
+- [module:l10n_cssk_guardrails_3way_match](module:l10n_cssk_guardrails_3way_match),
+  aby se kontroly nákupu řídily třícestným párováním Odoo Enterprise.
 
 ## Na panelech připravenosti podání {#filing-panels}
 

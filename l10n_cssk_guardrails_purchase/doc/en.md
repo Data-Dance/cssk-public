@@ -26,3 +26,5 @@ A bill line whose unit price after discount differs from its purchase order line
 What to check: which price is right? If the supplier's, correct the purchase order (and the vendor pricelist on the product, for the next orders) and create the bill from the order again. If the order's, ask the supplier for a corrected invoice or a credit note.
 
 These checks make the books and the stock valuation wrong, not a VAT filing, so no filing readiness panel lists them.
+
+Where Odoo Enterprise's 3-way match (*Release to Pay*) is installed, both checks follow its verdict on each bill line instead: see [module:l10n_cssk_guardrails_3way_match](module:l10n_cssk_guardrails_3way_match).

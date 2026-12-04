@@ -26,3 +26,5 @@ Riadok faktúry, ktorého jednotková cena po zľave sa od ceny riadku nákupnej
 Čo skontrolovať: ktorá cena je správna? Ak cena dodávateľa, opravte nákupnú objednávku (a pre ďalšie objednávky cenník dodávateľa na produkte) a vytvorte faktúru z objednávky znova. Ak cena objednávky, vyžiadajte si od dodávateľa opravenú faktúru alebo dobropis.
 
 Tieto kontroly pokazia účtovníctvo a ocenenie zásob, nie podanie k DPH, takže ich žiadny panel pripravenosti podaní neuvádza.
+
+Kde je nainštalované trojcestné párovanie Odoo Enterprise (*Uvoľniť na úhradu*), obe kontroly sa namiesto toho riadia jeho verdiktom na každom riadku faktúry: pozri [module:l10n_cssk_guardrails_3way_match](module:l10n_cssk_guardrails_3way_match).

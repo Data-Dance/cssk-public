@@ -302,7 +302,9 @@ lists the documents that look in scope but are not included, with the reason:
 - [module:l10n_cssk_guardrails_ec_summary](module:l10n_cssk_guardrails_ec_summary),
   for our EC sales list (installs itself with it);
 - [module:l10n_cz_reports_guardrails](module:l10n_cz_reports_guardrails), for
-  the Czech reports of Odoo Enterprise (souhrnné and kontrolní hlášení).
+  the Czech reports of Odoo Enterprise (souhrnné and kontrolní hlášení);
+- [module:l10n_cssk_guardrails_3way_match](module:l10n_cssk_guardrails_3way_match),
+  so that the purchase checks follow Odoo Enterprise's 3-way match.
 
 ## On the filing readiness panels {#filing-panels}
 

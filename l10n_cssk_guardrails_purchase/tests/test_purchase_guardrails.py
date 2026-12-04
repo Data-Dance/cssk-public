@@ -4,6 +4,8 @@
 and data, never the English text, so the suite passes with sk_SK or cs_CZ
 loaded."""
 
+import unittest
+
 from lxml import html
 
 from odoo import Command
@@ -18,6 +20,12 @@ class TestPurchaseGuardrails(GuardrailsCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        if cls.env["ir.module.module"].search_count([
+                ("name", "=", "l10n_cssk_guardrails_3way_match"),
+                ("state", "=", "installed")]):
+            raise unittest.SkipTest(
+                "Odoo Enterprise's 3-way match decides here; "
+                "l10n_cssk_guardrails_3way_match tests the rules")
         cls.dozen = cls.env.ref("uom.product_uom_dozen")
         for ctx in cls.countries(cls):
             ctx["po_goods"] = cls.env["product.product"].create({

@@ -37,6 +37,8 @@ What to check: which price is right? If the supplier's, correct the purchase ord
 
 These checks make the books and the stock valuation wrong, not a VAT filing, so no filing readiness panel lists them.
 
+Where Odoo Enterprise's 3-way match (*Release to Pay*) is installed, both checks follow its verdict on each bill line instead: see ``l10n_cssk_guardrails_3way_match``.
+
 Module facts
 ============
 

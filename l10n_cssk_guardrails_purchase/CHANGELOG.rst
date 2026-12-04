@@ -8,6 +8,13 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Changed
+~~~~~~~
+
+- Where Odoo Enterprise's 3-way match is installed, the two rules follow its
+  verdict through the new ``l10n_cssk_guardrails_3way_match``, and this
+  module's tests skip there.
+
 [19.0.1.0.0] — 2026-12-01
 -------------------------
 

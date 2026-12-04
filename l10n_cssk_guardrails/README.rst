@@ -206,7 +206,9 @@ Some faults show only against the engine that produces the filing. An adapter li
 
 - ``l10n_cssk_guardrails_ec_summary``, for our EC sales list (installs itself with it);
 
-- ``l10n_cz_reports_guardrails``, for the Czech reports of Odoo Enterprise (souhrnné and kontrolní hlášení).
+- ``l10n_cz_reports_guardrails``, for the Czech reports of Odoo Enterprise (souhrnné and kontrolní hlášení);
+
+- ``l10n_cssk_guardrails_3way_match``, so that the purchase checks follow Odoo Enterprise's 3-way match.
 
 On the filing readiness panels
 ================================

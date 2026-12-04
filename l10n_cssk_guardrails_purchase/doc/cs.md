@@ -26,3 +26,5 @@ Co zkontrolovat:
 Co zkontrolovat: která cena je správná? Je-li to cena dodavatele, opravte nákupní objednávku (a pro další objednávky dodavatelský ceník na produktu) a vytvořte fakturu z objednávky znovu. Je-li to cena objednávky, vyžádejte si od dodavatele opravenou fakturu nebo dobropis.
 
 Tyto kontroly pokazí účetnictví a ocenění zásob, ne podání k DPH, takže je žádný panel připravenosti podání neuvádí.
+
+Kde je nainstalované třícestné párování Odoo Enterprise (*Uvolnit k platbě*), obě kontroly se místo toho řídí jeho verdiktem na každém řádku faktury: viz [module:l10n_cssk_guardrails_3way_match](module:l10n_cssk_guardrails_3way_match).

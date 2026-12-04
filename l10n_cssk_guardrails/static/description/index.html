@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_cssk_guardrails/static/description/index_sk.html">Slovenčina</a> · <a href="/l10n_cssk_guardrails/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ/SK Statutory Guardrails</h1>
 <p class="cssk-summary">Finds the documents, partners and settings that would make a Slovak or Czech VAT filing, or the books, come out wrong, before the filing does, and says which record and why.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.4.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code></td></tr><tr><th>Extended by</th><td><code>l10n_cssk_guardrails_ec_summary</code>, <code>l10n_cssk_guardrails_kv_kh</code>, <code>l10n_cssk_guardrails_purchase</code>, <code>l10n_cssk_guardrails_vat_return</code>, <code>l10n_cz_reports_guardrails</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.4.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code></td></tr><tr><th>Extended by</th><td><code>l10n_cssk_guardrails_ec_summary</code>, <code>l10n_cssk_guardrails_kv_kh</code>, <a href="/l10n_cssk_guardrails_purchase/static/description/index.html"><code>l10n_cssk_guardrails_purchase</code></a>, <code>l10n_cssk_guardrails_vat_return</code>, <code>l10n_cz_reports_guardrails</code></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>A fault in master data or in a document usually shows up only when a filing
@@ -100,7 +100,7 @@ off with <strong>On the banner</strong> if it is noisy for you):</p>
 <li>Invoice paid as soon as it is posted;</li>
 <li>Invoice line without a tax;</li>
 <li>Tax differs from the one Odoo proposes;</li>
-<li>with <code>l10n_cssk_guardrails_purchase</code>:
+<li>with <a href="/l10n_cssk_guardrails_purchase/static/description/index.html"><code>l10n_cssk_guardrails_purchase</code></a>:
   Billed quantity not received, and Billed price differs from the purchase
   order.</li>
 </ul>
@@ -275,7 +275,7 @@ the payment beside it is the error. Such a line without a partner is always
 reported; a payment with nothing open to match (an advance) is not. Works
 with Odoo's reconciliation and with OCA's. Period sweep only.</p>
 <h3 id="purchase">Vendor bills against the purchase order</h3>
-<p><code>l10n_cssk_guardrails_purchase</code>
+<p><a href="/l10n_cssk_guardrails_purchase/static/description/index.html"><code>l10n_cssk_guardrails_purchase</code></a>
 installs itself with Purchase and Inventory and adds two checks on bills
 created from a purchase order: more billed than received ("after matching the
 purchase order with the bill, the quantity and the amounts do not reach the
@@ -288,7 +288,9 @@ lists the documents that look in scope but are not included, with the reason:</p
 <li><code>l10n_cssk_guardrails_ec_summary</code>,
   for our EC sales list (installs itself with it);</li>
 <li><code>l10n_cz_reports_guardrails</code>, for
-  the Czech reports of Odoo Enterprise (souhrnné and kontrolní hlášení).</li>
+  the Czech reports of Odoo Enterprise (souhrnné and kontrolní hlášení);</li>
+<li><code>l10n_cssk_guardrails_3way_match</code>,
+  so that the purchase checks follow Odoo Enterprise's 3-way match.</li>
 </ul>
 <h2 id="filing-panels">On the filing readiness panels</h2>
 <p>Each rule names the filings its fault makes wrong (<strong>Filings</strong> on the rule). The readiness panel of each of our filings lists, one line per rule, what those rules find in the filing's company and period, with the number of records concerned and a link to them:</p>

@@ -302,7 +302,9 @@ doklady, ktoré vyzerajú, že do podania patria, ale nie sú v ňom, aj s dôvo
 - [module:l10n_cssk_guardrails_ec_summary](module:l10n_cssk_guardrails_ec_summary)
   pre náš súhrnný výkaz (nainštaluje sa sám spolu s ním);
 - [module:l10n_cz_reports_guardrails](module:l10n_cz_reports_guardrails) pre
-  české výkazy Odoo Enterprise (souhrnné a kontrolní hlášení).
+  české výkazy Odoo Enterprise (souhrnné a kontrolní hlášení);
+- [module:l10n_cssk_guardrails_3way_match](module:l10n_cssk_guardrails_3way_match),
+  aby sa kontroly nákupu riadili trojcestným párovaním Odoo Enterprise.
 
 ## Na paneloch pripravenosti podaní {#filing-panels}
 

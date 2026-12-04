@@ -1,7 +1,7 @@
 ---
 title: CZ/SK Payment Symbols (VS/KS/SS)
 summary: Variable, constant and specific symbols on invoices, payments and bank statements, and matching incoming payments by them.
-verified: 19.0.1.6.0
+verified: 19.0.1.6.1
 ---
 
 ## What it is for {#purpose}

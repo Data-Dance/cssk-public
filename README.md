@@ -204,7 +204,7 @@ this repository. Add them to the addons path as well:
 | `l10n_cssk_oss_base` | 19.0.1.2.0 | Country-neutral engine for the quarterly One-Stop-Shop VAT return (Union scheme): OSS-tagged sales aggregated by member state of consumption, rate and supply… |
 | `l10n_cssk_partner_balances` | 19.0.1.2.2 | Saldokonto / odsúhlasenie (potvrdenie) zostatkov pohľadávok a záväzkov — a stored, state-tracked confirmation of a partner's open AR/AP as of a date, with a… |
 | `l10n_cssk_payment_reliability` | 19.0.1.3.0 | Before you pay a vendor, check the supplier's tax reliability and whether the bank account is the one registered with the tax authority — and snapshot the… |
-| `l10n_cssk_payment_symbols` | 19.0.1.6.0 | Variable, constant and specific payment symbols on invoices, credit notes and bank statement lines. |
+| `l10n_cssk_payment_symbols` | 19.0.1.6.1 | Variable, constant and specific payment symbols on invoices, credit notes and bank statement lines. |
 | `l10n_cssk_payment_symbols_oca` | 19.0.1.0.0 | Exact variable-symbol pass in OCA's bank auto-reconciliation. |
 | `l10n_cssk_payment_symbols_payment_order` | 19.0.1.0.1 | Copy invoice VS/KS/SS onto OCA payment order lines. |
 | `l10n_cssk_payment_symbols_sepa_oca` | 19.0.1.0.0 | Writes VS, KS and SS into the SEPA credit transfer file of OCA payment orders, in the form Slovak and Czech banks read. |

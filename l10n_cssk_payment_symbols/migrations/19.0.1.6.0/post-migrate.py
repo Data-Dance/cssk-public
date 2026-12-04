@@ -11,7 +11,9 @@ is left alone.
 
 Unsent outgoing payments carry a copy taken when they were registered, and
 are brought over under the same test. Payments already sent to the bank,
-or paid, keep the value they were submitted with.
+or paid, keep the value they were submitted with: a payment in an
+Enterprise batch past draft, or in an OCA payment order whose file has
+been generated or uploaded, counts as sent.
 
 Each UPDATE re-checks the value it read, so a write landing between the
 read and the update is kept rather than overwritten. The check treats NULL
@@ -90,6 +92,15 @@ def migrate(cr, version):
             "|",
             ("batch_payment_id", "=", False),
             ("batch_payment_id.state", "=", "draft"),
+        ]
+    if "payment_order_id" in Payment._fields:
+        # account_payment_order (OCA): its payments exist from the moment the
+        # order is confirmed; once the file is generated or uploaded they are
+        # what the bank received.
+        domain += [
+            "|",
+            ("payment_order_id", "=", False),
+            ("payment_order_id.state", "in", ("draft", "open")),
         ]
     changed = 0
     payments = Payment.search(domain)

@@ -44,7 +44,9 @@ class TestPaymentOrderSymbols(AccountTestInvoicingCommon):
         return bill
 
     def test_symbols_copied_to_payment_line(self):
-        bill = self._bill("FAK-2026-0042")
+        # Since l10n_cssk_payment_symbols 19.0.1.6.0 the VS is the symbol
+        # the supplier asked for in the Payment Reference.
+        bill = self._bill("FAK-2026-0042", payment_reference="20260042")
         bill.l10n_cssk_constant_symbol = "0308"
         bill.l10n_cssk_specific_symbol = "555"
         self.assertEqual(bill.l10n_cssk_variable_symbol, "20260042")

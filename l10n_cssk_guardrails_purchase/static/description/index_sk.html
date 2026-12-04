@@ -29,7 +29,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/l10n_cssk_guardrails_purchase/static/description/index.html">English</a> · <b>Slovenčina</b> · <a href="/l10n_cssk_guardrails_purchase/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ/SK zákonné kontroly — nákup</h1>
 <p class="cssk-summary">Upozorní na prijatú faktúru, ktorá fakturuje viac, než bolo na nákupnej objednávke prijaté, alebo za inú cenu, než bolo objednané, a povie, čo skontrolovať.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.0.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Nainštaluje sa sám, keď sú nainštalované</th><td><a href="/l10n_cssk_guardrails/static/description/index_sk.html"><code>l10n_cssk_guardrails</code></a>, <code>purchase_stock</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.0.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Nainštaluje sa sám, keď sú nainštalované</th><td><a href="/l10n_cssk_guardrails/static/description/index_sk.html"><code>l10n_cssk_guardrails</code></a>, <code>purchase_stock</code></td></tr><tr><th>Rozširujú ho</th><td><code>l10n_cssk_guardrails_3way_match</code></td></tr></table>
 <div class="cssk-family">Tento modul patrí do skupiny modulov opísanej na jednom mieste. Úplný návod: <a href="/l10n_cssk_guardrails/static/description/index_sk.html#purchase"><code>l10n_cssk_guardrails</code></a></div>
 <p>Tento modul sa nainštaluje sám, keď sú nainštalované zákonné kontroly (<a href="/l10n_cssk_guardrails/static/description/index_sk.html"><code>l10n_cssk_guardrails</code></a>) aj Nákup so Skladom (<code>purchase_stock</code>). Pridá dve účtovné kontroly prijatých faktúr vytvorených z nákupnej objednávky. Obe sa ukážu v upozornení na faktúre, keď spoločnosť zapne <strong>Zákonné upozornenia na dokladoch</strong>, a v kontrole obdobia.</p>
 <h3 id="bill-qty-not-received">Fakturované množstvo nie je prijaté</h3>
@@ -45,6 +45,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <p>Riadok faktúry, ktorého jednotková cena po zľave sa od ceny riadku nákupnej objednávky líši o viac než zaokrúhlenie meny. Cena objednávky sa prepočíta na jednotku faktúry. Faktúra v inej mene než objednávka sa nehlási.</p>
 <p>Čo skontrolovať: ktorá cena je správna? Ak cena dodávateľa, opravte nákupnú objednávku (a pre ďalšie objednávky cenník dodávateľa na produkte) a vytvorte faktúru z objednávky znova. Ak cena objednávky, vyžiadajte si od dodávateľa opravenú faktúru alebo dobropis.</p>
 <p>Tieto kontroly pokazia účtovníctvo a ocenenie zásob, nie podanie k DPH, takže ich žiadny panel pripravenosti podaní neuvádza.</p>
+<p>Kde je nainštalované trojcestné párovanie Odoo Enterprise (<em>Uvoľniť na úhradu</em>), obe kontroly sa namiesto toho riadia jeho verdiktom na každom riadku faktúry: pozri <code>l10n_cssk_guardrails_3way_match</code>.</p>
 <footer><p>Text overený voči verzii modulu: 19.0.1.0.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>

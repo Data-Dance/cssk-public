@@ -5,6 +5,20 @@ Changelog
 All notable changes to **l10n_cssk_payment_symbols** are documented here.
 Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Changelog.
 
+[19.0.1.6.1] — 2026-12-04
+-------------------------
+
+Fixed
+~~~~~
+
+- **The 19.0.1.6.0 upgrade no longer rewrites the symbol of a payment in an
+  OCA payment order whose file has gone to the bank.** Only Enterprise batch
+  payments were recognised as sent: a payment of an ``account_payment_order``
+  order in *File Generated* or *File Uploaded* is still in process, so the
+  upgrade could give it the new symbol after the bank had received the old
+  one. Such payments are now left alone, as the entry below promised. A
+  database already upgraded to 19.0.1.6.0 is not touched again.
+
 [19.0.1.6.0] — 2026-12-03
 -------------------------
 
