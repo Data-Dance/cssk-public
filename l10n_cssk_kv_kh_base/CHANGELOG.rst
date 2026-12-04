@@ -18,6 +18,17 @@ Carry-over to 18.0
 - **19.0.2.4.2 (2026-11-05), not yet on 18.0:** drop the "Country modules
   inject per-section tabs here." note from the *Sections* tab.
 
+[19.0.2.7.0] — 2026-11-30
+-------------------------
+
+Added
+~~~~~
+
+- The control statement shows the readiness panel, and names a
+  self-assessing purchase tax used on domestic documents without the
+  "Reverse charge" flag (advisory: those documents miss B.1 / B1; if the
+  tax is an EU acquisition, the supplier's country is what is wrong).
+
 [19.0.2.6.0] — 2026-11-29
 -------------------------
 

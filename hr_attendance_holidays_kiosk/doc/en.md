@@ -1,7 +1,7 @@
 ---
 title: Attendance Kiosk: Reason for Leaving (CZ/SK)
 summary: The attendance kiosk asks why an employee is leaving and turns the answer into a draft time off for HR to approve.
-verified: 19.0.1.0.0
+verified: 19.0.1.1.0
 ---
 
 ## What it is for {#purpose}
@@ -39,21 +39,25 @@ approved and by the time off type it carries.
 ## Setting it up {#setup}
 
 The module creates no time off types of its own: the types, and what each
-pays, belong to the national payroll modules or to you. The Czech payroll
-modules ship *Paid Obstacle - Doctor Visit / Escort*; the Slovak ones ship
-*Paid Obstacle — Medical Examination* and *Paid Obstacle — Accompanying a
-Family Member*, each with its seven-day yearly quota. Offer a type at the kiosk by ticking **Show in Attendance
-Kiosk** on it (*Time Off › Configuration › Time Off Types*). The flagged types
-are listed under **Time Off › Configuration › Kiosk Reasons**, where you drag
-them into order, give each a colour for its button, and add new ones.
-Recommended for a kiosk reason:
+pays, belong to the national payroll modules or to you. Offer a type at the
+kiosk by ticking **Show in Attendance Kiosk** on it (*Time Off › Configuration
+› Time Off Types*). With the Czech or Slovak payroll installed, a bridge
+installs itself and ticks the payroll's doctor's-visit types for you (see
+[Payroll time off types](#payroll)). The flagged types are listed under
+**Time Off › Configuration › Kiosk Reasons**, where you drag them into order,
+give each a colour for its button, and add new ones. Recommended for a kiosk
+reason:
 
 - **Duration** in hours, since a departure is part of a day;
 - **Requires allocation** off: with it on, an employee without an allocation
   gets no draft time off (the attendance is still tagged), and the form warns
-  about it;
-- an **approval** step, so the draft stays *To Approve*. With no approval the
-  time off is validated at once.
+  about it.
+
+Whatever the type's **Time Off Validation**, the kiosk's time off waits as
+*To Approve*. With *None needed*, which Odoo would otherwise approve at
+once, it goes to the users under the type's **Notify HR**, failing those to
+the employee's *Time Off Approver*. Only a Time Off Officer can approve it;
+the approver can refuse it.
 
 The kiosk itself is set up as usual under *Attendances › Configuration ›
 Settings*. With no reason flagged, it behaves exactly as without the module.
@@ -79,6 +83,25 @@ real departure time is unknown here, so HR corrects the hours on approval.
 HR finds the drafts among ordinary time off requests (*Time Off › Management*).
 The reason is shown on each attendance and can be grouped by (*Departure
 Reason*).
+
+## Payroll time off types {#payroll}
+
+Each bridge installs itself when the kiosk and its payroll engine are both
+installed, and ticks **Show in Attendance Kiosk** on the payroll's types once.
+Untick a type afterwards and it stays unticked; an update does not bring it
+back.
+
+- [module:l10n_cz_hr_payroll_kiosk_oca](module:l10n_cz_hr_payroll_kiosk_oca),
+  [module:l10n_cz_hr_payroll_kiosk_ee](module:l10n_cz_hr_payroll_kiosk_ee)
+  — Czech payroll (OCA, Odoo Enterprise): *Paid Obstacle - Doctor Visit /
+  Escort*, in hours, no allocation.
+- [module:l10n_sk_hr_payroll_kiosk_oca](module:l10n_sk_hr_payroll_kiosk_oca),
+  [module:l10n_sk_hr_payroll_kiosk_ee](module:l10n_sk_hr_payroll_kiosk_ee)
+  — Slovak payroll (OCA, Odoo Enterprise): *Paid Obstacle — Medical
+  Examination* and *Paid Obstacle — Accompanying a Family Member*. Both count
+  whole days against the seven-day yearly allocation, so the draft covers the
+  day of the departure, and an employee without that allocation gets no
+  draft.
 
 ## Limits {#limits}
 

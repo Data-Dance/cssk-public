@@ -1,7 +1,7 @@
 ---
 title: Slovenské mzdy
 summary: Celá skupina modulov slovenských miezd na jednom mieste — mesačná výplatná páska pre pracovný pomer a tri dohody v Odoo Enterprise Payroll alebo v aplikácii OCA payroll, s datovanými zákonnými sadzbami, voľnom, ročným zúčtovaním dane a zaúčtovaním do hlavnej knihy.
-verified: 19.0.1.7.0
+verified: 19.0.1.7.1
 ---
 
 ## Na čo slúži {#purpose}
@@ -438,7 +438,11 @@ postihnutého dieťaťa (10 dní) — strážia ročný limit už pri zadaní vo
 **Sviatky.** Mzdy a Voľné dni poznajú sviatok len ako štátny sviatok
 pracovných kalendárov (*Voľné dni → Konfigurácia → Štátne sviatky*);
 slovenské tam udržiava
-[module:l10n_cssk_public_holidays](module:l10n_cssk_public_holidays). Pri
+[module:l10n_cssk_public_holidays](module:l10n_cssk_public_holidays).
+Inštaluje sa spolu so slovenskými mzdami na oboch mzdových jadrách a
+potrebuje modul OCA `calendar_public_holiday` v ceste k doplnkom; jeho
+plánovaná akcia zapisuje sviatky slovenských spoločností od prvého dňa
+predchádzajúceho mesiaca. Pri
 mesačnej mzde je sviatok, ktorý pripadne na obvyklý pracovný deň, súčasťou
 mzdy ([§ 122 ods. 3](law:sk/2001/311#paragraf-122.odsek-3)). Sviatok počas
 dovolenky nie je dňom dovolenky

@@ -325,6 +325,37 @@ class TestCzVatReturn(AccountTestInvoicingCommon):
         veta6 = self._root(ret).find(".//Veta6")
         self.assertEqual(veta6.get("dano_da"), "211")
 
+    # ------------------------------------------------------------------
+    # filing readiness (l10n_cz_statutory)
+    # ------------------------------------------------------------------
+    def test_readiness_names_a_missing_tax_office(self):
+        ret = self._return()
+        self.company.l10n_cssk_tax_authority_id = False
+        item = next(i for i in ret._cssk_readiness_issues()
+                    if i["key"] == "cz_tax_office")
+        self.assertTrue(item["blocking"])
+        with self.assertRaises(UserError) as caught:
+            ret.action_export_xml()
+        self.assertIn(item["message"], str(caught.exception))
+
+    def test_readiness_asks_who_files(self):
+        """Advisory: unset person type, then a natural person without a
+        name, then a legal entity without its oprávněná osoba."""
+        ret = self._return()
+        self.company.l10n_cssk_person_type_id = False
+        self.assertIn("person_type", {i["key"] for i in ret._cssk_readiness_issues()})
+        self.company.l10n_cssk_person_type_id = self.env.ref(
+            "l10n_cssk_core.cz_person_type_fo")
+        self.company.l10n_cz_epo_first_name = False
+        keys = {i["key"]: i for i in ret._cssk_readiness_issues()}
+        self.assertIn("cz_natural_person_name", keys)
+        self.assertFalse(keys["cz_natural_person_name"]["blocking"])
+        self.company.l10n_cssk_person_type_id = self.env.ref(
+            "l10n_cssk_core.cz_person_type_po")
+        self.company.l10n_cz_epo_signatory_last_name = False
+        self.assertIn("cz_signatory",
+                      {i["key"] for i in ret._cssk_readiness_issues()})
+
 
 @tagged("post_install", "-at_install")
 class TestSchemaPin(TransactionCase):

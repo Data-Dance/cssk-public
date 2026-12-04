@@ -1,7 +1,7 @@
 ---
 title: Slovak withholding tax notice
 summary: Resident dividends and author income, actual settlements, OZN4311v26 and Annex A.
-verified: 19.0.1.2.0
+verified: 19.0.1.3.1
 ---
 
 ## What it is for {#purpose}
@@ -107,8 +107,10 @@ Only remittances through the actual filing cutoff are included. Multiple dates
 remain individually retained. Annex A prints one remittance date per income;
 the accountant reviews that presentation from the actual dates.
 
-Regular filing warns after the following month's 15th, shifted for days of rest.
-The September 2026 exception and Easter are respected. A different date granted
+Regular filing warns after the following month's 15th, moved to the next
+working day when it is a Saturday, a Sunday or a day of rest under Act
+241/1993 for that year (Tax Code section 27(4)). The days of rest come from
+`l10n_cssk_core`, with Easter and the 2026 exception for 15 September. A different date granted
 by the authority under section 43(11) requires its actual retained decision.
 
 The exact exported XML and payload are the filing record. Later changes to the
@@ -120,6 +122,28 @@ reservations, as well as retained claims from other notices.
 Create correction copies the complete income set and retains the predecessor.
 Confirm its actual filing date against a receipt, not a planned cutoff or the
 time Odoo recorded it. Filed ownership and correction identity survive reset.
+
+## Filing readiness {#readiness}
+
+The form shows, above the sheet, what the company still lacks for the notice.
+The same items block the XML export, with the same message, before anything
+else is checked, so the panel never calls a company ready that the export
+refuses. Settings → Accounting → Filing readiness shows the same line
+for the company.
+
+- Blocks the export: the company is not a Slovak company keeping its books in
+  euro; its DIČ is not ten digits; its IČO is not eight digits; its registered
+  office lacks the name, town, ZIP or country; the notice's Tax Account is not
+  a 342 account. They are the checks "Review sources" has always made, now
+  named with where to fix them.
+- Check: journal entries still in draft in the reported month on the accounts
+  the notice reads (its Tax Account and dividend account, or the company's 342
+  and 364 accounts before they are chosen). The notice takes posted entries
+  only, so a dividend or a withholding booked by a draft entry cannot be
+  reported.
+
+The company's VAT number is not asked for: the notice identifies the payer by
+its DIČ.
 
 ## Identity and scope {#scope}
 

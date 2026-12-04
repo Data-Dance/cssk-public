@@ -185,6 +185,13 @@ přiznání:
 Co dále vyžaduje formulář konkrétní země (například české pole *Důvody
 zjištěny dne*), popisuje stránka modulu země.
 
+Opravné přiznání nahrazuje podané jen do uplynutí **lhůty pro podání**:
+25 dnů po skončení období, a připadne-li tento den na sobotu, neděli nebo
+svátek země společnosti, nejblíže následující pracovní den (CZ § 33 odst. 4
+daňového řádu, SK § 27 ods. 4 daňového poriadku). Přiznání za listopad 2026
+se tak podává do 28. prosince, ne na 1. svátek vánoční. Do té doby přiznání
+nabízí výjimku ze zámku, kterou oprava potřebuje.
+
 ## Verze formuláře {#versions}
 
 *Účetnictví → Konfigurace → CZ/SK lokalizace → Verze přiznání k DPH* ukazuje

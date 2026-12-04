@@ -134,7 +134,9 @@
                 <suma33a/>
                 <pocetZamRekreacia/>
                 <sumaRekreacia/>
-                <datumVyhlasenia/>
+                <!-- The eForm refuses a file without the date of the
+                     vyhlásenie; it is the day the file is prepared, as dna. -->
+                <datumVyhlasenia t-out="h['datum']"/>
             </hlavicka>
             <telo>
                 <cast1>
@@ -147,7 +149,7 @@
                     <r05 t-out="b['r05']"/>
                     <r06 t-out="b['r06']"/>
                     <r07/>
-                    <r08/>
+                    <r08 t-out="b['r08']"/>
                     <r09/>
                     <r10/>
                     <r11/>
@@ -192,8 +194,10 @@
                 <ziadostVrateniePreplatku>
                     <ziadam>0</ziadam>
                     <poukazka>0</poukazka>
-                    <ucet>1</ucet>
-                    <iban t-out="b['iban']"/>
+                    <!-- No žiadosť is made (ziadam 0), and the eForm then
+                         refuses a payment method: both stay 0, no IBAN. -->
+                    <ucet>0</ucet>
+                    <iban/>
                     <datum/>
                 </ziadostVrateniePreplatku>
             </telo>

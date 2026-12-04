@@ -332,13 +332,44 @@ class TestHlasenie(TransactionCase):
             "l10n_sk_hr_payroll_annual_tax_report/data/rh2023.xsd"))
         ).assertValid(root)
         r04 = float(root.findtext("telo/cast1/r04"))
-        r05 = float(root.findtext("telo/cast1/r05"))
+        # r. 5 is printed "(-)" on the tlačivo, r. B is positive.
+        r05 = -float(root.findtext("telo/cast1/r05"))
         self.assertAlmostEqual(r05, r04, 2, "r. 5 is capped at r. 4")
+        self.assertAlmostEqual(float(root.findtext("telo/cast1/r08")), 0.0, 2)
         self.assertAlmostEqual(float(root.findtext("telo/cast3/rA")), bonus, 2)
         self.assertAlmostEqual(float(root.findtext("telo/cast3/rB")), r05, 2)
         self.assertAlmostEqual(
             float(root.findtext("telo/cast3/rC")), round(bonus - r05, 2), 2)
         self.assertGreater(float(root.findtext("telo/cast3/rC")), 0.0)
+
+    def test_what_the_fs_eform_refused(self):
+        """HLASENIEv23 (pfseform …/INE/form.574.html), 2026-11-28: the
+        form's own check refused a phone over 13 characters, an empty r. 8
+        ("Riadok 8 = … Súčet riadkov 4 až 7"), an empty datumVyhlasenia and a
+        payment method ticked with no žiadosť."""
+        self._seed_year()
+        self.company.phone = "+421 2 1234 5678"
+        decl = self._hlasenie()
+        decl.action_generate()
+        root = etree.fromstring(base64.b64decode(decl.xml_attachment_id.datas))
+        self.assertEqual(root.findtext("hlavicka/tel"), "+421212345678")
+        self.assertEqual(root.findtext("hlavicka/vypracoval/tel"),
+                         "+421212345678")
+        self.assertTrue(root.findtext("hlavicka/datumVyhlasenia"))
+        self.assertEqual(root.findtext("hlavicka/datumVyhlasenia"),
+                         root.findtext("hlavicka/vypracoval/dna"))
+        rows = {tag: float(root.findtext("telo/cast1/" + tag) or 0)
+                for tag in ("r04", "r05", "r06", "r07", "r08")}
+        self.assertGreater(rows["r08"], 0.0)
+        self.assertAlmostEqual(
+            rows["r08"], rows["r04"] + rows["r05"] + rows["r06"] + rows["r07"],
+            2)
+        self.assertEqual(
+            root.findtext("telo/ziadostVrateniePreplatku/ziadam"), "0")
+        self.assertEqual(
+            root.findtext("telo/ziadostVrateniePreplatku/ucet"), "0")
+        self.assertEqual(
+            root.findtext("telo/ziadostVrateniePreplatku/poukazka"), "0")
 
     def test_multi_word_first_name_is_kept(self):
         """The name was split as first word = first name, last word = surname,

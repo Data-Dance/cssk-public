@@ -31,17 +31,19 @@ class CsskOssReturn(models.Model):
         prefix, rest = split_vat(self.company_id.vat)
         return "SK" + rest if prefix in ("", "SK") else prefix + rest
 
-    def _cssk_preflight_export(self):
-        res = super()._cssk_preflight_export()
-        for ret in self.filtered(lambda r: r._l10n_sk_oss_applies()):
-            vat = ret._l10n_sk_oss_vat()
+    def _cssk_readiness_issues(self):
+        issues = super()._cssk_readiness_issues()
+        if self._l10n_sk_oss_applies():
+            vat = self._l10n_sk_oss_vat()
             if not re.fullmatch(r"SK\d{10}", vat):
-                raise UserError(_(
+                issues.append(self._cssk_readiness_item(
+                    "sk_oss_vat", _(
                     "The OSS return (DPOSS_EU) identifies the filer by its "
                     "IČ DPH (SK followed by 10 digits); company %(company)s "
                     "has '%(vat)s'.",
-                    company=ret.company_id.display_name, vat=vat or "—"))
-        return res
+                    company=self.company_id.display_name, vat=vat or "—"),
+                    self.company_id, blocking=True))
+        return issues
 
     def _cssk_render_context(self):
         ctx = super()._cssk_render_context()

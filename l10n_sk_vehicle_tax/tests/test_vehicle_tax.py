@@ -741,3 +741,131 @@ class TestVehicleTax(TransactionCase):
             with self.assertRaisesRegex(AccessError, 'schedule access denied'):
                 rec.action_add_fleet_vehicles()
         self.assertFalse(rec.line_ids)
+
+    # ------------------------------------------------------------------
+    # Readiness: the panel names exactly what calculation and export refuse
+    # in the company's master data, and the fleet vehicles the import would
+    # leave out. Matched on the items' keys and on the message the export
+    # raises, never on English text; the messages are compared in Slovak
+    # where Slovak is installed.
+    # ------------------------------------------------------------------
+    def _lang_env(self, record):
+        lang = 'sk_SK' if self.env['res.lang'].search_count(
+            [('code', '=', 'sk_SK'), ('active', '=', True)]) else 'en_US'
+        return record.with_context(lang=lang)
+
+    @staticmethod
+    def _keys(record, blocking=None):
+        return {item['key'] for item in record._cssk_readiness_issues()
+                if blocking is None or item['blocking'] == blocking}
+
+    def test_readiness_a_ready_company_blocks_nothing_and_exports(self):
+        rec = self.make_return()
+        self.assertFalse(self._keys(rec, blocking=True))
+        self.assertNotIn('company_vat', self._keys(rec))
+        self.xml(rec)
+        self.assertEqual(rec.state, 'exported')
+
+    def test_readiness_the_panel_blocks_exactly_what_calculation_refuses(self):
+        good = {'l10n_sk_dic': '2020991234', 'street': 'Hlavná 1141/11',
+                'city': 'Bratislava', 'zip': '85110'}
+        cases = [
+            ('sk_dmv_dic', {'l10n_sk_dic': False}),
+            ('sk_dmv_dic', {'l10n_sk_dic': '202099123'}),
+            ('sk_dmv_address', {'street': False}),
+            ('sk_dmv_address', {'city': False}),
+            ('sk_dmv_address', {'zip': False}),
+        ]
+        rec = self.make_return()
+        for key, values in cases:
+            with self.subTest(key=key, values=values):
+                self.company.write(dict(good, **values))
+                self.assertIn(key, self._keys(rec, blocking=True))
+                with self.assertRaises(UserError):
+                    rec._preflight()
+        self.company.write(good)
+        self.assertFalse(self._keys(rec, blocking=True))
+        rec._preflight()
+
+    def test_readiness_a_person_is_not_a_filer_of_this_edition(self):
+        rec = self.make_return()
+        self.company.partner_id.is_company = False
+        self.assertIn('sk_dmv_scope', self._keys(rec, blocking=True))
+        with self.assertRaises(UserError):
+            rec._preflight()
+
+    def test_readiness_the_export_raises_the_panels_own_message(self):
+        rec = self.make_return()
+        rec.action_compute_lines()
+        self.company.l10n_sk_dic = False
+        rec = self._lang_env(rec)
+        item = next(i for i in rec._cssk_readiness_issues() if i['key'] == 'sk_dmv_dic')
+        self.assertTrue(item['blocking'])
+        self.assertEqual((item['model'], item['res_id']), ('res.company', self.company.id))
+        with self.assertRaises(UserError) as caught:
+            rec.action_export_xml()
+        self.assertIn(item['message'], str(caught.exception))
+        self.assertEqual(rec.state, 'preview')
+
+    def test_readiness_an_edition_that_does_not_cover_the_year_blocks(self):
+        rec = self.make_return()
+        rec.version_id.sudo().date_to = '2025-12-31'
+        items = [i for i in rec._cssk_readiness_issues() if i['key'] == 'sk_dmv_version']
+        self.assertEqual([(i['model'], i['res_id'], i['blocking']) for i in items],
+                         [('l10n.sk.vehicle.tax.version', rec.version_id.id, True)])
+        with self.assertRaises(UserError):
+            rec._preflight()
+
+    def test_readiness_fleet_vehicles_the_import_would_leave_out(self):
+        rec = self.make_return()
+        ready = rec.line_ids.vehicle_id
+        variants = {
+            'MISSING': {'l10n_sk_first_registration_date': False},
+            'NOSTART': {'l10n_sk_liability_from_override': False},
+            'HEAVY': {'l10n_sk_eu_category': 'N3'},
+            'NOCAPACITY': {'l10n_sk_engine_cm3': 0},
+            'NOCOMPANY': {'company_id': False},
+        }
+        quiet = {
+            # Recorded as exempt with its evidence: out on purpose.
+            'EXEMPT': {'l10n_sk_tax_exempt': True,
+                       'l10n_sk_not_taxable_reason': 'Reviewed exemption'},
+            # Complete, merely not taxable in this year.
+            'FUTURE': {'l10n_sk_liability_from_override': '2027-02-01'},
+            # Sold before the year and archived.
+            'SOLD': {'write_off_date': '2025-06-30', 'active': False},
+        }
+        vehicles = {plate: ready.copy({'license_plate': plate, **values})
+                    for plate, values in {**variants, **quiet}.items()}
+        items = [i for i in rec._cssk_readiness_issues() if i['key'] == 'sk_dmv_vehicle_data']
+        self.assertEqual(sorted(i['res_id'] for i in items),
+                         sorted(vehicles[plate].id for plate in variants))
+        self.assertTrue(all(i['model'] == 'fleet.vehicle' and not i['blocking'] for i in items))
+        # The panel names what the import leaves out, and the import agrees.
+        rec.action_add_fleet_vehicles()
+        self.assertFalse(rec.line_ids.vehicle_id & vehicles['MISSING'])
+        # The import leaves FUTURE out too, as not taxable in the year; the
+        # panel does not call that missing data.
+        self.assertFalse(rec.line_ids.vehicle_id & vehicles['FUTURE'])
+        # A calculated return no longer takes vehicles in; no fleet items.
+        rec.line_ids.filtered(lambda l: l.vehicle_id != ready).unlink()
+        rec.line_ids.facts_reviewed = True
+        rec.action_compute_lines()
+        self.assertNotIn('sk_dmv_vehicle_data', self._keys(rec))
+
+    def test_readiness_many_vehicles_are_named_in_one_item(self):
+        rec = self.make_return()
+        ready = rec.line_ids.vehicle_id
+        for index in range(12):
+            ready.copy({'license_plate': 'BULK%02d' % index, 'l10n_sk_engine_cm3': 0})
+        items = [i for i in rec._cssk_readiness_issues() if i['key'] == 'sk_dmv_vehicle_data']
+        self.assertEqual(len(items), 1)
+
+    def test_readiness_the_form_carries_the_panel_and_settings_a_line(self):
+        arch = self.env['l10n.sk.vehicle.tax.return'].get_views(
+            [(False, 'form')])['views']['form']['arch']
+        self.assertIsNotNone(etree.fromstring(arch).find(".//div[@name='cssk_readiness_panel']"))
+        self.company.l10n_sk_dic = False
+        Model = self.env['l10n.sk.vehicle.tax.return']
+        summary = dict(Model._cssk_readiness_summary(self.company))
+        self.assertIn('sk_dmv_dic', {i['key'] for i in summary[self.env._(Model._cssk_form_label)]})

@@ -1,7 +1,7 @@
 ---
 title: CZ/SK Translation Overrides
 summary: České a slovenské znění obrazovek Odoo a modulů OCA tam, kde jejich vlastní překlad chybí, je nesprávný nebo neodpovídá účetní terminologii.
-verified: 19.0.1.3.0
+verified: 19.0.1.5.0
 ---
 
 ## K čemu slouží {#purpose}

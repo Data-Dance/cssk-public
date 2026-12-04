@@ -1118,3 +1118,18 @@ msgid ""
 "filing, one per line. Refreshed on every export; empty when the last export "
 "raised none."
 msgstr ""
+
+#. module: l10n_cssk_oss_base
+#: model:ir.model.fields,field_description:l10n_cssk_oss_base.field_cssk_oss_return__cssk_readiness_blocking
+msgid "Cssk Readiness Blocking"
+msgstr ""
+
+#. module: l10n_cssk_oss_base
+#: model:ir.model.fields,field_description:l10n_cssk_oss_base.field_cssk_oss_return__cssk_readiness_count
+msgid "Cssk Readiness Count"
+msgstr ""
+
+#. module: l10n_cssk_oss_base
+#: model:ir.model.fields,field_description:l10n_cssk_oss_base.field_cssk_oss_return__cssk_readiness_html
+msgid "Filing readiness"
+msgstr ""

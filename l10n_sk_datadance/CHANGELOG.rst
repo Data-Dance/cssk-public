@@ -8,6 +8,16 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.5.0] — 2026-12-03
+-------------------------
+
+Added
+~~~~~
+
+- **Mzdy** switch in the Czech / Slovak localization settings. Ticking it
+  installs ``l10n_sk_hr_payroll_bundle``, the complete Slovak payroll on the
+  Community engine. Hidden on Enterprise, which has its own payroll.
+
 [19.0.1.4.6] — 2026-11-25
 -------------------------
 

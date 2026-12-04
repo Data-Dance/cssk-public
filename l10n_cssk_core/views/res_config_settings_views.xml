@@ -27,6 +27,12 @@
                         help="General Ledger, Trial Balance, Partner Ledger, Aged Balance, Journal Ledger (OCA account_financial_report) — the reports Enterprise provides natively.">
                         <field name="module_account_financial_report"/>
                     </setting>
+                    <!-- What each installed filing form still lacks for this
+                         company, from the checks its export enforces. -->
+                    <setting id="cssk_filing_readiness" string="Filing readiness"
+                             help="What this company still lacks for each installed statutory form. The tax checks read the documents of the last twelve months.">
+                        <field name="l10n_cssk_readiness_summary" nolabel="1" readonly="1"/>
+                    </setting>
                     <setting
                         id="cssk_default_tax_authority"
                         string="Default tax authority"

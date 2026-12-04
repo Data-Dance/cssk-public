@@ -14,8 +14,19 @@ Carry-over to 18.0
 - ``pomer`` from the taxes (below). DISCHARGED 2026-11-26 (18.0.1.10.0) —
   do not port this again. ř. 42 out of the statement: 18.0.1.10.1.
 
+- **Triangular trade out of the statement** (19.0.1.14.1, below). 18.0 ships
+  the middle party's 0 % taxes in ``l10n_cz_ec_sales`` as well, so its A.2
+  takes the ř. 30 acquisition too. Owed to 18.0 with its migration.
+
 Fixed
 ~~~~~
+
+- **Triangular trade stays out of the statement** (19.0.1.14.1). The middle party's
+  acquisition (ř. 30 of the přiznání) went to A.2 like any acquisition from an
+  EU supplier, although it is none of the rows A.2 sums: § 17 odst. 5 puts the
+  tax on the final customer. Its supply (ř. 31) belongs on the souhrnné
+  hlášení. A line that reports only those rows is now left out, whichever
+  direction; the upgrade recomputes lines already posted.
 
 - **An import the customs office assessed (ř. 42) is not reported**
   (19.0.1.12.1). A bill with the chart's *0% EX G.Custom* was listed in B.3
@@ -83,6 +94,16 @@ Carry-over to 18.0
 - **19.0.1.6.6 (2026-09-21), not yet on 18.0.** The resolver reads a
   cash-basis entry through ``_cssk_vat_document`` (commit 02eda35); ports with
   the ``l10n_cssk_kv_kh_base`` change it depends on.
+
+[19.0.1.14.0] — 2026-11-30
+--------------------------
+
+Changed
+~~~~~~~
+
+- "A legal person files monthly" (§ 101e odst. 1) is a blocking readiness
+  item; a legal person's statement is not compared with the VAT return's
+  period.
 
 [19.0.1.13.0] — 2026-11-29
 --------------------------

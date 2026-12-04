@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cssk_guardrail_rule_view_list" model="ir.ui.view">
+        <field name="name">cssk.guardrail.rule.list</field>
+        <field name="model">cssk.guardrail.rule</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="false" delete="false">
+                <field name="sequence" widget="handle"/>
+                <field name="code" readonly="1"/>
+                <field name="name" readonly="1"/>
+                <field name="category" readonly="1"/>
+                <field name="scope" readonly="1"/>
+                <field name="level" readonly="1"/>
+                <field name="country_codes" readonly="1"/>
+                <field name="applicable" column_invisible="1"/>
+                <field name="enabled" widget="boolean_toggle" readonly="not applicable"/>
+                <field name="banner" optional="hide"/>
+                <field name="banner_enabled" widget="boolean_toggle" readonly="not banner or not enabled" optional="show"/>
+                <field name="open_finding_count" string="Open findings"/>
+                <button name="action_open_findings" type="object" string="Findings" icon="fa-list"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="cssk_guardrail_rule_view_form" model="ir.ui.view">
+        <field name="name">cssk.guardrail.rule.form</field>
+        <field name="model">cssk.guardrail.rule</field>
+        <field name="arch" type="xml">
+            <form create="false" delete="false">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_findings" type="object" class="oe_stat_button" icon="fa-list">
+                            <field name="open_finding_count" widget="statinfo" string="Open findings"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                        <field name="code" readonly="1"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category" readonly="1"/>
+                            <field name="scope" readonly="1"/>
+                            <field name="level" readonly="1"/>
+                            <field name="country_codes" readonly="1"/>
+                            <field name="date_from" readonly="1"/>
+                            <field name="date_to" readonly="1"/>
+                            <field name="filing_keys" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="applicable"/>
+                            <field name="enabled" widget="boolean_toggle" readonly="not applicable"/>
+                            <field name="banner"/>
+                            <field name="banner_enabled" widget="boolean_toggle" readonly="not banner or not enabled"/>
+                            <field name="statute_ref" readonly="1"/>
+                            <field name="guide_url" widget="url" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" readonly="1"/>
+                        <field name="fix_hint" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="cssk_guardrail_rule_view_search" model="ir.ui.view">
+        <field name="name">cssk.guardrail.rule.search</field>
+        <field name="model">cssk.guardrail.rule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <filter name="vat" string="VAT" domain="[('category', '=', 'vat')]"/>
+                <filter name="accounting" string="Accounting" domain="[('category', '=', 'accounting')]"/>
+                <separator/>
+                <filter name="banner" string="Qualified for the banner" domain="[('banner', '=', True)]"/>
+                <separator/>
+                <filter name="group_category" string="Category" context="{'group_by': 'category'}"/>
+                <filter name="group_scope" string="Scope" context="{'group_by': 'scope'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_cssk_guardrail_rule" model="ir.actions.act_window">
+        <field name="name">Statutory check rules</field>
+        <field name="res_model">cssk.guardrail.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="cssk_guardrail_rule_view_search"/>
+    </record>
+</odoo>

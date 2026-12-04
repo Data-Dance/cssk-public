@@ -18,7 +18,8 @@ silent and permanent, and this is the only thing that looks for it.
 
 The coverage half of the partition — every account reaching AT LEAST one row —
 is deliberately NOT asserted here. Several synthetics are known to reach none
-(096, 395, 431, 461, 474, 325) pending a statutory decision, and runtime
+(096, 395, 461, 474, 325) pending a statutory decision; 431 reaches
+r098 / r099 through ``prior_result``, not a formula, and runtime
 ``BS_UNMAPPED`` reports them against real data, which is where coverage is
 better judged than against a demo chart.
 """

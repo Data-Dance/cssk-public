@@ -30,22 +30,24 @@ class CsskOssReturn(models.Model):
     def _l10n_cz_oss_applies(self):
         return self.version_id.country_id.code == "CZ"
 
-    def _cssk_preflight_export(self):
+    def _cssk_readiness_issues(self):
         """A Czech OSS filer is identified by its DIČ; check it before EPO does.
 
         The schema only bounds the length, so a DIČ with a typo or a foreign
         prefix would validate and be rejected by the portal instead.
         """
-        res = super()._cssk_preflight_export()
-        for ret in self.filtered(lambda r: r._l10n_cz_oss_applies()):
-            vat = re.sub(r"\s", "", ret.company_id.vat or "").upper()
+        issues = super()._cssk_readiness_issues()
+        if self._l10n_cz_oss_applies():
+            vat = re.sub(r"\s", "", self.company_id.vat or "").upper()
             if not re.fullmatch(r"CZ\d{8,10}", vat):
-                raise UserError(_(
+                issues.append(self._cssk_readiness_item(
+                    "cz_oss_vat", _(
                     "The OSS return (OSSEI1) identifies the filer by its Czech "
                     "DIČ (CZ followed by 8 to 10 digits); company %(company)s "
                     "has '%(vat)s'.",
-                    company=ret.company_id.display_name, vat=vat or "—"))
-        return res
+                    company=self.company_id.display_name, vat=vat or "—"),
+                    self.company_id, blocking=True))
+        return issues
 
     def _cssk_render_context(self):
         ctx = super()._cssk_render_context()

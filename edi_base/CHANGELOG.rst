@@ -8,6 +8,17 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Fixed (19.0.1.10.0)
+~~~~~~~~~~~~~~~~~~~
+
+- **The send cron could transmit a message cancelled after it was read.** It
+  searched the queued messages and sent them without locking the rows, so a
+  cancel in between still went out. Each message is now claimed first
+  (``_edi_claim_for_send``): row locked, state read again, and the document
+  it carries asked whether it may still go (``_edi_send_blocked_reason``, a
+  hook for document families). A row someone else holds, or changed since
+  the run read it, is skipped and looked at again on the next run.
+
 Fixed
 ~~~~~
 

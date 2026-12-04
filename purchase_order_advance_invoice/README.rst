@@ -165,10 +165,10 @@ Module facts
 ============
 
 - **Technical name:** ``purchase_order_advance_invoice``
-- **Version:** 19.0.1.2.2
+- **Version:** 19.0.1.3.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
-- **Requires:** ``purchase``, ``account``
+- **Requires:** ``purchase``, ``account``, ``l10n_cssk_core``
 
 Documentation
 =============

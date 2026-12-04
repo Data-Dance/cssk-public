@@ -5,6 +5,28 @@ Changelog
 All notable changes to **l10n_cssk_translation_override** are documented here.
 Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Changelog.
 
+[19.0.1.5.0] — 2026-12-02
+-------------------------
+
+Added
+~~~~~
+- Slovak and Czech for OCA ``web_dark_mode``, which ships neither: the
+  preference reads *Tmavý režim podľa zariadenia* / *Tmavý režim podle
+  zařízení* instead of the English "Device Dependent Dark Mode".
+- "Shortcuts" in the user menu: *Skratky* / *Klávesové zkratky*. Odoo's
+  ``web`` template lacked the term until its 2026-10-26 re-export, so a
+  server with an older core showed it in English whatever its catalogue said.
+
+[19.0.1.4.0] — 2026-11-30
+-------------------------
+
+Added
+~~~~~
+- Slovak and Czech for the OCA contact anonymisation
+  (``privacy_partner_to_be_forgotten``), which ships neither: the
+  **Anonymizovať (GDPR)** / **Anonymizovat (GDPR)** action, the confirmation
+  dialog, the access group and the messages.
+
 [19.0.1.3.1] — 2026-11-10
 -------------------------
 

@@ -29,7 +29,7 @@ import re
 from datetime import date
 
 from odoo import _, api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import ValidationError
 
 from odoo.addons.l10n_cssk_core.tools import split_street
 
@@ -172,25 +172,29 @@ class CSSKVatReturn(models.Model):
         })
         return ctx
 
-    def _cssk_preflight_export(self):
-        """The XSD types ``danovyUrad`` as a plain string, so a return with no
-        tax office validates and exports with the element empty."""
-        res = super()._cssk_preflight_export()
-        for rec in self:
-            if rec.country_id.code != "SK":
-                continue
-            # The schema types the IČ DPH and the DIČ as plain strings too, so
-            # a registry number (IČO) typed into the company's Tax ID exports
-            # and is refused only by the tax office's form.
-            vat = re.sub(r"\s+", "", rec.company_id.vat or "").upper()
-            if not vat and not rec._cssk_filer_needs_company_vat():
-                # No IČ DPH assigned: the form identifies this filer by the
-                # DIČ (a citizen by the rodné číslo) and leaves the IČ DPH
-                # box empty. Its own check is "IČ DPH alebo DIČ/RČ je
-                # povinné".
-                dic = rec._l10n_sk_filer_ids()[1]
-                if not _SK_DIC_RE.fullmatch(dic):
-                    raise UserError(_(
+    def _cssk_readiness_issues(self):
+        """The filer identification and the tax office of the Slovak return.
+
+        The XSD types ``danovyUrad``, the IČ DPH and the DIČ as plain strings,
+        so a return with no tax office, or with a registry number (IČO) typed
+        into the company's Tax ID, validates and exports, and is refused only
+        by the tax office's form. These are the checks the export used to
+        make in its preflight, unchanged; they now also feed the readiness
+        panel, and the export raises them from there.
+        """
+        issues = super()._cssk_readiness_issues()
+        if self.country_id.code != "SK":
+            return issues
+        company = self.company_id
+        vat = re.sub(r"\s+", "", company.vat or "").upper()
+        if not vat and not self._cssk_filer_needs_company_vat():
+            # No IČ DPH assigned: the form identifies this filer by the
+            # DIČ (a citizen by the rodné číslo) and leaves the IČ DPH box
+            # empty. Its own check is "IČ DPH alebo DIČ/RČ je povinné".
+            dic = self._l10n_sk_filer_ids()[1]
+            if not _SK_DIC_RE.fullmatch(dic):
+                issues.append(self._cssk_readiness_item(
+                    "sk_dic", _(
                         "Company '%(company)s' has no Tax ID (IČ DPH), so "
                         "this return identifies it by its DIČ, or by the "
                         "rodné číslo for a citizen, and '%(dic)s' is not one "
@@ -198,10 +202,12 @@ class CSSKVatReturn(models.Model):
                         "company (Settings → Users & Companies → Companies "
                         "→ %(company)s). If the company does have an IČ "
                         "DPH, fill in its Tax ID instead.",
-                        company=rec.company_id.display_name,
-                        dic=rec.company_id.income_tax_id or ""))
-            elif not _SK_IC_DPH_RE.fullmatch(vat):
-                raise UserError(_(
+                        company=company.display_name,
+                        dic=company.income_tax_id or ""),
+                    company, blocking=True))
+        elif vat and not _SK_IC_DPH_RE.fullmatch(vat):
+            issues.append(self._cssk_readiness_item(
+                "sk_ic_dph", _(
                     "The Tax ID of company '%(company)s' is '%(vat)s', which "
                     "is not a Slovak IČ DPH (SK and ten digits, for example "
                     "SK2020123456). The VAT return carries it as the filer's "
@@ -209,28 +215,33 @@ class CSSKVatReturn(models.Model):
                     "(Settings → Users & Companies → Companies → "
                     "%(company)s); the registry number (IČO) belongs in "
                     "Company ID.",
-                    company=rec.company_id.display_name,
-                    vat=rec.company_id.vat))
-            elif not _SK_DIC_RE.fullmatch(rec._l10n_sk_filer_ids()[1]):
-                # Filed next to the IČ DPH in its own box, which takes nine
-                # or ten digits.
-                raise UserError(_(
+                    company=company.display_name, vat=company.vat),
+                company, blocking=True))
+        elif vat and not _SK_DIC_RE.fullmatch(self._l10n_sk_filer_ids()[1]):
+            # Filed next to the IČ DPH in its own box, which takes nine or
+            # ten digits.
+            issues.append(self._cssk_readiness_item(
+                "sk_dic", _(
                     "The DIČ of company '%(company)s' is '%(dic)s', which is "
                     "not a DIČ (ten digits; nine or ten for a rodné číslo). "
                     "The VAT return files it next to the IČ DPH. Correct it "
                     "on the company (Settings → Users & Companies → "
                     "Companies → %(company)s), or clear it and the digits of "
                     "the IČ DPH are filed.",
-                    company=rec.company_id.display_name,
-                    dic=rec.company_id.income_tax_id or ""))
-            if not rec.company_id.l10n_cssk_tax_authority_id.submission_code:
-                raise UserError(_(
-                    "Company '%(company)s' has no tax office with a submission "
-                    "code, but the VAT return must name it (danovyUrad). Set "
-                    "the Tax Authority on the company (Settings → Users & "
-                    "Companies → Companies → %(company)s) and export again.",
-                    company=rec.company_id.display_name))
-        return res
+                    company=company.display_name,
+                    dic=company.income_tax_id or ""),
+                company, blocking=True))
+        if not company.l10n_cssk_tax_authority_id.submission_code:
+            issues.append(self._cssk_readiness_item(
+                "sk_tax_office", _(
+                    "Company '%(company)s' has no tax office with a "
+                    "submission code, but the VAT return must name it "
+                    "(danovyUrad). Set the Tax Authority on the company "
+                    "(Settings → Users & Companies → Companies → "
+                    "%(company)s) and export again.",
+                    company=company.display_name),
+                company, blocking=True))
+        return issues
 
     def _cssk_check_kontroly(self):
         res = super()._cssk_check_kontroly()

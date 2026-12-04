@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/l10n_sk_hr_payroll_base/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>Slovenské mzdy</h1>
 <p class="cssk-summary">Celá skupina modulov slovenských miezd na jednom mieste — mesačná výplatná páska pre pracovný pomer a tri dohody v Odoo Enterprise Payroll alebo v aplikácii OCA payroll, s datovanými zákonnými sadzbami, voľnom, ročným zúčtovaním dane a zaúčtovaním do hlavnej knihy.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.7.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>hr</code></td></tr><tr><th>Rozširujú ho</th><td><code>l10n_sk_hr_payroll_ee</code>, <code>l10n_sk_hr_payroll_oca</code>, <a href="/l10n_sk_hr_payroll_surcharges/static/description/index_sk.html"><code>l10n_sk_hr_payroll_surcharges</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.7.1</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>hr</code>, <a href="/l10n_cssk_public_holidays/static/description/index_sk.html"><code>l10n_cssk_public_holidays</code></a></td></tr><tr><th>Rozširujú ho</th><td><code>l10n_sk_hr_payroll_ee</code>, <code>l10n_sk_hr_payroll_oca</code>, <a href="/l10n_sk_hr_payroll_surcharges/static/description/index_sk.html"><code>l10n_sk_hr_payroll_surcharges</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Slovenské mzdy tvorí skupina modulov. Táto stránka opisuje skupinu ako celok;
@@ -698,7 +698,11 @@ postihnutého dieťaťa (10 dní) — strážia ročný limit už pri zadaní vo
 <p><strong>Sviatky.</strong> Mzdy a Voľné dni poznajú sviatok len ako štátny sviatok
 pracovných kalendárov (<em>Voľné dni → Konfigurácia → Štátne sviatky</em>);
 slovenské tam udržiava
-<code>l10n_cssk_public_holidays</code>. Pri
+<a href="/l10n_cssk_public_holidays/static/description/index_sk.html"><code>l10n_cssk_public_holidays</code></a>.
+Inštaluje sa spolu so slovenskými mzdami na oboch mzdových jadrách a
+potrebuje modul OCA <code>calendar_public_holiday</code> v ceste k doplnkom; jeho
+plánovaná akcia zapisuje sviatky slovenských spoločností od prvého dňa
+predchádzajúceho mesiaca. Pri
 mesačnej mzde je sviatok, ktorý pripadne na obvyklý pracovný deň, súčasťou
 mzdy (<a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/#paragraf-122.odsek-3">§ 122 ods. 3</a>). Sviatok počas
 dovolenky nie je dňom dovolenky
@@ -942,7 +946,7 @@ pásky. Páska v stave koncept ich získa pri prepočítaní. Storno
 vytvorené vlastnou funkciou jadra sa číta ako pôvodná páska s opačným
 znamienkom, takže sa vo výkaze za svoj mesiac navzájom vyrušia; ručne zmenené
 storno sa počíta ako páska bez údajov.</p>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/">Zákon č. 311/2001 Z. z. Zákonník práce</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/461/">Zákon č. 461/2003 Z. z. o sociálnom poistení</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/580/">Zákon č. 580/2004 Z. z. o zdravotnom poistení a o zmene a doplnení zákona č. 95/2002 Z. z. o poisťovníctve a o zmene a doplnení niektorých zákonov</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/">Zákon č. 595/2003 Z. z. o dani z príjmov</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2007/663/">Zákon č. 663/2007 Z. z. o minimálnej mzde</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/462/">Zákon č. 462/2003 Z. z. o náhrade príjmu pri dočasnej pracovnej neschopnosti zamestnanca</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1995/233/">Zákon Národnej rady Slovenskej republiky č. 233/1995 Z. z. o súdnych exekútoroch a exekučnej činnosti (Exekučný poriadok) a o zmene a doplnení ďalších zákonov</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.7.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/">Zákon č. 311/2001 Z. z. Zákonník práce</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/461/">Zákon č. 461/2003 Z. z. o sociálnom poistení</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/580/">Zákon č. 580/2004 Z. z. o zdravotnom poistení a o zmene a doplnení zákona č. 95/2002 Z. z. o poisťovníctve a o zmene a doplnení niektorých zákonov</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/">Zákon č. 595/2003 Z. z. o dani z príjmov</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2007/663/">Zákon č. 663/2007 Z. z. o minimálnej mzde</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/462/">Zákon č. 462/2003 Z. z. o náhrade príjmu pri dočasnej pracovnej neschopnosti zamestnanca</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1995/233/">Zákon Národnej rady Slovenskej republiky č. 233/1995 Z. z. o súdnych exekútoroch a exekučnej činnosti (Exekučný poriadok) a o zmene a doplnení ďalších zákonov</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.7.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

@@ -11,9 +11,16 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 Fixed
 ~~~~~
 
+- **SK NACE can be entered and is filed** (19.0.1.1.3). Finančná správa's
+  UZFOv14 eForm (``UV/form.300.html``) refused a file without it: "Polozka
+  'SK NACE' musi byť vyplnená", although ``form.300.sk.xsd`` has ``skNace``
+  ``minOccurs="0"``. The code came only from ``partner_nace``, which nothing
+  installed; it is now a dependency, as for the Úč POD. With the code
+  entered the form's check passes ("Kontrola formulára prebehla úspešne"),
+  checked 2026-11-28.
 - **The phone number is written without spaces** (19.0.1.1.2), as Finančná správa's
-  forms count them into a limit of 13 characters. Not loaded into the form
-  itself; the same field of the Úč POD was.
+  forms count them into a limit of 13 characters. Loaded into UZFOv14 on
+  2026-11-28 and accepted.
 
 [19.0.1.1.1] — 2026-10-27
 -------------------------

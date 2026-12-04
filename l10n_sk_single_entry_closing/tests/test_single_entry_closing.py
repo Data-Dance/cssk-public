@@ -544,6 +544,24 @@ class TestUzfoV14(AccountTestInvoicingCommon):
         self.assertNotIn(b"<k1>00</k1><k2>00</k2>",
                          base64.b64decode(statement.xml_attachment_id.datas))
 
+    def test_the_sk_nace_reaches_the_header(self):
+        """UZFOv14 (pfseform …/UV/form.300.html), 2026-11-28: "Polozka 'SK
+        NACE' musi byť vyplnená". The XSD has skNace minOccurs=0, the form
+        does not; partner_nace is a dependency so the code can be entered."""
+        import base64
+        from lxml import etree
+        self.assertIn("nace_code", self.company.partner_id._fields)
+        self.company.partner_id.nace_code = "62.01.0"
+        statement = self._statement()
+        statement.action_export_xml()
+        root = etree.fromstring(
+            base64.b64decode(statement.xml_attachment_id.datas))
+        nace = root.find("hlavicka/skNace")
+        self.assertIsNotNone(nace)
+        self.assertEqual(
+            (nace.findtext("k1"), nace.findtext("k2"), nace.findtext("k3")),
+            ("62", "01", "0"))
+
     def test_a_street2_that_is_only_a_number_is_still_the_cislo(self):
         """The header reads the seat through l10n_cssk_core's one helper."""
         partner = self.company.partner_id

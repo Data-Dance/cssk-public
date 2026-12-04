@@ -45,9 +45,9 @@ this repository. Add them to the addons path as well:
 
 ## Modules
 
-211 module(s), grouped by the country or domain they serve. Every one of them is licensed `AGPL-3`.
+220 module(s), grouped by the country or domain they serve. Every one of them is licensed `AGPL-3`.
 
-### Czech Republic (51)
+### Czech Republic (52)
 
 | Module | Version | What it does |
 |---|---|---|
@@ -64,8 +64,8 @@ this repository. Add them to the addons path as well:
 | `l10n_cz_datadance` | 19.0.1.5.0 | One-click Czech statutory localization: installs the core statutory reporting + invoice modules, with optional workflow pieces selectable in Settings. |
 | `l10n_cz_dppo` | 19.0.1.11.0 | Czech corporate income-tax return on the income-tax framework: ř.10 from the P&L, manual adjustments, the II. oddíl tax spine, and EPO Pisemnost/DPPDP9 XML… |
 | `l10n_cz_ec_sales` | 19.0.1.7.0 | Czech EC sales list / souhrnné hlášení (DPHSHV) on the shared EC-summary framework + the EPO Pisemnost/DPHSHV XML export. |
-| `l10n_cz_eet2` | 19.0.1.3.1 | Send registered-sale data messages to the Czech EET 2.0 system (data interface v4.1, SOAP + WS-Security). |
-| `l10n_cz_eet2_pos` | 19.0.1.3.1 | Register Point-of-Sale contact payments with the Czech EET 2.0 system and print the POK on the receipt. |
+| `l10n_cz_eet2` | 19.0.1.4.0 | Send registered-sale data messages to the Czech EET 2.0 system (data interface v4.1, SOAP + WS-Security). |
+| `l10n_cz_eet2_pos` | 19.0.1.4.0 | Register Point-of-Sale contact payments with the Czech EET 2.0 system and print the POK on the receipt. |
 | `l10n_cz_eet2_pos_loyalty` | 19.0.1.0.2 | Report gift-card / eWallet top-ups and redemptions in the EET 2.0 drawdown fields (urceno_cerp_zuct / cerp_zuct). |
 | `l10n_cz_epo` | 19.0.1.0.2 | Signs Czech statutory filings with the company's qualified certificate and sends them to EPO — to check (test mode) or to file — and follows the filing to… |
 | `l10n_cz_fiscal_year_closing` | 19.0.2.0.0 | Czech year-end closing template: costs and revenues to 710, balance-sheet accounts to 702, reopened through 701 with the result on 431. |
@@ -75,6 +75,7 @@ this repository. Add them to the addons path as well:
 | `l10n_cz_hr_payroll_base` | 19.0.1.6.0 | Engine-neutral base for the Czech payroll: the Czech employee data (agreement type, taxpayer declaration, children, insurance flags) and the statutory… |
 | `l10n_cz_hr_payroll_eldp` | 19.0.1.0.6 | Annual Czech pension-insurance record (ELDP) for the ČSSZ — per-employee assessment base and days aggregated over the calendar year, XML validated against the… |
 | `l10n_cz_hr_payroll_health` | 19.0.1.2.0 | Czech health-insurance employer e-filings — monthly premium overview (PPPZ, payslip-aggregate) and bulk employee enrol/terminate notification (HOZ, employee… |
+| `l10n_cz_hr_payroll_kiosk_oca` | 19.0.1.0.0 | Offers the doctor's-visit time off type of the Czech payroll (OCA payroll) as reasons for leaving at the attendance kiosk. |
 | `l10n_cz_hr_payroll_oca` | 19.0.1.23.1 | Czech payroll rules for the payroll engine |
 | `l10n_cz_hr_payroll_onz` | 19.0.1.0.5 | Czech employment registration (ONZ) for the ČSSZ — per-employee start/end events built from the employee and hr.version lifecycle, XML validated against the… |
 | `l10n_cz_hr_payroll_parity` | 19.0.1.2.6 | Cross-engine parity harness: drives one shared set of payroll scenarios through both the OCA payroll and the Enterprise hr_payroll Czech implementations and… |
@@ -86,13 +87,13 @@ this repository. Add them to the addons path as well:
 | `l10n_cz_invoice` | 19.0.1.2.0 | Czech invoice layout: customer DIČ, payment symbols and the mandatory statutory phrases (reverse charge §92a, exemptions §64/§66). |
 | `l10n_cz_invoice_payment_mode` | 19.0.1.0.0 | Prints the payment mode as 'Forma úhrady' in the header of the Czech invoice. |
 | `l10n_cz_isds` | 19.0.1.1.0 | Signs in to the company's Czech data box and sends and receives data messages through the operator's web services, for the filing channels that use it. |
-| `l10n_cz_kh` | 19.0.1.13.0 | Czech VAT control statement on the shared KV/KH framework: per-document A1–B3 sections with the 10 000 CZK split + the EPO Pisemnost/DPHKH1 XML export. |
+| `l10n_cz_kh` | 19.0.1.14.1 | Czech VAT control statement on the shared KV/KH framework: per-document A1–B3 sections with the 10 000 CZK split + the EPO Pisemnost/DPHKH1 XML export. |
 | `l10n_cz_mis_reports` | 19.0.1.0.0 | Management P&L on the Czech chart, for Community — the counterpart to Enterprise's account_reports. |
-| `l10n_cz_oss` | 19.0.1.0.1 | Czech layer of the OSS return: the EPO Pisemnost/OSSEI1 XML (daňové přiznání k DPH ve zvláštním režimu jednoho správního místa — režim Evropské unie)… |
+| `l10n_cz_oss` | 19.0.1.1.0 | Czech layer of the OSS return: the EPO Pisemnost/OSSEI1 XML (daňové přiznání k DPH ve zvláštním režimu jednoho správního místa — režim Evropské unie)… |
 | `l10n_cz_payment_reliability` | 19.0.1.3.0 | Czech provider for the CZ/SK supplier-reliability check: nespolehlivý plátce + zveřejněné účty from the MFČR ADIS web service (rozhraniCRPDPH). |
 | `l10n_cz_purchase_order_advance_invoice` | 19.0.1.0.3 | Czech chart wiring for purchase_order_advance_invoice. |
 | `l10n_cz_sale_order_advance_invoice` | 19.0.1.1.2 | Czech chart wiring for advance invoices (zálohové faktury) |
-| `l10n_cz_statutory` | 19.0.1.3.5 | Czech statutory reference registries: finanční úřady (seeded from the official l10n_cz.tax_office codelist). |
+| `l10n_cz_statutory` | 19.0.1.4.0 | Czech statutory reference registries: finanční úřady (seeded from the official l10n_cz.tax_office codelist). |
 | `l10n_cz_trade_registry` | 19.0.1.0.0 | Keep the veřejný rejstřík, rejstříkový soud and spisová značka as data and compose the § 435 občanského zákoníku statement from them, instead of typing it once… |
 | `l10n_cz_vat_registration` | 19.0.1.0.0 | Record whether a partner's DIČ belongs to a plátce, a skupina or an identifikovaná osoba, and warn when a § 92a reverse charge is aimed at a customer who is… |
 | `l10n_cz_vat_return` | 19.0.1.22.0 | Czech VAT return (přiznání k DPH / DPHDP3) on the shared VAT-return framework: line set mapped to the l10n_cz tax tags + the EPO Pisemnost/DPHDP3 XML export. |
@@ -101,9 +102,9 @@ this repository. Add them to the addons path as well:
 | `l10n_cz_vat_status_sale` | 19.0.1.0.0 | Sales order lines propose the taxes the company's VAT status allows on the order date (l10n_cz_vat_status). |
 | `l10n_cz_vehicle_expense` | 19.0.1.2.0 | The 420 000 Kč cap on input VAT of a category M1 passenger car and its technical improvements, reported as the tax administration asks, and the 2 000 000 Kč… |
 | `l10n_cz_vehicle_logbook` | 19.0.1.0.0 | Trip log per vehicle and domestic and foreign travel orders: approval before the trip, advance, settlement after it with the statutory meal, pocket money… |
-| `l10n_cz_withholding` | 19.0.1.1.2 | The annual statement of tax withheld at the special rate (DPSVD2, § 38d odst. 9 ZDP) computed from the withholding account, the notice of income paid abroad… |
+| `l10n_cz_withholding` | 19.0.1.2.0 | The annual statement of tax withheld at the special rate (DPSVD2, § 38d odst. 9 ZDP) computed from the withholding account, the notice of income paid abroad… |
 
-### Slovakia (60)
+### Slovakia (62)
 
 | Module | Version | What it does |
 |---|---|---|
@@ -120,21 +121,23 @@ this repository. Add them to the addons path as well:
 | `l10n_sk_cash_journal` | 19.0.1.1.2 | Slovak cash journal: the statutory členenie of opatrenie MF/27076/2007-74, the peňažný denník in its official column layout, and the DPFO typ B tabuľka 1 / 1a… |
 | `l10n_sk_currency_revaluation` | 19.0.1.3.1 | Pre-fills the OCA multicurrency-revaluation accounts with the Slovak 563/663 (kurzové rozdiely) accounts. |
 | `l10n_sk_datadance` | 19.0.1.4.6 | One-click Slovak statutory localization: installs the core statutory reporting + invoice modules, with optional workflow pieces selectable in Settings. |
-| `l10n_sk_dppo` | 19.0.1.8.0 | Slovak DPPO return on the income-tax framework: full r-line set + header mapping + XSD-validated XML export against the official published historical schema… |
+| `l10n_sk_dppo` | 19.0.1.8.1 | Slovak DPPO return on the income-tax framework: full r-line set + header mapping + XSD-validated XML export against the official published historical schema… |
 | `l10n_sk_dppo_annexes` | 19.0.1.0.1 | Itemised expenses feed native versioned Table A return lines |
 | `l10n_sk_dppo_fs` | 19.0.1.1.4 | Tie the DPPO r100 to the VZS r56 of the účtovná závierka (UZPODv14) and flag a disagreement before filing. |
-| `l10n_sk_ec_sales` | 19.0.1.7.0 | Slovak EC sales list (Súhrnný výkaz) — codes 0/1/2 (goods / triangulation / services), FS SR SDV XML export. Built on the shared l10n_cssk_ec_summary_base… |
+| `l10n_sk_ec_sales` | 19.0.1.8.0 | Slovak EC sales list (Súhrnný výkaz) — codes 0/1/2 (goods / triangulation / services), FS SR SDV XML export. Built on the shared l10n_cssk_ec_summary_base… |
 | `l10n_sk_ekasa_receipt` | 19.0.1.1.2 | Read the QR code on a Slovak fiscal receipt and fetch the registered receipt — items, quantities and the VAT recap — from Finančná správa's… |
-| `l10n_sk_fiscal_year_closing` | 19.0.1.1.0 | Slovak year-end closing template: costs and revenues to 710, balance-sheet accounts to 702, reopened through 701. |
-| `l10n_sk_fs` | 19.0.1.7.6 | Slovak balance sheet (Súvaha) on the shared l10n_cssk_fs_base framework — account-code line mapping + comparison period + XML export. |
+| `l10n_sk_fiscal_year_closing` | 19.0.1.2.0 | Slovak year-end closing template: costs and revenues to 710, balance-sheet accounts to 702, reopened through 701. |
+| `l10n_sk_fs` | 19.0.1.10.0 | Slovak balance sheet (Súvaha) on the shared l10n_cssk_fs_base framework — account-code line mapping + comparison period + XML export. |
 | `l10n_sk_hr_payroll_account_oca` | 19.0.1.0.5 | Post Slovak payslips to the general ledger |
-| `l10n_sk_hr_payroll_annual_tax_report` | 19.0.2.2.0 | Annual Slovak employer income-tax report (Hlásenie o vyúčtovaní dane a o úhrne príjmov zo závislej činnosti, § 39 ods. 9) for the Finančná správa — aggregate… |
-| `l10n_sk_hr_payroll_base` | 19.0.1.7.0 | Engine-neutral base for the Slovak payroll: the employment forms (pracovný pomer, DoVP, DoPČ, DoBPŠ) and one table saying which contributions and entitlements… |
+| `l10n_sk_hr_payroll_annual_tax_report` | 19.0.2.2.1 | Annual Slovak employer income-tax report (Hlásenie o vyúčtovaní dane a o úhrne príjmov zo závislej činnosti, § 39 ods. 9) for the Finančná správa — aggregate… |
+| `l10n_sk_hr_payroll_base` | 19.0.1.7.1 | Engine-neutral base for the Slovak payroll: the employment forms (pracovný pomer, DoVP, DoPČ, DoBPŠ) and one table saying which contributions and entitlements… |
+| `l10n_sk_hr_payroll_bundle` | 19.0.1.0.0 | Installs the whole Slovak payroll on the Community engine in one step: salary rules, wage surcharges, garnishment and every monthly and annual filing. |
 | `l10n_sk_hr_payroll_eldp` | 19.0.1.1.5 | Historical Slovak pension record (ELDP), for periods before 2026, filed to the Sociálna poisťovňa — aggregates each year's pension assessment base and insured… |
 | `l10n_sk_hr_payroll_health` | 19.0.1.2.6 | Monthly Slovak health-insurance advances statement (Mesačný výkaz preddavkov na poistné, dávka 514) for VšZP / Dôvera / Union — employer header + per-employee… |
 | `l10n_sk_hr_payroll_income_allocation` | 19.0.1.2.0 | Reviewed historical social bases and dated premiums for additional income |
 | `l10n_sk_hr_payroll_income_settlement` | 19.0.1.0.2 | Reviewed monthly additional-income tax and health calculation |
-| `l10n_sk_hr_payroll_monthly_tax_overview` | 19.0.2.3.0 | Monthly Slovak income-tax overview (Prehľad o zrazených a odvedených preddavkoch na daň) for the Finančná správa — withheld tax advances + daňový bonus recap… |
+| `l10n_sk_hr_payroll_kiosk_oca` | 19.0.1.0.0 | Offers the medical-examination and accompanying time off types of the Slovak payroll (OCA payroll) as reasons for leaving at the attendance kiosk. |
+| `l10n_sk_hr_payroll_monthly_tax_overview` | 19.0.2.3.1 | Monthly Slovak income-tax overview (Prehľad o zrazených a odvedených preddavkoch na daň) for the Finančná správa — withheld tax advances + daňový bonus recap… |
 | `l10n_sk_hr_payroll_mvp` | 19.0.1.1.4 | Monthly Slovak social-insurance statement (MVP/MVPP) for the Sociálna poisťovňa — aggregate summary + per-employee annex, XML validated against MVPP-v2026.xsd… |
 | `l10n_sk_hr_payroll_oca` | 19.0.1.29.1 | Slovak payroll rules for the payroll engine |
 | `l10n_sk_hr_payroll_parity` | 19.0.1.9.0 | Cross-engine parity harness: drives one shared set of payroll scenarios through both the OCA payroll and the Enterprise hr_payroll Slovak implementations and… |
@@ -146,29 +149,29 @@ this repository. Add them to the addons path as well:
 | `l10n_sk_inventory_verification` | 19.0.1.2.0 | Statutory Slovak inventory verification: inventúrne súpisy (§ 30 ods. 2) and the inventarizačný zápis (§ 30 ods. 3). |
 | `l10n_sk_invoice` | 19.0.1.1.2 | Slovak invoice layout: DIČ/IČO/IČ DPH party block, payment symbols, supply/issue/due dates and mandatory §74 statutory phrases (reverse charge, exemptions)… |
 | `l10n_sk_jcd` | 19.0.1.2.1 | Slovak import customs declaration: duty into stock value, import VAT onto the right DPH rows, deduction gated on the confirmed customs document. |
-| `l10n_sk_kv_dph` | 19.0.2.13.0 | Slovak VAT control statement (Kontrolný výkaz DPH) — sections A.1–D.2 incl. D.1, with FS SR XML export. Built on the shared l10n_cssk_kv_kh_base framework. |
+| `l10n_sk_kv_dph` | 19.0.2.14.0 | Slovak VAT control statement (Kontrolný výkaz DPH) — sections A.1–D.2 incl. D.1, with FS SR XML export. Built on the shared l10n_cssk_kv_kh_base framework. |
 | `l10n_sk_kv_dph_pos` | 19.0.1.0.0 | Reports the sales of Point of Sale sessions in oddiel D.1 of the Slovak kontrolný výkaz DPH (eKasa turnover) instead of D.2. |
 | `l10n_sk_mis_reports` | 19.0.1.1.0 | Management P&L on the Slovak chart, for Community — the counterpart to Enterprise's account_reports. |
-| `l10n_sk_oss` | 19.0.1.0.1 | Slovak layer of the OSS return: the Finančná správa eForm DPOSS_EUv01 XML (daňové priznanie k DPH — osobitná úprava pre Úniu), on the EU OSSVATReturnMSCON… |
+| `l10n_sk_oss` | 19.0.1.1.0 | Slovak layer of the OSS return: the Finančná správa eForm DPOSS_EUv01 XML (daňové priznanie k DPH — osobitná úprava pre Úniu), on the EU OSSVATReturnMSCON… |
 | `l10n_sk_payment_reliability` | 19.0.1.1.3 | Slovak provider for the CZ/SK supplier-reliability check: registered bank accounts (ds_dph_iban) and the tax-reliability index (ds_iz_ran) from the Financial… |
 | `l10n_sk_pos_cash_limit` | 19.0.1.1.0 | Asks for confirmation before a Point of Sale order takes more than 5 000 € in cash (zákon č. 394/2012 Z. z.) and flags such orders in the back office. |
 | `l10n_sk_purchase_order_advance_invoice` | 19.0.1.0.3 | Slovak chart wiring for purchase_order_advance_invoice. |
 | `l10n_sk_sale_order_advance_invoice` | 19.0.1.1.2 | Slovak chart wiring for advance invoices (preddavkové faktúry) |
-| `l10n_sk_single_entry_closing` | 19.0.1.1.2 | The closing a SZČO keeping jednoduché účtovníctvo files: výkaz o príjmoch a výdavkoch from the peňažný denník, výkaz o majetku a záväzkoch from the ledger. |
+| `l10n_sk_single_entry_closing` | 19.0.1.1.3 | The closing a SZČO keeping jednoduché účtovníctvo files: výkaz o príjmoch a výdavkoch from the peňažný denník, výkaz o majetku a záväzkoch from the ledger. |
 | `l10n_sk_statutory` | 19.0.1.1.2 | Slovak statutory reference registries: daňové úrady. |
 | `l10n_sk_trade_registry` | 19.0.2.0.2 | Keep the register, court and oddiel/vložka as data and compose the § 3a Obchodného zákonníka sentence from them, instead of typing it once into the company… |
-| `l10n_sk_transaction_tax` | 19.0.1.1.0 | Reviewed native-ledger DFT sources and OZNDFTv26 |
+| `l10n_sk_transaction_tax` | 19.0.1.2.0 | Reviewed native-ledger DFT sources and OZNDFTv26 |
 | `l10n_sk_ubl_bis3` | 19.0.3.8.0 | Slovak e-invoicing: Peppol BIS Billing 3.0 / UBL 2.1 export |
 | `l10n_sk_vat_registration` | 19.0.1.1.1 | Record which paragraph of the SK VAT Act a partner's IČ DPH was issued under, and warn when a § 69/12 reverse charge is aimed at a § 7 / § 7a registrant, who… |
-| `l10n_sk_vat_return` | 19.0.1.17.0 | Slovak VAT return (DPHv25) — output/input lines wired to the l10n_sk tax tags, with FS SR DPH XML export. Built on the shared l10n_cssk_vat_return_base… |
+| `l10n_sk_vat_return` | 19.0.1.22.0 | Slovak VAT return (DPHv25) — output/input lines wired to the l10n_sk tax tags, with FS SR DPH XML export. Built on the shared l10n_cssk_vat_return_base… |
 | `l10n_sk_vehicle_expense` | 19.0.1.2.1 | 50 % VAT deduction on mixed-use vehicles and the 80 % fuel tax-expense paušál — two independent Slovak regimes. |
 | `l10n_sk_vehicle_logbook` | 19.0.2.1.0 | Trip log per vehicle and domestic and foreign travel orders: approval before the trip, advance, settlement after it with the statutory meal, pocket money… |
-| `l10n_sk_vehicle_tax` | 19.0.1.0.1 | Dated vehicle tax assessment and DMVv25 filing |
+| `l10n_sk_vehicle_tax` | 19.0.1.1.0 | Dated vehicle tax assessment and DMVv25 filing |
 | `l10n_sk_vrp2_account` | 19.0.2.4.1 | Fiscalize customer invoices through the Slovak Virtual Cash Register (VRP 2) |
 | `l10n_sk_vrp2_base` | 19.0.2.4.1 | Connection layer for the Slovak Virtual Cash Register (VRP 2) |
-| `l10n_sk_withholding` | 19.0.1.2.0 | Native-ledger dividend and author withholding notices with Annex A |
+| `l10n_sk_withholding` | 19.0.1.3.1 | Native-ledger dividend and author withholding notices with Annex A |
 
-### Czech Republic and Slovakia (39)
+### Czech Republic and Slovakia (44)
 
 | Module | Version | What it does |
 |---|---|---|
@@ -176,40 +179,45 @@ this repository. Add them to the addons path as well:
 | `l10n_cssk_accrual` | 19.0.1.1.1 | Estimated unbilled items — book an estimate to the accrual account (CZ 388/389, SK 326 or a receivable analytic), then link the actual invoice to true it up. |
 | `l10n_cssk_banks` | 19.0.2.0.0 | Czech and Slovak banks with their codes and BICs, generated from the ČNB and NBS registries |
 | `l10n_cssk_cash_journal_base` | 19.0.1.6.3 | Country-neutral single-entry cash journal derived from ordinary double-entry books: payments become dated, categorised denník rows, with the year-end balances… |
-| `l10n_cssk_core` | 19.0.1.24.0 | Country-neutral foundation for the Czech & Slovak statutory localization: tax-authority registry, person types, shared company/partner fields, settings and… |
-| `l10n_cssk_ec_summary_base` | 19.0.1.9.0 | Country-neutral framework for the Slovak Súhrnný výkaz and Czech Souhrnné hlášení (EC sales list): single-line aggregation per (country, VAT, transaction… |
+| `l10n_cssk_core` | 19.0.1.28.0 | Country-neutral foundation for the Czech & Slovak statutory localization: tax-authority registry, person types, shared company/partner fields, settings and… |
+| `l10n_cssk_ec_summary_base` | 19.0.1.11.0 | Country-neutral framework for the Slovak Súhrnný výkaz and Czech Souhrnné hlášení (EC sales list): single-line aggregation per (country, VAT, transaction… |
 | `l10n_cssk_ec_summary_vies` | 19.0.1.0.4 | Validate EC sales list partners against VIES at export and snapshot the consultation number onto each line. |
-| `l10n_cssk_fs_base` | 19.0.1.10.3 | Country-neutral framework for the Slovak and Czech financial statements (balance sheet + P&L): line trees computed from account-code balances + aggregates… |
+| `l10n_cssk_fs_base` | 19.0.1.11.0 | Country-neutral framework for the Slovak and Czech financial statements (balance sheet + P&L): line trees computed from account-code balances + aggregates… |
 | `l10n_cssk_fs_xlsx` | 19.0.1.0.0 | Export a financial statement to Excel: every row with its brutto / korekcia / netto and the analytic accounts behind it. |
+| `l10n_cssk_guardrails` | 19.0.1.4.0 | Finds the documents, partners and settings that would make a Slovak or Czech VAT filing, or the books, come out wrong — before the filing does — and says which… |
+| `l10n_cssk_guardrails_ec_summary` | 19.0.1.3.0 | Why isn't this invoice in my EC sales list? Lists the period's documents that look intra-EU but are missing from the súhrnný výkaz / souhrnné hlášení, each… |
+| `l10n_cssk_guardrails_kv_kh` | 19.0.1.0.1 | The control statement's readiness panel (KV DPH / KH) lists what the statutory checks found in its period: domestic VAT to an EU business, missing… |
+| `l10n_cssk_guardrails_purchase` | 19.0.1.0.0 | Warns on a vendor bill that bills more than was received on its purchase order, or at another price than ordered. |
+| `l10n_cssk_guardrails_vat_return` | 19.0.1.0.1 | The VAT return's readiness panel lists what the statutory checks found in its period: wrong VAT on intra-EU sales, missing self-assessment, untagged taxes… |
 | `l10n_cssk_guide` | 19.0.1.2.0 | One page to start from: the first steps and the guide of every Czech and Slovak localization module on this server, by topic. |
 | `l10n_cssk_hr_payroll_garnishment_account` | 19.0.1.1.2 | Turn each wage-garnishment deduction into a payable to the bailiff, stamped with the case number as variable symbol, ready for the payment order and the bank… |
 | `l10n_cssk_hr_payroll_garnishment_base` | 19.0.1.3.2 | Engine-neutral register of Czech and Slovak wage-garnishment orders (exekuční / exekučný príkaz) with the statutory multi-claim waterfall and the employer's… |
 | `l10n_cssk_hr_payroll_garnishment_oca` | 19.0.1.0.2 | Apply the Czech/Slovak wage-garnishment waterfall on payslips computed by the OCA payroll engine. |
-| `l10n_cssk_income_tax_base` | 19.0.1.7.0 | Country-neutral framework for the corporate income-tax return (DPPO): versioned line definitions, accounting-result + aggregate evaluator, manual-override UI… |
+| `l10n_cssk_income_tax_base` | 19.0.1.8.0 | Country-neutral framework for the corporate income-tax return (DPPO): versioned line definitions, accounting-result + aggregate evaluator, manual-override UI… |
 | `l10n_cssk_internal_document` | 19.0.1.0.1 | Print a journal entry as the interní / interný doklad the law requires |
 | `l10n_cssk_intrastat_base` | 19.0.1.1.1 | Edition-neutral INTRASTAT-SK INSTAT (instat62) XML renderer shared by the CE (OCA) and EE (account_intrastat) adapters. |
 | `l10n_cssk_intrastat_footprint` | 19.0.1.1.0 | A document says which Intrastat declaration reports it, alongside the VAT return, control statement and financial statements it feeds. |
 | `l10n_cssk_inventory_verification_base` | 19.0.1.0.0 | Country-neutral engine that turns the differences found by an inventarizácia / inventarizace into a journal entry dated in the period verified, and takes it… |
-| `l10n_cssk_kv_kh_base` | 19.0.2.6.0 | Abstract framework for the Slovak KV DPH and Czech KH DPH VAT control statements: versioned templates, section/summary/reconciliation row mixins, move-line… |
+| `l10n_cssk_kv_kh_base` | 19.0.2.7.0 | Abstract framework for the Slovak KV DPH and Czech KH DPH VAT control statements: versioned templates, section/summary/reconciliation row mixins, move-line… |
 | `l10n_cssk_leave_expiry_reminder` | 19.0.1.1.0 | Proactively remind employees and HR about expiring carried-over leave |
 | `l10n_cssk_mis_executive_summary` | 19.0.1.0.0 | A one-page management summary for Czech and Slovak charts: cash, revenue and margins, debtor and creditor days, current ratio, ROA. |
-| `l10n_cssk_oss_base` | 19.0.1.1.2 | Country-neutral engine for the quarterly One-Stop-Shop VAT return (Union scheme): OSS-tagged sales aggregated by member state of consumption, rate and supply… |
+| `l10n_cssk_oss_base` | 19.0.1.2.0 | Country-neutral engine for the quarterly One-Stop-Shop VAT return (Union scheme): OSS-tagged sales aggregated by member state of consumption, rate and supply… |
 | `l10n_cssk_partner_balances` | 19.0.1.2.2 | Saldokonto / odsúhlasenie (potvrdenie) zostatkov pohľadávok a záväzkov — a stored, state-tracked confirmation of a partner's open AR/AP as of a date, with a… |
 | `l10n_cssk_payment_reliability` | 19.0.1.3.0 | Before you pay a vendor, check the supplier's tax reliability and whether the bank account is the one registered with the tax authority — and snapshot the… |
-| `l10n_cssk_payment_symbols` | 19.0.1.5.1 | Variable, constant and specific payment symbols on invoices, credit notes and bank statement lines. |
+| `l10n_cssk_payment_symbols` | 19.0.1.6.0 | Variable, constant and specific payment symbols on invoices, credit notes and bank statement lines. |
 | `l10n_cssk_payment_symbols_oca` | 19.0.1.0.0 | Exact variable-symbol pass in OCA's bank auto-reconciliation. |
 | `l10n_cssk_payment_symbols_payment_order` | 19.0.1.0.1 | Copy invoice VS/KS/SS onto OCA payment order lines. |
 | `l10n_cssk_payment_symbols_sepa_oca` | 19.0.1.0.0 | Writes VS, KS and SS into the SEPA credit transfer file of OCA payment orders, in the form Slovak and Czech banks read. |
 | `l10n_cssk_payroll_declaration_base` | 19.0.1.8.0 | Engine-neutral base for Czech/Slovak payroll authority e-submissions: XSD-validated XML export, a submission state machine and an hr.payslip adapter that works… |
-| `l10n_cssk_public_holidays` | 19.0.1.0.2 | Generates the Slovak and Czech days of rest into the OCA public holiday calendar, year by year, with the statutory exceptions, and keeps the Slovak ones as… |
+| `l10n_cssk_public_holidays` | 19.0.1.1.0 | Generates the Slovak and Czech days of rest into the OCA public holiday calendar, year by year, with the statutory exceptions, and keeps the Slovak ones as… |
 | `l10n_cssk_receipt_capture` | 19.0.1.1.1 | Country-neutral framework for capturing cash-register receipts (bločky / účtenky) into Odoo: a provider registry, the captured receipt with its lines and… |
-| `l10n_cssk_receipt_capture_expense` | 19.0.1.2.0 | Turn a captured fiscal receipt into employee expenses, and capture receipts from the expense attachment upload. |
+| `l10n_cssk_receipt_capture_expense` | 19.0.1.2.1 | Turn a captured fiscal receipt into employee expenses, and capture receipts from the expense attachment upload. |
 | `l10n_cssk_recycling_fee` | 19.0.1.0.1 | Dated CZ/SK recycling-fee rates on OCA ecotax classifications, the statutory per-line 'z toho recyklační příspěvek' on the invoice, and a per-category period… |
 | `l10n_cssk_recycling_fee_sale` | 19.0.1.0.1 | Price the CZ/SK recycling fee on sale order lines at the order date, carry it to the invoice, and optionally invoice it as its own line. |
 | `l10n_cssk_registry_verify` | 19.0.1.1.0 | Answer whether an IČO exists in the state register, and say so in a way a gate can act on |
 | `l10n_cssk_submission_base` | 19.0.1.1.2 | Channel-agnostic delivery framework for statutory filings: one record per delivery attempt-set, a pluggable channel contract, retry with backoff, and durable… |
-| `l10n_cssk_translation_override` | 19.0.1.3.1 | Slovak and Czech translations that complete or correct those shipped by Odoo and by OCA modules, without patching them. |
-| `l10n_cssk_vat_return_base` | 19.0.1.14.1 | Country-neutral framework for the Slovak and Czech VAT return: numbered report lines computed from tax tags + aggregate formulas, with an XSD-validated XML… |
+| `l10n_cssk_translation_override` | 19.0.1.5.0 | Slovak and Czech translations that complete or correct those shipped by Odoo and by OCA modules, without patching them. |
+| `l10n_cssk_vat_return_base` | 19.0.1.18.2 | Country-neutral framework for the Slovak and Czech VAT return: numbered report lines computed from tax tags + aggregate formulas, with an XSD-validated XML… |
 | `l10n_cssk_vies` | 19.0.2.1.1 | Validate EU VAT numbers directly against the European Commission VIES service (no Odoo IAP) and store the official consultation number as proof of check. |
 
 ### European Union (1)
@@ -222,17 +230,17 @@ this repository. Add them to the addons path as well:
 
 | Module | Version | What it does |
 |---|---|---|
-| `edi_base` | 19.0.1.9.5 | Shared infrastructure for EDI integrations (Editel, GRiT, ...) |
-| `edi_base_peppol` | 19.0.1.7.2 | Provider-neutral Peppol BIS Billing 3.0: send/receive invoices and credit notes, and business responses (MLR / Invoice Response), over any EDI transport… |
+| `edi_base` | 19.0.1.10.0 | Shared infrastructure for EDI integrations (Editel, GRiT, ...) |
+| `edi_base_peppol` | 19.0.1.10.0 | Provider-neutral Peppol BIS Billing 3.0: send/receive invoices and credit notes, and business responses (MLR / Invoice Response), over any EDI transport… |
 | `edi_epostak_base` | 19.0.1.1.0 | Base module for the ePošťák (epostak.sk) Peppol access point: provider registration, environment/mode configuration and the Peppol addressing metadata every… |
 | `edi_epostak_connector_sapi` | 19.0.1.2.0 | Concrete REST connector for the ePošťák Peppol access point (SAPI-SK 1.0): send and receive UBL, acknowledge, track delivery |
-| `edi_epostak_peppol` | 19.0.1.1.1 | Send & receive Peppol BIS Billing 3.0 (invoices, credit notes, business responses) through the ePošťák access point |
+| `edi_epostak_peppol` | 19.0.1.2.0 | Send & receive Peppol BIS Billing 3.0 (invoices, credit notes, business responses) through the ePošťák access point |
 
 ### Payroll (3)
 
 | Module | Version | What it does |
 |---|---|---|
-| `hr_attendance_holidays_kiosk` | 19.0.1.0.0 | Pick a Time Off reason when checking out at the attendance kiosk; a draft time off is created for HR to approve. |
+| `hr_attendance_holidays_kiosk` | 19.0.1.1.0 | Pick a Time Off reason when checking out at the attendance kiosk; a draft time off is created for HR to approve. |
 | `payroll_dashboard` | 19.0.1.2.0 | A lightweight graph + pivot dashboard of payroll headline figures (gross, net, employer cost, income tax) per period and employee, for the community payroll… |
 | `payroll_worked_days_timeline` | 19.0.1.0.0 | Timeline and pivot views of payslip worked days and inputs, per employee over time — a community alternative to the Enterprise work-entries gantt for reviewing… |
 
@@ -283,7 +291,7 @@ this repository. Add them to the addons path as well:
 | `partner_autocomplete_orsf_sk_related_parties` | 19.0.2.1.1 | Pull one partner's ownership/officer graph from ORSF on demand, so related-party transactions needing transfer-pricing documentation (§ 18 ods. 1) are… |
 | `partner_nace` | 19.0.1.0.0 | The partner's main economic activity as its NACE code |
 
-### Accounting (24)
+### Accounting (26)
 
 | Module | Version | What it does |
 |---|---|---|
@@ -292,28 +300,24 @@ this repository. Add them to the addons path as well:
 | `account_asset_tax_oca` | 19.0.1.7.0 | Attach the CZ/SK tax-depreciation board to OCA account_asset_management (Community) |
 | `account_cz_bankfile_base` | 19.0.1.3.2 | Shared ABO and MultiCash payment-file builders. The CE (account_payment_order) and EE (account_batch_payment) variants of account_abo / account_multicash both… |
 | `account_debit_note_dd` | 19.0.1.0.2 | Names Odoo's core debit note as the Czech vrubopis (opravný daňový doklad zvyšující základ) on screen and on the printed document — a UI and report layer that… |
-| `account_edi_isdoc` | 19.0.1.4.2 | Import and export ISDOC 6.0.2 electronic invoices (Czech national e-invoicing standard) |
+| `account_edi_isdoc` | 19.0.1.4.4 | Import and export ISDOC 6.0.2 electronic invoices (Czech national e-invoicing standard) |
 | `account_edi_isdoc_kh` | 19.0.1.0.0 | ISDOC export of a Czech domestic reverse-charge invoice (§ 92a ZDPH) with LocalReverseCharge and the KH commodity code. |
 | `account_edi_isdoc_purchase_advance` | 19.0.1.0.1 | Route imported ISDOC advance documents (DocumentType 4/5/6) into the received-advances flow. |
 | `account_edi_isdoc_sale` | 19.0.1.1.0 | Export a sale order as an ISDOC proforma (zálohová faktura, DocumentType 4) |
 | `account_edi_isdoc_sale_advance` | 19.0.1.0.0 | Map the Czech advance-payment documents to ISDOC DocumentType 4/5/6 |
 | `account_financial_report_interactive` | 19.0.1.5.1 | Open the OCA general ledger and trial balance interactively: unfold an account to load its journal items, a page at a time. |
 | `account_gpc_base` | 19.0.1.0.0 | Shared GPC (ABO electronic statement) parser. The CE (account_statement_import_file) and EE (account_bank_statement_import) import shims both build on this. |
+| `account_invoice_incoming_check` | 19.0.1.0.0 | Vendor bills that arrive by e-mail, e-invoice or AI extraction wait for a person to check them before they are posted. |
 | `account_kb_best_base` | 19.0.1.0.0 | Komerční banka BEST client format: domestic and foreign/SEPA payment files out, electronic statements in. |
 | `account_move_report_signed` | 19.0.1.0.1 | Renders negative (signed) values in Account Move note PDF reports |
 | `account_mt940_base` | 19.0.1.0.0 | Shared SWIFT MT940 parser with the Czech ?NN layout of field :86: (MultiCash *.STA statements). |
 | `account_reconcile_oca_counter_account` | 19.0.1.1.0 | Put the counterparty bank account back on the OCA bank statement reconciliation screen. |
+| `advance_invoice_saldo_xlsx` | 19.0.1.0.3 | XLSX saldo of issued and received advance invoices: paid, tax-documented, deducted and open amounts. |
 | `mis_builder_annotation_icon` | 19.0.1.0.0 | Annotate a MIS Builder cell from a note icon instead of a dropdown caret that looks like the line could be expanded. |
 | `mis_builder_column_breakdown` | 19.0.1.1.1 | Split a MIS Builder column into one column per journal, partner, company, product or any other field, with a total. |
 | `mis_builder_kpi_details` | 19.0.1.0.1 | Unfold a MIS Builder KPI by partner, product, journal, month or any other field of the journal items, not only by account. |
-| `purchase_order_advance_invoice` | 19.0.1.2.2 | Received advance invoices (vendor proformas) with tax documents on sent payments |
+| `purchase_order_advance_invoice` | 19.0.1.3.0 | Received advance invoices (vendor proformas) with tax documents on sent payments |
 | `purchase_order_advance_invoice_stock` | 19.0.1.0.0 | A received advance invoice never creates a receipt; the goods are received on the purchase order they belong to. |
-| `sale_order_advance_invoice` | 19.0.2.8.9 | Advance invoices (proforma) with tax documents on received payments |
+| `sale_order_advance_invoice` | 19.0.2.9.0 | Advance invoices (proforma) with tax documents on received payments |
 | `sale_order_advance_invoice_payment_match` | 19.0.1.2.0 | Match incoming bank statement lines to advance invoices by variable symbol and register the payment automatically. |
 | `sale_order_advance_invoice_payment_match_oca` | 19.0.1.0.1 | Runs the advance-invoice matching inside the OCA reconciliation widget's auto-reconcile. |
-
-### Other (1)
-
-| Module | Version | What it does |
-|---|---|---|
-| `advance_invoice_saldo_xlsx` | 19.0.1.0.3 | XLSX saldo of issued and received advance invoices: paid, tax-documented, deducted and open amounts. |

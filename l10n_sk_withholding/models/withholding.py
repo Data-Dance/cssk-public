@@ -384,7 +384,7 @@ class Withholding(models.Model):
                     "A different withholding deadline requires the authority's actual decision and retained reference."
                 )
             )
-        if self.company_id.country_id.code != "SK" or self.currency_id.name != "EUR":
+        if not self._l10n_sk_payer_in_scope():
             raise UserError(
                 _(
                     "This notice adapter requires a Slovak corporate payer with EUR ledger amounts."
@@ -416,26 +416,14 @@ class Withholding(models.Model):
             )
         if not self.event_ids:
             raise UserError(_("Add the reviewed actual dividend payments."))
-        if not self.tax_account_id.code.startswith("342"):
+        if not self._l10n_sk_tax_account_ok():
             raise UserError(
                 _(
                     "Use the Slovak dividend 364 and withholding 342 accounts, including their analytical subaccounts."
                 )
             )
-        street, number = split_street(self.company_id)
         data = {
-            "payer": {
-                "dic": self.company_id.l10n_sk_dic or "",
-                "ico": self.company_id.company_registry or "",
-                "name": self.company_id.name,
-                "street": street,
-                "number": number,
-                "zip": self.company_id.zip or "",
-                "city": self.company_id.city or "",
-                "country_name": self._xml_country_name(self.company_id.country_id),
-                "prepared_by": self.prepared_by,
-                "phone": self.phone or "",
-            },
+            "payer": self._l10n_sk_payer_values(),
             "period": self.period.strftime("%Y-%m"),
             "resident_scope_reviewed": self.resident_scope_reviewed,
             "deadline": str(self.authority_deadline or regular_deadline(self.period)),
@@ -727,6 +715,36 @@ class Withholding(models.Model):
             ) from exc
         return data
 
+    def _l10n_sk_payer_in_scope(self):
+        """Whether the company is a payer this adapter files for: a Slovak
+        one keeping its books in euro."""
+        self.ensure_one()
+        return (self.company_id.country_id.code == "SK"
+                and self.currency_id.name == "EUR")
+
+    def _l10n_sk_tax_account_ok(self):
+        """Whether the withholding account is a 342 account, the only one
+        the sources are read from."""
+        self.ensure_one()
+        return (self.tax_account_id.code or "").startswith("342")
+
+    def _l10n_sk_payer_values(self):
+        """The payer block of the form, as ``wire4311.render`` takes it."""
+        self.ensure_one()
+        street, number = split_street(self.company_id)
+        return {
+            "dic": self.company_id.l10n_sk_dic or "",
+            "ico": self.company_id.company_registry or "",
+            "name": self.company_id.name,
+            "street": street,
+            "number": number,
+            "zip": self.company_id.zip or "",
+            "city": self.company_id.city or "",
+            "country_name": self._xml_country_name(self.company_id.country_id),
+            "prepared_by": self.prepared_by,
+            "phone": self.phone or "",
+        }
+
     def action_compute_lines(self):
         self._lock()
         for rec in self:
@@ -745,7 +763,12 @@ class Withholding(models.Model):
 
     def _cssk_preflight_export(self):
         # This income-tax form requires DIC, including a non-VAT payer;
-        # the generic core's VAT-number requirement is not this form's rule.
+        # the generic core's VAT-number requirement is not this form's rule
+        # (``_cssk_filer_needs_company_vat``). The company's master data is
+        # refused first, by the same items the readiness panel shows
+        # (models/withholding_readiness.py); ``_sources`` asks the same
+        # predicates again, as the compute step does not come through here.
+        self._cssk_raise_readiness()
         if self._sources() != self.payload:
             raise UserError(
                 _(

@@ -10,3 +10,5 @@ from . import test_round2_fixes
 from . import test_field_domains
 from . import test_partner_form
 from . import test_filing_type_labels
+from . import test_public_holidays
+from . import test_tax_arithmetic

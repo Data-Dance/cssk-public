@@ -178,7 +178,7 @@ Module facts
 ============
 
 - **Technical name:** ``account_edi_isdoc``
-- **Version:** 19.0.1.4.2
+- **Version:** 19.0.1.4.4
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``account_edi_ubl_cii``, ``l10n_cssk_core``, ``l10n_cz_base``

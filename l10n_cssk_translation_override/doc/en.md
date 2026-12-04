@@ -1,7 +1,7 @@
 ---
 title: CZ/SK Translation Overrides
 summary: Slovak and Czech wording for Odoo and OCA screens where their own translation is missing, wrong or inconsistent with Czech/Slovak accounting terminology.
-verified: 19.0.1.3.0
+verified: 19.0.1.5.0
 ---
 
 ## What it is for {#purpose}

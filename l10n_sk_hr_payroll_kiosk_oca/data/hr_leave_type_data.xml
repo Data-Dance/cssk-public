@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Ticked once, when this bridge is installed: noupdate, so a company
+         that unticks a type keeps it unticked through every update, and
+         forcecreate off, so a type the company deleted is not recreated. -->
+    <data noupdate="1">
+    <record id="l10n_sk_hr_payroll_oca.l10n_sk_leave_type_obstacle_exam" model="hr.leave.type" forcecreate="False">
+        <field name="kiosk_visible" eval="True"/>
+        <field name="kiosk_sequence">10</field>
+    </record>
+    <record id="l10n_sk_hr_payroll_oca.l10n_sk_leave_type_obstacle_accompany" model="hr.leave.type" forcecreate="False">
+        <field name="kiosk_visible" eval="True"/>
+        <field name="kiosk_sequence">20</field>
+    </record>
+    </data>
+</odoo>

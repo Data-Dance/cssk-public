@@ -1,7 +1,7 @@
 ---
 title: Daň z finančných transakcií
 summary: Natívne účtovné zdroje, overené zaradenie transakcií a oznámenie OZNDFTv26.
-verified: 19.0.1.1.0
+verified: 19.0.1.2.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -95,9 +95,30 @@ vyriešenie formulára s úradom a program ho potichu nerozšíri. Vratka na zah
 banky/pobočky; krajina pobočky sa neodvodzuje z BIC.
 Spoločná uzávierka a ročník 2027 zostávajú otvorené.
 Zákonná lehota sa vypočíta ako koniec nasledujúceho mesiaca s posunom na
-pracovný deň podľa § 27 ods. 4 daňového poriadku. Ručne zadaný dátum zákonnú
+pracovný deň podľa § 27 ods. 4 daňového poriadku: za soboty, nedele a dni
+pracovného pokoja podľa zákona 241/1993 Z. z. v danom roku, z `l10n_cssk_core`. Ručne zadaný dátum zákonnú
 lehotu nepredĺži. Oneskorené riadne podanie varuje; typ opravy určuje vypočítaná lehota.
 
+
+## Pripravenosť na podanie {#readiness}
+
+Formulár nad hárkom ukazuje, čo spoločnosti ešte chýba pre oznámenie. Tie isté
+položky blokujú export XML (aj zaúčtovanie dane z nepodaného oznámenia), s tou
+istou správou, skôr než sa kontroluje čokoľvek iné. Rovnaký riadok pre
+spoločnosť je v Nastavenia → Účtovníctvo → Pripravenosť na podanie.
+
+- Blokuje export: spoločnosť nie je slovenská spoločnosť vedúca účtovníctvo v
+  eurách; jej IČO nemá osem číslic; jej DIČ nemá desať číslic; sídlu chýba
+  názov, obec, PSČ alebo štát; podávajúca osoba je fyzická osoba bez mena a
+  priezviska na oznámení. Sú to kontroly, ktoré „Overiť zdroje“ robilo vždy,
+  teraz pomenované aj s miestom, kde ich opraviť.
+- Skontrolovať: bankové zápisy vykazovaného mesiaca (alebo jeho presnej časti),
+  ktorými peniaze odchádzajú a ktoré sú stále v stave návrhu. Prevod alebo
+  výber sa do oznámenia preberá iba zo zaúčtovaného bankového zápisu, takže
+  tieto zatiaľ nemožno vykázať.
+
+IČ DPH spoločnosti sa nevyžaduje: oznámenie identifikuje platiteľa jeho IČO a
+DIČ.
 
 ## Rozsah {#scope}
 

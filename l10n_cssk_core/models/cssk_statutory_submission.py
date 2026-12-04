@@ -1105,25 +1105,23 @@ class CSSKStatutorySubmissionMixin(models.AbstractModel):
         validation error. Called at the start of each statement's
         ``action_export_xml``.
 
-        Base implementation: every CZ/SK statutory template emits the
-        company's VAT number (IČ DPH / DIČ z DPH) as the filer identification.
-        Statement bases / country modules extend this with form-specific
-        checks (per-row partner VAT, supply dates, …).
+        Base implementation: the blocking items of ``_cssk_readiness_issues``
+        — every CZ/SK statutory template emits the company's VAT number (IČ
+        DPH / DIČ z DPH) as the filer identification, and the country modules
+        add the tax office and the rest there. Statement bases / country
+        modules extend THIS method only with checks on the statement's own
+        rows (per-row partner VAT, supply dates, …).
 
         A form that some filers file without a VAT number says so through
         ``_cssk_filer_needs_company_vat`` and checks the identification it
         files instead.
         """
-        for rec in self:
-            company = getattr(rec, "company_id", None)
-            if (company is not None and not company.vat
-                    and rec._cssk_filer_needs_company_vat()):
-                raise UserError(_(
-                    "Company '%(company)s' has no VAT number set, but the "
-                    "exported XML must carry it as the filer identification. "
-                    "Set the 'Tax ID' (VAT) field on the company (Settings → "
-                    "Users & Companies → Companies → %(company)s) and export "
-                    "again.", company=company.display_name))
+        # The master-data preconditions are the BLOCKING items of the
+        # filing's readiness (cssk_filing_readiness.py), so the form's
+        # readiness panel and this export cannot disagree about them. A form
+        # adds its own through ``_cssk_readiness_issues``; content checks on
+        # its rows stay in its own override of this method.
+        self._cssk_raise_readiness()
         return True
 
     def _cssk_filer_needs_company_vat(self):
@@ -1131,7 +1129,7 @@ class CSSKStatutorySubmissionMixin(models.AbstractModel):
         number. True for every form by default. A country module returns False
         for the filers its form identifies otherwise (a person with no VAT
         registration filing the Slovak DPH return by DIČ), and then checks
-        that other identification in its own ``_cssk_preflight_export``."""
+        that other identification in its own ``_cssk_readiness_issues``."""
         self.ensure_one()
         return True
 
@@ -1719,6 +1717,20 @@ class CSSKStatutorySubmissionMixin(models.AbstractModel):
                 "date": fields.Datetime.to_string(rec.submitted_date),
                 "name": rec.submitted_attachment_id.name or "—",
             })
+            rec._cssk_after_submit()
+        return True
+
+    def _cssk_after_submit(self):
+        """What follows from the filing being submitted, once per record.
+
+        Called by ``action_submit`` right after the state is written, and
+        ``action_submit`` is the ONE way into ``submitted``: the button calls
+        it, and so does every channel that files on its own
+        (``cssk.submission._sync_statement_filed``, the ČSSZ e-Podání). So a
+        consequence of filing hooked here happens however the filing was made.
+        Default: nothing. The VAT return locks its tax period here.
+        """
+        self.ensure_one()
         return True
 
     def unlink(self):

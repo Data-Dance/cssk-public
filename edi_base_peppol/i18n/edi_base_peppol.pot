@@ -933,3 +933,57 @@ msgstr ""
 #: code:addons/edi_base_peppol/models/account_move.py:0
 msgid "queued"
 msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/account_move.py:0
+msgid "Attached: %s"
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/account_move.py:0
+msgid "Not attached (not allowed in this e-invoice): %s"
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/account_move.py:0
+msgid "The attachments could not be added to the Peppol document of %s: it has no AccountingSupplierParty."
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/account_move.py:0
+msgid "The Peppol document of %(name)s is %(size).1f MB with its attachments, over the %(limit).1f MB the access point accepts. Remove or shrink attachments and send it again."
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/account_move.py:0
+msgid "%(name)s cannot be reset to draft or cancelled: its e-invoice %(msg)s has been handed to the Peppol network (%(state)s), and an e-invoice cannot be recalled. Correct it with a credit note."
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/account_move.py:0
+msgid "The e-invoice of this invoice is being sent right now. Try again in a moment; if it has gone, correct the invoice with a credit note."
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/account_move.py:0
+msgid "The invoice was reset to draft or cancelled."
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "%(name)s is no longer posted, the e-invoice is not sent."
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "The Peppol e-invoice %(link)s was withdrawn and will not be sent. %(reason)s"
+msgstr ""

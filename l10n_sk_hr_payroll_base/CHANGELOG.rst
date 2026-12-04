@@ -5,6 +5,29 @@ Changelog
 Unreleased
 ----------
 
+* **19.0.1.7.1 (2026-12-03):** Slovak payroll requires the public holidays
+  of the working calendars: the module depends on
+  ``l10n_cssk_public_holidays``, so both engines have it. A holiday that is
+  not in the calendars is paid and counted as a working day, and nothing on
+  the payslip shows it.
+
+  * ``l10n_cssk_public_holidays`` needs the OCA module
+    ``calendar_public_holiday`` (OCA/calendar) in the addons path. Where it
+    is missing the update does not fail: Odoo skips the whole Slovak payroll
+    family and logs *some depends are not loaded*. Check the addons path
+    before updating.
+  * The new code has to be taken with an update of ``l10n_sk_hr_payroll_base``
+    (``-u``), which installs both modules. A server restarted on the new
+    code without the update loads the database without Slovak payroll, with
+    the same log line, until the update is run.
+  * After the update the scheduled action *Public holidays: generate next
+    year (SK, CZ)* runs once and writes the holidays of the Slovak companies
+    from the first day of the previous month on. Time Off recounts approved
+    leave that spans a holiday new to the company and tells the employee of
+    a day given back. A day the company already has as a public holiday
+    entered by hand is left to that record. Where scheduled actions do not
+    run, run it manually.
+
 * **19.0.1.7.0 (2026-11-21):** several employee records of one person taxed
   together (§ 35 ods. 1 zákona 595/2003 Z. z.), for both engines.
   ``hr.employee`` gains ``l10n_sk_tax_principal_id`` (*Taxed Together With*:

@@ -184,6 +184,12 @@ msgid "Configuration"
 msgstr "Konfigurácia"
 
 #. module: l10n_cz_eet2
+#: model:ir.model.fields,field_description:l10n_cz_eet2.field_l10n_cz_eet2_certificate__config_warning
+#: model:ir.model.fields,field_description:l10n_cz_eet2.field_res_config_settings__l10n_cz_eet2_certificate_warning
+msgid "Configuration warning"
+msgstr "Upozornenie ku konfigurácii"
+
+#. module: l10n_cz_eet2
 #. odoo-python
 #: code:addons/l10n_cz_eet2/models/eet2_certificate.py:0
 msgid "Could not load the PKCS#12 certificate %(name)s: %(err)s"
@@ -581,6 +587,11 @@ msgid "Issued by the CA"
 msgstr "Vydaný CA"
 
 #. module: l10n_cz_eet2
+#: model:ir.model.fields,field_description:l10n_cz_eet2.field_l10n_cz_eet2_certificate__policy_environment
+msgid "Issued for"
+msgstr "Vydaný pre"
+
+#. module: l10n_cz_eet2
 #: model:ir.model,name:l10n_cz_eet2.model_account_journal
 msgid "Journal"
 msgstr "Denník"
@@ -811,6 +822,11 @@ msgstr "Čakajúce"
 
 #. module: l10n_cz_eet2
 #: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_certificate__environment__playground
+#: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_certificate__policy_environment__playground
+#: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_transaction__environment__playground
+#: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__res_company__l10n_cz_eet2_environment__playground
+#. module: l10n_cz_eet2
+#: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_certificate__environment__playground
 #: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_transaction__environment__playground
 #: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__res_company__l10n_cz_eet2_environment__playground
 msgid "Playground (non-production)"
@@ -831,6 +847,11 @@ msgstr "Predchádzajúce pokusy"
 msgid "Previous message UUIDs"
 msgstr "UUID predchádzajúcich správ"
 
+#. module: l10n_cz_eet2
+#: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_certificate__environment__production
+#: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_certificate__policy_environment__production
+#: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_transaction__environment__production
+#: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__res_company__l10n_cz_eet2_environment__production
 #. module: l10n_cz_eet2
 #: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_certificate__environment__production
 #: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_transaction__environment__production
@@ -1032,12 +1053,12 @@ msgstr "Chyba doručenia SMS"
 #: code:addons/l10n_cz_eet2/models/eet2_transaction.py:0
 msgid ""
 "Sale %(ref)s of %(amount)s CZK made on %(date)s has not been accepted by the"
-" EET 2.0 gateway within 48 hours (§ 20 ZoET). Retries continue hourly; check"
-" the certificate, the network and the last error: %(error)s"
+" EET 2.0 gateway within 48 hours (§ 20 ZoET). Retries continue every few "
+"minutes; check the certificate, the network and the last error: %(error)s"
 msgstr ""
 "Tržba %(ref)s vo výške %(amount)s CZK uskutočnená %(date)s nebola bránou EET"
-" 2.0 prijatá do 48 hodín (§ 20 ZoET). Pokusy pokračujú každú hodinu; "
-"skontrolujte certifikát, sieť a poslednú chybu: %(error)s"
+" 2.0 prijatá do 48 hodín (§ 20 ZoET). Pokusy pokračujú každých niekoľko "
+"minút; skontrolujte certifikát, sieť a poslednú chybu: %(error)s"
 
 #. module: l10n_cz_eet2
 #: model_terms:ir.ui.view,arch_db:l10n_cz_eet2.view_eet2_transaction_form
@@ -1063,6 +1084,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:l10n_cz_eet2.view_eet2_transaction_form
 msgid "Send to EET"
 msgstr "Odoslať do EET"
+
+#. module: l10n_cz_eet2
+#: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_transaction__state__sending
+msgid "Sending"
+msgstr "Odosiela sa"
 
 #. module: l10n_cz_eet2
 #: model:ir.model.fields,field_description:l10n_cz_eet2.field_l10n_cz_eet2_transaction__porad_cis
@@ -1149,6 +1175,15 @@ msgstr ""
 "nestiahla. Nahrajte následný certifikát ručne."
 
 #. module: l10n_cz_eet2
+#: model:ir.model.fields,help:l10n_cz_eet2.field_l10n_cz_eet2_certificate__policy_environment
+msgid ""
+"The EET 2.0 environment the certificate was issued for, read from its "
+"certificate policy. Empty when the policy is not one this module knows."
+msgstr ""
+"Prostredie EET 2.0, pre ktoré bol certifikát vydaný, prečítané z jeho "
+"certifikačnej politiky. Prázdne, ak tento modul politiku nepozná."
+
+#. module: l10n_cz_eet2
 #. odoo-python
 #: code:addons/l10n_cz_eet2/models/eet2_certificate.py:0
 msgid ""
@@ -1164,6 +1199,16 @@ msgstr ""
 msgid ""
 "The EET 2.0 response time limit must be at least %s seconds (§ 19 ZoET)."
 msgstr "Limit času odozvy EET 2.0 musí byť aspoň %s sekúnd (§ 19 ZoET)."
+
+#. module: l10n_cz_eet2
+#. odoo-python
+#: code:addons/l10n_cz_eet2/models/eet2_transaction.py:0
+msgid ""
+"The answer names message %(echoed)s, not %(sent)s which was sent; it was not"
+" taken as the answer to this sale."
+msgstr ""
+"Odpoveď menuje správu %(echoed)s, nie odoslanú správu %(sent)s; nebola "
+"prijatá ako odpoveď na túto tržbu."
 
 #. module: l10n_cz_eet2
 #. odoo-python
@@ -1183,9 +1228,38 @@ msgid "The back-office payment this message registers or reverses."
 msgstr "Platba v back-office, ktorú táto správa eviduje alebo stornuje."
 
 #. module: l10n_cz_eet2
+#. odoo-python
+#: code:addons/l10n_cz_eet2/models/eet2_certificate.py:0
+msgid ""
+"The certificate belongs to taxpayer %(cn)s, the company's EIČ is %(eic)s: "
+"messages would name one taxpayer and be signed by another."
+msgstr ""
+"Certifikát patrí daňovníkovi %(cn)s, EIČ spoločnosti je %(eic)s: správy by "
+"uvádzali jedného daňovníka a podpisoval by ich iný."
+
+#. module: l10n_cz_eet2
 #: model:ir.model.fields,help:l10n_cz_eet2.field_l10n_cz_eet2_certificate__renews_id
 msgid "The certificate this one was issued as a follow-up to."
 msgstr "Certifikát, ku ktorému bol tento vydaný ako následný."
+
+#. module: l10n_cz_eet2
+#. odoo-python
+#: code:addons/l10n_cz_eet2/models/eet2_transaction.py:0
+msgid ""
+"The confirmation does not name the message it confirms; it was not taken as "
+"the answer to this sale."
+msgstr ""
+"Potvrdenie neuvádza správu, ktorú potvrdzuje; nebolo prijaté ako odpoveď na "
+"túto tržbu."
+
+#. module: l10n_cz_eet2
+#. odoo-python
+#: code:addons/l10n_cz_eet2/models/eet2_certificate.py:0
+msgid ""
+"The company sends to %(company)s, this certificate is for %(recorded)s."
+msgstr ""
+"Spoločnosť odosiela do prostredia %(company)s, tento certifikát je pre "
+"prostredie %(recorded)s."
 
 #. module: l10n_cz_eet2
 #. odoo-python
@@ -1199,13 +1273,23 @@ msgid "The follow-up certificate downloaded from CA EET 2.0."
 msgstr "Následný certifikát stiahnutý z CA EET 2.0."
 
 #. module: l10n_cz_eet2
+#. odoo-python
+#: code:addons/l10n_cz_eet2/models/eet2_transaction.py:0
+msgid ""
+"The gateway answered a production message with the non-production (test) "
+"flag; no sale was recorded by it."
+msgstr ""
+"Brána odpovedala na produkčnú správu s príznakom neprodukčného "
+"(testovacieho) prostredia; žiadnu tržbu tým nezaevidovala."
+
+#. module: l10n_cz_eet2
 #: model:ir.model.fields,help:l10n_cz_eet2.field_l10n_cz_eet2_transaction__is_overdue
 msgid ""
 "The message was still unsent 48 hours after the sale (§ 20 ZoET). Retries "
-"continue hourly; the duty to send does not lapse."
+"continue every few minutes; the duty to send does not lapse."
 msgstr ""
 "Správa bola 48 hodín po tržbe stále neodoslaná (§ 20 ZoET). Pokusy pokračujú"
-" každú hodinu; povinnosť odoslať nezaniká."
+" každých niekoľko minút; povinnosť odoslať nezaniká."
 
 #. module: l10n_cz_eet2
 #. odoo-python
@@ -1266,6 +1350,16 @@ msgid ""
 msgstr ""
 "Suma spolu v mene, v ktorej bola tržba uskutočnená, pred prepočtom na CZK. "
 "Prázdne, ak bola tržba už v CZK."
+
+#. module: l10n_cz_eet2
+#. odoo-python
+#: code:addons/l10n_cz_eet2/models/eet2_certificate.py:0
+msgid ""
+"This certificate was issued for the %(issued)s environment but is recorded "
+"here for %(recorded)s."
+msgstr ""
+"Tento certifikát bol vydaný pre prostredie %(issued)s, ale tu je zapísaný "
+"pre prostredie %(recorded)s."
 
 #. module: l10n_cz_eet2
 #: model:ir.model.constraint,message:l10n_cz_eet2.constraint_l10n_cz_eet2_transaction_one_live_sale_per_payment
@@ -1357,6 +1451,16 @@ msgstr "Správy z webstránky"
 #: model:ir.model.fields,help:l10n_cz_eet2.field_l10n_cz_eet2_transaction__website_message_ids
 msgid "Website communication history"
 msgstr "História komunikácie webstránok"
+
+#. module: l10n_cz_eet2
+#: model:ir.model.fields,help:l10n_cz_eet2.field_l10n_cz_eet2_certificate__config_warning
+#: model:ir.model.fields,help:l10n_cz_eet2.field_res_config_settings__l10n_cz_eet2_certificate_warning
+msgid ""
+"What does not fit between this certificate, its environment and the company "
+"that uses it."
+msgstr ""
+"Čo nesedí medzi týmto certifikátom, jeho prostredím a spoločnosťou, ktorá ho"
+" používa."
 
 #. module: l10n_cz_eet2
 #: model:ir.model.fields,help:l10n_cz_eet2.field_l10n_cz_eet2_transaction__next_attempt

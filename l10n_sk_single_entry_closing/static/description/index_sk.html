@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/l10n_sk_single_entry_closing/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>SK účtovná závierka v jednoduchom účtovníctve (Úč FO)</h1>
 <p class="cssk-summary">Účtovná závierka SZČO v jednoduchom účtovníctve — výkaz o príjmoch a výdavkoch z peňažného denníka a výkaz o majetku a záväzkoch z účtovníctva, exportované ako oficiálny súbor UZFOv14.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.1.2</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cssk_fs_base/static/description/index_sk.html"><code>l10n_cssk_fs_base</code></a>, <a href="/l10n_sk_cash_journal/static/description/index_sk.html"><code>l10n_sk_cash_journal</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.1.3</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cssk_fs_base/static/description/index_sk.html"><code>l10n_cssk_fs_base</code></a>, <a href="/l10n_sk_cash_journal/static/description/index_sk.html"><code>l10n_sk_cash_journal</code></a>, <a href="/partner_nace/static/description/index_sk.html"><code>partner_nace</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>SZČO, ktorá vedie <strong>jednoduché účtovníctvo</strong>, uzatvára rok <strong>účtovnou
@@ -97,8 +97,10 @@ modulu <a href="/l10n_sk_cash_journal/static/description/index_sk.html"><code>l1
 <li><strong>Údaje spoločnosti pre hlavičku</strong>: DIČ (pole <em>DIČ</em> z modulu
    <a href="/l10n_sk_base/static/description/index_sk.html"><code>l10n_sk_base</code></a>; ak chýba, <em>Tax ID</em> bez
    predpony <code>SK</code> — bez oboch export neprebehne), <em>IČO</em>, meno, adresa — číslo
-   domu na konci poľa <em>Ulica</em> (<em>Hlavná 12</em>) — telefón a e-mail a kód SK NACE,
-   ak je nainštalovaný modul <a href="/partner_nace/static/description/index_sk.html"><code>partner_nace</code></a>.</li>
+   domu na konci poľa <em>Ulica</em> (<em>Hlavná 12</em>) — telefón a e-mail a kód SK NACE
+   (<em>NACE (main activity)</em> na kontakte spoločnosti, z modulu
+   <a href="/partner_nace/static/description/index_sk.html"><code>partner_nace</code></a>). Formulár finančnej správy
+   závierku bez SK NACE odmietne.</li>
 </ol>
 <h2 id="usage">Príprava závierky</h2>
 <p><em>Účtovníctvo → Účtovníctvo → Peňažný denník → Účtovná závierka v JÚ (Úč FO)</em>
@@ -195,12 +197,13 @@ podané</strong> (pozri <a href="/l10n_cssk_fs_base/static/description/index_sk.
 <ul>
 <li>Druh závierky (<em>Druh závierky (Úč FO)</em> na výkaze: riadna, mimoriadna
   alebo priebežná) nastavujete vy; predvolená je riadna. Deň zostavenia je
-  deň exportu. Bez kódu NACE sa nepovinný prvok SK NACE vynechá.</li>
+  deň exportu. Bez kódu NACE sa prvok SK NACE vynechá
+  a formulár súbor odmietne.</li>
 <li>Splatnosť sa z účtov nezisťuje: dlhodobé vklady a úvery treba presunúť
   ručne zadanou sumou.</li>
 <li>Z Odoo sa nič nepodáva.</li>
 </ul>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/431/">Zákon č. 431/2002 Z. z. o účtovníctve</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.1.2 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/431/">Zákon č. 431/2002 Z. z. o účtovníctve</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.1.3 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

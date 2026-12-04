@@ -3291,3 +3291,107 @@ msgstr "%(quarter)s. čtvrtletí %(year)s"
 #: code:addons/l10n_cssk_core/static/src/period_field/period_field.js:0
 msgid "Tax period (month or quarter)"
 msgstr "Zdaňovací období (měsíc nebo čtvrtletí)"
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/cssk_filing_readiness.py:0
+msgid "%(n)d item(s) to check"
+msgstr "Ke kontrole: %(n)d"
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/cssk_filing_readiness.py:0
+msgid "%(n)d item(s), %(b)d of them block the export"
+msgstr "Položky: %(n)d, z toho brání exportu: %(b)d"
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/cssk_filing_readiness.py:0
+msgid "Blocks export"
+msgstr "Brání exportu"
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/cssk_filing_readiness.py:0
+msgid "Check"
+msgstr "Zkontrolovat"
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/cssk_filing_readiness.py:0
+msgid "Company '%(company)s' has no entity type (legal entity or natural person). The form differs between the two; set 'Entity Type' on the company."
+msgstr "Společnost „%(company)s“ nemá nastavený typ subjektu (právnická nebo fyzická osoba). Formulář se pro ně liší; nastavte na společnosti „Typ subjektu“."
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/cssk_filing_readiness.py:0
+msgid "Company '%(company)s' has no valid IČO (Company ID): %(value)s. The form identifies the company by it."
+msgstr "Společnost „%(company)s“ nemá platné IČO: %(value)s. Formulář podle něj společnost identifikuje."
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_statutory_submission_mixin__cssk_readiness_blocking
+msgid "Cssk Readiness Blocking"
+msgstr "Připravenost: blokuje"
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_statutory_submission_mixin__cssk_readiness_count
+msgid "Cssk Readiness Count"
+msgstr "Připravenost: počet položek"
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_statutory_submission_mixin__cssk_readiness_html model:ir.model.fields,field_description:l10n_cssk_core.field_res_config_settings__l10n_cssk_readiness_summary model_terms:ir.ui.view,arch_db:l10n_cssk_core.res_config_settings_view_form_cssk
+msgid "Filing readiness"
+msgstr "Připravenost k podání"
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/cssk_filing_readiness.py:0
+msgid "Open"
+msgstr "Otevřít"
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/cssk_filing_readiness.py:0
+msgid "Open %s"
+msgstr "Otevřít %s"
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/cssk_filing_readiness.py:0
+msgid "The checks of this form could not run here: %s"
+msgstr "Kontroly tohoto formuláře zde nebylo možné spustit: %s"
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/cssk_filing_readiness.py:0
+msgid "The fiscal country of %(company)s is %(country)s. Czech and Slovak filings are made by a company whose fiscal country is the Czech Republic or Slovakia; set it on the company (Accounting settings → Fiscal country)."
+msgstr "Fiskální země společnosti %(company)s je %(country)s. Česká a slovenská podání podává společnost s fiskální zemí Česko nebo Slovensko; nastavte ji na společnosti (Nastavení účetnictví → Fiskální země)."
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/cssk_filing_readiness.py:0
+msgid "This filing is %(this)s, but the company's previous VAT return (%(last)s) is %(other)s. Check that the company's VAT period really changed."
+msgstr "Toto podání je %(this)s, ale předchozí přiznání k DPH společnosti (%(last)s) je %(other)s. Ověřte, že se zdaňovací období společnosti opravdu změnilo."
+
+#. module: l10n_cssk_core
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_core.res_config_settings_view_form_cssk
+msgid "What this company still lacks for each installed statutory form. The tax checks read the documents of the last twelve months."
+msgstr "Co ještě společnosti chybí pro jednotlivé nainstalované výkazy. Kontroly daní čtou doklady za posledních dvanáct měsíců."
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/cssk_filing_readiness.py:0
+msgid "What this company still lacks for this form:"
+msgstr "Co ještě společnosti chybí pro tento formulář:"
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/cssk_filing_readiness.py:0
+msgid "not set"
+msgstr "nenastaveno"
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/cssk_filing_readiness.py:0
+msgid "nothing missing in the master data"
+msgstr "v kmenových údajích nic nechybí"

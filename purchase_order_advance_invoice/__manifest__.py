@@ -1,6 +1,6 @@
 {
     "name": "Purchase Order Advance Invoice",
-    "version": "19.0.1.2.2",
+    "version": "19.0.1.3.0",
     "summary": "Received advance invoices (vendor proformas) with tax "
                "documents on sent payments",
     "description": """
@@ -43,7 +43,7 @@ creates no tax point there — register no tax document for them.
     "website": "https://www.datadance.eu",
     "license": "AGPL-3",
     "category": "Inventory/Purchase",
-    "depends": ["purchase", "account"],
+    "depends": ["purchase", "account", "l10n_cssk_core"],
     "data": [
         "security/ir.model.access.csv",
         "data/ir_sequence_data.xml",

@@ -1,7 +1,7 @@
 ---
 title: SK daňové priznanie k dani z príjmov PO (DPPO)
 summary: Slovenské daňové priznanie k dani z príjmov právnických osôb — všetky vzory od roku 2013, výsledok hospodárenia z účtovníctva, výpočet dane so sadzbou a minimálnou daňou daného roka a XML overené proti schéme finančnej správy.
-verified: 19.0.1.8.0
+verified: 19.0.1.8.1
 ---
 
 ## Na čo slúži {#purpose}
@@ -156,6 +156,13 @@ posúva aj vzor. Predĺženú lehotu zadajte do poľa **Uplatniteľná zákonná
 lehota na podanie**; pri riadnej lehote ho nechajte prázdne. Obdobie
 končiace 30. 9. 2026 s lehotou predĺženou do 31. 3. 2027 preto potrebuje
 vzor 2026. Deň, keď priznanie skutočne podáte, na tom nič nemení.
+
+Ak lehota, riadna aj predĺžená, pripadne na sobotu, nedeľu alebo deň
+pracovného pokoja, posledným dňom lehoty je najbližší nasledujúci pracovný
+deň ([§ 27 ods. 4](law:sk/2009/563#paragraf-27.odsek-4) daňového
+poriadku) a podľa neho sa určuje aj vzor: priznanie za rok 2028 sa podáva
+do 3. 4. 2029, za sobotou 31. marca a Veľkonočným pondelkom. 31. 12. 2026
+je štvrtok, hranica roka 2026 sa teda neposúva.
 
 Kým lehota uplynie najneskôr 31. 12. 2026, ponúkajú sa všetky vzory, ktoré
 sa s obdobím prekrývajú, takže hospodársky rok 1. 7. 2024 – 30. 6. 2025 má

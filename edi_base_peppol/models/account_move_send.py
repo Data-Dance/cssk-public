@@ -54,9 +54,25 @@ class AccountMoveSend(models.AbstractModel):
                 lambda m: m.direction == "out" and m.state in ("queued", "sent"))
             if sent:
                 continue  # already on its way, e.g. auto-sent when posted
+            # The files the user kept in the wizard, manual or from the
+            # template, as core's _get_ubl_available_attachments picks them;
+            # _peppol_emit filters them by type and reports what it leaves
+            # out. The PDF just rendered (linked only after this step) is
+            # handed over so that a copy of it is not embedded either.
+            attachments = self.env["ir.attachment"].browse([
+                row["id"]
+                for row in invoice_data.get("mail_attachments_widget") or ()
+                if (row.get("manual") or row.get("mail_template_id"))
+                and isinstance(row.get("id"), int)
+            ])
             try:
                 with self.env.cr.savepoint():
-                    invoice._peppol_emit(queue_send=True)
+                    invoice._peppol_emit(
+                        queue_send=True,
+                        attachments=attachments,
+                        pdf_raw=(invoice_data.get("pdf_attachment_values")
+                                 or {}).get("raw"),
+                    )
             except Exception as error:  # noqa: BLE001 - shown in the wizard
                 previous = invoice_data.get("error")
                 errors = ([previous["error_title"]] + previous.get("errors", [])

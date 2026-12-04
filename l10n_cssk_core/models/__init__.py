@@ -1,5 +1,6 @@
 from . import cssk_statutory_submission
 from . import cssk_statutory_period
+from . import cssk_filing_readiness
 from . import cssk_statement_account_map
 from . import cssk_filing_comparison
 from . import cssk_filing_discrepancy
@@ -10,5 +11,6 @@ from . import res_partner
 from . import res_config_settings
 from . import account_move
 from . import account_move_line
+from . import account_tax
 from . import account_move_vat_deferral
 from . import account_chart_template

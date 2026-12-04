@@ -25,6 +25,14 @@ Added
   scoped overlay of core's map lookup (no core edit); domestic taxes sharing a
   foreign rate are all linked, as in 18.0.
 
+[19.0.1.2.0] — 2026-11-30
+-------------------------
+
+Added
+~~~~~
+
+- The OSS return shows the readiness panel.
+
 [19.0.1.1.2] — 2026-11-05
 -------------------------
 

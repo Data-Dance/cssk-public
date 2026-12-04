@@ -106,11 +106,14 @@ výkazu ziskov a strát.
 - **A.VIII. Výsledok hospodárenia za účtovné obdobie** (r. 100) je pohyb
   tried 5 a 6 za obdobie, takže súvaha je vyrovnaná ešte pred uzavretím
   výsledku a rovná sa r. 61 výkazu ziskov a strát.
-- **Účet 431** (výsledok hospodárenia v schvaľovaní) zámerne nie je v žiadnom
-  riadku: v otvorenom účtovníctve stojí proti neuzavretému začiatočnému stavu
-  tried 5 a 6. Zostatok, ktorý je skutočným výsledkom minulých rokov, nikdy
-  neschváleným a nerozdeleným na 428 / 429, sa zobrazí v *Nepriradené účty*;
-  kam patrí, rozhodne účtovník — modul ho nepreúčtuje.
+- **Výsledok minulých rokov v schvaľovaní** sa vykazuje v **A.VII** — zisk
+  v r. 98, strata v r. 99 — kým sa nerozdelí na 428 / 429. Podľa toho, ako sa
+  rok uzavrel, stojí na účte 431 alebo ešte v začiatočných zostatkoch tried
+  5 a 6; výkaz číta oboje, takže súvaha je vyrovnaná v oboch prípadoch a po
+  rozdelení výsledku je suma nulová. Riadok, ktorý ste prepísali, si
+  ponechá vašu hodnotu. Pri prechode do Odoo preneste minuloročný výsledok
+  na 431 alebo 428 / 429, nie ako začiatočné zostatky tried 5 a 6: tie sa
+  čítajú ako výsledok bežného roka.
 - Účty, ktoré tlačivo uvádza na oboch stranách — 316, 336, 373, 398 a 481 —
   idú do riadku aktív alebo pasív podľa znamienka zostatku.
 - Podsúvahové účty triedy 7 nepatria do žiadneho výkazu; ak majú zostatok,
@@ -132,8 +135,9 @@ výkazu ziskov a strát.
   zostatkom nad 100 €, ktoré sa nedostali do žiadneho riadku, sa ohlásia ako
   varovanie (*Účty nezachytené v žiadnom riadku výkazu*): export nezastavia,
   ale objavia sa na zázname ako žltý pruh navrchu formulára a v jeho
-  chatteri, nielen v logu servera.
-  Účet 431 sa tam objaví vždy, keď má zostatok.
+  chatteri, nielen v logu servera. Ako varovanie sa ohlási aj výsledok
+  minulých rokov, ktorý sa ešte nerozdelil (*Neschválený výsledok minulých
+  rokov*), s riadkom, do ktorého sa vykázal.
 
 Deň zostavenia v hlavičke je deň exportu. Podpisový záznam súčasťou súboru nie
 je.

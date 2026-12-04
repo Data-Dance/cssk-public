@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Target of the readiness panel's "Open the findings" link
+         (/odoo/cssk.vat.return/<id>/action-<this>): the URL carries the
+         return as active_id, the action sweeps its rules for the period and
+         opens the findings the panel counts. -->
+    <record id="action_cssk_vat_return_guardrail_findings" model="ir.actions.server">
+        <field name="name">Statutory checks of the period</field>
+        <field name="model_id" ref="l10n_cssk_vat_return_base.model_cssk_vat_return"/>
+        <field name="group_ids" eval="[Command.link(ref('account.group_account_readonly')), Command.link(ref('account.group_account_invoice'))]"/>
+        <field name="state">code</field>
+        <field name="code">filing = model.browse(env.context.get("active_id") or []).exists()
+if filing:
+    action = filing._cssk_guardrail_open_findings()</field>
+    </record>
+</odoo>

@@ -904,7 +904,9 @@ msgid "Responsible User"
 msgstr "Odpovědný uživatel"
 
 #. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_cssk_vat_lock_exception_wizard__return_id
 #: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_cssk_vat_return_line__return_id
+#: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_cssk_vat_unlock_wizard__return_id
 msgid "Return"
 msgstr "Přiznání"
 
@@ -1481,3 +1483,296 @@ msgstr "ruční vstup"
 #: code:addons/l10n_cssk_vat_return_base/models/cssk_vat_return.py:0
 msgid "recomputed"
 msgstr "přepočteno"
+
+#. module: l10n_cssk_vat_return_base
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_return_base.cssk_vat_return_view_form_period_lock
+msgid ""
+",\n"
+"                    and to correct a document in the period first, an accounting\n"
+"                    administrator grants a lock date exception (\"Allow changes\n"
+"                    in this period\"). After the deadline, file an additional\n"
+"                    return instead."
+msgstr ", a je-li třeba nejprve opravit doklad v tomto období, správce účetnictví udělí výjimku z data uzamčení („Povolit změny v tomto období“). Po lhůtě podejte místo toho dodatečné přiznání."
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields.selection,name:l10n_cssk_vat_return_base.selection__cssk_vat_lock_exception_wizard__duration__1h
+msgid "1 hour"
+msgstr "1 hodina"
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields.selection,name:l10n_cssk_vat_return_base.selection__cssk_vat_lock_exception_wizard__duration__15min
+msgid "15 minutes"
+msgstr "15 minut"
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields.selection,name:l10n_cssk_vat_return_base.selection__cssk_vat_lock_exception_wizard__duration__24h
+msgid "24 hours"
+msgstr "24 hodin"
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields.selection,name:l10n_cssk_vat_return_base.selection__cssk_vat_lock_exception_wizard__duration__5min
+msgid "5 minutes"
+msgstr "5 minut"
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_res_company__cssk_vat_submit_locks_tax model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_res_config_settings__cssk_vat_submit_locks_tax model_terms:ir.ui.view,arch_db:l10n_cssk_vat_return_base.res_config_settings_view_form_vat_period_lock
+msgid "A submitted VAT return locks its period"
+msgstr "Podané přiznání k DPH uzamkne své období"
+
+#. module: l10n_cssk_vat_return_base
+#. odoo-python
+#: code:addons/l10n_cssk_vat_return_base/models/vat_period_lock.py:0 model_terms:ir.ui.view,arch_db:l10n_cssk_vat_return_base.cssk_vat_lock_exception_wizard_view_form model_terms:ir.ui.view,arch_db:l10n_cssk_vat_return_base.cssk_vat_return_view_form_period_lock
+msgid "Allow changes in this period"
+msgstr "Povolit změny v tomto období"
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_cssk_vat_lock_exception_wizard__applies_to
+msgid "Applies to"
+msgstr "Platí pro"
+
+#. module: l10n_cssk_vat_return_base
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_return_base.cssk_vat_lock_exception_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_return_base.cssk_vat_unlock_wizard_view_form
+msgid "Cancel"
+msgstr "Zrušit"
+
+#. module: l10n_cssk_vat_return_base
+#. odoo-python
+#: code:addons/l10n_cssk_vat_return_base/models/vat_period_lock.py:0
+msgid "Cancelling or resetting this return does not unlock the period. To change a document in it, grant a lock date exception (\"Allow changes in this period\" on this return): it is time-limited, needs a reason and is logged. A change to a filed period is then reported on an additional return."
+msgstr "Zrušení přiznání ani jeho vrácení do konceptu období neodemkne. Ke změně dokladu v něm udělte výjimku z data uzamčení („Povolit změny v tomto období“ na tomto přiznání): je časově omezená, vyžaduje důvod a zaznamená se. Změna podaného období se pak uvádí v dodatečném přiznání."
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_cssk_vat_return__cssk_corrective_needs_exception
+msgid "Cssk Corrective Needs Exception"
+msgstr "Opravné přiznání potřebuje výjimku"
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_cssk_vat_return__cssk_readiness_blocking
+msgid "Cssk Readiness Blocking"
+msgstr "Připravenost: blokuje"
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_cssk_vat_return__cssk_readiness_count
+msgid "Cssk Readiness Count"
+msgstr "Připravenost: počet položek"
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_cssk_vat_lock_exception_wizard__duration
+msgid "Duration"
+msgstr "Trvání"
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields.selection,name:l10n_cssk_vat_return_base.selection__cssk_vat_lock_exception_wizard__applies_to__everyone
+msgid "Everyone"
+msgstr "Všichni"
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_cssk_vat_return__cssk_filing_deadline
+msgid "Filing deadline"
+msgstr "Lhůta pro podání"
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_cssk_vat_return__cssk_readiness_html
+msgid "Filing readiness"
+msgstr "Připravenost k podání"
+
+#. module: l10n_cssk_vat_return_base
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_return_base.cssk_vat_lock_exception_wizard_view_form
+msgid "Grant"
+msgstr "Udělit"
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model,name:l10n_cssk_vat_return_base.model_cssk_vat_lock_exception_wizard
+msgid "Lock date exception for a filed VAT period"
+msgstr "Výjimka z data uzamčení pro podané období DPH"
+
+#. module: l10n_cssk_vat_return_base
+#. odoo-python
+#: code:addons/l10n_cssk_vat_return_base/models/vat_period_lock.py:0
+msgid "Lock date exception granted for %(who)s until %(until)s: %(reason)s. It opens documents with taxes dated from %(start)s up to the lock date %(lock)s."
+msgstr "Výjimka z data uzamčení udělena pro %(who)s do %(until)s: %(reason)s. Otevírá doklady s daní s datem od %(start)s až po datum uzamčení %(lock)s."
+
+#. module: l10n_cssk_vat_return_base
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_return_base.res_config_settings_view_form_vat_period_lock
+msgid "Marking a VAT return submitted sets the tax return lock date to the end of its period (never earlier than it is). A later change in the period needs a lock date exception: time-limited, with a reason, logged."
+msgstr "Označení přiznání k DPH jako podaného nastaví datum uzamčení daňového přiznání na konec jeho období (nikdy ne dříve, než je). Pozdější změna v období potřebuje výjimku z data uzamčení: časově omezenou, s důvodem, zaznamenanou."
+
+#. module: l10n_cssk_vat_return_base
+#. odoo-python
+#: code:addons/l10n_cssk_vat_return_base/models/vat_period_lock.py:0
+msgid "Only Accounting administrators may allow changes in a filed period."
+msgstr "Změny v podaném období mohou povolit jen správci účetnictví."
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields.selection,name:l10n_cssk_vat_return_base.selection__cssk_vat_lock_exception_wizard__applies_to__me
+msgid "Only me"
+msgstr "Jen já"
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_cssk_vat_lock_exception_wizard__reason
+#: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_cssk_vat_unlock_wizard__reason
+msgid "Reason"
+msgstr "Důvod"
+
+#. module: l10n_cssk_vat_return_base
+#. odoo-python
+#: code:addons/l10n_cssk_vat_return_base/models/cssk_vat_return_readiness.py:0
+msgid "Tax '%(tax)s' is used on %(count)d document(s) of this period, but none of its tax grids is a row of the VAT return (%(version)s), so its amounts are left out of it. Set the tax grids on the tax, or ignore this if the supply is outside the scope of VAT."
+msgstr "Daň „%(tax)s“ je v tomto období použita na %(count)d dokladech, ale žádná z jejích daňových mřížek není řádkem přiznání k DPH (%(version)s), takže její částky v něm chybí. Nastavte daňové mřížky na dani, nebo to ignorujte, je-li plnění mimo předmět DPH."
+
+#. module: l10n_cssk_vat_return_base
+#. odoo-python
+#: code:addons/l10n_cssk_vat_return_base/models/vat_period_lock.py:0
+msgid "Tax return lock date of %(company)s set to %(lock)s (it was %(previous)s): documents with taxes dated in this period can no longer be posted, changed or reset."
+msgstr "Datum uzamčení daňového přiznání společnosti %(company)s nastaveno na %(lock)s (bylo %(previous)s): doklady s daní s datem v tomto období už nelze zaúčtovat, změnit ani vrátit do konceptu."
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields,help:l10n_cssk_vat_return_base.field_cssk_vat_return__cssk_corrective_needs_exception
+msgid "Technical: a corrective return for a period whose taxes are locked, still within the filing deadline. Correcting the books for it is legitimate and needs a lock date exception."
+msgstr "Technické: opravné přiznání za období s uzamčenými daněmi, ještě ve lhůtě pro podání. Oprava účetnictví pro ně je oprávněná a potřebuje výjimku z data uzamčení."
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields,help:l10n_cssk_vat_return_base.field_cssk_vat_return__cssk_filing_deadline
+msgid "The last day to file the return of this period: 25 days after its end (SK § 78 ods. 1 zákona o DPH, CZ § 101 odst. 1 ZDPH). When that day is a Saturday, a Sunday or a public holiday, the next working day (SK § 27 ods. 4 daňového poriadku, CZ § 33 odst. 4 daňového řádu)."
+msgstr "Poslední den pro podání přiznání za toto období: 25 dnů po jeho skončení (SK § 78 ods. 1 zákona o DPH, CZ § 101 odst. 1 ZDPH). Připadne-li tento den na sobotu, neděli nebo svátek, nejblíže následující pracovní den (SK § 27 ods. 4 daňového poriadku, CZ § 33 odst. 4 daňového řádu)."
+
+#. module: l10n_cssk_vat_return_base
+#. odoo-python
+#: code:addons/l10n_cssk_vat_return_base/models/vat_period_lock.py:0
+msgid "The period %(start)s – %(end)s is not locked for taxes, so there is nothing to make an exception for."
+msgstr "Období %(start)s – %(end)s není pro daně uzamčeno, takže není z čeho dělat výjimku."
+
+#. module: l10n_cssk_vat_return_base
+#. odoo-python
+#: code:addons/l10n_cssk_vat_return_base/models/vat_period_lock.py:0
+msgid "The tax return lock date of %(company)s is already %(lock)s, on or after the end of this period, so it was left as it is."
+msgstr "Datum uzamčení daňového přiznání společnosti %(company)s je již %(lock)s, tedy na konci tohoto období nebo po něm, proto zůstalo beze změny."
+
+#. module: l10n_cssk_vat_return_base
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_return_base.cssk_vat_return_view_form_period_lock
+msgid ""
+"The taxes of this period are locked, because its return was\n"
+"                    submitted. A corrective return can still replace it until"
+msgstr "Daně tohoto období jsou uzamčeny, protože jeho přiznání bylo podáno. Opravné přiznání je ještě může nahradit do"
+
+#. module: l10n_cssk_vat_return_base
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_return_base.cssk_vat_lock_exception_wizard_view_form
+msgid ""
+"This grants Odoo's own lock date exception: the period of\n"
+"                    this return opens for the chosen users until it expires,\n"
+"                    and the exception is logged on the company. It lowers one\n"
+"                    date, so it opens every period from this one up to the\n"
+"                    current lock date, not this period alone. A change to a\n"
+"                    filed period belongs on a corrective return before the\n"
+"                    filing deadline, or an additional one after it."
+msgstr "Udělí se výjimka z data uzamčení přímo v Odoo: období tohoto přiznání se zvoleným uživatelům otevře do jejího vypršení a výjimka se zaznamená na společnosti. Snižuje jedno datum, proto otevírá každé období od tohoto až po současné datum uzamčení, nejen toto období. Změna podaného období patří do opravného přiznání před lhůtou pro podání, nebo do dodatečného po ní."
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields,help:l10n_cssk_vat_return_base.field_res_company__cssk_vat_submit_locks_tax model:ir.model.fields,help:l10n_cssk_vat_return_base.field_res_config_settings__cssk_vat_submit_locks_tax
+msgid "When a VAT return is marked submitted (by hand or by a filing channel), the tax return lock date is set to the end of its period, never moved backwards. A change in the period afterwards needs a lock date exception: time-limited, with a reason, logged. This is the default of each return's own 'Lock period on submission'."
+msgstr "Když se přiznání k DPH označí jako podané (ručně nebo kanálem podání), datum uzamčení daňového přiznání se nastaví na konec jeho období a nikdy se neposouvá zpět. Pozdější změna v období potřebuje výjimku z data uzamčení: časově omezenou, s důvodem, zaznamenanou. Je to výchozí hodnota pole „Uzamknout období při podání“ na každém přiznání."
+
+#. module: l10n_cssk_vat_return_base
+#. odoo-python
+#: code:addons/l10n_cssk_vat_return_base/models/vat_period_lock.py:0
+msgid "everyone"
+msgstr "všechny"
+
+#. module: l10n_cssk_vat_return_base
+#. odoo-python
+#: code:addons/l10n_cssk_vat_return_base/models/vat_period_lock.py:0
+msgid "not set"
+msgstr "nenastaveno"
+
+#. module: l10n_cssk_vat_return_base
+#. odoo-python
+#: code:addons/l10n_cssk_vat_return_base/models/vat_period_lock.py:0
+msgid "%(ret)s did not set the tax lock date in force now, so it cannot unlock it."
+msgstr "%(ret)s nenastavilo datum uzamčení, které nyní platí, proto je nemůže odemknout."
+
+#. module: l10n_cssk_vat_return_base
+#. odoo-python
+#: code:addons/l10n_cssk_vat_return_base/models/vat_period_lock.py:0
+msgid "'Lock period on submission' can be changed only before the return is submitted: %s."
+msgstr "„Uzamknout období při podání“ lze změnit jen před podáním přiznání: %s."
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_cssk_vat_return__cssk_can_unlock
+msgid "Cssk Can Unlock"
+msgstr "Může odemknout"
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_cssk_vat_return__cssk_lock_on_submit
+msgid "Lock period on submission"
+msgstr "Uzamknout období při podání"
+
+#. module: l10n_cssk_vat_return_base
+#. odoo-python
+#: code:addons/l10n_cssk_vat_return_base/models/vat_period_lock.py:0
+msgid "Only Accounting administrators may unlock a filed period."
+msgstr "Podané období mohou odemknout jen správci účetnictví."
+
+#. module: l10n_cssk_vat_return_base
+#. odoo-python
+#: code:addons/l10n_cssk_vat_return_base/models/vat_period_lock.py:0
+msgid "Period unlocked by %(user)s: tax return lock date of %(company)s moved from %(old)s to %(new)s. Reason: %(reason)s"
+msgstr "Období odemkl(a) %(user)s: datum uzamčení daňového přiznání společnosti %(company)s posunuto z %(old)s na %(new)s. Důvod: %(reason)s"
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields,help:l10n_cssk_vat_return_base.field_cssk_vat_return__cssk_lock_on_submit
+msgid "Submitting this return sets the company's tax return lock date to the end of its period. Defaults to the company setting; kept on the return so the choice is on record, and it can be changed only until the return is submitted."
+msgstr "Podání tohoto přiznání nastaví datum uzamčení daňového přiznání společnosti na konec jeho období. Výchozí podle nastavení společnosti; uchovává se u přiznání, aby byla volba zaznamenána, a lze ji změnit jen do podání přiznání."
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields,field_description:l10n_cssk_vat_return_base.field_res_company__cssk_tax_lock_return_id
+msgid "Tax lock set by"
+msgstr "Uzamčení nastavilo"
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields,help:l10n_cssk_vat_return_base.field_cssk_vat_return__cssk_can_unlock
+msgid "Technical: this return's submission set the tax lock date that is in force now, so it may undo it."
+msgstr "Technické: podání tohoto přiznání nastavilo datum uzamčení, které nyní platí, proto je může vrátit."
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model.fields,help:l10n_cssk_vat_return_base.field_res_company__cssk_tax_lock_return_id
+msgid "The VAT return whose submission set the current tax return lock date. Empty when the lock was set some other way. Only that return can undo its lock ('Unlock period')."
+msgstr "Přiznání k DPH, jehož podání nastavilo současné datum uzamčení daňového přiznání. Prázdné, pokud bylo nastaveno jinak. Jen toto přiznání může své uzamčení vrátit („Odemknout období“)."
+
+#. module: l10n_cssk_vat_return_base
+#. odoo-python
+#: code:addons/l10n_cssk_vat_return_base/models/vat_period_lock.py:0
+msgid "The period was deliberately not locked: 'Lock period on submission' is unticked on this return. Submitted by %(user)s; who unticked it is in the field's history above."
+msgstr "Období záměrně nebylo uzamčeno: „Uzamknout období při podání“ je na tomto přiznání vypnuto. Podal(a) %(user)s; kdo je vypnul, je v historii pole výše."
+
+#. module: l10n_cssk_vat_return_base
+#. odoo-python
+#: code:addons/l10n_cssk_vat_return_base/models/vat_period_lock.py:0
+msgid "The tax lock date of %(company)s changed meanwhile; this return no longer holds it."
+msgstr "Datum uzamčení společnosti %(company)s se mezitím změnilo; toto přiznání je již nedrží."
+
+#. module: l10n_cssk_vat_return_base
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_return_base.cssk_vat_unlock_wizard_view_form
+msgid ""
+"This undoes the tax lock this return's submission set: the\n"
+"                    lock date goes back to the end of the period of the latest\n"
+"                    other submitted return that locks its period, or is cleared\n"
+"                    when there is none. A change to a filed period still belongs\n"
+"                    on a corrective or additional return."
+msgstr "Vrátí se uzamčení, které nastavilo podání tohoto přiznání: datum uzamčení se vrátí na konec období posledního jiného podaného přiznání, které své období uzamyká, nebo se zruší, pokud takové není. Změna podaného období stále patří do opravného nebo dodatečného přiznání."
+
+#. module: l10n_cssk_vat_return_base
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_return_base.cssk_vat_unlock_wizard_view_form
+msgid "Unlock"
+msgstr "Odemknout"
+
+#. module: l10n_cssk_vat_return_base
+#: model:ir.model,name:l10n_cssk_vat_return_base.model_cssk_vat_unlock_wizard
+msgid "Unlock a period locked by a VAT return"
+msgstr "Odemknutí období uzamčeného přiznáním k DPH"
+
+#. module: l10n_cssk_vat_return_base
+#. odoo-python
+#: code:addons/l10n_cssk_vat_return_base/models/vat_period_lock.py:0 model_terms:ir.ui.view,arch_db:l10n_cssk_vat_return_base.cssk_vat_return_view_form_period_lock model_terms:ir.ui.view,arch_db:l10n_cssk_vat_return_base.cssk_vat_unlock_wizard_view_form
+msgid "Unlock period"
+msgstr "Odemknout období"

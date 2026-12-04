@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_cssk_vat_return_base/static/description/index_sk.html">Slovenčina</a> · <a href="/l10n_cssk_vat_return_base/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ/SK VAT Return — Shared Engine</h1>
 <p class="cssk-summary">The screens and the workflow behind the Slovak and Czech VAT returns — compute the rows from tax tags, check them against the journal items, export the official XML and keep the filed copy.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.14.1</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code>, <a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="/l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Extended by</th><td><a href="/l10n_cz_vat_return/static/description/index.html"><code>l10n_cz_vat_return</code></a>, <a href="/l10n_sk_vat_return/static/description/index.html"><code>l10n_sk_vat_return</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.18.1</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code>, <a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="/l10n_cssk_submission_base/static/description/index.html"><code>l10n_cssk_submission_base</code></a></td></tr><tr><th>Extended by</th><td><a href="/l10n_cssk_guardrails_vat_return/static/description/index.html"><code>l10n_cssk_guardrails_vat_return</code></a>, <a href="/l10n_cz_vat_return/static/description/index.html"><code>l10n_cz_vat_return</code></a>, <a href="/l10n_sk_vat_return/static/description/index.html"><code>l10n_sk_vat_return</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>This module is the common engine of the VAT return (<em>daňové priznanie k DPH</em>
@@ -237,6 +237,13 @@ it (<em>Amends</em>), carrying over its manual overrides. On the new return:</p>
 </ol>
 <p>What the country form needs beyond that (for example the Slovak difference
 row) is described on the country page.</p>
+<p>A corrective return replaces the filed one only until the <strong>filing
+deadline</strong>: 25 days after the end of the period, moved to the next working
+day when that day is a Saturday, a Sunday or a public holiday of the
+company's country (SK § 27 ods. 4 of the daňový poriadok, CZ § 33 odst. 4
+of the daňový řád). A November return is therefore due on 28 December 2026,
+not on Christmas Day. Until then the return offers the lock date exception
+its correction needs.</p>
 <h2 id="versions">Form versions</h2>
 <p><em>Accounting → Configuration → CZ/SK Localization → VAT Return Versions</em> lists
 the vintages the country modules ship. Each one holds its validity dates, the

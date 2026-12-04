@@ -101,27 +101,38 @@ class CSSKControlStatement(models.Model):
             detail += ", … (+%d)" % (len(labels) - 5)
         return detail
 
-    def _cssk_preflight_export(self):
-        # The period type first: no master data makes a quarterly statement
-        # of a legal person fileable.
-        for rec in self:
-            if rec.country_id.code != "CZ":
-                continue
-            # § 101e odst. 1 ZDPH: a legal person files for each calendar
-            # month. "Legal person" is what the XML itself says the filer is
-            # (VetaP typ_ds, l10n_cz_statutory's l10n_cz_epo_natural_person),
-            # so a statement cannot be quarterly and filed as a legal
-            # person's at once.
-            if (rec.period_type == "quarter"
-                    and not rec.company_id.l10n_cz_epo_natural_person):
-                raise UserError(_(
+    def _cssk_readiness_issues(self):
+        """§ 101e odst. 1 ZDPH: a legal person files its kontrolní hlášení
+        for each calendar month, whatever its VAT period. "Legal person" is
+        what the XML itself says the filer is (VetaP typ_ds,
+        l10n_cz_statutory's ``l10n_cz_epo_natural_person``), so a statement
+        cannot be quarterly and filed as a legal person's at once. Blocking:
+        the export has always refused it."""
+        issues = super()._cssk_readiness_issues()
+        if (self.country_id.code == "CZ" and self.period_type == "quarter"
+                and not self.company_id.l10n_cz_epo_natural_person):
+            issues.append(self._cssk_readiness_item(
+                "cz_kh_quarter_legal_person", _(
                     "%(statement)s cannot be exported: a legal person files "
                     "its kontrolní hlášení for each calendar month (§ 101e "
-                    "odst. 1 ZDPH), whatever its VAT period. Change the period "
-                    "type to Monthly and file one statement per month — or, if "
-                    "%(company)s is a natural person, set its person type.",
-                    statement=rec.display_name,
-                    company=rec.company_id.display_name))
+                    "odst. 1 ZDPH), whatever its VAT period. Change the "
+                    "period type to Monthly and file one statement per month "
+                    "— or, if %(company)s is a natural person, set its "
+                    "person type.",
+                    statement=self.display_name,
+                    company=self.company_id.display_name),
+                self.company_id, blocking=True))
+        return issues
+
+    def _cssk_readiness_follows_vat_period(self):
+        """A legal person files monthly whatever its VAT period, so only a
+        natural person's statement follows the VAT return's period."""
+        if (self.country_id.code == "CZ"
+                and not self.company_id.l10n_cz_epo_natural_person):
+            return False
+        return super()._cssk_readiness_follows_vat_period()
+
+    def _cssk_preflight_export(self):
         res = super()._cssk_preflight_export()
         for rec in self:
             if rec.country_id.code != "CZ":

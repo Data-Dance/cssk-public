@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261102\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-09 09:47+0000\n"
+"POT-Creation-Date: 2026-12-01 09:24+0000\n"
 "PO-Revision-Date: 2026-11-09 09:47+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15,6 +15,22 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 ? 1 : 2);\n"
+
+#. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid ""
+"%(count)d fleet vehicles (%(names)s, …) would be left out of this return by "
+"the fleet import: the data the motor vehicle tax is computed from is missing"
+" on them, or they are outside what this return supports. Complete them in "
+"Fleet → Vehicles, or record them as exempt or outside the scope with the "
+"evidence."
+msgstr ""
+"%(count)d vozidiel (%(names)s, …) by import z vozidiel vynechal z tohto "
+"priznania: chýbajú na nich údaje, z ktorých sa daň z motorových vozidiel "
+"počíta, alebo sú mimo rozsahu, ktorý toto priznanie podporuje. Doplňte ich v"
+" module Vozidlá, alebo ich zaznamenajte ako oslobodené či mimo rozsahu aj s "
+"podkladmi."
 
 #. module: l10n_sk_vehicle_tax
 #. odoo-python
@@ -298,6 +314,32 @@ msgid "Company"
 msgstr "Spoločnosť"
 
 #. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid ""
+"Company '%(company)s' has no valid DIČ ('%(dic)s'). The return identifies "
+"the filer by its ten-digit DIČ, also when it has no IČ DPH. Fill in the DIČ "
+"on the company (%(where)s)."
+msgstr ""
+"Spoločnosť „%(company)s“ nemá platné DIČ („%(dic)s“). Priznanie identifikuje"
+" daňovníka jeho desaťmiestnym DIČ, aj keď nemá IČ DPH. Vyplňte DIČ pri "
+"spoločnosti (%(where)s)."
+
+#. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid ""
+"Company '%(company)s' is not a Slovak legal entity keeping its books in euro"
+" (country: %(country)s, currency: %(currency)s), and this edition of the "
+"motor vehicle tax return is filed for such a company only. Check the "
+"company's country, currency and that its contact is a company (%(where)s)."
+msgstr ""
+"Spoločnosť „%(company)s“ nie je slovenská právnická osoba vedúca účtovníctvo"
+" v eurách (štát: %(country)s, mena: %(currency)s) a toto vydanie priznania k"
+" dani z motorových vozidiel sa podáva iba za takú spoločnosť. Skontrolujte "
+"štát a menu spoločnosti a či je jej kontakt spoločnosťou (%(where)s)."
+
+#. module: l10n_sk_vehicle_tax
 #: model:ir.model.fields,field_description:l10n_sk_vehicle_tax.field_l10n_sk_vehicle_tax_return__refund_bank_id
 msgid "Company IBAN for repayment"
 msgstr "Firemný IBAN na vrátenie preplatku"
@@ -354,6 +396,16 @@ msgstr "Vytvoril"
 #: model:ir.model.fields,field_description:l10n_sk_vehicle_tax.field_l10n_sk_vehicle_tax_version__create_date
 msgid "Created on"
 msgstr "Vytvorené dňa"
+
+#. module: l10n_sk_vehicle_tax
+#: model:ir.model.fields,field_description:l10n_sk_vehicle_tax.field_l10n_sk_vehicle_tax_return__cssk_readiness_blocking
+msgid "Cssk Readiness Blocking"
+msgstr "Pripravenosť: blokuje"
+
+#. module: l10n_sk_vehicle_tax
+#: model:ir.model.fields,field_description:l10n_sk_vehicle_tax.field_l10n_sk_vehicle_tax_return__cssk_readiness_count
+msgid "Cssk Readiness Count"
+msgstr "Pripravenosť: počet položiek"
 
 #. module: l10n_sk_vehicle_tax
 #: model:ir.model.fields,field_description:l10n_sk_vehicle_tax.field_l10n_sk_vehicle_tax_return__currency_id
@@ -505,6 +557,11 @@ msgid "Filing Type"
 msgstr "Druh priznania"
 
 #. module: l10n_sk_vehicle_tax
+#: model:ir.model.fields,field_description:l10n_sk_vehicle_tax.field_l10n_sk_vehicle_tax_return__cssk_readiness_html
+msgid "Filing readiness"
+msgstr "Pripravenosť na podanie"
+
+#. module: l10n_sk_vehicle_tax
 #: model:ir.model.fields,field_description:l10n_sk_vehicle_tax.field_l10n_sk_vehicle_tax_line__first_registered
 msgid "First Registered"
 msgstr "Dátum prvej evidencie"
@@ -529,6 +586,18 @@ msgstr "Pridanie vozidiel: pridané %s, nepridané %s"
 #: model:ir.model.fields,field_description:l10n_sk_vehicle_tax.field_l10n_sk_vehicle_tax_line__vehicle_id
 msgid "Fleet vehicle"
 msgstr "Vozidlo z evidencie"
+
+#. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid ""
+"Fleet vehicle '%(vehicle)s' would be left out of this return by the fleet "
+"import: %(reason)s Complete it on the fleet vehicle, or record it as exempt "
+"or outside the scope with the evidence."
+msgstr ""
+"Vozidlo „%(vehicle)s“ by import z vozidiel vynechal z tohto priznania: "
+"%(reason)s Doplňte ho pri vozidle, alebo ho zaznamenajte ako oslobodené či "
+"mimo rozsahu aj s podkladmi."
 
 #. module: l10n_sk_vehicle_tax
 #: model:ir.model.fields,field_description:l10n_sk_vehicle_tax.field_l10n_sk_vehicle_tax_return__message_follower_ids
@@ -1253,6 +1322,12 @@ msgid "Select the vehicle tax return company before this operation."
 msgstr "Pred touto operáciou vyberte firmu priznania k dani z vozidiel."
 
 #. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid "Settings → Users & Companies → Companies → %s"
+msgstr "Nastavenia → Používatelia a spoločnosti → Spoločnosti → %s"
+
+#. module: l10n_sk_vehicle_tax
 #: model:ir.model,name:l10n_sk_vehicle_tax.model_l10n_sk_vehicle_tax_return
 msgid "Slovak motor vehicle tax return"
 msgstr "Slovenské priznanie k dani z motorových vozidiel"
@@ -1402,6 +1477,17 @@ msgstr ""
 
 #. module: l10n_sk_vehicle_tax
 #. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid ""
+"The form edition '%(edition)s' does not cover %(year)s, or its XML schema is"
+" not the original official one. Choose the edition for this year on the "
+"return."
+msgstr ""
+"Vydanie tlačiva „%(edition)s“ nepokrýva rok %(year)s alebo jeho XML schéma "
+"nie je pôvodná oficiálna. Vyberte na priznaní vydanie pre tento rok."
+
+#. module: l10n_sk_vehicle_tax
+#. odoo-python
 #: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax.py:0
 msgid "The measurement exceeds the reviewed statutory bands."
 msgstr "Technický údaj prekračuje overené zákonné pásma."
@@ -1414,6 +1500,17 @@ msgid ""
 "copy."
 msgstr ""
 "Zaevidované potvrdenie dane z vozidiel sa uchováva spolu s podaným súborom."
+
+#. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid ""
+"The registered office of company '%(company)s' lacks: %(fields)s. The return"
+" prints the filer's name and address. Complete them on the company "
+"(%(where)s)."
+msgstr ""
+"Sídlu spoločnosti „%(company)s“ chýba: %(fields)s. Priznanie uvádza názov a "
+"adresu daňovníka. Doplňte ich pri spoločnosti (%(where)s)."
 
 #. module: l10n_sk_vehicle_tax
 #: model:ir.model.fields,help:l10n_sk_vehicle_tax.field_l10n_sk_vehicle_tax_return__legacy_stated_codes
@@ -1615,6 +1712,12 @@ msgid "Year"
 msgstr "Rok"
 
 #. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid "ZIP"
+msgstr "PSČ"
+
+#. module: l10n_sk_vehicle_tax
 #: model:ir.model.fields.selection,name:l10n_sk_vehicle_tax.selection__fleet_vehicle__l10n_sk_dmv_taxpayer__a
 #: model:ir.model.fields.selection,name:l10n_sk_vehicle_tax.selection__l10n_sk_vehicle_tax_line__taxpayer__a
 msgid "a"
@@ -1631,6 +1734,12 @@ msgstr "b"
 #: model:ir.model.fields.selection,name:l10n_sk_vehicle_tax.selection__l10n_sk_vehicle_tax_line__taxpayer__c
 msgid "c"
 msgstr "c"
+
+#. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid "city"
+msgstr "obec"
 
 #. module: l10n_sk_vehicle_tax
 #: model:ir.model.fields.selection,name:l10n_sk_vehicle_tax.selection__fleet_vehicle__l10n_sk_dmv_taxpayer__d
@@ -1655,3 +1764,21 @@ msgstr "chýba podklad oslobodenia"
 #: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax.py:0
 msgid "motor vehicle tax return"
 msgstr "priznanie k dani z motorových vozidiel"
+
+#. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid "name"
+msgstr "názov"
+
+#. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid "not set"
+msgstr "nenastavené"
+
+#. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid "street"
+msgstr "ulica"

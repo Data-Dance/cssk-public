@@ -999,7 +999,7 @@ msgid ""
 "the income-tax return XML must carry the filer's tax identification. Set "
 "'Tax ID (DIČ)' or 'Tax ID' (VAT) on the company (Settings → Users & "
 "Companies → Companies → %(company)s) and export again."
-msgstr ""
+msgstr "Společnost „%(company)s“ nemá nastavené DIČ ani DIČ pro DPH, ale XML daňového přiznání k dani z příjmů musí obsahovat daňovou identifikaci poplatníka. Nastavte na společnosti „DIČ“ (Nastavení → Uživatelé a společnosti → Společnosti → %(company)s) a exportujte znovu."
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.module.module,summary:base.module_l10n_cssk_income_tax_base
@@ -1182,3 +1182,18 @@ msgstr ""
 "Kontroly obsahu, které poslední export nezablokovaly, ale před podáním je "
 "třeba je projít, každá na samostatném řádku. Obnovují se při každém "
 "exportu; prázdné, pokud poslední export žádné nenašel."
+
+#. module: l10n_cssk_income_tax_base
+#: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__cssk_readiness_blocking
+msgid "Cssk Readiness Blocking"
+msgstr "Připravenost: blokuje"
+
+#. module: l10n_cssk_income_tax_base
+#: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__cssk_readiness_count
+msgid "Cssk Readiness Count"
+msgstr "Připravenost: počet položek"
+
+#. module: l10n_cssk_income_tax_base
+#: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__cssk_readiness_html
+msgid "Filing readiness"
+msgstr "Připravenost k podání"

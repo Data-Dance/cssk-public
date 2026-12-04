@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0-20261102\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 15:03+0000\n"
-"PO-Revision-Date: 2026-11-11 15:03+0000\n"
+"POT-Creation-Date: 2026-12-01 09:24+0000\n"
+"PO-Revision-Date: 2026-12-01 09:24+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -17,14 +17,28 @@ msgstr ""
 
 #. module: l10n_sk_transaction_tax
 #. odoo-python
-#: code:addons/l10n_sk_transaction_tax/models/dft.py:0
-msgid "%(notice)s cannot be exported: its period must be the first day of the reported month, not %(date)s."
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid ""
+"%(count)d bank entries dated from %(date_from)s to %(date_to)s that pay "
+"money out are still in draft. A transfer or a cash withdrawal is taken into "
+"the notice from its posted bank entry only, so these cannot be reported. "
+"Post them, or delete those that are not real."
 msgstr ""
 
 #. module: l10n_sk_transaction_tax
 #. odoo-python
 #: code:addons/l10n_sk_transaction_tax/models/dft.py:0
-msgid "%(notice)s cannot be exported: the OZNDFTv26 form applies from January 2026, and %(month)s is earlier."
+msgid ""
+"%(notice)s cannot be exported: its period must be the first day of the "
+"reported month, not %(date)s."
+msgstr ""
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft.py:0
+msgid ""
+"%(notice)s cannot be exported: the OZNDFTv26 form applies from January 2026,"
+" and %(month)s is earlier."
 msgstr ""
 
 #. module: l10n_sk_transaction_tax
@@ -301,6 +315,34 @@ msgid "Company"
 msgstr ""
 
 #. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid ""
+"Company '%(company)s' has no valid DIČ ('%(dic)s'). The notice identifies "
+"the payer by its ten-digit DIČ, also when it has no IČ DPH. Fill in the DIČ "
+"on the company (%(where)s)."
+msgstr ""
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid ""
+"Company '%(company)s' has no valid IČO ('%(ico)s'). The notice identifies "
+"the payer by its eight-digit IČO. Fill in 'Company ID' on the company "
+"(%(where)s)."
+msgstr ""
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid ""
+"Company '%(company)s' is not a Slovak company keeping its books in euro "
+"(country: %(country)s, currency: %(currency)s), and this financial "
+"transaction tax notice is filed for such a payer only. Check the company's "
+"country and currency (%(where)s)."
+msgstr ""
+
+#. module: l10n_sk_transaction_tax
 #: model:ir.model.fields,field_description:l10n_sk_transaction_tax.field_l10n_sk_transaction_tax__cssk_comparison_count
 msgid "Comparisons"
 msgstr ""
@@ -381,6 +423,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_sk_transaction_tax.field_l10n_sk_transaction_tax_adjustment__create_date
 #: model:ir.model.fields,field_description:l10n_sk_transaction_tax.field_l10n_sk_transaction_tax_source__create_date
 msgid "Created on"
+msgstr ""
+
+#. module: l10n_sk_transaction_tax
+#: model:ir.model.fields,field_description:l10n_sk_transaction_tax.field_l10n_sk_transaction_tax__cssk_readiness_blocking
+msgid "Cssk Readiness Blocking"
+msgstr ""
+
+#. module: l10n_sk_transaction_tax
+#: model:ir.model.fields,field_description:l10n_sk_transaction_tax.field_l10n_sk_transaction_tax__cssk_readiness_count
+msgid "Cssk Readiness Count"
 msgstr ""
 
 #. module: l10n_sk_transaction_tax
@@ -560,6 +612,11 @@ msgstr ""
 #. module: l10n_sk_transaction_tax
 #: model:ir.model.fields,field_description:l10n_sk_transaction_tax.field_l10n_sk_transaction_tax__filing_type
 msgid "Filing Type"
+msgstr ""
+
+#. module: l10n_sk_transaction_tax
+#: model:ir.model.fields,field_description:l10n_sk_transaction_tax.field_l10n_sk_transaction_tax__cssk_readiness_html
+msgid "Filing readiness"
 msgstr ""
 
 #. module: l10n_sk_transaction_tax
@@ -1205,6 +1262,12 @@ msgid "Select the general journal and DFT accounts 538/345."
 msgstr ""
 
 #. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid "Settings → Users & Companies → Companies → %s"
+msgstr ""
+
+#. module: l10n_sk_transaction_tax
 #: model:ir.model,name:l10n_sk_transaction_tax.model_l10n_sk_dft_editable_source_mixin
 msgid "Shared DFT draft-source editing lifecycle"
 msgstr ""
@@ -1374,6 +1437,15 @@ msgstr ""
 
 #. module: l10n_sk_transaction_tax
 #. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid ""
+"The registered office of company '%(company)s' lacks: %(fields)s. The notice"
+" prints the payer's name and address. Complete them on the company "
+"(%(where)s)."
+msgstr ""
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
 #: code:addons/l10n_sk_transaction_tax/models/dft.py:0
 msgid "The retained DFT payload must match its exported attachment."
 msgstr ""
@@ -1392,6 +1464,15 @@ msgid ""
 "The row codes the source system's own filing could carry, comma-separated, written by the migration that materialised this record.\n"
 "\n"
 "A source rarely stores the form: PREMIER keeps ten summary figures where the Slovak priznanie has thirty-seven rows. Every row it cannot state is missing here for a structural reason, not because the filing omitted it — so the comparison reports those rows as informational instead of as differences. Left empty, every row is treated as one the source could have stated, which is the right reading of a filing captured by hand."
+msgstr ""
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid ""
+"The submitting person '%(person)s' is a natural person, and the notice names"
+" them by first name and surname. Fill in both under 'Submitting person' on "
+"this notice."
 msgstr ""
 
 #. module: l10n_sk_transaction_tax
@@ -1534,4 +1615,40 @@ msgstr ""
 #. module: l10n_sk_transaction_tax
 #: model:ir.model.fields,field_description:l10n_sk_transaction_tax.field_l10n_sk_transaction_tax__xml_attachment_id
 msgid "Xml Attachment"
+msgstr ""
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid "ZIP"
+msgstr ""
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid "city"
+msgstr ""
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid "country"
+msgstr ""
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid "financial transaction tax notice"
+msgstr ""
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid "name"
+msgstr ""
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid "not set"
 msgstr ""

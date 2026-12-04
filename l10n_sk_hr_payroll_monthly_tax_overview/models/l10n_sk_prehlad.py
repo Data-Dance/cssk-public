@@ -16,8 +16,8 @@ Line    Meaning                                          Source (rule codes)
 r00     úhrn zúčt. a vypl. zdaniteľných príjmov          Σ GROSS
 r01     úhrn zrazených preddavkov na daň (bez bonusu)    Σ INCOMETAX19+25 / INCOMETAX
 r04     úhrn r. 1 až 3                                   = r01 (r02, r03 = 0)
-r05     daňový bonus § 33 vyplatený                      Σ CHILD_BONUS
-r08     odvodová povinnosť (r4 − r5 − r6 − r7)           r01 − CHILD_BONUS
+r05     daňový bonus § 33 vyplatený, NEGATIVE (-)         − Σ CHILD_BONUS
+r08     odvodová povinnosť (r4 + r5 + r6 + r7)           r01 − CHILD_BONUS
 rA/rB   rekapitulácia daňového bonusu § 33               Σ CHILD_BONUS
 ======  ==============================================  ======================
 
@@ -330,14 +330,19 @@ class L10nSkPrehlad(models.Model):
             "psc": self._digits(company.zip)[:5],
             "obec": (company.city or "")[:255],
             "stat": (company.country_id.code or "SK"),
-            "tel": (company.phone or "")[:30],
+            # Finančná správa's eForm refuses a "Telefónne číslo" over 13
+            # characters, spaces included; the schema says only xs:string.
+            "tel": company._cssk_form_phone(company.phone),
             "email": (company.email or "")[:255],
             # I. časť — preddavky na daň
             "r00": "%.2f" % r00,
             "r01_datum": payment.strftime("%d.%m.%Y") if payment else "",
             "r01_suma": "%.2f" % r01,
             "r04": "%.2f" % r04,
-            "r05": "%.2f" % r05,
+            # The tlačivo prints r. 5 as "Priznaná a vyplatená suma (-)" and
+            # r. 8 as r. 4 + r. 5 + r. 6 + r. 7, and the eForm wants r. 5 and
+            # r. B of opposite signs: a bonus paid is a negative r. 5.
+            "r05": "%.2f" % -r05 if r05 else "0.00",
             "r08": "%.2f" % r08,
             # II. časť — rekapitulácia daňového bonusu § 33
             "rA": "%.2f" % bonus,

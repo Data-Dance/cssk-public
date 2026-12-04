@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="name">account.move.form.incoming.check</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_post'][last()]" position="after">
+                <button name="action_incoming_mark_checked"
+                        string="Mark as Checked"
+                        type="object"
+                        groups="account.group_account_invoice"
+                        invisible="not incoming_to_check or state != 'draft'"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning mb-0" role="alert"
+                     invisible="not incoming_to_check or state != 'draft'">
+                    <div>
+                        <strong>To check.</strong>
+                        <span>This bill arrived automatically and nobody has checked it yet. Compare it with the document, then mark it as checked, confirm it or cancel it.</span>
+                    </div>
+                    <div>
+                        <span>Arrived through:</span>
+                        <field name="incoming_channel" class="oe_inline fw-bold" readonly="1"/>
+                    </div>
+                    <field name="incoming_check_warnings" class="mb-0"
+                           invisible="not incoming_check_warnings"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='invoice_source_email']" position="after">
+                <field name="incoming_to_check" invisible="1"/>
+                <field name="incoming_channel" invisible="not incoming_channel"/>
+                <field name="incoming_document_total" invisible="not incoming_document_total"/>
+                <field name="incoming_document_due_date" invisible="not incoming_document_due_date"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_invoice_filter" model="ir.ui.view">
+        <field name="name">account.invoice.select.incoming.check</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='to_check']" position="before">
+                <filter name="incoming_to_check" string="To Check"
+                        domain="[('incoming_to_check', '=', True)]"
+                        invisible="context.get('default_move_type') in ('out_invoice', 'out_refund', 'out_receipt')"/>
+                <filter name="incoming_arrived" string="Arrived Automatically"
+                        domain="[('incoming_channel', '!=', False)]"
+                        invisible="context.get('default_move_type') in ('out_invoice', 'out_refund', 'out_receipt')"/>
+                <separator/>
+            </xpath>
+            <xpath expr="//search" position="inside">
+                <filter name="group_incoming_channel" string="Arrived Through"
+                        domain="[]" context="{'group_by': 'incoming_channel'}"
+                        invisible="context.get('default_move_type') in ('out_invoice', 'out_refund', 'out_receipt')"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_invoice_tree" model="ir.ui.view">
+        <field name="name">account.move.list.incoming.check</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='status_in_payment']" position="before">
+                <field name="incoming_to_check" optional="hide"
+                       column_invisible="context.get('default_move_type') in ('out_invoice', 'out_refund', 'out_receipt')"/>
+                <field name="incoming_channel" optional="hide"
+                       column_invisible="context.get('default_move_type') in ('out_invoice', 'out_refund', 'out_receipt')"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -18,6 +18,37 @@ Carry-over to 18.0: internal credit notes left out of the statement (19.0.2.10.0
 
 Carry-over to 18.0: the full IČ DPH column and the column totals of 19.0.2.11.0. DISCHARGED (18.0.2.9.0).
 
+[19.0.2.14.0] — 2026-12-03
+--------------------------
+
+Changed
+~~~~~~~
+
+- **A taxed sale booked straight into a cash journal goes to D.1, not
+  D.2.** A move of type *entry* in a journal of type *cash*, to a customer
+  who is not a taxable person, is a pokladničný doklad. A payer takes cash
+  for a sale only through eKasa, so it is eKasa turnover (§ 78a ods. 8
+  písm. a)), and a refund through the register nets against it. KROS
+  Omega defaults its cash book the same way. An invoice paid in cash stays
+  in D.2: eKasa records that payment as "úhrada faktúry", which is not
+  turnover. A sale journal used for eKasa still needs the journal override,
+  and Point of Sale still goes through ``l10n_sk_kv_dph_pos``. Like every
+  entry, the move must declare ``cssk_vat_direction = sale``.
+
+[19.0.2.13.1] — 2026-12-01
+--------------------------
+
+Fixed
+~~~~~
+
+- **A received credit note for a purchase outside the scope of VAT is not a
+  C.2 row.** Under an untagged 0 % purchase tax (a flight, a foreign toll;
+  ``l10n_sk_vat_return``'s *0 % MIMO*) it corrects no deduction and nothing
+  B.1 / B.2 / B.3 could have reported, yet a credit note from a domestic or
+  non-EU supplier reached C.2 with no tax, and posting asked for the
+  supplier's numbers. Narrower than a rate test on C.2, which stays
+  undecided: a 0 % tax carrying a tax grid still reports in C.2 as before.
+
 [19.0.2.13.0] — 2026-11-29
 --------------------------
 

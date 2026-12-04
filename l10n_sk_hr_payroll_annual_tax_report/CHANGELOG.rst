@@ -5,6 +5,19 @@ Changelog
 Unreleased
 ----------
 
+- **Fixed (19.0.2.2.1): what Finančná správa's HLASENIEv23 eForm refused**
+  (``INE/form.574.html``, checked 2026-11-28). r. 8 is filled, as
+  r. 4 + r. 5 + r. 6 + r. 7, with r. 5 and r. 6 negative as the tlačivo
+  prints them ("Priznaná a vyplatená suma (-)"); it was empty ("Riadok 8 =
+  6910.68. Súčet riadkov 4 až 7"). *datumVyhlasenia* carries the day the file
+  is prepared ("Dátum pre vyhlásenie … musí byť vyšší alebo rovný"). With no
+  žiadosť o vrátenie preplatku the payment method is no longer ticked *na
+  účet* ("Ak žiadate o vrátenie daňového preplatku, musí byť zaškrtnutý jeden
+  zo spôsobov"), and no IBAN is written. The phone is written without spaces
+  (limit 13). r. 9 to r. 11 (odvedené preddavky, preplatok, nedoplatok) stay
+  empty: the payslips do not know what was remitted. The form then asks for
+  "Riadok 11 = … ak je (r.8 – r.9) > 0"; with r. 9 entered its check passes.
+
 - *18.0 carry-over:* the Part IV / Part V routing, the row mapping and the
   2025 cutoff of rh2023 of 19.0.2.1.1 are not on 18.0 yet.
 

@@ -3,7 +3,9 @@
 
 import logging
 
-from odoo import _, api, fields, models
+from odoo import Command, _, api, fields, models
+
+from .account_chart_template import SK_CLOSING_JOURNAL_CODE, SK_CLOSING_JOURNAL_XMLID
 
 _logger = logging.getLogger(__name__)
 
@@ -158,6 +160,112 @@ class AccountFiscalyearClosingConfig(models.Model):
 class AccountFiscalyearClosing(models.Model):
     _inherit = "account.fiscalyear.closing"
 
+    @api.model
+    def _l10n_sk_closing_journal(self, company, create=False):
+        """The SK chart's journal for the closing and reopening entries.
+
+        Found by its chart xmlid, else by code (a company that loaded the
+        chart before this module did not get it from the template). With
+        ``create``, one is made and handed to the statements for exclusion.
+        """
+        journal = self.env.ref(
+            f"account.{company.id}_{SK_CLOSING_JOURNAL_XMLID}",
+            raise_if_not_found=False,
+        )
+        if not journal:
+            journal = self.env["account.journal"].search(
+                [("company_id", "=", company.id),
+                 ("code", "=", SK_CLOSING_JOURNAL_CODE)],
+                limit=1,
+            )
+            if journal and not self._l10n_sk_holds_closings_only(journal):
+                # The company's own UZAV, with ordinary entries in it: leaving
+                # it out of the statements would drop those entries too. The
+                # closing falls back to the engine default, and the pre-close
+                # check says why.
+                return self.env["account.journal"]
+        if not journal and create:
+            journal = self.env["account.journal"].create({
+                "name": _("Year-end closing"),
+                "code": SK_CLOSING_JOURNAL_CODE,
+                "type": "general",
+                "show_on_dashboard": False,
+                "company_id": company.id,
+            })
+            self.env["ir.model.data"]._update_xmlids([{
+                "xml_id": f"account.{company.id}_{SK_CLOSING_JOURNAL_XMLID}",
+                "record": journal,
+                "noupdate": True,
+            }])
+        if journal and create and self._l10n_sk_holds_closings_only(journal):
+            self._l10n_sk_exclude_from_statements(journal)
+        return journal
+
+    @api.model
+    def _l10n_sk_holds_closings_only(self, journal):
+        """Whether every entry in ``journal`` belongs to a closing — the only
+        kind of journal the statements can leave out whole."""
+        return not self.env["account.move"].sudo().search_count([
+            ("journal_id", "=", journal.id),
+            ("fyc_id", "=", False),
+        ], limit=1)
+
+    @api.model
+    def _l10n_sk_exclude_from_statements(self, journals):
+        """Add ``journals`` to the company's year-end closing journals, which
+        the statutory statements and the income-tax return leave out.
+
+        That field belongs to ``l10n_cssk_core``, which this module does not
+        depend on; without it there is nothing to register with.
+        """
+        for company in journals.company_id:
+            if "l10n_cssk_closing_journal_ids" not in company._fields:
+                continue
+            missing = journals.filtered(
+                lambda j, c=company: j.company_id == c
+            ) - company.l10n_cssk_closing_journal_ids
+            if missing:
+                company.sudo().l10n_cssk_closing_journal_ids = [
+                    Command.link(journal.id) for journal in missing
+                ]
+
+    def _get_default_journal(self, company):
+        """The SK closing journal rather than MISC.
+
+        Only looked up, never created: this runs from the template onchange.
+        """
+        if company.chart_template == "sk":
+            journal = self._l10n_sk_closing_journal(company)
+            if journal:
+                return journal
+        return super()._get_default_journal(company)
+
+    def _l10n_sk_shared_closing_journals(self):
+        """Journals of this closing that also hold ordinary entries.
+
+        The statements leave the closing out by journal, so a closing posted
+        into such a journal is counted in, and the year's Súvaha comes out
+        empty — or the ordinary entries are left out with it.
+        """
+        self.ensure_one()
+        journals = self.move_config_ids.filtered("enabled").journal_id
+        if not journals:
+            return journals
+        return journals.filtered(
+            lambda journal: not self._l10n_sk_holds_closings_only(journal))
+
+    def button_post(self):
+        """Hand the closing's journal to the statements for exclusion."""
+        res = super().button_post()
+        for closing in self.filtered(
+            lambda c: c.company_id.chart_template == "sk"
+        ):
+            journals = closing.move_config_ids.filtered("enabled").journal_id
+            self._l10n_sk_exclude_from_statements(
+                journals - closing._l10n_sk_shared_closing_journals()
+            )
+        return res
+
     l10n_sk_pre_close_warning = fields.Text(
         string="Before closing the year",
         compute="_compute_l10n_sk_pre_close_warning",
@@ -222,6 +330,15 @@ class AccountFiscalyearClosing(models.Model):
                     "Account %(prefix)s (%(label)s) has a balance of %(balance).2f.",
                     prefix=prefix, label=label, balance=balance,
                 ))
+        shared = self._l10n_sk_shared_closing_journals()
+        if shared and "l10n_cssk_closing_journal_ids" in company._fields:
+            issues.append(_(
+                "The closing is set to post into %(journals)s, which also holds "
+                "ordinary entries. The financial statements leave the closing out "
+                "by journal, so they cannot leave it out there: use the "
+                "\"Year-end closing\" journal.",
+                journals=", ".join(shared.mapped("display_name")),
+            ))
         if "hr.payslip" in env:
             payslips = env["hr.payslip"].sudo().search_count([
                 ("company_id", "=", company.id),

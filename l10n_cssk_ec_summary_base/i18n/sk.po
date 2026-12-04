@@ -887,3 +887,24 @@ msgstr "Druh plnenia"
 #: model:ir.model.fields,help:l10n_cssk_ec_summary_base.field_cssk_ec_summary_statement_line__transaction_code_label
 msgid "What the transaction code means on this country's form."
 msgstr "Čo kód plnenia znamená na tlačive danej krajiny."
+
+#. module: l10n_cssk_ec_summary_base
+#: model:ir.model.fields,field_description:l10n_cssk_ec_summary_base.field_cssk_ec_summary_statement__cssk_readiness_blocking
+msgid "Cssk Readiness Blocking"
+msgstr "Pripravenosť: blokuje"
+
+#. module: l10n_cssk_ec_summary_base
+#: model:ir.model.fields,field_description:l10n_cssk_ec_summary_base.field_cssk_ec_summary_statement__cssk_readiness_count
+msgid "Cssk Readiness Count"
+msgstr "Pripravenosť: počet položiek"
+
+#. module: l10n_cssk_ec_summary_base
+#: model:ir.model.fields,field_description:l10n_cssk_ec_summary_base.field_cssk_ec_summary_statement__cssk_readiness_html
+msgid "Filing readiness"
+msgstr "Pripravenosť na podanie"
+
+#. module: l10n_cssk_ec_summary_base
+#. odoo-python
+#: code:addons/l10n_cssk_ec_summary_base/models/cssk_ec_summary_readiness.py:0
+msgid "Tax '%(tax)s' is used without VAT on %(count)d invoice(s) of this period to VAT-registered customers in other EU states, but it has no EC sales list code, so those supplies are left out of this statement. Set 'EC sales list code' on the tax."
+msgstr "Daň „%(tax)s“ je v tomto období použitá bez DPH na %(count)d faktúrach odberateľom registrovaným pre DPH v iných štátoch EÚ, ale nemá kód súhrnného výkazu, takže tieto dodania vo výkaze chýbajú. Nastavte pri dani „Kód súhrnného výkazu“."

@@ -1,0 +1,1914 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 02:20+0000\n"
+"PO-Revision-Date: 2026-11-30 00:41+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: cs_CZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : (n>=2 && n<=4) ? 1 : 3);\n"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_config.py:0
+msgid ""
+"%(fpos)s applies automatically to EU partners and maps sales to %(taxes)s, "
+"but does not require a VAT number: a consumer gets the intra-EU exemption "
+"too."
+msgstr ""
+"%(fpos)s se automaticky použije pro partnery z EU a mapuje prodej na "
+"%(taxes)s, ale nevyžaduje DIČ: osvobození uvnitř EU tak dostane i "
+"spotřebitel."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_config.py:0
+msgid ""
+"%(later)s is never applied automatically: %(first)s comes before it and "
+"matches every partner it would."
+msgstr ""
+"%(later)s se nikdy nepoužije automaticky: %(first)s je před ní a odpovídá "
+"každému partnerovi, kterému by odpovídala ona."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_config.py:0
+msgid ""
+"%(later)s requires a VAT number, but %(first)s comes before it and matches "
+"the same partners with or without one, so a business never gets %(later)s. "
+"Give %(later)s the lower sequence."
+msgstr ""
+"%(later)s vyžaduje DIČ, ale %(first)s je před ní a odpovídá týmž partnerům s"
+" ním i bez něj, takže podnikatel %(later)s nikdy nedostane. Dejte %(later)s "
+"nižší pořadí."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_document.py:0
+msgid ""
+"%(partner)s (%(vat)s) is a supplier from %(state)s, and these lines carry no tax at all. If the supply is taxed abroad (passenger transport, a hotel, fuel, a motorway vignette or a conference abroad, with the supplier's own VAT), book the lines with a 0 %% purchase tax for supplies outside the scope of domestic VAT, or dismiss with that reason:\n"
+"%(lines)s"
+msgstr ""
+"%(partner)s (%(vat)s) je dodavatel z %(state)s a tyto řádky nenesou žádnou daň. Pokud se plnění daní v zahraničí (přeprava osob, hotel, palivo, dálniční známka nebo konference v zahraničí, s DPH dodavatele), zaúčtujte řádky s 0 %% daní na vstupu pro plnění nepodléhající tuzemské dani, nebo zamítněte s tímto důvodem:\n"
+"%(lines)s"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_document.py:0
+msgid ""
+"%(partner)s quotes the %(state)s VAT number %(vat)s, yet these lines carry %(home)s VAT. Goods dispatched to another member state are exempt, and a service to a business there is taxed where the customer is, unless a special place-of-supply rule keeps it here (immovable property, admission to events, short-term hire):\n"
+"%(lines)s"
+msgstr ""
+"%(partner)s uvádí DIČ %(vat)s z %(state)s, a přesto tyto řádky nesou DPH %(home)s. Zboží odeslané do jiného členského státu je osvobozeno a služba podnikateli v něm se daní tam, kde je zákazník, pokud ji zvláštní pravidlo o místě plnění neponechá zde (nemovitost, vstupné na akce, krátkodobý nájem):\n"
+"%(lines)s"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_partner.py:0
+msgid ""
+"%(vat)s was last confirmed in VIES on %(date)s, more than %(days)s days "
+"before %(at)s."
+msgstr ""
+"%(vat)s bylo naposledy potvrzeno ve VIES dne %(date)s, více než %(days)s dní"
+" před %(at)s."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_partner.py:0
+msgid "%s has an EU VAT number but no country."
+msgstr "%s má DIČ z EU, ale nemá zemi."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_partner.py:0
+msgid "%s has never been checked in VIES by this company."
+msgstr "%s tato společnost ve VIES nikdy neověřila."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_config.py:0
+msgid ""
+"%s is tagged on credit notes but not on invoices: an invoice with this tax "
+"reaches no report line."
+msgstr ""
+"%s má štítky na dobropisech, ale ne na fakturách: faktura s touto daní se "
+"nedostane do žádného řádku výkazu."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_config.py:0
+msgid ""
+"%s is tagged on invoices but not on credit notes: a credit note with this "
+"tax reaches no report line."
+msgstr ""
+"%s má štítky na fakturách, ale ne na dobropisech: dobropis s touto daní se "
+"nedostane do žádného řádku výkazu."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_res_company__cssk_guardrails_vies_max_age
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_res_config_settings__cssk_guardrails_vies_max_age
+msgid ""
+"A VIES confirmation older than this counts as not checked. 0: any "
+"confirmation counts, however old."
+msgstr ""
+"Potvrzení z VIES starší než toto se považuje za neověřené. 0: platí každé "
+"potvrzení, jakkoli staré."
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.res_config_settings_view_form_cssk_guardrails
+msgid ""
+"A VIES confirmation older than this many days counts as not checked (0: any "
+"age)."
+msgstr ""
+"Potvrzení z VIES starší než tento počet dní se považuje za neověřené (0: "
+"libovolné stáří)."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_purchase_eu_no_self_assessment
+msgid ""
+"A bill from a supplier with a VAT number of another member state, with lines"
+" that carry no tax at all. Lines booked with a 0 % purchase tax (outside the"
+" scope of domestic VAT, exempt, or the middle person's acquisition in "
+"triangular trade) are left alone: that is how to book passenger transport, "
+"or a service abroad with the supplier's own VAT (a hotel, fuel, a motorway "
+"vignette, a conference). Booked with no tax, those cannot be told from a "
+"forgotten self-assessment; dismiss them with that reason."
+msgstr ""
+"Faktura od dodavatele s DIČ jiného členského státu s řádky bez jakékoli "
+"daně. Řádky zaúčtované s 0 % daní na vstupu (plnění nepodléhající tuzemské "
+"dani, osvobozené, nebo pořízení prostřední osobou v třístranném obchodu) se "
+"neposuzují: tak se účtuje přeprava osob nebo služba v zahraničí s DPH "
+"dodavatele (hotel, palivo, dálniční známka, konference). Zaúčtované bez daně"
+" se od zapomenutého samovyměření rozlišit nedají; zamítněte je s tímto "
+"důvodem."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_partner_account_type
+msgid ""
+"A contact the company traded with in the period, or the company's default "
+"for contacts, has a receivable account that is not of the type Receivable, "
+"or a payable account that is not of the type Payable. The drop-down on the "
+"contact offers only the right type, but an import, or an account whose type "
+"was changed later in the chart, gets through. Odoo then refuses to save a "
+"new invoice to the contact with a message that does not say why (\"Any "
+"journal item on a receivable account must have a due date and vice versa\"),"
+" and the documents posted before the type changed show as paid, so they "
+"never reach the follow-up or the payment run. An empty field is left alone: "
+"the contact then takes the company default."
+msgstr ""
+"Kontakt, se kterým společnost v období obchodovala, nebo výchozí účet "
+"společnosti pro kontakty, má účet pohledávek, který není typu Pohledávky, "
+"nebo účet závazků, který není typu Závazky. Výběr na kontaktu nabízí jen "
+"správný typ, ale import nebo účet, kterému se typ později změnil v účtové "
+"osnově, projde. Odoo pak odmítne uložit novou fakturu pro kontakt se "
+"zprávou, která neřekne proč („Jakákoliv účetní položka s pohledávkovým účtem"
+" musí obsahovat datum splatnosti a vice versa.“), a doklady zaúčtované před "
+"změnou typu jsou uhrazené, takže se nikdy nedostanou do upomínek ani do "
+"platebního příkazu. Prázdné pole se nehlásí: kontakt pak přebírá výchozí "
+"účet společnosti."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_finding.py:0
+msgid "A finding is dismissed only with a reason."
+msgstr "Nález se zamítá pouze s důvodem."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_line_no_tax
+msgid ""
+"A line of an invoice or bill carries no tax at all, in a company that is a "
+"VAT payer. Such a line reaches no row of the VAT return or the control "
+"statement. The cause is nearly always the product (no sales or purchase tax)"
+" or the contact's fiscal position. A supply that is genuinely outside the "
+"scope of VAT, or exempt, still takes a tax: the 0 % tax for it. Left alone: "
+"lines of zero amount, a rounding difference booked as a line (no product, at"
+" most half a cent per line plus two cents), a down payment or an advance "
+"deducted (a negative line without a product), lines on a receivable or "
+"payable account (a set-off), and, with our VAT registration modules "
+"installed, a company that is not a full VAT payer or a document dated before"
+" its registration."
+msgstr ""
+"Řádek faktury nebo přijaté faktury nenese žádnou daň, ve společnosti, která "
+"je plátcem DPH. Takový řádek se nedostane do žádného řádku přiznání k DPH "
+"ani kontrolního hlášení. Příčinou je téměř vždy produkt (bez prodejní nebo "
+"nákupní daně) nebo fiskální pozice kontaktu. I plnění, které opravdu "
+"nepodléhá DPH nebo je osvobozené, má mít daň: 0% daň pro takové plnění. "
+"Nehlásí se: řádky s nulovou částkou, rozdíl ze zaokrouhlení zaúčtovaný jako "
+"řádek (bez produktu, nejvýš půl centu na řádek a dva centy), záloha nebo "
+"její odpočet (záporný řádek bez produktu), řádky na účtu pohledávek nebo "
+"závazků (zápočet) a, jsou-li nainstalované naše moduly registrace k DPH, "
+"společnost, která není plátcem daně, nebo doklad s datem před její "
+"registrací."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_payment_unmatched
+msgid ""
+"A payment or bank statement line that stays, wholly or in part, on the "
+"receivable or payable account (311 / 321) while the same partner has an open"
+" invoice or bill it could be matched with; the partner ledger then does not "
+"agree. Odoo 19's automatic matching leaves a payment that way when it is not"
+" the full amount. Matching part of an invoice is right, and the rest stays "
+"open on the invoice; leaving the payment beside it is the error. Such a line"
+" without a partner is always reported. A payment with nothing open to match "
+"(an advance before the invoice) is left alone."
+msgstr ""
+"Platba nebo řádek bankovního výpisu, který zůstává celý nebo zčásti na účtu "
+"pohledávek nebo závazků (311 / 321), přestože tentýž partner má otevřenou "
+"fakturu, se kterou by se dal spárovat; saldokonto pak nesedí. Automatické "
+"párování v Odoo 19 takto nechá platbu, která nepřijde ve 100% výši. Spárovat"
+" fakturu částečně je správně a zbytek zůstane otevřený na faktuře; nechat "
+"platbu vedle ní je chyba. Takový řádek bez partnera se hlásí vždy. Platba, "
+"ke které není co spárovat (záloha před fakturou), se nehlásí."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_line_tax_overridden
+msgid ""
+"A product line whose taxes are not the ones Odoo itself computes from the "
+"product and the document's fiscal position (the computation behind \"Update "
+"Taxes and Accounts\"). Either a setting is wrong, the product's tax or the "
+"contact's fiscal position, and Odoo will keep proposing the wrong tax; or "
+"the tax was overwritten by hand and Odoo's proposal was right. Judged only "
+"where the product has a tax of its own for the document's side: products "
+"without a purchase tax of their own would be noise. Lines without a product,"
+" lines with no tax at all (rule \"Invoice line without a tax\") and down-"
+"payment lines are left alone. A posted document is compared with what Odoo "
+"proposes today, so a setting changed after posting makes older documents "
+"differ as well."
+msgstr ""
+"Řádek s produktem, jehož daně nejsou ty, které Odoo samo vypočítá z produktu"
+" a fiskální pozice dokladu (výpočet za tlačítkem „Aktualizovat daně a "
+"účty“). Buď je chybné nastavení, daň produktu nebo fiskální pozice kontaktu,"
+" a Odoo bude chybnou daň navrhovat dál; nebo byla daň přepsána ručně a návrh"
+" Odoo byl správný. Posuzuje se jen tam, kde má produkt vlastní daň pro danou"
+" stranu dokladu: produkty bez vlastní nákupní daně by byly jen šum. Řádky "
+"bez produktu, řádky bez jakékoli daně (pravidlo „Řádek faktury bez daně“) a "
+"řádky záloh se nehlásí. Zaúčtovaný doklad se porovnává s tím, co Odoo "
+"navrhuje dnes, takže nastavení změněné po zaúčtování se projeví i na "
+"starších dokladech."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.constraint,message:l10n_cssk_guardrails.constraint_cssk_guardrail_rule_code_uniq
+msgid "A rule code must be unique."
+msgstr "Kód pravidla musí být jedinečný."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.constraint,message:l10n_cssk_guardrails.constraint_cssk_guardrail_finding_identity_uniq
+msgid "A rule reports a record once per key."
+msgstr "Pravidlo hlásí záznam jednou na klíč."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_sale_domestic_vat_eu
+msgid ""
+"A sale to a customer quoting a VAT number of another member state carries "
+"domestic VAT. Goods dispatched there are exempt, and a B2B service is taxed "
+"where the customer is. Not reported: goods delivered to a domestic address, "
+"customers quoting a domestic VAT number, documents under a fiscal position "
+"with a foreign VAT number, customers without a VAT number, and customers "
+"whose VAT number VIES answered invalid on or before the document date: the "
+"exemption cannot then be applied and domestic VAT is right, and the VIES "
+"rule reports the number. A number never checked in VIES is still reported."
+msgstr ""
+"Prodej zákazníkovi, který uvádí DIČ jiného členského státu, nese tuzemskou "
+"DPH. Zboží odeslané do tohoto státu je osvobozeno a služba podnikateli se "
+"daní tam, kde je zákazník. Nehlásí se: zboží dodané na tuzemskou adresu, "
+"zákazníci s tuzemským DIČ, doklady s fiskální pozicí se zahraničním DIČ, "
+"zákazníci bez DIČ a zákazníci, jejichž DIČ VIES k datu dokladu nebo dříve "
+"označil za neplatné: osvobození pak nelze uplatnit, tuzemská DPH je správně "
+"a číslo hlásí pravidlo VIES. Číslo, které ve VIES nikdy ověřeno nebylo, se "
+"hlásí nadále."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_tax_no_tags
+msgid ""
+"A tax used in the period whose repartition lines carry no tax tag, on "
+"invoices, on credit notes or on both. Odoo's tax reports select journal "
+"items by tag, so they leave such a tax out. A 0 % purchase tax without tags "
+"is left alone: purchases outside the scope of VAT are legitimately "
+"unreported."
+msgstr ""
+"Daň použitá v období, jejíž řádky rozdělení nenesou žádný daňový štítek, na "
+"fakturách, na dobropisech nebo na obojích. Daňové výkazy Odoo vybírají "
+"položky deníku podle štítku, takže takovou daň vynechají. Daň 0 % na nákupu "
+"bez štítků se nehlásí: nákupy mimo předmět daně se oprávněně nevykazují."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_partner_eu_no_country
+msgid ""
+"A trading partner with an EU VAT number and no country. Filings list "
+"partners by member state, and no fiscal position matches a partner without a"
+" country."
+msgstr ""
+"Obchodní partner s DIČ z EU a bez země. Podání uvádějí partnery podle "
+"členského státu a partnerovi bez země neodpovídá žádná fiskální pozice."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_partner_vat_prefix
+msgid ""
+"A trading partner's VAT prefix names another state than its country (Greece "
+"is EL, never GR; XI only for Northern Ireland, country United Kingdom), or a"
+" partner in another member state has a VAT number without a prefix. "
+"Unprefixed numbers of domestic partners, and a partner outside the EU "
+"quoting an EU number (registered for VAT there), are left alone."
+msgstr ""
+"Prefix DIČ obchodního partnera označuje jiný stát než jeho zemi (Řecko je "
+"EL, nikdy GR; XI pouze pro Severní Irsko, země Spojené království), nebo "
+"partner v jiném členském státě má DIČ bez prefixu. Čísla tuzemských partnerů"
+" bez prefixu a partner mimo EU s DIČ z EU (registrovaný k DPH v tom státě) "
+"se nehlásí."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_rule__scope__account
+msgid "Account"
+msgstr "Účet"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_rule__category__accounting
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_sweep__category__accounting
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_finding_view_search
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_rule_view_search
+msgid "Accounting"
+msgstr "Účetnictví"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__message_needaction
+msgid "Action Needed"
+msgstr "Vyžaduje akci"
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_sweep_view_form
+msgid "All rules switched on"
+msgstr "Všechna zapnutá pravidla"
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_partner_vies
+msgid ""
+"An EU customer or supplier the company traded with in the period, whose VAT "
+"number VIES answered invalid, never checked, or last confirmed longer ago "
+"than the company allows. The VIES result is the evidence that the customer "
+"is identified for VAT."
+msgstr ""
+"Zákazník nebo dodavatel z EU, se kterým společnost v období obchodovala a "
+"jehož DIČ VIES vyhodnotil jako neplatné, nikdy ho neověřil, nebo ho "
+"naposledy potvrdil dříve, než společnost připouští. Výsledek z VIES je "
+"důkazem, že zákazník je registrován k DPH."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_invoice_no_receivable
+msgid ""
+"An invoice or bill with a non-zero total whose amount due is not on a "
+"receivable (customer) or payable (supplier) account, or which has no line "
+"with the amount due at all. Odoo counts what is left to pay on those "
+"accounts only, so the document is Paid as soon as it is posted, and if "
+"nobody notices, it never goes to the payment run or the follow-up. The usual"
+" causes: the type of the account was changed in the chart after the document"
+" was posted, or the document was imported. Odoo 19 refuses to save a new "
+"invoice with such an account at all (rule \"Receivable or payable account of"
+" the wrong type\"). On the banner a draft is checked too."
+msgstr ""
+"Faktura nebo přijatá faktura s nenulovou částkou, jejíž částka k úhradě není"
+" na účtu pohledávek (odběratel) ani závazků (dodavatel), nebo která řádek s "
+"částkou k úhradě nemá vůbec. Odoo počítá, co zbývá uhradit, jen na těchto "
+"účtech, takže doklad je po zaúčtování hned Uhrazený, a pokud si toho účetní "
+"nevšimne, nepůjde k úhradě ani do upomínek. Obvyklé příčiny: typ účtu se v "
+"účtové osnově změnil po zaúčtování dokladu, nebo byl doklad importován. "
+"Novou fakturu s takovým účtem Odoo 19 vůbec neuloží (pravidlo „Účet "
+"pohledávek nebo závazků nesprávného typu“). Na upozornění se kontroluje i "
+"návrh."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_rule__guide_anchor
+msgid "Anchor of the rule's section on this module's guide page."
+msgstr "Kotva sekce pravidla na stránce návodu tohoto modulu."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__applicable
+msgid "Applies to this company"
+msgstr "Platí pro tuto společnost"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__message_attachment_count
+msgid "Attachment Count"
+msgstr "Počet příloh"
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_dismiss_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_sweep_view_form
+msgid "Cancel"
+msgstr "Zrušit"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__category
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__category
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_finding_view_search
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_rule_view_search
+msgid "Category"
+msgstr "Kategorie"
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails.rule_invoice_no_receivable
+msgid ""
+"Chart of accounts: is the account of the amount due (311… for customers, 321… for suppliers) of the type Receivable or Payable? If its type was changed, set it back: the documents already posted on it are to be paid again.\n"
+"Contact, Invoicing tab: is the Account Receivable of the type Receivable and the Account Payable of the type Payable? If not, choose the right account.\n"
+"Then on the document, if it still shows as paid: Reset to Draft, clear the contact and select it again (Odoo then takes the account anew), save and confirm. Do not change the account on the line by hand."
+msgstr ""
+"Účtová osnova: je účet částky k úhradě (311… u odběratelů, 321… u dodavatelů) typu Pohledávky nebo Závazky? Pokud se jeho typ změnil, vraťte ho zpět: doklady na něm zaúčtované budou znovu k úhradě.\n"
+"Kontakt, záložka Fakturace: je Účet pohledávek typu Pohledávky a Účet závazků typu Závazky? Pokud ne, vyberte správný účet.\n"
+"Potom na dokladu, je-li stále uhrazený: Resetovat na návrh, kontakt smažte a vyberte znovu (Odoo tak vezme účet nově), uložte a zaúčtujte. Účet na řádku ručně neměňte."
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_sweep_view_form
+msgid ""
+"Checks the period's posted documents and payments, the partners traded with "
+"in it and the taxes and fiscal positions they used. Findings already "
+"dismissed stay dismissed unless what they judged has changed."
+msgstr ""
+"Zkontroluje zaúčtované doklady a platby období, partnery, se kterými se v "
+"něm obchodovalo, a daně a fiskální pozice, které použili. Již zamítnutá "
+"zjištění zůstanou zamítnutá, pokud se nezměnilo to, co posuzovala."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__rule_code
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__code
+msgid "Code"
+msgstr "Kód"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_rule__country_codes
+msgid ""
+"Comma-separated ISO codes of the fiscal countries the rule applies to (e.g. "
+"SK,CZ). Empty: every country."
+msgstr ""
+"ISO kódy daňových zemí oddělené čárkou, pro které pravidlo platí (např. "
+"SK,CZ). Prázdné: každá země."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_rule__filing_keys
+msgid ""
+"Comma-separated keys of the filings whose readiness panel lists this rule's "
+"results for the filing's period: vat_return (VAT return), control_statement "
+"(KV DPH / KH), ec_summary (EC sales list). Set by the module that ships the "
+"rule; the bridge module of each filing reads it."
+msgstr ""
+"Klíče podání oddělené čárkou, jejichž panel připravenosti uvádí výsledky "
+"tohoto pravidla za období podání: vat_return (přiznání k DPH), "
+"control_statement (KV DPH / KH), ec_summary (souhrnné hlášení). Nastavuje ho"
+" modul, který pravidlo dodává; čte ho propojovací modul každého podání."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model,name:l10n_cssk_guardrails.model_res_company
+msgid "Companies"
+msgstr "Společnosti"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__company_id
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_sweep__company_id
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_rule__scope__company
+msgid "Company"
+msgstr "Společnost"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model,name:l10n_cssk_guardrails.model_res_config_settings
+msgid "Config Settings"
+msgstr "Konfigurační nastavení"
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails.rule_partner_account_type
+msgid ""
+"Contact, Invoicing tab: choose an Account Receivable of the type Receivable (311…) and an Account Payable of the type Payable (321…). Until then Odoo refuses to save an invoice to the contact (\"Any journal item on a receivable account must have a due date and vice versa\").\n"
+"If the account is the right one but its type is wrong (after an import, or changed in the chart), correct the type in Accounting › Configuration › Chart of Accounts. That also corrects the company default, and the documents already posted on the account are to be paid again.\n"
+"Then check the contact's documents that show as paid: rule \"Invoice paid as soon as it is posted\"."
+msgstr ""
+"Kontakt, záložka Fakturace: vyberte Účet pohledávek typu Pohledávky (311…) a Účet závazků typu Závazky (321…). Do té doby Odoo odmítne uložit fakturu pro kontakt („Jakákoliv účetní položka s pohledávkovým účtem musí obsahovat datum splatnosti a vice versa.“).\n"
+"Je-li účet správný, ale má nesprávný typ (po importu nebo po změně v osnově), opravte typ v Účetnictví › Konfigurace › Účtová osnova. Tím se opraví i výchozí účet společnosti a doklady již zaúčtované na účtu budou znovu k úhradě.\n"
+"Potom zkontrolujte doklady kontaktu, které jsou uhrazené: pravidlo „Faktura uhrazená hned po zaúčtování“."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails.rule_sale_domestic_vat_eu
+msgid ""
+"Contact: are the country and the VAT number with the state prefix (DE…, AT…) filled in?\n"
+"Contact: is the VAT number confirmed as valid in VIES? If VIES did not confirm the number, domestic VAT is correct – Odoo is protecting you. Check the number with the customer.\n"
+"Fiscal positions: is the position for EU businesses set to apply automatically with \"VAT required\" ticked, and is there no position ahead of it that pre-empts it?\n"
+"Product: does it have a sales tax that the EU fiscal position can map (goods vs. service)?\n"
+"Then on the document: Reset to Draft, clear the customer and select it again (Odoo then chooses the fiscal position anew), click \"Update Taxes and Accounts\", save and confirm."
+msgstr ""
+"Kontakt: je vyplněná země a DIČ s prefixem státu (DE…, AT…)?\n"
+"Kontakt: je DIČ ověřené ve VIES jako platné? Pokud VIES číslo nepotvrdil, tuzemská DPH je správně – Odoo Vás chrání. Ověřte číslo u zákazníka.\n"
+"Fiskální pozice: má pozice pro podnikatele z EU zaškrtnuté automatické použití a „Vyžadováno DIČ“, a není před ní pozice, která ji předběhne?\n"
+"Produkt: má prodejní daň, kterou fiskální pozice pro EU umí nahradit (zboží vs. služba)?\n"
+"Potom na dokladu: Resetovat na návrh, zákazníka smažte a vyberte znovu (Odoo tak vybere fiskální pozici nově), klikněte na „Aktualizovat daně a účty“, uložte a zaúčtujte."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__country_codes
+msgid "Countries"
+msgstr "Státy"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_dismiss__create_uid
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__create_uid
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__create_uid
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_sweep__create_uid
+msgid "Created by"
+msgstr "Vytvořeno uživatelem"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_dismiss__create_date
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__create_date
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__create_date
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_sweep__create_date
+msgid "Created on"
+msgstr "Vytvořeno dne"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__date
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_finding_view_search
+msgid "Date"
+msgstr "Datum"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_sweep__date_from
+msgid "Date From"
+msgstr "Datum od"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_sweep__date_to
+msgid "Date To"
+msgstr "Datum do"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__description
+msgid "Description"
+msgstr "Popis"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__detail
+msgid "Detail"
+msgstr "Podrobnost"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_rule__level__detect
+msgid "Detect"
+msgstr "Odhalit"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_finding__fingerprint
+msgid "Digest of the facts the rule judged."
+msgstr "Otisk faktů, které pravidlo posuzovalo."
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_dismiss_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_finding_view_form
+msgid "Dismiss"
+msgstr "Zamítnout"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__dismiss_reason
+msgid "Dismiss Reason"
+msgstr "Důvod zamítnutí"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_finding.py:0
+msgid "Dismiss finding"
+msgstr "Zamítnout nález"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model,name:l10n_cssk_guardrails.model_cssk_guardrail_dismiss
+msgid "Dismiss statutory check findings"
+msgstr "Zamítnout nálezy zákonných kontrol"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/account_move.py:0
+#: model:ir.actions.act_window,name:l10n_cssk_guardrails.action_cssk_guardrail_dismiss_multi
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_finding_view_list
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.view_move_form_cssk_guardrails
+msgid "Dismiss with a reason"
+msgstr "Zamítnout s důvodem"
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_finding_view_form
+msgid "Dismissal"
+msgstr "Zamítnutí"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_finding__state__dismissed
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_finding_view_search
+msgid "Dismissed"
+msgstr "Zamítnuto"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__dismissed_by
+msgid "Dismissed By"
+msgstr "Zamítl"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__dismissed_fingerprint
+msgid "Dismissed Fingerprint"
+msgstr "Otisk při zamítnutí"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__dismissed_on
+msgid "Dismissed On"
+msgstr "Zamítnuto dne"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_dismiss__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_engine__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_filing_mixin__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_sweep__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Zobrazovaný název"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_rule__scope__document
+msgid "Document"
+msgstr "Doklad"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_document.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails.rule_sale_domestic_vat_eu
+msgid "Domestic VAT charged to an EU business"
+msgstr "Tuzemská DPH účtovaná podnikateli z EU"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_config.py:0
+msgid "EU fiscal position without “VAT required”"
+msgstr "Fiskální pozice pro EU bez „Vyžaduje DIČ“"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_partner.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails.rule_partner_eu_no_country
+msgid "EU partner without a country"
+msgstr "Partner z EU bez země"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_document.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails.rule_purchase_eu_no_self_assessment
+msgid "EU supplier's bill without self-assessed VAT"
+msgstr "Faktura dodavatele z EU bez daně v režimu přenesení"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_sweep__rule_ids
+msgid "Empty: every rule switched on for the company."
+msgstr "Prázdné: každé pravidlo zapnuté pro společnost."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_finding__severity__error
+msgid "Error"
+msgstr "Chyba"
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_finding_view_search
+msgid "Errors"
+msgstr "Chyby"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_rule__scope__filing
+msgid "Filing"
+msgstr "Podání"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__filing_keys
+msgid "Filings"
+msgstr "Podání"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_dismiss__finding_ids
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__desc
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__finding_ids
+msgid "Finding"
+msgstr "Nález"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.ui.menu,name:l10n_cssk_guardrails.menu_cssk_guardrail_finding
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_rule_view_list
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.view_move_form_cssk_guardrails
+msgid "Findings"
+msgstr "Zjištění"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__fingerprint
+msgid "Fingerprint"
+msgstr "Otisk"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__first_seen
+msgid "First Seen"
+msgstr "Poprvé zjištěno"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_rule__scope__fiscal_position
+msgid "Fiscal position"
+msgstr "Fiskální pozice"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_config.py:0
+msgid "Fiscal position never reached"
+msgstr "Fiskální pozice, na kterou nikdy nedojde"
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails.rule_fpos_order
+msgid "Fiscal positions in the wrong order"
+msgstr "Fiskální pozice ve špatném pořadí"
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails.rule_fpos_order
+msgid ""
+"Fiscal positions: drag the position that requires a VAT number above the one that does not, so that it is tried first.\n"
+"An automatic EU position that maps sales to 0 %: tick \"VAT required\" on it.\n"
+"Then recompute the affected draft documents: select the customer again, \"Update Taxes and Accounts\"."
+msgstr ""
+"Fiskální pozice: přesuňte pozici, která vyžaduje DIČ, nad tu, která ho nevyžaduje, aby se zkoušela jako první.\n"
+"Automatická pozice pro EU, která mění prodej na 0 %: zaškrtněte na ní „Vyžadováno DIČ“.\n"
+"Potom přepočítejte dotčené doklady v návrhu: znovu vyberte zákazníka, „Aktualizovat daně a účty“."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__message_follower_ids
+msgid "Followers"
+msgstr "Sledující"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Sledující (partneři)"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+msgid ""
+"From the product and the fiscal position Odoo proposes another tax than the line carries:\n"
+"%s"
+msgstr ""
+"Z produktu a fiskální pozice Odoo navrhuje jinou daň, než má řádek:\n"
+"%s"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_document.py:0
+msgid ""
+"Goods to %(state)s at 0 %%, but %(problem)s. The exemption needs the customer's VAT identification in another member state:\n"
+"%(lines)s"
+msgstr ""
+"Zboží do %(state)s za 0 %%, ale %(problem)s. Osvobození vyžaduje registraci zákazníka k DPH v jiném členském státě:\n"
+"%(lines)s"
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_sale_eu_goods_no_vat_id
+msgid ""
+"Goods to another member state at 0 %, while the customer has no VAT number, "
+"a non-EU or domestic one, one that fails the check-digit test, or one VIES "
+"answered invalid. Goods only: a B2B service to another member state is not "
+"an exempt supply. A VAT number never checked in VIES is reported by the VIES"
+" rule instead."
+msgstr ""
+"Zboží do jiného členského státu za 0 %, přičemž zákazník nemá DIČ, má DIČ "
+"mimo EU nebo tuzemské, takové, které neprojde kontrolou kontrolní číslice, "
+"nebo takové, které VIES vyhodnotil jako neplatné. Pouze zboží: služba "
+"podnikateli v jiném členském státě není osvobozené plnění. DIČ, které nikdy "
+"nebylo ověřeno ve VIES, hlásí místo toho pravidlo VIES."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_partner.py:0
+msgid "Greek VAT numbers carry the prefix EL, not GR."
+msgstr "Řecké DIČ má prefix EL, ne GR."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_rule__level__guide
+msgid "Guide"
+msgstr "Navést"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__guide_anchor
+msgid "Guide Anchor"
+msgstr "Kotva návodu"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__guide_url
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__guide_url
+msgid "Guide Url"
+msgstr "URL návodu"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__has_message
+msgid "Has Message"
+msgstr "Má zprávu"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_dismiss__id
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_engine__id
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_filing_mixin__id
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__id
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__id
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_sweep__id
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_finding__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Pokud je zaškrtnuto, nové zprávy vyžadují vaši pozornost."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_finding__message_has_error
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_finding__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Pokud je zaškrtnuto, některé zprávy mají chybu při doručení."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_finding__severity__info
+msgid "Info"
+msgstr "Info"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_document.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails.rule_sale_eu_goods_no_vat_id
+msgid "Intra-EU 0 % goods without a valid VAT number"
+msgstr "Zboží uvnitř EU za 0 % bez platného DIČ"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails.rule_line_no_tax
+msgid "Invoice line without a tax"
+msgstr "Řádek faktury bez daně"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails.rule_invoice_no_receivable
+msgid "Invoice paid as soon as it is posted"
+msgstr "Faktura uhrazená hned po zaúčtování"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__message_is_follower
+msgid "Is Follower"
+msgstr "Je sledující"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model,name:l10n_cssk_guardrails.model_account_move
+msgid "Journal Entry"
+msgstr "Účetní záznam"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__key
+msgid "Key"
+msgstr "Klíč"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__last_seen
+msgid "Last Seen"
+msgstr "Naposledy zjištěno"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_dismiss__write_uid
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__write_uid
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__write_uid
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_sweep__write_uid
+msgid "Last Updated by"
+msgstr "Naposledy upraveno uživatelem"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_dismiss__write_date
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__write_date
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__write_date
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_sweep__write_date
+msgid "Last Updated on"
+msgstr "Naposledy upraveno dne"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__level
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__level
+msgid "Level"
+msgstr "Úroveň"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__message_has_error
+msgid "Message Delivery error"
+msgstr "Chyba při doručování zprávy"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__message_ids
+msgid "Messages"
+msgstr "Zprávy"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__res_model
+msgid "Model"
+msgstr "Model"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__module
+msgid "Module"
+msgstr "Modul"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__name
+msgid "Name"
+msgstr "Název"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_partner.py:0
+msgid ""
+"No VIES check runs in this database, so nothing records that %s is valid."
+msgstr ""
+"V této databázi neběží žádná kontrola VIES, takže nic nezaznamenává, že %s "
+"je platné."
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.actions.act_window,help:l10n_cssk_guardrails.action_cssk_guardrail_finding
+msgid "No findings"
+msgstr "Žádné nálezy"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_config.py:0
+msgid ""
+"No repartition line of %(tax)s carries a tax tag, so Odoo's tax reports "
+"leave out all %(count)s journal items that use it."
+msgstr ""
+"Žádný řádek rozdělení daně %(tax)s nenese daňový štítek, takže daňové výkazy"
+" Odoo vynechají všech %(count)s položek deníku, které ji používají."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_config.py:0
+msgid ""
+"No repartition line of %s carries a tax tag, so Odoo's tax reports leave it "
+"out."
+msgstr ""
+"Žádný řádek rozdělení daně %s nenese daňový štítek, takže ji daňové výkazy "
+"Odoo vynechají."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Počet akcí"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__message_has_error_counter
+msgid "Number of errors"
+msgstr "Počet chyb"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_finding__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Počet zpráv vyžadujících akci"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_finding__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Počet zpráv s chybou při doručení"
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_fpos_order
+msgid ""
+"Odoo 19 applies the first automatic fiscal position that matches, by "
+"sequence. Reported: a position an earlier one always pre-empts (worst when "
+"the later one requires a VAT number and the earlier one does not), and an "
+"automatic EU position mapping sales to 0 % without requiring a VAT number."
+msgstr ""
+"Odoo 19 použije první automatickou fiskální pozici, která odpovídá, podle "
+"pořadí. Hlásí se: pozice, kterou předchozí vždy předběhne (nejhůř, když "
+"pozdější vyžaduje DIČ a dřívější ne), a automatická pozice pro EU, která "
+"mapuje prodej na 0 % bez požadavku na DIČ."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_partner.py:0
+msgid "Odoo's VIES check does not confirm %s as valid."
+msgstr "Kontrola VIES v Odoo nepotvrzuje %s jako platné."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__banner_disabled_company_ids
+msgid "Off the banner for"
+msgstr "Bez upozornění pro"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__enabled
+msgid "On for this company"
+msgstr "Zapnuto pro tuto společnost"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__banner_enabled
+msgid "On the banner"
+msgstr "Na upozornění"
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails.rule_partner_vies
+msgid ""
+"On the contact, check the VAT number in VIES.\n"
+"If VIES does not confirm it: a typo, another branch or a cancelled registration – check with the customer.\n"
+"Until it is valid, the 0 % exemption cannot be applied and domestic VAT is correct."
+msgstr ""
+"Na kontaktu ověřte DIČ ve VIES.\n"
+"Pokud ho VIES nepotvrdí: překlep, jiná pobočka nebo zrušená registrace – ověřte u zákazníka.\n"
+"Dokud není platné, osvobození 0 % nelze uplatnit a tuzemská DPH je správně."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails.rule_partner_eu_no_country
+msgid ""
+"On the contact, fill in the country that matches the VAT number's prefix. Without a country Odoo finds no EU fiscal position and charges domestic VAT.\n"
+"Then recompute this partner's draft documents."
+msgstr ""
+"Na kontaktu vyplňte zemi podle prefixu DIČ. Bez země Odoo nenajde fiskální pozici pro EU a použije tuzemskou DPH.\n"
+"Potom doklady tohoto partnera v návrhu přepočítejte."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails.rule_partner_vat_prefix
+msgid ""
+"On the contact, the country must match the VAT number's prefix (Greece EL, Northern Ireland XI).\n"
+"A branch in another state: the VAT number and the country of that same state, as on the customer's documents."
+msgstr ""
+"Na kontaktu musí země odpovídat prefixu DIČ (Řecko EL, Severní Irsko XI).\n"
+"Pobočka v jiném státě: DIČ i země téhož státu, podle dokladu od zákazníka."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_sweep__category
+msgid "Only"
+msgstr "Pouze"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_finding__state__open
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_finding_view_search
+msgid "Open"
+msgstr "Otevřené"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__open_finding_count
+msgid "Open Finding Count"
+msgstr "Počet otevřených nálezů"
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_rule_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_rule_view_list
+msgid "Open findings"
+msgstr "Otevřené nálezy"
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails.rule_payment_unmatched
+msgid ""
+"Open the bank line in reconciliation and match it with the invoice or bill it pays. A payment of part of the amount is matched partially; the rest stays open on the invoice.\n"
+"Never book a payment only to 311 / 321 without the document: the partner ledger then does not agree.\n"
+"If the automatic matching booked it this way, check the reconciliation model: it must not book a payment that is not the full amount to the receivable or payable account.\n"
+"A bank line without a partner: fill in the partner, then match it."
+msgstr ""
+"Otevřete bankovní řádek v párování a spárujte ho s fakturou, kterou hradí. Platba části částky se spáruje částečně; zbytek zůstane otevřený na faktuře.\n"
+"Platbu nikdy nezaúčtujte jen na 311 / 321 bez dokladu: saldokonto pak nesedí.\n"
+"Pokud ji takto zaúčtovalo automatické párování, zkontrolujte párovací model: platbu, která nepřijde v plné výši, nesmí zaúčtovat na účet pohledávek ani závazků.\n"
+"Bankovní řádek bez partnera: doplňte partnera, potom ho spárujte."
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_finding_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_finding_view_list
+msgid "Open the record"
+msgstr "Otevřít záznam"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__partner_id
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_rule__scope__partner
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_finding_view_search
+msgid "Partner"
+msgstr "Partner"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_rule__scope__payment
+msgid "Payment"
+msgstr "Platba"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails.rule_payment_unmatched
+msgid "Payment not matched with the invoice"
+msgstr "Platba nespárovaná s fakturou"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_rule__scope__period
+msgid "Period"
+msgstr "Období"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_rule__level__prevent
+msgid "Prevent"
+msgstr "Zabránit"
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails.rule_line_no_tax
+msgid ""
+"Product: does it have a Sales Tax (for invoices) and a Purchase Tax (for bills)? No tax on the product, or a wrong one, means an invoice that does not reach the VAT return, or reaches the wrong row.\n"
+"Contact: is its fiscal position the right one? A fiscal position maps the product's tax to another one.\n"
+"A purchase genuinely outside the scope of VAT (a flight ticket, a hotel or fuel abroad, a foreign supplier's own VAT) or an exempt supply takes the 0 % tax for it, not an empty tax field.\n"
+"Then on the document: Reset to Draft, click \"Update Taxes and Accounts\", save and confirm."
+msgstr ""
+"Produkt: má Prodejní daň (pro faktury) a Nákupní daň (pro přijaté faktury)? Žádná daň na produktu nebo chybná daň na produktu = faktura, která nejde do přiznání, nebo jde do špatného řádku.\n"
+"Kontakt: je jeho fiskální pozice správná? Fiskální pozice mapuje daň produktu na jinou.\n"
+"Nákup, který opravdu nepodléhá DPH (letenka, hotel nebo palivo v zahraničí, zahraniční DPH dodavatele), nebo osvobozené plnění má 0% daň pro takové plnění, ne prázdné pole daně.\n"
+"Potom na dokladu: Resetovat na návrh, klikněte na „Aktualizovat daně a účty“, uložte a zaúčtujte."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__banner
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_rule_view_search
+msgid "Qualified for the banner"
+msgstr "Způsobilé pro upozornění"
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_finding_view_form
+msgid "Re-open"
+msgstr "Znovu otevřít"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_finding.py:0
+msgid "Re-opened by hand."
+msgstr "Znovu otevřeno ručně."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_finding.py:0
+msgid ""
+"Re-opened: the data the rule judged has changed since it was dismissed. "
+"Previous reason: %s"
+msgstr ""
+"Znovu otevřeno: údaje, které pravidlo posuzovalo, se od zamítnutí změnily. "
+"Předchozí důvod: %s"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_dismiss__reason
+msgid "Reason"
+msgstr "Důvod"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails.rule_partner_account_type
+msgid "Receivable or payable account of the wrong type"
+msgstr "Účet pohledávek nebo závazků nesprávného typu"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_rule__level__reconcile
+msgid "Reconcile"
+msgstr "Odsouhlasit"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__record_name
+msgid "Record"
+msgstr "Záznam"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__res_id
+msgid "Record ID"
+msgstr "ID záznamu"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_rule__level__remind
+msgid "Remind"
+msgstr "Připomenout"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_finding__state__resolved
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_finding_view_search
+msgid "Resolved"
+msgstr "Vyřešeno"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/account_move.py:0
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_engine.py:0
+msgid "Resolved: the record no longer exists."
+msgstr "Vyřešeno: záznam již neexistuje."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_engine.py:0
+msgid "Resolved: the rule no longer fires on this record."
+msgstr "Vyřešeno: pravidlo na tento záznam již nehlásí."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__rule_id
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_finding_view_search
+msgid "Rule"
+msgstr "Pravidlo"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rule.py:0
+msgid "Rule %(code)s has no implementation (%(method)s)."
+msgstr "Pravidlo %(code)s nemá implementaci (%(method)s)."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rule.py:0
+msgid ""
+"Rule %(code)s has not qualified for the banner: its false positives were not"
+" measured as rare. It stays in the period sweep."
+msgstr ""
+"Pravidlo %(code)s není způsobilé pro upozornění na dokladu: jeho plané "
+"poplachy nebyly naměřeny jako vzácné. Zůstává v kontrole období."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_sweep__rule_ids
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.res_config_settings_view_form_cssk_guardrails
+msgid "Rules"
+msgstr "Pravidla"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_rule__enabled
+msgid "Rules are on by default for the countries they apply to."
+msgstr "Pravidla jsou ve výchozím stavu zapnutá pro země, pro které platí."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.ui.menu,name:l10n_cssk_guardrails.menu_cssk_guardrail_sweep
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_sweep_view_form
+msgid "Run checks"
+msgstr "Spustit kontroly"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_sweep__category
+msgid ""
+"Run only the VAT checks, or only the accounting checks. Empty: both. Ignored"
+" when rules are picked."
+msgstr ""
+"Spustit jen kontroly DPH, nebo jen účetní kontroly. Prázdné: obě. Jsou-li "
+"vybrána pravidla, ignoruje se."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.actions.act_window,name:l10n_cssk_guardrails.action_cssk_guardrail_sweep
+msgid "Run statutory checks"
+msgstr "Spustit zákonné kontroly"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model,name:l10n_cssk_guardrails.model_cssk_guardrail_sweep
+msgid "Run the statutory checks over a period"
+msgstr "Spustit zákonné kontroly za období"
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.actions.act_window,help:l10n_cssk_guardrails.action_cssk_guardrail_finding
+msgid ""
+"Run the statutory checks over a period to find the documents, partners and "
+"tax settings that would make a VAT filing come out wrong."
+msgstr ""
+"Spusťte zákonné kontroly za období a najděte doklady, partnery a nastavení "
+"daní, kvůli kterým by podání k DPH vyšlo chybně."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Chyba doručení SMS"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__scope
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__scope
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_rule_view_search
+msgid "Scope"
+msgstr "Rozsah"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__rule_sequence
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__sequence
+msgid "Sequence"
+msgstr "Pořadí"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__severity
+msgid "Severity"
+msgstr "Závažnost"
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.res_config_settings_view_form_cssk_guardrails
+msgid ""
+"Show the checks marked for the banner on the invoice or bill itself. Switch "
+"on only after the period sweep's findings were checked on this company's "
+"data."
+msgstr ""
+"Zobrazí kontroly označené pro upozornění přímo na faktuře. Zapněte až poté, "
+"co byla zjištění z kontroly období ověřena na datech této společnosti."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_res_company__cssk_guardrails_banner
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_res_config_settings__cssk_guardrails_banner
+msgid ""
+"Show the statutory checks marked for the banner on the invoice or bill "
+"itself. Off by default: a rule should reach the banner only after its "
+"findings were checked on this company's data."
+msgstr ""
+"Zobrazí zákonné kontroly označené pro upozornění přímo na faktuře. Ve "
+"výchozím stavu vypnuto: pravidlo by se mělo na doklad dostat až poté, co "
+"byly jeho nálezy ověřeny na údajích této společnosti."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__state
+msgid "State"
+msgstr "Stav"
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_finding_view_search
+msgid "Status"
+msgstr "Stav"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__statute_ref
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__statute_ref
+msgid "Statute"
+msgstr "Předpis"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model,name:l10n_cssk_guardrails.model_cssk_guardrail_finding
+msgid "Statutory check finding"
+msgstr "Nález zákonné kontroly"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.actions.act_window,name:l10n_cssk_guardrails.action_cssk_guardrail_finding
+msgid "Statutory check findings"
+msgstr "Nálezy zákonných kontrol"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model,name:l10n_cssk_guardrails.model_cssk_guardrail_rule
+msgid "Statutory check rule"
+msgstr "Pravidlo zákonné kontroly"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.actions.act_window,name:l10n_cssk_guardrails.action_cssk_guardrail_rule
+#: model:ir.ui.menu,name:l10n_cssk_guardrails.menu_cssk_guardrail_rule
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.res_config_settings_view_form_cssk_guardrails
+msgid "Statutory check rules"
+msgstr "Pravidla zákonných kontrol"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_filing.py:0
+msgid ""
+"Statutory check “%(rule)s”: %(count)d %(noun)s of this period (%(names)s)."
+msgstr ""
+"Zákonná kontrola „%(rule)s“ – %(noun)s v tomto období: %(count)d "
+"(%(names)s)."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_filing.py:0
+msgid "Statutory check “%(rule)s”: %(record)s. %(detail)s"
+msgstr "Zákonná kontrola „%(rule)s“: %(record)s. %(detail)s"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.ui.menu,name:l10n_cssk_guardrails.menu_cssk_guardrails_root
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.res_config_settings_view_form_cssk_guardrails
+msgid "Statutory checks"
+msgstr "Zákonné kontroly"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/account_move.py:0
+msgid ""
+"Statutory checks found something on this document that does not add up. Do "
+"not overwrite the tax or the account on the line by hand: Odoo chose them "
+"from the settings of the contact, the product, the fiscal position and the "
+"accounts, and the mistake is usually there. Correct the setting and "
+"recompute the document, or dismiss the finding with a reason if the document"
+" is right."
+msgstr ""
+"Zákonné kontroly našly na tomto dokladu něco, co nesedí. Daň ani účet na "
+"řádku nepřepisujte ručně: Odoo je vybralo podle nastavení kontaktu, "
+"produktu, fiskální pozice a účtů, a chyba je obvykle tam. Opravte nastavení "
+"a doklad přepočítejte, nebo zjištění zamítněte s důvodem, je-li doklad v "
+"pořádku."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model,name:l10n_cssk_guardrails.model_cssk_guardrail_filing_mixin
+msgid "Statutory checks on a filing's readiness panel"
+msgstr "Zákonné kontroly na panelu připravenosti podání"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model,name:l10n_cssk_guardrails.model_cssk_guardrail_engine
+msgid "Statutory checks: rule evaluation"
+msgstr "Zákonné kontroly: vyhodnocení pravidel"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_account_bank_statement_line__cssk_guardrail_banner
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_account_move__cssk_guardrail_banner
+msgid "Statutory warnings"
+msgstr "Zákonná upozornění"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_res_company__cssk_guardrails_banner
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_res_config_settings__cssk_guardrails_banner
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.res_config_settings_view_form_cssk_guardrails
+msgid "Statutory warnings on documents"
+msgstr "Zákonná upozornění na dokladech"
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.res_config_settings_view_form_cssk_guardrails
+msgid "Switch individual checks on or off for this company."
+msgstr "Zapněte nebo vypněte jednotlivé kontroly pro tuto společnost."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__disabled_company_ids
+msgid "Switched off for"
+msgstr "Vypnuto pro"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_rule__scope__tax
+msgid "Tax"
+msgstr "Daň"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails.rule_line_tax_overridden
+msgid "Tax differs from the one Odoo proposes"
+msgstr "Daň se liší od té, kterou navrhuje Odoo"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_config.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails.rule_tax_no_tags
+msgid "Tax without tax tags"
+msgstr "Daň bez daňových štítků"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+msgid ""
+"The %(which)s account of %(partner)s is %(account)s, of the type %(type)s "
+"instead of %(expected)s. Odoo refuses to save a new invoice to the contact, "
+"and the documents posted before show as paid with nothing left to pay or "
+"collect."
+msgstr ""
+"Účet (%(which)s) partnera %(partner)s je %(account)s, typu %(type)s místo "
+"%(expected)s. Odoo odmítne uložit novou fakturu pro kontakt a doklady "
+"zaúčtované předtím jsou uhrazené, není co uhradit ani inkasovat."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_partner.py:0
+msgid ""
+"The VAT number %(vat)s is %(prefix)s, but the partner's country is "
+"%(country)s."
+msgstr "DIČ %(vat)s má prefix %(prefix)s, ale země partnera je %(country)s."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_partner.py:0
+msgid ""
+"The VAT number %(vat)s of a partner in %(country)s has no member-state "
+"prefix (expected %(prefix)s…)."
+msgstr ""
+"DIČ %(vat)s partnera v %(country)s nemá prefix členského státu (očekává se "
+"%(prefix)s…)."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails.rule_sale_eu_goods_no_vat_id
+msgid ""
+"The VAT number and VIES on the contact; without a valid VAT number, domestic VAT is correct.\n"
+"Then recompute the document: Reset to Draft, select the customer again, \"Update Taxes and Accounts\"."
+msgstr ""
+"DIČ a VIES na kontaktu; bez platného DIČ je správně tuzemská DPH.\n"
+"Potom doklad přepočítejte: Resetovat na návrh, znovu vyberte zákazníka, „Aktualizovat daně a účty“."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+msgid ""
+"The amount due is booked on %(accounts)s, which is not a %(expected)s "
+"account, so Odoo sees nothing to pay on the document: it drops out of the "
+"payment run and the follow-up, and shows as paid once Odoo recomputes it, "
+"although nobody paid it."
+msgstr ""
+"Částka k úhradě je zaúčtovaná na %(accounts)s, což není účet typu "
+"%(expected)s, takže Odoo na dokladu nevidí žádnou částku k úhradě: vypadne z"
+" platebního příkazu i z upomínek a po přepočítání bude uhrazený, přestože ho"
+" nikdo neuhradil."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_rule__applicable
+msgid "The company's fiscal country is one of the rule's countries."
+msgstr "Daňová země společnosti je jednou ze zemí pravidla."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+msgid ""
+"The default %(which)s account of contacts in this company is %(account)s, of"
+" the type %(type)s instead of %(expected)s. Every contact without its own "
+"account takes it: Odoo refuses to save a new invoice to them and does not "
+"track what is due on the account."
+msgstr ""
+"Výchozí účet (%(which)s) kontaktů v této společnosti je %(account)s, typu "
+"%(type)s místo %(expected)s. Přebírá ho každý kontakt bez vlastního účtu: "
+"Odoo jim odmítne uložit novou fakturu a nesleduje, co je na účtu splatné."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+msgid ""
+"The document has no line with the amount due, so Odoo sees nothing to pay on"
+" it: it drops out of the payment run and the follow-up, and shows as paid, "
+"although nobody paid it."
+msgstr ""
+"Doklad nemá řádek s částkou k úhradě, takže Odoo na něm nevidí žádnou částku"
+" k úhradě: vypadne z platebního příkazu i z upomínek a je uhrazený, přestože"
+" ho nikdo neuhradil."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_finding__date
+msgid "The document's date, if any."
+msgstr "Datum dokladu, pokud nějaké má."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_rule__module
+msgid ""
+"The module that implements the rule, whose guide page explains it. Set in "
+"the rule's data record."
+msgstr ""
+"Modul, který pravidlo implementuje a jehož stránka návodu ho vysvětluje. "
+"Nastavuje se v datovém záznamu pravidla."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+msgid ""
+"The payment sits on the receivable or payable account instead of being matched with the document it pays, so the partner ledger does not agree:\n"
+"%s"
+msgstr ""
+"Platba leží na účtu pohledávek nebo závazků místo toho, aby byla spárovaná s dokladem, který hradí, takže saldokonto nesedí:\n"
+"%s"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/wizards/cssk_guardrail_sweep.py:0
+msgid "The period ends before it starts."
+msgstr "Období končí dříve, než začíná."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_finding__statute_ref
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_rule__statute_ref
+msgid "The provisions the rule rests on, in the statute's own language."
+msgstr "Ustanovení, na kterých pravidlo stojí, v jazyce předpisu."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_finding.py:0
+msgid "The record this finding was about no longer exists."
+msgstr "Záznam, kterého se tento nález týkal, již neexistuje."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_finding.py:0
+msgid "The rule fires on this record again."
+msgstr "Pravidlo na tento záznam opět hlásí."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_rule__date_from
+msgid ""
+"The rule judges nothing dated before this day — the statute it applies was "
+"not in force."
+msgstr ""
+"Pravidlo neposuzuje nic s datem před tímto dnem — předpis, který uplatňuje, "
+"nebyl účinný."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_rule__banner
+msgid ""
+"The rule may show on the invoice or bill itself once the company switches "
+"the banner on. Set by the module that ships the rule, and only for rules "
+"whose false positives were measured as rare on real data (under 5 % of their"
+" findings); a module update keeps it as shipped. A company switches a "
+"qualified rule off for itself with 'On the banner'."
+msgstr ""
+"Pravidlo se může zobrazit přímo na faktuře, když společnost upozornění "
+"zapne. Nastavuje ho modul, který pravidlo dodává, a to jen u pravidel, "
+"jejichž plané poplachy byly na reálných datech naměřeny jako vzácné (méně "
+"než 5 % jejich zjištění); aktualizace modulu ho ponechá tak, jak bylo "
+"dodáno. Společnost si způsobilé pravidlo vypne pro sebe polem „Na "
+"upozornění“."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_rule__banner_enabled
+msgid ""
+"The rule shows on this company's invoices and bills (when the company's "
+"banner is on). Only rules qualified for the banner can be put on it."
+msgstr ""
+"Pravidlo se zobrazuje na fakturách této společnosti (když má společnost "
+"upozornění zapnuté). Na upozornění lze dát jen pravidla, která jsou pro něj "
+"způsobilá."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails.rule_tax_no_tags
+msgid ""
+"The tax (Accounting, Configuration, Taxes): add the tax grids to its distribution lines, for invoices and for credit notes.\n"
+"Then retag the journal items already posted with this tax, so that the tax report includes them."
+msgstr ""
+"Daň (Účetnictví, Konfigurace, Daně): doplňte daňové štítky na řádky rozdělení, pro faktury i pro dobropisy.\n"
+"Potom přeznačte již zaúčtované účetní položky s touto daní, aby je daňový výkaz zahrnul."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails.rule_purchase_eu_no_self_assessment
+msgid ""
+"The taxes on the product and the supplier's fiscal position.\n"
+"A flight ticket, a hotel, fuel or a motorway vignette abroad belongs on a 0 % purchase tax for supplies outside the scope of domestic VAT."
+msgstr ""
+"Daně na produktu a fiskální pozici dodavatele.\n"
+"Letenka, hotel, palivo či dálniční známka v zahraničí patří na nákupní daň 0 % pro plnění mimo předmět tuzemské DPH."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+msgid ""
+"These lines carry no tax, so the VAT return and the control statement leave them out:\n"
+"%s"
+msgstr ""
+"Tyto řádky nenesou žádnou daň, takže je přiznání k DPH ani kontrolní hlášení neobsahuje:\n"
+"%s"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_rule__category__vat
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_sweep__category__vat
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_finding_view_search
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_rule_view_search
+msgid "VAT"
+msgstr "DPH"
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_sweep_view_form
+msgid "VAT and accounting"
+msgstr "DPH i účetnictví"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_partner.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails.rule_partner_vies
+msgid "VAT number not confirmed in VIES"
+msgstr "DIČ nepotvrzené ve VIES"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_partner.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails.rule_partner_vat_prefix
+msgid "VAT number prefix does not match the country"
+msgstr "Prefix DIČ neodpovídá zemi"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_finding__category
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_rule__category
+msgid ""
+"VAT: the fault makes a VAT filing wrong. Accounting: it makes the books "
+"wrong (a receivable or payable account, an unmatched payment, a bill against"
+" a purchase order). Set by the module that ships the rule."
+msgstr ""
+"DPH: chyba způsobí nesprávné podání DPH. Účetnictví: chyba způsobí nesprávné"
+" účetnictví (účet pohledávek nebo závazků, nespárovaná platba, faktura k "
+"nákupní objednávce). Nastavuje modul, který pravidlo dodává."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_engine.py:0
+msgid "VIES answered that %(vat)s is not valid (checked on %(date)s)"
+msgstr "VIES odpověděl, že %(vat)s není platné (ověřeno dne %(date)s)"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_partner.py:0
+msgid "VIES answered that %(vat)s is not valid (checked on %(date)s)."
+msgstr "VIES odpověděl, že %(vat)s není platné (ověřeno dne %(date)s)."
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.res_config_settings_view_form_cssk_guardrails
+msgid "VIES confirmation valid for"
+msgstr "Potvrzení z VIES platí"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_res_company__cssk_guardrails_vies_max_age
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_res_config_settings__cssk_guardrails_vies_max_age
+msgid "VIES confirmation valid for (days)"
+msgstr "Potvrzení z VIES platí (dny)"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__date_from
+msgid "Valid from"
+msgstr "Platnost od"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__date_to
+msgid "Valid to"
+msgstr "Platné do"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_rule__level__warn
+msgid "Warn"
+msgstr "Upozornit"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_finding__severity__warning
+msgid "Warning"
+msgstr "Upozornění"
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_finding_view_search
+msgid "Warnings"
+msgstr "Upozornění"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__website_message_ids
+msgid "Website Messages"
+msgstr "Zprávy webu"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_finding__website_message_ids
+msgid "Website communication history"
+msgstr "Historie komunikace na webu"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_rule__description
+msgid ""
+"What the rule checks, why it matters, and the legitimate cases it "
+"deliberately leaves alone."
+msgstr ""
+"Co pravidlo kontroluje, proč na tom záleží a které oprávněné případy záměrně"
+" vynechává."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_finding__fix_hint
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_cssk_guardrail_rule__fix_hint
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_finding_view_form
+msgid "What to check"
+msgstr "Co zkontrolovat"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/account_move.py:0
+msgid "What to check:"
+msgstr "Co zkontrolovat:"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_filing.py:0
+msgid "What to check: %(step)s (and %(count)d more on the finding)"
+msgstr "Co zkontrolovat: %(step)s (a další kroky na zjištění: %(count)d)"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_filing.py:0
+msgid "What to check: %s"
+msgstr "Co zkontrolovat: %s"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_finding__fix_hint
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_rule__fix_hint
+msgid ""
+"Where the cause usually is and how to correct it, one step per line: the "
+"contact, product or fiscal-position setting to fix, then how to have Odoo "
+"recompute the document. An unexpected tax is nearly always the consequence "
+"of a setting, so the steps send the user to the setting rather than to the "
+"tax on the line."
+msgstr ""
+"Kde příčina obvykle je a jak ji opravit, jeden krok na řádek: nastavení "
+"kontaktu, produktu nebo fiskální pozice, které je třeba opravit, a potom jak"
+" nechat Odoo doklad přepočítat. Neočekávaná daň je téměř vždy důsledkem "
+"nastavení, proto kroky vedou k nastavení, ne k dani na řádku."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails.rule_line_tax_overridden
+msgid ""
+"Which tax is right? If Odoo's proposal is right, the tax on the line was overwritten by hand, and that is the error.\n"
+"If the line's tax is right: correct the product's Sales Tax or Purchase Tax, or the contact's fiscal position, so that Odoo proposes it itself.\n"
+"Then on the document: Reset to Draft, click \"Update Taxes and Accounts\", save and confirm."
+msgstr ""
+"Která daň je správná? Je-li správný návrh Odoo, daň na řádku byla přepsána ručně, a to je chyba.\n"
+"Je-li správná daň na řádku: opravte Prodejní nebo Nákupní daň produktu, nebo fiskální pozici kontaktu, aby ji Odoo navrhlo samo.\n"
+"Potom na dokladu: Resetovat na návrh, klikněte na „Aktualizovat daně a účty“, uložte a zaúčtujte."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_cssk_guardrail_dismiss__reason
+msgid ""
+"Why the finding is acceptable. It is kept on the finding, with your name and"
+" the date, and the finding re-opens if the data it judged changes."
+msgstr ""
+"Proč je nález přijatelný. Uchová se u nálezu s vaším jménem a datem a nález "
+"se znovu otevře, pokud se změní údaje, které posuzoval."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_filing.py:0
+msgid "account(s)"
+msgstr "účty"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_filing.py:0
+msgid "document(s)"
+msgstr "doklady"
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_dismiss_view_form
+msgid "e.g. The supplier charged Austrian VAT on a hotel stay in Vienna."
+msgstr ""
+"např. Dodavatel fakturoval rakouskou DPH za ubytování v hotelu ve Vídni."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_filing.py:0
+msgid "fiscal position(s)"
+msgstr "fiskální pozice"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_engine.py:0
+msgid "line %s"
+msgstr "řádek %s"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_engine.py:0
+msgid "no tax"
+msgstr "bez daně"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_filing.py:0
+msgid "partner(s)"
+msgstr "partneři"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_filing.py:0
+msgid "record(s)"
+msgstr "záznamy"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_filing.py:0
+msgid "tax(es)"
+msgstr "daně"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_engine.py:0
+msgid "the VAT number %s fails the format and check-digit test"
+msgstr "DIČ %s neprojde kontrolou formátu a kontrolní číslice"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_engine.py:0
+msgid ""
+"the VAT number %s is from the member state the goods are dispatched from, "
+"not from another one"
+msgstr "DIČ %s je z členského státu, ze kterého se zboží odesílá, ne z jiného"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_engine.py:0
+msgid "the VAT number %s is not an EU VAT number"
+msgstr "DIČ %s není DIČ z EU"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_engine.py:0
+msgid "the customer has no VAT number"
+msgstr "zákazník nemá DIČ"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_filing.py:0
+msgid "the findings (%d)"
+msgstr "nálezy (%d)"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+msgid ""
+"• %(account)s: %(amount)s unmatched, while %(partner)s has open documents: "
+"%(docs)s"
+msgstr ""
+"• %(account)s: %(amount)s nespárováno, přestože %(partner)s má otevřené "
+"doklady: %(docs)s"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+msgid "• %(account)s: %(amount)s unmatched, without a partner"
+msgstr "• %(account)s: %(amount)s nespárováno, bez partnera"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+msgid "• %(line)s: %(taxes)s, Odoo proposes %(proposed)s"
+msgstr "• %(line)s: %(taxes)s, Odoo navrhuje %(proposed)s"

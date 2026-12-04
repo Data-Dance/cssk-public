@@ -51,7 +51,7 @@ Setting it up
 
 1. **Keep the cash journal.** The categories of the peňažný denník are what Úč FO 1-01 reads; set them up and generate the journal for the year as described in the cash journal guide.
 
-2. **Company data for the header**: the DIČ (the *DIČ* field of ``l10n_sk_base``; without it the *Tax ID* with its ``SK`` prefix removed — the export refuses to run with neither), *Company ID* (IČO), name, address — the house number at the end of *Street* (*Hlavná 12*) — phone and e-mail, and the SK NACE code when ``partner_nace`` is installed.
+2. **Company data for the header**: the DIČ (the *DIČ* field of ``l10n_sk_base``; without it the *Tax ID* with its ``SK`` prefix removed — the export refuses to run with neither), *Company ID* (IČO), name, address — the house number at the end of *Street* (*Hlavná 12*) — phone and e-mail, and the SK NACE code (*NACE (main activity)* on the company's contact, from ``partner_nace``). Finančná správa's form refuses a závierka without SK NACE.
 
 Preparing the závierka
 ========================
@@ -110,7 +110,7 @@ Submit the file on the Finančná správa portal and record it with **Mark Submi
 Limitations
 =============
 
-- The kind of závierka (*Druh závierky (Úč FO)* on the statement: riadna, mimoriadna or priebežná) is yours to set; it defaults to riadna. The date of compilation is the day of the export. Without a NACE code the optional SK NACE element is left out.
+- The kind of závierka (*Druh závierky (Úč FO)* on the statement: riadna, mimoriadna or priebežná) is yours to set; it defaults to riadna. The date of compilation is the day of the export. Without a NACE code the SK NACE element is left out, and the form will refuse the file.
 
 - Maturity is not read from the accounts: long-term deposits and loans need a manual figure.
 
@@ -120,10 +120,10 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_single_entry_closing``
-- **Version:** 19.0.1.1.2
+- **Version:** 19.0.1.1.3
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
-- **Requires:** ``l10n_cssk_fs_base``, ``l10n_sk_cash_journal``
+- **Requires:** ``l10n_cssk_fs_base``, ``l10n_sk_cash_journal``, ``partner_nace``
 
 Documentation
 =============

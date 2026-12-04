@@ -59,8 +59,13 @@ class TestHolidayCalendarLeaves(TransactionCase):
         return holidays
 
     def _hand_made(self, company, day):
-        # The company of a public holiday without a calendar is the active one.
-        return self.Leave.with_company(company).create(
+        # The company of a public holiday without a calendar is the active
+        # one, whenever it happens to be computed. With account installed
+        # (a dependency through l10n_cssk_core since 19.0.1.1.0) a full run
+        # of the module's tests got it back as company 1; alone, the test
+        # passed. So it is written after the create, the way
+        # ``_cssk_sync_calendar_leaves`` writes its own.
+        leave = self.Leave.with_company(company).create(
             {
                 "name": "Entered by hand",
                 "company_id": company.id,
@@ -68,6 +73,9 @@ class TestHolidayCalendarLeaves(TransactionCase):
                 "date_to": datetime(day.year, day.month, day.day, 20, 0, 0),
             }
         )
+        if leave.company_id != company:
+            leave.company_id = company
+        return leave
 
     def test_slovak_company_gets_one_public_holiday_per_line(self):
         holiday = self._generate().filtered(lambda rec: rec.country_id == self.sk)

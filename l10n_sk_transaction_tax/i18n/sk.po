@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261102\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 06:28+0000\n"
+"POT-Creation-Date: 2026-12-01 09:24+0000\n"
 "PO-Revision-Date: 2026-11-10 06:28+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -18,15 +18,38 @@ msgstr ""
 
 #. module: l10n_sk_transaction_tax
 #. odoo-python
-#: code:addons/l10n_sk_transaction_tax/models/dft.py:0
-msgid "%(notice)s cannot be exported: its period must be the first day of the reported month, not %(date)s."
-msgstr "%(notice)s nemožno exportovať: obdobie musí byť prvý deň vykazovaného mesiaca, nie %(date)s."
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid ""
+"%(count)d bank entries dated from %(date_from)s to %(date_to)s that pay "
+"money out are still in draft. A transfer or a cash withdrawal is taken into "
+"the notice from its posted bank entry only, so these cannot be reported. "
+"Post them, or delete those that are not real."
+msgstr ""
+"%(count)d bankových zápisov s dátumom od %(date_from)s do %(date_to)s, "
+"ktorými peniaze odchádzajú, je stále v stave návrhu. Prevod alebo výber "
+"hotovosti sa do oznámenia preberá iba z jeho zaúčtovaného bankového zápisu, "
+"takže tieto nemožno vykázať. Zaúčtujte ich, alebo vymažte tie, ktoré nie sú "
+"skutočné."
 
 #. module: l10n_sk_transaction_tax
 #. odoo-python
 #: code:addons/l10n_sk_transaction_tax/models/dft.py:0
-msgid "%(notice)s cannot be exported: the OZNDFTv26 form applies from January 2026, and %(month)s is earlier."
-msgstr "%(notice)s nemožno exportovať: tlačivo OZNDFTv26 platí od januára 2026 a %(month)s je skôr."
+msgid ""
+"%(notice)s cannot be exported: its period must be the first day of the "
+"reported month, not %(date)s."
+msgstr ""
+"%(notice)s nemožno exportovať: obdobie musí byť prvý deň vykazovaného "
+"mesiaca, nie %(date)s."
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft.py:0
+msgid ""
+"%(notice)s cannot be exported: the OZNDFTv26 form applies from January 2026,"
+" and %(month)s is earlier."
+msgstr ""
+"%(notice)s nemožno exportovať: tlačivo OZNDFTv26 platí od januára 2026 a "
+"%(month)s je skôr."
 
 #. module: l10n_sk_transaction_tax
 #. odoo-python
@@ -331,6 +354,43 @@ msgid "Company"
 msgstr "Spoločnosť"
 
 #. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid ""
+"Company '%(company)s' has no valid DIČ ('%(dic)s'). The notice identifies "
+"the payer by its ten-digit DIČ, also when it has no IČ DPH. Fill in the DIČ "
+"on the company (%(where)s)."
+msgstr ""
+"Spoločnosť „%(company)s“ nemá platné DIČ („%(dic)s“). Oznámenie identifikuje"
+" platiteľa jeho desaťmiestnym DIČ, aj keď nemá IČ DPH. Vyplňte DIČ pri "
+"spoločnosti (%(where)s)."
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid ""
+"Company '%(company)s' has no valid IČO ('%(ico)s'). The notice identifies "
+"the payer by its eight-digit IČO. Fill in 'Company ID' on the company "
+"(%(where)s)."
+msgstr ""
+"Spoločnosť „%(company)s“ nemá platné IČO („%(ico)s“). Oznámenie identifikuje"
+" platiteľa jeho osemmiestnym IČO. Vyplňte „IČO“ pri spoločnosti (%(where)s)."
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid ""
+"Company '%(company)s' is not a Slovak company keeping its books in euro "
+"(country: %(country)s, currency: %(currency)s), and this financial "
+"transaction tax notice is filed for such a payer only. Check the company's "
+"country and currency (%(where)s)."
+msgstr ""
+"Spoločnosť „%(company)s“ nie je slovenská spoločnosť vedúca účtovníctvo v "
+"eurách (štát: %(country)s, mena: %(currency)s) a toto oznámenie o dani z "
+"finančných transakcií sa podáva iba za takého platiteľa. Skontrolujte štát a"
+" menu spoločnosti (%(where)s)."
+
+#. module: l10n_sk_transaction_tax
 #: model:ir.model.fields,field_description:l10n_sk_transaction_tax.field_l10n_sk_transaction_tax__cssk_comparison_count
 msgid "Comparisons"
 msgstr "Porovnania"
@@ -419,6 +479,16 @@ msgstr "Vytvoril"
 #: model:ir.model.fields,field_description:l10n_sk_transaction_tax.field_l10n_sk_transaction_tax_source__create_date
 msgid "Created on"
 msgstr "Vytvorené dňa"
+
+#. module: l10n_sk_transaction_tax
+#: model:ir.model.fields,field_description:l10n_sk_transaction_tax.field_l10n_sk_transaction_tax__cssk_readiness_blocking
+msgid "Cssk Readiness Blocking"
+msgstr "Pripravenosť: blokuje"
+
+#. module: l10n_sk_transaction_tax
+#: model:ir.model.fields,field_description:l10n_sk_transaction_tax.field_l10n_sk_transaction_tax__cssk_readiness_count
+msgid "Cssk Readiness Count"
+msgstr "Pripravenosť: počet položiek"
 
 #. module: l10n_sk_transaction_tax
 #: model:ir.model.fields,field_description:l10n_sk_transaction_tax.field_l10n_sk_transaction_tax__currency_id
@@ -605,6 +675,11 @@ msgstr "Skutočný alebo plánovaný dátum podania"
 #: model:ir.model.fields,field_description:l10n_sk_transaction_tax.field_l10n_sk_transaction_tax__filing_type
 msgid "Filing Type"
 msgstr "Druh oznámenia"
+
+#. module: l10n_sk_transaction_tax
+#: model:ir.model.fields,field_description:l10n_sk_transaction_tax.field_l10n_sk_transaction_tax__cssk_readiness_html
+msgid "Filing readiness"
+msgstr "Pripravenosť na podanie"
 
 #. module: l10n_sk_transaction_tax
 #: model_terms:ir.ui.view,arch_db:l10n_sk_transaction_tax.dft_form
@@ -1147,8 +1222,8 @@ msgid ""
 "Review negative DFT reductions without recharged-cost payer grounds; section"
 " 10(5) applies to those grounds."
 msgstr ""
-"Overte záporné zníženia DFT bez dôvodu preúčtovaných nákladov; § 10 ods. 5 sa "
-"vzťahuje na tento dôvod."
+"Overte záporné zníženia DFT bez dôvodu preúčtovaných nákladov; § 10 ods. 5 "
+"sa vzťahuje na tento dôvod."
 
 #. module: l10n_sk_transaction_tax
 #: model_terms:ir.ui.view,arch_db:l10n_sk_transaction_tax.dft_form
@@ -1182,7 +1257,8 @@ msgstr "Overte IČO a DIČ platiteľa právnickej osoby"
 #: code:addons/l10n_sk_transaction_tax/wire.py:0
 msgid "Review the corporate self-assessment grounds under section 3(3)c–e"
 msgstr ""
-"Overte dôvody vlastného výpočtu právnickej osoby podľa § 3 ods. 3 písm. c až e"
+"Overte dôvody vlastného výpočtu právnickej osoby podľa § 3 ods. 3 písm. c až"
+" e"
 
 #. module: l10n_sk_transaction_tax
 #. odoo-python
@@ -1279,6 +1355,12 @@ msgstr "Vyberte prvý deň mesiaca DFT."
 #: code:addons/l10n_sk_transaction_tax/models/dft.py:0
 msgid "Select the general journal and DFT accounts 538/345."
 msgstr "Vyberte všeobecný denník a účty DFT 538/345."
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid "Settings → Users & Companies → Companies → %s"
+msgstr "Nastavenia → Používatelia a spoločnosti → Spoločnosti → %s"
 
 #. module: l10n_sk_transaction_tax
 #: model:ir.model,name:l10n_sk_transaction_tax.model_l10n_sk_dft_editable_source_mixin
@@ -1459,6 +1541,17 @@ msgstr "Pripnutá schéma DFT sa neočakávane zmenila."
 
 #. module: l10n_sk_transaction_tax
 #. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid ""
+"The registered office of company '%(company)s' lacks: %(fields)s. The notice"
+" prints the payer's name and address. Complete them on the company "
+"(%(where)s)."
+msgstr ""
+"Sídlu spoločnosti „%(company)s“ chýba: %(fields)s. Oznámenie uvádza názov a "
+"adresu platiteľa. Doplňte ich pri spoločnosti (%(where)s)."
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
 #: code:addons/l10n_sk_transaction_tax/models/dft.py:0
 msgid "The retained DFT payload must match its exported attachment."
 msgstr "Uchované údaje DFT sa musia zhodovať s exportovanou prílohou."
@@ -1483,6 +1576,17 @@ msgstr ""
 "Kódy riadkov, ktoré mohlo podanie zo zdrojového systému obsahovať, oddelené čiarkou; zapisuje ich migrácia, ktorá tento záznam vytvorila.\n"
 "\n"
 "Zdroj málokedy uchováva celé tlačivo: PREMIER má desať súhrnných údajov, kým slovenské priznanie má tridsaťsedem riadkov. Každý riadok, ktorý zdroj nevie uviesť, tu chýba zo štrukturálneho dôvodu, nie preto, že ho podanie vynechalo — porovnanie preto také riadky vykazuje ako informatívne, nie ako rozdiely. Ak je pole prázdne, každý riadok sa považuje za taký, ktorý zdroj mohol uviesť, čo je správny výklad ručne zadaného podania."
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid ""
+"The submitting person '%(person)s' is a natural person, and the notice names"
+" them by first name and surname. Fill in both under 'Submitting person' on "
+"this notice."
+msgstr ""
+"Podávajúca osoba „%(person)s“ je fyzická osoba a oznámenie ju uvádza menom a"
+" priezviskom. Vyplňte obe v časti „Podávajúca osoba“ tohto oznámenia."
 
 #. module: l10n_sk_transaction_tax
 #: model:ir.model.constraint,message:l10n_sk_transaction_tax.constraint_l10n_sk_transaction_tax_one_filed_original
@@ -1640,3 +1744,39 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_sk_transaction_tax.field_l10n_sk_transaction_tax__xml_attachment_id
 msgid "Xml Attachment"
 msgstr "Príloha XML"
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid "ZIP"
+msgstr "PSČ"
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid "city"
+msgstr "obec"
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid "country"
+msgstr "štát"
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid "financial transaction tax notice"
+msgstr "oznámenie o dani z finančných transakcií"
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid "name"
+msgstr "názov"
+
+#. module: l10n_sk_transaction_tax
+#. odoo-python
+#: code:addons/l10n_sk_transaction_tax/models/dft_readiness.py:0
+msgid "not set"
+msgstr "nenastavené"

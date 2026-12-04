@@ -252,6 +252,43 @@ class TestCzKhXmlValues(AccountTestInvoicingCommon):
                           [(50000.0, customs, None)], ref="JSD-1")
         self.assertFalse(bill.invoice_line_ids.cssk_control_section_code)
 
+    def _triangular_tax(self, use, row):
+        """A 0 % tax on ř. 30 / ř. 31, as l10n_cz_ec_sales ships them (this
+        module does not depend on it, and the row is what decides)."""
+        tags = self.env["account.account.tag"].search([
+            ("name", "=", "VAT %d" % row), ("applicability", "=", "taxes"),
+            ("country_id", "=", self.env.ref("base.cz").id)])
+        self.assertTrue(tags, "the Czech tax report has ř. %d" % row)
+        rep = [Command.create({"repartition_type": "base", "tag_ids": [Command.set(tags.ids)]}),
+               Command.create({"repartition_type": "tax"})]
+        return self.env["account.tax"].create({
+            "name": "0%% 3S test %d" % row, "type_tax_use": use, "amount": 0,
+            "company_id": self.company.id,
+            "invoice_repartition_line_ids": rep,
+            "refund_repartition_line_ids": [
+                Command.create({"repartition_type": "base", "tag_ids": [Command.set(tags.ids)]}),
+                Command.create({"repartition_type": "tax"})],
+        })
+
+    def test_triangular_acquisition_is_not_in_a2(self):
+        """The middle party's acquisition (§ 17, ř. 30) is not one it pays
+        tax on, so it is none of the rows A.2 sums: it stays out of the KH."""
+        tax = self._triangular_tax("purchase", 30)
+        bill = self._move("in_invoice", self.gr_partner, [(40000.0, tax, None)],
+                          ref="GR-3S-1")
+        self.assertFalse(bill.invoice_line_ids.cssk_control_section_code)
+        eu21 = self._tax("l10n_cz_21_acquisition_goods_eu")
+        self._move("in_invoice", self.gr_partner, [(9000.0, eu21, None)], ref="GR-2")
+        st, root = self._export()
+        self.assertEqual([a.get("c_evid_dd") for a in root.findall(".//VetaA2")], ["GR-2"])
+        self.assertEqual(root.find(".//VetaC").get("celk_zd_a2"), "9000")
+
+    def test_triangular_supply_is_not_in_the_kh(self):
+        """The middle party's supply (ř. 31) goes on the souhrnné hlášení."""
+        tax = self._triangular_tax("sale", 31)
+        move = self._move("out_invoice", self.de_partner, [(40000.0, tax, None)])
+        self.assertFalse(move.invoice_line_ids.cssk_control_section_code)
+
     def test_greece_is_el_in_a2(self):
         eu21 = self._tax("l10n_cz_21_acquisition_goods_eu")
         self._move("in_invoice", self.gr_partner, [(9000.0, eu21, None)],

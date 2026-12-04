@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/l10n_sk_vehicle_tax/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>Daň z motorových vozidiel — DMVv25</h1>
 <p class="cssk-summary">Príprava slovenskej dane z motorových vozidiel z natívnej evidencie vozidiel.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.0.1</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a>, <a href="/l10n_sk_base/static/description/index_sk.html"><code>l10n_sk_base</code></a>, <code>base_iban</code>, <code>fleet</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.1.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a>, <a href="/l10n_sk_base/static/description/index_sk.html"><code>l10n_sk_base</code></a>, <code>base_iban</code>, <code>fleet</code></td></tr></table>
 
 <p>Účtovníctvo → Výkazy → Zákonné výkazy → Daň z motorových vozidiel.</p>
 <h2 id="scope">Rozsah</h2>
@@ -76,6 +76,24 @@ na zákonné hranice mesiacov. Modul knihy jázd sa nevyžaduje.
    nevymazáva vypočítanú daň vo formulári.
 5. Stiahnite XML. Pri zmene podkladov, firmy, šablóny alebo verzie sa nepodaný
    výpočet/export stane neaktuálnym. Vráťte ho do návrhu a znova vypočítajte.</p>
+<h2 id="readiness">Pripravenosť na podanie</h2>
+<p>Formulár nad hárkom ukazuje, čo spoločnosti ešte chýba pre priznanie. Tie isté
+položky blokujú výpočet aj export XML a export ich hlási s tou istou správou
+skôr než čokoľvek iné. Rovnaký riadok pre spoločnosť je v Nastavenia →
+Účtovníctvo → Pripravenosť na zákonné podania.</p>
+<ul>
+<li>Blokuje: spoločnosť nie je slovenská právnická osoba vedúca účtovníctvo v
+  eurách; jej DIČ nemá desať číslic; sídlu chýba názov, ulica, PSČ alebo obec;
+  vydanie tlačiva nepokrýva rok alebo jeho schéma nie je pôvodná oficiálna.</li>
+<li>Skontrolovať (iba priznanie v návrhu): vozidlá spoločnosti alebo bez
+  spoločnosti, ktoré by import z vozidiel z priznania vynechal, každé s dôvodom
+  samotného importu: chýba prvá evidencia, preverený začiatok povinnosti a
+  podklad, kategória alebo je mimo L/M1/N1, objem valcov, výkon alebo hmotnosť,
+  spoločnosť. Vozidlo zaznamenané ako oslobodené alebo mimo rozsahu aj s
+  podkladom sa neuvádza, ani úplné vozidlo, ktoré v roku iba nie je zdaniteľné.
+  Viac ako desať vozidiel sa uvedie v jednej položke.</li>
+</ul>
+<p>IČ DPH spoločnosti sa nevyžaduje: priznanie identifikuje daňovníka jeho DIČ.</p>
 <h2 id="corrections">Opravy a archív</h2>
 <p>Zaevidovanie podania vyžaduje jeho identifikátor a skutočný doklad o podaní.
 Na firmu a rok je povolené jedno riadne podanie aj pri súbehu viacerých
@@ -83,6 +101,10 @@ pracovníkov. Ďalšie podanie pripravte ako opravu s väzbou na pôvodné.
 Tlačidlo samo nič neodosiela. Uchová sa presné XML, výpočet aj podklady.
 Podané priznanie nemožno meniť, resetovať ani vymazať; jeho stiahnutie
 neprehodnocuje dnešné firemné údaje.</p>
+<p>Riadna lehota je 31. január nasledujúceho roka (§ 9 ods. 2 zákona
+361/2014 Z. z.); ak pripadne na sobotu, nedeľu alebo deň pracovného pokoja,
+je ňou najbližší pracovný deň (§ 27 ods. 4 daňového poriadku): za rok 2026
+1. február 2027.</p>
 <p>Pred riadnou lehotou pripravte samostatné <strong>opravné</strong> priznanie ako úplnú
 náhradu. Po lehote použite <strong>dodatočné</strong> s dátumom zistenia, dôvodmi a overením
 možnosti podať ho vrátane prípadných obmedzení pri daňovej kontrole.
@@ -121,7 +143,7 @@ bežného účtovného správcu bez sudo. XSD nie je potvrdením prijatia úrado
 <p>Pre každý ostrý rok znovu overte legislatívu, formulár a sadzby. Otvorená
 platnosť zverejnenej verzie negarantuje nezmeniteľnosť zákona. Pri zmene
 pripravte novú dátumovanú verziu; už použitá verzia sa neprepisuje.</p>
-<footer><p>Text overený voči verzii modulu: 19.0.1.0.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text overený voči verzii modulu: 19.0.1.1.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

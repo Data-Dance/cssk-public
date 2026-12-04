@@ -34,6 +34,7 @@ EXPECTED_TOGGLES = {
     "l10n_sk_vehicle_expense",
     "account_invoice_ai_extract",
     "l10n_sk_mis_reports",
+    "l10n_sk_hr_payroll_bundle",
     # pre-existing
     "currency_rate_update_sk",
     "l10n_sk_account_cutoff",

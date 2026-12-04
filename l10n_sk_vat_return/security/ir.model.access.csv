@@ -1,2 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_l10n_sk_par53b_wizard,l10n.sk.par53b.wizard,model_l10n_sk_par53b_wizard,account.group_account_user,1,1,1,1
+access_l10n_sk_vat_coefficient_user,l10n.sk.vat.coefficient.user,model_l10n_sk_vat_coefficient,account.group_account_user,1,0,0,0
+access_l10n_sk_vat_coefficient_manager,l10n.sk.vat.coefficient.manager,model_l10n_sk_vat_coefficient,account.group_account_manager,1,1,1,1

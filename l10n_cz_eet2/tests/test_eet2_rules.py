@@ -13,7 +13,7 @@ from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
 from ..lib import eet2_client
 from ..models import eet2_transaction as tx_model
-from .test_eet2_client import _throwaway_p12
+from .test_eet2_client import _throwaway_p12, gateway_accepts
 
 
 def _result(**kw):
@@ -85,7 +85,7 @@ class TestEet2Rules(TransactionCase):
             tx.next_attempt = fields.Datetime.now()
             tx._send()
             self.assertEqual(len(tx.activity_ids), 1, "one activity, not one per attempt")
-        with patch(self._PATCH, return_value=_result(pok="b3a09b52-7c87-4014-a496-4c7a53cf9125-ff", test=True)):
+        with patch(self._PATCH, side_effect=gateway_accepts()):
             tx._send()
         self.assertEqual(tx.state, "accepted")
         self.assertFalse(tx.activity_ids, "acceptance closes the warning")
@@ -102,7 +102,7 @@ class TestEet2Rules(TransactionCase):
         # the cron picks error records up once they are due
         tx.next_attempt = fields.Datetime.now()
         self.company.l10n_cz_eet2_certificate_id = self.cert   # requeues -> to_send
-        with patch(self._PATCH, return_value=_result(pok="b3a09b52-7c87-4014-a496-4c7a53cf9125-ff", test=True)):
+        with patch(self._PATCH, side_effect=gateway_accepts()):
             self.env["l10n.cz.eet2.transaction"]._cron_send_pending()
         self.assertEqual(tx.state, "accepted")
 
@@ -115,7 +115,7 @@ class TestEet2Rules(TransactionCase):
         # here we force a crash in _apply_response instead.
         tx.action_requeue() if tx.state in ("error", "rejected") else None
         tx.write({"state": "to_send", "next_attempt": fields.Datetime.now()})
-        with patch(self._PATCH, return_value=_result(pok="b3a09b52-7c87-4014-a496-4c7a53cf9125-ff", test=True)), \
+        with patch(self._PATCH, side_effect=gateway_accepts()), \
              patch.object(type(tx), "_apply_response", side_effect=RuntimeError("boom")):
             self.env["l10n.cz.eet2.transaction"]._cron_send_pending()
         self.assertEqual(tx.state, "retry")
@@ -199,7 +199,7 @@ class TestEet2Rules(TransactionCase):
     def test_sync_send_uses_company_timeout(self):
         self.company.l10n_cz_eet2_response_timeout = 3.0
         tx = self._new_tx()
-        with patch(self._PATCH, return_value=_result(pok="b3a09b52-7c87-4014-a496-4c7a53cf9125-ff", test=True)) as send:
+        with patch(self._PATCH, side_effect=gateway_accepts()) as send:
             tx._send(sync=True)
             self.assertEqual(send.call_args.kwargs["timeout"], 3.0)
             tx2 = self._new_tx()
@@ -300,7 +300,7 @@ class TestEet2PaymentFlag(AccountTestInvoicingCommon):
         pay.action_post()
         sale = pay.l10n_cz_eet2_transaction_id
         self.assertEqual(sale.payment_id, pay)
-        with patch(self._PATCH, return_value=_result(pok="a" * 36 + "-ff", test=True)):
+        with patch(self._PATCH, side_effect=gateway_accepts(pok="a" * 36 + "-ff")):
             sale.sudo()._send()
         self.assertEqual(sale.state, "accepted")
 
@@ -363,7 +363,7 @@ class TestEet2PaymentFlag(AccountTestInvoicingCommon):
         pay = self._contact_payment(journal, 12.0)
         pay.action_post()
         tx = pay.l10n_cz_eet2_transaction_id
-        with patch(self._PATCH, return_value=_result(pok="b" * 36 + "-ff", test=True)):
+        with patch(self._PATCH, side_effect=gateway_accepts(pok="b" * 36 + "-ff")):
             pay.sudo().l10n_cz_eet2_action_send()
         self.assertEqual(pay.l10n_cz_eet2_transaction_id, tx)
         self.assertEqual(len(pay.l10n_cz_eet2_transaction_ids), 1)

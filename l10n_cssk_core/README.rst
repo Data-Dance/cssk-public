@@ -285,7 +285,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_core``
-- **Version:** 19.0.1.24.0
+- **Version:** 19.0.1.28.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``account``, ``mail``

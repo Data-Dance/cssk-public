@@ -16,11 +16,23 @@ Carry-over to 18.0
 - the per-language ``name`` in ``create_accounts`` (helpers in ``tools.py``,
   used by ``_apply_purchase_advance_setup``) — 19.0.1.2.1.
 
+[19.0.1.3.0] — 2026-12-03
+-------------------------
+
 Fixed
 ~~~~~
 
 - The *advance purchase journal* picker in Settings listed every journal: Odoo
   drops a string domain when it copies a field into a related one.
+
+Changed
+~~~~~~~
+
+- **Depends on ``l10n_cssk_core``.** The received advance tax document computes its taxes through the
+  shared ``account.tax._cssk_add_tax_details`` instead of calling core's two
+  steps itself, so the upstream tax-engine rewrite is absorbed in one place.
+  No change in the figures. Upgrading installs ``l10n_cssk_core`` where it
+  was not installed yet.
 
 [19.0.1.2.2] — 2026-11-04
 -------------------------

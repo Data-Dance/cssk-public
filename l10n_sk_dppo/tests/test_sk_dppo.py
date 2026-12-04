@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 import base64
+from datetime import date
 
 from lxml import etree
 
@@ -165,6 +166,26 @@ class TestSkDppo(AccountTestInvoicingCommon):
         self.assertEqual(draft.l10n_sk_dppo_applicable_version_ids._origin,
                          v2024 | self.version)
         self.assertFalse(draft._onchange_period_version())
+
+    def test_the_legal_deadline_moves_off_weekends_and_holidays(self):
+        """§ 27 ods. 4 daňového poriadku: the posledný deň lehoty that falls
+        on a Saturday, a Sunday or a deň pracovného pokoja is the next
+        working day, for the ordinary deadline and an extended one alike."""
+        cases = [
+            # 31. 3. 2029 is a Saturday and 2. 4. 2029 Easter Monday.
+            (("2028-01-01", "2028-12-31"), {}, date(2029, 4, 3)),
+            # 31. 3. 2028 is a Friday: unchanged.
+            (("2027-01-01", "2027-12-31"), {}, date(2028, 3, 31)),
+            # An extension to Saturday 31. 7. 2027: Monday 2. 8. 2027.
+            (("2026-01-01", "2026-09-30"),
+             {"l10n_sk_dppo_filing_deadline": "2027-07-31"}, date(2027, 8, 2)),
+            # The 2026 cutoff itself is a Thursday.
+            (("2026-01-01", "2026-09-30"), {}, date(2026, 12, 31)),
+        ]
+        for period, vals, expected in cases:
+            with self.subTest(period=period, vals=vals):
+                draft = self._draft(*period, **vals)
+                self.assertEqual(draft._l10n_sk_dppo_legal_deadline(), expected)
 
     def test_an_extension_past_2026_moves_the_form_too(self):
         """§ 49 ods. 3 extends the lehota na podanie itself, and the

@@ -8,6 +8,39 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.4.0] — 2026-12-03
+-------------------------
+
+Fixed
+~~~~~
+
+- **The message is sent after the order is committed, not inside its sync.**
+  ``_process_order`` now only creates and queues the message; the till sends
+  it with its next request (``get_l10n_cz_eet2_pos_data``), still within the
+  response time limit and still in time for the receipt. Sent from inside the
+  sync, a message could be accepted by the gateway for an order whose
+  transaction was then rolled back, or go out twice when Odoo replayed the
+  request after a concurrency error. If the till does not come back for it,
+  the scheduled job sends it once the response time limit plus 10 seconds has
+  passed, and a message the job has already tried is left to the job.
+- **The change line no longer dates the sale.** ``dat_trzby`` was the latest
+  ``payment_date`` of all payment lines, and Odoo creates the change line on
+  the server at sync time: a cash sale with change, paid while the till was
+  offline, was dated at its synchronisation, which also moved its 48-hour
+  line. The latest contact payment line now decides, change lines excluded.
+- **A customer-account (pay later) method is not a contact payment by
+  default.** The flag was on for every method, so an order put on account was
+  registered as a received sale and its later settlement in cash netted to
+  zero. New methods without a journal start with the flag off; a migration
+  switches it off on the existing ones and names them in the log. Tick it
+  again on a method where it really is wanted.
+
+Carry-over to 18.0 and 17.0
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+All three fixes are owed to both. Check on each how the change line is created
+and marked there before porting the second one.
+
 Fixed
 ~~~~~
 

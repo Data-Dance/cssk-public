@@ -8,8 +8,9 @@ public holiday that the law makes a working day for a given year (Slovakia
 2026: 8 May, 15 September; 17 November from 2025) is therefore left out of
 that year, while payroll still treats it as a holiday on its own rules.
 
-Sources: SK zákon č. 241/1993 Z. z. as amended by 261/2025 Z. z. (effective
-1. 11. 2025); CZ zákon č. 245/2000 Sb.
+The rules and their sources are in ``l10n_cssk_core/public_holidays.py``:
+SK zákon č. 241/1993 Z. z. as in force from 29. 10. 2026; CZ zákon
+č. 245/2000 Sb.
 
 The working calendars
 ---------------------
@@ -20,12 +21,24 @@ no resource. The lines of the countries named by the system parameter
 therefore kept as such records, one per company of the country and holiday,
 with no working calendar set, so that every calendar of the company has it.
 """
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, time
 
 import pytz
 from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
+
+# The rule tables live in l10n_cssk_core, where the filing deadlines read
+# them as well; re-exported here for the callers that import them from here.
+from odoo.addons.l10n_cssk_core.public_holidays import (  # noqa: F401
+    CZ_EASTER,
+    CZ_FIXED,
+    RULES,
+    SK_EASTER,
+    SK_FIXED,
+    days_of_rest,
+    easter_sunday,
+)
 
 # Countries whose holidays go into the working calendars, comma separated.
 LEAVE_COUNTRIES_PARAM = "l10n_cssk_public_holidays.calendar_leave_countries"
@@ -39,76 +52,6 @@ CRON_XMLID = "l10n_cssk_public_holidays.ir_cron_cssk_public_holidays"
 # are kept for unasked. Payroll for a month is computed early in the next
 # one, so the month just ended is still open and needs its holidays.
 OPEN_MONTHS_BACK = 1
-
-# (month, day, name, from_year, to_year, skipped_years)
-# from_year / to_year are inclusive bounds; None means open.
-SK_FIXED = [
-    (1, 1, "Deň vzniku Slovenskej republiky", None, None, ()),
-    (1, 6, "Zjavenie Pána (Traja králi)", None, None, ()),
-    (5, 1, "Sviatok práce", None, None, ()),
-    (5, 8, "Deň víťazstva nad fašizmom", None, None, (2026,)),
-    (7, 5, "Sviatok svätého Cyrila a svätého Metoda", None, None, ()),
-    (8, 29, "Výročie Slovenského národného povstania", None, None, ()),
-    (9, 1, "Deň Ústavy Slovenskej republiky", None, 2023, ()),
-    (9, 15, "Sedembolestná Panna Mária", None, None, (2026,)),
-    (11, 1, "Sviatok všetkých svätých", None, None, ()),
-    (11, 17, "Deň boja za slobodu a demokraciu", None, 2024, ()),
-    (12, 24, "Štedrý deň", None, None, ()),
-    (12, 25, "Prvý sviatok vianočný", None, None, ()),
-    (12, 26, "Druhý sviatok vianočný", None, None, ()),
-]
-SK_EASTER = [(-2, "Veľký piatok"), (1, "Veľkonočný pondelok")]
-
-CZ_FIXED = [
-    (1, 1, "Den obnovy samostatného českého státu, Nový rok", None, None, ()),
-    (5, 1, "Svátek práce", None, None, ()),
-    (5, 8, "Den vítězství", None, None, ()),
-    (7, 5, "Den slovanských věrozvěstů Cyrila a Metoděje", None, None, ()),
-    (7, 6, "Den upálení mistra Jana Husa", None, None, ()),
-    (9, 28, "Den české státnosti", None, None, ()),
-    (10, 28, "Den vzniku samostatného československého státu", None, None, ()),
-    (11, 17, "Den boje za svobodu a demokracii", None, None, ()),
-    (12, 24, "Štědrý den", None, None, ()),
-    (12, 25, "1. svátek vánoční", None, None, ()),
-    (12, 26, "2. svátek vánoční", None, None, ()),
-]
-CZ_EASTER = [(-2, "Velký pátek", 2016), (1, "Velikonoční pondělí", None)]
-
-RULES = {
-    "SK": (SK_FIXED, [(d, n, None) for d, n in SK_EASTER]),
-    "CZ": (CZ_FIXED, CZ_EASTER),
-}
-
-
-def easter_sunday(year):
-    """Gregorian Easter Sunday (Meeus/Jones/Butcher)."""
-    a = year % 19
-    b, c = divmod(year, 100)
-    d, e = divmod(b, 4)
-    f = (b + 8) // 25
-    g = (b - f + 1) // 3
-    h = (19 * a + b - d - g + 15) % 30
-    i, k = divmod(c, 4)
-    L = (32 + 2 * e + 2 * i - h - k) % 7
-    m = (a + 11 * h + 22 * L) // 451
-    month, day = divmod(h + L - 7 * m + 114, 31)
-    return date(year, month, day + 1)
-
-
-def days_of_rest(country_code, year):
-    """Return [(date, name, variable)] of the days of rest for one year."""
-    fixed, easter = RULES[country_code]
-    out = []
-    for month, day, name, from_year, to_year, skipped in fixed:
-        if from_year and year < from_year or to_year and year > to_year or year in skipped:
-            continue
-        out.append((date(year, month, day), name, False))
-    sunday = easter_sunday(year)
-    for offset, name, from_year in easter:
-        if from_year and year < from_year:
-            continue
-        out.append((sunday + timedelta(days=offset), name, True))
-    return sorted(out)
 
 
 class CalendarPublicHoliday(models.Model):

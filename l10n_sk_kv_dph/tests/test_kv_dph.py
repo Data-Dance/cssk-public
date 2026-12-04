@@ -197,6 +197,35 @@ class TestSkKvDphCompute(AccountTestInvoicingCommon):
             "statement_type_id": self._sk_type("R").id,
         })
 
+    def _bad_debt_23(self):
+        return self.env.ref("account.%s_vy_bad_debt_23" % self.company.id)
+
+    def test_par25a_opravny_doklad_goes_to_c1_for_an_identified_payer(self):
+        """§ 25a creditor relief — the opravný doklad (dobropis) belongs in
+        oddiel C.1 when issued to an identified platiteľ, which is Money S3's
+        ``21U R26``. Booked as an ``out_refund`` carrying the bad-debt tax, so
+        the reduction reaches r26/r27 on the return at the same time."""
+        inv = self.init_invoice(
+            "out_refund", partner=self.partner_a, invoice_date="2026-06-10",
+            amounts=[1000.0], taxes=self._bad_debt_23(), post=True)
+        line = inv.invoice_line_ids.filtered(
+            lambda l: l.tax_ids and not l.tax_line_id)[:1]
+        self.assertEqual(line._cssk_resolve_section_code(), "C.1")
+
+    def test_par25a_opravny_doklad_goes_to_d2_for_a_non_platitel(self):
+        """Debtor ceased or never a platiteľ: the relief has no identified
+        payer and belongs in D.2, Money S3's ``21U R26D2``. The same
+        taxable-person test that routes any outbound supply decides it."""
+        fo = self.env["res.partner"].create({
+            "name": "FO nepodnikateľ",
+            "country_id": self.env.ref("base.sk").id})
+        inv = self.init_invoice(
+            "out_refund", partner=fo, invoice_date="2026-06-10",
+            amounts=[1000.0], taxes=self._bad_debt_23(), post=True)
+        line = inv.invoice_line_ids.filtered(
+            lambda l: l.tax_ids and not l.tax_line_id)[:1]
+        self.assertEqual(line._cssk_resolve_section_code(), "D.2")
+
     def test_a_period_the_version_does_not_allow_is_refused(self):
         """``allow_monthly`` / ``allow_quarterly`` on the version used to be
         stored and never read, so switching one off changed nothing."""
@@ -1069,6 +1098,31 @@ class TestSkKvDphCompute(AccountTestInvoicingCommon):
         st.action_compute_lines()
         self.assertFalse(st.sk_section_b2_ids)
         self.assertFalse(st.sk_section_b31_ids)
+
+    def test_a_credit_note_outside_the_scope_of_vat_is_not_a_C2_row(self):
+        """A received credit note under an untagged 0 % purchase tax (a
+        flight or a foreign toll, l10n_sk_vat_return's 0 % MIMO) corrects no
+        deduction: no section, and so no supplier numbers to ask for at
+        posting. A 0 % tax that carries a tax grid keeps its C.2 row."""
+        out = self.tax_purchase.copy({"name": "0% out of scope", "amount": 0.0})
+        (out.invoice_repartition_line_ids
+         | out.refund_repartition_line_ids).tag_ids = False
+        credit = self.init_invoice(
+            "in_refund", partner=self.partner_a, invoice_date="2026-06-12",
+            amounts=[100.0], taxes=out, post=True)
+        self.assertFalse(
+            [c for c in credit.line_ids.mapped("cssk_control_section_code") if c])
+        tagged_zero = self.tax_purchase.copy({"name": "0% tagged", "amount": 0.0})
+        self.assertTrue(tagged_zero.refund_repartition_line_ids.tag_ids)
+        credit = self.init_invoice(
+            "in_refund", partner=self.partner_a, invoice_date="2026-06-12",
+            amounts=[100.0], taxes=tagged_zero, post=False)
+        credit.ref = "DOB-1"
+        credit.cssk_control_original_ref = "DF-2026-0315"
+        self._post_unchecked(credit)
+        self.assertEqual(
+            set(credit.invoice_line_ids.mapped("cssk_control_section_code")),
+            {"C.2"})
 
     def test_a_domestic_reverse_charge_is_still_reported_though_zero_rated(self):
         """The exclusion must not empty A.2, which is zero-rated by design.
@@ -2282,6 +2336,68 @@ class TestSkKvDphCompute(AccountTestInvoicingCommon):
         for name in ("cssk_vat_direction", "cssk_vat_correction",
                      "cssk_control_partner_vat_override"):
             self.assertIn('name="%s"' % name, move)
+
+    def _cash_sale(self, partner, amount, date="2026-06-11"):
+        """A taxed retail sale booked straight into the cash journal."""
+        cash = self.company_data["default_journal_cash"]
+        move = self.env["account.move"].create({
+            "move_type": "entry", "date": date, "journal_id": cash.id,
+            "partner_id": partner.id if partner else False,
+            # An entry has no move_type direction; it declares one.
+            "cssk_vat_direction": "sale",
+            "line_ids": [
+                (0, 0, {"account_id": self.company_data["default_account_revenue"].id,
+                        "partner_id": partner.id if partner else False,
+                        "debit": 0.0 if amount > 0 else -amount,
+                        "credit": amount if amount > 0 else 0.0,
+                        "tax_ids": [(6, 0, self.tax_sale.ids)]}),
+                (0, 0, {"account_id": cash.default_account_id.id,
+                        "partner_id": partner.id if partner else False,
+                        "debit": amount if amount > 0 else 0.0,
+                        "credit": 0.0 if amount > 0 else -amount}),
+            ],
+        })
+        move.action_post()
+        return move
+
+    def test_a_cash_voucher_sale_to_a_private_person_is_d1(self):
+        """A taxed sale booked in a CASH journal is a pokladničný doklad, and
+        a payer takes cash only through eKasa, so it is D.1 turnover without
+        any journal override — KROS Omega's default for its cash book (PD).
+        A refund through the register nets in D.1 too."""
+        person = self.env["res.partner"].create({"name": "Zákazník"})
+        sale = self._cash_sale(person, 100.0)
+        line = sale.line_ids.filtered(lambda l: l.tax_ids)[:1]
+        self.assertEqual(line.cssk_control_section_code, "D.1")
+        refund = self._cash_sale(person, -40.0, date="2026-06-12")
+        st = self._make_statement()
+        st.action_compute_lines()
+        self.assertEqual(
+            refund.line_ids.filtered(lambda l: l.tax_ids)[:1]
+            .cssk_control_section_code, "D.1")
+        self.assertEqual(len(st.sk_section_d1_ids), 1)
+        self.assertAlmostEqual(st.sk_section_d1_ids.total_tax_base, 60.0, 2)
+        self.assertFalse(st.sk_section_d2_ids, "not also in D.2")
+
+    def test_a_cash_voucher_sale_to_a_business_stays_a1(self):
+        """Only a customer who is not a taxable person goes to D.1."""
+        sale = self._cash_sale(self.partner_a, 100.0)
+        line = sale.line_ids.filtered(lambda l: l.tax_ids)[:1]
+        self.assertEqual(line.cssk_control_section_code, "A.1")
+
+    def test_an_invoice_paid_in_cash_stays_d2(self):
+        """eKasa records the payment of an invoice as "úhrada faktúry", which
+        is not turnover: the invoice stays in D.2."""
+        person = self.env["res.partner"].create({"name": "Zákazník"})
+        inv = self.init_invoice(
+            "out_invoice", partner=person, invoice_date="2026-06-10",
+            amounts=[100.0], taxes=self.tax_sale, post=True)
+        self.env["account.payment.register"].with_context(
+            active_model="account.move", active_ids=inv.ids).create({
+                "journal_id": self.company_data["default_journal_cash"].id,
+            })._create_payments()
+        line = inv.invoice_line_ids[:1]
+        self.assertEqual(line.cssk_control_section_code, "D.2")
 
     def test_a_section_row_can_be_overridden_from_the_form(self):
         """Rows had an Override that survived a recompute, but every section

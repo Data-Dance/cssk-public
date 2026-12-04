@@ -11,6 +11,8 @@ import logging
 from xml.etree import ElementTree
 from zoneinfo import ZoneInfo
 
+from psycopg2.errors import SerializationFailure
+
 from odoo import _, api, fields, models
 
 from ..exceptions import RetryableJobError
@@ -1280,6 +1282,45 @@ class EdiMessage(models.Model):
         self._edi_cancel()
         return True
 
+    def _edi_send_blocked_reason(self):
+        """Why this outbound message must no longer go out, or ``False``.
+
+        Asked at the moment of sending, after the row is locked: the document
+        it was generated for may have changed since it was queued. Nothing here;
+        a document family overrides it (``edi_base_peppol``: the invoice is no
+        longer posted)."""
+        self.ensure_one()
+        return False
+
+    def _edi_claim_for_send(self):
+        """Lock this message for the length of its send and say whether it
+        may still go.
+
+        The counterpart of :meth:`action_cancel`, which locks before it
+        withdraws: whichever takes the row first wins, and the other sees what
+        it did. Raises ``LockError`` when someone holds the row (it is being
+        cancelled or edited right now: try later).
+
+        It may go from any of :attr:`SENDABLE_STATES` short of the provider:
+        ``queued`` is the usual case, ``error`` is where a job runner records
+        a temporary failure before it retries (GRiT), and ``draft`` / ``ready``
+        keep a direct call to a connector working. Anything else — cancelled,
+        or already with the provider — is left as it is. One whose document refuses it
+        (:meth:`_edi_send_blocked_reason`) is cancelled with that reason."""
+        self.ensure_one()
+        self.lock_for_update(allow_referencing=True)
+        self.invalidate_recordset(["state", "provider_interchange_id"])
+        if (self.state not in self.SENDABLE_STATES
+                or self._edi_was_transmitted()):
+            _logger.info(
+                "edi.message %s is %s, not sent", self.id, self.state)
+            return False
+        reason = self._edi_send_blocked_reason()
+        if reason:
+            self._edi_cancel(reason=reason)
+            return False
+        return True
+
     def _edi_supersede_unsent(self, reason):
         """Cancel the messages in ``self`` that are still waiting for someone
         to send them (``draft`` / ``ready``), because a newer one for the same
@@ -1399,7 +1440,15 @@ class EdiMessage(models.Model):
                 # must not hold up the rest of the run, and the failure belongs
                 # on that message rather than in a traceback nobody reads.
                 with self.env.cr.savepoint():
-                    connector._send_message(message)
+                    if message._edi_claim_for_send():
+                        connector._send_message(message)
+            except (LockError, SerializationFailure):
+                # Someone holds the row (a cancel, an edit), or changed it
+                # since this run read it: not ours to send now. The next run
+                # looks again, and sends it only if it is still queued.
+                _logger.info(
+                    "EDI cron: %s is being changed elsewhere, skipped",
+                    message.name)
             except RetryableJobError as exception:
                 # The same signal a job runner acts on, honoured the same way:
                 # leave it queued and try again later. Losing this distinction

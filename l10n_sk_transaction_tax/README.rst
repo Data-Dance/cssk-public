@@ -58,7 +58,18 @@ XML validation verifies the form structure; it does not prove receipt by the aut
 
 The accountant records the company's reviewed share of tax already paid by the original payer, with the receipt and allocation in the source reference. The native ledger source is the company's own share; the module does not infer a legal allocation from a third party's total receipt. The same source cannot be claimed beyond its remaining amount across effective filed periods.
 
-Partial-month dates stay inside the reported month. The published official form requires the first date to precede the last date; a one-day period needs an explicit authority/form resolution and is not silently expanded. A foreign non-IBAN refund uses the company's bank account, SWIFT/BIC and actual branch name/city/country, rather than inferring the branch country from the BIC. A complete company-close reconciliation and future vintage 2027 remain open. The statutory deadline is computed as the end of the next month, moved to the next working day under Tax Code section 27(4). A date typed by an operator does not extend the statutory limit; no general discretionary extension is offered. Late regular notices warn; corrections use the computed deadline.
+Partial-month dates stay inside the reported month. The published official form requires the first date to precede the last date; a one-day period needs an explicit authority/form resolution and is not silently expanded. A foreign non-IBAN refund uses the company's bank account, SWIFT/BIC and actual branch name/city/country, rather than inferring the branch country from the BIC. A complete company-close reconciliation and future vintage 2027 remain open. The statutory deadline is computed as the end of the next month, moved to the next working day under Tax Code section 27(4): past Saturdays, Sundays and the days of rest of Act 241/1993 for that year, from ``l10n_cssk_core``. A date typed by an operator does not extend the statutory limit; no general discretionary extension is offered. Late regular notices warn; corrections use the computed deadline.
+
+Filing readiness
+==================
+
+The form shows, above the sheet, what the company still lacks for the notice. The same items block the XML export (and posting the tax from an unfiled notice), with the same message, before anything else is checked. Settings → Accounting → Statutory filing readiness shows the same line for the company.
+
+- Blocks the export: the company is not a Slovak company keeping its books in euro; its IČO is not eight digits; its DIČ is not ten digits; its registered office lacks the name, town, ZIP or country; the submitting person is a natural person without a first name and surname on the notice. They are the checks "Review sources" has always made, now named with where to fix them.
+
+- Check: bank entries of the reported month (or of the exact part of it) that pay money out and are still in draft. A transfer or a withdrawal is taken into the notice from its posted bank entry only, so these cannot be reported yet.
+
+The company's VAT number is not asked for: the notice identifies the payer by its IČO and DIČ.
 
 Scope
 =======
@@ -75,7 +86,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_transaction_tax``
-- **Version:** 19.0.1.1.0
+- **Version:** 19.0.1.2.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_sk_base``, ``l10n_cssk_submission_base``, ``base_iban``

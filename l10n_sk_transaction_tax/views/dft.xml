@@ -23,6 +23,15 @@
                     <button name="action_reset_to_draft" type="object" string="Reset filed notice" invisible="state != 'submitted'" groups="account.group_account_manager"/>
                     <field name="state" widget="statusbar"/>
                 </header>
+                <!-- What this company still lacks for the form to export:
+                     the same checks the export enforces
+                     (cssk_filing_readiness.py in l10n_cssk_core). -->
+                <field name="cssk_readiness_count" invisible="1"/>
+                <div class="alert alert-warning mb-0" role="status"
+                     name="cssk_readiness_panel"
+                     invisible="not cssk_readiness_count">
+                    <field name="cssk_readiness_html" nolabel="1" readonly="1"/>
+                </div>
                 <sheet>
                     <group>
                         <group><field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/><field name="period" widget="cssk_period" options="{'period_type': 'month'}" readonly="state != 'draft'"/><field name="period_from" readonly="state != 'draft'"/><field name="period_to" readonly="state != 'draft'"/><field name="signed_on" readonly="state != 'draft'"/><field name="filing_on" readonly="state != 'draft'"/><field name="filing_type" readonly="state != 'draft'"/><field name="original_return_id" readonly="state != 'draft'"/><field name="discovery_date" readonly="state != 'draft'" invisible="filing_type != 'additional'"/></group>

@@ -8,6 +8,37 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.2.0] — 2026-12-01
+-------------------------
+
+Added
+~~~~~
+
+- **Filing readiness panel** on the vyúčtování (DPSVD2), the oznámení
+  (DPSHL1) and the hlášení (DPSZD1), and a line for each in Settings: the
+  finanční úřad and DIČ the export already refused, and, as on the DPH forms,
+  who files and the name of the natural person or of the person entitled to
+  sign. The vyúčtování adds entries still in draft on its withholding accounts
+  up to the payment cutoff, which its computation leaves out, and an account
+  shared with the statement of the other kind of income in the same year.
+
+Changed
+~~~~~~~
+
+- The documents' check names the company's blocking items exactly as the
+  panel does, instead of its own "The company has no tax office (c_ufo_cil)".
+
+[19.0.1.1.3] — 2026-12-01
+-------------------------
+
+Fixed
+~~~~~
+- **Lhůta oznámení** (DPSHL1) and **Lhůta hlášení** (DPSZD1) move to the
+  next working day when they fall on a Saturday, a Sunday or a svátek
+  (§ 33 odst. 4 daňového řádu). The exempt income of 2025 showed Saturday
+  31 January 2026; it is Monday 2 February. ř. 29a *Datum splatnosti* keeps
+  the date § 38d odst. 3 states.
+
 [19.0.1.1.2] — 2026-11-26
 -------------------------
 

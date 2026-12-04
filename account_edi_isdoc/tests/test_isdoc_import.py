@@ -213,6 +213,30 @@ class TestISDOCImport(AccountTestInvoicingCommon):
         self.assertNotEqual(invoice.partner_id, other)
         self.assertEqual(invoice.partner_id.name, "Dodavatel s.r.o.")
 
+    def test_an_ico_agreed_by_the_dic_is_trusted(self):
+        """Same IČO, and the same DIČ written differently (spaces, no prefix
+        on a Czech partner): the IČO match stands."""
+        for vat in ('CZ12345679', 'cz 1234 5679', '12345679'):
+            with self.subTest(vat=vat):
+                known = self.env['res.partner'].create({
+                    'name': "Dodavatel (smluvní název)",
+                    'company_registry': '12345679', 'vat': vat,
+                    'country_id': self.env.ref('base.cz').id,
+                    'is_company': True})
+                invoice = self._import(INVOICE.encode())
+                self.assertEqual(invoice.partner_id, known)
+                known.company_registry = False  # out of the next round's way
+
+    def test_vat_is_equal(self):
+        isdoc = self.env['account.edi.xml.isdoc']
+        cz = self.env.ref('base.cz')
+        gr = self.env.ref('base.gr')
+        self.assertTrue(isdoc._vat_is_equal('CZ12345679', 'CZ 123 45 679', cz))
+        self.assertTrue(isdoc._vat_is_equal('12345679', 'CZ12345679', cz))
+        self.assertTrue(isdoc._vat_is_equal('123456789', 'EL123456789', gr))
+        self.assertFalse(isdoc._vat_is_equal('CZ29261783', 'CZ12345679', cz))
+        self.assertFalse(isdoc._vat_is_equal('SK12345679', 'CZ12345679', cz))
+
     def test_a_vendor_created_by_the_import_keeps_its_ico(self):
         invoice = self._import(INVOICE.encode())
         self.assertEqual(invoice.partner_id.company_registry, '12345679')

@@ -22,7 +22,7 @@ The Slovak layer of the shared VAT-return engine. It supplies:
 
 - the difference row of a *dodatočné daňové priznanie* filled from the original return;
 
-- purchase taxes for **services received from the EU**, which the stock chart lacks;
+- purchase taxes for **services received from the EU**, which the stock chart lacks, and a 0 % purchase tax for `purchases outside the scope of Slovak VAT <#out-of-scope>`__ (a flight, a foreign toll);
 
 - a wizard for the **§ 53b correction** of deducted tax on unpaid bills;
 
@@ -164,6 +164,17 @@ Odoo's Slovak chart maps every purchase tax, under the *Eu intra* fiscal positio
 
 Set the *S* tax as the vendor tax of your service products. On a bill from an EU supplier the fiscal position then replaces it with the *EÚ S* tax; goods keep their usual tax and still go to rows 07/08. The taxes are added to every Slovak company when the module is installed or upgraded, only where missing.
 
+Purchases outside the scope of Slovak VAT
+===========================================
+
+A flight is taxed where the transport takes place (§ 16 ods. 4), a foreign toll or vignette carries the foreign state's VAT (§ 16 ods. 1): neither has Slovak VAT, and neither is self-assessed. Booked with no tax at all, such a line looks exactly like a forgotten self-assessment, and the guardrails flag it. The module adds the purchase tax **0 % MIMO** (*0% OUT*, "Nákup mimo predmetu dane v tuzemsku") for them:
+
+- 0 %, for services and goods alike, mapped by no fiscal position;
+
+- **no tax grid**, on purpose: the purchase is on no row of the return, in no section of KV DPH and not on the EC sales list. The readiness panel and the guardrails treat an untagged 0 % purchase tax as outside the scope, not as missing from the return.
+
+Use it only for purchases with no Slovak VAT and no self-assessment. A service from an EU supplier whose place of supply is Slovakia is *EÚ S* (above), not this. The tax is added to every Slovak company when the module is installed or upgraded, only where missing.
+
 Exempt supplies: rows 13, 14 and 15
 =====================================
 
@@ -240,7 +251,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_vat_return``
-- **Version:** 19.0.1.17.0
+- **Version:** 19.0.1.22.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_vat_return_base``, ``l10n_sk``, ``l10n_sk_statutory``

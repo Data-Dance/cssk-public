@@ -1,0 +1,111 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cssk_guardrails_purchase
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 22:13+0000\n"
+"PO-Revision-Date: 2026-12-01 22:13+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_cssk_guardrails_purchase
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails_purchase.rule_bill_qty_not_received
+msgid ""
+"A vendor bill line for goods whose purchase order line has been billed for "
+"more than was received. After matching the purchase order with the bill, the"
+" quantity and the amounts do not reach the bill: the goods have not been "
+"received. Quantities are compared in the order line's unit of measure, for "
+"this bill and the order line's earlier bills together, so the bill that goes"
+" over is the one reported. Services, and order lines whose received quantity"
+" is entered by hand, are left alone."
+msgstr ""
+
+#. module: l10n_cssk_guardrails_purchase
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails_purchase.rule_bill_price_not_po
+msgid ""
+"A vendor bill line whose unit price after discount differs from its purchase"
+" order line's by more than the currency's rounding. The order's price is "
+"converted to the bill's unit of measure. A bill in another currency than the"
+" order is left alone."
+msgstr ""
+
+#. module: l10n_cssk_guardrails_purchase
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_purchase/models/cssk_guardrail_engine.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails_purchase.rule_bill_price_not_po
+msgid "Billed price differs from the purchase order"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_purchase
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_purchase/models/cssk_guardrail_engine.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails_purchase.rule_bill_qty_not_received
+msgid "Billed quantity not received"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_purchase
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails_purchase.field_cssk_guardrail_engine__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_purchase
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails_purchase.field_cssk_guardrail_engine__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_purchase
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails_purchase.rule_bill_qty_not_received
+msgid ""
+"Inventory: has the receipt of the purchase order been validated? Validate it with the quantities actually received.\n"
+"If less was delivered than billed, the bill should carry only the received quantity: reset it to draft and correct the quantity, or ask the supplier for a credit note.\n"
+"Product, Purchase tab: is the Control Policy \"On received quantities\"? Then Odoo proposes on the bill only what has been received."
+msgstr ""
+
+#. module: l10n_cssk_guardrails_purchase
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_purchase/models/cssk_guardrail_engine.py:0
+msgid ""
+"More has been billed than received on the purchase order:\n"
+"%s"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_purchase
+#: model:ir.model,name:l10n_cssk_guardrails_purchase.model_cssk_guardrail_engine
+msgid "Statutory checks: rule evaluation"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_purchase
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_purchase/models/cssk_guardrail_engine.py:0
+msgid ""
+"The unit price on the bill is not the one on the purchase order:\n"
+"%s"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_purchase
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails_purchase.rule_bill_price_not_po
+msgid ""
+"Which price is right? If the supplier's price is right, correct the price on the purchase order (and the vendor pricelist on the product, for the next orders), then create the bill from the order again.\n"
+"If the order's price is right, the bill was changed by hand or the supplier billed another price: ask the supplier for a corrected invoice or a credit note."
+msgstr ""
+
+#. module: l10n_cssk_guardrails_purchase
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_purchase/models/cssk_guardrail_engine.py:0
+msgid ""
+"• %(line)s (%(order)s): billed %(billed)s %(uom)s, received %(received)s "
+"%(uom)s"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_purchase
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_purchase/models/cssk_guardrail_engine.py:0
+msgid "• %(line)s (%(order)s): billed %(billed)s, ordered %(ordered)s"
+msgstr ""

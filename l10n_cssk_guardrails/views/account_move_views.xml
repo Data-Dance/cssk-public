@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_cssk_guardrails" model="ir.ui.view">
+        <field name="name">account.move.form.cssk.guardrails</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning mb-0" role="alert" name="cssk_guardrail_banner" invisible="not cssk_guardrail_banner">
+                    <field name="cssk_guardrail_banner" nolabel="1" readonly="1"/>
+                    <div class="mt-2">
+                        <button name="action_cssk_guardrail_dismiss" type="object" string="Dismiss with a reason"
+                                class="btn btn-sm btn-secondary" icon="fa-check" groups="account.group_account_invoice"/>
+                        <button name="action_cssk_guardrail_findings" type="object" string="Findings"
+                                class="btn btn-sm btn-link" icon="fa-list" groups="account.group_account_invoice"/>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

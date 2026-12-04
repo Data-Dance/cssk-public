@@ -29,6 +29,10 @@
                             <label for="l10n_cz_eet2_certificate_id" class="col-lg-4 o_light_label"/>
                             <field name="l10n_cz_eet2_certificate_id"/>
                         </div>
+                        <div class="alert alert-warning mt-2 mb-2" role="alert"
+                            invisible="not l10n_cz_eet2_certificate_warning">
+                            <field name="l10n_cz_eet2_certificate_warning" nolabel="1"/>
+                        </div>
                         <div class="row">
                             <label for="l10n_cz_eet2_response_timeout" class="col-lg-4 o_light_label"/>
                             <field name="l10n_cz_eet2_response_timeout"/>

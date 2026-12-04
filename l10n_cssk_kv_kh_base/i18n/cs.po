@@ -1328,3 +1328,24 @@ msgstr "např. D.1"
 #: code:addons/l10n_cssk_kv_kh_base/models/cssk_control_statement.py:0
 msgid "recomputed"
 msgstr "přepočteno"
+
+#. module: l10n_cssk_kv_kh_base
+#: model:ir.model.fields,field_description:l10n_cssk_kv_kh_base.field_cssk_control_statement__cssk_readiness_blocking
+msgid "Cssk Readiness Blocking"
+msgstr "Připravenost: blokuje"
+
+#. module: l10n_cssk_kv_kh_base
+#: model:ir.model.fields,field_description:l10n_cssk_kv_kh_base.field_cssk_control_statement__cssk_readiness_count
+msgid "Cssk Readiness Count"
+msgstr "Připravenost: počet položek"
+
+#. module: l10n_cssk_kv_kh_base
+#: model:ir.model.fields,field_description:l10n_cssk_kv_kh_base.field_cssk_control_statement__cssk_readiness_html
+msgid "Filing readiness"
+msgstr "Připravenost k podání"
+
+#. module: l10n_cssk_kv_kh_base
+#. odoo-python
+#: code:addons/l10n_cssk_kv_kh_base/models/cssk_control_statement_readiness.py:0
+msgid "Tax '%(tax)s' self-assesses the VAT on %(count)d document(s) of this period from domestic suppliers, but it is not marked 'Reverse charge', so the statement does not report them as a domestic reverse charge. If it is one, tick 'Reverse charge' on the tax; if it is an acquisition from another EU state, the supplier's country is wrong."
+msgstr "Daň „%(tax)s“ samovyměřuje DPH na %(count)d dokladech tohoto období od tuzemských dodavatelů, ale není označena jako „Přenesení daňové povinnosti“, takže je hlášení neuvádí jako tuzemské přenesení. Pokud jím je, označte na dani „Přenesení daňové povinnosti“; jde-li o pořízení z jiného státu EU, dodavatel má nesprávnou zemi."

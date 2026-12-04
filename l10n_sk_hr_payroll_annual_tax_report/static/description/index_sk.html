@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SK Hlásenie o vyúčtovaní dane a o úhrne príjmov zo závislej činnosti</title>
 <meta name="cssk-guide-topic" content="payroll">
-<meta name="cssk-guide-order" content="17">
+<meta name="cssk-guide-order" content="18">
 <meta name="cssk-guide-country" content="sk">
 <style>
 body{margin:0;background:#fff;color:#1f2328;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/l10n_sk_hr_payroll_annual_tax_report/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>SK Hlásenie o vyúčtovaní dane a o úhrne príjmov zo závislej činnosti</h1>
 <p class="cssk-summary">Ročné hlásenie zamestnávateľa o príjmoch zo závislej činnosti, zrazených preddavkoch na daň a daňovom bonuse, s údajmi o každom zamestnancovi, zostavené z výplatných pások roka ako XML pre finančnú správu.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.2.2.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cssk_payroll_declaration_base/static/description/index_sk.html"><code>l10n_cssk_payroll_declaration_base</code></a>, <a href="/l10n_sk_base/static/description/index_sk.html"><code>l10n_sk_base</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.2.2.1</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cssk_payroll_declaration_base/static/description/index_sk.html"><code>l10n_cssk_payroll_declaration_base</code></a>, <a href="/l10n_sk_base/static/description/index_sk.html"><code>l10n_sk_base</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="/l10n_sk_hr_payroll_bundle/static/description/index_sk.html"><code>l10n_sk_hr_payroll_bundle</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Po skončení roka podáva zamestnávateľ, ktorý zráža preddavky na daň, správcovi
@@ -93,7 +93,10 @@ prostredníctvom
    voči oficiálnej schéme <code>rh2023.xsd</code>. Ak niektorému zamestnancovi chýba
    rodné číslo, chyba ho menuje a nič sa nevygeneruje.</li>
 <li>XML si stiahnite z poľa <em>Príloha XML</em> a na portál finančnej správy ho
-   nahrajte sami.</li>
+   nahrajte sami. <strong>Doplňte tam r. 9</strong> (preddavky za rok skutočne odvedené)
+   a podľa neho r. 10 alebo r. 11: výplatné pásky nevedia, čo bolo
+   daňovému úradu zaplatené, takže súbor tieto riadky necháva prázdne
+   a kontrola formulára si ich vyžiada.</li>
 <li>Po podaní kliknite na <strong>Označiť ako odoslané</strong>; podaná kópia sa uchová a
    záznam sa uzamkne. <em>Vrátiť do konceptu</em> ho odomkne.</li>
 </ol>
@@ -145,7 +148,7 @@ k stĺpcu; evidencia musí zabezpečiť aj overený výstup príloh detí. Zákl
 implementácia naďalej odmietne nenulový bonus bez podkladov detí. Tento hook
 nedodáva výpočet nárokov ani nový ročník formulára. Izolovane prešlo 17 testov
 vrátane pôvodného odmietnutia a mosta cez skutočnú metódu stĺpca zamestnanca.</p>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/">Zákon č. 595/2003 Z. z. o dani z príjmov</a></li></ul><p>Text overený voči verzii modulu: 19.0.2.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/">Zákon č. 595/2003 Z. z. o dani z príjmov</a></li></ul><p>Text overený voči verzii modulu: 19.0.2.2.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

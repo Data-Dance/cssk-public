@@ -21,6 +21,7 @@ from lxml import etree
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
+from .prior_result import APPROVAL_PREFIX, undistributed_prior_result
 from .uzpod14_rows import CLAIMED_ANALYTICS, SUVAHA_AKTIVA, SUVAHA_PASIVA, TWO_SIDED, VZS
 from .uzpod14_kontroly import SUCET_BS, SUCET_PL
 
@@ -29,23 +30,15 @@ _logger = logging.getLogger(__name__)
 _XSD_PATH = os.path.join(
     os.path.dirname(__file__), "..", "data", "uzpod-2014.xsd")
 
-# Účet 431 (VH v schvaľovaní) sa zámerne nemapuje — v OTVORENEJ knihe stojí proti
-# neuzavretému začiatočnému stavu tried 5/6 a obe sa z výkazu vypúšťajú spoločne.
-#
-# POZOR, tento predpoklad neplatí vždy. Platí len vtedy, keď sa triedy 5/6
-# na 431 ešte neuzavreli. Ak sa uzávierka KAŽDÝ rok vykonala (a jej zápisy sú
-# vylúčené cez l10n_cssk_closing_journal_ids), potom na 431 nestojí protistrana
-# v triedach 5/6 — je to skutočný zostatok vlastného imania, nahromadený
-# výsledok minulých rokov, ktorý valné zhromaždenie nikdy neschválilo a
-# nerozdelilo na 428/429. Overené na reálnej migrácii: 3 630 289,70 EUR
-# nahromadených za roky 2014–2022, ktoré do súvahy nevstúpili.
-#
-# Bežný výsledok sa NEZDVOJÍ ani v tomto prípade: r100 sa počíta z POHYBU tried
-# 5/6 a uzávierkový zápis bežného roka je vylúčený, takže r100 a zostatok 431 sú
-# disjunktné. Napriek tomu sa 431 nemapuje automaticky — nenulový zostatok na
-# prechodnom účte je ZISTENIE (neschválená závierka), nie chyba mapovania, a
-# jeho preklasifikovanie softvérom by problém zakrylo. Vypisuje ho kontrola
-# BS_UNMAPPED; zaradenie do riadku patrí účtovníkovi a poučeniu k Úč POD 1.
+# Účet 431 (VH v schvaľovaní) nemá vlastný riadok a nemapuje sa vzorcom.
+# Neschválený výsledok minulých rokov stojí buď na 431 (uzávierka sa
+# započítala), alebo ešte v počiatočných zostatkoch tried 5/6 (rok sa
+# neuzavrel, alebo sú uzávierkové denníky z výkazu vylúčené). Súčet
+# −(431 + triedy 5/6 pred obdobím) je v každom prípade ten istý výsledok a po
+# rozdelení na 428/429 je nulový; výkaz ho pridáva do r098 (zisk) alebo r099
+# (strata) — pozri ``prior_result``. Bežný výsledok sa nezdvojí: r100 sa počíta
+# z POHYBU tried 5/6 v období. Nenulová suma je stále zistenie (neschválená
+# závierka), preto ju kontrola BS_PRIOR_RESULT menuje.
 
 
 class L10nSkUzpod(models.Model):
@@ -53,6 +46,7 @@ class L10nSkUzpod(models.Model):
     _description = "SK Annual Statements (UZPODv14)"
     _inherit = ["mail.thread", "cssk.statutory.submission.mixin"]
     _order = "date_to desc, id desc"
+    _cssk_readiness_enabled = True
 
     name = fields.Char(compute="_compute_name", store=True)
     company_id = fields.Many2one(
@@ -197,12 +191,9 @@ class L10nSkUzpod(models.Model):
     def _cssk_unmapped_report(self, balances):
         """``[(code, balance)]`` for accounts this statement maps to no row.
 
-        Account 431 is expected here and is not a gap: in an open ledger it
-        stands against the not-yet-closed opening balance of classes 5/6, and
-        both are left out of the statement together — r100 takes the year's
-        result from the MOVEMENT of 5/6 instead, so that it equals VZS r61 even
-        when last year was never closed. Mapping 431 onto a PASÍVA row on top
-        of that books the result twice.
+        Account 431 is not a gap either: together with the opening balance of
+        classes 5/6 it is last years' undistributed result, which the
+        statement adds to r098 / r099 (``prior_result``).
 
         Účtová trieda 7 sa vynecháva. Trieda 7 sú závierkové a podsúvahové účty
         (701/702/710/711 a podsúvahové 75x–79x s vyrovnávacím účtom 799) — na
@@ -225,7 +216,7 @@ class L10nSkUzpod(models.Model):
             if not (code or "").startswith("7") and code not in off_balance
         }
         return self._cssk_unmapped_codes(
-            probe, self._cssk_uzpod_cells(),
+            probe, self._cssk_uzpod_cells() + [(APPROVAL_PREFIX, [])],
             claimed=CLAIMED_ANALYTICS, tag_codes=self._tag_account_codes())
 
     def _cssk_account_by_code(self):
@@ -323,8 +314,7 @@ class L10nSkUzpod(models.Model):
     # whole euros, so a few cents stranded on a rounding account says nothing.
     # Deliberately far below any balance that could move a statutory row —
     # the point is to catch the 473,762 sitting on an unmapped 131, not to be
-    # quiet. A company whose 431 is properly approved out to 428/429 shows
-    # nothing here; one carrying eight years of it shows the whole balance.
+    # quiet.
     _UNMAPPED_MATERIALITY = 100.0
 
     def _kontroly_values(self, xml_bytes):
@@ -405,12 +395,6 @@ class L10nSkUzpod(models.Model):
         # len "AKTÍVA != PASÍVA o 3 630 289" a nemá kde začať. Presne takto sa
         # sedem syntetík (078, 131, 261, 325, 395, 461, 474) stratilo zo súvahy
         # bez jediného varovania, kým sa výkaz neporovnal s pôvodným systémom.
-        #
-        # Účet 431 sa tu objaví vždy, keď na ňom niečo zostáva — a to je
-        # správne. 431 (výsledok v schvaľovaní) je prechodný účet; nenulový
-        # zostatok k súvahovému dňu znamená, že valné zhromaždenie výsledok
-        # neschválilo a nerozdelilo na 428/429. To je zistenie pre účtovníka,
-        # nie chyba mapovania, ktorú by mal softvér potichu preklasifikovať.
         bs_now = self._balances(self.date_from, self.date_to, False)
         unmapped = [(code, bal) for code, bal in self._cssk_unmapped_report(bs_now)
                     if abs(bal) > self._UNMAPPED_MATERIALITY]
@@ -424,7 +408,30 @@ class L10nSkUzpod(models.Model):
                 + ("; …(%d ďalších)" % (len(unmapped) - 15)
                    if len(unmapped) > 15 else ""),
             })
+        # 6. Neschválený výsledok minulých rokov. Výkaz ho uvádza v r098/r099
+        # (pozri prior_result), no nenulová suma znamená, že valné
+        # zhromaždenie výsledok neschválilo alebo sa nerozdelil na 428/429.
+        prior = undistributed_prior_result(self, self.date_from, self.date_to)
+        if abs(prior) > self._UNMAPPED_MATERIALITY:
+            out.append({
+                "code": "BS_PRIOR_RESULT",
+                "severity": "warning",
+                "desc": "Neschválený výsledok minulých rokov (431 / triedy 5, 6)",
+                "detail": "%.0f vykázané v r%s" % (
+                    prior, "098" if prior > 0 else "099"),
+            })
         return out
+
+    def _cssk_readiness_in_settings(self):
+        """Its items are the financial statement's, which has its own line."""
+        return False
+
+    def _cssk_readiness_issues(self):
+        """Those of the statement it renders through, which is also what its
+        export checks (``_cssk_preflight_export`` below)."""
+        self.ensure_one()
+        return self.env["cssk.fs.statement"].new(
+            {"company_id": self.company_id.id})._cssk_readiness_issues()
 
     def _cssk_preflight_export(self):
         """The same identification check as the statement it renders

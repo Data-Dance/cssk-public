@@ -5,3 +5,5 @@ from . import cssk_vat_return_version
 from . import cssk_vat_return
 from . import account_move_line
 from . import vat_closing
+from . import vat_period_lock
+from . import cssk_vat_return_readiness

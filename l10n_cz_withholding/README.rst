@@ -140,6 +140,8 @@ Oznámení o příjmech plynoucích do zahraničí (DPSHL1)
      - 31 January of the next year
      - the year alone, rate 0, no tax and no payments
 
+A deadline that falls on a Saturday, a Sunday or a svátek moves to the next working day (§ 33 odst. 4 of the daňový řád): the exempt income of 2025 was due on Monday 2 February 2026. The deadline shown moves; ř. 29a keeps the splatnost as § 38d odst. 3 states it.
+
 Exempt interest is notified only for the months in which it exceeds 300 000 Kč for the payee (§ 38da odst. 5 písm. a); the form reminds you, it does not add the month up. A **Následné oznámení** is made from a submitted notice: it is a copy of type N that needs the day the reasons were found and, in the poznámka, which notice it follows.
 
 Hlášení o provedení srážky zajištění daně (DPSZD1)
@@ -153,11 +155,22 @@ Hlášení o provedení srážky zajištění daně (DPSZD1)
 
 3. Type the income in crowns (ř. 08). For A and B the securing (ř. 09) is proposed, rounded UP to whole crowns (§ 38e odst. 5); for C and D type it.
 
-4. Fill the day of the accounting event (ř. 10), the decisive day (ř. 11) and, once paid, the day of the payment (ř. 12). The deadline shown is the end of the month after the decisive day.
+4. Fill the day of the accounting event (ř. 10), the decisive day (ř. 11) and, once paid, the day of the payment (ř. 12). The deadline shown is the end of the month after the decisive day, moved off a Saturday, a Sunday or a svátek to the next working day.
 
 5. **Check**, **Export XML**, load, **Mark as Submitted**.
 
 A regular report for a resident of the Union or the EEA is refused. The rate **E** (0 %) exists for a **Následné hlášení** that takes back a securing made wrongly, and only there.
+
+Filing readiness
+==================
+
+The statement and both documents show, above the sheet, what the company still lacks for them. Settings → Accounting → Filing readiness shows one line per form.
+
+- Blocks the export: no competent finanční úřad (c_ufo_cil) or one that cannot be filed, and no DIČ. The export refused these before; the documents' Check now names the same items, word for word, instead of a second test of the tax office.
+
+- Check: who files (legal entity or natural person) is not set, and the name of the natural person or of the person entitled to sign is missing, as on the DPH forms, since all three carry the same filer block.
+
+- Check, the statement only: journal entries still in draft on its withholding accounts between the start of the period and the payment cutoff, which the computation leaves out; and an account shared with the statement of the other kind of income in the same year, which would count the same tax in both.
 
 Limitations
 =============
@@ -182,7 +195,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_withholding``
-- **Version:** 19.0.1.1.2
+- **Version:** 19.0.1.2.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cz_statutory``

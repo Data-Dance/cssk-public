@@ -79,6 +79,8 @@ In **MOJE daně → DIS+**, register your **evidence units** (*evidenční jedno
 
 *EET 2.0 → Configuration → Certificates*: create a record per certificate, pick its environment, upload the ``.p12`` and enter its password. The EIČ in the certificate and its validity are read from the file. **Test certificate** sends a message in *verification mode*: the gateway checks everything and answers without recording a sale, so you can prove the certificate and the connection on the production gateway without registering anything. A playground certificate can only be used against the playground, and the other way round.
 
+The form also shows which environment the certificate was **issued for**, read from the certificate itself. A yellow warning appears on the certificate and in the settings when something does not fit: the certificate was issued for the other environment than the one recorded, the company sends to another environment than the certificate it has selected, or the EIČ in the certificate is not the company's EIČ. Nothing is blocked; the warning says before the first sale what the gateway would otherwise say by rejecting it.
+
 4. Which payments are registered
 ----------------------------------
 
@@ -101,7 +103,7 @@ Every customer payment then carries its own **EET 2.0 Contact Payment** flag, pr
 How a sale is registered
 ==========================
 
-When a flagged payment is posted, Odoo queues a **message** and the scheduled job sends it within about two minutes. *EET 2.0 → Messages* lists them all, and each payment shows its **EET 2.0 Status**, its **EET 2.0 POK** and an *EET 2.0* button opening its messages.
+When a flagged payment is posted, Odoo queues a **message** and the scheduled job sends it as soon as the payment is saved, normally within seconds. *EET 2.0 → Messages* lists them all, and each payment shows its **EET 2.0 Status**, its **EET 2.0 POK** and an *EET 2.0* button opening its messages.
 
 .. list-table::
    :header-rows: 1
@@ -110,6 +112,8 @@ When a flagged payment is posted, Odoo queues a **message** and the scheduled jo
      - Meaning
    * - To Send, Retry Scheduled
      - Waiting for the next attempt.
+   * - Sending
+     - The request is on its way and no answer is recorded yet. If none arrives, the message is sent again as a repeat.
    * - Accepted
      - The gateway issued a POK. Done.
    * - Verified
@@ -119,7 +123,7 @@ When a flagged payment is posted, Odoo queues a **message** and the scheduled jo
    * - Error
      - The message could not be built, typically because no valid certificate was available. It is retried hourly and re-queued automatically when a certificate is uploaded or selected.
 
-What happens when the gateway is unreachable follows the act: attempts are repeated with growing intervals until 48 hours after the sale, then **every hour for as long as it takes**. A message that crosses the 48-hour line is flagged **Past 48 h** and an activity is raised for an EET 2.0 manager, so the backlog never ages in silence. Every attempt is a new message with a new identifier, as the Financial Administration's methodology requires; the earlier identifiers stay on the record under *Previous attempts*, and the request and response XML are kept for support.
+What happens when the gateway is unreachable follows the act, which wants the message sent as soon as the cause has passed: attempts are repeated after 30 seconds, 1, 2 and 4 minutes and then **every 5 minutes for as long as it takes**, also past the 48 hours. While the gateway cannot be reached at all, one message per run probes it and the rest of the queue goes out the moment it answers. A message that crosses the 48-hour line is flagged **Past 48 h** and an activity is raised for an EET 2.0 manager, so the backlog never ages in silence. Every attempt is a new message with a new identifier, as the Financial Administration's methodology requires; the earlier identifiers stay on the record under *Previous attempts*, and the request and response XML are kept for support. An attempt is put on record before the request leaves, so a sale the gateway may already have is always repeated as a repeat, never sent as new a second time; and an answer is taken only when it names the message that was sent.
 
 **Refunds and reversals.** Resetting a posted payment to draft or cancelling it registers a **negative sale** of the same amount, dated at the reversal, in the same cash register and sequence. Posting the payment again registers a new sale. A customer refund paid out from a flagged journal is registered as a negative sale as well.
 
@@ -147,7 +151,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_eet2``
-- **Version:** 19.0.1.3.1
+- **Version:** 19.0.1.4.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``base``, ``account``, ``mail``

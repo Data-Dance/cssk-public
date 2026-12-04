@@ -217,10 +217,10 @@ Module facts
 ============
 
 - **Technical name:** ``sale_order_advance_invoice``
-- **Version:** 19.0.2.8.6
+- **Version:** 19.0.2.9.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
-- **Requires:** ``sale``, ``sale_management``, ``account_payment``
+- **Requires:** ``sale``, ``sale_management``, ``account_payment``, ``l10n_cssk_core``
 
 Documentation
 =============

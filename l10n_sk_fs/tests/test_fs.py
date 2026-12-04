@@ -313,6 +313,112 @@ class TestSkFsCompute(AccountTestInvoicingCommon):
         self.assertAlmostEqual(rows["s001"], 1200.0, places=2)   # bank
         self.assertAlmostEqual(rows["s001"], rows["s079"], places=2)
 
+    # -- last years' result awaiting approval (účet 431) -----------------
+    def _chart(self, code):
+        return self.env["account.account"].search([
+            ("company_ids", "in", self.company.id), ("code", "=", code)],
+            limit=1)
+
+    def _entry(self, date, lines):
+        move = self.env["account.move"].create({
+            "move_type": "entry", "journal_id": self.journal.id, "date": date,
+            "line_ids": [(0, 0, {"account_id": account.id,
+                                 "debit": max(amount, 0.0),
+                                 "credit": max(-amount, 0.0)})
+                         for account, amount in lines],
+        })
+        move.action_post()
+        return move
+
+    def _suvaha_2026(self, overrides=None):
+        st = self.env["cssk.fs.statement"].create({
+            "company_id": self.company.id, "version_id": self.version.id,
+            "date_from": "2026-01-01", "date_to": "2026-12-31",
+        })
+        st.action_compute_lines()
+        if overrides:
+            for line in st.line_ids.filtered(lambda l: l.code in overrides):
+                line.write({"is_overridden": True,
+                            "manual_value": overrides[line.code]})
+            st.action_compute_lines()
+        return st, {line.code: line.current_value for line in st.line_ids}
+
+    def _profit_2025(self):
+        """2025 earns 600 and the year is not closed (or its closing is left
+        out of the statements): the result is still in classes 5 and 6."""
+        self._entry("2025-06-30", [(self.acc_bank, 600.0),
+                                   (self.acc_rev, -1000.0),
+                                   (self.acc_exp, 400.0)])
+
+    def test_an_unapproved_profit_is_reported_on_r098(self):
+        self._profit_2025()
+        st, rows = self._suvaha_2026()
+        self.assertAlmostEqual(rows["s098"], 600.0, places=2)
+        self.assertAlmostEqual(rows["s100"], 0.0, places=2)
+        self.assertAlmostEqual(rows["s001"], 600.0, places=2)
+        self.assertAlmostEqual(rows["s001"], rows["s079"], places=2)
+        self.assertNotIn("431", st.unmapped_note or "")
+
+    def test_the_distributed_profit_is_not_counted_twice(self):
+        """431 / 428 leaves a debit on 431 against classes 5 and 6."""
+        self._profit_2025()
+        self._entry("2026-05-31", [(self._chart("431000"), 600.0),
+                                   (self._chart("428000"), -600.0)])
+        st, rows = self._suvaha_2026()
+        self.assertAlmostEqual(rows["s098"], 600.0, places=2)
+        self.assertAlmostEqual(rows["s001"], rows["s079"], places=2)
+        self.assertNotIn("431", st.unmapped_note or "")
+
+    def test_a_result_reopened_on_431_is_reported_once(self):
+        """The year was closed and the closing counted in: classes 5 and 6
+        start at zero and the result waits on 431."""
+        self._profit_2025()
+        self._entry("2025-12-31", [(self.acc_rev, 1000.0),
+                                   (self.acc_exp, -400.0),
+                                   (self._chart("431000"), -600.0)])
+        _st, rows = self._suvaha_2026()
+        self.assertAlmostEqual(rows["s098"], 600.0, places=2)
+        self.assertAlmostEqual(rows["s001"], rows["s079"], places=2)
+
+    def test_an_unapproved_loss_is_reported_on_r099(self):
+        self._entry("2025-06-30", [(self.acc_exp, 1000.0),
+                                   (self.acc_rev, -400.0),
+                                   (self.acc_eq, -600.0)])
+        _st, rows = self._suvaha_2026()
+        self.assertAlmostEqual(rows["s099"], -600.0, places=2)
+        self.assertAlmostEqual(rows["s098"], 0.0, places=2)
+        self.assertAlmostEqual(rows["s001"], rows["s079"], places=2)
+
+    def test_the_export_names_an_unapproved_result(self):
+        self._profit_2025()
+        uz = self.env["l10n.sk.uzpod"].create({
+            "company_id": self.company.id,
+            "date_from": "2026-01-01", "date_to": "2026-12-31"})
+        found = {v["code"]: v for v in uz._cssk_uzpod_violations(uz._build_xml())}
+        self.assertNotIn("BS_BALANCE", found)
+        self.assertNotIn("BS_UNMAPPED", found)
+        self.assertEqual(found["BS_PRIOR_RESULT"]["detail"], "600 vykázané v r098")
+
+    def test_an_interim_statement_keeps_this_year_out_of_r098(self):
+        """A priebežná závierka from July: January's result is this year's,
+        not last years'."""
+        self._profit_2025()
+        self._entry("2026-01-15", [(self.acc_bank, 100.0),
+                                   (self.acc_rev, -100.0)])
+        st = self.env["cssk.fs.statement"].create({
+            "company_id": self.company.id, "version_id": self.version.id,
+            "date_from": "2026-07-01", "date_to": "2026-09-30",
+        })
+        st.action_compute_lines()
+        rows = {line.code: line.current_value for line in st.line_ids}
+        self.assertAlmostEqual(rows["s098"], 600.0, places=2)
+
+    def test_an_overridden_r098_keeps_the_figure_typed_in(self):
+        self._profit_2025()
+        _st, rows = self._suvaha_2026(overrides={"s098": 450.0})
+        self.assertAlmostEqual(rows["s098"], 450.0, places=2)
+        self.assertAlmostEqual(rows["s097"], 450.0, places=2)
+
     def test_a_two_sided_account_lands_on_one_side_only(self):
         """481 is a deferred tax ASSET in debit and a LIABILITY in credit.
 

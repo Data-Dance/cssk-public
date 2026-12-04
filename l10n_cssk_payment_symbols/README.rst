@@ -202,7 +202,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_payment_symbols``
-- **Version:** 19.0.1.5.1
+- **Version:** 19.0.1.6.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``account``

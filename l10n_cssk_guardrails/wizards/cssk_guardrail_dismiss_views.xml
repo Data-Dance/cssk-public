@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cssk_guardrail_dismiss_view_form" model="ir.ui.view">
+        <field name="name">cssk.guardrail.dismiss.form</field>
+        <field name="model">cssk.guardrail.dismiss</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="finding_ids" nolabel="1" options="{'link': False, 'create': False}">
+                    <list create="false" edit="false">
+                        <field name="rule_id"/>
+                        <field name="record_name"/>
+                    </list>
+                </field>
+                <group>
+                    <field name="reason" placeholder="e.g. The supplier charged Austrian VAT on a hotel stay in Vienna."/>
+                </group>
+                <footer>
+                    <button name="action_dismiss" type="object" string="Dismiss" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cssk_guardrail_dismiss_multi" model="ir.actions.act_window">
+        <field name="name">Dismiss with a reason</field>
+        <field name="res_model">cssk.guardrail.dismiss</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_cssk_guardrail_finding"/>
+        <field name="binding_view_types">list</field>
+        <field name="context">{'default_finding_ids': active_ids}</field>
+    </record>
+</odoo>

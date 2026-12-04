@@ -123,7 +123,7 @@ How the module fills each section. A document with several VAT rates gives one r
    * - D.2
      - Taxable supplies to customers with neither IČ DPH nor IČO (or with no partner), and their credit notes: totals of base and tax at the basic rate (20 % and more) and at the reduced rates.
 
-Outside the statement altogether: intra-EU supplies (they belong in the EC sales list), and supplies to an EU customer **without** Slovak VAT on them. A supply to an EU customer on which Slovak VAT is charged — a private person, typically — is a domestic supply and is reported in A.1 or D.2.
+Outside the statement altogether: intra-EU supplies (they belong in the EC sales list), and supplies to an EU customer **without** Slovak VAT on them. A supply to an EU customer on which Slovak VAT is charged — a private person, typically — is a domestic supply and is reported in A.1 or D.2. Also left out: purchases outside the scope of Slovak VAT booked with an untagged 0 % purchase tax (a flight, a foreign toll; *0 % MIMO* of ``l10n_sk_vat_return``), their credit notes included.
 
 **Dates and amounts.** The supply date (*Den*) is the *Taxable Supply Date*, else the invoice date; for a tax due on payment, the payment date. On a received document of a company whose setting *VAT period of received documents* is *Taxable supply date*, it is the *Delivery Date* where one is filled in, because the taxable supply date then names the period. The deducted tax (*Odpočítaná daň*) on B.1, B.2, C.2 and B.3 is the part of the tax its repartition sends to the VAT account: a vehicle tax that deducts 50 % reports half. A § 50 coefficient is honoured the same way only if it is set in the tax's repartition. Both the tax and the deducted tax of a row are the amounts posted on the document's tax lines, cent for cent — also where the VAT of a bill was corrected by hand to the supplier's printed figure — so the statement adds up to the VAT return of the same period.
 
@@ -186,7 +186,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_kv_dph``
-- **Version:** 19.0.2.13.0
+- **Version:** 19.0.2.14.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_kv_kh_base``, ``l10n_sk``

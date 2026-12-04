@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cssk_ec_summary_statement_view_form_guardrails" model="ir.ui.view">
+        <field name="name">cssk.ec.summary.statement.form.guardrails</field>
+        <field name="model">cssk.ec.summary.statement</field>
+        <field name="inherit_id" ref="l10n_cssk_ec_summary_base.cssk_ec_summary_statement_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_cssk_guardrail_issues" type="object"
+                        class="oe_stat_button" icon="fa-exclamation-triangle"
+                        invisible="cssk_guardrail_issue_count == 0">
+                    <field name="cssk_guardrail_issue_count" widget="statinfo"
+                           string="Documents with issues"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

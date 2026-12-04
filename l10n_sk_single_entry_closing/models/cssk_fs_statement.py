@@ -71,10 +71,11 @@ class CsskFsStatement(models.Model):
         DIČ is the Slovak DIČ (``l10n_sk_dic``), not the IČ DPH: a fyzická
         osoba in JÚ is often not a VAT payer at all, and when she is the
         IČ DPH is a different number. The IČ DPH minus its "SK" is only the
-        fallback for a database that has no DIČ field. SK NACE comes from the
-        partner's NACE code when ``partner_nace`` provides one; without it the
-        optional ``skNace`` element is left out rather than filed as
-        00.00.0, which is not a code.
+        fallback for a database that has no DIČ field. SK NACE is the
+        partner's NACE code (``partner_nace``, a dependency since the form
+        refuses a file without it: "Polozka 'SK NACE' musi byť vyplnená").
+        Where it is still empty the ``skNace`` element is left out rather
+        than filed as 00.00.0, which is not a code.
         """
         self.ensure_one()
         company = self.company_id

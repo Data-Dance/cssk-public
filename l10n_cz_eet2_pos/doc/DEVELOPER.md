@@ -42,12 +42,22 @@ Not user documentation: this file is not rendered into a page.
 ## Field mapping (order → Trzba)
 `eic_popl`←company · `id_jednotky`←config/company · `id_pokl`←config/name ·
 `porad_cis`←`pos_reference` (sanitized ≤25) · `dat_trzby`←latest
-`payment_ids.payment_date` (falls back to `date_order`) · `celk_trzba`←
+`payment_date` of the contact payment lines, `is_change` lines excluded (the
+server creates the change line at sync time; falls back to any tendered line,
+then `date_order`) · `celk_trzba`←
 the sum of the contact payment lines, converted to CZK by the base module when the POS runs in another
 currency. Gift-card / eWallet top-ups and redemptions are mapped to
 `urceno_cerp_zuct` / `cerp_zuct` by `l10n_cz_eet2_pos_loyalty`.
 
 ## Notes
+`_process_order` only creates and queues the message (due after the response
+time limit plus 10 s, with the cron triggered for that moment). The send
+happens in the till's next request, `get_l10n_cz_eet2_pos_data`, after the
+order's transaction has committed: a message sent from inside the sync could
+be accepted for an order that is then rolled back, or go out twice when Odoo
+replays the request. That request sends only a message still in `to_send`;
+one the cron has already tried is left to the cron.
+
 The synchronous send blocks the UI during payment validation for at most the
 company's *EET 2.0 Response Time Limit* (mezní doba odezvy, § 19 ZoET, default
 5 s). If the POK does not arrive in time the sale still completes and the

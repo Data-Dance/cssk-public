@@ -1,7 +1,7 @@
 ---
 title: Public Holidays: Slovakia and Czech Republic
 summary: Generates the Slovak and Czech days of rest into the OCA public holiday calendar, year by year, with the statutory exceptions, and keeps the Slovak ones as public holidays of the working schedules.
-verified: 19.0.1.0.2
+verified: 19.0.1.1.0
 ---
 
 ## What it is for {#purpose}
@@ -33,6 +33,11 @@ module applies:
 **Czech Republic** — [§ 1 to § 3 of Act No. 245/2000 Coll.](law:cz/2000/245):
 1 January, Good Friday (since 2016), Easter Monday, 1 May, 8 May, 5 July,
 6 July, 28 September, 28 October, 17 November and 24–26 December.
+
+The rules themselves live in `l10n_cssk_core`, which this module requires,
+because the statutory filing deadlines of the localization move past the
+same days of rest. Editing or deleting a line here changes leave and
+attendance, never a filing deadline.
 
 ## How it runs {#usage}
 

@@ -1,7 +1,7 @@
 ---
 title: Point of Sale — Czech EET 2.0
 summary: Registers every paid Point of Sale order with the Czech EET 2.0 system at the moment of payment — the contact part of the payment only — prints the confirmation code on the receipt, and tells the customer when a sale will be reported later.
-verified: 19.0.1.3.1
+verified: 19.0.1.4.0
 ---
 
 ## What it is for {#purpose}
@@ -23,7 +23,9 @@ builds on.
 code shown at the till are contact payments and stay on. Switch the flag off
 for a method that stands for money received remotely — a bank transfer
 arriving later, a payment gateway used for pick-up orders — so it is not
-registered.
+registered. A **customer account** method (one without a journal) starts with
+the flag off: putting an order on account receives no money, and the sale is
+registered when the customer settles the account in cash or by card.
 
 ### 2. The till {#till}
 
@@ -46,8 +48,10 @@ order paid half in cash and half through a method flagged remote reports the
 cash half, and an order with no contact money reports nothing and says so in
 its chatter. Change given back nets out.
 
-- **Time of sale** is the time of the last payment, which is the moment the
-  law looks at for a card or QR payment.
+- **Time of sale** is the time of the last contact payment, which is the
+  moment the law looks at for a card or QR payment. The change line does not
+  count: Odoo adds it when the order reaches the server, so an order paid
+  while the till was offline keeps the time it was paid at.
 - **A refund** registers the negative sum of the money paid back through
   contact methods — the storno form the act prescribes.
 - **Gift cards and e-wallets** sold or redeemed at the till are reported in the
@@ -59,16 +63,16 @@ its chatter. Change given back nets out.
 
 ## At the till and on the receipt {#receipt}
 
-When the cashier validates the payment, the till blocks for at most the
-company's **response time limit** (5 seconds by default) while the message is
-sent. The receipt then prints an **EET 2.0** block with the POK; on the
+When the cashier validates the payment, the order is saved on the server first
+and the message is sent right after; the till blocks for at most the
+company's **response time limit** (5 seconds by default) while it waits. The receipt then prints an **EET 2.0** block with the POK; on the
 playground it adds *NEPRODUKČNÍ / TEST*.
 
 When the gateway does not answer in time or the till is offline, the sale still
 goes through and the receipt prints **Tržba bude odeslána dodatečně** — the
 sale will be reported later. The scheduled job keeps sending until the gateway
-accepts, within 48 hours and hourly after that, so nothing has to be done at
-the till. A message the gateway rejected for good prints nothing.
+accepts, every few minutes for as long as it takes, so nothing has to be done
+at the till. A message the gateway rejected for good prints nothing.
 
 The order in the back office (*Point of Sale → Orders*) shows its **EET 2.0
 Status** and **EET 2.0 POK**, and a **Resend to EET** button for an order whose

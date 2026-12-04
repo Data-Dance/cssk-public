@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The phase-1 rules. Metadata only: each record's behaviour is the engine
+    method _rule_<code>. Statute references were verified on 2026-11-30
+    (design note "statutory-consistency-checks-design.md"); they are the
+    statute's own wording and stay untranslated.
+
+    banner: whether the rule qualifies for the document banner (design note
+    § 6: false positives under 5 % of its findings, measured on real data).
+    Measured on prod, 2023-01-01 to 2026-11-30, by the owner's triage of every
+    finding (2026-11-30). Only per-record "warn" rules are candidates; the
+    "detect" rules need the period and stay in the sweep.
+
+    rule                            findings  false pos.  banner
+    PARTNER_VIES                         32      0         yes
+    SALE_DOMESTIC_VAT_EU                  0      0 of 70   yes  (70 sales to
+                                                                EU customers)
+    PARTNER_VAT_PREFIX                    0      0         yes  (after the
+                                                                phase-1 fix)
+    PARTNER_EU_NO_COUNTRY                 0      0         yes
+    SALE_EU_GOODS_NO_VAT_ID               0      -         no   (no goods
+                                                                sold to the
+                                                                EU: unmeasured)
+    PURCHASE_EU_NO_SELF_ASSESSMENT        7      3 (43 %)  no
+    TAX_NO_TAGS, FPOS_ORDER               0      -         no   (detect)
+
+    Accounting rules (2026-12-01): INVOICE_NO_RECEIVABLE, LINE_NO_TAX and
+    LINE_TAX_OVERRIDDEN are on the banner by the owner's decision, from the
+    accountant's list of her most common errors, NOT by the measurement
+    above. Read-only counts on prod, documents with a finding / documents
+    with product lines, posted 2023-01-01 to 2026-12-01 (re-measured
+    2026-12-01 after leaving out rounding lines and advance deductions):
+
+    rule                    bills 2026  bills 2023-25  inv. 2026  inv. 2023-25
+    INVOICE_NO_RECEIVABLE        0            0            0           0
+    LINE_NO_TAX              27 of 85     40 of 101     0 of 56     9 of 82
+    LINE_TAX_OVERRIDDEN      10 of 85     21 of 101    24 of 56    36 of 82
+
+    LINE_NO_TAX: nearly all purchases outside the scope of VAT (non-payer
+    suppliers, vignettes, flights, fines, device instalments) and exports
+    booked with no tax instead of a 0 % tax, which the accountant's rule
+    counts as the error. LINE_TAX_OVERRIDDEN (lines with no tax left to
+    LINE_NO_TAX): the sales are domestic services carrying the 23 % tax
+    while the domestic fiscal positions, since 2026-11-22, map it to a
+    goods-only 23 % tax (a setting to question: Odoo now proposes the goods
+    tax for services); the bills are mostly the EU services tax chosen by
+    hand where the EU fiscal position maps the generic products' purchase
+    tax to the goods-acquisition tax. Neither is triaged one by one.
+    PARTNER_ACCOUNT_TYPE stays in the sweep: in 19.0 a new invoice to such a
+    contact cannot be saved at all, so the banner would never show it, and
+    INVOICE_NO_RECEIVABLE carries the documents. PAYMENT_UNMATCHED is a
+    detect rule (it needs the partner's other documents).
+
+    banner is the module's verdict and a module update rewrites it; a company
+    takes a qualified rule off its own banner with banner_enabled, which an
+    update leaves alone. Nothing shows anywhere until the company switches
+    the banner on (res.company.cssk_guardrails_banner, default off).
+
+    filing_keys: the filings whose readiness panel lists the rule's results
+    for the filing's period (through the auto-install bridge of each filing;
+    always advisory). A rule is listed where its fault makes THAT form wrong:
+
+    rule                            vat_return  control_statement  ec_summary
+    SALE_DOMESTIC_VAT_EU               yes          yes               -
+    SALE_EU_GOODS_NO_VAT_ID            yes          -                 yes
+    PARTNER_VAT_PREFIX                 -            yes               yes
+    PARTNER_VIES                       -            -                 yes
+    PARTNER_EU_NO_COUNTRY              yes          -                 yes
+    PURCHASE_EU_NO_SELF_ASSESSMENT     yes          yes               -
+    TAX_NO_TAGS                        yes          -                 -
+    FPOS_ORDER                         yes          -                 yes
+    LINE_NO_TAX                        yes          yes               -
+    LINE_TAX_OVERRIDDEN                yes          yes               -
+    PARTNER_ACCOUNT_TYPE, INVOICE_NO_RECEIVABLE, PAYMENT_UNMATCHED: none
+
+    A line with no tax, or with a tax other than the product's mapped one,
+    is missing from both forms or lands on the wrong row. The EC sales list
+    has its own check for a line it leaves out (EC_NOT_IN_STATEMENT). The three
+    accounting rules make the books wrong, not a filing.
+
+    Domestic VAT charged to an EU business lands on the control statement's
+    domestic supplies rows; a missing self-assessment leaves out the
+    received-supplies rows of the reverse charge (SK B.1, CZ A.2), which
+    quote the supplier's VAT number, hence the prefix rule. The control
+    statement selects by tax configuration, not by tags, so TAX_NO_TAGS does
+    not concern it, and it carries no intra-EU supplies, so the exemption
+    rules do not either. PARTNER_VIES is the evidence for the exemption the
+    EC sales list reports.
+
+    fix_hint ("What to check"): one step per line, shown as a list under each
+    finding on the banner and on the finding; the readiness panels show the
+    first step. The steps follow the accountant's rule that Odoo is always
+    right: an unexpected tax is the consequence of the contact, product or
+    fiscal-position settings (or of a wrong expectation), so they send the
+    user to those settings and then to recompute the document, never to
+    overwrite the tax on the line. Most likely cause first. A changed text
+    needs the module's post-migration to clear the old sk/cs translations
+    (cssk.guardrail.rule._reset_fix_translations), or the upgrade keeps them.
+-->
+<odoo>
+    <record id="rule_sale_domestic_vat_eu" model="cssk.guardrail.rule">
+        <field name="code">SALE_DOMESTIC_VAT_EU</field>
+        <field name="banner" eval="True"/>
+        <field name="module">l10n_cssk_guardrails</field>
+        <field name="sequence">10</field>
+        <field name="name">Domestic VAT charged to an EU business</field>
+        <field name="description">A sale to a customer quoting a VAT number of another member state carries domestic VAT. Goods dispatched there are exempt, and a B2B service is taxed where the customer is. Not reported: goods delivered to a domestic address, customers quoting a domestic VAT number, documents under a fiscal position with a foreign VAT number, customers without a VAT number, and customers whose VAT number VIES answered invalid on or before the document date: the exemption cannot then be applied and domestic VAT is right, and the VIES rule reports the number. A number never checked in VIES is still reported.</field>
+        <field name="category">vat</field>
+        <field name="scope">document</field>
+        <field name="level">warn</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="filing_keys">vat_return,control_statement</field>
+        <field name="statute_ref">SK § 43 ods. 1, § 15 ods. 1 ZDPH; CZ § 64 odst. 1, § 9 odst. 1 ZDPH</field>
+        <field name="fix_hint">Contact: are the country and the VAT number with the state prefix (DE…, AT…) filled in?
+Contact: is the VAT number confirmed as valid in VIES? If VIES did not confirm the number, domestic VAT is correct – Odoo is protecting you. Check the number with the customer.
+Fiscal positions: is the position for EU businesses set to apply automatically with "VAT required" ticked, and is there no position ahead of it that pre-empts it?
+Product: does it have a sales tax that the EU fiscal position can map (goods vs. service)?
+Then on the document: Reset to Draft, clear the customer and select it again (Odoo then chooses the fiscal position anew), click "Update Taxes and Accounts", save and confirm.</field>
+        <field name="guide_anchor">sale-domestic-vat-eu</field>
+    </record>
+
+    <record id="rule_sale_eu_goods_no_vat_id" model="cssk.guardrail.rule">
+        <field name="code">SALE_EU_GOODS_NO_VAT_ID</field>
+        <field name="module">l10n_cssk_guardrails</field>
+        <field name="sequence">20</field>
+        <field name="name">Intra-EU 0 % goods without a valid VAT number</field>
+        <field name="description">Goods to another member state at 0 %, while the customer has no VAT number, a non-EU or domestic one, one that fails the check-digit test, or one VIES answered invalid. Goods only: a B2B service to another member state is not an exempt supply. A VAT number never checked in VIES is reported by the VIES rule instead.</field>
+        <field name="category">vat</field>
+        <field name="scope">document</field>
+        <field name="level">warn</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="filing_keys">vat_return,ec_summary</field>
+        <field name="date_from">2020-01-01</field>
+        <field name="statute_ref">SK § 43 ods. 1 písm. b) a ods. 9 ZDPH; CZ § 64 odst. 1 písm. a) a c) ZDPH; čl. 138 ods. 1 písm. b) a ods. 1a smernice 2006/112/ES (smernica 2018/1910)</field>
+        <field name="fix_hint">The VAT number and VIES on the contact; without a valid VAT number, domestic VAT is correct.
+Then recompute the document: Reset to Draft, select the customer again, "Update Taxes and Accounts".</field>
+        <field name="guide_anchor">sale-eu-goods-no-vat-id</field>
+    </record>
+
+    <record id="rule_partner_vat_prefix" model="cssk.guardrail.rule">
+        <field name="code">PARTNER_VAT_PREFIX</field>
+        <field name="banner" eval="True"/>
+        <field name="module">l10n_cssk_guardrails</field>
+        <field name="sequence">30</field>
+        <field name="name">VAT number prefix does not match the country</field>
+        <field name="description">A trading partner's VAT prefix names another state than its country (Greece is EL, never GR; XI only for Northern Ireland, country United Kingdom), or a partner in another member state has a VAT number without a prefix. Unprefixed numbers of domestic partners, and a partner outside the EU quoting an EU number (registered for VAT there), are left alone.</field>
+        <field name="category">vat</field>
+        <field name="scope">partner</field>
+        <field name="level">warn</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="filing_keys">control_statement,ec_summary</field>
+        <field name="statute_ref">SK poučenie SVDPHv20; CZ dphshv_epo2.xsd (EL — Grécko / Řecko, XI — Severné Írsko / Severní Irsko)</field>
+        <field name="fix_hint">On the contact, the country must match the VAT number's prefix (Greece EL, Northern Ireland XI).
+A branch in another state: the VAT number and the country of that same state, as on the customer's documents.</field>
+        <field name="guide_anchor">partner-vat-prefix</field>
+    </record>
+
+    <record id="rule_partner_vies" model="cssk.guardrail.rule">
+        <field name="code">PARTNER_VIES</field>
+        <field name="banner" eval="True"/>
+        <field name="module">l10n_cssk_guardrails</field>
+        <field name="sequence">40</field>
+        <field name="name">VAT number not confirmed in VIES</field>
+        <field name="description">An EU customer or supplier the company traded with in the period, whose VAT number VIES answered invalid, never checked, or last confirmed longer ago than the company allows. The VIES result is the evidence that the customer is identified for VAT.</field>
+        <field name="category">vat</field>
+        <field name="scope">partner</field>
+        <field name="level">warn</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="filing_keys">ec_summary</field>
+        <field name="statute_ref">SK § 43 ods. 1 písm. b) ZDPH; CZ § 64 odst. 1 písm. a) ZDPH</field>
+        <field name="fix_hint">On the contact, check the VAT number in VIES.
+If VIES does not confirm it: a typo, another branch or a cancelled registration – check with the customer.
+Until it is valid, the 0 % exemption cannot be applied and domestic VAT is correct.</field>
+        <field name="guide_anchor">partner-vies</field>
+    </record>
+
+    <record id="rule_partner_eu_no_country" model="cssk.guardrail.rule">
+        <field name="code">PARTNER_EU_NO_COUNTRY</field>
+        <field name="banner" eval="True"/>
+        <field name="module">l10n_cssk_guardrails</field>
+        <field name="sequence">50</field>
+        <field name="name">EU partner without a country</field>
+        <field name="description">A trading partner with an EU VAT number and no country. Filings list partners by member state, and no fiscal position matches a partner without a country.</field>
+        <field name="category">vat</field>
+        <field name="scope">partner</field>
+        <field name="level">warn</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="filing_keys">vat_return,ec_summary</field>
+        <field name="fix_hint">On the contact, fill in the country that matches the VAT number's prefix. Without a country Odoo finds no EU fiscal position and charges domestic VAT.
+Then recompute this partner's draft documents.</field>
+        <field name="guide_anchor">partner-eu-no-country</field>
+    </record>
+
+    <record id="rule_purchase_eu_no_self_assessment" model="cssk.guardrail.rule">
+        <field name="code">PURCHASE_EU_NO_SELF_ASSESSMENT</field>
+        <field name="module">l10n_cssk_guardrails</field>
+        <field name="sequence">60</field>
+        <field name="name">EU supplier's bill without self-assessed VAT</field>
+        <field name="description">A bill from a supplier with a VAT number of another member state, with lines that carry no tax at all. Lines booked with a 0 % purchase tax (outside the scope of domestic VAT, exempt, or the middle person's acquisition in triangular trade) are left alone: that is how to book passenger transport, or a service abroad with the supplier's own VAT (a hotel, fuel, a motorway vignette, a conference). Booked with no tax, those cannot be told from a forgotten self-assessment; dismiss them with that reason.</field>
+        <field name="category">vat</field>
+        <field name="scope">document</field>
+        <field name="level">warn</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="filing_keys">vat_return,control_statement</field>
+        <field name="statute_ref">SK § 69 ods. 2, 3 a 6 s § 11 ZDPH; CZ § 108 odst. 2 a 3, § 24 a § 25 ZDPH</field>
+        <field name="fix_hint">The taxes on the product and the supplier's fiscal position.
+A flight ticket, a hotel, fuel or a motorway vignette abroad belongs on a 0 % purchase tax for supplies outside the scope of domestic VAT.</field>
+        <field name="guide_anchor">purchase-eu-no-self-assessment</field>
+    </record>
+
+    <record id="rule_tax_no_tags" model="cssk.guardrail.rule">
+        <field name="code">TAX_NO_TAGS</field>
+        <field name="module">l10n_cssk_guardrails</field>
+        <field name="sequence">70</field>
+        <field name="name">Tax without tax tags</field>
+        <field name="description">A tax used in the period whose repartition lines carry no tax tag, on invoices, on credit notes or on both. Odoo's tax reports select journal items by tag, so they leave such a tax out. A 0 % purchase tax without tags is left alone: purchases outside the scope of VAT are legitimately unreported.</field>
+        <field name="category">vat</field>
+        <field name="scope">tax</field>
+        <field name="level">detect</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="filing_keys">vat_return</field>
+        <field name="fix_hint">The tax (Accounting, Configuration, Taxes): add the tax grids to its distribution lines, for invoices and for credit notes.
+Then retag the journal items already posted with this tax, so that the tax report includes them.</field>
+        <field name="guide_anchor">tax-no-tags</field>
+    </record>
+
+    <record id="rule_fpos_order" model="cssk.guardrail.rule">
+        <field name="code">FPOS_ORDER</field>
+        <field name="module">l10n_cssk_guardrails</field>
+        <field name="sequence">80</field>
+        <field name="name">Fiscal positions in the wrong order</field>
+        <field name="description">Odoo 19 applies the first automatic fiscal position that matches, by sequence. Reported: a position an earlier one always pre-empts (worst when the later one requires a VAT number and the earlier one does not), and an automatic EU position mapping sales to 0 % without requiring a VAT number.</field>
+        <field name="category">vat</field>
+        <field name="scope">fiscal_position</field>
+        <field name="level">detect</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="filing_keys">vat_return,ec_summary</field>
+        <field name="fix_hint">Fiscal positions: drag the position that requires a VAT number above the one that does not, so that it is tried first.
+An automatic EU position that maps sales to 0 %: tick "VAT required" on it.
+Then recompute the affected draft documents: select the customer again, "Update Taxes and Accounts".</field>
+        <field name="guide_anchor">fpos-order</field>
+    </record>
+
+    <!-- Accounting rules (2026-12-01, from the accountant's list of her most
+         common errors). LINE_NO_TAX and LINE_TAX_OVERRIDDEN make the VAT
+         return and the control statement wrong, so they are category vat and
+         feed both panels; the other four make the books wrong, not a filing,
+         and feed none. -->
+    <record id="rule_partner_account_type" model="cssk.guardrail.rule">
+        <field name="code">PARTNER_ACCOUNT_TYPE</field>
+        <field name="module">l10n_cssk_guardrails</field>
+        <field name="sequence">100</field>
+        <field name="name">Receivable or payable account of the wrong type</field>
+        <field name="description">A contact the company traded with in the period, or the company's default for contacts, has a receivable account that is not of the type Receivable, or a payable account that is not of the type Payable. The drop-down on the contact offers only the right type, but an import, or an account whose type was changed later in the chart, gets through. Odoo then refuses to save a new invoice to the contact with a message that does not say why ("Any journal item on a receivable account must have a due date and vice versa"), and the documents posted before the type changed show as paid, so they never reach the follow-up or the payment run. An empty field is left alone: the contact then takes the company default.</field>
+        <field name="category">accounting</field>
+        <field name="scope">partner</field>
+        <field name="level">warn</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="fix_hint">Contact, Invoicing tab: choose an Account Receivable of the type Receivable (311…) and an Account Payable of the type Payable (321…). Until then Odoo refuses to save an invoice to the contact ("Any journal item on a receivable account must have a due date and vice versa").
+If the account is the right one but its type is wrong (after an import, or changed in the chart), correct the type in Accounting › Configuration › Chart of Accounts. That also corrects the company default, and the documents already posted on the account are to be paid again.
+Then check the contact's documents that show as paid: rule "Invoice paid as soon as it is posted".</field>
+        <field name="guide_anchor">partner-account-type</field>
+    </record>
+
+    <record id="rule_invoice_no_receivable" model="cssk.guardrail.rule">
+        <field name="code">INVOICE_NO_RECEIVABLE</field>
+        <field name="banner" eval="True"/>
+        <field name="module">l10n_cssk_guardrails</field>
+        <field name="sequence">110</field>
+        <field name="name">Invoice paid as soon as it is posted</field>
+        <field name="description">An invoice or bill with a non-zero total whose amount due is not on a receivable (customer) or payable (supplier) account, or which has no line with the amount due at all. Odoo counts what is left to pay on those accounts only, so the document is Paid as soon as it is posted, and if nobody notices, it never goes to the payment run or the follow-up. The usual causes: the type of the account was changed in the chart after the document was posted, or the document was imported. Odoo 19 refuses to save a new invoice with such an account at all (rule "Receivable or payable account of the wrong type"). On the banner a draft is checked too.</field>
+        <field name="category">accounting</field>
+        <field name="scope">document</field>
+        <field name="level">warn</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="fix_hint">Chart of accounts: is the account of the amount due (311… for customers, 321… for suppliers) of the type Receivable or Payable? If its type was changed, set it back: the documents already posted on it are to be paid again.
+Contact, Invoicing tab: is the Account Receivable of the type Receivable and the Account Payable of the type Payable? If not, choose the right account.
+Then on the document, if it still shows as paid: Reset to Draft, clear the contact and select it again (Odoo then takes the account anew), save and confirm. Do not change the account on the line by hand.</field>
+        <field name="guide_anchor">invoice-no-receivable</field>
+    </record>
+
+    <record id="rule_line_no_tax" model="cssk.guardrail.rule">
+        <field name="code">LINE_NO_TAX</field>
+        <field name="banner" eval="True"/>
+        <field name="module">l10n_cssk_guardrails</field>
+        <field name="sequence">120</field>
+        <field name="name">Invoice line without a tax</field>
+        <field name="description">A line of an invoice or bill carries no tax at all, in a company that is a VAT payer. Such a line reaches no row of the VAT return or the control statement. The cause is nearly always the product (no sales or purchase tax) or the contact's fiscal position. A supply that is genuinely outside the scope of VAT, or exempt, still takes a tax: the 0 % tax for it. Left alone: lines of zero amount, a rounding difference booked as a line (no product, at most half a cent per line plus two cents), a down payment or an advance deducted (a negative line without a product), lines on a receivable or payable account (a set-off), and, with our VAT registration modules installed, a company that is not a full VAT payer or a document dated before its registration.</field>
+        <field name="category">vat</field>
+        <field name="scope">document</field>
+        <field name="level">warn</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="filing_keys">vat_return,control_statement</field>
+        <field name="fix_hint">Product: does it have a Sales Tax (for invoices) and a Purchase Tax (for bills)? No tax on the product, or a wrong one, means an invoice that does not reach the VAT return, or reaches the wrong row.
+Contact: is its fiscal position the right one? A fiscal position maps the product's tax to another one.
+A purchase genuinely outside the scope of VAT (a flight ticket, a hotel or fuel abroad, a foreign supplier's own VAT) or an exempt supply takes the 0 % tax for it, not an empty tax field.
+Then on the document: Reset to Draft, click "Update Taxes and Accounts", save and confirm.</field>
+        <field name="guide_anchor">line-no-tax</field>
+    </record>
+
+    <record id="rule_line_tax_overridden" model="cssk.guardrail.rule">
+        <field name="code">LINE_TAX_OVERRIDDEN</field>
+        <field name="banner" eval="True"/>
+        <field name="module">l10n_cssk_guardrails</field>
+        <field name="sequence">130</field>
+        <field name="name">Tax differs from the one Odoo proposes</field>
+        <field name="description">A product line whose taxes are not the ones Odoo itself computes from the product and the document's fiscal position (the computation behind "Update Taxes and Accounts"). Either a setting is wrong, the product's tax or the contact's fiscal position, and Odoo will keep proposing the wrong tax; or the tax was overwritten by hand and Odoo's proposal was right. Judged only where the product has a tax of its own for the document's side: products without a purchase tax of their own would be noise. Lines without a product, lines with no tax at all (rule "Invoice line without a tax") and down-payment lines are left alone. A posted document is compared with what Odoo proposes today, so a setting changed after posting makes older documents differ as well.</field>
+        <field name="category">vat</field>
+        <field name="scope">document</field>
+        <field name="level">warn</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="filing_keys">vat_return,control_statement</field>
+        <field name="fix_hint">Which tax is right? If Odoo's proposal is right, the tax on the line was overwritten by hand, and that is the error.
+If the line's tax is right: correct the product's Sales Tax or Purchase Tax, or the contact's fiscal position, so that Odoo proposes it itself.
+Then on the document: Reset to Draft, click "Update Taxes and Accounts", save and confirm.</field>
+        <field name="guide_anchor">line-tax-overridden</field>
+    </record>
+
+    <record id="rule_payment_unmatched" model="cssk.guardrail.rule">
+        <field name="code">PAYMENT_UNMATCHED</field>
+        <field name="module">l10n_cssk_guardrails</field>
+        <field name="sequence">140</field>
+        <field name="name">Payment not matched with the invoice</field>
+        <field name="description">A payment or bank statement line that stays, wholly or in part, on the receivable or payable account (311 / 321) while the same partner has an open invoice or bill it could be matched with; the partner ledger then does not agree. Odoo 19's automatic matching leaves a payment that way when it is not the full amount. Matching part of an invoice is right, and the rest stays open on the invoice; leaving the payment beside it is the error. Such a line without a partner is always reported. A payment with nothing open to match (an advance before the invoice) is left alone.</field>
+        <field name="category">accounting</field>
+        <field name="scope">payment</field>
+        <field name="level">detect</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="fix_hint">Open the bank line in reconciliation and match it with the invoice or bill it pays. A payment of part of the amount is matched partially; the rest stays open on the invoice.
+Never book a payment only to 311 / 321 without the document: the partner ledger then does not agree.
+If the automatic matching booked it this way, check the reconciliation model: it must not book a payment that is not the full amount to the receivable or payable account.
+A bank line without a partner: fill in the partner, then match it.</field>
+        <field name="guide_anchor">payment-unmatched</field>
+    </record>
+</odoo>

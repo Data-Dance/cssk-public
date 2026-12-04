@@ -21,6 +21,15 @@ Carry-over to 18.0
   computes with ``special_mode='total_included'`` (hr_expense.py:549), so the
   same refusal is wrong there. Drop it with the port.
 
+[19.0.1.2.1] — 2026-12-03
+-------------------------
+
+Changed
+~~~~~~~
+
+- **The per-rate split computes its taxes through the shared core helper**
+  (``account.tax._cssk_add_tax_details``). No change in the figures.
+
 [19.0.1.2.0] — 2026-11-22
 -------------------------
 

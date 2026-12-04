@@ -455,13 +455,19 @@ class TestUzpodOneMapping(TransactionCase):
 
 
 # Balance-sheet accounts of the l10n_sk chart that deliberately reach no
-# Súvaha row. 431000 stands against the unclosed opening balance of triedy
-# 5/6 and r100 takes the result from their movement instead (see
-# ``l10n.sk.uzpod._cssk_unmapped_report``). 395000 is a vnútorné zúčtovanie
+# Súvaha row by formula. 431000 is read by ``prior_result`` instead: together
+# with the opening balance of triedy 5/6 it is last years' undistributed
+# result, added to r098 / r099. 395000 is a vnútorné zúčtovanie
 # between a company's own units: it nets to zero in a closed ledger, and a
 # balance left on it is an error the unmapped diagnostic should show rather
 # than a row should absorb.
 NOT_REPORTED = {"395000", "431000"}
+
+# Analytics a row names that the l10n_sk chart does not ship, because the
+# company creates them only when it has such balances. 374100 holds the lease
+# receivables due after more than a year (r051); 374000 itself is short-term
+# (r065), as the chart types it. Every other token must match a chart account.
+COMPANY_ANALYTICS = {"374100"}
 
 
 @tagged("post_install", "-at_install")
@@ -526,7 +532,7 @@ class TestUzpodChartCoverage(TransactionCase):
             for formula, _conds, col in cells:
                 for tok in (formula or "").split(","):
                     _neg, prefix, _inc, _exc = self.uzpod._cssk_split_token(tok, {})
-                    if prefix and not any(
+                    if prefix and prefix not in COMPANY_ANALYTICS and not any(
                             self.uzpod._cssk_code_matches(a, prefix, CLAIMED_ANALYTICS)
                             for a in self.chart):
                         dead.setdefault(col + code, []).append(tok.strip())

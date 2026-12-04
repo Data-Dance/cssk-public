@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rule_readonly,cssk.guardrail.rule readonly,model_cssk_guardrail_rule,account.group_account_readonly,1,0,0,0
+access_rule_invoice,cssk.guardrail.rule invoice,model_cssk_guardrail_rule,account.group_account_invoice,1,0,0,0
+access_rule_manager,cssk.guardrail.rule manager,model_cssk_guardrail_rule,account.group_account_manager,1,1,0,0
+access_finding_readonly,cssk.guardrail.finding readonly,model_cssk_guardrail_finding,account.group_account_readonly,1,0,0,0
+access_finding_invoice,cssk.guardrail.finding invoice,model_cssk_guardrail_finding,account.group_account_invoice,1,1,1,0
+access_finding_manager,cssk.guardrail.finding manager,model_cssk_guardrail_finding,account.group_account_manager,1,1,1,1
+access_sweep_invoice,cssk.guardrail.sweep invoice,model_cssk_guardrail_sweep,account.group_account_invoice,1,1,1,0
+access_dismiss_invoice,cssk.guardrail.dismiss invoice,model_cssk_guardrail_dismiss,account.group_account_invoice,1,1,1,0

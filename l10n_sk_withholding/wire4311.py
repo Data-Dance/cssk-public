@@ -93,17 +93,58 @@ def income_tax(gross, kind="dividend", profit_period_start=None):
     raise ValueError(_lt("Review the statutory withholding income classification"))
 
 
-def required(value, label):
+def present(value):
+    """Whether ``value`` is a usable text field of the form: not empty and
+    without control characters. The predicate of ``required``, public so the
+    filing's readiness panel asks exactly what the renderer refuses."""
     value = str(value or "").strip()
-    if not value or any(ord(char) < 32 for char in value):
+    return bool(value) and not any(ord(char) < 32 for char in value)
+
+
+def payer_dic_ok(value):
+    """The payer's income-tax DIČ: ten digits."""
+    return bool(re.fullmatch(r"[0-9]{10}", str(value or "")))
+
+
+def payer_ico_ok(value):
+    """The corporate payer's IČO: eight digits."""
+    return bool(re.fullmatch(r"[0-9]{8}", str(value or "")))
+
+
+#: The payer's fields ``render`` requires, besides its DIČ and IČO.
+PAYER_REQUIRED = ("name", "city", "zip", "country_name", "prepared_by")
+
+
+def required(value, label):
+    if not present(value):
         raise ValueError(_lt("Missing or unsafe field: %(field)s", field=label))
-    return value
+    return str(value).strip()
 
 
 def put(parent, tag, value=""):
     node = etree.SubElement(parent, tag)
     node.text = str(value)
     return node
+
+
+def form_phone(value):
+    """The phone as the OZN4311v26 eForm takes it: a national number.
+
+    The schema says ``xs:string``; the form's ``TelefonRegEx`` is
+    ``^$|^0\\d{9,13}$`` with a maximum length of 14, so "+421 2 1234 5678" is
+    refused twice ("Maximálna dĺžka …: 14", "… má neplatný formát") and
+    "0212345678" is what it wants. A foreign number keeps its country code
+    behind the international prefix 00.
+    """
+    value = str(value or "").strip()
+    digits = re.sub(r"\D", "", value)
+    if not digits:
+        return ""
+    if value.startswith("+"):
+        digits = "00" + digits
+    if digits.startswith("00421"):
+        digits = "0" + digits[5:]
+    return digits[:14]
 
 
 def local_date(value):
@@ -148,11 +189,11 @@ def render(
         )
     if original_filed_on and day(original_filed_on) > prepared:
         raise ValueError(_lt("The original filing cannot be later than its correction"))
-    if not re.fullmatch(r"[0-9]{10}", str(payer.get("dic", ""))):
+    if not payer_dic_ok(payer.get("dic", "")):
         raise ValueError(_lt("Supply the payer's ten-digit income-tax DIC"))
-    if not re.fullmatch(r"[0-9]{8}", str(payer.get("ico", ""))):
+    if not payer_ico_ok(payer.get("ico", "")):
         raise ValueError(_lt("Supply the corporate payer's eight-digit ICO"))
-    for key in ("name", "city", "zip", "country_name", "prepared_by"):
+    for key in PAYER_REQUIRED:
         required(payer.get(key), "payer " + key)
     if not events:
         raise ValueError(
@@ -277,13 +318,16 @@ def render(
         )
     author = put(head, "vypracoval")
     prepared_date = put(author, "dna")
+    # Two digits, as the eForm's own date field writes them: its loader joins
+    # den.mesiac.rok into one dd.mm.yyyy field and "15.6.2026" is refused
+    # with "Zadajte platný dátum", though the schema allows (d)d/(m)m.
     for tag, value in (
-        ("den", prepared.day),
-        ("mesiac", prepared.month),
+        ("den", "%02d" % prepared.day),
+        ("mesiac", "%02d" % prepared.month),
         ("rok", prepared.year),
     ):
         put(prepared_date, tag, value)
-    put(put(author, "tel"), "cislo", payer.get("phone", ""))
+    put(put(author, "tel"), "cislo", form_phone(payer.get("phone", "")))
     put(author, "vypr", payer["prepared_by"])
     put(head, "pocetStrPrilohyA", pages)
     put(head, "pocetStrPrilohyB", 0)

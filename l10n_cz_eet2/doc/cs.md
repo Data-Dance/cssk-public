@@ -1,7 +1,7 @@
 ---
 title: Česká EET 2.0 (elektronická evidence tržeb)
 summary: Eviduje kontaktní platby přijaté mimo pokladnu — hotovost, kartu nebo QR kód zaplacený u pultu — v českém systému EET 2.0, uchovává každou datovou zprávu s potvrzovacím kódem, opakuje odeslání, dokud ji správce daně nepřijme, a sám obnovuje pokladní certifikát.
-verified: 19.0.1.3.1
+verified: 19.0.1.4.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -86,6 +86,13 @@ v *ověřovacím módu*: brána vše zkontroluje a odpoví, aniž by tržbu zaev
 takže certifikát i spojení ověříte na produkční bráně, aniž byste cokoli
 evidovali. Playgroundový certifikát lze použít jen proti playgroundu a naopak.
 
+Formulář také ukazuje, pro které prostředí byl certifikát **vydán**; čte se
+přímo z certifikátu. Na certifikátu a v nastavení se objeví žluté upozornění,
+když něco nesedí: certifikát byl vydán pro jiné prostředí, než jaké je u něj
+zapsáno, společnost odesílá do jiného prostředí než certifikát, který má
+vybraný, nebo EIČ v certifikátu není EIČ společnosti. Nic se neblokuje;
+upozornění řekne před první tržbou to, co by jinak brána řekla jejím odmítnutím.
+
 ### 4. Které platby se evidují {#scope}
 
 Na každém bankovním či pokladním deníku, záložka *Pokročilá nastavení*, blok
@@ -108,24 +115,31 @@ objednávky už zaevidovala pokladna.
 ## Jak se tržba eviduje {#flow}
 
 Při zaúčtování označené platby Odoo zařadí **zprávu** do fronty a naplánovaná
-úloha ji do zhruba dvou minut odešle. *EET 2.0 → Messages* je vypisuje všechny
+úloha ji odešle, jakmile je platba uložena, obvykle během několika sekund. *EET 2.0 → Messages* je vypisuje všechny
 a každá platba ukazuje svůj **EET 2.0 Status**, **EET 2.0 POK** a tlačítko
 *EET 2.0*, které otevře její zprávy.
 
 | Stav | Význam |
 |---|---|
 | To Send, Retry Scheduled | Čeká na další pokus. |
+| Sending | Požadavek je na cestě a odpověď ještě není zaznamenána. Nepřijde-li, zpráva se odešle znovu jako opakované zaslání. |
 | Accepted | Brána vydala POK. Hotovo. |
 | Verified | Test v ověřovacím módu uspěl; žádná tržba nebyla zaevidována. |
 | Rejected | Brána zprávu odmítla natrvalo (neplatný podpis, chybné EIČ, chyba schématu). Odstraňte příčinu a stiskněte **Requeue**. |
 | Error | Zprávu nebylo možné sestavit, obvykle proto, že nebyl k dispozici platný certifikát. Zkouší se každou hodinu a po nahrání nebo výběru certifikátu se zařadí znovu sama. |
 
-Co se děje při nedostupné bráně, se řídí zákonem: pokusy se opakují
-s rostoucími rozestupy do 48 hodin od tržby, poté **každou hodinu, dokud je
-třeba**. Zpráva, která hranici 48 hodin překročí, dostane příznak **Past 48 h**
+Co se děje při nedostupné bráně, se řídí zákonem, který chce zprávu odeslat
+bezodkladně po pominutí příčiny: pokusy se opakují po 30 sekundách, 1, 2
+a 4 minutách a poté **každých 5 minut, dokud je třeba**, i po uplynutí
+48 hodin. Dokud brána není vůbec dosažitelná, zkouší ji při každém běhu jedna
+zpráva a zbytek fronty odejde, jakmile odpoví. Zpráva, která hranici 48 hodin
+překročí, dostane příznak **Past 48 h**
 a správci EET 2.0 se založí aktivita, takže nevyřízené zprávy nikdy nestárnou
 potichu. Každý pokus je novou zprávou s novým identifikátorem, jak vyžaduje
-metodika Finanční správy; dřívější identifikátory zůstávají na záznamu
+metodika Finanční správy. Pokus se zaznamená dříve, než požadavek odejde,
+takže tržba, kterou brána už možná má, se vždy opakuje jako opakované zaslání
+a nikdy neodejde podruhé jako nová; odpověď se přijme jen tehdy, jmenuje-li
+zprávu, která byla odeslána. Dřívější identifikátory zůstávají na záznamu
 v záložce *Previous attempts* a XML požadavku i odpovědi se uchovává pro
 podporu.
 

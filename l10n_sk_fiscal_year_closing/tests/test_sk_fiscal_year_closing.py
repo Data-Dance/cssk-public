@@ -14,9 +14,7 @@ class TestSkZavierka(AccountTestInvoicingCommon):
         super().setUpClass()
         cls.company = cls.company_data["company"]
         cls.template = cls.env.ref("l10n_sk_fiscal_year_closing.fyc_template_sk")
-        cls.journal = cls.env["account.journal"].search(
-            [("type", "=", "general"), ("company_id", "=", cls.company.id)], limit=1
-        )
+        cls.journal = cls.company_data["default_journal_misc"]
 
     def _account(self, code):
         return self.env["account.account"].search(
@@ -225,3 +223,70 @@ class TestSkZavierka(AccountTestInvoicingCommon):
         move.action_post()
         closing.invalidate_recordset(["l10n_sk_pre_close_warning"])
         self.assertIn("431", closing.l10n_sk_pre_close_warning)
+
+    # ------------------------------------------------------------------
+    def _closing_journal(self):
+        return self.env.ref(f"account.{self.company.id}_sk_closing_journal")
+
+    def test_closing_posts_into_its_own_journal(self):
+        """MISC holds ordinary entries, so the statements could not leave a
+        closing posted there out."""
+        journal = self._closing_journal()
+        self.assertEqual(journal.code, "UZAV")
+        closing = self._closing()
+        closing.onchange_template_id()
+        self.assertEqual(
+            closing.move_config_ids.filtered("enabled").journal_id, journal)
+
+    def test_closing_journal_is_left_out_of_the_statements(self):
+        if "l10n_cssk_closing_journal_ids" not in self.company._fields:
+            self.skipTest("l10n_cssk_core is not installed")
+        self.assertIn(self._closing_journal(),
+                      self.company.l10n_cssk_closing_journal_ids)
+
+    def test_a_closing_into_a_shared_journal_is_flagged(self):
+        if "l10n_cssk_closing_journal_ids" not in self.company._fields:
+            self.skipTest("l10n_cssk_core is not installed")
+        self._post_result()
+        closing = self._closing()
+        closing.onchange_template_id()
+        self.assertNotIn("ordinary entries", closing.l10n_sk_pre_close_warning or "")
+        closing.move_config_ids.journal_id = self.journal
+        closing.invalidate_recordset(["l10n_sk_pre_close_warning"])
+        self.assertIn("ordinary entries", closing.l10n_sk_pre_close_warning)
+        closing.button_calculate()
+        closing.button_post()
+        self.assertNotIn(self.journal, self.company.l10n_cssk_closing_journal_ids)
+
+    def test_a_company_without_the_journal_gets_one(self):
+        """A company that loaded the chart before this module."""
+        journal = self._closing_journal()
+        self.env["ir.model.data"].search([
+            ("module", "=", "account"),
+            ("name", "=", f"{self.company.id}_sk_closing_journal"),
+        ]).unlink()
+        journal.code = "OLD"
+        Closing = self.env["account.fiscalyear.closing"]
+        self.assertFalse(Closing._l10n_sk_closing_journal(self.company))
+        new = Closing._l10n_sk_closing_journal(self.company, create=True)
+        self.assertEqual(new.code, "UZAV")
+        self.assertEqual(new, self._closing_journal())
+
+    def test_a_company_uzav_with_ordinary_entries_is_left_alone(self):
+        """Code review: a company's own UZAV journal with ordinary entries in
+        it must not be left out of the statements, nor take the closing."""
+        journal = self._closing_journal()
+        self.env["ir.model.data"].search([
+            ("module", "=", "account"),
+            ("name", "=", f"{self.company.id}_sk_closing_journal"),
+        ]).unlink()
+        if "l10n_cssk_closing_journal_ids" in self.company._fields:
+            self.company.l10n_cssk_closing_journal_ids = [Command.clear()]
+        journal.code = "OLD"
+        self.env.flush_all()
+        self.journal.code = "UZAV"
+        self._post_result()          # into self.journal, now coded UZAV
+        Closing = self.env["account.fiscalyear.closing"]
+        self.assertFalse(Closing._l10n_sk_closing_journal(self.company, create=True))
+        if "l10n_cssk_closing_journal_ids" in self.company._fields:
+            self.assertFalse(self.company.l10n_cssk_closing_journal_ids)

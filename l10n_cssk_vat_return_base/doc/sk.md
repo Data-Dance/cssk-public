@@ -190,6 +190,14 @@ priznaní:
 Čo ďalej vyžaduje tlačivo konkrétnej krajiny (napríklad slovenský riadok
 rozdielu), opisuje stránka modulu krajiny.
 
+Opravné priznanie nahrádza podané len do uplynutia **lehoty na podanie**:
+25 dní po skončení obdobia, a ak tento deň pripadne na sobotu, nedeľu alebo
+deň pracovného pokoja krajiny spoločnosti, najbližší nasledujúci pracovný
+deň (SK § 27 ods. 4 daňového poriadku, CZ § 33 odst. 4 daňového řádu).
+Priznanie za november 2026 sa tak podáva do 28. decembra, nie na prvý
+sviatok vianočný. Dovtedy priznanie ponúka výnimku z uzamknutia, ktorú
+oprava potrebuje.
+
 ## Verzie tlačiva {#versions}
 
 *Účtovníctvo → Konfigurácia → CZ/SK lokalizácia → Verzie priznania k DPH*

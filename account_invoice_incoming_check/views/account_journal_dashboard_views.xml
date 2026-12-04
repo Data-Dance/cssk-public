@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_journal_dashboard_kanban_view" model="ir.ui.view">
+        <field name="name">account.journal.dashboard.kanban.incoming.check</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.account_journal_dashboard_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//t[@t-name='JournalBodySalePurchase']//div[@name='kanban_primary_right']/div[1]" position="before">
+                <div class="row" t-if="journal_type == 'purchase' and dashboard.number_incoming_to_check">
+                    <div class="col overflow-hidden text-start">
+                        <a type="object" name="open_action" context="{'search_default_incoming_to_check': '1'}">
+                            <span title="Bills that arrived automatically and are waiting to be checked"><t t-out="dashboard.number_incoming_to_check"/> To Check</span>
+                        </a>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

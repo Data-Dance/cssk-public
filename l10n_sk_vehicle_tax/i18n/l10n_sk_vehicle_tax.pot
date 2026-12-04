@@ -4,16 +4,27 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0-20261102\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 13:40+0000\n"
-"PO-Revision-Date: 2026-11-16 13:40+0000\n"
+"POT-Creation-Date: 2026-12-01 09:24+0000\n"
+"PO-Revision-Date: 2026-12-01 09:24+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid ""
+"%(count)d fleet vehicles (%(names)s, …) would be left out of this return by "
+"the fleet import: the data the motor vehicle tax is computed from is missing"
+" on them, or they are outside what this return supports. Complete them in "
+"Fleet → Vehicles, or record them as exempt or outside the scope with the "
+"evidence."
+msgstr ""
 
 #. module: l10n_sk_vehicle_tax
 #. odoo-python
@@ -270,6 +281,25 @@ msgid "Company"
 msgstr ""
 
 #. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid ""
+"Company '%(company)s' has no valid DIČ ('%(dic)s'). The return identifies "
+"the filer by its ten-digit DIČ, also when it has no IČ DPH. Fill in the DIČ "
+"on the company (%(where)s)."
+msgstr ""
+
+#. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid ""
+"Company '%(company)s' is not a Slovak legal entity keeping its books in euro"
+" (country: %(country)s, currency: %(currency)s), and this edition of the "
+"motor vehicle tax return is filed for such a company only. Check the "
+"company's country, currency and that its contact is a company (%(where)s)."
+msgstr ""
+
+#. module: l10n_sk_vehicle_tax
 #: model:ir.model.fields,field_description:l10n_sk_vehicle_tax.field_l10n_sk_vehicle_tax_return__refund_bank_id
 msgid "Company IBAN for repayment"
 msgstr ""
@@ -320,6 +350,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_sk_vehicle_tax.field_l10n_sk_vehicle_tax_return__create_date
 #: model:ir.model.fields,field_description:l10n_sk_vehicle_tax.field_l10n_sk_vehicle_tax_version__create_date
 msgid "Created on"
+msgstr ""
+
+#. module: l10n_sk_vehicle_tax
+#: model:ir.model.fields,field_description:l10n_sk_vehicle_tax.field_l10n_sk_vehicle_tax_return__cssk_readiness_blocking
+msgid "Cssk Readiness Blocking"
+msgstr ""
+
+#. module: l10n_sk_vehicle_tax
+#: model:ir.model.fields,field_description:l10n_sk_vehicle_tax.field_l10n_sk_vehicle_tax_return__cssk_readiness_count
+msgid "Cssk Readiness Count"
 msgstr ""
 
 #. module: l10n_sk_vehicle_tax
@@ -467,6 +507,11 @@ msgid "Filing Type"
 msgstr ""
 
 #. module: l10n_sk_vehicle_tax
+#: model:ir.model.fields,field_description:l10n_sk_vehicle_tax.field_l10n_sk_vehicle_tax_return__cssk_readiness_html
+msgid "Filing readiness"
+msgstr ""
+
+#. module: l10n_sk_vehicle_tax
 #: model:ir.model.fields,field_description:l10n_sk_vehicle_tax.field_l10n_sk_vehicle_tax_line__first_registered
 msgid "First Registered"
 msgstr ""
@@ -490,6 +535,15 @@ msgstr ""
 #. module: l10n_sk_vehicle_tax
 #: model:ir.model.fields,field_description:l10n_sk_vehicle_tax.field_l10n_sk_vehicle_tax_line__vehicle_id
 msgid "Fleet vehicle"
+msgstr ""
+
+#. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid ""
+"Fleet vehicle '%(vehicle)s' would be left out of this return by the fleet "
+"import: %(reason)s Complete it on the fleet vehicle, or record it as exempt "
+"or outside the scope with the evidence."
 msgstr ""
 
 #. module: l10n_sk_vehicle_tax
@@ -1172,6 +1226,12 @@ msgid "Select the vehicle tax return company before this operation."
 msgstr ""
 
 #. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid "Settings → Users & Companies → Companies → %s"
+msgstr ""
+
+#. module: l10n_sk_vehicle_tax
 #: model:ir.model,name:l10n_sk_vehicle_tax.model_l10n_sk_vehicle_tax_return
 msgid "Slovak motor vehicle tax return"
 msgstr ""
@@ -1319,6 +1379,15 @@ msgstr ""
 
 #. module: l10n_sk_vehicle_tax
 #. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid ""
+"The form edition '%(edition)s' does not cover %(year)s, or its XML schema is"
+" not the original official one. Choose the edition for this year on the "
+"return."
+msgstr ""
+
+#. module: l10n_sk_vehicle_tax
+#. odoo-python
 #: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax.py:0
 msgid "The measurement exceeds the reviewed statutory bands."
 msgstr ""
@@ -1329,6 +1398,15 @@ msgstr ""
 msgid ""
 "The recorded vehicle tax filing confirmation is retained with its filed "
 "copy."
+msgstr ""
+
+#. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid ""
+"The registered office of company '%(company)s' lacks: %(fields)s. The return"
+" prints the filer's name and address. Complete them on the company "
+"(%(where)s)."
 msgstr ""
 
 #. module: l10n_sk_vehicle_tax
@@ -1513,6 +1591,12 @@ msgid "Year"
 msgstr ""
 
 #. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid "ZIP"
+msgstr ""
+
+#. module: l10n_sk_vehicle_tax
 #: model:ir.model.fields.selection,name:l10n_sk_vehicle_tax.selection__fleet_vehicle__l10n_sk_dmv_taxpayer__a
 #: model:ir.model.fields.selection,name:l10n_sk_vehicle_tax.selection__l10n_sk_vehicle_tax_line__taxpayer__a
 msgid "a"
@@ -1528,6 +1612,12 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_sk_vehicle_tax.selection__fleet_vehicle__l10n_sk_dmv_taxpayer__c
 #: model:ir.model.fields.selection,name:l10n_sk_vehicle_tax.selection__l10n_sk_vehicle_tax_line__taxpayer__c
 msgid "c"
+msgstr ""
+
+#. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid "city"
 msgstr ""
 
 #. module: l10n_sk_vehicle_tax
@@ -1552,4 +1642,22 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax.py:0
 msgid "motor vehicle tax return"
+msgstr ""
+
+#. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid "name"
+msgstr ""
+
+#. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid "not set"
+msgstr ""
+
+#. module: l10n_sk_vehicle_tax
+#. odoo-python
+#: code:addons/l10n_sk_vehicle_tax/models/vehicle_tax_readiness.py:0
+msgid "street"
 msgstr ""

@@ -19,6 +19,92 @@ Carry-over to 18.0
   ``res.company`` before porting. Nothing on 18.0 is broken without it -
   18.0 users post the closing by hand as before.
 
+[19.0.1.18.2] — 2026-12-01
+--------------------------
+
+Fixed
+~~~~~
+
+- The readiness panel no longer names an **untagged 0 % purchase tax** as
+  missing from the return. It is a purchase outside the scope of VAT (a
+  flight, a foreign toll, the Czech *0% NA*), on no row by design; the
+  guardrail rule TAX_NO_TAGS already left the same taxes alone. A tax with
+  a rate, or a 0 % tax carrying tags that no row reads, is still named.
+
+[19.0.1.18.1] — 2026-12-01
+--------------------------
+
+Fixed
+~~~~~
+- **Filing deadline** of a VAT return: 25 days after the period, then moved
+  past Saturdays, Sundays **and public holidays** of the return's country
+  (SK § 27 ods. 4 daňového poriadku, CZ § 33 odst. 4 daňového řádu). It
+  ignored holidays, so a November return was due on 25 December: 2026 now
+  gives Monday 28 December, 2025 Monday 29 December. A corrective return
+  offers its lock date exception until that day. The field help cites the
+  sections instead of warning that holidays were not counted.
+
+[19.0.1.18.0] — 2026-11-30
+--------------------------
+
+Fixed
+~~~~~
+
+- The readiness item "tax used in the period reaches no row of the return"
+  no longer names a supply the return leaves out by law, as the EC sales
+  list's ``_cssk_on_no_vat_return_row`` says (a Slovak EU service). It
+  named prod's "Dodanie do EU" on every return.
+
+[19.0.1.17.0] — 2026-11-30
+--------------------------
+
+Added
+~~~~~
+
+- **Lock period on submission** on each VAT return, stored and tracked:
+  defaulted from the company setting, changeable only until the return is
+  submitted. Unticked, submitting does not lock, and the chatter says the
+  period was deliberately left open and who submitted it.
+- **Unlock period** (accounting administrators, with a reason): on a
+  submitted return whose submission set the tax lock date in force now
+  (recorded on the company as "Tax lock set by", not guessed from the date).
+  The lock goes back to the period end of the latest other submitted return
+  that locks its period, or is cleared when there is none; never forward.
+  The button goes once a later return holds the lock.
+
+[19.0.1.16.0] — 2026-11-30
+--------------------------
+
+Added
+~~~~~
+
+- The VAT return shows the readiness panel at the top of the form, and names
+  every tax used in the period whose tax grids reach no row of the return
+  (advisory: an untagged legacy tax computes zeros; a tax outside the scope
+  of VAT legitimately reaches none).
+
+[19.0.1.15.0] — 2026-11-30
+--------------------------
+
+Added
+~~~~~
+
+- **A submitted VAT return locks its period.** Marking a return submitted,
+  by hand or through a filing channel, sets the company's tax return lock
+  date to the end of the period, never earlier than it already is, for every
+  kind of return. Only the return's own company is locked. The return's
+  chatter says what was locked, and that cancelling or resetting the return
+  does not unlock it. Switch: "A submitted VAT return locks its period" in
+  the Czech / Slovak Localization settings, on by default.
+- **Allow changes in this period** (accounting administrators): on a
+  submitted return, and on a corrective (opravné) return for a locked period
+  until the filing deadline, it grants Odoo's own lock date exception
+  (``account.lock_exception``) for the period, for one user or everyone, for
+  up to 24 hours, with a reason. Community has no other screen for it. A
+  corrective return in that situation says so in a banner; after the
+  deadline (25 days after the period, moved off a weekend; holidays not
+  counted) it does not, since the way forward is then an additional return.
+
 [19.0.1.14.1] — 2026-11-29
 --------------------------
 

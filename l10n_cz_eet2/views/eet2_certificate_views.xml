@@ -8,6 +8,7 @@
                 <field name="name"/>
                 <field name="subject_cn"/>
                 <field name="environment"/>
+                <field name="policy_environment" optional="hide"/>
                 <field name="valid_from"/>
                 <field name="valid_to"/>
                 <field name="renewal_state"/>
@@ -33,6 +34,10 @@
                     <field name="renewal_state" widget="statusbar"
                         statusbar_visible="none,requested,issued,claimed,verified,switched"/>
                 </header>
+                <div class="alert alert-warning mb-0" role="alert"
+                    invisible="not config_warning">
+                    <field name="config_warning" readonly="1" nolabel="1"/>
+                </div>
                 <sheet>
                     <group>
                         <group>
@@ -43,6 +48,7 @@
                         </group>
                         <group>
                             <field name="subject_cn" readonly="1"/>
+                            <field name="policy_environment" invisible="not policy_environment"/>
                             <field name="valid_from" readonly="1"/>
                             <field name="valid_to" readonly="1"/>
                         </group>

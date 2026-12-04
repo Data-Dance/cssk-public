@@ -1,7 +1,7 @@
 ---
 title: SK Annual Tax Report (Hlásenie)
 summary: The employer's annual report on employment income, withheld tax advances and the child tax bonus, with one annex column per employee, generated from the year's payslips as XML for the Slovak financial administration.
-verified: 19.0.2.2.0
+verified: 19.0.2.2.1
 ---
 
 ## What it is for {#purpose}
@@ -72,7 +72,10 @@ príjmov*). Statutory terms are given in Slovak.
    official schema `rh2023.xsd`. If an employee lacks a birth number, the
    error names them and nothing is generated.
 4. Download the XML from *Xml Attachment* and upload it to the Finančná
-   správa portal yourself.
+   správa portal yourself. **Fill in r. 9** (the advances actually remitted
+   for the year) and, from it, r. 10 or r. 11 there: the payslips do not
+   know what was paid to the tax office, so the file leaves those rows
+   empty and the form's check asks for them.
 5. Click **Mark Submitted** once filed; the filed copy is kept and the record
    locked. *Reset to Draft* unlocks it.
 

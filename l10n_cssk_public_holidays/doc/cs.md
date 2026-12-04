@@ -1,7 +1,7 @@
 ---
 title: Svátky: Slovensko a Česko
 summary: Doplňuje české a slovenské dny pracovního klidu do kalendáře svátků OCA, rok po roce, se zákonnými výjimkami, a slovenské udržuje i jako státní svátky pracovních kalendářů.
-verified: 19.0.1.0.2
+verified: 19.0.1.1.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -34,6 +34,11 @@ které modul uplatňuje:
 - 8. květen a 15. září jsou pracovními dny **jen v roce 2026**: přechodné
   ustanovení [§ 4b](law:sk/1993/241#paragraf-4b) uvádí jen tento rok, takže v
   roce 2027 se vracejí, pokud se zákon znovu nezmění.
+
+Samotná pravidla jsou v modulu `l10n_cssk_core`, který tento modul
+vyžaduje, protože zákonné lhůty pro podání v lokalizaci se posouvají za tytéž
+dny pracovního klidu. Úprava nebo smazání řádku zde mění dovolenou
+a docházku, nikdy lhůtu pro podání.
 
 ## Jak to funguje {#usage}
 

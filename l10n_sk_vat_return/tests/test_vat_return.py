@@ -9,6 +9,18 @@ from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 
+def _reverse_charge_tax(env, company):
+    """The chart's own § 69 purchase tax, ``vs_rc_23``, by its xmlid.
+
+    Never by name: ``name like "RC"`` is case-sensitive and still matches
+    "23% VEHICLE PU**RC**HASE (50% deduction, capitalised)", the § 85n tax
+    l10n_sk_vehicle_expense adds. That one carries no sequence, so it sorts
+    ahead of the whole chart and ``limit=1`` returned it instead — a half
+    deductible domestic tax feeding r21, in three tests about r09 – r12.
+    """
+    return env.ref("account.%s_vs_rc_23" % company.id)
+
+
 class TestSkVatReturn(TransactionCase):
     """Smoke tests for the SK VAT return country layer (run at install)."""
 
@@ -525,6 +537,25 @@ class TestSkVatReturnCompute(AccountTestInvoicingCommon):
             ret.action_export_xml()
         self.assertNotEqual(ret.state, "exported")
 
+    def test_the_readiness_panel_names_the_missing_tax_office(self):
+        """The prod case of 2026-11-29: no tax office. The form names it
+        before anyone exports, links the company, and the export refuses
+        with the same words."""
+        ret = self._make_return()
+        ret.action_compute_lines()
+        self.company.l10n_cssk_tax_authority_id = False
+        ret.invalidate_recordset()
+        item = next(i for i in ret._cssk_readiness_issues()
+                    if i["key"] == "sk_tax_office")
+        self.assertTrue(item["blocking"])
+        self.assertEqual((item["model"], item["res_id"]),
+                         ("res.company", self.company.id))
+        self.assertIn("/odoo/res.company/%d" % self.company.id,
+                      ret.cssk_readiness_html)
+        with self.assertRaises(UserError) as caught:
+            ret.action_export_xml()
+        self.assertIn(item["message"], str(caught.exception))
+
     def test_export_refuses_a_tax_office_without_a_submission_code(self):
         ret = self._make_return()
         ret.action_compute_lines()
@@ -907,6 +938,13 @@ class TestSkVatReturnCompute(AccountTestInvoicingCommon):
         self.assertEqual(amend.state, "draft")
 
         # A corrective sale of 500 is booked, then the dodatočné is recomputed.
+        # Submitting locked the June taxes (l10n_cssk_vat_return_base), so
+        # the sale goes in through a lock date exception, as it would for
+        # an accountant: without one, Odoo posts it in July instead.
+        self.env["account.lock_exception"].create({
+            "company_id": orig.company_id.id, "user_id": False,
+            "tax_lock_date": "2026-05-31", "reason": "dodatočné test",
+        })
         self.init_invoice(
             "out_invoice", partner=self.partner_a, invoice_date="2026-06-20",
             amounts=[500.0], taxes=self.tax_sale, post=True)
@@ -1221,12 +1259,7 @@ class TestSkVatReturnLegacyExport(AccountTestInvoicingCommon):
         belongs on r11/r12 and the Slovak one's on r09/r10. Before this the
         chart could not tell them apart and both went to r09/r10.
         """
-        rc = self.env["account.tax"].search([
-            ("type_tax_use", "=", "purchase"),
-            ("company_id", "=", self.company.id),
-            ("name", "like", "RC"),
-        ], limit=1)
-        self.assertTrue(rc, "no reverse-charge purchase tax in the SK chart")
+        rc = _reverse_charge_tax(self.env, self.company)
 
         foreign = self.env["res.partner"].create({
             "name": "Wiener Beratung GmbH",
@@ -1268,11 +1301,7 @@ class TestSkVatReturnLegacyExport(AccountTestInvoicingCommon):
         foreign supplier and still belongs on r09/r10. Both are what the
         marker is for.
         """
-        rc = self.env["account.tax"].search([
-            ("type_tax_use", "=", "purchase"),
-            ("company_id", "=", self.company.id),
-            ("name", "like", "RC"),
-        ], limit=1)
+        rc = _reverse_charge_tax(self.env, self.company)
         rc.l10n_sk_dph_69_par = "69_other"
         foreign = self.env["res.partner"].create({
             "name": "Wiener Montage GmbH",
@@ -1328,13 +1357,7 @@ class TestSkVatReturnFootprint(AccountTestInvoicingCommon):
 
     def test_a_multi_term_row_is_reachable(self):
         """The reverse charge is the case that matters and it was unreachable."""
-        rc = self.env["account.tax"].search([
-            ("company_id", "=", self.company.id),
-            ("type_tax_use", "=", "purchase"),
-            ("name", "like", "RC"),
-        ], limit=1)
-        if not rc:
-            self.skipTest("no reverse-charge purchase tax in this chart")
+        rc = _reverse_charge_tax(self.env, self.company)
         codes = self._footprint_codes(rc)
         self.assertTrue(
             codes, "a reverse-charge posting must feed SOME DPH row")

@@ -1,7 +1,7 @@
 ---
 title: Daň z motorových vozidiel — DMVv25
 summary: Príprava slovenskej dane z motorových vozidiel z natívnej evidencie vozidiel.
-verified: 19.0.1.0.1
+verified: 19.0.1.1.0
 ---
 
 Účtovníctvo → Výkazy → Zákonné výkazy → Daň z motorových vozidiel.
@@ -53,6 +53,26 @@ na zákonné hranice mesiacov. Modul knihy jázd sa nevyžaduje.
 5. Stiahnite XML. Pri zmene podkladov, firmy, šablóny alebo verzie sa nepodaný
    výpočet/export stane neaktuálnym. Vráťte ho do návrhu a znova vypočítajte.
 
+## Pripravenosť na podanie {#readiness}
+
+Formulár nad hárkom ukazuje, čo spoločnosti ešte chýba pre priznanie. Tie isté
+položky blokujú výpočet aj export XML a export ich hlási s tou istou správou
+skôr než čokoľvek iné. Rovnaký riadok pre spoločnosť je v Nastavenia →
+Účtovníctvo → Pripravenosť na zákonné podania.
+
+- Blokuje: spoločnosť nie je slovenská právnická osoba vedúca účtovníctvo v
+  eurách; jej DIČ nemá desať číslic; sídlu chýba názov, ulica, PSČ alebo obec;
+  vydanie tlačiva nepokrýva rok alebo jeho schéma nie je pôvodná oficiálna.
+- Skontrolovať (iba priznanie v návrhu): vozidlá spoločnosti alebo bez
+  spoločnosti, ktoré by import z vozidiel z priznania vynechal, každé s dôvodom
+  samotného importu: chýba prvá evidencia, preverený začiatok povinnosti a
+  podklad, kategória alebo je mimo L/M1/N1, objem valcov, výkon alebo hmotnosť,
+  spoločnosť. Vozidlo zaznamenané ako oslobodené alebo mimo rozsahu aj s
+  podkladom sa neuvádza, ani úplné vozidlo, ktoré v roku iba nie je zdaniteľné.
+  Viac ako desať vozidiel sa uvedie v jednej položke.
+
+IČ DPH spoločnosti sa nevyžaduje: priznanie identifikuje daňovníka jeho DIČ.
+
 ## Opravy a archív {#corrections}
 
 Zaevidovanie podania vyžaduje jeho identifikátor a skutočný doklad o podaní.
@@ -61,6 +81,11 @@ pracovníkov. Ďalšie podanie pripravte ako opravu s väzbou na pôvodné.
 Tlačidlo samo nič neodosiela. Uchová sa presné XML, výpočet aj podklady.
 Podané priznanie nemožno meniť, resetovať ani vymazať; jeho stiahnutie
 neprehodnocuje dnešné firemné údaje.
+
+Riadna lehota je 31. január nasledujúceho roka (§ 9 ods. 2 zákona
+361/2014 Z. z.); ak pripadne na sobotu, nedeľu alebo deň pracovného pokoja,
+je ňou najbližší pracovný deň (§ 27 ods. 4 daňového poriadku): za rok 2026
+1. február 2027.
 
 Pred riadnou lehotou pripravte samostatné **opravné** priznanie ako úplnú
 náhradu. Po lehote použite **dodatočné** s dátumom zistenia, dôvodmi a overením

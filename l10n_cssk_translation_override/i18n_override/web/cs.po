@@ -1215,3 +1215,9 @@ msgstr "— stiskněte"
 #: code:addons/web/static/src/core/commands/command_items.xml:0
 msgid "— search for"
 msgstr "— hledat"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/user_menu/user_menu_items.js:0
+msgid "Shortcuts"
+msgstr "Klávesové zkratky"

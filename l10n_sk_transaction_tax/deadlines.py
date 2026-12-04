@@ -3,35 +3,20 @@
 """Monthly DFT deadline: 279/2024 § 10; 563/2009 § 27(4); 241/1993 § 2."""
 
 from calendar import monthrange
-from datetime import date, timedelta
+from datetime import date
 
-from dateutil.easter import easter
+from odoo.addons.l10n_cssk_core.public_holidays import next_working_day
 
 
 def monthly_deadline(period):
-    """December includes annual card tax. This is not an extension mechanism."""
+    """The last day of the following month, moved to the next working day.
+
+    December includes annual card tax. This is not an extension mechanism:
+    § 27 ods. 4 zák. 563/2009 Z. z. ("Ak koniec lehoty pripadne na sobotu,
+    nedeľu alebo deň pracovného pokoja, posledným dňom lehoty je najbližší
+    nasledujúci pracovný deň") with the days of rest of 241/1993 Z. z. for
+    the year, from l10n_cssk_core.
+    """
     month = period.month % 12 + 1
     year = period.year + (period.month == 12)
-    deadline = date(year, month, monthrange(year, month)[1])
-    fixed = {
-        (1, 1),
-        (1, 6),
-        (5, 1),
-        (7, 5),
-        (8, 29),
-        (11, 1),
-        (12, 24),
-        (12, 25),
-        (12, 26),
-    }
-    if year != 2026:
-        fixed |= {(5, 8), (9, 15)}
-    sunday = easter(year)
-    movable = {sunday - timedelta(days=2), sunday + timedelta(days=1)}
-    while (
-        deadline.weekday() >= 5
-        or (deadline.month, deadline.day) in fixed
-        or deadline in movable
-    ):
-        deadline += timedelta(days=1)
-    return deadline
+    return next_working_day(date(year, month, monthrange(year, month)[1]), "SK")

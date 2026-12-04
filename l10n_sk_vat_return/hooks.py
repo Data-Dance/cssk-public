@@ -23,6 +23,10 @@ def post_init_hook(env):
         # EU services and the first buyer's trojstranný obchod off r14 — on
         # the taxes and on the lines already posted with them.
         env["account.chart.template"]._cssk_sk_drop_r14_tag(companies)
+        # r26/r27 onto the § 25a bad-debt refund legs, so an opravný doklad
+        # issued as a dobropis (out_refund) reaches the DP DPH.
+        env["account.chart.template"]._cssk_sk_tag_bad_debt_refund_legs(
+            companies)
         companies._cssk_create_historic_vat_taxes()
         _logger.info(
             "l10n_sk_vat_return: historical VAT rates prepared for %s company "

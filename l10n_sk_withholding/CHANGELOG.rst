@@ -7,6 +7,51 @@ All notable changes to **l10n_sk_withholding** are documented here.
 [Unreleased]
 ------------
 
+Fixed
+~~~~~
+
+- **The OZN4311v26 eForm refused the file** (19.0.1.3.1), checked 2026-11-28
+  on ``DP/form.626.html``: "Zadajte platný dátum" for *Vypracoval dňa*,
+  because the month was written as ``6``; the form joins den, mesiac and rok
+  into one dd.mm.yyyy field. Day and month are now two digits (the schema
+  allows both). The phone "+421 2 1234 5678" was refused too ("Maximálna
+  dĺžka položky 'Telefónne číslo' musí byť: 14", then "má neplatný formát":
+  the form takes only 0 and 9 to 13 digits); it is written as the national
+  number, ``0212345678``, a foreign one behind ``00``.
+
+[19.0.1.3.0] — 2026-12-01
+-------------------------
+
+Added
+~~~~~
+
+- **Filing readiness panel** on the notice 4311 (and its line in Settings):
+  what the company still lacks for the form, before anyone presses "Review
+  sources". Blocking, as the notice already refused them: a company that is
+  not a Slovak euro payer, a DIČ that is not ten digits, an IČO that is not
+  eight, a registered office without name, town, ZIP or country, a Tax Account
+  outside 342. Advisory: entries still in draft in the month on the accounts
+  the notice reads, which it cannot take as sources.
+
+Changed
+~~~~~~~
+
+- The XML export raises those master-data items first, with the panel's own
+  message naming where to fix them, instead of a terse renderer error. The
+  panel and the renderer ask the same predicates (``wire4311.payer_dic_ok``,
+  ``payer_ico_ok``, ``present``); the company's IČ DPH is not asked for.
+
+[19.0.1.2.1] — 2026-12-01
+-------------------------
+
+Changed
+~~~~~~~
+- The regular § 43 ods. 11 deadline moves past the days of rest of
+  ``l10n_cssk_core`` instead of a local list of Easter and 15 September.
+  The result is the same for every period from 2016 to 2040 (checked one
+  by one); a 15th that rolls onto a 17 November up to 2024 would now move
+  once more, as 241/1993 Z. z. requires.
+
 [19.0.1.2.0] — 2026-11-29
 -------------------------
 

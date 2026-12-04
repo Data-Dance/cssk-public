@@ -505,7 +505,7 @@ class TransactionTax(models.Model):
 
     def _sources(self):
         self.ensure_one()
-        if self.company_id.country_id.code != "SK" or self.currency_id.name != "EUR":
+        if not self._l10n_sk_payer_in_scope():
             raise UserError(
                 _("This DFT adapter requires a Slovak corporate EUR ledger.")
             )
@@ -557,15 +557,8 @@ class TransactionTax(models.Model):
                     "Use a corrective notice through the deadline and an additional notice after it."
                 )
             )
-        street, number = split_street(self.company_id)
         person_street, person_number = split_street(self.representative_id)
-
-        def country(rec):
-            return (
-                "Slovensko"
-                if rec.country_id.code == "SK"
-                else rec.country_id.with_context(lang=None).name or ""
-            )
+        country = self._l10n_sk_xml_country_name
 
         rows, source_facts, allocations = [], [], defaultdict(Decimal)
         previously_allocated = self._allocated_native_sources()
@@ -640,25 +633,10 @@ class TransactionTax(models.Model):
                     )
                 )
         data = {
-            "payer": {
-                "ico": self.company_id.company_registry or "",
-                "dic": self.company_id.l10n_sk_dic or "",
-                "name": self.company_id.name,
-                "street": street,
-                "number": number,
-                "zip": self.company_id.zip or "",
-                "city": self.company_id.city or "",
-                "country_name": country(self.company_id),
-                "phone": self.company_id.phone or "",
-                "email": self.company_id.email or "",
-            },
+            "payer": self._l10n_sk_payer_values(),
             "representative": {
                 "kind": self.representative_kind,
-                "first_name": self.representative_first_name or "",
-                "last_name": self.representative_last_name or "",
-                "company_name": self.representative_id.name
-                if self.representative_id.is_company
-                else "",
+                **self._l10n_sk_representative_names(),
                 "street": person_street,
                 "number": person_number,
                 "zip": self.representative_id.zip or "",
@@ -720,6 +698,50 @@ class TransactionTax(models.Model):
                 _("Review DFT source inputs: %s", self.env._(exc.args[0]))
             ) from exc
         return data
+
+    @staticmethod
+    def _l10n_sk_xml_country_name(rec):
+        return (
+            "Slovensko"
+            if rec.country_id.code == "SK"
+            else rec.country_id.with_context(lang=None).name or ""
+        )
+
+    def _l10n_sk_payer_in_scope(self):
+        """Whether the company is a payer this adapter files for: a Slovak
+        one keeping its books in euro."""
+        self.ensure_one()
+        return (self.company_id.country_id.code == "SK"
+                and self.currency_id.name == "EUR")
+
+    def _l10n_sk_payer_values(self):
+        """The payer block of the form, as ``wire.render`` takes it."""
+        self.ensure_one()
+        company = self.company_id
+        street, number = split_street(company)
+        return {
+            "ico": company.company_registry or "",
+            "dic": company.l10n_sk_dic or "",
+            "name": company.name,
+            "street": street,
+            "number": number,
+            "zip": company.zip or "",
+            "city": company.city or "",
+            "country_name": self._l10n_sk_xml_country_name(company),
+            "phone": company.phone or "",
+            "email": company.email or "",
+        }
+
+    def _l10n_sk_representative_names(self):
+        """How the form names the submitting person."""
+        self.ensure_one()
+        return {
+            "first_name": self.representative_first_name or "",
+            "last_name": self.representative_last_name or "",
+            "company_name": self.representative_id.name
+            if self.representative_id.is_company
+            else "",
+        }
 
     def _refund_destination(self):
         """Use the native bank master, including the form's non-IBAN alternative.
@@ -808,6 +830,10 @@ class TransactionTax(models.Model):
             )
 
     def _cssk_preflight_export(self):
+        # The company's master data first, by the same items the readiness
+        # panel shows (models/dft_readiness.py); ``_sources`` asks the same
+        # predicates again, as the compute step does not come through here.
+        self._cssk_raise_readiness()
         if self._sources() != self.payload:
             raise UserError(
                 _("DFT sources changed. Reset and recompute before export or filing.")

@@ -1,7 +1,7 @@
 ---
 title: Místo prodeje — česká EET 2.0
 summary: Eviduje každou zaplacenou objednávku Místa prodeje v českém systému EET 2.0 v okamžiku platby — jen kontaktní část platby —, tiskne potvrzovací kód na účtenku a sděluje zákazníkovi, kdy bude tržba oznámena dodatečně.
-verified: 19.0.1.3.1
+verified: 19.0.1.4.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -22,7 +22,9 @@ jakým se zprávy opakují a uchovávají, popisuje
 terminály a QR kód zobrazený u pokladny jsou kontaktní platby a zůstávají
 zapnuté. Příznak vypněte u metody, která představuje peníze přijaté na dálku —
 bankovní převod přicházející později, platební bránu u objednávek k vyzvednutí
-—, aby se neevidovala.
+—, aby se neevidovala. Metoda **zákaznický účet** (bez deníku) má příznak
+ve výchozím stavu vypnutý: zapsáním objednávky na účet se žádné peníze
+nepřijímají a tržba se zaeviduje, až zákazník účet uhradí hotově nebo kartou.
 
 ### 2. Pokladna {#till}
 
@@ -46,8 +48,10 @@ objednávky: objednávka zaplacená napůl hotově a napůl metodou označenou j
 vzdálená oznámí hotovostní polovinu a objednávka bez kontaktních peněz neoznámí
 nic a napíše to do své diskuse. Vrácené peníze nazpět se vyruší.
 
-- **Časem tržby** je čas poslední platby, tedy okamžik, na který zákon hledí
-  u platby kartou nebo QR kódem.
+- **Časem tržby** je čas poslední kontaktní platby, tedy okamžik, na který
+  zákon hledí u platby kartou nebo QR kódem. Řádek s vrácenými penězi se
+  nepočítá: Odoo jej přidává, až když objednávka dorazí na server, takže
+  objednávka zaplacená při výpadku spojení si ponechá čas, kdy byla zaplacena.
 - **Vratka** zaeviduje záporný součet peněz vrácených kontaktními metodami —
   storno v podobě, kterou zákon předepisuje.
 - **Dárkové karty a elektronické peněženky** prodané nebo uplatněné u pokladny
@@ -59,14 +63,15 @@ nic a napíše to do své diskuse. Vrácené peníze nazpět se vyruší.
 
 ## U pokladny a na účtence {#receipt}
 
-Když pokladní potvrdí platbu, pokladna se nejvýše na **mezní dobu odezvy**
-společnosti (výchozí 5 sekund) zastaví, dokud se zpráva odesílá. Účtenka pak
+Když pokladní potvrdí platbu, objednávka se nejprve uloží na serveru a zpráva
+se odešle hned poté; pokladna se nejvýše na **mezní dobu odezvy** společnosti
+(výchozí 5 sekund) zastaví, dokud čeká. Účtenka pak
 tiskne blok **EET 2.0** s POK; na playgroundu přidá *NEPRODUKČNÍ / TEST*.
 
 Když brána včas neodpoví nebo je pokladna offline, prodej přesto proběhne
 a účtenka vytiskne **Tržba bude odeslána dodatečně**. Naplánovaná úloha odesílá
-dál, dokud brána nepřijme, do 48 hodin a poté každou hodinu, takže u pokladny
-není třeba nic dělat. Zpráva, kterou brána odmítla natrvalo, netiskne nic.
+dál, dokud brána nepřijme, každých několik minut tak dlouho, jak je třeba,
+takže u pokladny není třeba nic dělat. Zpráva, kterou brána odmítla natrvalo, netiskne nic.
 
 Objednávka v back office (*Místo prodeje → Objednávky*) ukazuje svůj **EET 2.0
 Status** a **EET 2.0 POK** a tlačítko **Resend to EET** pro objednávku, jejíž

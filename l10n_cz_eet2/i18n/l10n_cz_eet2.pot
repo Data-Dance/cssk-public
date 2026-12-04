@@ -175,6 +175,12 @@ msgid "Configuration"
 msgstr ""
 
 #. module: l10n_cz_eet2
+#: model:ir.model.fields,field_description:l10n_cz_eet2.field_l10n_cz_eet2_certificate__config_warning
+#: model:ir.model.fields,field_description:l10n_cz_eet2.field_res_config_settings__l10n_cz_eet2_certificate_warning
+msgid "Configuration warning"
+msgstr ""
+
+#. module: l10n_cz_eet2
 #. odoo-python
 #: code:addons/l10n_cz_eet2/models/eet2_certificate.py:0
 msgid "Could not load the PKCS#12 certificate %(name)s: %(err)s"
@@ -567,6 +573,11 @@ msgid "Issued by the CA"
 msgstr ""
 
 #. module: l10n_cz_eet2
+#: model:ir.model.fields,field_description:l10n_cz_eet2.field_l10n_cz_eet2_certificate__policy_environment
+msgid "Issued for"
+msgstr ""
+
+#. module: l10n_cz_eet2
 #: model:ir.model,name:l10n_cz_eet2.model_account_journal
 msgid "Journal"
 msgstr ""
@@ -790,6 +801,11 @@ msgstr ""
 
 #. module: l10n_cz_eet2
 #: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_certificate__environment__playground
+#: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_certificate__policy_environment__playground
+#: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_transaction__environment__playground
+#: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__res_company__l10n_cz_eet2_environment__playground
+#. module: l10n_cz_eet2
+#: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_certificate__environment__playground
 #: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_transaction__environment__playground
 #: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__res_company__l10n_cz_eet2_environment__playground
 msgid "Playground (non-production)"
@@ -810,6 +826,11 @@ msgstr ""
 msgid "Previous message UUIDs"
 msgstr ""
 
+#. module: l10n_cz_eet2
+#: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_certificate__environment__production
+#: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_certificate__policy_environment__production
+#: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_transaction__environment__production
+#: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__res_company__l10n_cz_eet2_environment__production
 #. module: l10n_cz_eet2
 #: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_certificate__environment__production
 #: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_transaction__environment__production
@@ -1000,8 +1021,8 @@ msgstr ""
 #: code:addons/l10n_cz_eet2/models/eet2_transaction.py:0
 msgid ""
 "Sale %(ref)s of %(amount)s CZK made on %(date)s has not been accepted by the"
-" EET 2.0 gateway within 48 hours (§ 20 ZoET). Retries continue hourly; check"
-" the certificate, the network and the last error: %(error)s"
+" EET 2.0 gateway within 48 hours (§ 20 ZoET). Retries continue every few "
+"minutes; check the certificate, the network and the last error: %(error)s"
 msgstr ""
 
 #. module: l10n_cz_eet2
@@ -1025,6 +1046,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:l10n_cz_eet2.view_account_payment_form_eet2
 #: model_terms:ir.ui.view,arch_db:l10n_cz_eet2.view_eet2_transaction_form
 msgid "Send to EET"
+msgstr ""
+
+#. module: l10n_cz_eet2
+#: model:ir.model.fields.selection,name:l10n_cz_eet2.selection__l10n_cz_eet2_transaction__state__sending
+msgid "Sending"
 msgstr ""
 
 #. module: l10n_cz_eet2
@@ -1105,6 +1131,13 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cz_eet2
+#: model:ir.model.fields,help:l10n_cz_eet2.field_l10n_cz_eet2_certificate__policy_environment
+msgid ""
+"The EET 2.0 environment the certificate was issued for, read from its "
+"certificate policy. Empty when the policy is not one this module knows."
+msgstr ""
+
+#. module: l10n_cz_eet2
 #. odoo-python
 #: code:addons/l10n_cz_eet2/models/eet2_certificate.py:0
 msgid ""
@@ -1117,6 +1150,14 @@ msgstr ""
 #: code:addons/l10n_cz_eet2/models/res_company.py:0
 msgid ""
 "The EET 2.0 response time limit must be at least %s seconds (§ 19 ZoET)."
+msgstr ""
+
+#. module: l10n_cz_eet2
+#. odoo-python
+#: code:addons/l10n_cz_eet2/models/eet2_transaction.py:0
+msgid ""
+"The answer names message %(echoed)s, not %(sent)s which was sent; it was not"
+" taken as the answer to this sale."
 msgstr ""
 
 #. module: l10n_cz_eet2
@@ -1134,8 +1175,31 @@ msgid "The back-office payment this message registers or reverses."
 msgstr ""
 
 #. module: l10n_cz_eet2
+#. odoo-python
+#: code:addons/l10n_cz_eet2/models/eet2_certificate.py:0
+msgid ""
+"The certificate belongs to taxpayer %(cn)s, the company's EIČ is %(eic)s: "
+"messages would name one taxpayer and be signed by another."
+msgstr ""
+
+#. module: l10n_cz_eet2
 #: model:ir.model.fields,help:l10n_cz_eet2.field_l10n_cz_eet2_certificate__renews_id
 msgid "The certificate this one was issued as a follow-up to."
+msgstr ""
+
+#. module: l10n_cz_eet2
+#. odoo-python
+#: code:addons/l10n_cz_eet2/models/eet2_transaction.py:0
+msgid ""
+"The confirmation does not name the message it confirms; it was not taken as "
+"the answer to this sale."
+msgstr ""
+
+#. module: l10n_cz_eet2
+#. odoo-python
+#: code:addons/l10n_cz_eet2/models/eet2_certificate.py:0
+msgid ""
+"The company sends to %(company)s, this certificate is for %(recorded)s."
 msgstr ""
 
 #. module: l10n_cz_eet2
@@ -1150,10 +1214,18 @@ msgid "The follow-up certificate downloaded from CA EET 2.0."
 msgstr ""
 
 #. module: l10n_cz_eet2
+#. odoo-python
+#: code:addons/l10n_cz_eet2/models/eet2_transaction.py:0
+msgid ""
+"The gateway answered a production message with the non-production (test) "
+"flag; no sale was recorded by it."
+msgstr ""
+
+#. module: l10n_cz_eet2
 #: model:ir.model.fields,help:l10n_cz_eet2.field_l10n_cz_eet2_transaction__is_overdue
 msgid ""
 "The message was still unsent 48 hours after the sale (§ 20 ZoET). Retries "
-"continue hourly; the duty to send does not lapse."
+"continue every few minutes; the duty to send does not lapse."
 msgstr ""
 
 #. module: l10n_cz_eet2
@@ -1203,6 +1275,14 @@ msgstr ""
 msgid ""
 "The total in the currency the sale was made in, before the conversion to "
 "CZK. Empty when the sale was already in CZK."
+msgstr ""
+
+#. module: l10n_cz_eet2
+#. odoo-python
+#: code:addons/l10n_cz_eet2/models/eet2_certificate.py:0
+msgid ""
+"This certificate was issued for the %(issued)s environment but is recorded "
+"here for %(recorded)s."
 msgstr ""
 
 #. module: l10n_cz_eet2
@@ -1294,6 +1374,14 @@ msgstr ""
 #: model:ir.model.fields,help:l10n_cz_eet2.field_l10n_cz_eet2_certificate__website_message_ids
 #: model:ir.model.fields,help:l10n_cz_eet2.field_l10n_cz_eet2_transaction__website_message_ids
 msgid "Website communication history"
+msgstr ""
+
+#. module: l10n_cz_eet2
+#: model:ir.model.fields,help:l10n_cz_eet2.field_l10n_cz_eet2_certificate__config_warning
+#: model:ir.model.fields,help:l10n_cz_eet2.field_res_config_settings__l10n_cz_eet2_certificate_warning
+msgid ""
+"What does not fit between this certificate, its environment and the company "
+"that uses it."
 msgstr ""
 
 #. module: l10n_cz_eet2

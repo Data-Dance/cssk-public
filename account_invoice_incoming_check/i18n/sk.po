@@ -1,0 +1,182 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_invoice_incoming_check
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 15:22+0000\n"
+"PO-Revision-Date: 2026-12-03 15:22+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: sk_SK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: account_invoice_incoming_check
+#: model_terms:ir.ui.view,arch_db:account_invoice_incoming_check.view_move_form
+msgid "<span>Arrived through:</span>"
+msgstr "<span>Spôsob doručenia:</span>"
+
+#. module: account_invoice_incoming_check
+#: model_terms:ir.ui.view,arch_db:account_invoice_incoming_check.view_move_form
+msgid ""
+"<strong>To check.</strong>\n"
+"                        <span>This bill arrived automatically and nobody has checked it yet. Compare it with the document, then mark it as checked, confirm it or cancel it.</span>"
+msgstr ""
+"<strong>Na kontrolu.</strong>\n"
+"                        <span>Táto faktúra prišla automaticky a zatiaľ ju nikto neskontroloval. Porovnajte ju s dokladom a potom ju označte ako skontrolovanú, potvrďte alebo zrušte.</span>"
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields.selection,name:account_invoice_incoming_check.selection__account_move__incoming_channel__ai
+msgid "AI extraction"
+msgstr "Vyťaženie pomocou AI"
+
+#. module: account_invoice_incoming_check
+#: model_terms:ir.ui.view,arch_db:account_invoice_incoming_check.view_account_invoice_filter
+msgid "Arrived Automatically"
+msgstr "Doručené automaticky"
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_bank_statement_line__incoming_channel model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_move__incoming_channel model_terms:ir.ui.view,arch_db:account_invoice_incoming_check.view_account_invoice_filter
+msgid "Arrived Through"
+msgstr "Spôsob doručenia"
+
+#. module: account_invoice_incoming_check
+#: model_terms:ir.ui.view,arch_db:account_invoice_incoming_check.account_journal_dashboard_kanban_view
+msgid "Bills that arrived automatically and are waiting to be checked"
+msgstr "Faktúry, ktoré prišli automaticky a čakajú na kontrolu"
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_bank_statement_line__incoming_document_due_date model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_move__incoming_document_due_date
+msgid "Due Date on the Document"
+msgstr "Dátum splatnosti na doklade"
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields.selection,name:account_invoice_incoming_check.selection__account_move__incoming_channel__peppol
+msgid "E-invoice (Peppol)"
+msgstr "Elektronická faktúra (Peppol)"
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields.selection,name:account_invoice_incoming_check.selection__account_move__incoming_channel__email
+msgid "E-mail"
+msgstr "E-mail"
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields,help:account_invoice_incoming_check.field_account_bank_statement_line__incoming_channel model:ir.model.fields,help:account_invoice_incoming_check.field_account_move__incoming_channel
+msgid "How this bill reached the system when nobody entered it by hand."
+msgstr "Ako sa faktúra dostala do systému, ak ju nikto nezadal ručne."
+
+#. module: account_invoice_incoming_check
+#: model:ir.model,name:account_invoice_incoming_check.model_account_journal
+msgid "Journal"
+msgstr "Účtovný denník"
+
+#. module: account_invoice_incoming_check
+#: model:ir.model,name:account_invoice_incoming_check.model_account_move
+msgid "Journal Entry"
+msgstr "Účtovný zápis"
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid "Lines without a tax: %(count)s."
+msgstr "Riadky bez dane: %(count)s."
+
+#. module: account_invoice_incoming_check
+#: model_terms:ir.ui.view,arch_db:account_invoice_incoming_check.view_move_form
+msgid "Mark as Checked"
+msgstr "Označiť ako skontrolované"
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid "Not auto-posted: the bill arrived automatically and is waiting to be checked."
+msgstr "Faktúra nebola automaticky zaúčtovaná: prišla automaticky a čaká na kontrolu."
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_bank_statement_line__incoming_check_warnings model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_move__incoming_check_warnings
+msgid "Points to Check"
+msgstr "Na čo sa pozrieť"
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid "The bank account %(account)s is new for this supplier: it is on no earlier posted bill and is not marked as trusted."
+msgstr "Bankový účet %(account)s je u tohto dodávateľa nový: nie je na žiadnej skôr zaúčtovanej faktúre a nie je označený ako dôveryhodný."
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields,help:account_invoice_incoming_check.field_account_bank_statement_line__incoming_to_check model:ir.model.fields,help:account_invoice_incoming_check.field_account_move__incoming_to_check
+msgid "The bill arrived automatically and nobody has checked it yet. Marking it as checked, confirming it or cancelling it removes the flag."
+msgstr "Faktúra prišla automaticky a zatiaľ ju nikto neskontroloval. Príznak sa zruší označením faktúry ako skontrolovanej, jej potvrdením alebo zrušením."
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid "The bill has no lines."
+msgstr "Faktúra nemá žiadne riadky."
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid "The document states a total of %(stated)s, the bill comes to %(computed)s."
+msgstr "Na doklade je celková suma %(stated)s, faktúra vychádza na %(computed)s."
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid "The document states the due date %(stated)s, the bill has %(date)s."
+msgstr "Na doklade je dátum splatnosti %(stated)s, na faktúre %(date)s."
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid "The due date %(date)s differs from %(expected)s, the date the supplier's payment terms (%(term)s) give."
+msgstr "Dátum splatnosti %(date)s sa líši od dátumu %(expected)s, ktorý vychádza z platobných podmienok dodávateľa (%(term)s)."
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid "The due date %(date)s has already passed."
+msgstr "Dátum splatnosti %(date)s už uplynul."
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields,help:account_invoice_incoming_check.field_account_bank_statement_line__incoming_document_due_date model:ir.model.fields,help:account_invoice_incoming_check.field_account_move__incoming_document_due_date
+msgid "The due date the received document states, kept to compare with the due date on the bill."
+msgstr "Dátum splatnosti uvedený na prijatom doklade, uchovaný na porovnanie s dátumom splatnosti na faktúre."
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid "The supplier was not recognised."
+msgstr "Dodávateľa sa nepodarilo rozpoznať."
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields,help:account_invoice_incoming_check.field_account_bank_statement_line__incoming_document_total model:ir.model.fields,help:account_invoice_incoming_check.field_account_move__incoming_document_total
+msgid "The total the received document states, kept to compare with the total computed from the bill's lines."
+msgstr "Celková suma uvedená na prijatom doklade, uchovaná na porovnanie so sumou vypočítanou z riadkov faktúry."
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid "This is the first bill from this supplier."
+msgstr "Toto je prvá faktúra od tohto dodávateľa."
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_bank_statement_line__incoming_to_check model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_move__incoming_to_check model_terms:ir.ui.view,arch_db:account_invoice_incoming_check.account_journal_dashboard_kanban_view model_terms:ir.ui.view,arch_db:account_invoice_incoming_check.view_account_invoice_filter
+msgid "To Check"
+msgstr "Na kontrolu"
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_bank_statement_line__incoming_document_total model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_move__incoming_document_total
+msgid "Total on the Document"
+msgstr "Celková suma na doklade"
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid "none"
+msgstr "žiadny"

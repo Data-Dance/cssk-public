@@ -8,14 +8,6 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
-Added
-~~~~~
-
-- ``res.company._cssk_form_phone()`` (19.0.1.23.1): a phone number as a
-  statutory form takes it, the digits and a leading plus with nothing
-  between them, cut to the field's length. Finančná správa's own forms count
-  the spaces into a limit of 13 characters that the schema does not state.
-
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
 
@@ -25,9 +17,91 @@ Carry-over to 18.0
   ``base/data/res.lang.csv``.
 - The private workflow-write seam still needs an 18.0 port together with
   generated-field guard and common export/filing/reset regression tests.
+- **19.0.1.27.0 (2026-12-01), not yet on 18.0:** ``public_holidays`` and
+  ``next_working_day``, with the deadline sites routed through it
+  (``l10n_cssk_vat_return_base`` filing deadline, ``l10n_sk_withholding``,
+  ``l10n_sk_transaction_tax``, ``l10n_sk_vehicle_tax``,
+  ``l10n_cz_withholding``, ``l10n_sk_dppo``) and
+  ``l10n_cssk_public_holidays`` importing the tables. Port the sites that
+  exist on 18.0 together with the helper.
 - **19.0.1.20.2 (2026-11-18), not yet on 18.0:**
   ``_cssk_filer_needs_company_vat()``. Nothing on 18.0 would call it until the
   Slovak DPH return's *Postavenie osoby* is ported; port the two together.
+
+[19.0.1.28.0] — 2026-12-03
+--------------------------
+
+Added
+~~~~~
+
+- ``res.company._cssk_form_phone()`` (19.0.1.23.1): a phone number as a
+  statutory form takes it, the digits and a leading plus with nothing
+  between them, cut to the field's length. Finančná správa's own forms count
+  the spaces into a limit of 13 characters that the schema does not state.
+- **One door to Odoo's tax computation.** ``account.tax._cssk_add_tax_details``
+  computes and rounds the tax details of base lines a module built itself.
+  Core spells that as two calls that are only correct together, and upstream
+  is replacing both with one (odoo/odoo#288585), so the pair lives here and a
+  port changes one method. ``account_edi_isdoc``,
+  ``l10n_cssk_receipt_capture_expense``, ``sale_order_advance_invoice`` and
+  ``purchase_order_advance_invoice`` go through it.
+- **Czech and Slovak VAT arithmetic pinned to the cent.** A test class per
+  country fixes bases, taxes and the rounding difference per line for both
+  rounding methods: tax-excluded and tax-included prices, quantities and
+  discounts, a foreign-currency invoice, negative lines. The same engine
+  rewrite picks rounding rules by fiscal country and moves cents in its own
+  e-invoice fixtures; these say which country moved.
+
+[19.0.1.27.0] — 2026-12-01
+--------------------------
+
+Added
+~~~~~
+- ``l10n_cssk_core.public_holidays``: the Slovak and Czech days of rest and
+  ``next_working_day(day, country_code)``, the first working day on or after
+  a day, past Saturdays, Sundays and days of rest. Every statutory filing
+  deadline of the localization moves through it: SK § 27 ods. 4 zák.
+  563/2009 Z. z. ("Ak koniec lehoty pripadne na sobotu, nedeľu alebo deň
+  pracovného pokoja, posledným dňom lehoty je najbližší nasledujúci
+  pracovný deň"), CZ § 33 odst. 4 zák. 280/2009 Sb. ("…na sobotu, neděli
+  nebo svátek…"). Pure Python, no new dependency.
+- The rule tables moved here from ``l10n_cssk_public_holidays`` (which now
+  imports them), checked against the consolidated texts in force: SK
+  241/1993 Z. z. as of 29. 10. 2026 (256/2026 Z. z. added a pamätný deň
+  only), CZ 245/2000 Sb. as of 13. 5. 2026. Three first years were added
+  where the act came later: SK 8 May from 1997 (201/1996 Z. z.), SK
+  17 November from 2001 (442/2001 Z. z.), CZ 28 September from 2000. A
+  pamätný deň / významný den is a working day.
+
+[19.0.1.26.0] — 2026-11-30
+--------------------------
+
+Added
+~~~~~
+
+- **Filing readiness** (``cssk_filing_readiness.py``): one list of what a
+  company still lacks for a form to export, each item linked to the record
+  to fix. The export's master-data preconditions are its **blocking** items:
+  ``_cssk_preflight_export`` raises them from the same list, so a form's
+  panel cannot call a company ready that its export refuses. New checks are
+  **advisory** and never refuse: fiscal country, IČO (forms that file it),
+  entity type, a filing whose period differs from the company's last VAT
+  return. Content checks on a statement's rows stay in the forms' own
+  preflights. A form opts in to the panel with ``_cssk_readiness_enabled``.
+- Settings → Czech / Slovak Localization → **Filing readiness**: one line per
+  installed form, its items folded under it. Tax checks there read the last
+  twelve months.
+
+[19.0.1.25.0] — 2026-11-30
+--------------------------
+
+Added
+~~~~~
+
+- ``cssk.statutory.submission.mixin._cssk_after_submit()``: a hook run once
+  per record right after ``action_submit`` writes ``submitted``. That is the
+  one way into the state, for the button and for every filing channel, so a
+  consequence of filing hooked here happens however the filing was made.
 
 [19.0.1.24.0] — 2026-11-29
 --------------------------

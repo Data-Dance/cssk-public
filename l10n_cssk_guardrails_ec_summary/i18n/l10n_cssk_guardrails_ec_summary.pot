@@ -1,0 +1,161 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cssk_guardrails_ec_summary
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 18:10+0000\n"
+"PO-Revision-Date: 2026-12-01 18:10+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+msgid ""
+"%(partner)s (%(where)s) — these lines are left out of the EC sales list. If the supply is exempt under a domestic exemption, that is right; dismiss with that reason:\n"
+"%(lines)s"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+msgid "%(partner)s: %(problems)s."
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+msgid "%s carries no EC sales list code"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails_ec_summary.rule_ec_not_in_statement
+msgid ""
+"A 0 % tax without an EC sales list code: set the code on the tax (Accounting, Configuration, Taxes).\n"
+"VAT charged, or no tax at all: check the contact (country, VAT number confirmed in VIES), the fiscal position for EU businesses and the product's sales tax, as for \"Domestic VAT charged to an EU business\".\n"
+"Then recompute the document: Reset to Draft, select the customer again, \"Update Taxes and Accounts\"."
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails_ec_summary.rule_ec_row_wrong
+msgid ""
+"A document the EC sales list includes, on a row that will be wrong or "
+"blocked: the customer has no VAT number (the export's VIES preflight refuses"
+" it), no country, or is domestic or outside the EU."
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails_ec_summary.rule_ec_not_in_statement
+msgid ""
+"A sale to another member state that the EC sales list leaves out, with the "
+"reason per line: a 0 % tax without an EC sales list code, VAT charged to a "
+"customer quoting a foreign EU VAT number, or no tax at all. A supply exempt "
+"under a domestic exemption is legitimately left out; dismiss it with that "
+"reason."
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails_ec_summary.rule_ec_row_wrong
+msgid ""
+"Contact: the VAT number with the state prefix, and the country of that same member state.\n"
+"A customer without a VAT number, a domestic one or one outside the EU does not belong in the EC sales list: the 0 % intra-EU tax came from a wrong fiscal position or product setting. Correct the setting.\n"
+"Then recompute the document: Reset to Draft, select the customer again, \"Update Taxes and Accounts\"."
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails_ec_summary.field_cssk_ec_summary_statement__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails_ec_summary.field_cssk_guardrail_engine__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:ir.model.fields,help:l10n_cssk_guardrails_ec_summary.field_cssk_ec_summary_statement__cssk_guardrail_issue_count
+msgid ""
+"Documents of this period that look intra-EU but are missing from the "
+"statement, or are on a row that is wrong. Dismissed findings are not "
+"counted."
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails_ec_summary.field_cssk_ec_summary_statement__cssk_guardrail_issue_count
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails_ec_summary.cssk_ec_summary_statement_view_form_guardrails
+msgid "Documents with issues"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:ir.model,name:l10n_cssk_guardrails_ec_summary.model_cssk_ec_summary_statement
+msgid "EC Sales List"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails_ec_summary.field_cssk_ec_summary_statement__id
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails_ec_summary.field_cssk_guardrail_engine__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails_ec_summary.rule_ec_not_in_statement
+msgid "Not in the EC sales list"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:ir.actions.server,name:l10n_cssk_guardrails_ec_summary.action_cssk_ec_summary_guardrail_findings
+msgid "Statutory checks of the period"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:ir.model,name:l10n_cssk_guardrails_ec_summary.model_cssk_guardrail_engine
+msgid "Statutory checks: rule evaluation"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+msgid "VAT charged (%s), so it is not an intra-EU supply"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails_ec_summary.rule_ec_row_wrong
+msgid "Wrong row in the EC sales list"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+msgid "no tax on the line"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+msgid "the customer has no VAT number, so the export is blocked"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+msgid "the customer has no country"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+msgid "the customer is in %s, not in another member state"
+msgstr ""
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+msgid "the customer is in %s, outside the EU"
+msgstr ""

@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/l10n_sk_transaction_tax/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>Daň z finančných transakcií</h1>
 <p class="cssk-summary">Natívne účtovné zdroje, overené zaradenie transakcií a oznámenie OZNDFTv26.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.1.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_sk_base/static/description/index_sk.html"><code>l10n_sk_base</code></a>, <a href="/l10n_cssk_submission_base/static/description/index_sk.html"><code>l10n_cssk_submission_base</code></a>, <code>base_iban</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.2.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_sk_base/static/description/index_sk.html"><code>l10n_sk_base</code></a>, <a href="/l10n_cssk_submission_base/static/description/index_sk.html"><code>l10n_cssk_submission_base</code></a>, <code>base_iban</code></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Pripraviť vlastné oznámenie právnickej osoby zo zaúčtovaných položiek a dokladov
@@ -109,8 +109,27 @@ vyriešenie formulára s úradom a program ho potichu nerozšíri. Vratka na zah
 banky/pobočky; krajina pobočky sa neodvodzuje z BIC.
 Spoločná uzávierka a ročník 2027 zostávajú otvorené.
 Zákonná lehota sa vypočíta ako koniec nasledujúceho mesiaca s posunom na
-pracovný deň podľa § 27 ods. 4 daňového poriadku. Ručne zadaný dátum zákonnú
+pracovný deň podľa § 27 ods. 4 daňového poriadku: za soboty, nedele a dni
+pracovného pokoja podľa zákona 241/1993 Z. z. v danom roku, z <code>l10n_cssk_core</code>. Ručne zadaný dátum zákonnú
 lehotu nepredĺži. Oneskorené riadne podanie varuje; typ opravy určuje vypočítaná lehota.</p>
+<h2 id="readiness">Pripravenosť na podanie</h2>
+<p>Formulár nad hárkom ukazuje, čo spoločnosti ešte chýba pre oznámenie. Tie isté
+položky blokujú export XML (aj zaúčtovanie dane z nepodaného oznámenia), s tou
+istou správou, skôr než sa kontroluje čokoľvek iné. Rovnaký riadok pre
+spoločnosť je v Nastavenia → Účtovníctvo → Pripravenosť na podanie.</p>
+<ul>
+<li>Blokuje export: spoločnosť nie je slovenská spoločnosť vedúca účtovníctvo v
+  eurách; jej IČO nemá osem číslic; jej DIČ nemá desať číslic; sídlu chýba
+  názov, obec, PSČ alebo štát; podávajúca osoba je fyzická osoba bez mena a
+  priezviska na oznámení. Sú to kontroly, ktoré „Overiť zdroje“ robilo vždy,
+  teraz pomenované aj s miestom, kde ich opraviť.</li>
+<li>Skontrolovať: bankové zápisy vykazovaného mesiaca (alebo jeho presnej časti),
+  ktorými peniaze odchádzajú a ktoré sú stále v stave návrhu. Prevod alebo
+  výber sa do oznámenia preberá iba zo zaúčtovaného bankového zápisu, takže
+  tieto zatiaľ nemožno vykázať.</li>
+</ul>
+<p>IČ DPH spoločnosti sa nevyžaduje: oznámenie identifikuje platiteľa jeho IČO a
+DIČ.</p>
 <h2 id="scope">Rozsah</h2>
 <p>Neskorší zápis podania nepreukazuje, že bolo skutočne podané neskoro. Ak uchovaný
 export uvádza podanie v lehote, no evidujete ho až po nej, Odoo zapíše upozornenie
@@ -128,7 +147,7 @@ zákon; pred budúcim obdobím overte účinný predpis a formulár.</p>
 <p>Podklady: <a href="https://pfseform.financnasprava.sk/Formulare/eFormVzor/DP/form.629.html">formulár FS</a>,
 <a href="https://www.financnasprava.sk/sk/aktualne-dan-clo/faq/dan-financne-transakcie">FAQ FS</a>
 a pôvodný XSD zaznamenaný v <code>data/SCHEMA_VERSION</code>.</p>
-<footer><p>Text overený voči verzii modulu: 19.0.1.1.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text overený voči verzii modulu: 19.0.1.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

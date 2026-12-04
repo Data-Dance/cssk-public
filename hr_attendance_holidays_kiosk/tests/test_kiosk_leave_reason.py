@@ -55,6 +55,84 @@ class TestKioskLeaveReasonModel(KioskReasonCommon):
         self.assertEqual(leave.state, 'confirm',
                          "Leave must stay 'To Approve' so HR finalizes it")
 
+    def test_no_validation_type_still_waits_for_hr(self):
+        """A type with No Validation (as the national doctor's-visit types
+        are) is approved by core the moment it is created. The kiosk draft of
+        such a type stays To Approve and asks the type's officer to approve
+        it; approving it then works and closes that request."""
+        no_validation = self.env['hr.leave.type'].create({
+            'name': "Doctor, no validation (Test)",
+            'kiosk_visible': True,
+            'requires_allocation': False,
+            'request_unit': 'hour',
+            'leave_validation_type': 'no_validation',
+            'responsible_ids': [(6, 0, self.admin.ids)],
+        })
+        attendance = self.env['hr.attendance'].create({
+            'employee_id': self.employee.id,
+            'check_in': '2026-05-21 06:00:00',
+            'check_out': '2026-05-21 08:00:00',
+        })
+        leave = self.employee._kiosk_create_departure_leave(no_validation, attendance)
+        self.assertTrue(leave)
+        self.assertEqual(leave.state, 'confirm')
+        self.assertFalse(leave.env.context.get('leave_fast_create'))
+        approval = self.env.ref('hr_holidays.mail_act_leave_approval')
+        activity = leave.activity_ids.filtered(
+            lambda a: a.activity_type_id == approval)
+        self.assertEqual(activity.user_id, self.admin)
+        self.assertFalse(self.env['resource.calendar.leaves'].search(
+            [('holiday_id', '=', leave.id)]),
+            "A draft must not block the calendar yet")
+
+        leave.with_user(self.admin).action_approve()
+        self.assertEqual(leave.state, 'validate')
+        self.assertFalse(leave.activity_ids.filtered(
+            lambda a: a.activity_type_id == approval))
+
+    def test_no_validation_type_without_officer_goes_to_the_approver(self):
+        """No officer on the type: the employee's time off approver is asked."""
+        manager = self.env['res.users'].create({
+            'name': "Kiosk Approver", 'login': 'kiosk_approver',
+            'group_ids': [(6, 0, self.env.ref('base.group_user').ids)],
+        })
+        self.employee.leave_manager_id = manager
+        no_validation = self.env['hr.leave.type'].create({
+            'name': "Escort, no validation (Test)",
+            'kiosk_visible': True,
+            'requires_allocation': False,
+            'request_unit': 'hour',
+            'leave_validation_type': 'no_validation',
+        })
+        attendance = self.env['hr.attendance'].create({
+            'employee_id': self.employee.id,
+            'check_in': '2026-05-22 06:00:00',
+            'check_out': '2026-05-22 08:00:00',
+        })
+        leave = self.employee._kiosk_create_departure_leave(no_validation, attendance)
+        self.assertEqual(leave.state, 'confirm')
+        self.assertEqual(leave.activity_ids.user_id, manager)
+
+    def test_refused_leave_leaves_nothing_behind(self):
+        """A type the employee cannot book (no allocation) gives no draft and
+        no half-created record, and the check-out still goes through."""
+        needs_allocation = self.env['hr.leave.type'].create({
+            'name': "Quota, no validation (Test)",
+            'kiosk_visible': True,
+            'requires_allocation': True,
+            'request_unit': 'hour',
+            'leave_validation_type': 'no_validation',
+        })
+        attendance = self.env['hr.attendance'].create({
+            'employee_id': self.employee.id,
+            'check_in': '2026-05-25 06:00:00',
+            'check_out': '2026-05-25 08:00:00',
+        })
+        leave = self.employee._kiosk_create_departure_leave(needs_allocation, attendance)
+        self.assertFalse(leave)
+        self.assertFalse(self.env['hr.leave'].search(
+            [('holiday_status_id', '=', needs_allocation.id)]))
+
     def test_departure_leave_window_is_positive(self):
         """The generated hour-based leave must never be zero-length, even when
         the check-out happens outside the scheduled working day."""

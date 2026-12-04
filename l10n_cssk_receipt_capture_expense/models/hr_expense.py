@@ -204,8 +204,7 @@ class HrExpense(models.Model):
         for gross, tax, _rate in parts:
             base_line = self._prepare_base_line_for_taxes_computation(
                 price_unit=gross, quantity=1.0, tax_ids=tax)
-            AccountTax._add_tax_details_in_base_line(base_line, self.company_id)
-            AccountTax._round_base_lines_tax_details([base_line], self.company_id)
+            AccountTax._cssk_add_tax_details([base_line], self.company_id)
             details.append(base_line["tax_details"])
         return details
 
@@ -296,8 +295,7 @@ class HrExpense(models.Model):
                 rate=rate, tax_ids=tax)
             for gross, tax, _rate in parts
         ]
-        AccountTax._add_tax_details_in_base_lines(base_lines, self.company_id)
-        AccountTax._round_base_lines_tax_details(base_lines, self.company_id)
+        AccountTax._cssk_add_tax_details(base_lines, self.company_id)
         AccountTax._add_accounting_data_in_base_lines_tax_details(
             base_lines, self.company_id, include_caba_tags=True)
         tax_results = AccountTax._prepare_tax_lines(base_lines, self.company_id)

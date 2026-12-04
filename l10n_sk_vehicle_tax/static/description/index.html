@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_sk_vehicle_tax/static/description/index_sk.html">Slovenčina</a></nav>
 <h1>Motor vehicle tax — DMVv25</h1>
 <p class="cssk-summary">Prepare Slovak calendar-year motor vehicle tax from the native fleet register.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.0.1</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="/l10n_sk_base/static/description/index.html"><code>l10n_sk_base</code></a>, <code>base_iban</code>, <code>fleet</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.1.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <a href="/l10n_sk_base/static/description/index.html"><code>l10n_sk_base</code></a>, <code>base_iban</code>, <code>fleet</code></td></tr></table>
 
 <p>Accounting → Reporting → Statutory Reports → Motor vehicle tax.</p>
 <h2 id="scope">Scope</h2>
@@ -78,6 +78,26 @@ event dates to statutory month boundaries. No trip-log module is required.
    The statutory small-payment threshold does not erase the return's tax row.
 5. Download the XML. An unfiled calculation/export becomes stale if its facts,
    company identification, template or edition change. Reset and recalculate.</p>
+<h2 id="readiness">Filing readiness</h2>
+<p>The form shows, above the sheet, what the company still lacks for the return.
+The same items block calculation and the XML export, and the export raises them
+with the same message before anything else. Settings → Accounting → Statutory
+filing readiness shows the same line for the company.</p>
+<ul>
+<li>Blocks: the company is not a Slovak legal entity keeping its books in euro;
+  its DIČ is not ten digits; its registered office lacks the name, street, ZIP
+  or town; the form edition does not cover the year or its schema is not the
+  original official one.</li>
+<li>Check (draft returns only): fleet vehicles of the company, or of no company,
+  that the fleet import would leave out of the return, each with the import's
+  own reason: no first registration, no reviewed liability start and evidence,
+  no category or one outside L/M1/N1, no cylinder capacity, motor power or
+  mass, no company. A vehicle recorded as exempt or outside the scope with its
+  evidence is not named, nor is a complete vehicle that is merely not taxable
+  in the year. More than ten are named in one item.</li>
+</ul>
+<p>The company's VAT number is not asked for: the return identifies the filer by
+its DIČ.</p>
 <h2 id="corrections">Corrections and retained filings</h2>
 <p>Recording a filing requires a reference and actual confirmation evidence.
 Only one regular filing is allowed per company/year, including concurrent
@@ -85,6 +105,9 @@ workers. Use a correction linked to that original for subsequent filings.
 This action records a fact; it does not transmit the return. The exact XML,
 calculation and source workpaper are retained. A filed return cannot be edited,
 reset or deleted. Its download does not reinterpret today's company data.</p>
+<p>The ordinary deadline is 31 January of the following year (section 9(2) of
+Act 361/2014), moved to the next working day when it is a Saturday, a Sunday
+or a day of rest (Tax Code section 27(4)): 1 February 2027 for 2026.</p>
 <p>Prepare a separate <strong>corrective</strong> return before the ordinary deadline; it is a
 complete replacement. After that deadline use <strong>additional</strong>, with discovery
 date and reviewed grounds/filing eligibility, including any audit restrictions.
@@ -129,7 +152,7 @@ XSD validation is distinct from acceptance by an authority.</p>
 <p>Review the law, form and rates for each production year. An open-ended published
 edition is not a guarantee against future amendments. Create a new dated
 edition when needed; an edition already retained by a calculation is protected.</p>
-<footer><p>Text checked against module version: 19.0.1.0.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text checked against module version: 19.0.1.1.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

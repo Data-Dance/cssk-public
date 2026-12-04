@@ -1,7 +1,7 @@
 ---
 title: Elektronická fakturace Peppol (BIS Billing 3.0)
 summary: Odesílá faktury a opravné daňové doklady odběratelům jako elektronické faktury Peppol BIS Billing 3.0, z přijatých elektronických faktur vytváří koncepty přijatých faktur a zpracovává obchodní odpovědi — přes kteréhokoli nainstalovaného poskytovatele EDI.
-verified: 19.0.1.7.1
+verified: 19.0.1.10.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -184,13 +184,48 @@ nebo *Sent*, opětovné odeslání se odmítne („already being sent“), a tak
 když je v produkci *Done* („already delivered“): doručená faktura se opravuje
 opravným daňovým dokladem, ne druhým odesláním.
 
+**Přílohy.** Soubory, které přidáte v dialogu *Odeslat*, jdou uvnitř
+elektronické faktury, stejně jako doklady, které modul přidává ke každé
+odeslané faktuře (například CMR k přepravní objednávce), ať doklad odejde
+kterýmkoli ze tří způsobů. Vloží se jen typ souboru, který Peppol povoluje —
+PDF, PNG, JPEG, CSV, XLSX a ODS; řádek v historii uvede, co se přiložilo
+a co ne. Vlastní PDF faktury se nevkládá: fakturou je soubor elektronické
+faktury. Doklad větší, než přístupový bod přijme (10 MB nebo limit
+poskytovatele — 22 MB u ePošťáku), se odmítne se zprávou, ještě než se
+dostane k přístupovému bodu.
+
+## Vrácení do konceptu a zrušení {#cancelling}
+
+**Vrátit do konceptu** a **Zrušit** (i smazání zaúčtované faktury, které ji
+nejprve vrátí do konceptu) se podívají na e-fakturu dokladu:
+
+- **Ještě neodešla** (*Ready* nebo *Queued*): stáhne se — zpráva přejde do
+  stavu *Cancelled* a faktura to uvede v chatteru. Fronta odesílání ji
+  přeskočí, takže odběratel nedostane fakturu, kterou jste vzali zpět, ani
+  verzi před úpravou. Po opětovném zaúčtování se vygeneruje nový soubor a
+  odešle se ten.
+- **Předaná do sítě** (*Sent* nebo *Done*, v produkci): faktura **zůstane
+  zaúčtovaná** a vrácení se odmítne. Peppol nemá způsob, jak doklad
+  odvolat, odběratel ho má nebo brzy mít bude; opravte ho **dobropisem**.
+- **Selhala** (*Error*): vrácení je povoleno. Chyba, která se k přístupovému
+  bodu nedostala (a kterou by opakovaný pokus ještě mohl odeslat), se stáhne
+  jako zařazená, text chyby zůstane; ta, kterou přístupový bod převzal a pak
+  selhala, zůstane jako záznam. Po opětovném zaúčtování se odešle znovu.
+- Doklad odeslaný z **testovacího** prostředí nikomu nepřišel a nic
+  neblokuje.
+
+Pokud se e-faktura právě v tu chvíli odesílá, vrácení se odmítne se
+zprávou, že se právě odesílá; zkuste to za chvíli znovu. Odesílání navíc
+těsně před odesláním fakturu ještě jednou zkontroluje: e-faktura, jejíž
+faktura už není zaúčtovaná, se místo odeslání zruší.
+
 ## Stavy {#messages}
 
 Na faktuře:
 
 | Pole | Ukazuje |
 |---|---|
-| Peppol Status | stav poslední odchozí zprávy: *Ready*, *Queued*, *Sent*, *Error*, *Done* (viz [stavy](module:edi_base#states)) |
+| Peppol Status | stav poslední odchozí zprávy: *Ready*, *Queued*, *Sent*, *Error*, *Done*, *Cancelled* (viz [stavy](module:edi_base#states)) |
 | Peppol Delivery Response | poslední odpověď sítě na úrovni zprávy (MLR) ve tvaru „kód — popis“ |
 | Peppol Invoice Response | poslední obchodní odpověď odběratele, například *Accepted* nebo *Rejected* |
 | Peppol Response Reason | důvod, který k ní odběratel uvedl |

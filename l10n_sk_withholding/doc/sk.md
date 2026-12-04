@@ -1,7 +1,7 @@
 ---
 title: Oznámenie zrážkovej dane
 summary: Rezidentské dividendy a autorské príjmy, skutočné úhrady, OZN4311v26 a príloha A.
-verified: 19.0.1.2.0
+verified: 19.0.1.3.1
 ---
 
 ## Na čo slúži {#purpose}
@@ -57,8 +57,11 @@ patrí do samostatného oznámenia dohody, nie do fiktívnej nulovej zrážky tu
 Zahrnú sa iba odvody do skutočného dňa podania. Viac dátumov zostáva zachovaných;
 príloha A má jeden tlačený deň odvodu na príjem, jeho zobrazenie treba overiť.
 
-Riadne podanie upozorní po 15. dni nasledujúceho mesiaca s posunom na pracovný
-deň. Rešpektuje Veľkú noc aj výnimku septembra 2026. Iná lehota určená správcom
+Riadne podanie upozorní po 15. dni nasledujúceho mesiaca; ak pripadne na sobotu,
+nedeľu alebo deň pracovného pokoja podľa zákona 241/1993 Z. z. v danom roku,
+lehota sa posúva na najbližší pracovný deň (§ 27 ods. 4 daňového poriadku). Dni
+pracovného pokoja berie z `l10n_cssk_core` vrátane Veľkej noci a výnimky
+15. septembra 2026. Iná lehota určená správcom
 podľa § 43 ods. 11 vyžaduje jeho skutočné rozhodnutie s uchovaným odkazom.
 
 Podkladom podania je presný exportovaný XML a jeho údaje. Neskoršia zmena
@@ -113,6 +116,26 @@ nerozpočítavajte ich odhadom, neodpájajte dobropisy a neprepisujte posted dok
 kvôli obídeniu kontroly. Pri evidencii skutočného podania pracovné návrhy nemajú
 prednosť pred už exportovaným nárokom. Nový výpočet naďalej kontroluje všetky
 pracovné rezervácie aj uchované nároky ostatných oznámení.
+
+## Pripravenosť na podanie {#readiness}
+
+Formulár nad hárkom ukazuje, čo spoločnosti ešte chýba pre oznámenie. Tie isté
+položky blokujú export XML, s tou istou správou, skôr než sa kontroluje
+čokoľvek iné, takže panel nikdy neoznačí za pripravenú spoločnosť, ktorej
+export odmietne. Rovnaký riadok pre spoločnosť je v Nastavenia → Účtovníctvo →
+Pripravenosť na zákonné podania.
+
+- Blokuje export: spoločnosť nie je slovenská spoločnosť vedúca účtovníctvo v
+  eurách; jej DIČ nemá desať číslic; jej IČO nemá osem číslic; sídlu chýba
+  názov, obec, PSČ alebo štát; účet zrážkovej dane oznámenia nie je účet 342.
+  Sú to kontroly, ktoré „Overiť zdroje“ robilo vždy, teraz pomenované aj s
+  miestom, kde ich opraviť.
+- Skontrolovať: účtovné zápisy v stave návrhu vo vykazovanom mesiaci na účtoch,
+  ktoré oznámenie číta (jeho účet zrážkovej dane a účet dividend, pred ich
+  výberom účty 342 a 364 spoločnosti). Oznámenie berie iba zaúčtované zápisy,
+  takže dividendu alebo zrazenú daň zaúčtovanú návrhom nemožno vykázať.
+
+IČ DPH spoločnosti sa nevyžaduje: oznámenie identifikuje platiteľa jeho DIČ.
 
 ## Identita a rozsah {#scope}
 

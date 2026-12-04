@@ -154,10 +154,10 @@ class TestPrehlad(TransactionCase):
             float(root.findtext("telo/cast1/r01/suma")), tax, 2)
         self.assertAlmostEqual(
             float(root.findtext("telo/cast1/r04")), tax, 2)
-        # r08 = r04 - r05 (no children here -> equals the advance)
+        # r08 = r04 + r05, r05 negative (no children here -> equals the advance)
         r05 = float(root.findtext("telo/cast1/r05"))
         r08 = float(root.findtext("telo/cast1/r08"))
-        self.assertAlmostEqual(r08, round(tax - r05, 2), 2)
+        self.assertAlmostEqual(r08, round(tax + r05, 2), 2)
 
     def test_missing_dic_raises(self):
         self._employee_payslip()

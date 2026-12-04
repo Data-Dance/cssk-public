@@ -65,6 +65,13 @@
                          help="Manažérska výsledovka na MIS Builder — pre Community, kde Odoo neponúka nič. Nie je to štatutárny výkaz.">
                     <field name="module_l10n_sk_mis_reports" />
                 </setting>
+                <!-- Community engine only: on Enterprise Odoo's own Slovak
+                     payroll and our _ee bridges are the way in. -->
+                <setting id="sk_dd_payroll" string="Mzdy"
+                         invisible="l10n_cssk_is_enterprise"
+                         help="Kompletné slovenské mzdy: mzdové pravidlá, príplatky, exekučné zrážky a výkazy pre Sociálnu poisťovňu, zdravotné poisťovne a daňový úrad.">
+                    <field name="module_l10n_sk_hr_payroll_bundle" />
+                </setting>
                 <setting id="sk_dd_ai_invoice" string="Vyťažovanie faktúr (AI)"
                          help="Načítanie došlých faktúr z PDF a vytvorenie návrhu dodávateľskej faktúry.">
                     <field name="module_account_invoice_ai_extract" />

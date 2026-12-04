@@ -1,7 +1,7 @@
 ---
 title: Sviatky: Slovensko a Česko
 summary: Dopĺňa slovenské a české dni pracovného pokoja do kalendára sviatkov OCA, rok po roku, so zákonnými výnimkami, a slovenské udržiava aj ako štátne sviatky pracovných kalendárov.
-verified: 19.0.1.0.2
+verified: 19.0.1.1.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -35,6 +35,11 @@ ktoré modul uplatňuje:
 **Česko** — [§ 1 až § 3 zákona č. 245/2000 Sb.](law:cz/2000/245):
 1. január, Veľký piatok (od roku 2016), Veľkonočný pondelok, 1. máj, 8. máj,
 5. júl, 6. júl, 28. september, 28. október, 17. november a 24. – 26. december.
+
+Samotné pravidlá sú v module `l10n_cssk_core`, ktorý tento modul vyžaduje,
+lebo zákonné lehoty na podanie v lokalizácii sa posúvajú za tie isté dni
+pracovného pokoja. Úprava alebo vymazanie riadku tu mení dovolenku
+a dochádzku, nikdy lehotu na podanie.
 
 ## Ako to funguje {#usage}
 

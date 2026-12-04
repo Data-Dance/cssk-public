@@ -5,6 +5,15 @@ Changelog
 Unreleased
 ==========
 
+* **Fixed (19.0.2.3.1): what Finančná správa's PREHLADv26 eForm refused**
+  (``INE/form.624.html``, checked 2026-11-28). r. 5 is written NEGATIVE: the
+  tlačivo prints it "Priznaná a vyplatená suma (-)" and r. 8 as
+  "r. 4 + r. 5 + r. 6 + r. 7", and the form refused a positive r. 5 with
+  "Riadok 8 = 639.34 = (r.4 +/- r.5 +/- r.6 +/- r.7)" and "Riadok B - ak na
+  r.5 je suma záporná, tak na r.B je suma kladná a naopak". r. 8, r. B and
+  r. C are unchanged. The phone is written without spaces ("Maximálna dĺžka
+  položky 'Telefónne číslo' musí byť: 13").
+
 * **Renamed from ``l10n_sk_hr_payroll_prehlad`` to ``l10n_sk_hr_payroll_monthly_tax_overview``.** The technical
   name is English now, like every other module here; the statutory form keeps its
   Slovak name in the module title, in the models and in the data files, exactly as

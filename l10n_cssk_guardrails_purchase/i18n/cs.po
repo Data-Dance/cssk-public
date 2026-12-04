@@ -1,0 +1,134 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cssk_guardrails_purchase
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 22:13+0000\n"
+"PO-Revision-Date: 2026-12-01 22:13+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: cs_CZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_cssk_guardrails_purchase
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails_purchase.rule_bill_qty_not_received
+msgid ""
+"A vendor bill line for goods whose purchase order line has been billed for "
+"more than was received. After matching the purchase order with the bill, the"
+" quantity and the amounts do not reach the bill: the goods have not been "
+"received. Quantities are compared in the order line's unit of measure, for "
+"this bill and the order line's earlier bills together, so the bill that goes"
+" over is the one reported. Services, and order lines whose received quantity"
+" is entered by hand, are left alone."
+msgstr ""
+"Řádek přijaté faktury za zboží, jehož řádek nákupní objednávky je "
+"vyfakturovaný na víc, než bylo přijato. Po spárování nákupní objednávky a "
+"faktury nedosáhne množství a částky na fakturu: zboží není přijato. Množství"
+" se porovnávají v jednotce řádku objednávky, za tuto fakturu spolu s "
+"předchozími fakturami řádku objednávky, takže se hlásí ta faktura, která "
+"přijaté množství překročí. Služby a řádky objednávky, jejichž přijaté "
+"množství se zadává ručně, se nehlásí."
+
+#. module: l10n_cssk_guardrails_purchase
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails_purchase.rule_bill_price_not_po
+msgid ""
+"A vendor bill line whose unit price after discount differs from its purchase"
+" order line's by more than the currency's rounding. The order's price is "
+"converted to the bill's unit of measure. A bill in another currency than the"
+" order is left alone."
+msgstr ""
+"Řádek přijaté faktury, jehož jednotková cena po slevě se od ceny řádku "
+"nákupní objednávky liší o víc než zaokrouhlení měny. Cena objednávky se "
+"přepočítá na jednotku faktury. Faktura v jiné měně než objednávka se "
+"nehlásí."
+
+#. module: l10n_cssk_guardrails_purchase
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_purchase/models/cssk_guardrail_engine.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails_purchase.rule_bill_price_not_po
+msgid "Billed price differs from the purchase order"
+msgstr "Fakturovaná cena se liší od nákupní objednávky"
+
+#. module: l10n_cssk_guardrails_purchase
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_purchase/models/cssk_guardrail_engine.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails_purchase.rule_bill_qty_not_received
+msgid "Billed quantity not received"
+msgstr "Fakturované množství není přijato"
+
+#. module: l10n_cssk_guardrails_purchase
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails_purchase.field_cssk_guardrail_engine__display_name
+msgid "Display Name"
+msgstr "Zobrazovaný název"
+
+#. module: l10n_cssk_guardrails_purchase
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails_purchase.field_cssk_guardrail_engine__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_cssk_guardrails_purchase
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails_purchase.rule_bill_qty_not_received
+msgid ""
+"Inventory: has the receipt of the purchase order been validated? Validate it with the quantities actually received.\n"
+"If less was delivered than billed, the bill should carry only the received quantity: reset it to draft and correct the quantity, or ask the supplier for a credit note.\n"
+"Product, Purchase tab: is the Control Policy \"On received quantities\"? Then Odoo proposes on the bill only what has been received."
+msgstr ""
+"Sklad: je příjemka nákupní objednávky potvrzená? Potvrďte ji se skutečně přijatým množstvím.\n"
+"Bylo-li dodáno méně, než je vyfakturováno, faktura má obsahovat jen přijaté množství: resetujte ji na návrh a opravte množství, nebo si od dodavatele vyžádejte dobropis.\n"
+"Produkt, záložka Nákup: jsou Zásady kontroly „Na přijatém množství“? Pak Odoo navrhne na fakturu jen to, co bylo přijato."
+
+#. module: l10n_cssk_guardrails_purchase
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_purchase/models/cssk_guardrail_engine.py:0
+msgid ""
+"More has been billed than received on the purchase order:\n"
+"%s"
+msgstr ""
+"Na nákupní objednávce je vyfakturováno víc, než bylo přijato:\n"
+"%s"
+
+#. module: l10n_cssk_guardrails_purchase
+#: model:ir.model,name:l10n_cssk_guardrails_purchase.model_cssk_guardrail_engine
+msgid "Statutory checks: rule evaluation"
+msgstr "Zákonné kontroly: vyhodnocení pravidel"
+
+#. module: l10n_cssk_guardrails_purchase
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_purchase/models/cssk_guardrail_engine.py:0
+msgid ""
+"The unit price on the bill is not the one on the purchase order:\n"
+"%s"
+msgstr ""
+"Jednotková cena na faktuře není ta z nákupní objednávky:\n"
+"%s"
+
+#. module: l10n_cssk_guardrails_purchase
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails_purchase.rule_bill_price_not_po
+msgid ""
+"Which price is right? If the supplier's price is right, correct the price on the purchase order (and the vendor pricelist on the product, for the next orders), then create the bill from the order again.\n"
+"If the order's price is right, the bill was changed by hand or the supplier billed another price: ask the supplier for a corrected invoice or a credit note."
+msgstr ""
+"Která cena je správná? Je-li správná cena dodavatele, opravte cenu na nákupní objednávce (a pro další objednávky dodavatelský ceník na produktu), potom vytvořte fakturu z objednávky znovu.\n"
+"Je-li správná cena objednávky, faktura byla změněna ručně nebo dodavatel fakturoval jinou cenu: vyžádejte si od dodavatele opravenou fakturu nebo dobropis."
+
+#. module: l10n_cssk_guardrails_purchase
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_purchase/models/cssk_guardrail_engine.py:0
+msgid ""
+"• %(line)s (%(order)s): billed %(billed)s %(uom)s, received %(received)s "
+"%(uom)s"
+msgstr ""
+"• %(line)s (%(order)s): vyfakturováno %(billed)s %(uom)s, přijato "
+"%(received)s %(uom)s"
+
+#. module: l10n_cssk_guardrails_purchase
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_purchase/models/cssk_guardrail_engine.py:0
+msgid "• %(line)s (%(order)s): billed %(billed)s, ordered %(ordered)s"
+msgstr "• %(line)s (%(order)s): fakturováno %(billed)s, objednáno %(ordered)s"

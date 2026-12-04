@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "CZ/SK Payment Symbols (VS/KS/SS)",
-    "version": "19.0.1.5.1",
+    "version": "19.0.1.6.0",
     "summary": "Variable, constant and specific payment symbols on invoices, "
                "credit notes and bank statement lines.",
     "description": """
@@ -17,6 +17,9 @@ Canonical home of the Czech/Slovak payment symbols. Depends on Odoo core
   number or the original invoice's symbol), ``l10n_cssk_constant_symbol``
   (company default on customer documents) and ``l10n_cssk_specific_symbol``,
   all validated digits-only (10/4/10).
+  On vendor bills the variable symbol is the ``payment_reference`` when that
+  is a symbol (digits only), else the ``ref`` when that is — never digits
+  mined out of free text.
 * Optional company toggle: use the variable symbol as the invoice's
   ``payment_reference`` on posting — core QR codes, UBL payment IDs and bank
   matching then carry the VS with no further glue.

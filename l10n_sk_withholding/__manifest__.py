@@ -1,6 +1,6 @@
 {
     "name": "Slovakia — Withholding tax notice 4311",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.3.1",
     "category": "Accounting/Localizations/Reporting",
     "summary": "Native-ledger dividend and author withholding notices with Annex A",
     "author": "Data Dance s.r.o., votrelec",

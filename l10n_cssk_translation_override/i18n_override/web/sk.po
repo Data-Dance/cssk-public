@@ -23056,3 +23056,9 @@ msgstr "líčenie"
 #: code:addons/web/static/src/core/emoji_picker/emoji_data.js:0
 msgid "tv"
 msgstr "televízor"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/user_menu/user_menu_items.js:0
+msgid "Shortcuts"
+msgstr "Skratky"

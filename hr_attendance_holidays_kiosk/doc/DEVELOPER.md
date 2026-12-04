@@ -77,6 +77,27 @@ shipped four sample types; they were removed when the module came into
 l10n_cssk. A database that installed that version keeps them (they were
 `noupdate` data and are not deleted on upgrade).
 
+The national payroll engines flag their own types through bridges
+(`l10n_cz_hr_payroll_kiosk_oca`/`_ee`, `l10n_sk_hr_payroll_kiosk_oca`/`_ee`):
+`auto_install`, one `noupdate` record per type with `forcecreate="False"`
+writing `kiosk_visible` and `kiosk_sequence` at install only. The payroll
+modules cannot depend on this module, and this module must not know their
+xmlids.
+
+## Types with no approval
+
+Core approves a leave of a `no_validation` type inside `create()`. The kiosk
+creates such a leave with `leave_fast_create=True`, which in 19.0 skips only
+that approval, the follower and the activity (the validity checks still
+run), then adds the employee as follower and calls
+`hr.leave._kiosk_schedule_approval()`: a `mail_act_leave_approval` activity
+for the type's `responsible_ids`, else the employee's `leave_manager_id`,
+else the manager's user. Only a Time Off Officer can validate a
+`no_validation` leave in `confirm` (`_get_next_states_by_state`); approving it
+marks the activity done through core's `activity_update()`. The create runs
+in a savepoint, so a `ValidationError` raised by `_check_validity()` after the
+INSERT does not leave the row behind.
+
 ## Technical reference
 
 ### Models

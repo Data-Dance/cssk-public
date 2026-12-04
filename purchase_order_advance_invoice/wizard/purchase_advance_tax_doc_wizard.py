@@ -112,8 +112,7 @@ class PurchaseAdvanceTaxDocWizard(models.TransientModel):
             line._prepare_base_line_for_taxes_computation()
             for line in order_lines
         ]
-        AccountTax._add_tax_details_in_base_lines(base_lines, company)
-        AccountTax._round_base_lines_tax_details(base_lines, company)
+        AccountTax._cssk_add_tax_details(base_lines, company)
         dp_base_lines = AccountTax._prepare_down_payment_lines(
             base_lines=base_lines,
             company=company,

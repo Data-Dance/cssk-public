@@ -1,7 +1,7 @@
 ---
 title: Kontrolný výkaz DPH (KV DPH)
 summary: Slovenský kontrolný výkaz DPH — oddiely A.1 až D.2 vypočítané z účtovníctva, skontrolované podľa požiadaviek tlačiva a exportované ako XML Finančnej správy vo vzore platnom pre dané obdobie.
-verified: 19.0.2.13.0
+verified: 19.0.2.13.1
 ---
 
 ## Na čo slúži {#purpose}
@@ -151,6 +151,10 @@ Mimo výkazu zostávajú dodania tovaru a služieb do iného členského štátu
 (patria do súhrnného výkazu) a dodania odberateľovi z EÚ **bez** slovenskej
 DPH. Dodanie odberateľovi z EÚ, pri ktorom sa účtuje slovenská DPH —
 typicky súkromnej osobe —, je tuzemské plnenie a uvedie sa v A.1 alebo D.2.
+Mimo výkazu sú aj nákupy mimo predmetu dane v tuzemsku zaúčtované nákupnou
+daňou 0 % bez daňovej mriežky (letenka, zahraničné mýto; *0 % MIMO* modulu
+[module:l10n_sk_vat_return](module:l10n_sk_vat_return#out-of-scope)), vrátane
+dobropisov k nim.
 
 **Dátumy a sumy.** Deň dodania (*Den*) je *Dátum zdaniteľného plnenia*, inak
 dátum faktúry; pri dani splatnej až platbou dátum platby. Pri prijatom doklade

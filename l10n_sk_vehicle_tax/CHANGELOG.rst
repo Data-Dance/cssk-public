@@ -7,6 +7,38 @@ All notable changes to **l10n_sk_vehicle_tax** are documented here.
 [Unreleased]
 ------------
 
+[19.0.1.1.0] — 2026-12-01
+-------------------------
+
+Added
+~~~~~
+
+- **Filing readiness panel** on the DMVv25 return (and its line in Settings).
+  Blocking, as calculation already refused them: a company that is not a
+  Slovak legal entity keeping its books in euro, a DIČ that is not ten digits,
+  a registered office without name, street, ZIP or town, a form edition that
+  does not cover the year. Advisory, on a draft return: each fleet vehicle the
+  fleet import would leave out, with the import's own reason (more than ten in
+  one item). Vehicles recorded as exempt with evidence, and complete vehicles
+  merely not taxable in the year, are not named.
+
+Changed
+~~~~~~~
+
+- The XML export raises the blocking items first, with the panel's message.
+  The fleet import's per-vehicle check is one method
+  (``_l10n_sk_dmv_vehicle_problem``) shared by the import and the panel.
+
+[19.0.1.0.2] — 2026-12-01
+-------------------------
+
+Changed
+~~~~~~~
+- The ordinary deadline (31 January, § 9 ods. 2 zák. 361/2014 Z. z.) moves
+  through ``l10n_cssk_core.public_holidays.next_working_day`` instead of a
+  weekend-only loop. No date changes: no Slovak day of rest falls on
+  31 January to 2 February.
+
 [19.0.1.0.1] — 2026-11-17
 -------------------------
 

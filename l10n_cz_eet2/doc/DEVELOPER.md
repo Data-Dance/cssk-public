@@ -82,13 +82,17 @@ to send later. This is handled by a lightweight **`ir.cron`** ("EET 2.0: Send
 pending messages", every 2 min) — no extra worker process or OCA `queue_job`
 dependency:
 
-- Transactions carry `state` (`to_send` / `retry` → `accepted` / `verified` /
+- Transactions carry `state` (`to_send` / `sending` / `retry` → `accepted` / `verified` /
   `rejected` / `error`), `attempt_count`, `next_attempt`.
 - The cron sends everything due (`state in (to_send, retry)` and `next_attempt`
   passed), committing per message so one failure never rolls back the batch.
 - **Error-aware, never gives up (§ 20 ZoET):** network/transport errors and
   temporary codes (`kod<0`, `8`) are retried with **exponential backoff**
-  (2→4→…→60 min) until 48 hours after the sale and **hourly after that**; a
+  (30 s → 1 → 2 → 4 → 5 min, then every 5 min, before and after the 48 hours:
+  § 20 says "bezodkladně po pominutí příčiny"). When an environment's gateway
+  cannot be reached (`requests.ConnectionError` / `Timeout`), the cron stops
+  after the first message of that environment and leaves the rest due, so one
+  message probes per run and the queue drains as soon as it gets through. A
   message crossing the 48 h line is flagged *Past 48 h* and raises an activity
   for an EET 2.0 manager. *Warn After Attempts* (default 12) only logs.
   Permanent errors (`kod` 2/3/4/6/7) go to `rejected`; build/cert errors go to
@@ -97,6 +101,33 @@ dependency:
   attempt carries a fresh `uuid_zpravy` and the real `dat_odesl`; on a resend
   `prvni_zaslani` flips to `false` and the Data block never changes (methodology
   ch. 6). Earlier UUIDs are kept on the message.
+- **One sender, and the attempt on record first.** `_send` takes the row
+  `FOR UPDATE NOWAIT` (cron and till, two workers, a double click: the second
+  one returns `busy`), sends only from `draft` / `to_send` / `retry` / `error`,
+  and before the HTTP request writes `attempt_count + 1`, the new UUID, the
+  XML and `state = sending` with `next_attempt` past the timeout, then
+  **commits** and re-takes the lock. A `sending` message is nobody else's
+  until that `next_attempt`; after it the attempt counts as lost. A worker that dies, or a transaction that
+  is lost after the gateway answered, therefore leaves a message the cron
+  resends with `prvni_zaslani=false`. The commit is skipped for
+  verification-mode messages (they are sent inside the certificate-renewal
+  cycle, whose row lock a commit would drop) and inside tests. Do not call
+  `_send` from a business transaction that must stay atomic: queue with
+  `_enqueue()`, which also triggers the cron for the moment the message is due.
+- **The answer is checked against the request.** An answer whose header
+  echoes another `uuid_zpravy`, a confirmation that echoes none (it is
+  mandatory there, interface description 3.4.2), or a production message
+  answered with `test="true"`, is stored but not taken: no POK, state `retry`. The response
+  signature is not verified.
+- **Certificate warnings, no refusals.** `policy_environment` is read from
+  `certificatePolicies` (playground arc `1.2.203.19122063.10.2.` confirmed on
+  the official test certificates; the production arc `…10.1.` is its sibling
+  and unconfirmed). `config_warning` compares it with the recorded
+  environment and, for the certificate the company has selected, the company's
+  environment and EIČ against the certificate's CN.
+- **Timestamps are written in the company's zone** (`partner_id.tz`, else
+  Europe/Prague), not the current user's: the cashier sends first and the cron
+  repeats, and the Data block of a repeat must be the same text.
 - **Amounts are CZK** (§ 17 odst. 1 písm. f) ZoET): callers pass their own
   currency, the message converts at the company rate of the sale date and keeps
   the original amount for audit.

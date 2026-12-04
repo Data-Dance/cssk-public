@@ -17,6 +17,8 @@ class ResConfigSettings(models.TransientModel):
     l10n_cz_eet2_certificate_id = fields.Many2one(
         related="company_id.l10n_cz_eet2_certificate_id", readonly=False,
         domain="[('company_id', '=', company_id)]")
+    l10n_cz_eet2_certificate_warning = fields.Text(
+        related="l10n_cz_eet2_certificate_id.config_warning")
     l10n_cz_eet2_max_attempts = fields.Integer(
         related="company_id.l10n_cz_eet2_max_attempts", readonly=False)
     l10n_cz_eet2_response_timeout = fields.Float(

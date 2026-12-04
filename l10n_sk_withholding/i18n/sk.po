@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261102\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 05:15+0000\n"
+"POT-Creation-Date: 2026-12-01 09:24+0000\n"
 "PO-Revision-Date: 2026-11-10 05:15+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -18,6 +18,41 @@ msgstr ""
 
 #. module: l10n_sk_withholding
 #. odoo-python
+#: code:addons/l10n_sk_withholding/models/withholding_readiness.py:0
+msgid ""
+"%(count)d journal entries dated from %(date_from)s to %(date_to)s are still "
+"in draft on the account(s) %(accounts)s. The notice takes only posted "
+"entries as its sources, so a dividend or a withholding booked by one of them"
+" cannot be reported. Post them, or delete those that are not real."
+msgstr ""
+"%(count)d účtovných zápisov s dátumom od %(date_from)s do %(date_to)s je "
+"stále v stave návrhu na účtoch %(accounts)s. Oznámenie berie ako zdroje iba "
+"zaúčtované zápisy, takže dividendu ani zrazenú daň zaúčtovanú niektorým z "
+"nich nemožno vykázať. Zaúčtujte ich, alebo vymažte tie, ktoré nie sú "
+"skutočné."
+
+#. module: l10n_sk_withholding
+#. odoo-python
+#: code:addons/l10n_sk_withholding/models/withholding.py:0
+msgid ""
+"%(notice)s cannot be exported: its period must be the first day of the "
+"reported month, not %(date)s."
+msgstr ""
+"%(notice)s nemožno exportovať: obdobie musí byť prvý deň vykazovaného "
+"mesiaca, nie %(date)s."
+
+#. module: l10n_sk_withholding
+#. odoo-python
+#: code:addons/l10n_sk_withholding/models/withholding.py:0
+msgid ""
+"%(notice)s cannot be exported: the OZN4311v26 form applies from January "
+"2026, and %(month)s is earlier."
+msgstr ""
+"%(notice)s nemožno exportovať: tlačivo OZN4311v26 platí od januára 2026 a "
+"%(month)s je skôr."
+
+#. module: l10n_sk_withholding
+#. odoo-python
 #: code:addons/l10n_sk_withholding/models/withholding.py:0
 msgid ""
 "A different withholding deadline requires the authority's actual decision "
@@ -25,18 +60,6 @@ msgid ""
 msgstr ""
 "Iná lehota zrážkovej dane vyžaduje skutočné rozhodnutie správcu dane a "
 "uchovaný odkaz."
-
-#. module: l10n_sk_withholding
-#. odoo-python
-#: code:addons/l10n_sk_withholding/models/withholding.py:0
-msgid "%(notice)s cannot be exported: its period must be the first day of the reported month, not %(date)s."
-msgstr "%(notice)s nemožno exportovať: obdobie musí byť prvý deň vykazovaného mesiaca, nie %(date)s."
-
-#. module: l10n_sk_withholding
-#. odoo-python
-#: code:addons/l10n_sk_withholding/models/withholding.py:0
-msgid "%(notice)s cannot be exported: the OZN4311v26 form applies from January 2026, and %(month)s is earlier."
-msgstr "%(notice)s nemožno exportovať: tlačivo OZN4311v26 platí od januára 2026 a %(month)s je skôr."
 
 #. module: l10n_sk_withholding
 #. odoo-python
@@ -282,6 +305,41 @@ msgid "Company"
 msgstr "Spoločnosť"
 
 #. module: l10n_sk_withholding
+#. odoo-python
+#: code:addons/l10n_sk_withholding/models/withholding_readiness.py:0
+msgid ""
+"Company '%(company)s' has no valid DIČ ('%(dic)s'). The notice identifies "
+"the payer by its ten-digit DIČ, also when it has no IČ DPH. Fill in the DIČ "
+"on the company (%(where)s)."
+msgstr ""
+"Spoločnosť „%(company)s“ nemá platné DIČ („%(dic)s“). Oznámenie identifikuje"
+" platiteľa jeho desaťmiestnym DIČ, aj keď nemá IČ DPH. Vyplňte DIČ pri "
+"spoločnosti (%(where)s)."
+
+#. module: l10n_sk_withholding
+#. odoo-python
+#: code:addons/l10n_sk_withholding/models/withholding_readiness.py:0
+msgid ""
+"Company '%(company)s' has no valid IČO ('%(ico)s'). The notice carries the "
+"payer's eight-digit IČO. Fill in 'Company ID' on the company (%(where)s)."
+msgstr ""
+"Spoločnosť „%(company)s“ nemá platné IČO („%(ico)s“). Oznámenie uvádza "
+"osemmiestne IČO platiteľa. Vyplňte „IČO“ pri spoločnosti (%(where)s)."
+
+#. module: l10n_sk_withholding
+#. odoo-python
+#: code:addons/l10n_sk_withholding/models/withholding_readiness.py:0
+msgid ""
+"Company '%(company)s' is not a Slovak company keeping its books in euro "
+"(country: %(country)s, currency: %(currency)s), and the withholding notice "
+"4311 is filed for such a payer only. Check the company's country and "
+"currency (%(where)s)."
+msgstr ""
+"Spoločnosť „%(company)s“ nie je slovenská spoločnosť vedúca účtovníctvo v "
+"eurách (štát: %(country)s, mena: %(currency)s) a oznámenie 4311 sa podáva "
+"iba za takého platiteľa. Skontrolujte štát a menu spoločnosti (%(where)s)."
+
+#. module: l10n_sk_withholding
 #: model:ir.model.fields,field_description:l10n_sk_withholding.field_l10n_sk_withholding__cssk_comparison_count
 msgid "Comparisons"
 msgstr "Porovnania"
@@ -339,6 +397,16 @@ msgstr "Vytvoril"
 #: model:ir.model.fields,field_description:l10n_sk_withholding.field_l10n_sk_withholding_remittance__create_date
 msgid "Created on"
 msgstr "Vytvorené dňa"
+
+#. module: l10n_sk_withholding
+#: model:ir.model.fields,field_description:l10n_sk_withholding.field_l10n_sk_withholding__cssk_readiness_blocking
+msgid "Cssk Readiness Blocking"
+msgstr "Pripravenosť: blokuje"
+
+#. module: l10n_sk_withholding
+#: model:ir.model.fields,field_description:l10n_sk_withholding.field_l10n_sk_withholding__cssk_readiness_count
+msgid "Cssk Readiness Count"
+msgstr "Pripravenosť: počet položiek"
 
 #. module: l10n_sk_withholding
 #: model:ir.model.fields,field_description:l10n_sk_withholding.field_l10n_sk_withholding__currency_id
@@ -488,6 +556,11 @@ msgstr "História podaní"
 #: model:ir.model.fields,field_description:l10n_sk_withholding.field_l10n_sk_withholding__filing_on
 msgid "Filing date / remittance cutoff"
 msgstr "Dátum podania / hranica odvedenej dane"
+
+#. module: l10n_sk_withholding
+#: model:ir.model.fields,field_description:l10n_sk_withholding.field_l10n_sk_withholding__cssk_readiness_html
+msgid "Filing readiness"
+msgstr "Pripravenosť na podanie"
 
 #. module: l10n_sk_withholding
 #: model:ir.model.fields,field_description:l10n_sk_withholding.field_l10n_sk_withholding_event__first_name
@@ -1121,6 +1194,12 @@ msgid "Set-off of mutual claims"
 msgstr "Zápočet vzájomných pohľadávok"
 
 #. module: l10n_sk_withholding
+#. odoo-python
+#: code:addons/l10n_sk_withholding/models/withholding_readiness.py:0
+msgid "Settings → Users & Companies → Companies → %s"
+msgstr "Nastavenia → Používatelia a spoločnosti → Spoločnosti → %s"
+
+#. module: l10n_sk_withholding
 #: model:ir.model.fields,field_description:l10n_sk_withholding.field_l10n_sk_withholding_event__remittance_reporting_reviewed
 msgid "Single-date presentation reviewed"
 msgstr "Uvedenie jedného dátumu overené"
@@ -1351,6 +1430,17 @@ msgstr ""
 
 #. module: l10n_sk_withholding
 #. odoo-python
+#: code:addons/l10n_sk_withholding/models/withholding_readiness.py:0
+msgid ""
+"The registered office of company '%(company)s' lacks: %(fields)s. The notice"
+" prints the payer's name and address. Complete them on the company "
+"(%(where)s)."
+msgstr ""
+"Sídlu spoločnosti „%(company)s“ chýba: %(fields)s. Oznámenie uvádza názov a "
+"adresu platiteľa. Doplňte ich pri spoločnosti (%(where)s)."
+
+#. module: l10n_sk_withholding
+#. odoo-python
 #: code:addons/l10n_sk_withholding/models/withholding.py:0
 msgid ""
 "The reported payments exceed the actual settlement credits, including "
@@ -1388,6 +1478,18 @@ msgstr ""
 "Kódy riadkov, ktoré mohlo podanie zo zdrojového systému obsahovať, oddelené čiarkou; zapisuje ich migrácia, ktorá tento záznam vytvorila.\n"
 "\n"
 "Zdroj málokedy uchováva celé tlačivo: PREMIER má desať súhrnných údajov, kým slovenské priznanie má tridsaťsedem riadkov. Každý riadok, ktorý zdroj nevie uviesť, tu chýba zo štrukturálneho dôvodu, nie preto, že ho podanie vynechalo — porovnanie preto také riadky vykazuje ako informatívne, nie ako rozdiely. Ak je pole prázdne, každý riadok sa považuje za taký, ktorý zdroj mohol uviesť, čo je správny výklad ručne zadaného podania."
+
+#. module: l10n_sk_withholding
+#. odoo-python
+#: code:addons/l10n_sk_withholding/models/withholding_readiness.py:0
+msgid ""
+"The tax account of this notice, '%(account)s', is not a 342 account. The "
+"notice reads the withheld tax from account 342 or an analytical sub-account "
+"of it only; choose one in 'Tax Account'."
+msgstr ""
+"Daňový účet tohto oznámenia, „%(account)s“, nie je účet 342. Oznámenie číta "
+"zrazenú daň iba z účtu 342 alebo z jeho analytického účtu; vyberte taký v "
+"poli „Účet zrážkovej dane“."
 
 #. module: l10n_sk_withholding
 #. odoo-python
@@ -1539,3 +1641,39 @@ msgstr "Oznámenie zrážkovej dane 4311"
 #: model:ir.model.fields,field_description:l10n_sk_withholding.field_l10n_sk_withholding__xml_attachment_id
 msgid "Xml Attachment"
 msgstr "Príloha XML"
+
+#. module: l10n_sk_withholding
+#. odoo-python
+#: code:addons/l10n_sk_withholding/models/withholding_readiness.py:0
+msgid "ZIP"
+msgstr "PSČ"
+
+#. module: l10n_sk_withholding
+#. odoo-python
+#: code:addons/l10n_sk_withholding/models/withholding_readiness.py:0
+msgid "city"
+msgstr "obec"
+
+#. module: l10n_sk_withholding
+#. odoo-python
+#: code:addons/l10n_sk_withholding/models/withholding_readiness.py:0
+msgid "country"
+msgstr "štát"
+
+#. module: l10n_sk_withholding
+#. odoo-python
+#: code:addons/l10n_sk_withholding/models/withholding_readiness.py:0
+msgid "name"
+msgstr "názov"
+
+#. module: l10n_sk_withholding
+#. odoo-python
+#: code:addons/l10n_sk_withholding/models/withholding_readiness.py:0
+msgid "not set"
+msgstr "nenastavené"
+
+#. module: l10n_sk_withholding
+#. odoo-python
+#: code:addons/l10n_sk_withholding/models/withholding_readiness.py:0
+msgid "withholding notice 4311"
+msgstr "oznámenie 4311 (zrážková daň)"

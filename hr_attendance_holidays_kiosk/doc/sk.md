@@ -1,7 +1,7 @@
 ---
 title: Kiosk dochádzky: dôvod odchodu (CZ/SK)
 summary: Kiosk dochádzky sa opýta, prečo zamestnanec odchádza, a z odpovede vytvorí návrh neprítomnosti na schválenie personalistom.
-verified: 19.0.1.0.0
+verified: 19.0.1.1.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -39,21 +39,25 @@ a podľa typu neprítomnosti, ktorý nesie.
 ## Nastavenie {#setup}
 
 Modul nevytvára vlastné typy voľných dní: typy a to, čo ktorý platí, patria
-národným mzdovým modulom alebo vám. Slovenské mzdové moduly dodávajú typy
-*Platená prekážka — vyšetrenie u lekára* a *Platená prekážka — sprevádzanie
-rodinného príslušníka*, každý so ročným limitom siedmich dní; české mzdové
-moduly typ *Placená překážka - lékař / doprovod*. Typ ponúknete na kiosku zaškrtnutím **Zobraziť
-v kiosku dochádzky** (*Voľné dni › Konfigurácia › Typy voľných dní*).
-Označené typy sú v **Voľné dni › Konfigurácia › Dôvody pre kiosk**, kde ich
-presuniete do poradia, každému dáte farbu tlačidla a pridáte nové.
-Pre dôvod na kiosku odporúčame:
+národným mzdovým modulom alebo vám. Typ ponúknete na kiosku zaškrtnutím
+**Zobraziť v kiosku dochádzky** (*Voľné dni › Konfigurácia › Typy voľných
+dní*). Ak máte nainštalované slovenské alebo české mzdy, nainštaluje sa sám
+prepojovací modul a typy mzdového modulu pre návštevu lekára označí za vás
+(pozri [Typy neprítomnosti zo mzdových modulov](#payroll)). Označené typy sú
+v **Voľné dni › Konfigurácia › Dôvody pre kiosk**, kde ich presuniete do
+poradia, každému dáte farbu tlačidla a pridáte nové. Pre dôvod na kiosku
+odporúčame:
 
 - **trvanie** v hodinách, lebo odchod je časť dňa;
 - **vyžaduje nárok** vypnuté: so zapnutým nevznikne zamestnancovi bez nároku
   návrh neprítomnosti (dôvod sa do dochádzky uloží aj tak) a formulár na to
-  upozorní;
-- **schvaľovanie** zapnuté, aby návrh zostal *Na schválenie*. Bez schvaľovania
-  sa neprítomnosť hneď potvrdí.
+  upozorní.
+
+Nech má typ nastavené schvaľovanie akokoľvek, neprítomnosť z kiosku čaká
+*Na schválenie*. Typ bez schvaľovania (*None needed*), ktorý by Odoo inak
+hneď potvrdilo, ide používateľom v poli **Notify HR** typu, a ak tam nikto
+nie je, *Schvaľovateľovi voľných dní* zamestnanca. Schváliť ho môže len
+personalista (Time Off Officer); schvaľovateľ ho môže zamietnuť.
 
 Samotný kiosk sa nastavuje ako obvykle v *Dochádzky › Konfigurácia ›
 Nastavenia*. Kým nie je označený žiadny dôvod, kiosk sa správa presne ako
@@ -81,6 +85,24 @@ personalista pri schválení.
 Návrhy nájde personalista medzi bežnými žiadosťami o neprítomnosť
 (*Voľné dni › Manažment*). Dôvod je uvedený pri každej dochádzke a dá sa podľa
 neho zoskupovať (*Dôvod odchodu*).
+
+## Typy neprítomnosti zo mzdových modulov {#payroll}
+
+Každý prepojovací modul sa nainštaluje sám, keď je nainštalovaný kiosk aj
+jeho mzdový engine, a na typoch mzdového modulu raz zaškrtne **Zobraziť
+v kiosku dochádzky**. Ak typ neskôr odškrtnete, zostane odškrtnutý; aktualizácia
+ho nevráti.
+
+- [module:l10n_sk_hr_payroll_kiosk_oca](module:l10n_sk_hr_payroll_kiosk_oca),
+  [module:l10n_sk_hr_payroll_kiosk_ee](module:l10n_sk_hr_payroll_kiosk_ee)
+  — slovenské mzdy (OCA, Odoo Enterprise): *Platená prekážka — vyšetrenie
+  u lekára* a *Platená prekážka — sprevádzanie rodinného príslušníka*. Oba
+  počítajú celé dni zo sedemdňového ročného nároku, takže návrh pokrýva deň
+  odchodu a zamestnanec bez tohto nároku návrh nedostane.
+- [module:l10n_cz_hr_payroll_kiosk_oca](module:l10n_cz_hr_payroll_kiosk_oca),
+  [module:l10n_cz_hr_payroll_kiosk_ee](module:l10n_cz_hr_payroll_kiosk_ee)
+  — české mzdy (OCA, Odoo Enterprise): *Placená překážka - lékař /
+  doprovod*, v hodinách, bez nároku.
 
 ## Obmedzenia {#limits}
 

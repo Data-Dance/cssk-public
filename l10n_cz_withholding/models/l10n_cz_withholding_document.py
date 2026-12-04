@@ -32,6 +32,8 @@ from odoo.exceptions import UserError
 from odoo.tools.misc import file_path
 from odoo.tools.translate import LazyTranslate
 
+from odoo.addons.l10n_cssk_core.public_holidays import next_working_day
+
 _lt = LazyTranslate(__name__)
 
 DATE_FORMAT = "%d.%m.%Y"
@@ -237,10 +239,11 @@ class L10nCzWithholdingDocument(models.AbstractModel):
         """The critical checks of the structure description that the XSD
         cannot see, as a list of messages."""
         self.ensure_one()
-        problems = []
-        if not self.company_id.l10n_cssk_tax_authority_id.submission_code:
-            problems.append(_(
-                "The company has no tax office (c_ufo_cil)."))
+        # The company's master data (the tax office this form files with as
+        # c_ufo_cil, the DIČ) are the blocking items of the readiness panel,
+        # asked here so the check names them before the payee's data.
+        problems = [item["message"] for item in self._cssk_readiness_issues()
+                    if item["blocking"]]
         if self.payee_is_person:
             if not (self.payee_last_name and self.payee_first_name):
                 problems.append(_(
@@ -489,7 +492,9 @@ class L10nCzWithholdingNotice(models.Model):
     filing_deadline = fields.Date(
         string="Lhůta oznámení", compute="_compute_filing_deadline",
         help="§ 38da odst. 2: with the tax for taxed income; 31 January of "
-             "the next year for exempt income.")
+             "the next year for exempt income. A Saturday, a Sunday or a "
+             "svátek moves it to the next working day (§ 33 odst. 4 "
+             "daňového řádu).")
     payment_ids = fields.One2many(
         "l10n.cz.withholding.notice.payment", "notice_id",
         string="Informace o úhradě",
@@ -564,12 +569,16 @@ class L10nCzWithholdingNotice(models.Model):
 
     @api.depends("due_date", "payment_date", "tax_rate")
     def _compute_filing_deadline(self):
+        # The last day of the lhůta moves off a Saturday, a Sunday or a
+        # svátek (§ 33 odst. 4 daňového řádu). ř. 29a keeps the statutory
+        # splatnost as § 38d odst. 3 states it; only the deadline shown moves.
         for rec in self:
             if rec.tax_rate or not rec.payment_date:
-                rec.filing_deadline = rec.due_date
+                deadline = rec.due_date
             else:
-                rec.filing_deadline = rec.payment_date.replace(
+                deadline = rec.payment_date.replace(
                     year=rec.payment_date.year + 1, month=1, day=31)
+            rec.filing_deadline = next_working_day(deadline, "CZ")
 
     def _payee_values(self, partner):
         values = super()._payee_values(partner)
@@ -859,7 +868,9 @@ class L10nCzWithholdingSecuring(models.Model):
     filing_deadline = fields.Date(
         string="Lhůta hlášení", compute="_compute_filing_deadline",
         help="§ 38e odst. 6: the end of the month after the one the "
-             "securing was due in; the hlášení is filed with the payment.")
+             "securing was due in; the hlášení is filed with the payment. A "
+             "Saturday, a Sunday or a svátek moves it to the next working "
+             "day (§ 33 odst. 4 daňového řádu).")
 
     def _name_date(self):
         return self.decisive_date
@@ -881,9 +892,13 @@ class L10nCzWithholdingSecuring(models.Model):
 
     @api.depends("decisive_date")
     def _compute_filing_deadline(self):
+        # Moved off a Saturday, a Sunday or a svátek: § 33 odst. 4 daňového
+        # řádu.
         for rec in self:
-            rec.filing_deadline = rec.decisive_date and fields.Date.end_of(
-                fields.Date.add(rec.decisive_date, months=1), "month")
+            rec.filing_deadline = rec.decisive_date and next_working_day(
+                fields.Date.end_of(
+                    fields.Date.add(rec.decisive_date, months=1), "month"),
+                "CZ")
 
     @api.onchange("move_id")
     def _onchange_move_id(self):

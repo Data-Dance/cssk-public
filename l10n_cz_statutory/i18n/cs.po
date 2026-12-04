@@ -110,3 +110,15 @@ msgstr ""
 "úřad (nejvýše 3 číslice). Nastavte společnosti finanční úřad "
 "„%(parent)s“; územní pracoviště patří do samostatného pole „Územní "
 "pracoviště“, které XML uvádí jako c_pracufo."
+
+#. module: l10n_cz_statutory
+#. odoo-python
+#: code:addons/l10n_cz_statutory/models/cssk_statutory_submission.py:0
+msgid "%(company)s files as a legal entity, but the person entitled to sign for it (Oprávněná osoba – jméno, příjmení) is not filled in on the company."
+msgstr "%(company)s podává jako právnická osoba, ale oprávněná osoba (Oprávněná osoba – jméno, příjmení) není na společnosti vyplněna."
+
+#. module: l10n_cz_statutory
+#. odoo-python
+#: code:addons/l10n_cz_statutory/models/cssk_statutory_submission.py:0
+msgid "%(company)s files as a natural person (typ_ds F), but its first name and surname (Jméno, Příjmení) are not filled in on the company."
+msgstr "%(company)s podává jako fyzická osoba (typ_ds F), ale jméno a příjmení (Jméno, Příjmení) nejsou na společnosti vyplněny."

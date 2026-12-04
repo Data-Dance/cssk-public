@@ -8,6 +8,27 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.11.0] — 2026-11-30
+--------------------------
+
+Added
+~~~~~
+
+- ``account.tax._cssk_on_no_vat_return_row()``: whether a tax's supplies
+  belong on no row of the VAT return, only on the EC sales list. One answer
+  for the VAT return's readiness panel and the guardrail rule TAX_NO_TAGS.
+  False here; country modules say which.
+
+[19.0.1.10.0] — 2026-11-30
+--------------------------
+
+Added
+~~~~~
+
+- The EC sales list shows the readiness panel, and names a zero-rated sale
+  tax used for VAT-registered customers in other EU states without an "EC
+  sales list code" (advisory: those supplies are left out of the list).
+
 [19.0.1.9.0] — 2026-11-29
 -------------------------
 

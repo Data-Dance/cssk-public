@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cssk_guardrail_sweep_view_form" model="ir.ui.view">
+        <field name="name">cssk.guardrail.sweep.form</field>
+        <field name="model">cssk.guardrail.sweep</field>
+        <field name="arch" type="xml">
+            <form>
+                <p class="text-muted">
+                    Checks the period's posted documents and payments, the partners traded with in it and the taxes and fiscal positions they used. Findings already dismissed stay dismissed unless what they judged has changed.
+                </p>
+                <group>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="category" placeholder="VAT and accounting" invisible="rule_ids"/>
+                        <field name="rule_ids" widget="many2many_tags" placeholder="All rules switched on"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_run" type="object" string="Run checks" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cssk_guardrail_sweep" model="ir.actions.act_window">
+        <field name="name">Run statutory checks</field>
+        <field name="res_model">cssk.guardrail.sweep</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

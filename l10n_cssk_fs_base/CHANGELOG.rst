@@ -8,6 +8,17 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.11.0] — 2026-11-30
+--------------------------
+
+Changed
+~~~~~~~
+
+- The DIČ-or-VAT identification check is a blocking readiness item, shown
+  on the form's new readiness panel (with advisory IČO and entity type)
+  and raised by the export as before. The Czech statements carry no c_ufo
+  and do not ask for one.
+
 [19.0.1.10.3] — 2026-10-27
 --------------------------
 

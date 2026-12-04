@@ -349,7 +349,7 @@ On the OCA engine you can also map your own time-off types by setting their **Sl
 
 **Capped leave.** *Short-term family care (OČR) — 14 days/year limit* and three paid obstacles that require an allocation — medical examination (7 days a year), accompanying a family member (7 days) and accompanying a disabled child (10 days) — enforce their annual caps when the leave is booked.
 
-**Public holidays.** Payroll and Time Off know a holiday only as a public holiday of the working schedules (*Time Off → Configuration → Public Holidays*); ``l10n_cssk_public_holidays`` keeps the Slovak ones there. For a monthly wage a holiday on a usual working day is inside the wage (`§ 122 ods. 3 <https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/#paragraf-122.odsek-3>`__). A holiday inside paid leave is not a day of leave (`§ 112 ods. 3 <https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/#paragraf-112.odsek-3>`__): the leave balance and the leave pay skip it and the wage is not reduced for it. Inside sick leave, family care, maternity, paternity, parental or unpaid leave the day stays that absence and no wage is due for it; the employer's sick pay runs by calendar day (`§ 7 ods. 2 zákona 462/2003 <https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/462/#paragraf-7.odsek-2>`__).
+**Public holidays.** Payroll and Time Off know a holiday only as a public holiday of the working schedules (*Time Off → Configuration → Public Holidays*); ``l10n_cssk_public_holidays`` keeps the Slovak ones there. It is installed with Slovak payroll on either engine and needs the OCA module ``calendar_public_holiday`` in the addons path; its scheduled action writes the holidays of the Slovak companies from the first day of the previous month on. For a monthly wage a holiday on a usual working day is inside the wage (`§ 122 ods. 3 <https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/#paragraf-122.odsek-3>`__). A holiday inside paid leave is not a day of leave (`§ 112 ods. 3 <https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/#paragraf-112.odsek-3>`__): the leave balance and the leave pay skip it and the wage is not reduced for it. Inside sick leave, family care, maternity, paternity, parental or unpaid leave the day stays that absence and no wage is due for it; the employer's sick pay runs by calendar day (`§ 7 ods. 2 zákona 462/2003 <https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/462/#paragraf-7.odsek-2>`__).
 
 Annual tax reconciliation
 ===========================
@@ -489,10 +489,10 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_hr_payroll_base``
-- **Version:** 19.0.1.7.0
+- **Version:** 19.0.1.7.1
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
-- **Requires:** ``hr``
+- **Requires:** ``hr``, ``l10n_cssk_public_holidays``
 
 Documentation
 =============

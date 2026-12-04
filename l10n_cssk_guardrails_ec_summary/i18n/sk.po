@@ -1,0 +1,177 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 16:26+0000\n"
+"PO-Revision-Date: 2026-11-30 00:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: sk_SK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : (n>=2 && n<=4) ? 1 : 3);\n"
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+msgid ""
+"%(partner)s (%(where)s) — these lines are left out of the EC sales list. If the supply is exempt under a domestic exemption, that is right; dismiss with that reason:\n"
+"%(lines)s"
+msgstr ""
+"%(partner)s (%(where)s) — tieto riadky nie sú v súhrnnom výkaze. Ak je dodanie oslobodené podľa tuzemského oslobodenia, je to správne; zamietnite s týmto dôvodom:\n"
+"%(lines)s"
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+msgid "%(partner)s: %(problems)s."
+msgstr "%(partner)s: %(problems)s."
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+msgid "%s carries no EC sales list code"
+msgstr "%s nemá kód pre súhrnný výkaz"
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails_ec_summary.rule_ec_not_in_statement
+msgid ""
+"A 0 % tax without an EC sales list code: set the code on the tax (Accounting, Configuration, Taxes).\n"
+"VAT charged, or no tax at all: check the contact (country, VAT number confirmed in VIES), the fiscal position for EU businesses and the product's sales tax, as for \"Domestic VAT charged to an EU business\".\n"
+"Then recompute the document: Reset to Draft, select the customer again, \"Update Taxes and Accounts\"."
+msgstr ""
+"Daň 0 % bez kódu pre súhrnný výkaz: doplňte kód na dani (Účtovníctvo, Konfigurácia, Dane).\n"
+"Účtovaná DPH alebo žiadna daň: skontrolujte kontakt (krajina, IČ DPH overené vo VIES), fiškálnu pozíciu pre EÚ podnikateľov a predajnú daň produktu, ako pri „Tuzemská DPH fakturovaná podnikateľovi z EÚ“.\n"
+"Potom doklad prepočítajte: Obnoviť návrh, zákazníka vyberte znova, „Aktualizácia daní a účtov“."
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails_ec_summary.rule_ec_row_wrong
+msgid ""
+"A document the EC sales list includes, on a row that will be wrong or "
+"blocked: the customer has no VAT number (the export's VIES preflight refuses"
+" it), no country, or is domestic or outside the EU."
+msgstr ""
+"Doklad, ktorý súhrnný výkaz obsahuje, v riadku, ktorý bude nesprávny alebo "
+"zablokovaný: zákazník nemá IČ DPH (kontrola VIES pri exporte ho odmietne), "
+"nemá krajinu, alebo je tuzemský či mimo EÚ."
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails_ec_summary.rule_ec_not_in_statement
+msgid ""
+"A sale to another member state that the EC sales list leaves out, with the "
+"reason per line: a 0 % tax without an EC sales list code, VAT charged to a "
+"customer quoting a foreign EU VAT number, or no tax at all. A supply exempt "
+"under a domestic exemption is legitimately left out; dismiss it with that "
+"reason."
+msgstr ""
+"Predaj do iného členského štátu, ktorý súhrnný výkaz vynechá, s dôvodom pri "
+"každom riadku: daň 0 % bez kódu pre súhrnný výkaz, DPH fakturovaná "
+"zákazníkovi so zahraničným IČ DPH z EÚ, alebo žiadna daň. Dodanie oslobodené"
+" podľa tuzemského oslobodenia sa vynecháva oprávnene; zamietnite ho s týmto "
+"dôvodom."
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails_ec_summary.rule_ec_row_wrong
+msgid ""
+"Contact: the VAT number with the state prefix, and the country of that same member state.\n"
+"A customer without a VAT number, a domestic one or one outside the EU does not belong in the EC sales list: the 0 % intra-EU tax came from a wrong fiscal position or product setting. Correct the setting.\n"
+"Then recompute the document: Reset to Draft, select the customer again, \"Update Taxes and Accounts\"."
+msgstr ""
+"Kontakt: IČ DPH s prefixom štátu a krajina toho istého členského štátu.\n"
+"Zákazník bez IČ DPH, tuzemský alebo mimo EÚ do súhrnného výkazu nepatrí: daň 0 % v rámci EÚ prišla z nesprávneho nastavenia fiškálnej pozície alebo produktu. Opravte nastavenie.\n"
+"Potom doklad prepočítajte: Obnoviť návrh, zákazníka vyberte znova, „Aktualizácia daní a účtov“."
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails_ec_summary.field_cssk_ec_summary_statement__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails_ec_summary.field_cssk_guardrail_engine__display_name
+msgid "Display Name"
+msgstr "Zobrazovaný názov"
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:ir.model.fields,help:l10n_cssk_guardrails_ec_summary.field_cssk_ec_summary_statement__cssk_guardrail_issue_count
+msgid ""
+"Documents of this period that look intra-EU but are missing from the "
+"statement, or are on a row that is wrong. Dismissed findings are not "
+"counted."
+msgstr ""
+"Doklady tohto obdobia, ktoré vyzerajú ako dodania v rámci EÚ, ale vo výkaze "
+"chýbajú, alebo sú v nesprávnom riadku. Zamietnuté zistenia sa nepočítajú."
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails_ec_summary.field_cssk_ec_summary_statement__cssk_guardrail_issue_count
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails_ec_summary.cssk_ec_summary_statement_view_form_guardrails
+msgid "Documents with issues"
+msgstr "Doklady s problémom"
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:ir.model,name:l10n_cssk_guardrails_ec_summary.model_cssk_ec_summary_statement
+msgid "EC Sales List"
+msgstr "Súhrnný výkaz"
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails_ec_summary.field_cssk_ec_summary_statement__id
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails_ec_summary.field_cssk_guardrail_engine__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails_ec_summary.rule_ec_not_in_statement
+msgid "Not in the EC sales list"
+msgstr "Nie je v súhrnnom výkaze"
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:ir.actions.server,name:l10n_cssk_guardrails_ec_summary.action_cssk_ec_summary_guardrail_findings
+msgid "Statutory checks of the period"
+msgstr "Zákonné kontroly za obdobie"
+
+#. module: l10n_cssk_guardrails_ec_summary
+#: model:ir.model,name:l10n_cssk_guardrails_ec_summary.model_cssk_guardrail_engine
+msgid "Statutory checks: rule evaluation"
+msgstr "Zákonné kontroly: vyhodnotenie pravidiel"
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+msgid "VAT charged (%s), so it is not an intra-EU supply"
+msgstr "fakturovaná DPH (%s), takže nejde o dodanie v rámci EÚ"
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails_ec_summary.rule_ec_row_wrong
+msgid "Wrong row in the EC sales list"
+msgstr "Nesprávny riadok v súhrnnom výkaze"
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+msgid "no tax on the line"
+msgstr "riadok nemá daň"
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+msgid "the customer has no VAT number, so the export is blocked"
+msgstr "zákazník nemá IČ DPH, takže export je zablokovaný"
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+msgid "the customer has no country"
+msgstr "zákazník nemá krajinu"
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+msgid "the customer is in %s, not in another member state"
+msgstr "zákazník je v %s, nie v inom členskom štáte"
+
+#. module: l10n_cssk_guardrails_ec_summary
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails_ec_summary/models/cssk_guardrail_engine.py:0
+msgid "the customer is in %s, outside the EU"
+msgstr "zákazník je v %s, mimo EÚ"

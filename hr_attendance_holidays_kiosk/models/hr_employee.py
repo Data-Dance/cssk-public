@@ -23,6 +23,12 @@ class HrEmployee(models.Model):
             with the attendance that was just recorded), and
           * the regular approval activity is sent to the Time Off approvers.
 
+        This holds for a type with *No Validation* too, which core would
+        approve on creation: the national payroll types for a doctor's visit
+        are of that kind, and an employee's tap on a kiosk must not become an
+        approved paid absence that nobody has looked at. Such a draft is sent
+        for approval by ``hr.leave._kiosk_schedule_approval``.
+
         Any validation error (e.g. a type that requires an allocation the
         employee does not have) is swallowed so it never blocks the check-out.
         Returns the created ``hr.leave`` record, or an empty recordset.
@@ -56,10 +62,18 @@ class HrEmployee(models.Model):
                 'request_hour_to': end_float,
             })
 
+        Leave = self.env['hr.leave'].sudo().with_context(leave_skip_date_check=True)
         try:
-            return self.env['hr.leave'].sudo().with_context(
-                leave_skip_date_check=True,
-            ).create(vals)
+            with self.env.cr.savepoint():
+                if leave_type.leave_validation_type != 'no_validation':
+                    return Leave.create(vals)
+                # leave_fast_create skips only the automatic approval and its
+                # messages; the validity checks still run.
+                leave = Leave.with_context(leave_fast_create=True).create(vals)
+                leave.add_follower(self.id)
+                leave._kiosk_schedule_approval()
+                # Same sudo record as the other branch, without the flag.
+                return Leave.browse(leave.id)
         except (ValidationError, UserError) as err:
             _logger.warning(
                 "Kiosk departure leave skipped for %s (%s): %s",

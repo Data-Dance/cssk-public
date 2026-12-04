@@ -136,8 +136,7 @@ class AccountEdiXmlISDOC(models.AbstractModel):
         else:
             base_lines = [line._prepare_base_line_for_taxes_computation()
                           for line in document._get_priced_lines()]
-            AccountTax._add_tax_details_in_base_lines(base_lines, document.company_id)
-            AccountTax._round_base_lines_tax_details(base_lines, document.company_id)
+            AccountTax._cssk_add_tax_details(base_lines, document.company_id)
         amounts = {}
         for base_line in base_lines:
             details = base_line['tax_details']
@@ -645,6 +644,27 @@ class AccountEdiXmlISDOC(models.AbstractModel):
                 'zip': party_node.findtext(f'{q("PostalAddress")}/{q("PostalZone")}'),
             },
         }
+
+    def _vat_is_equal(self, partner_vat, vat, country):
+        """ Whether two spellings of a VAT number are the same number.
+
+        Spaces, dots and dashes are ignored and letters compared in upper
+        case, as core does when it searches a partner by VAT
+        (``_import_retrieve_customer_from_vat``). A number without its
+        two-letter prefix takes the partner's country's, so ``12345679`` on a
+        Czech partner equals ``CZ12345679`` in the file; Greece's prefix is
+        ``EL``, not its country code. """
+        prefix = (country.code or '').upper() if country else ''
+        if prefix == 'GR':
+            prefix = 'EL'
+
+        def normalize(value):
+            value = re.sub(r'[\s.\-]', '', value or '').upper()
+            if value and not value[:2].isalpha():
+                value = prefix + value
+            return value
+
+        return normalize(partner_vat) == normalize(vat)
 
     def _import_isdoc_partner(self, company, party_vals):
         """ The partner of an imported document: by IČO first, then core's search.

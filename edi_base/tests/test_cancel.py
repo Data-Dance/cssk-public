@@ -1,5 +1,7 @@
 """A generated message that must not go out can be withdrawn, for good."""
 
+from unittest.mock import patch
+
 from odoo.exceptions import UserError
 
 from .test_dispatch import DispatchCase
@@ -45,3 +47,44 @@ class TestCancel(DispatchCase):
         self.assertEqual(cancelled, waiting)
         self.assertEqual(set(waiting.mapped("state")), {"cancelled"})
         self.assertEqual((queued.state, failed.state), ("queued", "error"))
+
+
+class TestClaimForSend(DispatchCase):
+    """The send path locks the row and looks again before it sends."""
+
+    def _send_cron(self):
+        sent = []
+
+        def fake_send(self_, message):
+            sent.append(message)
+            return True
+
+        with patch("odoo.addons.edi_base.models.edi_connector_mixin"
+                   ".EdiConnectorMixin._send_message", fake_send, create=True):
+            self.Message._cron_send_queued()
+        return sent
+
+    def test_a_document_that_refuses_it_is_cancelled_not_sent(self):
+        message = self._message("t_cron")
+        with patch.object(type(self.Message), "_edi_send_blocked_reason",
+                          lambda self_: "the invoice is a draft again"):
+            self.assertFalse(self._send_cron())
+        self.assertEqual(message.state, "cancelled")
+        self.assertIn("the invoice is a draft again", message.message_ids[0].body)
+
+    def test_what_may_still_go(self):
+        """``queued``; ``error`` short of the provider, where a job runner
+        parks a temporary failure before retrying it; and ``ready``, handed to
+        a connector directly."""
+        for vals, expected in (
+            ({"state": "queued"}, True),
+            ({"state": "ready"}, True),
+            ({"state": "error"}, True),
+            ({"state": "error", "provider_interchange_id": "X1"}, False),
+            ({"state": "cancelled"}, False),
+            ({"state": "sent"}, False),
+            ({"state": "done"}, False),
+        ):
+            message = self._message("t_queue")
+            message.write(vals)
+            self.assertIs(message._edi_claim_for_send(), expected, str(vals))

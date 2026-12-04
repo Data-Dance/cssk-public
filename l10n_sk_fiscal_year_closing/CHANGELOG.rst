@@ -8,6 +8,22 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.2.0] — 2026-12-03
+-------------------------
+
+Added
+~~~~~
+
+- **The closing gets a journal of its own, "Year-end closing" (UZAV).** The
+  closing engine used to post into MISC, which also holds ordinary entries.
+  The statutory statements leave the closing out by journal
+  (*Year-end closing journals* in the CSSK settings), so a closing in MISC was
+  counted in and emptied the year's own Súvaha. The journal is created with the
+  chart, on install and on upgrade, and is added to the journals the statements
+  leave out. A posted closing hands its journal over too, unless the journal
+  also holds ordinary entries. The pre-close check warns when a closing is set
+  to post into such a journal. A closing already posted into MISC is not moved.
+
 Fixed
 ~~~~~
 

@@ -5,6 +5,27 @@ Changelog
 All notable changes to **l10n_cssk_public_holidays** are documented here.
 Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Changelog.
 
+[19.0.1.1.0] — 2026-12-01
+-------------------------
+
+Changed
+~~~~~~~
+- Depends on ``l10n_cssk_core``, which now holds the rule tables
+  (``SK_FIXED``, ``CZ_FIXED``, the Easter offsets, ``days_of_rest``,
+  ``easter_sunday``), so the filing deadlines and this calendar read the
+  same days of rest. The names are still importable from
+  ``models/calendar_public_holiday.py``. Generated years from 2002 on are
+  unchanged; before that, SK 8 May (before 1997), SK 17 November (before
+  2001) and CZ 28 September (before 2000) are no longer generated.
+- The test helper for a public holiday entered by hand sets its company
+  explicitly: with ``account`` installed, a full run got it back as the
+  first company.
+
+Upgrade
+~~~~~~~
+- ``-u`` installs ``l10n_cssk_core`` (and with it ``account``) where it is
+  not installed yet.
+
 [19.0.1.0.2] — 2026-11-21
 -------------------------
 

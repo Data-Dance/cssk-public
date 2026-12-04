@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Vendor bills against their purchase order (the accountant's list of her
+    most common errors, 2026-12-01). Category accounting: they make the books
+    and the stock valuation wrong, not a VAT filing, so filing_keys is empty
+    and no readiness panel lists them.
+
+    banner: on, by the owner's decision of 2026-12-01. Both rules judge one
+    bill against Odoo's own figures on the purchase order line, and a
+    difference is a fault or a deliberate exception the accountant answers
+    with a reason. Not yet measured on real data; a company takes either
+    rule off its banner with "On the banner" (or switches the banner off
+    altogether, which is the default).
+-->
+<odoo>
+    <record id="rule_bill_qty_not_received" model="cssk.guardrail.rule">
+        <field name="code">BILL_QTY_NOT_RECEIVED</field>
+        <field name="banner" eval="True"/>
+        <field name="module">l10n_cssk_guardrails_purchase</field>
+        <field name="sequence">150</field>
+        <field name="name">Billed quantity not received</field>
+        <field name="description">A vendor bill line for goods whose purchase order line has been billed for more than was received. After matching the purchase order with the bill, the quantity and the amounts do not reach the bill: the goods have not been received. Quantities are compared in the order line's unit of measure, for this bill and the order line's earlier bills together, so the bill that goes over is the one reported. Services, and order lines whose received quantity is entered by hand, are left alone.</field>
+        <field name="category">accounting</field>
+        <field name="scope">document</field>
+        <field name="level">warn</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="fix_hint">Inventory: has the receipt of the purchase order been validated? Validate it with the quantities actually received.
+If less was delivered than billed, the bill should carry only the received quantity: reset it to draft and correct the quantity, or ask the supplier for a credit note.
+Product, Purchase tab: is the Control Policy "On received quantities"? Then Odoo proposes on the bill only what has been received.</field>
+        <field name="guide_anchor">bill-qty-not-received</field>
+    </record>
+
+    <record id="rule_bill_price_not_po" model="cssk.guardrail.rule">
+        <field name="code">BILL_PRICE_NOT_PO</field>
+        <field name="banner" eval="True"/>
+        <field name="module">l10n_cssk_guardrails_purchase</field>
+        <field name="sequence">160</field>
+        <field name="name">Billed price differs from the purchase order</field>
+        <field name="description">A vendor bill line whose unit price after discount differs from its purchase order line's by more than the currency's rounding. The order's price is converted to the bill's unit of measure. A bill in another currency than the order is left alone.</field>
+        <field name="category">accounting</field>
+        <field name="scope">document</field>
+        <field name="level">warn</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="fix_hint">Which price is right? If the supplier's price is right, correct the price on the purchase order (and the vendor pricelist on the product, for the next orders), then create the bill from the order again.
+If the order's price is right, the bill was changed by hand or the supplier billed another price: ask the supplier for a corrected invoice or a credit note.</field>
+        <field name="guide_anchor">bill-price-not-po</field>
+    </record>
+</odoo>

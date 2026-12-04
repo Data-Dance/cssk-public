@@ -143,11 +143,16 @@ msgstr "Platby"
 #: model:ir.model.fields,help:l10n_cz_eet2_pos.field_pos_payment_method__l10n_cz_eet2_contact_payment
 msgid ""
 "Payments made in person / on premises (cash, card, QR) are recorded by EET "
-"2.0. Disable for remote payments that are out of scope (no physical contact)."
+"2.0. Disable for remote payments that are out of scope (no physical "
+"contact). A customer-account method (no journal) starts disabled: nothing is"
+" received at the till, and the money is recorded when the customer settles "
+"the account."
 msgstr ""
 "Osobní platby / platby na místě (hotovost, karta, QR) jsou evidovány v EET "
-"2.0. Vypněte pro vzdálené platby, které nespadají do evidence (bez fyzického "
-"kontaktu)."
+"2.0. Vypněte pro vzdálené platby, které nespadají do evidence (bez fyzického"
+" kontaktu). Metoda zákaznického účtu (bez deníku) je ve výchozím stavu "
+"vypnutá: u pokladny se nic nepřijímá a peníze se zaevidují, až zákazník účet"
+" uhradí."
 
 #. module: l10n_cz_eet2_pos
 #: model:ir.model,name:l10n_cz_eet2_pos.model_pos_config

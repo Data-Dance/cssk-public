@@ -1,6 +1,6 @@
 {
     "name": "Sale Order Advance Invoice",
-    "version": "19.0.2.8.9",
+    "version": "19.0.2.9.0",
     "summary": "Advance invoices (proforma) with tax documents on received payments",
     "description": """
 Advance Invoices
@@ -21,7 +21,7 @@ See the documentation in ``static/description``.
     "author": "Data Dance s.r.o.",
     "website": "https://www.datadance.eu",
     "license": "AGPL-3",
-    "depends": ["sale", "sale_management", "account_payment"],
+    "depends": ["sale", "sale_management", "account_payment", "l10n_cssk_core"],
     "category": "Sales/Sales",
     "post_init_hook": "post_init_hook",
     "data": [

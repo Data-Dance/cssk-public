@@ -198,6 +198,36 @@ def calculate(rows, period, adjustments=(), recharge_history=()):
     return dict(totals), facts
 
 
+def payer_ico_ok(value):
+    """The corporate payer's IČO: eight digits."""
+    return bool(re.fullmatch(r"[0-9]{8}", value or ""))
+
+
+def payer_dic_ok(value):
+    """The payer's DIČ: ten digits."""
+    return bool(re.fullmatch(r"[0-9]{10}", value or ""))
+
+
+#: The payer's fields ``render`` requires besides its IČO and DIČ: the name
+#: and the registered address. Public, with ``present``, so the filing's
+#: readiness panel asks exactly what the renderer refuses.
+PAYER_REQUIRED = ("name", "city", "zip", "country_name")
+
+
+def present(value):
+    return bool(str(value or "").strip())
+
+
+def representative_identified(representative):
+    """Whether the submitting person is named: a natural person by first
+    name and surname, a legal person by its name."""
+    return bool(
+        representative.get("first_name")
+        and representative.get("last_name")
+        or representative.get("company_name")
+    )
+
+
 def put(parent, name, value=""):
     result = etree.SubElement(parent, name)
     result.text = str(value) if value is not None else ""
@@ -256,14 +286,11 @@ def render(
         )
     if any(row["kind"].startswith("recharge_") for row in rows) and "d" not in grounds:
         raise ValueError(_lt("Recharged costs require the corresponding payer grounds"))
-    if not re.fullmatch(r"[0-9]{8}", payer.get("ico", "")) or not re.fullmatch(
-        r"[0-9]{10}", payer.get("dic", "")
+    if not payer_ico_ok(payer.get("ico", "")) or not payer_dic_ok(
+        payer.get("dic", "")
     ):
         raise ValueError(_lt("Review the corporate payer ICO and DIC"))
-    if any(
-        not str(payer.get(key) or "").strip()
-        for key in ("name", "city", "zip", "country_name")
-    ):
+    if any(not present(payer.get(key)) for key in PAYER_REQUIRED):
         raise ValueError(_lt("Complete the payer name and registered address"))
     root = etree.Element("dokument")
     head = put(root, "hlavicka")
@@ -322,11 +349,7 @@ def render(
         "pravnyNastupca",
     }:
         raise ValueError(_lt("Review the submitting person's capacity"))
-    if not (
-        representative.get("first_name")
-        and representative.get("last_name")
-        or representative.get("company_name")
-    ):
+    if not representative_identified(representative):
         raise ValueError(
             _lt("Identify the actual submitting person or legal representative")
         )

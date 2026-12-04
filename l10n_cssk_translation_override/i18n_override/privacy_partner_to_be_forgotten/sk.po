@@ -1,0 +1,181 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: sk_SK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: privacy_partner_to_be_forgotten
+#. odoo-python
+#: code:addons/privacy_partner_to_be_forgotten/models/res_partner.py:0
+msgid "%(company)s Anonymized"
+msgstr "%(company)s – anonymizované"
+
+#. module: privacy_partner_to_be_forgotten
+#. odoo-python
+#: code:addons/privacy_partner_to_be_forgotten/models/res_partner.py:0
+msgid "%(initials)s Anonymized"
+msgstr "%(initials)s – anonymizované"
+
+#. module: privacy_partner_to_be_forgotten
+#. odoo-python
+#: code:addons/privacy_partner_to_be_forgotten/wizards/partner_anonymize_wizard.py:0
+msgid "%(partner_count)d partner(s) have been anonymized successfully."
+msgstr "Anonymizované kontakty: %(partner_count)d."
+
+#. module: privacy_partner_to_be_forgotten
+#: model_terms:ir.ui.view,arch_db:privacy_partner_to_be_forgotten.view_partner_anonymize_wizard_form
+msgid "<strong>Important:</strong>"
+msgstr "<strong>Dôležité:</strong>"
+
+#. module: privacy_partner_to_be_forgotten
+#: model:res.groups,name:privacy_partner_to_be_forgotten.group_partner_anonymize
+msgid "Administrator"
+msgstr "Administrátor"
+
+#. module: privacy_partner_to_be_forgotten
+#. odoo-python
+#: code:addons/privacy_partner_to_be_forgotten/wizards/partner_anonymize_wizard.py:0
+msgid "Anonymization Result"
+msgstr "Výsledok anonymizácie"
+
+#. module: privacy_partner_to_be_forgotten
+#: model:ir.actions.act_window,name:privacy_partner_to_be_forgotten.action_partner_anonymize
+msgid "Anonymize (GDPR)"
+msgstr "Anonymizovať (GDPR)"
+
+#. module: privacy_partner_to_be_forgotten
+#: model:ir.module.category,name:privacy_partner_to_be_forgotten.module_category_anonymize_contacts model:res.groups.privilege,name:privacy_partner_to_be_forgotten.group_privilege_partner_anonymize
+msgid "Anonymize Contacts"
+msgstr "Anonymizácia kontaktov"
+
+#. module: privacy_partner_to_be_forgotten
+#: model_terms:ir.ui.view,arch_db:privacy_partner_to_be_forgotten.view_partner_anonymize_wizard_form
+msgid "Anonymize Partners"
+msgstr "Anonymizovať kontakty"
+
+#. module: privacy_partner_to_be_forgotten
+#: model_terms:ir.ui.view,arch_db:privacy_partner_to_be_forgotten.view_partner_anonymize_wizard_form
+msgid "Cancel"
+msgstr "Zrušiť"
+
+#. module: privacy_partner_to_be_forgotten
+#: model_terms:ir.ui.view,arch_db:privacy_partner_to_be_forgotten.view_partner_anonymize_wizard_form
+msgid "Confirm Anonymization"
+msgstr "Potvrdiť anonymizáciu"
+
+#. module: privacy_partner_to_be_forgotten
+#: model_terms:ir.ui.view,arch_db:privacy_partner_to_be_forgotten.view_partner_anonymize_wizard_form
+msgid "Confirmation Required: Anonymization Process"
+msgstr "Potvrďte anonymizáciu"
+
+#. module: privacy_partner_to_be_forgotten
+#: model:ir.model,name:privacy_partner_to_be_forgotten.model_res_partner
+msgid "Contact"
+msgstr "Kontakt"
+
+#. module: privacy_partner_to_be_forgotten
+#: model_terms:ir.ui.view,arch_db:privacy_partner_to_be_forgotten.view_partner_anonymize_wizard_form
+msgid "Contact's activity history"
+msgstr "História aktivít kontaktu"
+
+#. module: privacy_partner_to_be_forgotten
+#: model:ir.model.fields,field_description:privacy_partner_to_be_forgotten.field_partner_anonymize_wizard__create_uid
+msgid "Created by"
+msgstr "Vytvoril"
+
+#. module: privacy_partner_to_be_forgotten
+#: model:ir.model.fields,field_description:privacy_partner_to_be_forgotten.field_partner_anonymize_wizard__create_date
+msgid "Created on"
+msgstr "Vytvorené"
+
+#. module: privacy_partner_to_be_forgotten
+#: model:ir.model.fields,field_description:privacy_partner_to_be_forgotten.field_partner_anonymize_wizard__display_name model:ir.model.fields,field_description:privacy_partner_to_be_forgotten.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Zobrazovaný názov"
+
+#. module: privacy_partner_to_be_forgotten
+#: model:ir.model.fields,field_description:privacy_partner_to_be_forgotten.field_partner_anonymize_wizard__id model:ir.model.fields,field_description:privacy_partner_to_be_forgotten.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: privacy_partner_to_be_forgotten
+#: model:ir.model.fields,field_description:privacy_partner_to_be_forgotten.field_partner_anonymize_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Naposledy upravoval"
+
+#. module: privacy_partner_to_be_forgotten
+#: model:ir.model.fields,field_description:privacy_partner_to_be_forgotten.field_partner_anonymize_wizard__write_date
+msgid "Last Updated on"
+msgstr "Naposledy upravované"
+
+#. module: privacy_partner_to_be_forgotten
+#: model_terms:ir.ui.view,arch_db:privacy_partner_to_be_forgotten.view_partner_anonymize_wizard_form
+msgid "Messages and attachments in chat history"
+msgstr "Správy a prílohy v histórii komunikácie"
+
+#. module: privacy_partner_to_be_forgotten
+#. odoo-python
+#: code:addons/privacy_partner_to_be_forgotten/wizards/partner_anonymize_wizard.py:0
+msgid "No partners selected for anonymization."
+msgstr "Nie sú vybrané žiadne kontakty na anonymizáciu."
+
+#. module: privacy_partner_to_be_forgotten
+#: model_terms:ir.ui.view,arch_db:privacy_partner_to_be_forgotten.view_partner_anonymize_wizard_form
+msgid "Once the data is anonymized, it <strong>cannot be restored</strong>. Please proceed carefully."
+msgstr "Anonymizované údaje <strong>nie je možné obnoviť</strong>. Postupujte opatrne."
+
+#. module: privacy_partner_to_be_forgotten
+#: model_terms:ir.ui.view,arch_db:privacy_partner_to_be_forgotten.view_partner_anonymize_wizard_form
+msgid "Once you confirm, Odoo will anonymize the selected partner(s) and all related records, including:"
+msgstr "Po potvrdení Odoo anonymizuje vybrané kontakty a všetky súvisiace záznamy vrátane:"
+
+#. module: privacy_partner_to_be_forgotten
+#: model:ir.model.fields,field_description:privacy_partner_to_be_forgotten.field_partner_anonymize_wizard__partner_ids
+msgid "Partner"
+msgstr "Kontakty"
+
+#. module: privacy_partner_to_be_forgotten
+#: model:ir.model,name:privacy_partner_to_be_forgotten.model_partner_anonymize_wizard
+msgid "Partner Anonymization Wizard"
+msgstr "Sprievodca anonymizáciou kontaktov"
+
+#. module: privacy_partner_to_be_forgotten
+#: model_terms:ir.ui.view,arch_db:privacy_partner_to_be_forgotten.view_partner_anonymize_wizard_form
+msgid "Personal information (name, email, phone, address)"
+msgstr "Osobné údaje (meno, e-mail, telefón, adresa)"
+
+#. module: privacy_partner_to_be_forgotten
+#: model_terms:ir.ui.view,arch_db:privacy_partner_to_be_forgotten.view_partner_anonymize_wizard_form
+msgid "The anonymization operation <strong>cannot be undone</strong>."
+msgstr "Anonymizáciu <strong>nie je možné vrátiť späť</strong>."
+
+#. module: privacy_partner_to_be_forgotten
+#. odoo-python
+#: code:addons/privacy_partner_to_be_forgotten/models/res_partner.py:0
+msgid "This contact has been anonymized on %(date)s by %(user)s"
+msgstr "Kontakt anonymizoval(a) %(user)s dňa %(date)s"
+
+#. module: privacy_partner_to_be_forgotten
+#: model_terms:ir.ui.view,arch_db:privacy_partner_to_be_forgotten.view_partner_anonymize_wizard_form
+msgid "User account information (if the contact has system access)"
+msgstr "Údaje používateľského účtu (ak má kontakt prístup do systému)"
+
+#. module: privacy_partner_to_be_forgotten
+#: model:res.groups,comment:privacy_partner_to_be_forgotten.group_partner_anonymize
+msgid "Users in this group can anonymize contact information for GDPR compliance."
+msgstr "Používatelia v tejto skupine môžu anonymizovať kontakty podľa GDPR."
+
+#. module: privacy_partner_to_be_forgotten
+#: model_terms:ir.ui.view,arch_db:privacy_partner_to_be_forgotten.view_partner_anonymize_wizard_form
+msgid "You <strong>carry full responsibility</strong> for using the module's features in compliance with GDPR regulations."
+msgstr "Za používanie tejto funkcie v súlade s GDPR <strong>nesiete plnú zodpovednosť</strong>."
+
+#. module: privacy_partner_to_be_forgotten
+#. odoo-python
+#: code:addons/privacy_partner_to_be_forgotten/wizards/partner_anonymize_wizard.py:0
+msgid "You don't have permission to anonymize partners."
+msgstr "Nemáte oprávnenie anonymizovať kontakty."

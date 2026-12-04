@@ -8,6 +8,50 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Added (19.0.1.10.0)
+~~~~~~~~~~~~~~~~~~~
+
+- **A received bill announces that it came through Peppol.** The intake
+  creates the bill under the context key ``incoming_check_channel``, which
+  ``account_invoice_incoming_check`` reads to mark the bill *To Check*. Not a
+  dependency: without that module the key is ignored.
+
+Fixed (19.0.1.9.0)
+~~~~~~~~~~~~~~~~~~
+
+- **An invoice reset to draft or cancelled while its e-invoice was queued was
+  still sent.** The send queue took the file generated at posting, so the
+  customer received an invoice the books no longer had; edited and posted
+  again, the version from before the edit, because posting again found the
+  old message in flight and left it alone. Reset to Draft and Cancel (and
+  deleting a posted invoice) now withdraw an e-invoice that has not left —
+  the message becomes *Cancelled*, the invoice says so — and posting again
+  generates and sends a fresh one.
+- **An invoice whose e-invoice the access point had taken could be reset or
+  cancelled in Odoo alone.** Peppol has no recall; with the message *Sent* or
+  *Done* in production the invoice now stays posted and the user is pointed
+  to a credit note. A failed transmission (*Error*) and a sandbox one hold
+  nothing back.
+- The sender checks once more, with the row locked, that the invoice is still
+  posted, and cancels the e-invoice instead of sending it if not (edi_base
+  ``_edi_send_blocked_reason``).
+
+Added
+~~~~~
+
+- **Attachments travel in the e-invoice** (19.0.1.8.0). Files added in Send &
+  Print, and whatever a module adds to every sent invoice through
+  ``account.move.send._get_invoice_extra_attachments``, are embedded in the
+  Peppol UBL as ``cac:AdditionalDocumentReference`` (BG-24), on every path:
+  Send & Print, the *Send via Peppol* button and sending on posting. Until
+  now the UBL carried none, and files added in the wizard were dropped
+  without a word. Only the types Peppol BIS 3 allows are embedded (PDF, PNG,
+  JPEG, CSV, XLSX, ODS); the rest are named in the chatter line. The
+  invoice's own PDF is deliberately not embedded: the UBL is the invoice. A
+  document over the transport's size limit is refused with a clear message
+  before it reaches the access point (10 MB unless the provider module
+  states its own).
+
 Changed
 ~~~~~~~
 

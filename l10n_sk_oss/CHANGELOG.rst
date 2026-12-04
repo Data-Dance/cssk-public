@@ -17,6 +17,14 @@ Added
   ``data/SCHEMA_VERSION``.
 - Export preflight: the filer must have a Slovak IČ DPH (SK + 10 digits).
 
+[19.0.1.1.0] — 2026-11-30
+-------------------------
+
+Changed
+~~~~~~~
+
+- The IČ DPH format check is a blocking readiness item.
+
 [19.0.1.0.1] — 2026-11-05
 -------------------------
 

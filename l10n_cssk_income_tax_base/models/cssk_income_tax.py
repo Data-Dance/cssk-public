@@ -382,7 +382,21 @@ class CSSKIncomeTaxReturn(models.Model):
     def _cssk_export_draft_error(self):
         return _("Compute the return before exporting.")
 
-    def _cssk_preflight_export(self):
+    _cssk_readiness_enabled = True
+
+    def _cssk_filer_needs_company_vat(self):
+        """Either identifier satisfies this form; see
+        ``_cssk_readiness_issues``."""
+        self.ensure_one()
+        return False
+
+    def _cssk_readiness_needs_ico(self):
+        return True
+
+    def _cssk_readiness_needs_person_type(self):
+        return True
+
+    def _cssk_readiness_issues(self):
         """DPPO identification: the SK template emits the DIČ
         (``l10n_sk_dic``, falling back to the VAT number), the CZ one the
         DIČ derived from the VAT number — either identifier satisfies the
@@ -394,16 +408,20 @@ class CSSKIncomeTaxReturn(models.Model):
         usage the DIČ *is* the VAT number, so ``vat`` alone is the right
         answer there.
         """
-        for rec in self:
-            if not (getattr(rec.company_id, "l10n_sk_dic", False) or rec.company_id.vat):
-                raise UserError(_(
+        issues = super()._cssk_readiness_issues()
+        company = self.company_id
+        if not ((getattr(company, "l10n_sk_dic", False) or "").strip()
+                or (company.vat or "").strip()):
+            issues.append(self._cssk_readiness_item(
+                "income_tax_dic", _(
                     "Company '%(company)s' has neither a Tax ID (DIČ) nor a "
                     "VAT number set, but the income-tax return XML must carry "
                     "the filer's tax identification. Set 'Tax ID (DIČ)' or "
                     "'Tax ID' (VAT) on the company (Settings → Users & "
                     "Companies → Companies → %(company)s) and export again.",
-                    company=rec.company_id.display_name))
-        return True
+                    company=company.display_name),
+                company, blocking=True))
+        return issues
 
     def _cssk_render_context(self):
         ctx = super()._cssk_render_context()

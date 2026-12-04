@@ -21,6 +21,14 @@ _DP_ROWS_A2 = frozenset({3, 4, 5, 6, 9, 12, 13})
 # Domestic reverse charge (§ 92a): ř. 10/11 received, ř. 25 supplied.
 _DP_ROWS_B1 = frozenset({10, 11})
 _DP_ROWS_A1 = frozenset({25})
+# Triangular trade by the middle party (§ 17): ř. 30 the acquisition, ř. 31
+# the supply. Neither belongs in the kontrolní hlášení. The acquisition is not
+# one the recipient pays tax on — § 17 odst. 5 moves the liability to the final
+# customer — so it is none of the rows celk_zd_a2 sums; and the supply goes on
+# the souhrnné hlášení with code 2. Without this an EU supplier's invoice under
+# the triangular tax went to A.2 like any acquisition: on one imported agenda
+# that overstated A.2 by 0.6 to 3 M CZK a month against the filed statements.
+_DP_ROWS_TRIANGULAR = frozenset({30, 31})
 # Import of goods (§ 23, ř. 7/8). Not part of the kontrolní hlášení at all —
 # Metodická informace k vyplnění KH (1. 1. 2024), bod 1.2: "Do kontrolního
 # hlášení se neuvádí údaje týkající se dovozu zboží (§ 23), řádek daňového
@@ -73,6 +81,11 @@ class AccountMoveLine(models.Model):
         rows = self._cz_kh_return_rows()
         if is_out and self._cz_kh_is_investment_gold(taxes):
             return "A3"
+        if rows and rows <= _DP_ROWS_TRIANGULAR:
+            # Triangular trade as the middle party (§ 17), either direction.
+            # Only a line that reports NOTHING else: one also tagged for a
+            # KH row is classified by that row as before.
+            return False
         if is_out:
             # The supplied side of § 92a is recognised by its row as well as by
             # the flag: the flag is set on the PURCHASE taxes only, so the

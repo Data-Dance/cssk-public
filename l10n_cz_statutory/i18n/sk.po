@@ -93,3 +93,15 @@ msgid ""
 "to '%(parent)s' instead; the workplace belongs in the separate 'Tax office' "
 "field, which the XML emits as c_pracufo."
 msgstr ""
+
+#. module: l10n_cz_statutory
+#. odoo-python
+#: code:addons/l10n_cz_statutory/models/cssk_statutory_submission.py:0
+msgid "%(company)s files as a legal entity, but the person entitled to sign for it (Oprávněná osoba – jméno, příjmení) is not filled in on the company."
+msgstr "%(company)s podáva ako právnická osoba, ale oprávnená osoba (Oprávněná osoba – jméno, příjmení) nie je pri spoločnosti vyplnená."
+
+#. module: l10n_cz_statutory
+#. odoo-python
+#: code:addons/l10n_cz_statutory/models/cssk_statutory_submission.py:0
+msgid "%(company)s files as a natural person (typ_ds F), but its first name and surname (Jméno, Příjmení) are not filled in on the company."
+msgstr "%(company)s podáva ako fyzická osoba (typ_ds F), ale meno a priezvisko (Jméno, Příjmení) nie sú pri spoločnosti vyplnené."

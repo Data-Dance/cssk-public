@@ -18,6 +18,18 @@ Carry-over to 18.0
   / ``write_advance_account_names`` / ``adopt_advance_account_names`` in
   ``tools.py``, used by ``_ensure_advance_accounts``) — 19.0.2.8.2.
 
+[19.0.2.9.0] — 2026-12-03
+-------------------------
+
+Changed
+~~~~~~~
+
+- **Depends on ``l10n_cssk_core``.** The advance tax document computes its taxes through the
+  shared ``account.tax._cssk_add_tax_details`` instead of calling core's two
+  steps itself, so the upstream tax-engine rewrite is absorbed in one place.
+  No change in the figures. Upgrading installs ``l10n_cssk_core`` where it
+  was not installed yet.
+
 [19.0.2.8.7] — 2026-11-28
 -------------------------
 

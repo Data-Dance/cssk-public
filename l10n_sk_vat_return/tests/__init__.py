@@ -7,3 +7,6 @@ from . import test_exempt_rows_and_debit_notes
 from . import test_row_names
 from . import test_translation_catalogs
 from . import test_return_kinds
+from . import test_out_of_scope_purchase
+from . import test_par50
+from . import test_par25a_bad_debt

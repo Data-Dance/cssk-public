@@ -17,6 +17,17 @@ Added
   the VAT return wrote the code as CZ-NACE writes it, and the tax portal
   refuses such a file as a whole.
 
+[19.0.1.4.0] — 2026-11-30
+-------------------------
+
+Changed
+~~~~~~~
+
+- The competent finanční úřad (c_ufo) check is a blocking readiness item
+  (shown on the form, raised by the export with the same words). For the
+  DPH forms (DPHDP3, KH, SH) the panel also asks who files: the entity type,
+  a natural person's name, a legal entity's oprávněná osoba (advisory).
+
 [19.0.1.3.4] — 2026-11-24
 -------------------------
 

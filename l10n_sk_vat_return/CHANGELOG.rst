@@ -8,14 +8,86 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.22.0] — 2026-12-03
+--------------------------
+
 Fixed
 ~~~~~
 
+- **A § 25a bad-debt relief reaches the DP DPH.** Stock ``l10n_sk`` tags the
+  ``vy_bad_debt_*`` taxes (oprava základu dane pri nevymožiteľnej pohľadávke)
+  r26/r27 on the invoice legs only, which is the ods. 8 re-increase. The relief
+  itself is an opravný doklad booked as a dobropis (``out_refund``), and its
+  refund legs were untagged, so it reached no row of the return while the
+  kontrolný výkaz already put it in C.1 or D.2. The refund legs now carry
+  r26/r27 too, found by shape (base leg r26 and tax leg r27 on the invoice
+  side), archived historical-rate clones included, at chart load and in a
+  migration for existing companies. Lines already booked are backfilled in
+  SQL, so a tax lock date does not abort the upgrade: tax lines from their
+  repartition line, base lines through their taxes on the refund side (core's
+  ``is_refund`` rule). A first version reached the tax lines only and would
+  have left r26 empty for every relief booked before the upgrade.
 - **The phone numbers of the return are written without spaces**
   (19.0.1.16.3). A return was loaded into Finančná správa's own form
   (DPHv25, the public catalogue of forms) and checked there: "+421 2 1234
   5678" was refused, "Maximálna dĺžka položky 'Telefónne číslo' musí byť:
   13". The schema says only ``xsd:string``. Nothing else was reported.
+
+[19.0.1.21.0] — 2026-12-03
+--------------------------
+
+Added
+~~~~~
+
+- **§ 50 pomerné odpočítanie dane (proportional deduction).** New purchase
+  taxes ``23% K`` / ``19% K`` / ``5% K``, each with a deductible tax line
+  (input-VAT account, tag 21 / 20 / 20a, tag 28 on refunds) and an
+  account-less one, which Odoo costs on the purchase. A coefficient record
+  per company and year (*Accounting → Koeficient pomerného odpočtu*) writes
+  the coefficient onto both lines, computes the year's final coefficient from
+  the return rows (r01, r01a, r03, r14, r15, r24 against tag-13 exempt
+  supplies, rounded up to a whole percent; § 50 ods. 4 exclusions entered by
+  hand), posts the § 50 ods. 3 settlement on 31 December onto r19 / r18 /
+  r18a, and carries the final coefficient forward as next year's. Existing
+  Slovak companies get the taxes from the migration. Before this, a payer
+  with exempt supplies deducted all input VAT. Found by comparing with KROS
+  Omega, which keeps coefficient variants of its VAT types and settles the
+  year on the same rows.
+
+  ⚠️ Numbering: 19.0.1.20.0 is left to the § 25a branch.
+
+[19.0.1.19.0] — 2026-12-01
+--------------------------
+
+Added
+~~~~~
+
+- **0 % MIMO** (*0% OUT*, ``vs_mimo_0``), a purchase tax for purchases
+  outside the scope of Slovak VAT: a flight (place of supply where the
+  transport takes place, § 16 ods. 4), a foreign toll or vignette carrying
+  the foreign state's VAT (§ 16 ods. 1). 0 %, services and goods, mapped by
+  no fiscal position, and **no tax grid**: it is on no row of the return, in
+  no section of KV DPH and not on the súhrnný výkaz. Until now such lines
+  carried no tax at all, which reads the same as a forgotten EU
+  self-assessment (3 of 7 guardrail findings on one database); the
+  guardrails leave a 0 % purchase tax alone. New companies get it with the
+  chart, existing ones on upgrade, only where missing.
+
+Changed
+~~~~~~~
+
+- The loader that brings this module's taxes to existing companies loads
+  them one at a time, so a company without the *Eu intra* fiscal position
+  loses the EU-service taxes and still gets 0 % MIMO.
+
+[19.0.1.18.0] — 2026-11-30
+--------------------------
+
+Changed
+~~~~~~~
+
+- The IČ DPH / DIČ format and tax office checks are blocking readiness items
+  (shown on the form, raised by the export with the same words).
 
 [19.0.1.17.0] — 2026-11-29
 --------------------------

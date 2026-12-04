@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_ec_not_in_statement" model="cssk.guardrail.rule">
+        <field name="code">EC_NOT_IN_STATEMENT</field>
+        <field name="module">l10n_cssk_guardrails_ec_summary</field>
+        <field name="sequence">110</field>
+        <field name="name">Not in the EC sales list</field>
+        <field name="description">A sale to another member state that the EC sales list leaves out, with the reason per line: a 0 % tax without an EC sales list code, VAT charged to a customer quoting a foreign EU VAT number, or no tax at all. A supply exempt under a domestic exemption is legitimately left out; dismiss it with that reason.</field>
+        <field name="scope">document</field>
+        <field name="level">detect</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="filing_keys">ec_summary</field>
+        <field name="statute_ref">SK § 80 ods. 1 ZDPH; CZ § 102 odst. 1 ZDPH</field>
+        <field name="fix_hint">A 0 % tax without an EC sales list code: set the code on the tax (Accounting, Configuration, Taxes).
+VAT charged, or no tax at all: check the contact (country, VAT number confirmed in VIES), the fiscal position for EU businesses and the product's sales tax, as for "Domestic VAT charged to an EU business".
+Then recompute the document: Reset to Draft, select the customer again, "Update Taxes and Accounts".</field>
+        <field name="guide_anchor">ec-not-in-statement</field>
+    </record>
+
+    <record id="rule_ec_row_wrong" model="cssk.guardrail.rule">
+        <field name="code">EC_ROW_WRONG</field>
+        <field name="module">l10n_cssk_guardrails_ec_summary</field>
+        <field name="sequence">120</field>
+        <field name="name">Wrong row in the EC sales list</field>
+        <field name="description">A document the EC sales list includes, on a row that will be wrong or blocked: the customer has no VAT number (the export's VIES preflight refuses it), no country, or is domestic or outside the EU.</field>
+        <field name="scope">document</field>
+        <field name="level">detect</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="filing_keys">ec_summary</field>
+        <field name="statute_ref">SK § 80 ods. 4 ZDPH; CZ § 102 odst. 1 ZDPH</field>
+        <field name="fix_hint">Contact: the VAT number with the state prefix, and the country of that same member state.
+A customer without a VAT number, a domestic one or one outside the EU does not belong in the EC sales list: the 0 % intra-EU tax came from a wrong fiscal position or product setting. Correct the setting.
+Then recompute the document: Reset to Draft, select the customer again, "Update Taxes and Accounts".</field>
+        <field name="guide_anchor">ec-row-wrong</field>
+    </record>
+</odoo>

@@ -58,6 +58,18 @@ Carry-over to 18.0
   two-digit row fix and its migration. Needs ``l10n_cssk_income_tax_base``
   19.0.1.6.0 (dependency-ordered aggregates) first.
 
+[19.0.1.8.1] — 2026-12-01
+-------------------------
+
+Changed
+~~~~~~~
+- The legal filing deadline that picks the form (oznámenie
+  MF/014310/2026-721) moves past Saturdays, Sundays and days of rest,
+  ordinary or extended: § 27 ods. 4 daňového poriadku makes that day the
+  "posledný deň lehoty". The 2026 cutoff is unaffected (31. 12. 2026 is a
+  Thursday); the 2028 return is due on 3. 4. 2029, past Saturday
+  31. 3. and Easter Monday.
+
 [19.0.1.8.0] — 2026-11-29
 -------------------------
 

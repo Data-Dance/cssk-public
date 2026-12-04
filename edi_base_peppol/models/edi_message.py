@@ -20,7 +20,7 @@ transport dispatch is delegated to a provider hook there.
 import logging
 from xml.etree import ElementTree
 
-from markupsafe import Markup
+from markupsafe import Markup, escape
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
@@ -77,6 +77,56 @@ class EdiMessage(models.Model):
     @api.model
     def _selection_doc_family(self):
         return super()._selection_doc_family() + [("peppol", "Peppol BIS3")]
+
+    # ------------------------------------------------------------------
+    # Withdrawal: the invoice behind an outbound document
+    # ------------------------------------------------------------------
+
+    def _peppol_customer_move(self):
+        """The customer invoice / credit note this outbound message carries,
+        or an empty recordset (an inbound document, or an invoice response
+        about a vendor bill)."""
+        self.ensure_one()
+        move = self.sudo().peppol_move_id
+        if (self.direction == "out" and move
+                and move.move_type in ("out_invoice", "out_refund")):
+            return move
+        return self.env["account.move"]
+
+    def _edi_send_blocked_reason(self):
+        """An e-invoice goes out only while its invoice is posted. One reset to
+        draft or cancelled after it was queued is the document the customer
+        must no longer receive; the reset withdraws it already
+        (``account.move._peppol_withdraw_unsent``), this catches any way
+        round that."""
+        reason = super()._edi_send_blocked_reason()
+        if reason:
+            return reason
+        move = self._peppol_customer_move()
+        if move and move.state != "posted":
+            return _(
+                "%(name)s is no longer posted, the e-invoice is not sent.",
+                name=move.display_name,
+            )
+        return False
+
+    def _edi_cancel(self, reason=None):
+        """Say it on the invoice as well: ``edi_base`` posts only on the
+        documents of ``_edi_related_documents``, where the invoice is not, as
+        it would also collect a second "queued" line on every send."""
+        res = super()._edi_cancel(reason=reason)
+        for rec in self:
+            move = rec._peppol_customer_move()
+            if not move:
+                continue
+            link = Markup(
+                '<a href="#" data-oe-model="edi.message" data-oe-id="%d">%s</a>'
+            ) % (rec.id, escape(rec.name or str(rec.id)))
+            move.message_post(body=Markup(_(
+                "The Peppol e-invoice %(link)s was withdrawn and will not be "
+                "sent. %(reason)s"
+            )) % {"link": link, "reason": reason or ""})
+        return res
 
     # ------------------------------------------------------------------
     # UBL payload detection helpers
@@ -530,7 +580,13 @@ class EdiMessage(models.Model):
         if not self.attachment_id:
             raise UserError(_("Inbound Peppol message has no XML attachment."))
 
-        Move = self.env["account.move"].with_company(company)
+        # ``incoming_check_channel`` flags the bill as to-check where
+        # account_invoice_incoming_check is installed; ignored otherwise.
+        Move = (
+            self.env["account.move"]
+            .with_company(company)
+            .with_context(incoming_check_channel="peppol")
+        )
         move = Move.create(
             {
                 "move_type": "in_invoice",

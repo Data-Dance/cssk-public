@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_l10n_sk_vat_coefficient_list" model="ir.ui.view">
+        <field name="name">l10n.sk.vat.coefficient.list</field>
+        <field name="model">l10n.sk.vat.coefficient</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="year"/>
+                <field name="coefficient"/>
+                <field name="final_coefficient"/>
+                <field name="applied"/>
+                <field name="settlement_move_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_l10n_sk_vat_coefficient_form" model="ir.ui.view">
+        <field name="name">l10n.sk.vat.coefficient.form</field>
+        <field name="model">l10n.sk.vat.coefficient</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_apply_to_taxes" type="object"
+                            string="Apply to the § 50 taxes" class="btn-primary"
+                            invisible="applied"/>
+                    <button name="action_compute_final" type="object"
+                            string="Compute final coefficient"
+                            invisible="settlement_move_id"/>
+                    <button name="action_post_settlement" type="object"
+                            string="Post year-end settlement"
+                            invisible="settlement_move_id or not final_coefficient"/>
+                </header>
+                <sheet>
+                    <p class="text-muted">
+                        § 50 zákona o DPH: input VAT on purchases used both for
+                        supplies with and without the right to deduct is
+                        deducted by the previous year's coefficient, and the
+                        year is settled in its last tax period with the
+                        coefficient of the year itself.
+                    </p>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="year" options="{'format': false}"/>
+                            <field name="coefficient"/>
+                            <field name="applied"/>
+                        </group>
+                        <group>
+                            <field name="numerator"/>
+                            <field name="exempt_amount"/>
+                            <field name="excluded_amount"/>
+                            <field name="final_coefficient"/>
+                        </group>
+                        <group string="Settlement">
+                            <field name="journal_id"/>
+                            <field name="expense_account_id"/>
+                            <field name="settlement_move_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_l10n_sk_vat_coefficient" model="ir.actions.act_window">
+        <field name="name">Koeficient (§ 50)</field>
+        <field name="res_model">l10n.sk.vat.coefficient</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_l10n_sk_vat_coefficient"
+              name="Koeficient pomerného odpočtu (§ 50)"
+              parent="account.menu_finance_entries"
+              action="action_l10n_sk_vat_coefficient"
+              sequence="91"/>
+</odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_cssk_guardrails_root" name="Statutory checks"
+              parent="account.menu_finance" sequence="19"
+              groups="account.group_account_readonly,account.group_account_invoice"/>
+    <menuitem id="menu_cssk_guardrail_sweep" name="Run checks"
+              parent="menu_cssk_guardrails_root" action="action_cssk_guardrail_sweep"
+              sequence="10" groups="account.group_account_invoice"/>
+    <menuitem id="menu_cssk_guardrail_finding" name="Findings"
+              parent="menu_cssk_guardrails_root" action="action_cssk_guardrail_finding"
+              sequence="20"/>
+    <menuitem id="menu_cssk_guardrail_rule" name="Statutory check rules"
+              parent="account.menu_finance_configuration" action="action_cssk_guardrail_rule"
+              sequence="90"/>
+</odoo>

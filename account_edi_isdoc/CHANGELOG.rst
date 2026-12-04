@@ -8,6 +8,40 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Carry-over to 18.0
+~~~~~~~~~~~~~~~~~~
+
+- TaxPointDate export/import (2026-09-28). On 18.0 ``taxable_supply_date``
+  comes from the country modules, not core — check it exists before porting.
+
+[19.0.1.4.4] — 2026-12-04
+-------------------------
+
+Fixed
+~~~~~
+
+- **Importing a document from a supplier known by its IČO and carrying a DIČ
+  crashed** with ``AttributeError: … no attribute '_vat_is_equal'``. The IČO
+  match (19.0.1.3.0) compares the file's DIČ with the partner's through a
+  method that was never written. It now exists: spaces, dots and dashes
+  ignored, case ignored, a DIČ without its prefix taking the partner's
+  country's (``EL`` for Greece). The same DIČ keeps the IČO match, a different
+  one drops it and leaves the partner to core's search.
+
+[19.0.1.4.3] — 2026-12-03
+-------------------------
+
+Changed
+~~~~~~~
+
+- **Proforma line amounts are computed through the shared core helper**
+  (``account.tax._cssk_add_tax_details``). No change in the figures.
+
+- Relicensed to **AGPL-3**. Part of a repository-wide move to a single licence:
+  everything Data Dance authors is AGPL-3 except the modules that depend on Odoo
+  Enterprise, which OEEL forbids from carrying it. What differs between modules
+  is now whether they are published, not how they are licensed.
+
 Fixed
 ~~~~~
 
@@ -30,20 +64,6 @@ Fixed
   lines spread over its lines, as core's UBL builders aggregate), rounded
   over the regular lines and the deducted advances together; the sale-order
   proforma rounds as the order's own totals do.
-
-Carry-over to 18.0
-~~~~~~~~~~~~~~~~~~
-
-- TaxPointDate export/import (2026-09-28). On 18.0 ``taxable_supply_date``
-  comes from the country modules, not core — check it exists before porting.
-
-Changed
-~~~~~~~
-
-- Relicensed to **AGPL-3**. Part of a repository-wide move to a single licence:
-  everything Data Dance authors is AGPL-3 except the modules that depend on Odoo
-  Enterprise, which OEEL forbids from carrying it. What differs between modules
-  is now whether they are published, not how they are licensed.
 
 [19.0.1.4.2] — 2026-10-27
 -------------------------

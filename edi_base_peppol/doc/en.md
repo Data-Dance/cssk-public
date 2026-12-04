@@ -1,7 +1,7 @@
 ---
 title: Peppol e-invoicing (BIS Billing 3.0)
 summary: Sends customer invoices and credit notes as Peppol BIS Billing 3.0 e-invoices, turns received e-invoices into draft vendor bills and handles business responses — through whichever EDI provider is installed.
-verified: 19.0.1.7.1
+verified: 19.0.1.10.0
 ---
 
 ## What it is for {#purpose}
@@ -214,13 +214,48 @@ production once you have switched. While that message is *Queued* or
 in production, too ("already delivered"): a delivered invoice is corrected
 with a credit note, not sent twice.
 
+**Attachments.** Files you add in the *Send* dialog travel inside the
+e-invoice, and so do documents a module adds to every sent invoice (a
+transport order's CMR, for example), whichever of the three ways the
+document goes. Only the file types Peppol allows are embedded — PDF, PNG,
+JPEG, CSV, XLSX and ODS; the chatter line lists what was attached and what
+was left out. The invoice's own PDF is not embedded: the e-invoice file is
+the invoice. A document larger than the access point accepts (10 MB, or the
+provider's own limit — 22 MB for ePošťák) is refused with a message saying
+so, before it reaches the access point.
+
+## Resetting or cancelling {#cancelling}
+
+**Reset to Draft** and **Cancel** (and deleting a posted invoice, which
+resets it first) look at the invoice's e-invoice:
+
+- **Not gone yet** (*Ready* or *Queued*): it is withdrawn — the message
+  becomes *Cancelled* and the invoice says so in its chatter. The send
+  queue skips it, so the customer does not receive an invoice you have
+  taken back, nor the version from before an edit. Posting the invoice
+  again generates a fresh file and sends that.
+- **Handed to the network** (*Sent* or *Done*, in production): the invoice
+  **stays posted** and the reset is refused. Peppol has no recall, so the
+  customer has the invoice or soon will; correct it with a **credit note**.
+- **Failed** (*Error*): the reset is allowed. A failure that never reached
+  the access point (one a retry might still send) is withdrawn like a queued
+  one, its error text kept; one the access point took and then failed stays
+  as the record. Posting again sends anew.
+- A document sent from a **test** environment reached nobody and holds
+  nothing back.
+
+If the e-invoice is being transmitted at that very moment, the reset is
+refused with "being sent right now"; try again a moment later. The sender
+also checks the invoice once more just before sending: an e-invoice whose
+invoice is no longer posted is cancelled instead of sent.
+
 ## Statuses {#messages}
 
 On the invoice:
 
 | Field | Shows |
 |---|---|
-| Peppol Status | the state of the latest outbound message: *Ready*, *Queued*, *Sent*, *Error*, *Done* (see [states](module:edi_base#states)) |
+| Peppol Status | the state of the latest outbound message: *Ready*, *Queued*, *Sent*, *Error*, *Done*, *Cancelled* (see [states](module:edi_base#states)) |
 | Peppol Delivery Response | the latest message-level response (MLR) from the network, as "code — description" |
 | Peppol Invoice Response | the customer's latest business response, for example *Accepted* or *Rejected* |
 | Peppol Response Reason | the reason the customer gave with it |

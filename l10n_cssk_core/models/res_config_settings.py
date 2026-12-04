@@ -73,3 +73,18 @@ class ResConfigSettings(models.TransientModel):
         "Balance, Partner Ledger, Aged Partner Balance and Journal Ledger, the "
         "reports Enterprise provides natively. Recommended on Community.",
     )
+
+    # One line per installed filing form: what the company still lacks for
+    # it, from the same checks the export enforces
+    # (cssk.statutory.submission.mixin._cssk_readiness_issues).
+    l10n_cssk_readiness_summary = fields.Html(
+        compute="_compute_l10n_cssk_readiness_summary", sanitize=False,
+        string="Filing readiness")
+
+    @api.depends("company_id")
+    def _compute_l10n_cssk_readiness_summary(self):
+        Mixin = self.env["cssk.statutory.submission.mixin"]
+        for rec in self:
+            rec.l10n_cssk_readiness_summary = (
+                Mixin._cssk_readiness_summary_html(rec.company_id)
+                if rec.company_id else False)

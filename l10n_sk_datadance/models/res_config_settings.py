@@ -69,6 +69,12 @@ class ResConfigSettings(models.TransientModel):
     module_l10n_sk_mis_reports = fields.Boolean(
         string="Manažérske výkazy (MIS Builder)"
     )
+    # The whole Slovak payroll on the Community engine. A toggle, not a
+    # dependency: most companies buying accounting do not run payroll, and the
+    # bundle pulls in OCA payroll, which must not land on every tenant.
+    module_l10n_sk_hr_payroll_bundle = fields.Boolean(
+        string="Mzdy (slovenské mzdy na Community)"
+    )
 
     # The annual filings. Moved out of `depends` on 2026-08-27: both are
     # delivered to subscribers rather than published, so a hard dependency

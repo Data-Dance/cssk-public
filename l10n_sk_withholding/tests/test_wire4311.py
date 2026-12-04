@@ -147,6 +147,29 @@ class TestWithholdingWire(BaseCase):
             [row.findtext("sumaZdanPrijmu") for row in incomes], ["6500.00", "15000.00"]
         )
 
+    def test_prepared_date_is_two_digit_as_the_eform_writes_it(self):
+        """OZN4311v26 (pfseform …/DP/form.626.html), 2026-11-28: "15.6.2026"
+        in vypracoval/dna was refused with "Zadajte platný dátum"."""
+        result = self.render()
+        self.assertEqual(result.findtext("hlavicka/vypracoval/dna/den"), "15")
+        self.assertEqual(
+            result.findtext("hlavicka/vypracoval/dna/mesiac"), "06")
+        self.assertEqual(
+            result.findtext("hlavicka/vypracoval/dna/rok"), "2026")
+        self.schema().assertValid(result)
+
+    def test_phone_is_the_national_number_the_eform_wants(self):
+        for value, expected in (
+            ("+421 2 1234 5678", "0212345678"),
+            ("00421 905 123 456", "0905123456"),
+            ("0905 123 456", "0905123456"),
+            ("+420 601 123 456", "00420601123456"),
+            ("", ""),
+            (None, ""),
+        ):
+            with self.subTest(value=value):
+                self.assertEqual(wire.form_phone(value), expected)
+
     def test_actual_unremitted_tax_is_not_reported_as_paid(self):
         events = deepcopy(self.events)
         events[0].update(remitted="0", remitted_on=None)

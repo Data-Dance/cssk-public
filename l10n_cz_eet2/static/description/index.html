@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_cz_eet2/static/description/index_cs.html">Čeština</a></nav>
 <h1>Czech EET 2.0 (Electronic Registration of Sales)</h1>
 <p class="cssk-summary">Registers contact payments received outside the till — cash, card or QR paid at the counter — with the Czech EET 2.0 system, keeps every data message with its confirmation code, retries until the tax authority has accepted it, and renews the cash-register certificate on its own.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.3.1</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>base</code>, <code>account</code>, <code>mail</code></td></tr><tr><th>Extended by</th><td><a href="/l10n_cz_eet2_pos/static/description/index.html"><code>l10n_cz_eet2_pos</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.4.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>base</code>, <code>account</code>, <code>mail</code></td></tr><tr><th>Extended by</th><td><a href="/l10n_cz_eet2_pos/static/description/index.html"><code>l10n_cz_eet2_pos</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>From <strong>1 January 2027</strong> every Czech business that takes <strong>contact payments</strong> —
@@ -135,6 +135,13 @@ a message in <em>verification mode</em>: the gateway checks everything and answe
 without recording a sale, so you can prove the certificate and the connection
 on the production gateway without registering anything. A playground
 certificate can only be used against the playground, and the other way round.</p>
+<p>The form also shows which environment the certificate was <strong>issued for</strong>, read
+from the certificate itself. A yellow warning appears on the certificate and in
+the settings when something does not fit: the certificate was issued for the
+other environment than the one recorded, the company sends to another
+environment than the certificate it has selected, or the EIČ in the
+certificate is not the company's EIČ. Nothing is blocked; the warning says
+before the first sale what the gateway would otherwise say by rejecting it.</p>
 <h3 id="scope">4. Which payments are registered</h3>
 <p>On each bank or cash journal, tab <em>Advanced Settings</em>, block <strong>Czech EET 2.0</strong>:</p>
 <table>
@@ -168,7 +175,7 @@ registered, and neither are the payments Odoo books when a Point of Sale
 session closes — the till has already registered those orders.</p>
 <h2 id="flow">How a sale is registered</h2>
 <p>When a flagged payment is posted, Odoo queues a <strong>message</strong> and the scheduled
-job sends it within about two minutes. <em>EET 2.0 → Messages</em> lists them all, and
+job sends it as soon as the payment is saved, normally within seconds. <em>EET 2.0 → Messages</em> lists them all, and
 each payment shows its <strong>EET 2.0 Status</strong>, its <strong>EET 2.0 POK</strong> and an <em>EET 2.0</em>
 button opening its messages.</p>
 <table>
@@ -182,6 +189,10 @@ button opening its messages.</p>
 <tr>
 <td>To Send, Retry Scheduled</td>
 <td>Waiting for the next attempt.</td>
+</tr>
+<tr>
+<td>Sending</td>
+<td>The request is on its way and no answer is recorded yet. If none arrives, the message is sent again as a repeat.</td>
 </tr>
 <tr>
 <td>Accepted</td>
@@ -201,14 +212,20 @@ button opening its messages.</p>
 </tr>
 </tbody>
 </table>
-<p>What happens when the gateway is unreachable follows the act: attempts are
-repeated with growing intervals until 48 hours after the sale, then <strong>every
-hour for as long as it takes</strong>. A message that crosses the 48-hour line is
+<p>What happens when the gateway is unreachable follows the act, which wants the
+message sent as soon as the cause has passed: attempts are repeated after 30
+seconds, 1, 2 and 4 minutes and then <strong>every 5 minutes for as long as it
+takes</strong>, also past the 48 hours. While the gateway cannot be reached at all,
+one message per run probes it and the rest of the queue goes out the moment
+it answers. A message that crosses the 48-hour line is
 flagged <strong>Past 48 h</strong> and an activity is raised for an EET 2.0 manager, so the
 backlog never ages in silence. Every attempt is a new message with a new
 identifier, as the Financial Administration's methodology requires; the earlier
 identifiers stay on the record under <em>Previous attempts</em>, and the request and
-response XML are kept for support.</p>
+response XML are kept for support. An attempt is put on record before the
+request leaves, so a sale the gateway may already have is always repeated as a
+repeat, never sent as new a second time; and an answer is taken only when it
+names the message that was sent.</p>
 <p><strong>Refunds and reversals.</strong> Resetting a posted payment to draft or cancelling it
 registers a <strong>negative sale</strong> of the same amount, dated at the reversal, in the
 same cash register and sequence. Posting the payment again registers a new
@@ -247,7 +264,7 @@ raises warnings 30, 14 and 7 days before expiry.</p>
 <li>Registration on behalf of another taxpayer (<em>pověření</em>, <em>zastoupení</em>) is
   carried in the message but has no configuration screen yet.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2026/180">Zákon č. 180/2026 Sb., o evidenci tržeb a o změně některých dalších zákonů</a></li></ul><p>Text checked against module version: 19.0.1.3.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2026/180">Zákon č. 180/2026 Sb., o evidenci tržeb a o změně některých dalších zákonů</a></li></ul><p>Text checked against module version: 19.0.1.4.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

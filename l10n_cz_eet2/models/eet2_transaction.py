@@ -2,9 +2,13 @@
 import logging
 from datetime import datetime, timedelta, timezone
 
+import psycopg2
+import requests
+
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.modules import module
+from odoo.tools import mute_logger
 
 from ..lib import eet2_client
 
@@ -18,8 +22,12 @@ ENDPOINTS = {
 # Error codes that warrant a retry (temporary technical errors). Everything else
 # positive (2/3=schema, 4=signature, 6=EIC, 7=too big) is a permanent rejection.
 RETRYABLE_KODS = {8}          # 8 = technical/data error; kod<0 (e.g. -1) also retries
-BACKOFF_BASE_MINUTES = 2      # 2, 4, 8, 16, 32, 60, 60, ... (capped)
-BACKOFF_CAP_MINUTES = 60
+# § 20 ZoET wants the data sent "bezodkladně po pominutí příčiny", so the pause
+# between attempts stays short for as long as the outage lasts: 30 s, 1, 2, 4
+# and then 5 minutes. The scheduled job spares a gateway that is down by
+# probing it with one message per run instead of the whole queue.
+BACKOFF_BASE_SECONDS = 30
+BACKOFF_CAP_SECONDS = 300
 # § 20 ZoET: after the response-time limit is exceeded the data must be sent
 # "bezodkladně po pominutí příčiny, nejpozději však do 48 hodin od uskutečnění
 # evidované tržby" — and the duty survives that deadline (FS answer 5570), so a
@@ -29,6 +37,18 @@ ERROR_RETRY_MINUTES = 60      # a build-phase failure is re-tried hourly, not pa
 # Timeout for the asynchronous (cron / manual) path; the synchronous POS path
 # uses the company's "mezní doba odezvy" instead.
 ASYNC_TIMEOUT = 30
+# States a message can be sent from. ``accepted`` / ``verified`` are final and
+# ``rejected`` goes back through *Requeue*, so that a second press of a button
+# or a late worker never sends an evidenced sale again.
+SENDABLE_STATES = ("draft", "to_send", "retry", "error")
+# While an attempt is on the wire the message is ``sending``, with
+# ``next_attempt`` this many seconds past the transport timeout. Until then
+# nobody else touches it; after that the attempt is taken for lost (the worker
+# died, or its transaction was lost after the gateway answered) and the
+# scheduled job sends the message again, as a repeat.
+IN_FLIGHT_MARGIN = 30
+# The zone the message timestamps are written in when the company has none.
+DEFAULT_TZ = "Europe/Prague"
 
 
 class Eet2Transaction(models.Model):
@@ -102,6 +122,7 @@ class Eet2Transaction(models.Model):
     state = fields.Selection(
         [("draft", "Draft"),
         ("to_send", "To Send"),
+        ("sending", "Sending"),
         ("retry", "Retry Scheduled"),
         ("accepted", "Accepted"),
         ("verified", "Verified (mode)"),
@@ -115,7 +136,7 @@ class Eet2Transaction(models.Model):
     is_overdue = fields.Boolean(
         string="Past 48 h", copy=False, index=True,
         help="The message was still unsent 48 hours after the sale (§ 20 ZoET). "
-            "Retries continue hourly; the duty to send does not lapse.")
+            "Retries continue every few minutes; the duty to send does not lapse.")
     pok = fields.Char(string="POK (Acknowledgement code)", copy=False)
     dat_prij = fields.Datetime(string="Received at", copy=False)
     dat_odmit = fields.Datetime(string="Rejected at", copy=False)
@@ -152,24 +173,28 @@ class Eet2Transaction(models.Model):
         return ENDPOINTS[self.environment]
 
     def _local_iso(self, value):
-        """Naive UTC -> ISO-8601 with the user's offset (e.g. +02:00), as the
-        XSD dateTime mask requires; Odoo stores datetimes as naive UTC."""
+        """Naive UTC -> ISO-8601 with an offset (e.g. +02:00), as the XSD
+        dateTime mask requires; Odoo stores datetimes as naive UTC.
+
+        Written in the company's zone, never the current user's: the first
+        attempt is made by the cashier and a repeat by the scheduled job,
+        whose user has another zone or none, and the Data block of a repeat
+        must be the same text, not just the same instant."""
+        tz = self.company_id.partner_id.tz or DEFAULT_TZ
         return fields.Datetime.context_timestamp(
-            self, value).replace(microsecond=0).isoformat()
+            self.with_context(tz=tz), value).replace(microsecond=0).isoformat()
 
     def _prepare_trzba(self):
         """One attempt's message. The header is new every time: a fresh
         ``uuid_zpravy`` and the real ``dat_odesl``; the Data block never
         changes between attempts (item methodology, ch. 6)."""
         self.ensure_one()
-        dt = fields.Datetime.context_timestamp(self, self.dat_trzby)
-        dt = dt.replace(microsecond=0)
         trzba = eet2_client.Trzba(
             eic_popl=self.eic_popl,
             id_jednotky=self.id_jednotky,
             id_pokl=self.id_pokl,
             porad_cis=self.porad_cis,
-            dat_trzby=dt.isoformat(),
+            dat_trzby=self._local_iso(self.dat_trzby),
             celk_trzba=self._fmt_amount(self.celk_trzba),
             eic_poverujiciho=self.eic_poverujiciho or None,
             povereni_vice_popl=self.povereni_vice_popl or None,
@@ -209,9 +234,21 @@ class Eet2Transaction(models.Model):
                     "chyba_kod": False, "chyba_text": False})
         return True
 
-    def _enqueue(self):
-        """Queue for the scheduled job to pick up (fully async path)."""
-        self.write({"state": "to_send", "next_attempt": fields.Datetime.now()})
+    def _enqueue(self, delay=0):
+        """Queue for the scheduled job and wake it (fully async path).
+
+        The job is triggered for the moment the messages fall due, so a queued
+        sale goes out right after the caller's transaction commits instead of
+        waiting for the next two-minute tick. ``delay`` (seconds) leaves a
+        message alone for a while: the till uses it to send its own order
+        first, within the response-time limit.
+        """
+        due = fields.Datetime.now() + timedelta(seconds=delay)
+        self.write({"state": "to_send", "next_attempt": due})
+        cron = self.env.ref("l10n_cz_eet2.ir_cron_eet2_send_pending",
+                            raise_if_not_found=False)
+        if self and cron:
+            cron.sudo()._trigger(at=due)
 
     def _warn_attempts(self):
         return self.company_id.l10n_cz_eet2_max_attempts or 0
@@ -221,13 +258,13 @@ class Eet2Transaction(models.Model):
         return self.dat_trzby + timedelta(hours=OVERDUE_HOURS)
 
     def _backoff_delay(self, now=None):
-        """Exponential backoff, capped at an hour, that never sleeps past the
-        48 h deadline: the attempt before the line falls exactly on it. After
-        the line the cap keeps the cadence hourly."""
+        """Exponential backoff, capped at five minutes, that never sleeps past
+        the 48 h deadline: the attempt before the line falls exactly on it.
+        The cadence is the same after the line; the duty does not lapse."""
         now = now or fields.Datetime.now()
-        minutes = min(BACKOFF_BASE_MINUTES * (2 ** max(self.attempt_count - 1, 0)),
-                    BACKOFF_CAP_MINUTES)
-        delay = timedelta(minutes=minutes)
+        doublings = min(max(self.attempt_count - 1, 0), 10)
+        delay = timedelta(seconds=min(BACKOFF_BASE_SECONDS * (2 ** doublings),
+                                    BACKOFF_CAP_SECONDS))
         deadline = self._overdue_deadline()
         if now < deadline:
             delay = min(delay, max(deadline - now, timedelta(seconds=1)))
@@ -241,8 +278,10 @@ class Eet2Transaction(models.Model):
         return vals
 
     def _schedule_retry(self, error):
-        """Bump the attempt counter and reschedule. Never gives up (§ 20 ZoET)."""
-        self.attempt_count += 1
+        """Reschedule after a failed attempt. Never gives up (§ 20 ZoET).
+
+        The attempt itself was counted in ``_send`` before the request left.
+        """
         now = fields.Datetime.now()
         vals = {"state": "retry", "chyba_text": (error or "")[:500],
                 "next_attempt": now + self._backoff_delay(now)}
@@ -272,7 +311,7 @@ class Eet2Transaction(models.Model):
                 summary=_("EET 2.0 sale unsent for 48 hours"),
                 note=_("Sale %(ref)s of %(amount)s CZK made on %(date)s has not been "
                     "accepted by the EET 2.0 gateway within 48 hours (§ 20 ZoET). "
-                    "Retries continue hourly; check the certificate, the network "
+                    "Retries continue every few minutes; check the certificate, the network "
                     "and the last error: %(error)s",
                     ref="%s / %s" % (self.id_pokl, self.porad_cis),
                     amount=self._fmt_amount(self.celk_trzba),
@@ -280,14 +319,74 @@ class Eet2Transaction(models.Model):
         except Exception:  # noqa: BLE001 - a notification must never break a resend
             _logger.exception("EET 2.0: could not schedule the overdue activity")
 
+    def _lock_for_send(self):
+        """Take the row for this transaction, without waiting.
+
+        Two senders must never be on the same message: the scheduled job and
+        the till, two job workers, a button pressed twice. False means someone
+        else holds it, or changed it since this transaction began, and the
+        caller leaves the message to them. The record is re-read afterwards so
+        the state checks see what the other side committed.
+        """
+        self.ensure_one()
+        self.flush_recordset()
+        try:
+            # A row someone else holds is the expected case, not a bad query.
+            with mute_logger("odoo.sql_db"), self.env.cr.savepoint(flush=False):
+                self.env.cr.execute(
+                    "SELECT id FROM l10n_cz_eet2_transaction WHERE id = %s "
+                    "FOR UPDATE NOWAIT", (self.id,))
+        except (psycopg2.errors.LockNotAvailable,
+                psycopg2.errors.SerializationFailure):
+            _logger.info("EET 2.0: message %s is being sent elsewhere", self.id)
+            return False
+        self.invalidate_recordset()
+        return True
+
+    def _commit_attempt(self, sent_uuid):
+        """Make the attempt durable before the request leaves.
+
+        Once the gateway has the message, losing our transaction (a crash, a
+        serialization failure that makes Odoo replay the request) must not
+        lose the fact that it was sent: the next try has to be a repeat
+        (``prvni_zaslani=false``), not a second first sending. So the counted
+        attempt, its UUID and its XML are committed first, and the row is
+        locked again for the answer.
+
+        Not for verification-mode messages, which record no sale and are sent
+        from inside the certificate-renewal cycle, whose own row lock a commit
+        would drop. Not inside a test transaction either, which Odoo forbids.
+        """
+        self.ensure_one()
+        if self.overeni or module.current_test:
+            return True
+        self.env.cr.commit()
+        if not self._lock_for_send():
+            return False
+        return self.uuid_zpravy == sent_uuid and self.state == "sending"
+
     def _send(self, sync=False):
         """Build, sign and send; ``sync`` = at the till, bounded by § 19.
 
         The synchronous path waits at most the company's response-time limit
         (mezní doba odezvy); the asynchronous one (cron, manual button) can
         afford a longer transport timeout.
+
+        Returns what happened: ``sent`` (the gateway answered), ``unreachable``
+        (no connection or no answer in time), ``failed`` (any other transport
+        failure), ``error`` (the message could not be built), ``busy`` (another
+        sender has it) or ``skipped`` (not in a state to be sent).
         """
         self.ensure_one()
+        if not self._lock_for_send():
+            return "busy"
+        if self.state == "sending":
+            # Someone's attempt is on the wire until ``next_attempt``; past
+            # it the attempt is lost and this one is its repeat.
+            if self.next_attempt and self.next_attempt > fields.Datetime.now():
+                return "busy"
+        elif self.state not in SENDABLE_STATES:
+            return "skipped"
         cert_rec = self.certificate_id or self.company_id.l10n_cz_eet2_certificate_id
         try:
             if not cert_rec:
@@ -299,7 +398,6 @@ class Eet2Transaction(models.Model):
             trzba = self._prepare_trzba()
             self._rotate_uuid(trzba.uuid_zpravy)
             envelope = eet2_client.build_signed_request(trzba, cert)
-            self.request_xml = envelope.decode("utf-8", "replace")
         except Exception as exc:  # noqa: BLE001 - cert/build error
             # Usually a configuration problem (no / expired / wrong-password
             # certificate) that a certificate write re-queues at once; still
@@ -310,9 +408,18 @@ class Eet2Transaction(models.Model):
                 "state": "error", "chyba_text": str(exc)[:500],
                 "next_attempt": now + timedelta(minutes=ERROR_RETRY_MINUTES)}))
             _logger.exception("EET 2.0: cannot build message %s", self.uuid_zpravy)
-            return
+            return "error"
         timeout = (self.company_id.l10n_cz_eet2_response_timeout or ASYNC_TIMEOUT
                 if sync else ASYNC_TIMEOUT)
+        self.write({
+            "request_xml": envelope.decode("utf-8", "replace"),
+            "attempt_count": self.attempt_count + 1,
+            "state": "sending",
+            "next_attempt": fields.Datetime.now() + timedelta(
+                seconds=timeout + IN_FLIGHT_MARGIN),
+        })
+        if not self._commit_attempt(trzba.uuid_zpravy):
+            return "busy"
         try:
             result = eet2_client.send(envelope, endpoint=self._get_endpoint(),
                                     timeout=timeout)
@@ -320,11 +427,46 @@ class Eet2Transaction(models.Model):
             self._schedule_retry(str(exc))
             _logger.info("EET 2.0 send failed for %s (will retry): %s",
                         self.uuid_zpravy, exc)
-            return
-        self._apply_response(envelope, result)
+            if isinstance(exc, (requests.ConnectionError, requests.Timeout)):
+                return "unreachable"
+            return "failed"
+        self._apply_response(envelope, result, sent_uuid=trzba.uuid_zpravy)
+        return "sent"
 
-    def _apply_response(self, envelope, result):
+    def _response_problem(self, odp, sent_uuid):
+        """Why this answer cannot be taken as the answer to our message.
+
+        The gateway echoes ``uuid_zpravy`` in the header of its answer; an
+        answer naming another message is not ours, whatever it says. And a
+        production message answered with the non-production flag recorded no
+        sale. Either way the sale is still owed, so the caller retries.
+        """
+        self.ensure_one()
+        echoed = (odp.uuid_zpravy or "").strip().lower()
+        if odp.pok and sent_uuid and not echoed:
+            # Interface description 3.4.2: uuid_zpravy is mandatory in a
+            # confirmation (in an error message, 3.5.2, it is not).
+            return _("The confirmation does not name the message it confirms; "
+                    "it was not taken as the answer to this sale.")
+        if echoed and sent_uuid and echoed != sent_uuid.lower():
+            return _("The answer names message %(echoed)s, not %(sent)s which was "
+                    "sent; it was not taken as the answer to this sale.",
+                    echoed=odp.uuid_zpravy, sent=sent_uuid)
+        if self.environment == "production" and odp.test:
+            return _("The gateway answered a production message with the "
+                    "non-production (test) flag; no sale was recorded by it.")
+        return False
+
+    def _apply_response(self, envelope, result, sent_uuid=None):
         odp = result.odpoved
+        problem = self._response_problem(odp, sent_uuid)
+        if problem:
+            _logger.warning("EET 2.0: answer to %s refused: %s", sent_uuid, problem)
+            self.write({
+                "response_xml": (result.raw or b"").decode("utf-8", "replace"),
+                "xgtid": result.xgtid,
+            })
+            return self._schedule_retry(problem)
         vals = {
             "response_xml": (result.raw or b"").decode("utf-8", "replace"),
             "xgtid": result.xgtid,
@@ -361,36 +503,58 @@ class Eet2Transaction(models.Model):
             except Exception:  # noqa: BLE001 - closing a warning must not undo an acceptance
                 _logger.exception("EET 2.0: could not close the overdue activity")
 
+    def _send_isolated(self):
+        """One message of a batch: whatever a crash left half-written is
+        undone before the caller records the failure. A savepoint cannot wrap
+        ``_send`` outside tests because the attempt is committed inside it."""
+        self.ensure_one()
+        if module.current_test:
+            with self.env.cr.savepoint():
+                return self._send()
+        try:
+            return self._send()
+        except Exception:
+            self.env.cr.rollback()
+            raise
+
     @api.model
     def _cron_send_pending(self, limit=200):
         """Scheduled sender: process queued and retry-due messages.
 
         Commits per record so one failure never rolls back the whole batch and
-        progress survives a mid-run interruption.
+        progress survives a mid-run interruption. When the gateway of an
+        environment cannot be reached, the rest of that environment's queue is
+        left for the next run: one message probes it every run, and the whole
+        queue goes out as soon as the probe gets through.
         """
         now = fields.Datetime.now()
         domain = [
-            ("state", "in", ("to_send", "retry", "error")),
+            ("state", "in", ("to_send", "sending", "retry", "error")),
             "|", ("next_attempt", "=", False), ("next_attempt", "<=", now),
         ]
         pending = self.search(domain, limit=limit, order="next_attempt asc, id asc")
+        unreachable = set()
         for tx in pending:
+            if tx.environment in unreachable:
+                continue
             try:
-                with self.env.cr.savepoint():
-                    tx._send()
+                outcome = tx._send_isolated()
             except Exception as exc:  # noqa: BLE001 - never let one message kill the run
                 _logger.exception("EET 2.0 cron: unexpected error on %s",
                                 tx.uuid_zpravy)
-                # The savepoint rolled the half-done send back; record the
-                # attempt so the same crash does not re-run every two minutes.
+                # The half-done send was rolled back; record the failure so
+                # the same crash does not re-run every two minutes.
+                outcome = "failed"
                 tx._schedule_retry("internal: %s" % exc)
+            if outcome == "unreachable":
+                unreachable.add(tx.environment)
             # Commit per message so one failure never rolls back the batch.
             # Odoo 19 forbids commit inside a test transaction, so skip it there.
             if not module.current_test:
                 budget = self.env["ir.cron"]._commit_progress(1)
                 if budget <= 0:
                     break
-        if len(pending) == limit and not module.current_test:
+        if len(pending) == limit and not unreachable and not module.current_test:
             # More due than this batch took: ask for an immediate re-run.
             self.env["ir.cron"]._commit_progress(
                 remaining=self.search_count(domain))
@@ -487,7 +651,7 @@ class Eet2Transaction(models.Model):
             date = vals.get("dat_trzby")
             if date:
                 # The rate of the sale's local day, not of its UTC day.
-                tz = company.partner_id.tz or "Europe/Prague"
+                tz = company.partner_id.tz or DEFAULT_TZ
                 date = fields.Datetime.context_timestamp(
                     self.with_context(tz=tz), fields.Datetime.to_datetime(date)).date()
             vals["source_amount"] = vals.get("celk_trzba") or 0.0

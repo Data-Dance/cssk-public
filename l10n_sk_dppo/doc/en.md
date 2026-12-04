@@ -1,7 +1,7 @@
 ---
 title: SK Corporate Income Tax Return (DPPO)
 summary: The Slovak corporate income tax return — every official form edition since 2013, the accounting result from the books, the tax computation with the rate and minimum tax of the year, and an XML file checked against the Financial Administration's schema.
-verified: 19.0.1.8.0
+verified: 19.0.1.8.1
 ---
 
 ## What it is for {#purpose}
@@ -160,6 +160,14 @@ extension as moving the form too. Enter the extended deadline in
 **Applicable legal filing deadline**; leave it empty for the ordinary
 deadline. A period ending on 30 September 2026 extended to 31 March 2027
 therefore needs the 2026 form. The day you actually file changes nothing.
+
+Either deadline, ordinary or extended, that falls on a Saturday, a Sunday
+or a day of rest moves to the next working day
+([§ 27 ods. 4](law:sk/2009/563#paragraf-27.odsek-4) of the daňový
+poriadok), and that working day is the last day of the deadline the
+oznámenie keys on: the 2028 return is due on 3 April 2029, past Saturday
+31 March and Easter Monday. 31 December 2026 is a Thursday, so the 2026
+cutoff above does not move.
 
 Every edition that overlaps the period stays offered while the deadline
 ends by 31 December 2026, so a fiscal year 1 July 2024 – 30 June 2025 is

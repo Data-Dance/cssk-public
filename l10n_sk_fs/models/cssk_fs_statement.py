@@ -15,6 +15,8 @@ from odoo.tools import float_round
 
 from odoo.addons.l10n_cssk_core.tools import split_street
 
+from .prior_result import (
+    APPROVAL_PREFIX, LOSS_ROW, PROFIT_ROW, undistributed_prior_result)
 from .uzpod14_rows import CLAIMED_ANALYTICS
 
 
@@ -114,6 +116,44 @@ class CSSKFsStatement(models.Model):
         version = self.env.ref("l10n_sk_fs.uzpod_v14", raise_if_not_found=False)
         for st in self:
             st.l10n_sk_is_uzpod = bool(version) and st.version_id == version
+
+    # ------------------------------------------------------------------
+    # last years' result awaiting approval (účet 431)
+    # ------------------------------------------------------------------
+    def _compute_period(self, date_from, date_to, overrides=None,
+                        sources=None):
+        """Add the undistributed result of earlier years to r098 / r099.
+
+        See ``prior_result``: it is either on 431 or still in the opening
+        balances of classes 5 and 6, and no row reads either. Without it the
+        Súvaha is short by last year's result until the result is distributed.
+        A row the accountant has overridden keeps the figure typed in. The
+        totals above the row are evaluated again from it.
+        """
+        computed, columns = super()._compute_period(
+            date_from, date_to, overrides=overrides, sources=sources)
+        if not self.l10n_sk_is_uzpod:
+            return computed, columns
+        amount = undistributed_prior_result(self, date_from, date_to)
+        if self.company_id.currency_id.is_zero(amount):
+            return computed, columns
+        row = PROFIT_ROW if amount > 0 else LOSS_ROW
+        if row in (overrides or {}) or row not in computed:
+            return computed, columns
+        computed[row] += amount
+        for ldef in self._cssk_eval_order():
+            if ldef.kind == "aggregate":
+                computed[ldef.code] = self._eval_aggregate(
+                    ldef.aggregate_formula, computed)
+        return computed, columns
+
+    def _cssk_unmapped_codes(self, balances, cells, claimed=None,
+                             tag_codes=None):
+        """431 reaches r098 / r099 through ``_compute_period``, not a formula."""
+        if self.l10n_sk_is_uzpod:
+            cells = list(cells) + [(APPROVAL_PREFIX, [])]
+        return super()._cssk_unmapped_codes(
+            balances, cells, claimed=claimed, tag_codes=tag_codes)
 
     # ------------------------------------------------------------------
     # header

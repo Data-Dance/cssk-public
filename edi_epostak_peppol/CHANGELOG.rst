@@ -5,6 +5,16 @@ Changelog
 All notable changes to **edi_epostak_peppol** are documented here.
 Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Changelog.
 
+[Unreleased]
+------------
+
+Added
+~~~~~
+
+- **ePošťák's document size limit** (19.0.1.2.0): a Peppol document with
+  attachments may be up to 22 MB (23 068 672 characters, SAPI error
+  ``SAPI-DOC-016`` above it), instead of the provider-neutral 10 MB.
+
 [19.0.1.1.1] — 2026-10-27
 -------------------------
 

@@ -11,7 +11,7 @@
                "XSD.",
     "author": "Data Dance s.r.o.",
     "website": "https://www.datadance.eu",
-    "version": "19.0.1.1.2",
+    "version": "19.0.1.2.0",
     "category": "Accounting/Localizations/Reporting",
     "license": "AGPL-3",
     "countries": ["cz"],

@@ -44,6 +44,12 @@ msgid "Departure Reason"
 msgstr "Důvod odchodu"
 
 #. module: hr_attendance_holidays_kiosk
+#. odoo-python
+#: code:addons/hr_attendance_holidays_kiosk/models/hr_leave.py:0
+msgid "Departure at the kiosk: %(reason)s"
+msgstr "Odchod na kiosku: %(reason)s"
+
+#. module: hr_attendance_holidays_kiosk
 #: model:ir.model.fields,field_description:hr_attendance_holidays_kiosk.field_hr_attendance__display_name
 #: model:ir.model.fields,field_description:hr_attendance_holidays_kiosk.field_hr_employee__display_name
 #: model:ir.model.fields,field_description:hr_attendance_holidays_kiosk.field_hr_leave_type__display_name

@@ -171,7 +171,9 @@ class L10nSkHlasenie(models.Model):
             "psc": self._digits(company.zip)[:5],
             "obec": (company.city or "")[:255],
             "stat": (company.country_id.code or "SK"),
-            "tel": (company.phone or "")[:30],
+            # Finančná správa's eForm refuses a "Telefónne číslo" over 13
+            # characters, spaces included; the schema says only xsd:string.
+            "tel": company._cssk_form_phone(company.phone),
             "email": (company.email or "")[:255],
             "vypracoval": (user.name or "Odoo Payroll")[:255],
             "datum": today.strftime("%d.%m.%Y"),
@@ -189,8 +191,12 @@ class L10nSkHlasenie(models.Model):
             "r00": "%.2f" % r00,
             "r01": "%.2f" % r01,
             "r04": "%.2f" % r04,
-            "r05": "%.2f" % r05,
-            "r06": "%.2f" % premium,
+            # The tlačivo prints r. 5 and r. 6 as "Priznaná a vyplatená suma
+            # (-)" and r. 8 as r. 4 + r. 5 + r. 6 + r. 7; the eForm refuses a
+            # file whose r. 8 is not that sum, and it used to be left empty.
+            "r05": "%.2f" % -r05 if r05 else "0.00",
+            "r06": "%.2f" % -premium if premium else "0.00",
+            "r08": "%.2f" % round(r04 - r05 - premium, 2),
             # III. časť — rekapitulácia daňového bonusu § 33
             "rA": "%.2f" % r_a,
             "rB": "%.2f" % r_b,

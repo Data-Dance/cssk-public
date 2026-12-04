@@ -225,6 +225,18 @@ class TestWithholdingNative(AccountTestInvoicingCommon):
         self.assertEqual(len(notice.source_history), 1)
         self.assertFalse(self.operator.has_group("base.group_system"))
 
+    def test_phone_is_written_as_the_eform_takes_it(self):
+        """OZN4311v26: "Maximálna dĺžka položky 'Telefónne číslo' musí byť:
+        14" for "+421 2 1234 5678", and "má neplatný formát" for anything
+        that is not 0 and 9 to 13 digits."""
+        notice = self.notice()
+        notice.phone = "+421 2 1234 5678"
+        notice.action_compute_lines()
+        notice.action_export_xml()
+        root = etree.fromstring(base64.b64decode(notice.xml_attachment_id.datas))
+        self.assertEqual(
+            root.findtext("hlavicka/vypracoval/tel/cislo"), "0212345678")
+
     def test_reversed_payment_cannot_be_reported_as_paid_income(self):
         notice = self.notice()
         move = notice.event_ids[0].payment_line_id.move_id
@@ -1645,3 +1657,127 @@ class TestWithholdingNative(AccountTestInvoicingCommon):
         self.assertEqual(
             notice.payload["sources"][0]["remittances"][0]["source_kind"], "authority"
         )
+
+    # ------------------------------------------------------------------
+    # Readiness: the panel names exactly what the export and "Review
+    # sources" refuse in the company's master data. Matched on the items'
+    # keys and on the message the export raises, never on English text; the
+    # messages are compared in Slovak where Slovak is installed.
+    # ------------------------------------------------------------------
+    def _lang_env(self, record):
+        lang = "sk_SK" if self.env["res.lang"].search_count(
+            [("code", "=", "sk_SK"), ("active", "=", True)]) else "en_US"
+        return record.with_context(lang=lang)
+
+    @staticmethod
+    def _keys(record, blocking=None):
+        return {
+            item["key"] for item in record._cssk_readiness_issues()
+            if blocking is None or item["blocking"] == blocking
+        }
+
+    def test_readiness_a_ready_company_blocks_nothing_and_exports(self):
+        notice = self.notice()
+        self.assertFalse(self._keys(notice, blocking=True))
+        self.assertFalse(notice.cssk_readiness_blocking)
+        notice.action_compute_lines()
+        notice.action_export_xml()
+        self.assertEqual(notice.state, "exported")
+
+    def test_readiness_the_panel_blocks_exactly_what_the_notice_refuses(self):
+        """Each piece of the payer's identification: the panel blocks when,
+        and only when, "Review sources" refuses."""
+        good = {"l10n_sk_dic": "2020000000", "company_registry": "36000001",
+                "city": "Bratislava", "zip": "85110"}
+        cases = [
+            ("sk_wht_dic", {"l10n_sk_dic": False}),
+            ("sk_wht_dic", {"l10n_sk_dic": "20200000"}),
+            ("sk_wht_ico", {"company_registry": False}),
+            ("sk_wht_address", {"city": False}),
+            ("sk_wht_address", {"zip": False}),
+        ]
+        notice = self.notice()
+        for key, values in cases:
+            with self.subTest(key=key, values=values):
+                self.company.write(dict(good, **values))
+                self.assertIn(key, self._keys(notice, blocking=True))
+                with self.assertRaises(UserError):
+                    notice._sources()
+        self.company.write(good)
+        self.assertFalse(self._keys(notice, blocking=True))
+        notice._sources()
+
+    def test_readiness_the_export_raises_the_panels_own_message(self):
+        notice = self.notice()
+        notice.action_compute_lines()
+        self.company.l10n_sk_dic = False
+        notice = self._lang_env(notice)
+        item = next(i for i in notice._cssk_readiness_issues()
+                    if i["key"] == "sk_wht_dic")
+        self.assertTrue(item["blocking"])
+        self.assertEqual((item["model"], item["res_id"]),
+                         ("res.company", self.company.id))
+        self.assertIn("/odoo/res.company/%d" % self.company.id,
+                      notice.cssk_readiness_html)
+        with self.assertRaises(UserError) as caught:
+            notice.action_export_xml()
+        self.assertIn(item["message"], str(caught.exception))
+        self.assertEqual(notice.state, "preview")
+
+    def test_readiness_no_vat_number_needed(self):
+        # The notice identifies the payer by its DIČ; the core's IČ DPH
+        # requirement is not this form's.
+        self.company.vat = False
+        self.assertNotIn("company_vat", self._keys(self.notice()))
+
+    def test_readiness_a_tax_account_outside_342_blocks(self):
+        notice = self.env[MODEL].new({
+            "company_id": self.company.id, "period": "2026-05-01",
+            "tax_account_id": self.dividend.id})
+        items = [i for i in notice._cssk_readiness_issues()
+                 if i["key"] == "sk_wht_tax_account"]
+        self.assertEqual([(i["model"], i["res_id"], i["blocking"])
+                          for i in items],
+                         [("account.account", self.dividend.id, True)])
+        notice.tax_account_id = self.tax
+        self.assertNotIn("sk_wht_tax_account", self._keys(notice))
+
+    def test_readiness_a_draft_entry_on_the_tax_account_is_named(self):
+        notice = self.notice()
+        self.assertNotIn("sk_wht_draft_entries", self._keys(notice))
+        draft = self.env["account.move"].create({
+            "company_id": self.company.id, "journal_id": self.general.id,
+            "date": "2026-05-25",
+            "line_ids": [
+                Command.create({"account_id": self.dividend.id,
+                                "debit": 100.0}),
+                Command.create({"account_id": self.tax.id, "credit": 100.0}),
+            ]})
+        june = self.env["account.move"].create({
+            "company_id": self.company.id, "journal_id": self.general.id,
+            "date": "2026-06-02",
+            "line_ids": [
+                Command.create({"account_id": self.dividend.id,
+                                "debit": 50.0}),
+                Command.create({"account_id": self.tax.id, "credit": 50.0}),
+            ]})
+        items = [i for i in notice._cssk_readiness_issues()
+                 if i["key"] == "sk_wht_draft_entries"]
+        self.assertEqual([(i["model"], i["res_id"], i["blocking"])
+                          for i in items],
+                         [("account.move", draft.id, False)])
+        self.assertTrue(june)  # another month: not this notice's
+        draft.action_post()
+        self.assertNotIn("sk_wht_draft_entries", self._keys(notice))
+
+    def test_readiness_the_form_carries_the_panel_and_settings_a_line(self):
+        arch = self.env[MODEL].get_views(
+            [(False, "form")])["views"]["form"]["arch"]
+        panel = etree.fromstring(arch).find(
+            ".//div[@name='cssk_readiness_panel']")
+        self.assertIsNotNone(panel)
+        self.company.company_registry = False
+        Model = self.env[MODEL]
+        label = self.env._(Model._cssk_form_label)
+        summary = dict(Model._cssk_readiness_summary(self.company))
+        self.assertIn("sk_wht_ico", {i["key"] for i in summary[label]})

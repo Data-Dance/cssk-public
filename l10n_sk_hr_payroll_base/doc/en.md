@@ -1,7 +1,7 @@
 ---
 title: Slovak Payroll
 summary: The Slovak payroll family in one place — the monthly payslip for a pracovný pomer and the three dohody on either Odoo Enterprise Payroll or the OCA payroll app, with dated statutory rates, leave, the annual tax reconciliation and posting to the general ledger.
-verified: 19.0.1.7.0
+verified: 19.0.1.7.1
 ---
 
 ## What it is for {#purpose}
@@ -428,7 +428,10 @@ year), accompanying a family member (7 days) and accompanying a disabled child
 holiday of the working schedules (*Time Off → Configuration → Public
 Holidays*);
 [module:l10n_cssk_public_holidays](module:l10n_cssk_public_holidays) keeps
-the Slovak ones there. For a monthly wage a holiday on a usual working day is
+the Slovak ones there. It is installed with Slovak payroll on either engine
+and needs the OCA module `calendar_public_holiday` in the addons path; its
+scheduled action writes the holidays of the Slovak companies from the first
+day of the previous month on. For a monthly wage a holiday on a usual working day is
 inside the wage ([§ 122 ods. 3](law:sk/2001/311#paragraf-122.odsek-3)). A
 holiday inside paid leave is not a day of leave
 ([§ 112 ods. 3](law:sk/2001/311#paragraf-112.odsek-3)): the leave balance and

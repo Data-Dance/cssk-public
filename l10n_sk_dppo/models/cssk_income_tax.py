@@ -26,6 +26,7 @@ from dateutil.relativedelta import relativedelta
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.l10n_cssk_core.public_holidays import next_working_day
 from odoo.addons.l10n_cssk_core.tools import split_street, statutory_round
 
 # (posledná_známa_row, rozdiel_row, source_row)
@@ -162,12 +163,18 @@ class CSSKIncomeTaxReturn(models.Model):
         oznámenie speaks of the "posledný deň lehoty na podanie daňového
         priznania" without limiting it to ods. 2. The actual filing date is
         never the deadline.
+
+        Either day is moved to the next working day when it is a Saturday,
+        a Sunday or a deň pracovného pokoja: § 27 ods. 4 zák. 563/2009 Z. z.
+        makes that day the "posledný deň lehoty" the oznámenie speaks of.
+        31. 12. 2026 is a Thursday, so the 2026 cutoff is not affected.
         """
         self.ensure_one()
         if not self.date_to:
             return False
-        return self.l10n_sk_dppo_filing_deadline or (
-            self.date_to + relativedelta(months=3, day=31))
+        return next_working_day(
+            self.l10n_sk_dppo_filing_deadline
+            or self.date_to + relativedelta(months=3, day=31), "SK")
 
     def _l10n_sk_dppo_requires_2026_form(self):
         """Whether oznámenie MF/014310/2026-721 requires MF/014309/2026-721.

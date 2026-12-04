@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/edi_base_peppol/static/description/index.html">English</a> · <a href="/edi_base_peppol/static/description/index_sk.html">Slovenčina</a> · <b>Čeština</b></nav>
 <h1>Elektronická fakturace Peppol (BIS Billing 3.0)</h1>
 <p class="cssk-summary">Odesílá faktury a opravné daňové doklady odběratelům jako elektronické faktury Peppol BIS Billing 3.0, z přijatých elektronických faktur vytváří koncepty přijatých faktur a zpracovává obchodní odpovědi — přes kteréhokoli nainstalovaného poskytovatele EDI.</p>
-<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.7.2</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/edi_base/static/description/index_cs.html"><code>edi_base</code></a>, <code>account_edi_ubl_cii</code></td></tr><tr><th>Rozšiřují jej</th><td><code>edi_editel_peppol</code>, <code>edi_epostak_peppol</code>, <code>edi_grit_peppol</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.10.0</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/edi_base/static/description/index_cs.html"><code>edi_base</code></a>, <code>account_edi_ubl_cii</code></td></tr><tr><th>Rozšiřují jej</th><td><code>edi_editel_peppol</code>, <code>edi_epostak_peppol</code>, <code>edi_grit_peppol</code></td></tr></table>
 
 <h2 id="purpose">K čemu slouží</h2>
 <p><strong>Peppol</strong> je evropská síť pro výměnu elektronických faktur. Firma se do ní
@@ -249,6 +249,38 @@ prostředí, po přepnutí odejde do produkce. Dokud je zpráva ve stavu <em>Que
 nebo <em>Sent</em>, opětovné odeslání se odmítne („already being sent“), a také
 když je v produkci <em>Done</em> („already delivered“): doručená faktura se opravuje
 opravným daňovým dokladem, ne druhým odesláním.</p>
+<p><strong>Přílohy.</strong> Soubory, které přidáte v dialogu <em>Odeslat</em>, jdou uvnitř
+elektronické faktury, stejně jako doklady, které modul přidává ke každé
+odeslané faktuře (například CMR k přepravní objednávce), ať doklad odejde
+kterýmkoli ze tří způsobů. Vloží se jen typ souboru, který Peppol povoluje —
+PDF, PNG, JPEG, CSV, XLSX a ODS; řádek v historii uvede, co se přiložilo
+a co ne. Vlastní PDF faktury se nevkládá: fakturou je soubor elektronické
+faktury. Doklad větší, než přístupový bod přijme (10 MB nebo limit
+poskytovatele — 22 MB u ePošťáku), se odmítne se zprávou, ještě než se
+dostane k přístupovému bodu.</p>
+<h2 id="cancelling">Vrácení do konceptu a zrušení</h2>
+<p><strong>Vrátit do konceptu</strong> a <strong>Zrušit</strong> (i smazání zaúčtované faktury, které ji
+nejprve vrátí do konceptu) se podívají na e-fakturu dokladu:</p>
+<ul>
+<li><strong>Ještě neodešla</strong> (<em>Ready</em> nebo <em>Queued</em>): stáhne se — zpráva přejde do
+  stavu <em>Cancelled</em> a faktura to uvede v chatteru. Fronta odesílání ji
+  přeskočí, takže odběratel nedostane fakturu, kterou jste vzali zpět, ani
+  verzi před úpravou. Po opětovném zaúčtování se vygeneruje nový soubor a
+  odešle se ten.</li>
+<li><strong>Předaná do sítě</strong> (<em>Sent</em> nebo <em>Done</em>, v produkci): faktura <strong>zůstane
+  zaúčtovaná</strong> a vrácení se odmítne. Peppol nemá způsob, jak doklad
+  odvolat, odběratel ho má nebo brzy mít bude; opravte ho <strong>dobropisem</strong>.</li>
+<li><strong>Selhala</strong> (<em>Error</em>): vrácení je povoleno. Chyba, která se k přístupovému
+  bodu nedostala (a kterou by opakovaný pokus ještě mohl odeslat), se stáhne
+  jako zařazená, text chyby zůstane; ta, kterou přístupový bod převzal a pak
+  selhala, zůstane jako záznam. Po opětovném zaúčtování se odešle znovu.</li>
+<li>Doklad odeslaný z <strong>testovacího</strong> prostředí nikomu nepřišel a nic
+  neblokuje.</li>
+</ul>
+<p>Pokud se e-faktura právě v tu chvíli odesílá, vrácení se odmítne se
+zprávou, že se právě odesílá; zkuste to za chvíli znovu. Odesílání navíc
+těsně před odesláním fakturu ještě jednou zkontroluje: e-faktura, jejíž
+faktura už není zaúčtovaná, se místo odeslání zruší.</p>
 <h2 id="messages">Stavy</h2>
 <p>Na faktuře:</p>
 <table>
@@ -261,7 +293,7 @@ opravným daňovým dokladem, ne druhým odesláním.</p>
 <tbody>
 <tr>
 <td>Peppol Status</td>
-<td>stav poslední odchozí zprávy: <em>Ready</em>, <em>Queued</em>, <em>Sent</em>, <em>Error</em>, <em>Done</em> (viz <a href="/edi_base/static/description/index_cs.html#states">stavy</a>)</td>
+<td>stav poslední odchozí zprávy: <em>Ready</em>, <em>Queued</em>, <em>Sent</em>, <em>Error</em>, <em>Done</em>, <em>Cancelled</em> (viz <a href="/edi_base/static/description/index_cs.html#states">stavy</a>)</td>
 </tr>
 <tr>
 <td>Peppol Delivery Response</td>
@@ -408,7 +440,7 @@ zaúčtování ani úhradě faktury žádná odpověď nevznikne.</p>
 <li>Jeden přenos Peppol slouží celé databázi; nemůže se lišit podle
   společnosti.</li>
 </ul>
-<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.7.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.10.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

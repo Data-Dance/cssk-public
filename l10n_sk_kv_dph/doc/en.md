@@ -1,7 +1,7 @@
 ---
 title: SK VAT Control Statement (KV DPH)
 summary: The Slovak kontrolný výkaz DPH — sections A.1 to D.2 computed from the books, checked against the form's requirements and exported as the Finančná správa XML in the form version in force for the period.
-verified: 19.0.2.13.0
+verified: 19.0.2.13.1
 ---
 
 ## What it is for {#purpose}
@@ -152,7 +152,11 @@ one row per rate.
 Outside the statement altogether: intra-EU supplies (they belong in the EC
 sales list), and supplies to an EU customer **without** Slovak VAT on them. A
 supply to an EU customer on which Slovak VAT is charged — a private person,
-typically — is a domestic supply and is reported in A.1 or D.2.
+typically — is a domestic supply and is reported in A.1 or D.2. Also left
+out: purchases outside the scope of Slovak VAT booked with an untagged 0 %
+purchase tax (a flight, a foreign toll; *0 % MIMO* of
+[module:l10n_sk_vat_return](module:l10n_sk_vat_return#out-of-scope)), their
+credit notes included.
 
 **Dates and amounts.** The supply date (*Den*) is the *Taxable Supply Date*,
 else the invoice date; for a tax due on payment, the payment date. On a

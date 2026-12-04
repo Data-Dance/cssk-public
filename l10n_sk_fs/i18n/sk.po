@@ -959,3 +959,18 @@ msgstr ""
 "Kontroly obsahu, ktoré posledný export nezablokovali, ale pred podaním si "
 "ich treba pozrieť, každá na samostatnom riadku. Obnovujú sa pri každom "
 "exporte; prázdne, ak posledný export žiadne nenašiel."
+
+#. module: l10n_sk_fs
+#: model:ir.model.fields,field_description:l10n_sk_fs.field_l10n_sk_uzpod__cssk_readiness_blocking
+msgid "Cssk Readiness Blocking"
+msgstr "Pripravenosť: blokuje"
+
+#. module: l10n_sk_fs
+#: model:ir.model.fields,field_description:l10n_sk_fs.field_l10n_sk_uzpod__cssk_readiness_count
+msgid "Cssk Readiness Count"
+msgstr "Pripravenosť: počet položiek"
+
+#. module: l10n_sk_fs
+#: model:ir.model.fields,field_description:l10n_sk_fs.field_l10n_sk_uzpod__cssk_readiness_html
+msgid "Filing readiness"
+msgstr "Pripravenosť na podanie"

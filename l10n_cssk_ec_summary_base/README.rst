@@ -137,7 +137,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_ec_summary_base``
-- **Version:** 19.0.1.9.0
+- **Version:** 19.0.1.11.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``account``, ``mail``, ``l10n_cssk_core``, ``l10n_cssk_submission_base``

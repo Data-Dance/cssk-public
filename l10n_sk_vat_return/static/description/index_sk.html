@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/l10n_sk_vat_return/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>SK Daňové priznanie k DPH</h1>
 <p class="cssk-summary">Slovenské daňové priznanie k DPH vypočítané z daňových značiek slovenskej účtovej osnovy Odoo, vo vzore platnom pre dané obdobie, exportované ako XML finančnej správy a overené voči jej XSD.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.17.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cssk_vat_return_base/static/description/index_sk.html"><code>l10n_cssk_vat_return_base</code></a>, <code>l10n_sk</code>, <a href="/l10n_sk_statutory/static/description/index_sk.html"><code>l10n_sk_statutory</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="/l10n_sk_datadance/static/description/index_sk.html"><code>l10n_sk_datadance</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.22.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cssk_vat_return_base/static/description/index_sk.html"><code>l10n_cssk_vat_return_base</code></a>, <code>l10n_sk</code>, <a href="/l10n_sk_statutory/static/description/index_sk.html"><code>l10n_sk_statutory</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="/l10n_sk_datadance/static/description/index_sk.html"><code>l10n_sk_datadance</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Slovenská vrstva <a href="/l10n_cssk_vat_return_base/static/description/index_sk.html">spoločného základu daňového priznania</a>.
@@ -48,7 +48,9 @@ Dodáva:</p>
   vlastný význam;</li>
 <li>riadok rozdielu dodatočného daňového priznania doplnený z pôvodného
   priznania;</li>
-<li>nákupné dane pre <strong>služby prijaté z EÚ</strong>, ktoré štandardná osnova nemá;</li>
+<li>nákupné dane pre <strong>služby prijaté z EÚ</strong>, ktoré štandardná osnova nemá, a
+  nákupnú daň 0 % pre <a href="#out-of-scope">nákupy mimo predmetu dane v tuzemsku</a>
+  (letenka, zahraničné mýto);</li>
 <li>sprievodcu <strong>opravou odpočítanej dane podľa § 53b</strong> pri nezaplatených
   faktúrach;</li>
 <li>archivované sadzby spred roka 2025 (20 % a 10 %) na import starších dokladov.</li>
@@ -293,6 +295,24 @@ skončí v zlom riadku. Modul pridáva:</p>
 dodávateľa z EÚ ju fiškálna pozícia nahradí daňou <em>EÚ S</em>; tovar si ponechá
 svoju daň a ide ďalej do riadkov 07/08. Dane sa doplnia každej slovenskej
 spoločnosti pri inštalácii a aktualizácii modulu, len ak chýbajú.</p>
+<h2 id="out-of-scope">Nákupy mimo predmetu dane v tuzemsku</h2>
+<p>Letenka sa zdaňuje tam, kde sa preprava uskutoční (§ 16 ods. 4), zahraničné
+mýto alebo diaľničná známka nesie DPH cudzieho štátu (§ 16 ods. 1): ani jedno
+nemá slovenskú DPH a ani jedno sa nesamozdaňuje. Zaúčtovaný úplne bez dane
+taký riadok vyzerá presne ako zabudnuté samozdanenie a kontroly (guardrails)
+ho označia. Modul preto pridáva nákupnú daň <strong>0 % MIMO</strong> („Nákup mimo
+predmetu dane v tuzemsku“):</p>
+<ul>
+<li>0 %, pre služby aj tovar, nemapuje ju žiadna fiškálna pozícia;</li>
+<li><strong>bez daňovej mriežky</strong> – zámerne: nákup nie je v žiadnom riadku priznania,
+  v žiadnom oddiele KV DPH ani v súhrnnom výkaze. Panel pripravenosti aj
+  kontroly považujú nákupnú daň 0 % bez mriežky za plnenie mimo predmetu
+  dane, nie za daň chýbajúcu v priznaní.</li>
+</ul>
+<p>Použite ju len na nákupy bez slovenskej DPH a bez samozdanenia. Služba od
+dodávateľa z EÚ s miestom dodania na Slovensku patrí pod <em>EÚ S</em> (vyššie), nie
+sem. Daň sa doplní každej slovenskej spoločnosti pri inštalácii a
+aktualizácii modulu, len ak chýba.</p>
 <h2 id="exempt-rows">Oslobodené plnenia: riadky 13, 14 a 15</h2>
 <ul>
 <li><strong>Riadok 14</strong> je základ dane za <strong>tovar</strong> dodaný do iného členského štátu
@@ -406,7 +426,7 @@ znížená sadzba a druhá rodina s rovnakým názvom by s nimi kolidovala.</p>
 <li>Odtiaľto sa nič nepodáva: XML exportujte, podajte na portáli finančnej správy
   a priznanie potom označte ako podané.</li>
 </ul>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/">Zákon č. 563/2009 Z. z. o správe daní (daňový poriadok) a o zmene a doplnení niektorých zákonov</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.17.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/">Zákon č. 563/2009 Z. z. o správe daní (daňový poriadok) a o zmene a doplnení niektorých zákonov</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.19.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

@@ -107,12 +107,14 @@ rows.
 - **A.VIII. Výsledok hospodárenia za účtovné obdobie** (r. 100) is the
   movement of classes 5 and 6 in the period, so the súvaha balances before the
   year's result is closed and equals r. 61 of the výkaz ziskov a strát.
-- **Account 431** (result awaiting approval) is deliberately on no row: in an
-  open ledger it stands against the unclosed opening balance of classes 5 and
-  6. A balance on it that is a genuine result of earlier years never approved
-  and distributed to 428/429 shows up under *Unmapped accounts*; deciding
-  where it belongs is the accountant's call, and the module does not
-  reclassify it.
+- **Last years' result awaiting approval** goes to **A.VII** — r. 98 if it
+  is a profit, r. 99 if it is a loss — until it is distributed to 428 / 429.
+  Depending on how the year was closed it sits on account 431 or still in the
+  opening balances of classes 5 and 6; the statement reads both, so the
+  súvaha balances either way, and the amount is zero once the result is
+  distributed. A row you have overridden keeps your figure. When moving to
+  Odoo, import last year's result on 431 or 428 / 429, not as opening balances
+  of classes 5 and 6: those are read as this year's result.
 - Accounts the form names on both sides — 316, 336, 373, 398 and 481 — go to
   the asset or the liability row by the sign of their balance.
 - Off-balance-sheet accounts of class 7 belong on neither statement; if they
@@ -135,7 +137,7 @@ rows.
   reached any row. Accounts that carry more than 100 € and reach no row are
   reported as a warning (*Účty nezachytené v žiadnom riadku výkazu*): it does
   not block the export but appears on the record as a yellow banner at the top
-  of the form and in its chatter, not only in the server log. Account 431 appears there whenever it carries a balance.
+  of the form and in its chatter, not only in the server log. A result of earlier years not yet distributed is reported as a warning too (*Neschválený výsledok minulých rokov*), with the row it went to.
 
 The date of compilation in the header is the day of the export. The signature
 record is not part of the file.

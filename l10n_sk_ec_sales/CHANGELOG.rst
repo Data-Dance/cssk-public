@@ -8,6 +8,19 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.8.0] — 2026-11-30
+-------------------------
+
+Added
+~~~~~
+
+- A 0 % sale tax with súhrnný výkaz code 2 (a service with its place of
+  supply in another member state, § 15 ods. 1) or 1 (first buyer of a
+  trojstranný obchod) is on no row of the DPH return (poučenie: r13 exempt
+  supplies, r14 § 43 goods, r15 transport and export). An untagged one is
+  therefore no longer reported as missing from the return by the readiness
+  panel or by TAX_NO_TAGS. Code 0 (goods) still is.
+
 [19.0.1.7.0] — 2026-11-29
 -------------------------
 

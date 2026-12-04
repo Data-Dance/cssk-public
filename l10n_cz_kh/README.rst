@@ -96,7 +96,7 @@ How the module fills each section. Amounts are split into the basic rate (20 % a
    * - B.3
      - One total of all other received invoices with VAT.
 
-A supplier from another member state registered for Czech VAT and invoicing under its CZ number makes a domestic supply: the VAT number on the document, not the partner's country, decides. A zero-rated issued invoice to a partner in another member state is left out of the statement (it belongs in the EC sales list); one that charges Czech VAT is a domestic supply and is reported in A.4/A.5. An import of goods (§ 23) is not reported in the kontrolní hlášení at all.
+A supplier from another member state registered for Czech VAT and invoicing under its CZ number makes a domestic supply: the VAT number on the document, not the partner's country, decides. A zero-rated issued invoice to a partner in another member state is left out of the statement (it belongs in the EC sales list); one that charges Czech VAT is a domestic supply and is reported in A.4/A.5. An import of goods (§ 23) is not reported in the kontrolní hlášení at all, and neither is triangular trade as the middle party (§ 17): its acquisition (ř. 30) is not taxed on your side and its supply (ř. 31) goes on the EC sales list.
 
 The 10 000 CZK limit is measured on the **whole** document including VAT; lines without VAT are not reported but still count towards it. A line with no VAT is never reported in A.4/A.5 or B.2/B.3.
 
@@ -144,7 +144,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_kh``
-- **Version:** 19.0.1.13.0
+- **Version:** 19.0.1.14.1
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_kv_kh_base``, ``l10n_cz``, ``l10n_cz_statutory``

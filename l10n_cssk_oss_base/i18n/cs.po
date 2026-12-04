@@ -1180,3 +1180,18 @@ msgstr ""
 "Kontroly obsahu, které poslední export nezablokovaly, ale před podáním je "
 "třeba je projít, každá na samostatném řádku. Obnovují se při každém "
 "exportu; prázdné, pokud poslední export žádné nenašel."
+
+#. module: l10n_cssk_oss_base
+#: model:ir.model.fields,field_description:l10n_cssk_oss_base.field_cssk_oss_return__cssk_readiness_blocking
+msgid "Cssk Readiness Blocking"
+msgstr "Připravenost: blokuje"
+
+#. module: l10n_cssk_oss_base
+#: model:ir.model.fields,field_description:l10n_cssk_oss_base.field_cssk_oss_return__cssk_readiness_count
+msgid "Cssk Readiness Count"
+msgstr "Připravenost: počet položek"
+
+#. module: l10n_cssk_oss_base
+#: model:ir.model.fields,field_description:l10n_cssk_oss_base.field_cssk_oss_return__cssk_readiness_html
+msgid "Filing readiness"
+msgstr "Připravenost k podání"

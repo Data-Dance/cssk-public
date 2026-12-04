@@ -12,7 +12,7 @@ import hashlib
 import json
 import re
 from calendar import monthrange
-from datetime import date, timedelta
+from datetime import date
 from decimal import Decimal
 from lxml import etree
 from markupsafe import Markup
@@ -21,6 +21,7 @@ from odoo import _, api, fields, models, Command
 from odoo.exceptions import AccessError, UserError
 from odoo.tools import file_open
 from odoo.tools.translate import LazyTranslate
+from odoo.addons.l10n_cssk_core.public_holidays import next_working_day
 from odoo.addons.l10n_cssk_core.tools import split_street
 
 from .calculation import calculate_vehicle, cents, settle_return, validate_schedule
@@ -39,10 +40,10 @@ def dated(value):
 
 
 def ordinary_deadline(year):
-    value = date(year+1, 1, 31)
-    while value.weekday() > 4:
-        value += timedelta(days=1)
-    return value  # No Slovak public holiday falls on 31 January / 1–2 February.
+    """31 January of the next year (§ 9 ods. 2 zák. 361/2014 Z. z.), moved
+    to the next working day under § 27 ods. 4 zák. 563/2009 Z. z. when it
+    falls on a Saturday, a Sunday or a deň pracovného pokoja."""
+    return next_working_day(date(year + 1, 1, 31), 'SK')
 
 
 def default_schedule():
@@ -231,14 +232,39 @@ class VehicleTaxReturn(models.Model):
             raise UserError(_('A retained vehicle tax filing cannot be deleted.'))
         return super().unlink()
 
+    def _l10n_sk_dmv_company_in_scope(self):
+        """Whether the company is a filer this form edition supports: a
+        Slovak legal entity keeping its books in euro."""
+        self.ensure_one()
+        company = self.company_id
+        return (company.country_id.code == 'SK' and company.currency_id.name == 'EUR'
+                and company.partner_id.is_company)
+
+    def _l10n_sk_dmv_dic_ok(self):
+        self.ensure_one()
+        return bool(re.fullmatch(r'[0-9]{10}', self.company_id.l10n_sk_dic or ''))
+
+    def _l10n_sk_dmv_missing_address(self):
+        """The fields of the registered office the form needs and the company
+        lacks, by field name."""
+        self.ensure_one()
+        return [name for name in ('name', 'street', 'zip', 'city') if not self.company_id[name]]
+
+    def _l10n_sk_dmv_version_ok(self):
+        """Whether the form edition covers the year and carries the original
+        official schema."""
+        self.ensure_one()
+        version = self.version_id
+        return not (version.date_from > self.date_from or (version.date_to and version.date_to < self.date_to)
+                    or version.xml_root_element != 'dokument'
+                    or hashlib.sha256(base64.b64decode(version.xml_schema_data or b'')).hexdigest() != SCHEMA_HASH)
+
     def _preflight(self):
         self.ensure_one()
         company = self.company_id
-        if (company.country_id.code != 'SK' or company.currency_id.name != 'EUR'
-                or not company.partner_id.is_company or not self.scope_reviewed or not self.scope_evidence):
+        if not self._l10n_sk_dmv_company_in_scope() or not self.scope_reviewed or not self.scope_evidence:
             raise UserError(_('Review an ordinary Slovak legal-entity calendar-year return in EUR and the complete taxable fleet.'))
-        if not (re.fullmatch(r'[0-9]{10}', company.l10n_sk_dic or '')
-                and company.name and company.street and company.zip and company.city):
+        if not self._l10n_sk_dmv_dic_ok() or self._l10n_sk_dmv_missing_address():
             raise UserError(_('Complete the company DIČ and registered address before calculating vehicle tax.'))
         if (not self.representative_surname or not self.representative_firstname
                 or not self.advances_evidence or not self.projection_evidence):
@@ -250,9 +276,7 @@ class VehicleTaxReturn(models.Model):
                     or not self.refund_request_date or self.refund_request_date > self.declaration_date):
                 raise UserError(_('Review the overpayment request date, evidence and a valid IBAN belonging to the filing company.'))
         version = self.version_id
-        if (version.date_from > self.date_from or (version.date_to and version.date_to < self.date_to)
-                or version.xml_root_element != 'dokument'
-                or hashlib.sha256(base64.b64decode(version.xml_schema_data or b'')).hexdigest() != SCHEMA_HASH):
+        if not self._l10n_sk_dmv_version_ok():
             raise UserError(_('Select the reviewed DMVv25 edition and its original official XML schema for this year.'))
         previous = self.original_return_id
         if self.filing_type == 'regular' and previous:
@@ -405,7 +429,12 @@ class VehicleTaxReturn(models.Model):
         return proof
 
     def _cssk_preflight_export(self):
-        # DzMV identifies the filer by DIČ. VAT registration is not required.
+        # DzMV identifies the filer by DIČ. VAT registration is not required
+        # (``_cssk_filer_needs_company_vat``). The company's master data is
+        # refused first, by the same items the readiness panel shows
+        # (models/vehicle_tax_readiness.py); ``_preflight`` asks the same
+        # predicates again at calculation.
+        self._cssk_raise_readiness()
         self._check_proof()
         return True
 
@@ -583,6 +612,45 @@ class VehicleTaxReturn(models.Model):
             'message': _('Projected tax was suggested from the known vehicles. Review the complete next January fleet, additions, disposals and rate edition before calculating the return.')}}
 
 
+    def _l10n_sk_dmv_vehicle_problem(self, vehicle, year=None, schedule=None, allow_empty_year=False):
+        """Why the fleet import leaves ``vehicle`` out of this return, or
+        ``False``. The readiness panel asks it with ``allow_empty_year``: whether
+        the fleet record carries what the computation needs, not whether the
+        vehicle is taxable in the year, and for a return not yet given a year
+        or an edition (Settings) with its own."""
+        self.ensure_one()
+        year = year or self.year
+        schedule = schedule or self.version_id.schedule
+        if not vehicle.company_id:
+            return _('No company assigned; assign the owning company before import.')
+        if vehicle.l10n_sk_tax_exempt or vehicle.l10n_sk_not_taxable_reason:
+            return _('Exempt or outside scope: %s', vehicle.l10n_sk_not_taxable_reason or
+                     _('exemption evidence missing'))
+        if vehicle.l10n_sk_dmv_taxpayer not in ('a', 'b') or vehicle.l10n_sk_eu_category not in (
+                'L1e', 'L2e', 'L3e', 'L4e', 'L5e', 'L6e', 'L7e', 'M1', 'N1'):
+            return _('Missing category or outside the supported L/M1/N1 taxpayer a/b scope.')
+        try:
+            facts = vehicle._l10n_sk_vehicle_tax_facts()
+            if not facts['registration_number'].strip():
+                raise UserError(_('Vehicle registration number is missing.'))
+            if facts['category'] == 'N1' and (facts['axles'] < 1 or not 0 < facts['weight_kg'] <= 3500):
+                raise UserError(_('An N1 vehicle needs documented axles and maximum permissible mass up to 3500 kg.'))
+            calculate_vehicle(year=year,
+                category='L' if facts['category'].startswith('L') else facts['category'],
+                first_registered=fields.Date.to_date(facts['first_registered']),
+                liability_from=fields.Date.to_date(facts['liability_from']),
+                liability_to=fields.Date.to_date(facts['liability_to']) or None,
+                propulsion=facts['propulsion'], engine_cm3=facts['engine_cm3'],
+                power_kw=facts['power_kw'], weight_kg=facts['weight_kg'], schedule=schedule,
+                allow_empty_year=allow_empty_year)
+        except AccessError:
+            raise
+        except UserError as error:
+            return str(error)
+        except (ValueError, TypeError, KeyError) as error:
+            return self._calculation_error(error)
+        return False
+
     def action_add_fleet_vehicles(self):
         self.ensure_one()
         self._check_edit_lines()
@@ -593,35 +661,7 @@ class VehicleTaxReturn(models.Model):
         skipped = []
         imported = 0
         for vehicle in vehicles - self.line_ids.vehicle_id:
-            reason = False
-            if not vehicle.company_id:
-                reason = _('No company assigned; assign the owning company before import.')
-            elif vehicle.l10n_sk_tax_exempt or vehicle.l10n_sk_not_taxable_reason:
-                reason = _('Exempt or outside scope: %s', vehicle.l10n_sk_not_taxable_reason or
-                           _('exemption evidence missing'))
-            elif vehicle.l10n_sk_dmv_taxpayer not in ('a', 'b') or vehicle.l10n_sk_eu_category not in (
-                    'L1e', 'L2e', 'L3e', 'L4e', 'L5e', 'L6e', 'L7e', 'M1', 'N1'):
-                reason = _('Missing category or outside the supported L/M1/N1 taxpayer a/b scope.')
-            else:
-                try:
-                    facts = vehicle._l10n_sk_vehicle_tax_facts()
-                    if not facts['registration_number'].strip():
-                        raise UserError(_('Vehicle registration number is missing.'))
-                    if facts['category'] == 'N1' and (facts['axles'] < 1 or not 0 < facts['weight_kg'] <= 3500):
-                        raise UserError(_('An N1 vehicle needs documented axles and maximum permissible mass up to 3500 kg.'))
-                    calculate_vehicle(year=self.year,
-                        category='L' if facts['category'].startswith('L') else facts['category'],
-                        first_registered=fields.Date.to_date(facts['first_registered']),
-                        liability_from=fields.Date.to_date(facts['liability_from']),
-                        liability_to=fields.Date.to_date(facts['liability_to']) or None,
-                        propulsion=facts['propulsion'], engine_cm3=facts['engine_cm3'],
-                        power_kw=facts['power_kw'], weight_kg=facts['weight_kg'], schedule=self.version_id.schedule)
-                except AccessError:
-                    raise
-                except UserError as error:
-                    reason = str(error)
-                except (ValueError, TypeError, KeyError) as error:
-                    reason = self._calculation_error(error)
+            reason = self._l10n_sk_dmv_vehicle_problem(vehicle)
             if reason:
                 skipped.append('%s: %s' % (vehicle.license_plate or vehicle.display_name, reason))
                 continue

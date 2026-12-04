@@ -142,7 +142,9 @@ not the partner's country, decides. A zero-rated issued invoice to a partner
 in another member state is left out of the statement (it belongs in the EC
 sales list); one that charges Czech VAT is a domestic supply and is reported in
 A.4/A.5. An import of goods (§ 23) is not reported in the kontrolní hlášení at
-all.
+all, and neither is triangular trade as the middle party (§ 17): its
+acquisition (ř. 30) is not taxed on your side and its supply (ř. 31) goes on
+the EC sales list.
 
 The 10 000 CZK limit is measured on the **whole** document including VAT;
 lines without VAT are not reported but still count towards it. A line with no

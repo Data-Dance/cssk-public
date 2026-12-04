@@ -1,7 +1,7 @@
 ---
 title: Motor vehicle tax — DMVv25
 summary: Prepare Slovak calendar-year motor vehicle tax from the native fleet register.
-verified: 19.0.1.0.1
+verified: 19.0.1.1.0
 ---
 
 Accounting → Reporting → Statutory Reports → Motor vehicle tax.
@@ -55,6 +55,28 @@ event dates to statutory month boundaries. No trip-log module is required.
 5. Download the XML. An unfiled calculation/export becomes stale if its facts,
    company identification, template or edition change. Reset and recalculate.
 
+## Filing readiness {#readiness}
+
+The form shows, above the sheet, what the company still lacks for the return.
+The same items block calculation and the XML export, and the export raises them
+with the same message before anything else. Settings → Accounting → Statutory
+filing readiness shows the same line for the company.
+
+- Blocks: the company is not a Slovak legal entity keeping its books in euro;
+  its DIČ is not ten digits; its registered office lacks the name, street, ZIP
+  or town; the form edition does not cover the year or its schema is not the
+  original official one.
+- Check (draft returns only): fleet vehicles of the company, or of no company,
+  that the fleet import would leave out of the return, each with the import's
+  own reason: no first registration, no reviewed liability start and evidence,
+  no category or one outside L/M1/N1, no cylinder capacity, motor power or
+  mass, no company. A vehicle recorded as exempt or outside the scope with its
+  evidence is not named, nor is a complete vehicle that is merely not taxable
+  in the year. More than ten are named in one item.
+
+The company's VAT number is not asked for: the return identifies the filer by
+its DIČ.
+
 ## Corrections and retained filings {#corrections}
 
 Recording a filing requires a reference and actual confirmation evidence.
@@ -63,6 +85,10 @@ workers. Use a correction linked to that original for subsequent filings.
 This action records a fact; it does not transmit the return. The exact XML,
 calculation and source workpaper are retained. A filed return cannot be edited,
 reset or deleted. Its download does not reinterpret today's company data.
+
+The ordinary deadline is 31 January of the following year (section 9(2) of
+Act 361/2014), moved to the next working day when it is a Saturday, a Sunday
+or a day of rest (Tax Code section 27(4)): 1 February 2027 for 2026.
 
 Prepare a separate **corrective** return before the ordinary deadline; it is a
 complete replacement. After that deadline use **additional**, with discovery

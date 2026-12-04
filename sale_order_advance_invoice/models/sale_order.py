@@ -1231,8 +1231,7 @@ class SaleOrder(models.Model):
         AccountTax = self.env['account.tax']
         order_lines = self.order_line.filtered(lambda l: not l.display_type and not l.is_advance_tracking)
         base_lines = [line._prepare_base_line_for_taxes_computation() for line in order_lines]
-        AccountTax._add_tax_details_in_base_lines(base_lines, self.company_id)
-        AccountTax._round_base_lines_tax_details(base_lines, self.company_id)
+        AccountTax._cssk_add_tax_details(base_lines, self.company_id)
         down_payment_base_lines = AccountTax._prepare_down_payment_lines(
             base_lines=base_lines,
             company=self.company_id,

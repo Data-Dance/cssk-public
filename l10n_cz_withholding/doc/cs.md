@@ -1,7 +1,7 @@
 ---
 title: CZ Daň vybíraná srážkou — vyúčtování, oznámení o příjmech do zahraničí, hlášení o zajištění daně
 summary: Roční vyúčtování daně vybírané srážkou podle zvláštní sazby daně (§ 38d odst. 9 zákona o daních z příjmů), po měsících z účtu srážkové daně, exportované jako XML struktury EPO DPSVD2; oznámení o příjmech plynoucích do zahraničí (§ 38da, DPSHL1) a hlášení o provedení srážky zajištění daně (§ 38e, DPSZD1), jedno za poplatníka a úhradu. Každé se ověřuje proti úřednímu XSD.
-verified: 19.0.1.1.2
+verified: 19.0.1.2.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -148,6 +148,11 @@ poplatník, jeden druh příjmu a jedna úhrada.
 | zdaněný | s daní: do konce měsíce následujícího po měsíci, v němž měla být sražena | datum úhrady, daň, ř. 29 a 29a, úhrady |
 | osvobozený licenční poplatek, dividenda, úrok | do 31. ledna následujícího roku | jen rok, sazbu 0, žádnou daň ani úhrady |
 
+Připadne-li lhůta na sobotu, neděli nebo svátek, je jejím posledním dnem
+nejblíže následující pracovní den (§ 33 odst. 4 daňového řádu): osvobozený
+příjem roku 2025 se oznamoval do pondělí 2. února 2026. Posouvá se zobrazená
+lhůta; ř. 29a nese splatnost tak, jak ji stanoví § 38d odst. 3.
+
 Osvobozené úroky se oznamují jen za měsíce, ve kterých u poplatníka
 přesáhnou 300 000 Kč (§ 38da odst. 5 písm. a); formulář to připomene,
 měsíc nesčítá. **Následné oznámení** se vytvoří z podaného oznámení: je to
@@ -170,12 +175,30 @@ srážku hlásí současně s platbou (odst. 6; tiskopis 25 5477).
    zadejte.
 4. Vyplňte den účetního případu (ř. 10), den rozhodný pro srážku (ř. 11)
    a po zaplacení den odvodu (ř. 12). Zobrazená lhůta je konec měsíce
-   následujícího po rozhodném dni.
+   následujícího po rozhodném dni, z dne pracovního klidu posunutý na
+   nejbližší pracovní den.
 5. **Zkontrolovat**, **Exportovat XML**, načíst, **Označit jako podané**.
 
 Řádné hlášení za rezidenta Unie nebo EHP se odmítne. Sazba **E** (0 %) je
 určena pro **Následné hlášení**, které ruší nesprávně provedené zajištění,
 a jen pro ně.
+
+## Připravenost k podání {#readiness}
+
+Vyúčtování i oba dokumenty ukazují nad listem, co společnosti pro ně ještě
+chybí. Nastavení → Účetnictví → Připravenost k podání ukazuje jeden
+řádek za každý tiskopis.
+
+- Brání exportu: chybí místně příslušný finanční úřad (c_ufo_cil) nebo jej
+  nelze podat, a chybí DIČ. Export je odmítal už dříve; kontrola dokumentů teď
+  uvádí tytéž položky doslova, místo druhého testu finančního úřadu.
+- Zkontrolovat: není nastaveno, kdo podává (právnická nebo fyzická osoba), a
+  chybí jméno fyzické osoby nebo oprávněné osoby, stejně jako u tiskopisů DPH,
+  protože všechny tři nesou stejnou větu P.
+- Zkontrolovat, jen u vyúčtování: účetní zápisy ve stavu návrhu na jeho účtech
+  srážkové daně od začátku období do data „Úhrady do“, které výpočet vynechá; a
+  účet sdílený s vyúčtováním druhého druhu příjmů za týž rok, které by stejnou
+  daň započetlo v obou.
 
 ## Omezení {#limitations}
 

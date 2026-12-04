@@ -4,7 +4,7 @@
     "name": "Attendance Kiosk: Reason for Leaving (CZ/SK)",
     "summary": "Pick a Time Off reason when checking out at the attendance "
     "kiosk; a draft time off is created for HR to approve.",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Human Resources/Attendances",
     "author": "Data Dance s.r.o.",
     "website": "https://github.com/Data-Dance/l10n_cssk",

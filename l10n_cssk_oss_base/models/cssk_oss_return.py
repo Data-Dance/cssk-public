@@ -95,6 +95,9 @@ class CsskOssReturn(models.Model):
     _order = "date_from desc, id desc"
 
     _cssk_form_label = _lt("OSS VAT return")
+    # The export's master-data checks go through the shared readiness
+    # (l10n_cssk_core), so the form can show them.
+    _cssk_readiness_enabled = True
     _cssk_xml_name_fallback = "oss_return"
 
     name = fields.Char(compute="_compute_name")
@@ -666,7 +669,14 @@ class CsskOssReturn(models.Model):
     @staticmethod
     def _cssk_oss_due_date(year, quarter):
         """Filing deadline of a quarter's return: the end of the next month
-        (Art. 369f of the Directive; CZ § 110zc odst. 1)."""
+        (Art. 369f of the Directive; CZ § 110zc odst. 1).
+
+        Deliberately NOT moved off a weekend or a public holiday: the date
+        is fixed by EU law, not by the national tax procedure codes (SK § 27
+        ods. 4 DP, CZ § 33 odst. 4 DŘ), and the Commission's OSS portal says
+        there is no change to the deadline when it falls on a weekend or a
+        public holiday. ``l10n_cssk_core.public_holidays`` is the helper for
+        the national deadlines."""
         # Day after the quarter, one month on, one day back — in three steps,
         # because relativedelta applies months BEFORE days within one object
         # (30. 9. + (1 day, 1 month) is 31. 10., minus a day is 30. 10.).

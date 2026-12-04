@@ -261,7 +261,21 @@ class CSSKFsStatement(models.Model):
     # ------------------------------------------------------------------
     # Compute
     # ------------------------------------------------------------------
-    def _cssk_preflight_export(self):
+    _cssk_readiness_enabled = True
+
+    def _cssk_filer_needs_company_vat(self):
+        """Either identifier satisfies this form; see
+        ``_cssk_readiness_issues``."""
+        self.ensure_one()
+        return False
+
+    def _cssk_readiness_needs_ico(self):
+        return True
+
+    def _cssk_readiness_needs_person_type(self):
+        return True
+
+    def _cssk_readiness_issues(self):
         """Statement identification is the DIČ, not the IČ DPH.
 
         The SK headers (Úč POD, Úč FO) file ``l10n_sk_dic`` and fall back to
@@ -272,18 +286,26 @@ class CSSKFsStatement(models.Model):
         detection: it lives in ``l10n_sk_base``, which a Czech-only
         deployment does not install.
         """
-        for rec in self:
-            company = rec.company_id
-            if not ((getattr(company, "l10n_sk_dic", False) or "").strip()
-                    or (company.vat or "").strip()):
-                raise UserError(_(
+        issues = super()._cssk_readiness_issues()
+        company = self.company_id
+        if not ((getattr(company, "l10n_sk_dic", False) or "").strip()
+                or (company.vat or "").strip()):
+            issues.append(self._cssk_readiness_item(
+                "fs_dic", _(
                     "Company '%(company)s' has neither a Tax ID (DIČ) nor a "
                     "VAT number set, but the financial statements XML must "
                     "carry the filer's tax identification. Set 'Tax ID (DIČ)' "
                     "or 'Tax ID' (VAT) on the company (Settings → Users & "
                     "Companies → Companies → %(company)s) and export again.",
-                    company=company.display_name))
-        return True
+                    company=company.display_name),
+                company, blocking=True))
+        return issues
+
+    def _cz_requires_tax_authority(self):
+        """The Czech statements travel inside the DPPO envelope and carry no
+        c_ufo of their own (l10n_cz_statutory asks; without it installed
+        this is never called)."""
+        return False
 
     def action_compute_lines(self):
         self._cssk_check_not_legacy(_("recomputed"))

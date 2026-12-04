@@ -37,9 +37,47 @@ class TestPaymentSymbols(AccountTestInvoicingCommon):
         self.assertEqual(invoice.l10n_cssk_variable_symbol, digits[-10:])
         self.assertTrue(len(invoice.l10n_cssk_variable_symbol) <= 10)
 
-    def test_vs_vendor_bill_from_ref(self):
-        bill = self._invoice(move_type="in_invoice", ref="FA-2026/00042")
-        self.assertEqual(bill.l10n_cssk_variable_symbol, "202600042")
+    def test_vs_vendor_bill_from_payment_reference(self):
+        # Real-world shape: ref is the supplier's order number, the VS was
+        # typed into payment_reference.
+        bill = self._invoice(
+            move_type="in_invoice",
+            ref="4700001579_NAK1064",
+            payment_reference="648748",
+        )
+        self.assertEqual(bill.l10n_cssk_variable_symbol, "648748")
+        bill.payment_reference = "2026 118 164"
+        self.assertEqual(bill.l10n_cssk_variable_symbol, "2026118164")
+
+    def test_vs_vendor_bill_payment_reference_decides_alone(self):
+        # A non-symbol in payment_reference means "no VS" — neither its own
+        # digits nor the ref's are used.
+        for reference in ("NEPLATIT 2026117724", "RF18539007547034", "12345678901"):
+            bill = self._invoice(
+                move_type="in_invoice", ref="81603559", payment_reference=reference
+            )
+            self.assertFalse(bill.l10n_cssk_variable_symbol, reference)
+
+    def test_vs_vendor_bill_from_ref_only_when_a_symbol(self):
+        bill = self._invoice(move_type="in_invoice", ref="81603559")
+        self.assertEqual(bill.l10n_cssk_variable_symbol, "81603559")
+        for ref in ("FA-2026/00042", "ODV262652", "4700001579_NAK1064"):
+            bill = self._invoice(move_type="in_invoice", ref=ref)
+            self.assertFalse(bill.l10n_cssk_variable_symbol, ref)
+
+    def test_vs_vendor_bill_own_number_is_not_a_reference(self):
+        # Automations commonly copy the bill's own number into an empty
+        # payment_reference; that must not block the ref.
+        bill = self._invoice(move_type="in_invoice", ref="81603559")
+        bill.action_post()
+        bill.payment_reference = bill.name
+        self.assertEqual(bill.l10n_cssk_variable_symbol, "81603559")
+
+    def test_vs_customer_invoice_ignores_payment_reference(self):
+        invoice = self._invoice(payment_reference="999")
+        invoice.action_post()
+        digits = "".join(ch for ch in invoice.name if ch.isdigit())[-10:]
+        self.assertEqual(invoice.l10n_cssk_variable_symbol, digits)
 
     def test_refund_vs_policy_own_and_origin(self):
         invoice = self._invoice()
@@ -198,7 +236,9 @@ class TestPaymentSymbols(AccountTestInvoicingCommon):
         return wizard._create_payments()
 
     def test_payment_symbols_from_single_bill(self):
-        bill = self._invoice(move_type="in_invoice", ref="FA-2026/00042")
+        bill = self._invoice(
+            move_type="in_invoice", ref="FA-2026/00042", payment_reference="202600042"
+        )
         bill.l10n_cssk_constant_symbol = "0308"
         bill.action_post()
         payment = self._register_payment(bill)
@@ -206,8 +246,8 @@ class TestPaymentSymbols(AccountTestInvoicingCommon):
         self.assertEqual(payment.l10n_cssk_constant_symbol, "0308")
 
     def test_payment_symbols_dropped_on_mixed_batch(self):
-        bill_a = self._invoice(move_type="in_invoice", ref="FA-1")
-        bill_b = self._invoice(move_type="in_invoice", ref="FA-2")
+        bill_a = self._invoice(move_type="in_invoice", payment_reference="1111")
+        bill_b = self._invoice(move_type="in_invoice", payment_reference="2222")
         (bill_a + bill_b).action_post()
         wizard = self.env["account.payment.register"].with_context(
             active_model="account.move", active_ids=(bill_a + bill_b).ids

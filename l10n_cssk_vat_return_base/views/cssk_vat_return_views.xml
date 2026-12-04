@@ -75,6 +75,16 @@
                 </header>
                 <!-- What the last export did not block but someone must read
                      before filing (cssk.statutory.submission.mixin). -->
+                <!-- What this company still lacks for the form to export: the
+                     same checks the export enforces (cssk_filing_readiness.py
+                     in l10n_cssk_core). Non-blocking: it informs, the export
+                     refuses. -->
+                <field name="cssk_readiness_count" invisible="1"/>
+                <div class="alert alert-warning mb-0" role="status"
+                     name="cssk_readiness_panel"
+                     invisible="not cssk_readiness_count">
+                    <field name="cssk_readiness_html" nolabel="1" readonly="1"/>
+                </div>
                 <div class="alert alert-warning mb-0" role="alert"
                      name="cssk_export_warnings_banner"
                      invisible="not cssk_export_warnings">

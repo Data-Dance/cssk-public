@@ -1,7 +1,7 @@
 ---
 title: SK Daňové priznanie k DPH
 summary: Slovenské daňové priznanie k DPH vypočítané z daňových značiek slovenskej účtovej osnovy Odoo, vo vzore platnom pre dané obdobie, exportované ako XML finančnej správy a overené voči jej XSD.
-verified: 19.0.1.17.0
+verified: 19.0.1.19.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -19,7 +19,9 @@ Dodáva:
   vlastný význam;
 - riadok rozdielu dodatočného daňového priznania doplnený z pôvodného
   priznania;
-- nákupné dane pre **služby prijaté z EÚ**, ktoré štandardná osnova nemá;
+- nákupné dane pre **služby prijaté z EÚ**, ktoré štandardná osnova nemá, a
+  nákupnú daň 0 % pre [nákupy mimo predmetu dane v tuzemsku](#out-of-scope)
+  (letenka, zahraničné mýto);
 - sprievodcu **opravou odpočítanej dane podľa § 53b** pri nezaplatených
   faktúrach;
 - archivované sadzby spred roka 2025 (20 % a 10 %) na import starších dokladov.
@@ -195,6 +197,26 @@ Na produktoch – službách nastavte ako daň dodávateľa daň *S*. Na faktúr
 dodávateľa z EÚ ju fiškálna pozícia nahradí daňou *EÚ S*; tovar si ponechá
 svoju daň a ide ďalej do riadkov 07/08. Dane sa doplnia každej slovenskej
 spoločnosti pri inštalácii a aktualizácii modulu, len ak chýbajú.
+
+## Nákupy mimo predmetu dane v tuzemsku {#out-of-scope}
+
+Letenka sa zdaňuje tam, kde sa preprava uskutoční (§ 16 ods. 4), zahraničné
+mýto alebo diaľničná známka nesie DPH cudzieho štátu (§ 16 ods. 1): ani jedno
+nemá slovenskú DPH a ani jedno sa nesamozdaňuje. Zaúčtovaný úplne bez dane
+taký riadok vyzerá presne ako zabudnuté samozdanenie a kontroly (guardrails)
+ho označia. Modul preto pridáva nákupnú daň **0 % MIMO** („Nákup mimo
+predmetu dane v tuzemsku“):
+
+- 0 %, pre služby aj tovar, nemapuje ju žiadna fiškálna pozícia;
+- **bez daňovej mriežky** – zámerne: nákup nie je v žiadnom riadku priznania,
+  v žiadnom oddiele KV DPH ani v súhrnnom výkaze. Panel pripravenosti aj
+  kontroly považujú nákupnú daň 0 % bez mriežky za plnenie mimo predmetu
+  dane, nie za daň chýbajúcu v priznaní.
+
+Použite ju len na nákupy bez slovenskej DPH a bez samozdanenia. Služba od
+dodávateľa z EÚ s miestom dodania na Slovensku patrí pod *EÚ S* (vyššie), nie
+sem. Daň sa doplní každej slovenskej spoločnosti pri inštalácii a
+aktualizácii modulu, len ak chýba.
 
 ## Oslobodené plnenia: riadky 13, 14 a 15 {#exempt-rows}
 

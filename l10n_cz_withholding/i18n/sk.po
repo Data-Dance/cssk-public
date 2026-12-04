@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 19:14+0000\n"
+"POT-Creation-Date: 2026-12-01 09:24+0000\n"
 "PO-Revision-Date: 2026-11-25 19:14+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15,6 +15,21 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_readiness.py:0
+msgid ""
+"%(count)d journal entries dated from %(date_from)s to %(date_to)s are still "
+"in draft on the withholding account(s) %(accounts)s. The statement reads "
+"posted entries only, so the tax withheld or paid by them is left out of it. "
+"Post them, or delete those that are not real, and compute again."
+msgstr ""
+"%(count)d účtovných zápisov s dátumom od %(date_from)s do %(date_to)s je "
+"stále v stave návrhu na účtoch zrážkovej dane %(accounts)s. Vyúčtovanie číta"
+" iba zaúčtované zápisy, takže daň nimi zrazená alebo odvedená v ňom chýba. "
+"Zaúčtujte ich, alebo vymažte tie, ktoré nie sú skutočné, a vyúčtovanie znova"
+" vypočítajte."
 
 #. module: l10n_cz_withholding
 #. odoo-python
@@ -483,6 +498,22 @@ msgid "Created on"
 msgstr "Vytvorené"
 
 #. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__cssk_readiness_blocking
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__cssk_readiness_blocking
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__cssk_readiness_blocking
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__cssk_readiness_blocking
+msgid "Cssk Readiness Blocking"
+msgstr "Pripravenosť: blokuje"
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__cssk_readiness_count
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__cssk_readiness_count
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__cssk_readiness_count
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__cssk_readiness_count
+msgid "Cssk Readiness Count"
+msgstr "Pripravenosť: počet položiek"
+
+#. module: l10n_cz_withholding
 #: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_correction__currency_id
 #: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__currency_id
 #: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement_line__currency_id
@@ -703,6 +734,14 @@ msgstr "História podaní"
 #: model_terms:ir.ui.view,arch_db:l10n_cz_withholding.l10n_cz_withholding_statement_view_form
 msgid "Filing"
 msgstr "Podanie"
+
+#. module: l10n_cz_withholding
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__cssk_readiness_html
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_notice__cssk_readiness_html
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_securing__cssk_readiness_html
+#: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__cssk_readiness_html
+msgid "Filing readiness"
+msgstr "Pripravenosť na podanie"
 
 #. module: l10n_cz_withholding
 #: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_document__message_follower_ids
@@ -1422,12 +1461,6 @@ msgstr ""
 "sumy."
 
 #. module: l10n_cz_withholding
-#. odoo-python
-#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
-msgid "The company has no tax office (c_ufo_cil)."
-msgstr "Spoločnosť nemá finančný úrad (c_ufo_cil)."
-
-#. module: l10n_cz_withholding
 #: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_correction__amount
 msgid ""
 "The correction; with a minus the overpayment of tax withheld too high that "
@@ -1447,6 +1480,16 @@ msgstr "Chýba dátum uskutočnenia účtovného prípadu (ř. 10)."
 #: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
 msgid "The date of the payment is in the future."
 msgstr "Dátum úhrady je v budúcnosti."
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
+msgid ""
+"The date the securing was paid to the tax office (ř. 12) is missing; the "
+"hlášení is filed with the payment (§ 38e odst. 6)."
+msgstr ""
+"Chýba dátum odvodu zabezpečenia správcovi dane (ř. 12); hlásenie sa podáva "
+"súčasne s platbou (§ 38e odst. 6)."
 
 #. module: l10n_cz_withholding
 #: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__decisive_date
@@ -1675,6 +1718,21 @@ msgid ""
 "person."
 msgstr ""
 "Typ poplatníka a meno sa nezhodujú v tom, či je daňovník fyzickou osobou."
+
+#. module: l10n_cz_withholding
+#. odoo-python
+#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_readiness.py:0
+msgid ""
+"The withholding account(s) %(accounts)s of this statement are also those of "
+"%(other)s, which is for the other kind of income. Each statement reads "
+"everything on its accounts, so the same tax is counted in both. Book each "
+"kind of income on its own sub-account of 342 and choose it on its statement."
+msgstr ""
+"Účty zrážkovej dane %(accounts)s tohto vyúčtovania sú zároveň účtami "
+"vyúčtovania %(other)s, ktoré je za druhý druh príjmov. Každé vyúčtovanie "
+"číta všetko, čo je na jeho účtoch, takže rovnaká daň sa započíta v oboch. "
+"Účtujte každý druh príjmov na vlastný analytický účet 342 a ten vyberte v "
+"jeho vyúčtovaní."
 
 #. module: l10n_cz_withholding
 #. odoo-python
@@ -2021,10 +2079,12 @@ msgstr ""
 #: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_notice__filing_deadline
 msgid ""
 "§ 38da odst. 2: with the tax for taxed income; 31 January of the next year "
-"for exempt income."
+"for exempt income. A Saturday, a Sunday or a svátek moves it to the next "
+"working day (§ 33 odst. 4 daňového řádu)."
 msgstr ""
 "§ 38da odst. 2: pri zdanenom príjme spolu s daňou; pri oslobodenom príjme do"
-" 31. januára nasledujúceho roka."
+" 31. januára nasledujúceho roka. Sobota, nedeľa alebo sviatok ju posúva na "
+"najbližší pracovný deň (§ 33 odst. 4 daňového řádu)."
 
 #. module: l10n_cz_withholding
 #: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__rate_code
@@ -2043,10 +2103,13 @@ msgstr ""
 #: model:ir.model.fields,help:l10n_cz_withholding.field_l10n_cz_withholding_securing__filing_deadline
 msgid ""
 "§ 38e odst. 6: the end of the month after the one the securing was due in; "
-"the hlášení is filed with the payment."
+"the hlášení is filed with the payment. A Saturday, a Sunday or a svátek "
+"moves it to the next working day (§ 33 odst. 4 daňového řádu)."
 msgstr ""
 "§ 38e odst. 6: koniec mesiaca nasledujúceho po mesiaci, v ktorom vznikla "
-"povinnosť zabezpečenie zraziť; hlásenie sa podáva súčasne s platbou."
+"povinnosť zabezpečenie zraziť; hlásenie sa podáva súčasne s platbou. Sobota,"
+" nedeľa alebo sviatok ju posúva na najbližší pracovný deň (§ 33 odst. 4 "
+"daňového řádu)."
 
 #. module: l10n_cz_withholding
 #: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__payment_cutoff
@@ -2305,13 +2368,3 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cz_withholding.field_l10n_cz_withholding_statement__balance
 msgid "ř. 5 (ř. 4 − ř. 1)"
 msgstr ""
-
-#. module: l10n_cz_withholding
-#. odoo-python
-#: code:addons/l10n_cz_withholding/models/l10n_cz_withholding_document.py:0
-msgid ""
-"The date the securing was paid to the tax office (ř. 12) is missing; the "
-"hlášení is filed with the payment (§ 38e odst. 6)."
-msgstr ""
-"Chýba dátum odvodu zabezpečenia správcovi dane (ř. 12); hlásenie sa podáva "
-"súčasne s platbou (§ 38e odst. 6)."

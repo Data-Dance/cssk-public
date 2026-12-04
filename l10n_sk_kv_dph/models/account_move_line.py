@@ -168,6 +168,16 @@ class AccountMoveLine(models.Model):
             # question will want to know the population is not uniform.)
             if is_outbound and not self._cssk_bears_vat():
                 return False
+            # A received credit note for a purchase outside the scope of
+            # Slovak VAT (a flight, a foreign toll: an untagged 0 % purchase
+            # tax, l10n_sk_vat_return's 0 % MIMO) corrects no deduction and
+            # nothing B.1 / B.2 / B.3 could ever have reported. Narrower than
+            # a rate test on purpose, for the reasons above: a 0 % tax that
+            # carries a tax grid is still reported as before.
+            if (is_inbound and not is_reverse_charge
+                    and not self._cssk_bears_vat()
+                    and self._cssk_out_of_scope_purchase()):
+                return False
             # A credit note to a customer who is not a taxable person corrects
             # a D.2 supply, so it is reported in D.2 — the aggregate takes it
             # with its negative sign. C.1 corrects what A.1 / A.2 reported,
@@ -180,6 +190,10 @@ class AccountMoveLine(models.Model):
             # customer by definition, and its corrections stay in C.1.
             if (is_outbound and not is_reverse_charge
                     and not self._cssk_customer_is_taxable_person()):
+                # A refund through the register is negative turnover, which
+                # D.1 nets ("tržby znížené o sumu záporného obratu").
+                if self._cssk_is_cash_register_sale(move):
+                    return "D.1"
                 return "D.2"
             return "C.1" if is_outbound else "C.2"
 
@@ -266,6 +280,8 @@ class AccountMoveLine(models.Model):
             # outlier, not the rule. (An EU customer who IS VAT-registered
             # never gets here — the supply is zero-rated and excluded above.)
             if not self._cssk_customer_is_taxable_person():
+                if self._cssk_is_cash_register_sale(move):
+                    return "D.1"
                 return "D.2"
             return "A.1"
 
@@ -322,6 +338,29 @@ class AccountMoveLine(models.Model):
         # B.2 — standard received invoice with input VAT deduction.
         return "B.2"
 
+    def _cssk_is_cash_register_sale(self, move):
+        """A taxed sale booked straight into a CASH journal, not invoiced.
+
+        Such an entry is a pokladničný doklad (cash voucher) for a retail
+        sale, and a payer may take cash for a sale only through an eKasa
+        register (zákon č. 289/2008 Z. z., § 3), so its turnover is the eKasa
+        turnover of oddiel D.1 (§ 78a ods. 8 písm. a)). KROS Omega files
+        it the same way: its VAT-type x document-book matrix
+        (``T033_TypCiastka.C201_Oddiel1``) defaults the cash book (PD) with
+        a non-business customer to D1, against D2 for an issued invoice.
+
+        Deliberately narrow:
+        - an INVOICE stays in D.2 even when it is paid in cash. eKasa records
+          that payment as a "úhrada faktúry" receipt, which is not turnover;
+        - only a journal of type ``cash``. A sale journal used for an eKasa
+          register still needs ``cssk_control_section_override = 'D.1'``,
+          and Point of Sale sessions go through ``l10n_sk_kv_dph_pos``;
+        - a business customer still files A.1 / C.1 (the caller only asks
+          for customers who are not taxable persons).
+        """
+        self.ensure_one()
+        return move.move_type == "entry" and move.journal_id.type == "cash"
+
     def _cssk_customer_is_taxable_person(self):
         """Best available answer to "is the customer a zdaniteľná osoba?".
 
@@ -364,6 +403,19 @@ class AccountMoveLine(models.Model):
         return bool(self._cssk_taxes().filtered(
             lambda t: t.amount_type == "percent" and t.amount
         ))
+
+    def _cssk_out_of_scope_purchase(self):
+        """Whether every tax of this line is a 0 % purchase tax carrying no
+        tax grid at all: a purchase outside the scope of VAT, which no tax
+        report reads. The guardrail TAX_NO_TAGS and the VAT return's
+        readiness check read an untagged 0 % purchase tax the same way."""
+        self.ensure_one()
+        taxes = self._cssk_taxes()
+        return bool(taxes) and all(
+            t.type_tax_use == "purchase" and not t.amount
+            and not (t.invoice_repartition_line_ids
+                     | t.refund_repartition_line_ids).tag_ids
+            for t in taxes)
 
     def _cssk_is_eu_counterparty(self):
         """Whether the counterparty is in another EU member state.

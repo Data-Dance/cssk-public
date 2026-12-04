@@ -1,6 +1,6 @@
 {
     "name": "Slovakia — Financial transaction tax",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.2.0",
     "summary": "Reviewed native-ledger DFT sources and OZNDFTv26",
     "category": "Accounting/Localizations/Reporting",
     "author": "Data Dance s.r.o., votrelec",

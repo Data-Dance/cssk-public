@@ -8,6 +8,64 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.4.0] — 2026-12-03
+-------------------------
+
+Fixed
+~~~~~
+
+- **An attempt is on record before the request leaves, and one sender holds a
+  message at a time.** ``_send`` takes the row ``FOR UPDATE NOWAIT``, sends
+  only from ``draft`` / ``to_send`` / ``retry`` / ``error``, and commits the
+  counted attempt (its UUID, its XML, the new state ``sending`` with
+  ``next_attempt`` past the timeout) before the HTTP request; until that
+  moment nobody else sends it. A worker that dies or a
+  transaction that is lost after the gateway answered now leaves a message the
+  scheduled job resends with ``prvni_zaslani=false``; before, the lost attempt
+  was not counted and the sale went out a second time as a first sending. A
+  second press of *Send to EET* on an accepted message, or the job and a
+  button reaching the same message together, no longer sends twice. *Send to
+  EET* is hidden on a rejected message, which goes through *Requeue*.
+  Verification-mode messages are not committed mid-way (they are sent inside
+  the certificate-renewal cycle).
+- **The answer is checked against the request.** An answer whose header echoes
+  another ``uuid_zpravy``, a confirmation that echoes none (mandatory there,
+  interface description 3.4.2), or a production message answered with the
+  non-production flag, is stored but not taken as an acceptance: no POK, the
+  message is retried. The response signature is still not verified.
+- **Retry cadence follows § 20 ("bezodkladně po pominutí příčiny").** 30 s, 1,
+  2, 4 and then every 5 minutes, before and after the 48 hours; it was 2 → 60
+  minutes, then hourly. So that a long outage does not turn into a queue of
+  timeouts, the scheduled job stops at the first message of an environment
+  whose gateway cannot be reached and leaves the rest due: one probe per run,
+  and the whole queue the moment it gets through.
+- **Message timestamps are written in the company's time zone**
+  (``partner_id.tz``, else Europe/Prague) instead of the current user's. The
+  cashier sent ``dat_trzby`` as ``…+01:00`` and the scheduled job repeated the
+  same instant as ``…+00:00``, so the Data block of a repeat was not the text
+  of the first sending, which the methodology (ch. 6) requires it to be.
+- Queued messages (back-office payments, stornos) **wake the scheduled job**
+  for the moment they fall due instead of waiting for its next two-minute run.
+
+Added
+~~~~~
+
+- **Certificate warnings.** The certificate shows the environment it was
+  *issued for*, read from its certificate policy, and a warning on the
+  certificate and in the settings when it was issued for the other environment
+  than recorded, when the company sends to another environment than its
+  selected certificate, or when the EIČ in the certificate is not the
+  company's. Warnings only, nothing is refused. The playground policy arc is
+  confirmed on the official test certificates; the production arc is its
+  sibling and still has to be confirmed on a real certificate. A migration
+  fills *Issued for* on the certificates already stored.
+
+Carry-over to 18.0 and 17.0
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Everything in 19.0.1.4.0 is owed to both. Not checked on those branches when
+this was written: read their ``_send`` and scheduled job first.
+
 Added
 ~~~~~
 

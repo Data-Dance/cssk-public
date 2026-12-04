@@ -138,6 +138,8 @@ The form follows the **filing deadline**, not the period. Oznámenie MF/014310/2
 
 An extension under `§ 49 ods. 3 <https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/#paragraf-49.odsek-3>`__ extends the deadline itself, and the oznámenie speaks of the last day of the deadline without excluding an extended one, so the module reads an extension as moving the form too. Enter the extended deadline in **Applicable legal filing deadline**; leave it empty for the ordinary deadline. A period ending on 30 September 2026 extended to 31 March 2027 therefore needs the 2026 form. The day you actually file changes nothing.
 
+Either deadline, ordinary or extended, that falls on a Saturday, a Sunday or a day of rest moves to the next working day (`§ 27 ods. 4 <https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/#paragraf-27.odsek-4>`__ of the daňový poriadok), and that working day is the last day of the deadline the oznámenie keys on: the 2028 return is due on 3 April 2029, past Saturday 31 March and Easter Monday. 31 December 2026 is a Thursday, so the 2026 cutoff above does not move.
+
 Every edition that overlaps the period stays offered while the deadline ends by 31 December 2026, so a fiscal year 1 July 2024 – 30 June 2025 is offered both *DPPO 2024* and *DPPO 2025*, and you choose. Only *DPPO 2025* is offered past its own validity, for the 2026 periods in the table. When the deadline ends later, only the 2026 form is offered, whatever the period. A return already on *DPPO 2025* whose extended deadline is entered later refuses to export, and so does one on the 2026 form whose deadline ends earlier.
 
 The published **MF/014309/2026-721** form has a native calculation registry and a working paper copy; its electronic schema is a separate publication step (see `the published-form section <#published-2026>`__).
@@ -410,7 +412,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_dppo``
-- **Version:** 19.0.1.8.0
+- **Version:** 19.0.1.8.1
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_income_tax_base``, ``l10n_sk``, ``l10n_sk_base``

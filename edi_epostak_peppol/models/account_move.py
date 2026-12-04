@@ -12,6 +12,12 @@ explicit choice instead.
 
 from odoo import models
 
+# SAPI POST /document/send: "Pole payload (celé UBL XML vrátane príloh BG-24
+# v cbc:EmbeddedDocumentBinaryObject) môže mať najviac 22 MB" — the parameter
+# table gives it as 23068672 chars, larger returns 413 SAPI-DOC-016. The same
+# on production and sandbox. https://epostak.sk/api/docs, read 2026-12-02.
+EPOSTAK_MAX_PAYLOAD = 23068672
+
 
 class AccountMove(models.Model):
     _inherit = "account.move"
@@ -36,3 +42,8 @@ class AccountMove(models.Model):
         if msg.provider != "epostak":
             return super()._peppol_send(msg)
         return msg._enqueue_send(self.env["epostak.connector"])
+
+    def _peppol_max_payload_size(self, provider):
+        if provider == "epostak":
+            return EPOSTAK_MAX_PAYLOAD
+        return super()._peppol_max_payload_size(provider)

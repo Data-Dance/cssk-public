@@ -33,21 +33,71 @@ from odoo.exceptions import UserError
 class CsskStatutorySubmissionMixin(models.AbstractModel):
     _inherit = "cssk.statutory.submission.mixin"
 
-    def _cssk_preflight_export(self):
-        res = super()._cssk_preflight_export()
-        for rec in self:
-            company = getattr(rec, "company_id", None)
-            if company is None:
-                continue
-            # Gate on the COMPANY's fiscal country, not on the record: this
-            # module can be installed on a database that also files Slovak
-            # statements, and those carry no c_ufo at all.
-            if company.account_fiscal_country_id.code != "CZ":
-                continue
-            if not rec._cz_requires_tax_authority():
-                continue
-            rec._cz_check_tax_authority(company)
-        return res
+    #: The forms whose header is the shared ``VetaP`` built by
+    #: ``res.company._l10n_cz_epo_vetap``: who files, as a legal entity
+    #: (with the oprávněná osoba) or as a natural person (with a name).
+    _CZ_VETAP_MODELS = ("cssk.vat.return", "cssk.control.statement",
+                        "cssk.ec.summary.statement")
+
+    def _cssk_readiness_issues(self):
+        """The competent finanční úřad (blocking, as the export has always
+        refused without it) and, for the DPH forms, who files (advisory)."""
+        issues = super()._cssk_readiness_issues()
+        company = getattr(self, "company_id", None)
+        # Gate on the COMPANY's fiscal country, not on the record: this
+        # module can be installed on a database that also files Slovak
+        # statements, and those carry no c_ufo at all.
+        if not company or company.account_fiscal_country_id.code != "CZ":
+            return issues
+        if self._cz_requires_tax_authority():
+            message = self._cz_tax_authority_problem(company)
+            if message:
+                issues.append(self._cssk_readiness_item(
+                    "cz_tax_office", message,
+                    company.l10n_cssk_tax_authority_id
+                    if company.l10n_cssk_tax_authority_id
+                    and company.l10n_cssk_tax_authority_id.country_code == "CZ"
+                    and not company.l10n_cssk_tax_authority_id.submission_code
+                    else company,
+                    blocking=True))
+        if self._name in self._CZ_VETAP_MODELS:
+            issues += self._cz_vetap_issues(company)
+        return issues
+
+    def _cssk_readiness_needs_person_type(self):
+        if (self._name in self._CZ_VETAP_MODELS
+                and self.company_id.account_fiscal_country_id.code == "CZ"):
+            return True
+        return super()._cssk_readiness_needs_person_type()
+
+    def _cz_vetap_issues(self, company):
+        """Advisory: a VetaP the portal would refuse or mis-file.
+
+        Unset, the person type files as a legal entity (typ_ds P), which is
+        the core of the check above; a natural person needs a name, a legal
+        entity the person entitled to sign for it.
+        """
+        if not company.l10n_cssk_person_type_id:
+            return []
+        if company._l10n_cz_epo_is_natural_person():
+            if not (company.l10n_cz_epo_first_name
+                    and company.l10n_cz_epo_last_name):
+                return [self._cssk_readiness_item(
+                    "cz_natural_person_name", _(
+                        "%(company)s files as a natural person (typ_ds F), "
+                        "but its first name and surname (Jméno, Příjmení) "
+                        "are not filled in on the company.",
+                        company=company.display_name), company)]
+            return []
+        if not (company.l10n_cz_epo_signatory_first_name
+                and company.l10n_cz_epo_signatory_last_name):
+            return [self._cssk_readiness_item(
+                "cz_signatory", _(
+                    "%(company)s files as a legal entity, but the person "
+                    "entitled to sign for it (Oprávněná osoba – jméno, "
+                    "příjmení) is not filled in on the company.",
+                    company=company.display_name), company)]
+        return []
 
     def _cz_requires_tax_authority(self):
         """Whether this form carries the competent office (``c_ufo``).
@@ -61,34 +111,40 @@ class CsskStatutorySubmissionMixin(models.AbstractModel):
     def _cz_check_tax_authority(self, company):
         """Raise a named error unless ``company`` can render a valid c_ufo."""
         self.ensure_one()
+        message = self._cz_tax_authority_problem(company)
+        if message:
+            raise UserError(message)
+
+    def _cz_tax_authority_problem(self, company):
+        """Why ``company`` cannot render a valid c_ufo, or ``False``."""
         authority = company.l10n_cssk_tax_authority_id
         if not authority:
-            raise UserError(_(
+            return _(
                 "Company '%(company)s' has no competent tax office (finanční "
                 "úřad) set, but every Czech EPO submission must carry its "
                 "code in the XML header (c_ufo). Set 'Tax authority' on the "
                 "company (Settings → Users & Companies → Companies → "
                 "%(company)s) and export again.",
-                company=company.display_name))
+                company=company.display_name)
         if authority.country_code != "CZ":
-            raise UserError(_(
+            return _(
                 "Company '%(company)s' is a Czech filer, but its tax office "
                 "'%(authority)s' is not a Czech one. A Czech EPO submission "
                 "must name a finanční úřad. Pick a Czech office and export "
                 "again.",
                 company=company.display_name,
-                authority=authority.display_name))
+                authority=authority.display_name)
         code = authority.submission_code or ""
         if not code:
-            raise UserError(_(
+            return _(
                 "Tax office '%(authority)s' has no submission code, but it is "
                 "what the Czech EPO submission emits as c_ufo. Set "
                 "'Submission code' on the office and export again.",
-                authority=authority.display_name))
+                authority=authority.display_name)
         if not (code.isdigit() and len(code) <= 3):
             parent = authority.parent_authority_id
             if parent and (parent.submission_code or "").isdigit():
-                raise UserError(_(
+                return _(
                     "Tax office '%(authority)s' is a territorial workplace "
                     "(územní pracoviště), and its code %(code)s cannot be "
                     "used as c_ufo — that field takes the regional finanční "
@@ -97,10 +153,11 @@ class CsskStatutorySubmissionMixin(models.AbstractModel):
                     "separate 'Tax office' field, which the XML emits as "
                     "c_pracufo.",
                     authority=authority.display_name, code=code,
-                    parent=parent.display_name))
-            raise UserError(_(
+                    parent=parent.display_name)
+            return _(
                 "Tax office '%(authority)s' has submission code %(code)s, "
                 "which the Czech EPO submission cannot emit as c_ufo — that "
                 "field takes at most 3 digits (xs:decimal, totalDigits=3). "
                 "Correct the office's 'Submission code' and export again.",
-                authority=authority.display_name, code=code))
+                authority=authority.display_name, code=code)
+        return False

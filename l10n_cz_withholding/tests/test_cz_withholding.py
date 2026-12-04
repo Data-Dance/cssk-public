@@ -402,3 +402,105 @@ class TestCzWithholding(AccountTestInvoicingCommon):
         self.assertEqual(row.get("kc_dpsi07"), "2000.00")
         self.assertEqual(row.get("kc_dpsi08a"), "13000.00")
         self.assertEqual(row.get("cj_dpsi07"), "1234567/25/2001-52521-108052")
+
+    # ------------------------------------------------------------------
+    # Readiness: the panel names what the export refuses in the company's
+    # master data and what the computation leaves out. Matched on the items'
+    # keys and on the message the export raises, never on English text; the
+    # messages are compared in Czech where Czech is installed.
+    # ------------------------------------------------------------------
+    def _lang_env(self, record):
+        lang = "cs_CZ" if self.env["res.lang"].search_count(
+            [("code", "=", "cs_CZ"), ("active", "=", True)]) else "en_US"
+        return record.with_context(lang=lang)
+
+    @staticmethod
+    def _keys(record, blocking=None):
+        return {
+            item["key"] for item in record._cssk_readiness_issues()
+            if blocking is None or item["blocking"] == blocking
+        }
+
+    def test_readiness_a_ready_company_blocks_nothing_and_exports(self):
+        self._withhold("2025-03-20", 1500.0)
+        statement = self._statement()
+        self.assertFalse(self._keys(statement, blocking=True))
+        statement.action_compute()
+        self._exported(statement)
+
+    def test_readiness_a_missing_tax_office_blocks_and_the_export_says_so(self):
+        self._withhold("2025-03-20", 1500.0)
+        statement = self._statement()
+        statement.action_compute()
+        self.company.l10n_cssk_tax_authority_id = False
+        statement = self._lang_env(statement)
+        item = next(i for i in statement._cssk_readiness_issues()
+                    if i["key"] == "cz_tax_office")
+        self.assertTrue(item["blocking"])
+        self.assertTrue(statement.cssk_readiness_blocking)
+        with self.assertRaises(UserError) as caught:
+            statement.action_export_xml()
+        self.assertIn(item["message"], str(caught.exception))
+        self.assertEqual(statement.state, "preview")
+
+    def test_readiness_who_files_is_asked_as_on_the_dph_forms(self):
+        statement = self._statement()
+        self.company.l10n_cssk_person_type_id = False
+        self.assertIn("person_type", self._keys(statement, blocking=False))
+        self.company.l10n_cssk_person_type_id = self.env.ref(
+            "l10n_cssk_core.cz_person_type_po")
+        self.assertFalse({"person_type", "cz_signatory"}
+                         & self._keys(statement))
+        self.company.l10n_cz_epo_signatory_last_name = False
+        self.assertIn("cz_signatory", self._keys(statement, blocking=False))
+
+    def test_readiness_a_draft_entry_on_the_account_is_named(self):
+        statement = self._statement()
+        self.assertNotIn("cz_wht_draft_entries", self._keys(statement))
+        draft = self.env["account.move"].create({
+            "move_type": "entry", "journal_id": self.misc.id,
+            "date": "2025-06-10",
+            "line_ids": [
+                Command.create({"account_id": self.payable.id,
+                                "debit": 300.0}),
+                Command.create({"account_id": self.tax_fo.id,
+                                "credit": 300.0}),
+            ]})
+        # Another kind's account, and a payment after the cutoff: not read.
+        for day, account in (("2025-06-10", self.tax_po),
+                             ("2026-03-02", self.tax_fo)):
+            self.env["account.move"].create({
+                "move_type": "entry", "journal_id": self.misc.id,
+                "date": day,
+                "line_ids": [
+                    Command.create({"account_id": self.payable.id,
+                                    "debit": 10.0}),
+                    Command.create({"account_id": account.id,
+                                    "credit": 10.0}),
+                ]})
+        items = [i for i in statement._cssk_readiness_issues()
+                 if i["key"] == "cz_wht_draft_entries"]
+        self.assertEqual([(i["model"], i["res_id"], i["blocking"])
+                          for i in items],
+                         [("account.move", draft.id, False)])
+        draft.action_post()
+        self.assertNotIn("cz_wht_draft_entries", self._keys(statement))
+
+    def test_readiness_an_account_shared_by_both_kinds_is_named(self):
+        fo = self._statement()
+        po = self._statement(income_kind="771",
+                             account_ids=[Command.set(self.tax_po.ids)])
+        self.assertNotIn("cz_wht_shared_account", self._keys(fo))
+        po.account_ids = [Command.set((self.tax_po | self.tax_fo).ids)]
+        items = [i for i in fo._cssk_readiness_issues()
+                 if i["key"] == "cz_wht_shared_account"]
+        self.assertEqual([(i["model"], i["res_id"], i["blocking"])
+                          for i in items],
+                         [("l10n.cz.withholding.statement", po.id, False)])
+        self.assertIn("cz_wht_shared_account", self._keys(po))
+
+    def test_readiness_the_form_carries_the_panel(self):
+        arch = self.env["l10n.cz.withholding.statement"].get_views(
+            [(False, "form")])["views"]["form"]["arch"]
+        self.assertIsNotNone(etree.fromstring(arch).find(
+            ".//div[@name='cssk_readiness_panel']"))

@@ -1,7 +1,7 @@
 ---
 title: SK Single-Entry Financial Statements (Úč FO)
 summary: The účtovná závierka of a Slovak self-employed person keeping single-entry books — the výkaz o príjmoch a výdavkoch from the cash journal and the výkaz o majetku a záväzkoch from the ledger, exported as the official UZFOv14 file.
-verified: 19.0.1.1.2
+verified: 19.0.1.1.3
 ---
 
 ## What it is for {#purpose}
@@ -55,8 +55,10 @@ All references are to the [Accounting Act](law:sk/2002/431).
    [module:l10n_sk_base](module:l10n_sk_base); without it the *Tax ID* with
    its `SK` prefix removed — the export refuses to run with neither),
    *Company ID* (IČO), name, address — the house number at the end of
-   *Street* (*Hlavná 12*) — phone and e-mail, and the SK NACE code when
-   [module:partner_nace](module:partner_nace) is installed.
+   *Street* (*Hlavná 12*) — phone and e-mail, and the SK NACE code
+   (*NACE (main activity)* on the company's contact, from
+   [module:partner_nace](module:partner_nace)). Finančná správa's form
+   refuses a závierka without SK NACE.
 
 ## Preparing the závierka {#usage}
 
@@ -130,7 +132,7 @@ Submitted** (see [the framework guide](module:l10n_cssk_fs_base#filing)).
 - The kind of závierka (*Druh závierky (Úč FO)* on the statement:
   riadna, mimoriadna or priebežná) is yours to set; it defaults to riadna.
   The date of compilation is the day of the export. Without a NACE code the
-  optional SK NACE element is left out.
+  SK NACE element is left out, and the form will refuse the file.
 - Maturity is not read from the accounts: long-term deposits and loans need a
   manual figure.
 - Nothing is submitted from Odoo.

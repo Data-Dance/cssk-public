@@ -1,7 +1,7 @@
 ---
 title: SK účtovná závierka v jednoduchom účtovníctve (Úč FO)
 summary: Účtovná závierka SZČO v jednoduchom účtovníctve — výkaz o príjmoch a výdavkoch z peňažného denníka a výkaz o majetku a záväzkoch z účtovníctva, exportované ako oficiálny súbor UZFOv14.
-verified: 19.0.1.1.2
+verified: 19.0.1.1.3
 ---
 
 ## Na čo slúži {#purpose}
@@ -56,8 +56,10 @@ Ak nie je uvedené inak, odkazy sú na [zákon o účtovníctve](law:sk/2002/431
 2. **Údaje spoločnosti pre hlavičku**: DIČ (pole *DIČ* z modulu
    [module:l10n_sk_base](module:l10n_sk_base); ak chýba, *Tax ID* bez
    predpony `SK` — bez oboch export neprebehne), *IČO*, meno, adresa — číslo
-   domu na konci poľa *Ulica* (*Hlavná 12*) — telefón a e-mail a kód SK NACE,
-   ak je nainštalovaný modul [module:partner_nace](module:partner_nace).
+   domu na konci poľa *Ulica* (*Hlavná 12*) — telefón a e-mail a kód SK NACE
+   (*NACE (main activity)* na kontakte spoločnosti, z modulu
+   [module:partner_nace](module:partner_nace)). Formulár finančnej správy
+   závierku bez SK NACE odmietne.
 
 ## Príprava závierky {#usage}
 
@@ -129,7 +131,8 @@ podané** (pozri [príručku mechanizmu](module:l10n_cssk_fs_base#filing)).
 
 - Druh závierky (*Druh závierky (Úč FO)* na výkaze: riadna, mimoriadna
   alebo priebežná) nastavujete vy; predvolená je riadna. Deň zostavenia je
-  deň exportu. Bez kódu NACE sa nepovinný prvok SK NACE vynechá.
+  deň exportu. Bez kódu NACE sa prvok SK NACE vynechá
+  a formulár súbor odmietne.
 - Splatnosť sa z účtov nezisťuje: dlhodobé vklady a úvery treba presunúť
   ručne zadanou sumou.
 - Z Odoo sa nič nepodáva.

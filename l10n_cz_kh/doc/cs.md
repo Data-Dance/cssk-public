@@ -135,7 +135,9 @@ pod českým DIČ, uskutečňuje tuzemské plnění: rozhoduje DIČ na dokladu, 
 země partnera. Vydaný doklad s nulovou sazbou partnerovi z jiného členského
 státu se do hlášení neuvádí (patří do souhrnného hlášení); doklad s českou
 DPH je tuzemské plnění a uvede se v A.4/A.5. Dovoz zboží (§ 23) se do
-kontrolního hlášení neuvádí vůbec.
+kontrolního hlášení neuvádí vůbec, a stejně tak třístranný obchod v roli
+prostřední osoby (§ 17): pořízení (ř. 30) u vás daň nezakládá a dodání
+(ř. 31) patří do souhrnného hlášení.
 
 Hranice 10 000 Kč se měří na **celém** dokladu včetně daně; řádky bez DPH se
 neuvádějí, ale do hranice se započítají. Řádek bez DPH se do A.4/A.5 ani

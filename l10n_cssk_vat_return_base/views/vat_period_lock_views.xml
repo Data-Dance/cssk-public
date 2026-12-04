@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Data Dance s.r.o.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- The switch sits in the Czech / Slovak Localization block of
+         l10n_cssk_core, next to the other VAT-period settings. -->
+    <record id="res_config_settings_view_form_vat_period_lock" model="ir.ui.view">
+        <field name="name">res.config.settings.form.cssk.vat.period.lock</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="l10n_cssk_core.res_config_settings_view_form_cssk"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='cssk_vat_claim_period_basis']" position="after">
+                <setting id="cssk_vat_submit_locks_tax"
+                         string="A submitted VAT return locks its period"
+                         help="Marking a VAT return submitted sets the tax return lock date to the end of its period (never earlier than it is). A later change in the period needs a lock date exception: time-limited, with a reason, logged.">
+                    <field name="cssk_vat_submit_locks_tax"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="cssk_vat_return_view_form_period_lock" model="ir.ui.view">
+        <field name="name">cssk.vat.return.form.period.lock</field>
+        <field name="model">cssk.vat.return</field>
+        <field name="inherit_id" ref="cssk_vat_return_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_create_amendment']" position="after">
+                <button name="action_cssk_open_lock_exception_wizard" type="object"
+                        string="Allow changes in this period"
+                        groups="account.group_account_manager"
+                        invisible="state != 'submitted'"/>
+                <field name="cssk_can_unlock" invisible="1"/>
+                <button name="action_cssk_open_unlock_wizard" type="object"
+                        string="Unlock period"
+                        groups="account.group_account_manager"
+                        invisible="not cssk_can_unlock"/>
+                <field name="cssk_corrective_needs_exception" invisible="1"/>
+                <button name="action_cssk_open_lock_exception_wizard" type="object"
+                        string="Allow changes in this period" class="btn-primary"
+                        groups="account.group_account_manager"
+                        invisible="not cssk_corrective_needs_exception"/>
+            </xpath>
+            <!-- The choice is the return's, defaulted from the company, and
+                 fixed once the return is submitted. -->
+            <xpath expr="//field[@name='statement_type_id']" position="after">
+                <field name="cssk_lock_on_submit"
+                       readonly="state not in ('draft', 'preview', 'exported')"
+                       invisible="legacy"/>
+            </xpath>
+            <!-- A corrective return replaces the filed one until the filing
+                 deadline, and correcting the books for it is legitimate:
+                 but the period is locked, so say how to open it. -->
+            <xpath expr="//div[@name='cssk_export_warnings_banner']" position="before">
+                <div class="alert alert-info mb-0" role="alert"
+                     name="cssk_corrective_lock_banner"
+                     invisible="not cssk_corrective_needs_exception">
+                    The taxes of this period are locked, because its return was
+                    submitted. A corrective return can still replace it until
+                    <field name="cssk_filing_deadline" readonly="1" class="oe_inline"/>,
+                    and to correct a document in the period first, an accounting
+                    administrator grants a lock date exception ("Allow changes
+                    in this period"). After the deadline, file an additional
+                    return instead.
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="cssk_vat_unlock_wizard_view_form" model="ir.ui.view">
+        <field name="name">cssk.vat.unlock.wizard.form</field>
+        <field name="model">cssk.vat.unlock.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Unlock period">
+                <p class="text-muted">
+                    This undoes the tax lock this return's submission set: the
+                    lock date goes back to the end of the period of the latest
+                    other submitted return that locks its period, or is cleared
+                    when there is none. A change to a filed period still belongs
+                    on a corrective or additional return.
+                </p>
+                <group>
+                    <field name="return_id" readonly="1"/>
+                    <field name="reason"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Unlock"
+                            class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="cssk_vat_lock_exception_wizard_view_form" model="ir.ui.view">
+        <field name="name">cssk.vat.lock.exception.wizard.form</field>
+        <field name="model">cssk.vat.lock.exception.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Allow changes in this period">
+                <p class="text-muted">
+                    This grants Odoo's own lock date exception: the period of
+                    this return opens for the chosen users until it expires,
+                    and the exception is logged on the company. It lowers one
+                    date, so it opens every period from this one up to the
+                    current lock date, not this period alone. A change to a
+                    filed period belongs on a corrective return before the
+                    filing deadline, or an additional one after it.
+                </p>
+                <group>
+                    <field name="return_id" readonly="1"/>
+                    <field name="applies_to" widget="radio"/>
+                    <field name="duration"/>
+                    <field name="reason"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Grant"
+                            class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

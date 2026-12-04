@@ -1,6 +1,6 @@
 {
     "name": "Slovakia — Účtovná závierka v jednoduchom účtovníctve",
-    "version": "19.0.1.1.2",
+    "version": "19.0.1.1.3",
     "summary": "The closing a SZČO keeping jednoduché účtovníctvo files: výkaz "
                "o príjmoch a výdavkoch from the peňažný denník, výkaz o majetku "
                "a záväzkoch from the ledger.",
@@ -34,7 +34,7 @@ XSD-validated export.
     "website": "https://www.datadance.eu",
     "license": "AGPL-3",
     "category": "Accounting/Localizations",
-    "depends": ["l10n_cssk_fs_base", "l10n_sk_cash_journal"],
+    "depends": ["l10n_cssk_fs_base", "l10n_sk_cash_journal", "partner_nace"],
     "data": [
         "report/l10n_sk_ju_zavierka_templates.xml",
         "data/cssk_uzfo_v14_version_data.xml",

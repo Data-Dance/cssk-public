@@ -138,7 +138,9 @@ msgstr ""
 msgid ""
 "Payments made in person / on premises (cash, card, QR) are recorded by EET "
 "2.0. Disable for remote payments that are out of scope (no physical "
-"contact)."
+"contact). A customer-account method (no journal) starts disabled: nothing is"
+" received at the till, and the money is recorded when the customer settles "
+"the account."
 msgstr ""
 
 #. module: l10n_cz_eet2_pos

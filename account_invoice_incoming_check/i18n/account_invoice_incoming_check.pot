@@ -1,0 +1,216 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_invoice_incoming_check
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 15:22+0000\n"
+"PO-Revision-Date: 2026-12-03 15:22+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: account_invoice_incoming_check
+#: model_terms:ir.ui.view,arch_db:account_invoice_incoming_check.view_move_form
+msgid "<span>Arrived through:</span>"
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#: model_terms:ir.ui.view,arch_db:account_invoice_incoming_check.view_move_form
+msgid ""
+"<strong>To check.</strong>\n"
+"                        <span>This bill arrived automatically and nobody has checked it yet. Compare it with the document, then mark it as checked, confirm it or cancel it.</span>"
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields.selection,name:account_invoice_incoming_check.selection__account_move__incoming_channel__ai
+msgid "AI extraction"
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#: model_terms:ir.ui.view,arch_db:account_invoice_incoming_check.view_account_invoice_filter
+msgid "Arrived Automatically"
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_bank_statement_line__incoming_channel
+#: model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_move__incoming_channel
+#: model_terms:ir.ui.view,arch_db:account_invoice_incoming_check.view_account_invoice_filter
+msgid "Arrived Through"
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#: model_terms:ir.ui.view,arch_db:account_invoice_incoming_check.account_journal_dashboard_kanban_view
+msgid "Bills that arrived automatically and are waiting to be checked"
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_journal__display_name
+#: model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_move__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_bank_statement_line__incoming_document_due_date
+#: model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_move__incoming_document_due_date
+msgid "Due Date on the Document"
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields.selection,name:account_invoice_incoming_check.selection__account_move__incoming_channel__peppol
+msgid "E-invoice (Peppol)"
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields.selection,name:account_invoice_incoming_check.selection__account_move__incoming_channel__email
+msgid "E-mail"
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields,help:account_invoice_incoming_check.field_account_bank_statement_line__incoming_channel
+#: model:ir.model.fields,help:account_invoice_incoming_check.field_account_move__incoming_channel
+msgid "How this bill reached the system when nobody entered it by hand."
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_journal__id
+#: model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_move__id
+msgid "ID"
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#: model:ir.model,name:account_invoice_incoming_check.model_account_journal
+msgid "Journal"
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#: model:ir.model,name:account_invoice_incoming_check.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid "Lines without a tax: %(count)s."
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#: model_terms:ir.ui.view,arch_db:account_invoice_incoming_check.view_move_form
+msgid "Mark as Checked"
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid ""
+"Not auto-posted: the bill arrived automatically and is waiting to be "
+"checked."
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_bank_statement_line__incoming_check_warnings
+#: model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_move__incoming_check_warnings
+msgid "Points to Check"
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid ""
+"The bank account %(account)s is new for this supplier: it is on no earlier "
+"posted bill and is not marked as trusted."
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields,help:account_invoice_incoming_check.field_account_bank_statement_line__incoming_to_check
+#: model:ir.model.fields,help:account_invoice_incoming_check.field_account_move__incoming_to_check
+msgid ""
+"The bill arrived automatically and nobody has checked it yet. Marking it as "
+"checked, confirming it or cancelling it removes the flag."
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid "The bill has no lines."
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid ""
+"The document states a total of %(stated)s, the bill comes to %(computed)s."
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid "The document states the due date %(stated)s, the bill has %(date)s."
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid ""
+"The due date %(date)s differs from %(expected)s, the date the supplier's "
+"payment terms (%(term)s) give."
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid "The due date %(date)s has already passed."
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields,help:account_invoice_incoming_check.field_account_bank_statement_line__incoming_document_due_date
+#: model:ir.model.fields,help:account_invoice_incoming_check.field_account_move__incoming_document_due_date
+msgid ""
+"The due date the received document states, kept to compare with the due date"
+" on the bill."
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid "The supplier was not recognised."
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields,help:account_invoice_incoming_check.field_account_bank_statement_line__incoming_document_total
+#: model:ir.model.fields,help:account_invoice_incoming_check.field_account_move__incoming_document_total
+msgid ""
+"The total the received document states, kept to compare with the total "
+"computed from the bill's lines."
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid "This is the first bill from this supplier."
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_bank_statement_line__incoming_to_check
+#: model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_move__incoming_to_check
+#: model_terms:ir.ui.view,arch_db:account_invoice_incoming_check.account_journal_dashboard_kanban_view
+#: model_terms:ir.ui.view,arch_db:account_invoice_incoming_check.view_account_invoice_filter
+msgid "To Check"
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#: model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_bank_statement_line__incoming_document_total
+#: model:ir.model.fields,field_description:account_invoice_incoming_check.field_account_move__incoming_document_total
+msgid "Total on the Document"
+msgstr ""
+
+#. module: account_invoice_incoming_check
+#. odoo-python
+#: code:addons/account_invoice_incoming_check/models/account_move.py:0
+msgid "none"
+msgstr ""

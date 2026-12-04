@@ -84,11 +84,33 @@ class TestPrehladManual(TransactionCase):
             manual_child_bonus=100.0)
         decl.action_generate()
         root = self._root(decl)
-        self.assertEqual(root.findtext("telo/cast1/r05"), "40.00")
+        self.assertEqual(root.findtext("telo/cast1/r05"), "-40.00",
+                         "r. 5 is printed '(-)', r. 8 = r. 4 + r. 5")
         self.assertEqual(root.findtext("telo/cast1/r08"), "0.00")
         self.assertEqual(root.findtext("telo/cast2/rA"), "100.00")
         self.assertEqual(root.findtext("telo/cast2/rB"), "40.00")
         self.assertEqual(root.findtext("telo/cast2/rC"), "60.00")
+
+    def test_what_the_fs_eform_refused(self):
+        """PREHLADv26 (pfseform …/INE/form.624.html), 2026-11-28: the form's
+        own check refused the phone over 13 characters, and "Riadok 8 =
+        639.34 = (r.4 +/- r.5 +/- r.6 +/- r.7)" with "ak na r.5 je suma
+        záporná, tak na r.B je suma kladná": r. 5 is the bonus with a minus."""
+        self.company.phone = "+421 2 1234 5678"
+        decl = self._prehlad(
+            manual_taxable_income=4416.50, manual_tax_advance=539.34,
+            manual_child_bonus=100.0)
+        decl.action_generate()
+        root = self._root(decl)
+        self.assertEqual(root.findtext("hlavicka/tel"), "+421212345678")
+        self.assertEqual(root.findtext("vyhotovil/tel"), "+421212345678")
+        self.assertEqual(root.findtext("telo/cast1/r05"), "-100.00")
+        self.assertEqual(root.findtext("telo/cast2/rB"), "100.00")
+        self.assertEqual(root.findtext("telo/cast1/r08"), "439.34")
+        self.assertAlmostEqual(
+            float(root.findtext("telo/cast1/r04"))
+            + float(root.findtext("telo/cast1/r05")),
+            float(root.findtext("telo/cast1/r08")), 2)
 
     def test_a_month_with_nothing_paid_can_be_filed(self):
         """All zeros is a valid overview, not a missing one."""

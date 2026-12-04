@@ -8,6 +8,39 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.10.0] — 2026-12-03
+--------------------------
+
+Fixed
+~~~~~
+
+- **Last years' result awaiting approval is on the Súvaha, on r098 or r099.**
+  Until the result is distributed to 428 / 429 it sits on 431 (when the
+  closing is counted in) or in the opening balances of classes 5 and 6 (when
+  the year was not closed, or its closing is left out). Neither reached a row,
+  so the Súvaha was short by last year's result until the distribution. The
+  statement now adds ``−(431 + classes 5 and 6 before the period)`` to r098
+  (zisk) or r099 (strata), as KROS Omega files 431; it is zero once the result
+  is distributed, and r100 still reads only the period's movement, so nothing
+  is counted twice. An overridden row keeps its figure. The Úč POD export names
+  a non-zero amount as a warning (BS_PRIOR_RESULT), and 431 is no longer
+  reported as unmapped.
+
+[19.0.1.9.0] — 2026-12-03
+-------------------------
+
+Changed
+~~~~~~~
+
+- **Účet 374 (pohľadávky z nájmu) is split by maturity on the Súvaha.** All of
+  it went to B.II.7 (r051, long-term). The chart types 374000 as a current
+  asset and the form names 374 under both r051 and r065, so 374000 now goes to
+  B.III.9 (r065, short-term) and an analytic 374100 to r051 — the split 378
+  already had with 378100. Create 374100 for lease receivables due after more
+  than a year. The migration rewrites the two rows only where they still carry
+  the formula as shipped; a statement already computed changes when it is
+  recomputed.
+
 Fixed
 ~~~~~
 
@@ -16,6 +49,15 @@ Fixed
   and checked there: the form's limit is 13 characters and it refused
   "+421 2 1234 5678". Nothing else was reported: the statements themselves
   passed the form's check.
+
+[19.0.1.8.0] — 2026-11-30
+-------------------------
+
+Added
+~~~~~
+
+- Úč POD shows the readiness panel, from the same checks as the statement
+  it renders through.
 
 [19.0.1.7.5] — 2026-11-05
 -------------------------

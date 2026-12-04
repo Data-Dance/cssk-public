@@ -16,6 +16,19 @@ Carry-over to 18.0
 - **19.0.1.6.0 (2026-11-09), not yet on 18.0:** dependency-ordered
   aggregate evaluation (``_cssk_evaluate_line_defs``) and its tests.
 
+[19.0.1.8.0] — 2026-11-30
+-------------------------
+
+Changed
+~~~~~~~
+
+- The DIČ-or-VAT identification check is a blocking readiness item, shown
+  on the form's new readiness panel (with advisory IČO and entity type)
+  and raised by the export as before. The export now also runs the shared
+  checks it used to skip: on a Czech DPPO that is the competent finanční
+  úřad (``c_ufo_cil``, required by the XSD), which used to fail at schema
+  validation instead.
+
 [19.0.1.7.0] — 2026-11-29
 -------------------------
 

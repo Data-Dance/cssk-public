@@ -162,6 +162,8 @@ On a submitted return, **Amended / corrective** creates a new draft linked to it
 
 What the country form needs beyond that (for example the Slovak difference row) is described on the country page.
 
+A corrective return replaces the filed one only until the **filing deadline**: 25 days after the end of the period, moved to the next working day when that day is a Saturday, a Sunday or a public holiday of the company's country (SK § 27 ods. 4 of the daňový poriadok, CZ § 33 odst. 4 of the daňový řád). A November return is therefore due on 28 December 2026, not on Christmas Day. Until then the return offers the lock date exception its correction needs.
+
 Form versions
 ===============
 
@@ -194,7 +196,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_vat_return_base``
-- **Version:** 19.0.1.14.1
+- **Version:** 19.0.1.18.1
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``account``, ``mail``, ``l10n_cssk_core``, ``l10n_cssk_submission_base``

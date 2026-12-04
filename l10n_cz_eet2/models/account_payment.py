@@ -147,7 +147,7 @@ class AccountPayment(models.Model):
     # cancelling it undoes a registered sale, so a negative message goes out,
     # dated now (methodology ch. 4: a correction is evidenced when its reason
     # is found). The sale message is left as it is: the gateway keeps both.
-    _L10N_CZ_EET2_REVERSIBLE = ("to_send", "retry", "error", "accepted")
+    _L10N_CZ_EET2_REVERSIBLE = ("to_send", "sending", "retry", "error", "accepted")
 
     def _l10n_cz_eet2_storno_registered(self):
         for pay in self:

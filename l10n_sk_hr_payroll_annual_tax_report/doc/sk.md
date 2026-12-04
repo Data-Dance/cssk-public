@@ -1,7 +1,7 @@
 ---
 title: SK Hlásenie o vyúčtovaní dane a o úhrne príjmov zo závislej činnosti
 summary: Ročné hlásenie zamestnávateľa o príjmoch zo závislej činnosti, zrazených preddavkoch na daň a daňovom bonuse, s údajmi o každom zamestnancovi, zostavené z výplatných pások roka ako XML pre finančnú správu.
-verified: 19.0.2.2.0
+verified: 19.0.2.2.1
 ---
 
 ## Na čo slúži {#purpose}
@@ -68,7 +68,10 @@ Odkazy sú na [zákon o dani z príjmov](law:sk/2003/595).
    voči oficiálnej schéme `rh2023.xsd`. Ak niektorému zamestnancovi chýba
    rodné číslo, chyba ho menuje a nič sa nevygeneruje.
 4. XML si stiahnite z poľa *Príloha XML* a na portál finančnej správy ho
-   nahrajte sami.
+   nahrajte sami. **Doplňte tam r. 9** (preddavky za rok skutočne odvedené)
+   a podľa neho r. 10 alebo r. 11: výplatné pásky nevedia, čo bolo
+   daňovému úradu zaplatené, takže súbor tieto riadky necháva prázdne
+   a kontrola formulára si ich vyžiada.
 5. Po podaní kliknite na **Označiť ako odoslané**; podaná kópia sa uchová a
    záznam sa uzamkne. *Vrátiť do konceptu* ho odomkne.
 

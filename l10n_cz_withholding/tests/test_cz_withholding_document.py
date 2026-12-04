@@ -199,7 +199,9 @@ class TestCzWithholdingDocument(AccountTestInvoicingCommon):
             income_type="8", tax_rate=0.0, payment_date="2025-06-30")
         self.assertTrue(notice.is_exempt)
         self.assertEqual(notice.tax_withheld, 0.0)
-        self.assertEqual(notice.filing_deadline, date(2026, 1, 31),
+        # 31 January 2026 is a Saturday: the next working day, Monday
+        # 2 February (§ 33 odst. 4 daňového řádu).
+        self.assertEqual(notice.filing_deadline, date(2026, 2, 2),
                          "§ 38da odst. 2 věta druhá")
         veta_h = self._root(notice, "DPSHL1").find("VetaH")
         self.assertEqual(veta_h.get("r_uhrady"), "2025")
@@ -407,3 +409,40 @@ class TestCzWithholdingDocument(AccountTestInvoicingCommon):
         self.assertEqual(veta_d.get("obch_jm_popl"), "Alpine Trading AG")
         self.assertIsNone(veta_d.get("prijmeni_popl"))
         self.assertEqual(veta_d.get("dic_popl"), "CHE123456788")
+
+    # ------------------------------------------------------------------
+    # Readiness: the company's master data the export refuses are the
+    # document check's own first problems. Matched on keys and on the
+    # message, never on English text.
+    # ------------------------------------------------------------------
+    def test_readiness_the_check_names_the_panels_blocking_items(self):
+        lang = "cs_CZ" if self.env["res.lang"].search_count(
+            [("code", "=", "cs_CZ"), ("active", "=", True)]) else "en_US"
+        for record in (self._notice(), self._securing()):
+            with self.subTest(model=record._name):
+                record = record.with_context(lang=lang)
+                self.assertFalse([i for i in record._cssk_readiness_issues()
+                                  if i["blocking"]])
+                self.company.l10n_cssk_tax_authority_id = False
+                item = next(i for i in record._cssk_readiness_issues()
+                            if i["key"] == "cz_tax_office")
+                self.assertTrue(item["blocking"])
+                self.assertIn(item["message"], record._problems())
+                with self.assertRaises(UserError) as caught:
+                    record.action_export_xml()
+                self.assertIn(item["message"], str(caught.exception))
+                self.assertEqual(record.state, "draft")
+                self.company.l10n_cssk_tax_authority_id = self.env[
+                    "cssk.tax.authority"].search(
+                    [("country_code", "=", "CZ"),
+                     ("submission_code", "=", "451")], limit=1)
+
+    def test_readiness_both_forms_carry_the_panel(self):
+        for model in ("l10n.cz.withholding.notice",
+                      "l10n.cz.withholding.securing"):
+            with self.subTest(model=model):
+                arch = self.env[model].get_views(
+                    [(False, "form")])["views"]["form"]["arch"]
+                self.assertIsNotNone(etree.fromstring(arch).find(
+                    ".//div[@name='cssk_readiness_panel']"))
+                self.assertTrue(self.env[model]._cssk_readiness_enabled)
