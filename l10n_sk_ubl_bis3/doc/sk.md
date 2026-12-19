@@ -1,7 +1,7 @@
 ---
 title: Slovensko — Peppol BIS Billing 3.0 (eFaktúra)
 summary: Vyhotovuje slovenské elektronické faktúry vo formáte Peppol BIS Billing 3.0, identifikuje slovenské subjekty v sieti Peppol podľa DIČ a zapisuje variabilný symbol tam, kde ho hľadá banka platiteľa.
-verified: 19.0.3.8.0
+verified: 19.0.3.9.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -66,9 +66,10 @@ ponecháva na vás.
 ## Nastavenie {#setup}
 
 1. **Vyplňte DIČ** vašej spoločnosti a slovenských kontaktov — pole **DIČ**
-   z modulu [module:l10n_sk_base](module:l10n_sk_base). Z IČ DPH sa nikdy
-   neodvodzuje — modul to kedysi robil a prestal, pretože chybné odvodenie
-   vytvorí platne vyzerajúci identifikátor, ktorý patrí niekomu inému.
+   z modulu Odoo *Slovak - E-Invoicing (Peppol)* (`l10n_sk_peppol`). Ak je
+   prázdne, Odoo ho doplní z IČ DPH bez predpony `SK`. Na kontaktoch, ktorým
+   fakturujete cez Peppol, toto číslo skontrolujte: chybné DIČ je platne
+   vyzerajúci identifikátor, ktorý patrí niekomu inému.
 2. **Skontrolujte adresu Peppol kontaktu.** Karta *Fakturácia* na kontakte,
    skupina *Zákaznícke faktúry*: **Peppol e-adresa (EAS)** má byť *SK Daňové
    identifikačné číslo (DIČ)* (kód 0245) a vedľa neho DIČ. Pole **formát

@@ -98,8 +98,8 @@ class TestIncomeTaxBase(AccountTestInvoicingCommon):
         """Set the Slovak DIČ, if this install has one.
 
         This module depends on ``account``, ``mail``, ``l10n_cssk_core`` and
-        ``l10n_cssk_submission_base`` — NOT on ``l10n_sk_base``, which is what
-        puts ``l10n_sk_dic`` on the company. Production knows that and
+        ``l10n_cssk_submission_base`` — NOT on ``l10n_sk``, which is what
+        puts ``income_tax_id`` on the company. Production knows that and
         feature-detects with ``getattr``; the tests wrote the field
         unconditionally, so the suite raised ``AttributeError`` on a CZ-only
         install — the very configuration the dependency list promises works.
@@ -107,9 +107,9 @@ class TestIncomeTaxBase(AccountTestInvoicingCommon):
         Returns whether the field was there, so a caller can assert the DIČ
         path only where there is a DIČ to assert it with.
         """
-        if "l10n_sk_dic" not in self.company._fields:
+        if "income_tax_id" not in self.company._fields:
             return False
-        self.company.l10n_sk_dic = value
+        self.company.income_tax_id = value
         return True
 
     def _val(self, ret, code):
@@ -175,7 +175,7 @@ class TestIncomeTaxBase(AccountTestInvoicingCommon):
 
     def test_export_preflight_accepts_dic_or_vat(self):
         """Task 3 regression: the DPPO preflight accepts EITHER the DIČ
-        (l10n_sk_dic — what the SK template emits) or the VAT number; with
+        (income_tax_id — what the SK template emits) or the VAT number; with
         neither set the export fails early naming the field."""
         self._post_pl(revenue=2000.0, expense=800.0)
         ret = self._make_return()

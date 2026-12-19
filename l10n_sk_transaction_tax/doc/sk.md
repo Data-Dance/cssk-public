@@ -1,7 +1,7 @@
 ---
 title: Daň z finančných transakcií
 summary: Natívne účtovné zdroje, overené zaradenie transakcií a oznámenie OZNDFTv26.
-verified: 19.0.1.2.0
+verified: 19.0.1.2.1
 ---
 
 ## Na čo slúži {#purpose}

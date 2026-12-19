@@ -19,7 +19,7 @@ class TestSkDppo(AccountTestInvoicingCommon):
     def setUpClass(cls):
         super().setUpClass()
         cls.company = cls.company_data["company"]
-        cls.company.l10n_sk_dic = "2020317068"
+        cls.company.income_tax_id = "2020317068"
         cls.company.company_registry = "36000001"
         cls.version = cls.env.ref("l10n_sk_dppo.dppo_version_2025")
         cls.type_r = cls.env.ref("l10n_sk_dppo.dppo_type_R_2025")
@@ -758,7 +758,7 @@ class TestLicenciaBlock(AccountTestInvoicingCommon):
     def setUpClass(cls):
         super().setUpClass()
         cls.company = cls.company_data["company"]
-        cls.company.l10n_sk_dic = "2020317068"
+        cls.company.income_tax_id = "2020317068"
         cls.company.company_registry = "36000001"
         cls.company.vat = "SK2020317068"
         cls.version = cls.env.ref("l10n_sk_dppo.dppo_version_2025")
@@ -1234,7 +1234,7 @@ class TestSkDppoVintages(AccountTestInvoicingCommon):
     def setUpClass(cls):
         super().setUpClass()
         cls.company = cls.company_data["company"]
-        cls.company.l10n_sk_dic = "2020317068"
+        cls.company.income_tax_id = "2020317068"
         cls.company.company_registry = "36000001"
         cls.company.write({"city": "Bratislava", "zip": "81101",
                            "street": "Test 1"})
@@ -1442,7 +1442,7 @@ class TestSkDppoVintages(AccountTestInvoicingCommon):
 
         from lxml import etree
 
-        self.company.l10n_sk_dic = False
+        self.company.income_tax_id = False
         self.company.vat = "SK2020317068"
         self.company.partner_id.write({
             "street": "Hlavná 1141/11", "street2": "3. poschodie",

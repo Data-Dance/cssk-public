@@ -13,6 +13,8 @@ Core ``account`` fields only: the rules must work in Community with OCA's
 ``account_reconcile_oca`` as well as with Odoo's ``account_accountant``.
 """
 
+from collections import Counter
+
 from odoo import _, api, models
 
 from .cssk_guardrail_engine import PURCHASE_TYPES, SALE_TYPES
@@ -303,8 +305,9 @@ class CsskGuardrailEngine(models.AbstractModel):
         Left alone: lines of zero amount, section and note lines, cash
         rounding (not product lines), a rounding difference booked as a line
         (``_is_rounding_line``), a down payment or an advance deducted
-        (``_is_advance_deduction``), and lines on a receivable or payable
-        account (a set-off). PURCHASE_EU_NO_SELF_ASSESSMENT
+        (``_is_advance_deduction``), lines on a receivable or payable
+        account (a set-off), and the bill of a supplier the data marks as no
+        VAT payer (``_non_payer_supplier``). PURCHASE_EU_NO_SELF_ASSESSMENT
         may report the same line of an EU supplier's bill in the sweep, with
         its own reason.
         """
@@ -312,6 +315,12 @@ class CsskGuardrailEngine(models.AbstractModel):
         for move in self._documents(company, date_from, date_to, records):
             day = self._move_date(move)
             if not self._vat_payer_on(company, day):
+                continue
+            if move.move_type in PURCHASE_TYPES \
+                    and self._non_payer_supplier(move):
+                # A bill without VAT from a supplier the data marks as no
+                # VAT payer is right as it stands: such a supplier has no
+                # VAT to charge, so every line has the same answer.
                 continue
             lines = self._untaxed_lines(move)
             if not lines:
@@ -334,6 +343,151 @@ class CsskGuardrailEngine(models.AbstractModel):
         return out
 
     # ------------------------------------------------------------------
+    # Suppliers who are not VAT payers
+    # ------------------------------------------------------------------
+    @api.model
+    def _non_payer_fpos(self, move):
+        """The document's fiscal position, when it is one for partners who
+        are not VAT payers (``cssk_vat_non_payer``, ``l10n_cssk_core``);
+        empty otherwise, and wherever that module is not installed."""
+        fpos = move.fiscal_position_id
+        if fpos and "cssk_vat_non_payer" in fpos._fields \
+                and fpos.cssk_vat_non_payer:
+            return fpos
+        return fpos.browse()
+
+    @api.model
+    def _registry_vat_payer(self, partner):
+        """What the state register said about the partner's VAT
+        registration when it was last asked (``l10n_cssk_registry_verify``):
+        True, False, or None when it was never answered."""
+        if "cssk_registry_vat_registered" not in partner._fields \
+                or partner.cssk_registry_outcome != "verified":
+            return None
+        return bool(partner.cssk_registry_vat_registered)
+
+    @api.model
+    def _non_payer_supplier(self, move):
+        """Why the data says the supplier of this bill is not a VAT payer,
+        or "": the bill's fiscal position is one for non-payers, or the
+        state register found no VAT registration. Never the mere absence of
+        a VAT number, which is just as often a number nobody typed in."""
+        fpos = self._non_payer_fpos(move)
+        if fpos:
+            return _("the bill's fiscal position %s is the one for suppliers "
+                     "who are not VAT payers", fpos.display_name)
+        if self._registry_vat_payer(move.commercial_partner_id) is False:
+            return _("the state register shows no VAT registration of "
+                     "the supplier")
+        return ""
+
+    @api.model
+    def _rule_bill_vat_from_non_payer(self, company, date_from, date_to,
+                                      records):
+        """A bill that deducts VAT from a supplier who is not a VAT payer.
+
+        Only a VAT payer charges VAT, and only the VAT a payer charged can be
+        deducted (SK § 49 ods. 1, § 51 ods. 1 písm. a) ZDPH; CZ § 72
+        odst. 1, § 73 odst. 1 ZDPH): the tax office takes such a deduction
+        back, with a penalty. Either the bill is booked with the wrong tax,
+        or the supplier has registered for VAT since and the contact (or
+        the register check) is out of date. Reported when the bill's fiscal
+        position is one for non-payers or the register found no VAT
+        registration (``_non_payer_supplier``), and a line carries VAT
+        charged by the supplier (``_charged``); a self-assessed tax is the
+        buyer's own and is left alone.
+        """
+        out = []
+        for move in self._documents(company, date_from, date_to, records,
+                                    move_types=PURCHASE_TYPES):
+            day = self._move_date(move)
+            if not self._vat_payer_on(company, day):
+                continue
+            why = self._non_payer_supplier(move)
+            if not why:
+                continue
+            lines = self._product_lines(move).filtered(
+                lambda line: any(self._charged(tax)
+                                 for tax in self._flat(line.tax_ids)))
+            if not lines:
+                continue
+            out.append({
+                "record": move, "partner": move.commercial_partner_id or None,
+                "date": day,
+                "severity": "error" if self._non_payer_fpos(move)
+                else "warning",
+                "desc": _("VAT deducted from a supplier who is not a VAT "
+                          "payer"),
+                "detail": _(
+                    "These lines deduct VAT, but %(why)s:\n%(lines)s",
+                    why=why, lines="\n".join(
+                        "• %s (%s)" % (self._line_label(line), ", ".join(
+                            line.tax_ids.mapped("name")))
+                        for line in lines)),
+                "facts": tuple(sorted(
+                    (line.id, tuple(sorted(line.tax_ids.ids)))
+                    for line in lines)),
+            })
+        return out
+
+    @api.model
+    def _rule_bill_non_payer_fpos_vat_payer(self, company, date_from,
+                                            date_to, records):
+        """A bill booked under the fiscal position for non-payers from a
+        supplier who is a VAT payer: his VAT is not deducted.
+
+        The position applies on its own only to a contact WITHOUT a VAT
+        number, so this is a position chosen by hand on the contact or the
+        bill, or a contact that got its VAT number after the bill was
+        made. Not wrong towards the tax office, but money left on the
+        table, and the next bill will be booked the same way. Reported when
+        the contact has a VAT number or the state register showed a VAT
+        registration; for a Czech contact only the register counts, since
+        a Czech neplátce holds a DIČ in the VAT field as well.
+        """
+        out = []
+        for move in self._documents(company, date_from, date_to, records,
+                                    move_types=PURCHASE_TYPES):
+            fpos = self._non_payer_fpos(move)
+            if not fpos:
+                continue
+            day = self._move_date(move)
+            if not self._vat_payer_on(company, day):
+                continue
+            partner = move.commercial_partner_id
+            vat = partner.vat if partner.vat and partner.vat != "/" else ""
+            if partner.country_id.code == "CZ":
+                # A Czech neplátce holds a DIČ in the same field, so only
+                # the register can tell (see _vat_payer_on).
+                vat = ""
+            if not vat and not self._registry_vat_payer(partner):
+                continue
+            if vat:
+                detail = _(
+                    "%(partner)s has the VAT number %(vat)s, but the bill "
+                    "uses %(fpos)s, the fiscal position for suppliers who are "
+                    "not VAT payers, so the VAT on it is not deducted.",
+                    partner=partner.display_name, vat=vat,
+                    fpos=fpos.display_name)
+            else:
+                detail = _(
+                    "The state register shows a VAT registration of "
+                    "%(partner)s, but the bill uses %(fpos)s, the fiscal "
+                    "position for suppliers who are not VAT payers, so the "
+                    "VAT on it is not deducted.",
+                    partner=partner.display_name, fpos=fpos.display_name)
+            out.append({
+                "record": move, "partner": partner or None,
+                "date": day,
+                "severity": "warning",
+                "desc": _("Bill from a VAT payer booked as from a non-payer"),
+                "detail": detail,
+                "facts": (fpos.id, vat, bool(
+                    self._registry_vat_payer(partner))),
+            })
+        return out
+
+    # ------------------------------------------------------------------
     # LINE_TAX_OVERRIDDEN — the tax on a line is not the one Odoo proposes
     # ------------------------------------------------------------------
     @api.model
@@ -350,6 +504,70 @@ class CsskGuardrailEngine(models.AbstractModel):
         if not own.filtered_domain(domain):
             return None
         return line._get_computed_taxes() or self.env["account.tax"]
+
+    # Fields of account.tax that name, order or scope a tax but change
+    # nothing it books or reports. tax_scope is here on purpose: a chart's
+    # service and goods variants of one rate ("23% S" / "23% T") differ only
+    # in it. is_domestic only says which fiscal positions offer the tax.
+    # price_include_override is compared through its effect, price_include
+    # (an explicit "Tax Excluded" and the company default of "excluded" are
+    # the same tax).
+    _CSSK_TAX_COSMETIC_FIELDS = frozenset((
+        "id", "name", "description", "invoice_label", "sequence", "active",
+        "tax_scope", "is_domestic", "price_include_override",
+        "create_date", "write_date", "display_name", "create_uid",
+        "write_uid", "company_id",
+    ))
+
+    @api.model
+    def _tax_signature(self, tax):
+        """What a tax does to the books and to every report, as one string:
+        its computation, each repartition line's factor, account and tax
+        grids, every stored scalar setting of the tax itself (which is where
+        the statutory modules keep their own markers, such as the EC sales
+        list code or a reverse-charge flag) and every record it points to
+        (a source-tax pointer, the cash-basis account, the tax group),
+        except the cosmetic and scoping ones. Fiscal positions and the
+        taxes a tax replaces only say where Odoo offers it, so they are not
+        part of it."""
+        scalar = ("char", "selection", "boolean", "float", "integer",
+                  "monetary")
+        own = []
+        for fname, field in tax._fields.items():
+            if (not field.store or field.translate
+                    or fname in self._CSSK_TAX_COSMETIC_FIELDS):
+                continue
+            if field.type in scalar:
+                own.append((fname, tax[fname]))
+            elif field.type == "many2one":
+                own.append((fname, tax[fname].id or 0))
+        own.append(("price_include", bool(tax.price_include)))
+        legs = sorted(
+            repr((rep.document_type, rep.repartition_type,
+                  rep.factor_percent, rep.account_id.id or 0,
+                  tuple(sorted(rep.tag_ids.ids)),
+                  bool(rep.use_in_tax_closing)))
+            for rep in (tax.invoice_repartition_line_ids
+                        | tax.refund_repartition_line_ids))
+        children = [self._tax_signature(child)
+                    for child in tax.children_tax_ids.sorted("sequence")]
+        return repr((sorted(own), legs, children))
+
+    @api.model
+    def _taxes_equivalent(self, taxes, others):
+        """True when the two sets of taxes book and report a line the same
+        way, although they are different records: a chart that splits a
+        rate into service and goods taxes (Slovak "23%" vs "23% S"), or a
+        renamed copy. Such a line is not wrong, so it is no finding: the
+        rule is about taxes that change the books or a return. Compared as
+        multisets of signature strings (values of mixed types do not
+        order)."""
+        if set(taxes.ids) == set(others.ids):
+            return True
+        if len(taxes) != len(others):
+            return False
+        return (Counter(self._tax_signature(t) for t in taxes.sudo())
+                == Counter(self._tax_signature(t) for t in others.sudo()))
 
     @api.model
     def _rule_line_tax_overridden(self, company, date_from, date_to,
@@ -389,6 +607,10 @@ class CsskGuardrailEngine(models.AbstractModel):
         given a goods-tax mapping on 2026-11-22 made every earlier domestic
         sale of a service differ). That is the setting the rule is there to
         question, but it is why the sweep of an old period can be long.
+        A tax that books and reports exactly like the proposed one
+        (``_taxes_equivalent``: a chart's "23%" vs "23% S") is no finding,
+        so moving the products to such a twin leaves the old documents
+        alone.
         """
         out = []
         for move in self._documents(company, date_from, date_to, records):
@@ -402,8 +624,8 @@ class CsskGuardrailEngine(models.AbstractModel):
                 if "is_downpayment" in line._fields and line.is_downpayment:
                     continue
                 proposed = self._proposed_taxes(line)
-                if proposed is None or set(proposed.ids) == set(
-                        line.tax_ids.ids):
+                if proposed is None or self._taxes_equivalent(
+                        proposed, line.tax_ids):
                     continue
                 hits.append((line, proposed))
             if not hits:

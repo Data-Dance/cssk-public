@@ -122,8 +122,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_sk_kv_dph/models/cssk_control_statement.py:0
 msgid ""
-"%(sec)s: %(n)d row(s) without the counterparty's IČ DPH — set the VAT number "
-"on the partner (Contacts → partner → Tax ID): %(refs)s"
+"%(sec)s: %(n)d row(s) without the counterparty's IČ DPH. If the counterparty is registered for VAT, enter its IČ DPH on the contact (Tax ID). If it is not, leave the Tax ID empty, never enter its DIČ there, and correct the tax on the document: this section is only for counterparties registered for VAT: %(refs)s"
 msgstr ""
 
 #. module: l10n_sk_kv_dph

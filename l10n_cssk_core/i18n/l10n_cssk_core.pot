@@ -3156,3 +3156,34 @@ msgstr ""
 #: code:addons/l10n_cssk_core/models/cssk_filing_readiness.py:0
 msgid "nothing missing in the master data"
 msgstr ""
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,help:l10n_cssk_core.field_account_fiscal_position__cssk_vat_non_payer
+msgid ""
+"For contacts who are not VAT payers (SK neplatiteľ DPH, CZ neplátce DPH), "
+"typically a sole trader below the registration threshold. Their invoices "
+"carry no VAT, so a bill from them has nothing to deduct and reaches no row "
+"of the VAT return or the control statement. Detected automatically, such a "
+"position applies only to a contact WITHOUT a VAT number, so it can share its"
+" country with the domestic position and come before it."
+msgstr ""
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_account_fiscal_position__cssk_vat_non_payer
+msgid "Partner not a VAT payer"
+msgstr ""
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/res_partner.py:0
+msgid ""
+"%(number)s on %(partner)s is a DIČ, not a VAT number (IČ DPH).\n"
+"\n"
+"If the company is registered for VAT, enter its IČ DPH including the SK prefix, as stated in the register of VAT payers. If it is not registered, leave the VAT number empty: adding SK to a DIČ does not make it a VAT number."
+msgstr ""
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/account_move.py:0
+msgid "Invoice Date"
+msgstr ""

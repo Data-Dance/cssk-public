@@ -1,7 +1,7 @@
 ---
 title: Slovak financial transaction tax
 summary: Native ledger sources, reviewed DFT classifications and OZNDFTv26 reporting.
-verified: 19.0.1.2.0
+verified: 19.0.1.2.1
 ---
 
 ## What it is for {#purpose}

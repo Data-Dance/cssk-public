@@ -31,8 +31,8 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <main class="cssk-doc">
 <nav class="cssk-lang"><a href="/l10n_sk_base/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>Slovenská základná lokalizácia (DIČ)</h1>
-<p class="cssk-summary">Dáva slovenskému DIČ — daňovému identifikačnému číslu — vlastné pole na kontaktoch a spoločnostiach, oddelené od IČ DPH aj od IČO.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.2.0.1</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>l10n_sk</code></td></tr><tr><th>Rozširujú ho</th><td><a href="/l10n_sk_dppo/static/description/index_sk.html"><code>l10n_sk_dppo</code></a>, <a href="/l10n_sk_hr_payroll_annual_tax_report/static/description/index_sk.html"><code>l10n_sk_hr_payroll_annual_tax_report</code></a>, <a href="/l10n_sk_hr_payroll_health/static/description/index_sk.html"><code>l10n_sk_hr_payroll_health</code></a>, <a href="/l10n_sk_hr_payroll_monthly_tax_overview/static/description/index_sk.html"><code>l10n_sk_hr_payroll_monthly_tax_overview</code></a>, <a href="/l10n_sk_invoice/static/description/index_sk.html"><code>l10n_sk_invoice</code></a>, <a href="/l10n_sk_transaction_tax/static/description/index_sk.html"><code>l10n_sk_transaction_tax</code></a>, <a href="/l10n_sk_ubl_bis3/static/description/index_sk.html"><code>l10n_sk_ubl_bis3</code></a>, <a href="/l10n_sk_vehicle_tax/static/description/index_sk.html"><code>l10n_sk_vehicle_tax</code></a>, <a href="/l10n_sk_withholding/static/description/index_sk.html"><code>l10n_sk_withholding</code></a></td></tr></table>
+<p class="cssk-summary">Nainštaluje vlastné pole Odoo pre slovenské DIČ a prenesie doň DIČ zo starších polí, aby všetky slovenské moduly čítali jedno číslo.</p>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.3.0.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>l10n_sk</code>, <code>l10n_sk_peppol</code></td></tr><tr><th>Rozširujú ho</th><td><a href="/l10n_sk_dppo/static/description/index_sk.html"><code>l10n_sk_dppo</code></a>, <a href="/l10n_sk_hr_payroll_annual_tax_report/static/description/index_sk.html"><code>l10n_sk_hr_payroll_annual_tax_report</code></a>, <a href="/l10n_sk_hr_payroll_health/static/description/index_sk.html"><code>l10n_sk_hr_payroll_health</code></a>, <a href="/l10n_sk_hr_payroll_monthly_tax_overview/static/description/index_sk.html"><code>l10n_sk_hr_payroll_monthly_tax_overview</code></a>, <a href="/l10n_sk_invoice/static/description/index_sk.html"><code>l10n_sk_invoice</code></a>, <a href="/l10n_sk_transaction_tax/static/description/index_sk.html"><code>l10n_sk_transaction_tax</code></a>, <a href="/l10n_sk_vehicle_tax/static/description/index_sk.html"><code>l10n_sk_vehicle_tax</code></a>, <a href="/l10n_sk_withholding/static/description/index_sk.html"><code>l10n_sk_withholding</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Slovenský podnikateľ má až tri identifikátory a každý je iné číslo:</p>
@@ -53,7 +53,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <tr>
 <td><strong>DIČ</strong></td>
 <td>daňové identifikačné číslo pridelené pri registrácii na daň z príjmov, desať číslic</td>
-<td><strong>DIČ</strong>, pridáva ho tento modul</td>
+<td><strong>DIČ</strong></td>
 </tr>
 <tr>
 <td><strong>IČ DPH</strong></td>
@@ -63,13 +63,15 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 </tbody>
 </table>
 <p>Kto je registrovaný na daň z príjmov, ale nie je platiteľom DPH, má DIČ a
-<strong>nemá IČ DPH</strong>. Pole DPH v Odoo to vyjadriť nevie a slovenská lokalizácia Odoo
-má DIČ len na spoločnosti (<em>Income Tax ID</em>), nie pri odberateľoch a
-dodávateľoch. Modul pridá DIČ ku každému kontaktu a DIČ spoločnosti z neho
-urobí tú istú hodnotu.</p>
-<p>Odtiaľto ho čítajú iné moduly: slovenská faktúra ho tlačí vedľa IČ DPH, daňové
-priznania k dani z príjmov, účtovná závierka a mzdové výkazy ho uvádzajú v XML.
-S modulom <a href="/partner_autocomplete_orsf_sk/static/description/index_sk.html"><code>partner_autocomplete_orsf_sk</code></a>
+<strong>nemá IČ DPH</strong>, preto DIČ potrebuje vlastné pole.</p>
+<p>Od decembra 2026 má toto pole priamo Odoo, v module <em>Slovak - E-Invoicing
+(Peppol)</em> (<code>l10n_sk_peppol</code>): <strong>DIČ</strong> na každom kontakte a <strong>DIČ</strong>
+spoločnosti ako tú istú hodnotu na jej vlastnom kontakte. Tento modul obe polia
+kedysi pridával; teraz namiesto toho nainštaluje modul Odoo, takže všetky naše
+slovenské moduly čítajú to isté pole, ktoré používa aj Peppol v Odoo: slovenská
+faktúra ho tlačí a daňové priznania k dani z príjmov, účtovná závierka, mzdové
+výkazy a ďalšie slovenské podania ho uvádzajú v XML. S modulom
+<a href="/partner_autocomplete_orsf_sk/static/description/index_sk.html"><code>partner_autocomplete_orsf_sk</code></a>
 sa vyplní z verejných registrov.</p>
 <p>V Česku takéto pole netreba: tam je <em>DIČ</em> priamo číslo pre DPH, ktoré už drží
 pole DPH v Odoo.</p>
@@ -80,32 +82,37 @@ je povinný ho uvádzať pri styku so správcom dane —
 <h2 id="usage">Kam ho zadať</h2>
 <ul>
 <li><strong>Kontakty.</strong> Pri kontakte s krajinou Slovensko sa pole <strong>DIČ</strong> zobrazí
-  tesne pred poľom DPH. Patrí spoločnosti, nie jej jednotlivým kontaktným
-  osobám: osoba pod spoločnosťou zobrazuje a používa DIČ spoločnosti, rovnako
-  ako Odoo zaobchádza s IČ DPH.</li>
+  pri poli DPH. Patrí spoločnosti, nie jej jednotlivým kontaktným osobám:
+  osoba pod spoločnosťou zobrazuje a používa DIČ spoločnosti, rovnako ako Odoo
+  zaobchádza s IČ DPH.</li>
 <li><strong>Vaša spoločnosť.</strong> <em>Nastavenia → Spoločnosti → vaša spoločnosť</em>: pole
-  <strong>DIČ</strong> je za poľom DPH, ak je krajinou spoločnosti Slovensko. Je to DIČ
-  kontaktu spoločnosti, takže zmena na jednom mieste sa prejaví na oboch.</li>
+  <strong>DIČ</strong>, ak je krajinou spoločnosti Slovensko. Je to DIČ kontaktu
+  spoločnosti, takže zmena na jednom mieste sa prejaví na oboch.</li>
 </ul>
-<p>Pôvodné pole <em>Income Tax ID</em> zo slovenskej lokalizácie Odoo má teraz rovnakú
-hodnotu a vo formulári spoločnosti je skryté, aby sa číslo nezobrazovalo dvakrát.</p>
+<p><strong>Prázdne DIČ Odoo doplní z IČ DPH</strong>, teda z čísla pre DPH bez predpony <code>SK</code>.
+Pri takmer každom platiteľovi DPH je to správne, no tam, kde na tom záleží,
+číslo skontrolujte — na vlastnej spoločnosti a na kontaktoch, ktorým
+fakturujete cez Peppol, kde je DIČ adresou doručenia faktúry. DIČ, ktoré
+zadáte, sa nikdy nenahradí.</p>
 <p>Pole sa nekontroluje; zadajte desať číslic tak, ako boli pridelené.</p>
 <h2 id="upgrade">Prechod zo starších verzií</h2>
-<p>Pri inštalácii modul zozbiera DIČ zadané inde — v poli <em>Income Tax ID</em>
-spoločnosti, v staršom spoločnom poli modulu jadra CZ/SK alebo v poli
-spoločnosti, ktoré si viedli niektoré slovenské mzdové moduly — a presunie ho
-do nového poľa. Hodnotu, ktorá už v novom poli je, nikdy neprepíše. Ručne netreba
-robiť nič.</p>
+<p>Aktualizácia tohto modulu nainštaluje modul Odoo <code>l10n_sk_peppol</code>, ktorý
+vyžaduje Odoo 19.0 zo 4. decembra 2026 alebo novšie; najprv aktualizujte
+zdrojový kód Odoo. Už zadané DIČ zostanú, kde sú, lebo pole Odoo má rovnaký
+názov ako to naše.</p>
+<p>Pri prvej inštalácii modul navyše zozbiera DIČ zo starších miest — zo
+spoločného poľa starého jadra CZ/SK alebo z poľa spoločnosti, ktoré si viedli
+niektoré slovenské mzdové moduly — a presunie ho do poľa DIČ. Nahradí prázdne
+DIČ alebo také, ktoré Odoo práve doplnilo z IČ DPH; ručne zadanú hodnotu nikdy
+neprepíše. Ručne netreba robiť nič.</p>
 <h2 id="limitations">Obmedzenia</h2>
 <ul>
 <li>Formát sa nekontroluje: neoveruje sa dĺžka, číslice ani zhoda s IČ DPH.</li>
 <li>Pole sa zobrazuje len pri kontaktoch a spoločnostiach s krajinou Slovensko.</li>
 <li>Vlastný slovenský preklad Odoo na niektorých obrazovkách označuje ako <em>DIČ</em>
   aj pole DPH. Nezameňte ich: pole DPH obsahuje IČ DPH s predponou <code>SK</code>.</li>
-<li>Ak jeden import alebo volanie API nastaví <em>DIČ</em> a <em>Income Tax ID</em>
-  spoločnosti na rôzne hodnoty, odmietne sa, lebo ide o jedno číslo.</li>
 </ul>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/">Zákon č. 563/2009 Z. z. o správe daní (daňový poriadok) a o zmene a doplnení niektorých zákonov</a></li></ul><p>Text overený voči verzii modulu: 19.0.2.0.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/">Zákon č. 563/2009 Z. z. o správe daní (daňový poriadok) a o zmene a doplnení niektorých zákonov</a></li></ul><p>Text overený voči verzii modulu: 19.0.3.0.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

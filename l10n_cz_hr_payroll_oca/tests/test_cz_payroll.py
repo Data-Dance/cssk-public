@@ -82,7 +82,8 @@ class TestCzPayroll(TransactionCase):
         payslip.compute_sheet()
         return payslip
 
-    def _payslip_with_inputs(self, employee, contract, inputs):
+    def _payslip_with_inputs(self, employee, contract, inputs,
+                             date_from=date(2026, 3, 1), date_to=date(2026, 3, 31)):
         payslip = (
             self.env["hr.payslip"]
             .with_company(self.company)
@@ -93,8 +94,8 @@ class TestCzPayroll(TransactionCase):
                     "contract_id": contract.id,
                     "struct_id": self.structure.id,
                     "company_id": self.company.id,
-                    "date_from": date(2026, 3, 1),
-                    "date_to": date(2026, 3, 31),
+                    "date_from": date_from,
+                    "date_to": date_to,
                     "input_line_ids": [
                         (
                             0,
@@ -369,6 +370,179 @@ class TestCzPayroll(TransactionCase):
         for code, value in expected.items():
             self.assertAlmostEqual(
                 float(self.env['hr.rule.parameter']._get_parameter_value(code, on)), value, 2, code)
+
+    # -- 2023 and 2024: the figures of those years and what changed ----------
+
+    def test_2023_2024_statutory_figures(self):
+        """The 2023 and 2024 figures, from their published sources:
+        průměrná mzda of NV č. 290/2022 Sb. and NV č. 286/2023 Sb. and its
+        multiples (48x the maximum base; the 23 % band at 48x / 4x in 2023,
+        36x / 3x from 2024 by zák. č. 349/2023 Sb.), the minimum wage of NV
+        č. 465/2022 Sb. and NV č. 396/2023 Sb. and what follows from it, the
+        employee social rate (no nemocenské pojistné in 2023), the stravné of
+        vyhl. č. 467/2022 Sb. and č. 398/2023 Sb. x 0.7, the sick-pay
+        thresholds of sdělení č. 319/2022 Sb. and č. 313/2023 Sb. x 0.175
+        rounded up, the garnishment figures of NV č. 595/2006 Sb. as worded
+        then. Hand-copied, not read back from the data file."""
+        expected = {
+            2023: {
+                "l10n_cz_avg_wage": 40324.0,
+                "l10n_cz_social_max_base": 1935552.0,
+                "l10n_cz_social_rate_ee": 6.5,
+                "l10n_cz_tax_threshold_month": 161296.0,
+                "l10n_cz_tax_threshold_year": 1935552.0,
+                "l10n_cz_health_min_base": 17300.0,
+                "l10n_cz_min_wage": 17300.0,
+                "l10n_cz_min_wage_hourly": 103.80,
+                "l10n_cz_bonus_min_income_month": 8650.0,
+                "l10n_cz_bonus_min_income_year": 103800.0,
+                "l10n_cz_dpp_threshold": 10000.01,
+                "l10n_cz_dpc_threshold": 4000.0,
+                "l10n_cz_meal_exempt": 107.10,
+                "l10n_cz_sick_rh1": 235.38,
+                "l10n_cz_sick_rh2": 352.98,
+                "l10n_cz_sick_rh3": 705.78,
+                "l10n_cz_garnish_normative_rent": 15597.0,
+                "l10n_cz_garnish_unlimited_limit": 30685.50,
+                "l10n_cz_gift_max_pct": 30.0,
+            },
+            2024: {
+                "l10n_cz_avg_wage": 43967.0,
+                "l10n_cz_social_max_base": 2110416.0,
+                "l10n_cz_social_rate_ee": 7.1,
+                "l10n_cz_tax_threshold_month": 131901.0,
+                "l10n_cz_tax_threshold_year": 1582812.0,
+                "l10n_cz_health_min_base": 18900.0,
+                "l10n_cz_min_wage": 18900.0,
+                "l10n_cz_min_wage_hourly": 112.50,
+                "l10n_cz_bonus_min_income_month": 9450.0,
+                "l10n_cz_bonus_min_income_year": 113400.0,
+                "l10n_cz_dpp_threshold": 10000.01,
+                "l10n_cz_dpc_threshold": 4000.0,
+                "l10n_cz_meal_exempt": 116.20,
+                "l10n_cz_sick_rh1": 256.55,
+                "l10n_cz_sick_rh2": 384.83,
+                "l10n_cz_sick_rh3": 769.48,
+                "l10n_cz_garnish_normative_rent": 14197.0,
+                "l10n_cz_garnish_unlimited_limit": 28585.50,
+            },
+        }
+        Param = self.env["hr.rule.parameter"]
+        for year, figures in expected.items():
+            for code, value in figures.items():
+                self.assertAlmostEqual(
+                    float(Param._get_parameter_value(code, date(year, 6, 1))),
+                    value, 2, "%s %s" % (code, year))
+
+    def test_every_parameter_is_valued_for_2023(self):
+        """No salary rule parameter of this module raises for a 2023 payslip.
+        The pensioner discount is the exception: its rule applies from 2025
+        only and never reads the rate before."""
+        params = self.env["hr.rule.parameter"].search([
+            ("code", "=like", "l10n_cz_%"),
+            ("code", "!=", "l10n_cz_social_pensioner_rate"),
+        ])
+        self.assertGreater(len(params), 50)
+        for param in params:
+            for day in (date(2023, 1, 1), date(2024, 1, 1)):
+                self.env["hr.rule.parameter"]._get_parameter_value(param.code, day)
+
+    def test_standard_employee_2023(self):
+        """2023: the employee paid 6.5 % social insurance (no nemocenské
+        pojistné until zák. č. 349/2023 Sb.): 50 000 -> 3 250."""
+        emp, con = self._employee(
+            "Pavel Novak 2023", wage=50000.0, date_start=date(2023, 1, 1),
+            l10n_cz_tax_declaration=True)
+        p = self._payslip(emp, con, date(2023, 6, 1), date(2023, 6, 30))
+        self.assertEqual(self._t(p, "SOCIALEE"), -3250.0)
+        self.assertEqual(self._t(p, "SOCIALER"), 12400.0)
+        self.assertEqual(self._t(p, "HEALTHEE"), -2250.0)
+        self.assertEqual(self._t(p, "INCOMETAX"), -7500.0)
+        self.assertEqual(self._t(p, "TAXCREDIT"), 2570.0)
+        self.assertEqual(self._t(p, "NET"), 39570.0)
+
+    def test_standard_employee_2024(self):
+        """2024: 7.1 % (6.5 + the reintroduced 0.6 % sickness)."""
+        emp, con = self._employee(
+            "Pavel Novak 2024", wage=50000.0, date_start=date(2024, 1, 1),
+            l10n_cz_tax_declaration=True)
+        p = self._payslip(emp, con, date(2024, 6, 1), date(2024, 6, 30))
+        self.assertEqual(self._t(p, "SOCIALEE"), -3550.0)
+        self.assertEqual(self._t(p, "NET"), 39270.0)
+
+    def test_tax_band_2023_and_2024(self):
+        """140 000 a month: all at 15 % in 2023 (band from 161 296), 23 %
+        above 131 901 in 2024: 0.15 x 131 901 + 0.23 x 8 099 = 21 647.92,
+        rounded up to 21 648."""
+        for year, tax in ((2023, 21000.0), (2024, 21648.0)):
+            emp, con = self._employee(
+                "Vysoky %s" % year, wage=140000.0, date_start=date(year, 1, 1),
+                l10n_cz_tax_declaration=True)
+            p = self._payslip(emp, con, date(year, 6, 1), date(year, 6, 30))
+            self.assertEqual(self._t(p, "INCOMETAX"), -tax, year)
+
+    def test_dpp_2023_insured_only_above_10000(self):
+        """2023 and 2024: a DPP is insured when the income "přesáhl
+        10 000 Kč" and withheld up to 10 000 (§ 6 odst. 4 písm. a) ZDP)."""
+        for year in (2023, 2024):
+            emp, con = self._employee(
+                "Dohodar %s" % year, wage=10000.0, date_start=date(year, 1, 1),
+                l10n_cz_agreement_type="dpp",
+                resource_calendar_id=self._part_time_calendar(5).id)
+            at = self._payslip(emp, con, date(year, 3, 1), date(year, 3, 31))
+            self.assertEqual(self._t(at, "SOCIALEE"), 0.0, year)
+            self.assertEqual(self._t(at, "WHTAX"), -1500.0, year)
+            emp, con = self._employee(
+                "Dohodar nad %s" % year, wage=10001.0, date_start=date(year, 1, 1),
+                l10n_cz_agreement_type="dpp",
+                resource_calendar_id=self._part_time_calendar(5).id)
+            above = self._payslip(emp, con, date(year, 3, 1), date(year, 3, 31))
+            self.assertTrue(self._t(above, "SOCIALEE"), year)
+            self.assertEqual(self._t(above, "WHTAX"), 0.0, year)
+
+    def test_social_discount_from_february_2023(self):
+        """The sleva na pojistném exists from 1 February 2023 (zák. č.
+        216/2022 Sb.): none for January 2023, 5 % from February."""
+        cal = self._part_time_calendar(20)
+        for month, last, discount in ((1, 31, 0.0), (2, 28, -1000.0)):
+            emp, con = self._employee(
+                "Sleva 2023 %s" % month, wage=20000.0, date_start=date(2023, 1, 1),
+                l10n_cz_tax_declaration=True,
+                l10n_cz_social_discount_category="over55",
+                resource_calendar_id=cal.id)
+            emp.resource_calendar_id = cal.id
+            p = self._payslip(emp, con, date(2023, month, 1), date(2023, month, last))
+            self.assertEqual(self._t(p, "SOCIAL_DISCOUNT"), discount, month)
+
+    def test_garnishment_2024_two_thirds(self):
+        """2024: the debtor keeps 2/3 of (4 860 + 14 197) = 12 704.67, a
+        quarter of it per dependant; two dependants make 19 057 exactly. Net
+        31 930 (40 000 - 2 840 - 1 800 - 3 430); zbytek 12 873; priority
+        pool 2/3 = 8 582."""
+        emp, con = self._employee(
+            "Exekuce 2024", wage=40000.0, date_start=date(2024, 1, 1),
+            l10n_cz_tax_declaration=True, l10n_cz_garnishment_dependents=2)
+        p = self._payslip_with_inputs(
+            emp, con,
+            [{"code": "GARNISHMENT_PREF", "name": "Exekuce", "amount": 20000.0}],
+            date(2024, 6, 1), date(2024, 6, 30))
+        self.assertEqual(self._t(p, "GARNISHMENT"), -8582.0)
+
+    def test_garnishment_2025_five_dependants_exact_crown(self):
+        """2025: 2/3 of (4 860 + 14 680) is 13 026.67 and five dependants
+        add a quarter of it each, 29 310 exactly, which binary floating
+        point overshoots by a hair. Net 39 270 (50 000 - 3 550 - 2 250 -
+        4 930) leaves 9 960; a non-priority claim takes a third, 3 320,
+        not the 3 319 a crown rounded up from the hair would leave."""
+        emp, con = self._employee(
+            "Exekuce 2025", wage=50000.0, date_start=date(2025, 1, 1),
+            l10n_cz_tax_declaration=True, l10n_cz_garnishment_dependents=5)
+        p = self._payslip_with_inputs(
+            emp, con,
+            [{"code": "GARNISHMENT_NONPREF", "name": "Exekuce", "amount": 20000.0}],
+            date(2025, 6, 1), date(2025, 6, 30))
+        self.assertEqual(self._t(p, "NET") - self._t(p, "GARNISHMENT"), 39270.0)
+        self.assertEqual(self._t(p, "GARNISHMENT"), -3320.0)
 
     def test_dpc_below_threshold_2027_taxed_by_advance(self):
         """DPČ 4000 (< rozhodný příjem), no declaration, January 2027: the
@@ -1383,6 +1557,21 @@ class TestCzPayroll(TransactionCase):
         self._make_leave(emp, "leave_type_cz_sick", date(2026, 3, 1), date(2026, 3, 14))
         p = self._payslip_march(emp, con)
         ee, er = self._expected_health(self._t(p, "GROSS"), 22400.0 * 17 / 31)
+        self.assertEqual(self._t(p, "HEALTHEE"), -ee)
+        self.assertEqual(self._t(p, "HEALTHER"), er)
+
+    def test_health_min_base_topped_up_at_another_employer(self):
+        """§ 3 odst. 10: an employee with more than one employer pays the
+        top-up through the one they choose. Here they chose another, so this
+        payslip carries 4.5 % of the actual wage only."""
+        emp, con = self._employee(
+            "Druhy Zamestnavatel", wage=15000.0,
+            l10n_cz_health_min_base_elsewhere=True,
+            resource_calendar_id=self._part_time_calendar(20).id)
+        p = self._payslip_march(emp, con)
+        gross = self._t(p, "GROSS")
+        self.assertLess(gross, 22400.0)
+        ee, er = self._expected_health(gross, 0.0)
         self.assertEqual(self._t(p, "HEALTHEE"), -ee)
         self.assertEqual(self._t(p, "HEALTHER"), er)
 

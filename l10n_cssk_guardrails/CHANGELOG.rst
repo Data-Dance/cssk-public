@@ -8,6 +8,93 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.6.0] — 2026-12-19
+-------------------------
+
+Added
+~~~~~
+
+- Rule ``SUPPLY_DATE_MISMATCH``: a customer invoice or credit note whose
+  taxable supply date falls in another month than the invoice date, or differs
+  from the delivery date. It also finds the Czech documents on which
+  ``l10n_cz`` filled in today's date although the invoice date is earlier.
+  Supplies of the previous month invoiced within 15 days are listed as
+  information only. In the period sweep, on the readiness panels of the VAT
+  return and the control statement, and on the document banner (by the owner's
+  decision; its false positives have not been measured yet).
+- The same rule questions a customer invoice dated in the first days of a
+  month when nothing shows that its taxable supply date was considered: the
+  supply may belong to the previous month. The number of days is a company
+  setting (**Supply of the previous month**, 5 by default, 0 switches it off).
+  Dismissing it on the draft holds after posting.
+
+[19.0.1.5.1] — 2026-12-10
+-------------------------
+
+Fixed
+~~~~~
+
+- ``SALE_DOMESTIC_VAT_EU`` names the cause when a delivery address made the
+  document domestic. Odoo takes the fiscal position from the delivery
+  address, so a delivery contact in the home country under a customer of
+  another member state gives every document to that customer the domestic
+  position and domestic VAT. The customer's own record is right in every
+  field, so the finding showed nothing to correct. It now names the delivery
+  address and the fiscal position the document got, and asks whether the
+  customer has a fixed establishment there. Found at a customer, where
+  service sites had been filed as delivery addresses.
+- The ``.pot`` catalogue was missing the 19.0.1.5.0 messages; re-exported.
+
+[19.0.1.5.0] — 2026-12-05
+-------------------------
+
+Suppliers who are not VAT payers.
+
+Added
+~~~~~
+
+- ``BILL_VAT_FROM_NON_PAYER`` (VAT, banner): a bill that deducts VAT from a
+  supplier who is not a VAT payer, either under a fiscal position marked
+  **Partner not a VAT payer** (``l10n_cssk_core``) or with the state register
+  (``l10n_cssk_registry_verify``) showing no VAT registration. Only the VAT a
+  payer charged can be deducted (SK § 49 ods. 1, § 51 ods. 1 písm. a) ZDPH;
+  CZ § 72 odst. 1, § 73 odst. 1 ZDPH). Error under the position, warning on
+  the register's word alone. A self-assessed tax is left alone.
+- ``BILL_NON_PAYER_FPOS_VAT_PAYER`` (VAT, banner): a bill under the non-payer
+  position from a supplier with a VAT number, or whom the register showed as
+  registered: the VAT on it is not deducted. For a Czech contact only the register
+  counts, since a Czech neplátce holds a DIČ in the VAT field as well.
+
+Changed
+~~~~~~~
+
+- ``LINE_NO_TAX`` leaves alone the bill of a supplier the data marks as not a
+  VAT payer (the non-payer position, or the register): such a supplier has no
+  VAT to charge, so no line of the bill has a different answer. The rule
+  itself never reads a missing VAT number as "not a payer"; the automatic
+  non-payer position (``l10n_sk_vat_return``) does, for a contact without one. Its "What to check" gains a step for this
+  case.
+- ``FPOS_ORDER`` knows that a non-payer position matches only contacts
+  without a VAT number, so placing it before the domestic position (which it
+  must be) is not reported as shadowing it.
+
+Both modules are soft dependencies, read through ``_fields``: without them
+nothing changes.
+
+[19.0.1.4.1] — 2026-12-04
+-------------------------
+
+Fixed
+~~~~~
+
+- ``LINE_TAX_OVERRIDDEN`` no longer reports a line whose tax books and
+  reports exactly like the one Odoo proposes: same computation, same
+  repartition (factor, account, tax grids) and the same statutory settings
+  (EC sales list code, reverse-charge flags, …), differing only in name or
+  in the service / goods scope. A chart that splits a rate into "23%" and
+  "23% S" / "23% T" made every earlier document differ once the products
+  were moved to the new taxes, although nothing on them was wrong.
+
 [19.0.1.4.0] — 2026-12-01
 -------------------------
 

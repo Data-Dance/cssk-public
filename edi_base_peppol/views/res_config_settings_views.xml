@@ -15,7 +15,8 @@
                             actually do is set per contact, in
                             <i>Invoice sending</i> on the contact
                             ("by e-invoice (Peppol)"), and for contacts that
-                            state no preference by the scope below.
+                            state no preference by
+                            <i>Peppol for contacts with no invoice sending</i>.
                             <br/>
                             Off, no customer invoice or credit note of this
                             company goes out through Peppol, whatever a contact

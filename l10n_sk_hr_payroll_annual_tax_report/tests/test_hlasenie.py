@@ -41,7 +41,7 @@ class TestHlasenie(TransactionCase):
             "name": "SK Hlasenie Co s.r.o.",
             "country_id": cls.env.ref("base.sk").id,
             "company_registry": "12345679",
-            "l10n_sk_dic": "1234567890",
+            "income_tax_id": "1234567890",
             "street": "Hlavna 1",
             # A second address line, never the house number.
             "street2": "Budova B",
@@ -226,7 +226,7 @@ class TestHlasenie(TransactionCase):
     def test_missing_dic_raises(self):
         emp = self._create_employee("No Dic", "7705054567", 1600.0)
         self._year_of_payslips(emp)
-        self.company.l10n_sk_dic = False
+        self.company.income_tax_id = False
         decl = self.env["l10n.sk.hlasenie"].with_company(self.company).create({
             "company_id": self.company.id, "year": str(YEAR)})
         with self.assertRaises(UserError):

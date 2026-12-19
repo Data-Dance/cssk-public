@@ -106,6 +106,11 @@ The export writes the country code of each customer's VAT number as the form lis
 
 After **Export XML**, upload the file to EPO, or use **File it**: with ``l10n_cz_epo`` installed the list can be sent to EPO in test mode or filed directly, signed with the company's certificate.
 
+Printing the filing
+=====================
+
+**Print → … (PDF)** on the souhrnné hlášení prints a readable copy read from the XML that was filed, with the file's SHA-256; before it is marked submitted, from the last exported XML under the banner *Neodesláno*. See printing a filing.
+
 Limitations
 =============
 
@@ -123,7 +128,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_ec_sales``
-- **Version:** 19.0.1.7.0
+- **Version:** 19.0.1.8.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_ec_summary_base``, ``l10n_cz``, ``l10n_cz_statutory``

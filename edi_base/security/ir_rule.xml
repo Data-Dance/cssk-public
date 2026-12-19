@@ -5,4 +5,9 @@
         <field name="model_id" ref="model_edi_message"/>
         <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_edi_inbound_left_company" model="ir.rule">
+        <field name="name">EDI left at provider: multi-company</field>
+        <field name="model_id" ref="model_edi_inbound_left"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

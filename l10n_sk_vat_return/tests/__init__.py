@@ -10,3 +10,5 @@ from . import test_return_kinds
 from . import test_out_of_scope_purchase
 from . import test_par50
 from . import test_par25a_bad_debt
+from . import test_non_payer_purchase
+from . import test_chart_load_as_admin

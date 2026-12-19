@@ -177,7 +177,7 @@ class L10nSkPrehlad(models.Model):
         return "".join(ch for ch in (value or "") if ch.isdigit())
 
     def _company_dic(self, company):
-        return self._digits(company.l10n_sk_dic)
+        return self._digits(company.income_tax_id)
 
     def _preflight(self):
         super()._preflight()

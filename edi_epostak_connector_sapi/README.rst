@@ -13,16 +13,16 @@ ePošťák — Connector (SAPI-SK 1.0)
 
 Talks to ePošťák over its SAPI-SK 1.0 interface: logs in with the company's own **Client ID** and **Client Secret** for the active environment, sends each Peppol document (*Sent* means accepted for transport, not delivered), collects documents waiting for your Peppol address and acknowledges them only after they are stored, and every 30 minutes asks ePošťák whether sent documents were delivered (*Done*) or failed (*Error*). It adds **Test Connection**, the **Last inbound poll** line with **Poll inbound now**, a To-Do after repeated failed collections, the *Transfer Tuning* settings and **Check Peppol reachability** on contacts.
 
-Install it together with ``edi_epostak_peppol``; the whole setup is described in the ePošťák guide.
+It installs ``edi_epostak_peppol`` with it, which turns the received documents into bills; the whole setup is described in the ePošťák guide.
 
 Module facts
 ============
 
 - **Technical name:** ``edi_epostak_connector_sapi``
-- **Version:** 19.0.1.2.0
+- **Version:** 19.0.1.3.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
-- **Requires:** ``edi_epostak_base``
+- **Requires:** ``edi_epostak_base``, ``edi_epostak_peppol``
 
 Documentation
 =============

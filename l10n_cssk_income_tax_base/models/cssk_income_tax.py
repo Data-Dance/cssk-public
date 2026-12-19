@@ -398,19 +398,19 @@ class CSSKIncomeTaxReturn(models.Model):
 
     def _cssk_readiness_issues(self):
         """DPPO identification: the SK template emits the DIČ
-        (``l10n_sk_dic``, falling back to the VAT number), the CZ one the
+        (``income_tax_id``, falling back to the VAT number), the CZ one the
         DIČ derived from the VAT number — either identifier satisfies the
         form, so accept whichever is set (unlike the VAT-only base check).
 
-        The DIČ field is read by feature detection: it lives in
-        ``l10n_sk_base``, and this module is the shared CZ/SK base, which a
+        The DIČ field is read by feature detection: it comes with
+        ``l10n_sk``, and this module is the shared CZ/SK base, which a
         Czech-only deployment installs without any Slovak module. In Czech
         usage the DIČ *is* the VAT number, so ``vat`` alone is the right
         answer there.
         """
         issues = super()._cssk_readiness_issues()
         company = self.company_id
-        if not ((getattr(company, "l10n_sk_dic", False) or "").strip()
+        if not ((getattr(company, "income_tax_id", False) or "").strip()
                 or (company.vat or "").strip()):
             issues.append(self._cssk_readiness_item(
                 "income_tax_dic", _(

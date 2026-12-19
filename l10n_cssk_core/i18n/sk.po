@@ -3398,3 +3398,43 @@ msgstr "nenastavené"
 #: code:addons/l10n_cssk_core/models/cssk_filing_readiness.py:0
 msgid "nothing missing in the master data"
 msgstr "v kmeňových údajoch nič nechýba"
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,help:l10n_cssk_core.field_account_fiscal_position__cssk_vat_non_payer
+msgid ""
+"For contacts who are not VAT payers (SK neplatiteľ DPH, CZ neplátce DPH), "
+"typically a sole trader below the registration threshold. Their invoices "
+"carry no VAT, so a bill from them has nothing to deduct and reaches no row "
+"of the VAT return or the control statement. Detected automatically, such a "
+"position applies only to a contact WITHOUT a VAT number, so it can share its"
+" country with the domestic position and come before it."
+msgstr ""
+"Pre kontakty, ktoré nie sú platiteľmi DPH (SK neplatiteľ DPH, CZ neplátce "
+"DPH), typicky živnostník pod hranicou registrácie. Ich faktúry sú bez DPH, "
+"takže z prijatej faktúry nie je čo odpočítať a nedostane sa do žiadneho "
+"riadku daňového priznania ani kontrolného výkazu. Pri automatickom určení sa"
+" taká pozícia použije len pre kontakt BEZ IČ DPH, takže môže mať rovnakú "
+"krajinu ako tuzemská pozícia a stáť pred ňou."
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_account_fiscal_position__cssk_vat_non_payer
+msgid "Partner not a VAT payer"
+msgstr "Partner nie je platiteľ DPH"
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/res_partner.py:0
+msgid ""
+"%(number)s on %(partner)s is a DIČ, not a VAT number (IČ DPH).\n"
+"\n"
+"If the company is registered for VAT, enter its IČ DPH including the SK prefix, as stated in the register of VAT payers. If it is not registered, leave the VAT number empty: adding SK to a DIČ does not make it a VAT number."
+msgstr ""
+"%(number)s pri kontakte %(partner)s je DIČ, nie IČ DPH.\n"
+"\n"
+"Ak je firma registrovaná pre DPH, zadajte jej IČ DPH aj s predponou SK tak, ako je uvedené v zozname platiteľov DPH. Ak registrovaná nie je, nechajte pole IČ DPH prázdne: pridaním SK pred DIČ platné IČ DPH nevznikne."
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/account_move.py:0
+msgid "Invoice Date"
+msgstr "Dátum vystavenia"

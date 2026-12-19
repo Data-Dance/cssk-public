@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cssk_statutory_payment_type_readonly,cssk.statutory.payment.type readonly,model_cssk_statutory_payment_type,account.group_account_readonly,1,0,0,0
+access_cssk_statutory_payment_type_invoice,cssk.statutory.payment.type invoice,model_cssk_statutory_payment_type,account.group_account_invoice,1,0,0,0
+access_cssk_statutory_payment_type_manager,cssk.statutory.payment.type manager,model_cssk_statutory_payment_type,account.group_account_manager,1,1,1,1
+access_cssk_statutory_payment_rule_readonly,cssk.statutory.payment.rule readonly,model_cssk_statutory_payment_rule,account.group_account_readonly,1,0,0,0
+access_cssk_statutory_payment_rule_invoice,cssk.statutory.payment.rule invoice,model_cssk_statutory_payment_rule,account.group_account_invoice,1,0,0,0
+access_cssk_statutory_payment_rule_manager,cssk.statutory.payment.rule manager,model_cssk_statutory_payment_rule,account.group_account_manager,1,1,1,1
+access_cssk_statutory_payment_coverage_readonly,cssk.statutory.payment.coverage readonly,model_cssk_statutory_payment_coverage,account.group_account_readonly,1,1,1,0
+access_cssk_statutory_payment_coverage_manager,cssk.statutory.payment.coverage manager,model_cssk_statutory_payment_coverage,account.group_account_manager,1,1,1,1

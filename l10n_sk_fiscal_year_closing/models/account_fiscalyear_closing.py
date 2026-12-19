@@ -5,7 +5,11 @@ import logging
 
 from odoo import Command, _, api, fields, models
 
-from .account_chart_template import SK_CLOSING_JOURNAL_CODE, SK_CLOSING_JOURNAL_XMLID
+from .account_chart_template import (
+    SK_CLOSING_JOURNAL_CODE,
+    SK_CLOSING_JOURNAL_NAME_SK,
+    SK_CLOSING_JOURNAL_XMLID,
+)
 
 _logger = logging.getLogger(__name__)
 
@@ -192,6 +196,9 @@ class AccountFiscalyearClosing(models.Model):
                 "show_on_dashboard": False,
                 "company_id": company.id,
             })
+            if self.env["res.lang"]._lang_get("sk_SK"):
+                journal.update_field_translations(
+                    "name", {"sk_SK": SK_CLOSING_JOURNAL_NAME_SK})
             self.env["ir.model.data"]._update_xmlids([{
                 "xml_id": f"account.{company.id}_{SK_CLOSING_JOURNAL_XMLID}",
                 "record": journal,

@@ -11,6 +11,10 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 Added
 ~~~~~
 
+- The 2023 and 2024 minimum wage, 17 300 Kč / 103.80 Kč an hour (NV č.
+  465/2022 Sb.) and 18 900 Kč / 112.50 Kč (NV č. 396/2023 Sb.), and the
+  surcharge rates from 2023, so that a payslip of those years finds them;
+  the zaručená mzda of those years is not modelled; manifest 19.0.1.3.0.
 - The 2027 minimum wage, 24 900 Kč / 148.30 Kč an hour (sdělení MPSV
   č. 171/2026 Sb.); manifest 19.0.1.2.0.
 

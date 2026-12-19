@@ -1,0 +1,849 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cssk_statutory_payment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-05 18:12+0000\n"
+"PO-Revision-Date: 2026-12-05 18:12+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: cs_CZ\n"
+"Plural-Forms: \n"
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/account_bank_statement_line.py:0
+msgid "%(count)s lines booked."
+msgstr "Zaúčtované řádky: %(count)s."
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/account_bank_statement_line.py:0
+msgid "%(found)s of %(total)s lines have a statutory payment type."
+msgstr "Druh zákonné platby má %(found)s z %(total)s řádků."
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_coverage_view_form
+msgid "<span class=\"o_stat_text\">Not booked</span>"
+msgstr "<span class=\"o_stat_text\">Nezaúčtované</span>"
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_coverage_view_form
+msgid "<span class=\"o_stat_text\">Outgoing, no type</span>"
+msgstr "<span class=\"o_stat_text\">Odchozí bez druhu</span>"
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_coverage_view_form
+msgid "<span class=\"o_stat_text\">Unmatched</span>"
+msgstr "<span class=\"o_stat_text\">Nespárované</span>"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__account_id
+msgid "Account"
+msgstr "Účet"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__active
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__active
+msgid "Active"
+msgstr "Aktivní"
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+msgid ""
+"Amounts paid for the month the payment belongs to. * Expected every month "
+"from the first month paid."
+msgstr "Částky zaplacené za měsíc, do kterého platba patří. * Očekávané každý měsíc od prvního zaplaceného měsíce."
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_rule__direction__any
+msgid "Any"
+msgstr "Libovolný"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__country_id
+msgid ""
+"Applies only to companies of this country (their fiscal country). Empty: "
+"every company."
+msgstr "Platí jen pro firmy této země (jejich daňové země). Prázdné: každá firma."
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_rule_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_type_view_form
+msgid "Archived"
+msgstr "Archivováno"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_type__category__bank
+msgid "Bank"
+msgstr "Banka"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model,name:l10n_cssk_statutory_payment.model_account_bank_statement_line
+msgid "Bank Statement Line"
+msgstr "Řádek bankovního výpisu"
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_bank_fee
+msgid "Bank fees"
+msgstr "Bankovní poplatky"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__line_count
+msgid "Bank lines"
+msgstr "Bankovní pohyby"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__unmatched_count
+msgid ""
+"Bank lines in the range still on the suspense account: no document, no "
+"statutory booking."
+msgstr "Bankovní pohyby z rozsahu, které jsou stále na účtu 261: bez dokladu, bez zaúčtování zákonné platby."
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__matched_percent
+msgid "Bank lines matched"
+msgstr "Spárované bankovní pohyby"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__auto_book
+msgid "Book automatically"
+msgstr "Zaúčtovat automaticky"
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.res_config_settings_view_form
+msgid ""
+"Book recognised payroll, tax and insurance payments to their accounts as "
+"soon as the bank statement is imported."
+msgstr "Rozpoznané platby mezd, daní a pojistného zaúčtovat na jejich účty hned při importu bankovního výpisu."
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.actions.server,name:l10n_cssk_statutory_payment.cssk_action_statutory_book
+msgid "Book statutory payments"
+msgstr "Zaúčtovat zákonné platby"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_res_company__cssk_statutory_auto_book
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_res_config_settings__cssk_statutory_auto_book
+msgid "Book statutory payments on import"
+msgstr "Zaúčtovat zákonné platby při importu"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__account_code_prefix
+msgid ""
+"Booking goes to the company's first account whose code starts with this "
+"prefix, unless an account is set below. The Czech and Slovak charts share "
+"their classes (331, 336, 342, 343 ...), so one prefix serves both."
+msgstr "Účtuje se na první účet firmy, jehož kód začíná touto předponou, pokud níže není nastaven účet. Český a slovenský účtový rozvrh mají společné třídy (331, 336, 342, 343 ...), takže jedna předpona slouží oběma."
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__category
+msgid "Category"
+msgstr "Kategorie"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__code
+msgid "Code"
+msgstr "Kód"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__constant_symbols
+msgid ""
+"Comma-separated constant symbols, any of which matches; leading zeros are "
+"ignored."
+msgstr "Konstantní symboly oddělené čárkou, vyhovuje kterýkoli; úvodní nuly se ignorují."
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model,name:l10n_cssk_statutory_payment.model_res_company
+msgid "Companies"
+msgstr "Firmy"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__company_id
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_rule_view_form
+msgid "Conditions (all that are set must hold)"
+msgstr "Podmínky (musí platit všechny nastavené)"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model,name:l10n_cssk_statutory_payment.model_res_config_settings
+msgid "Config Settings"
+msgstr "Nastavení"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__constant_symbols
+msgid "Constant Symbols"
+msgstr "Konstantní symboly"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__iban_pattern
+msgid "Counterparty IBAN (regex)"
+msgstr "IBAN protistrany (regulární výraz)"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__country_id
+msgid "Country"
+msgstr "Země"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__create_uid
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__create_uid
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__create_uid
+msgid "Created by"
+msgstr "Vytvořil"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__create_date
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__create_date
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__create_date
+msgid "Created on"
+msgstr "Vytvořeno"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__currency_id
+msgid "Currency"
+msgstr "Měna"
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_line_view_search
+msgid "Date"
+msgstr "Datum"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__account_code_prefix
+msgid "Default account (code prefix)"
+msgstr "Výchozí účet (předpona kódu)"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__direction
+msgid "Direction"
+msgstr "Směr"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_bank_statement_line__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Zobrazovaný název"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__company_id
+msgid "Empty: every company."
+msgstr "Prázdné: každá firma."
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__expected_monthly
+msgid "Expected every month"
+msgstr "Očekávané každý měsíc"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_account_bank_statement_line__cssk_payment_period
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_account_move_line__cssk_payment_period
+msgid "First day of the month, quarter or year the payment belongs to."
+msgstr "První den měsíce, čtvrtletí nebo roku, za který se platí."
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__date_from
+msgid "From"
+msgstr "Od"
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_health_insurance
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_type__category__health
+msgid "Health insurance"
+msgstr "Zdravotní pojištění"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_bank_statement_line__id
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_move_line__id
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__id
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__id
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__id
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_income_tax
+msgid "Income tax"
+msgstr "Daň z příjmů"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_rule__direction__incoming
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_line_view_search
+msgid "Incoming"
+msgstr "Přijaté"
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_line_view_search
+msgid "Journal"
+msgstr "Deník"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model,name:l10n_cssk_statutory_payment.model_account_move_line
+msgid "Journal Item"
+msgstr "Položka deníku"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__label_pattern
+msgid "Label (regex)"
+msgstr "Text platby (regulární výraz)"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__write_uid
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__write_uid
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__write_uid
+msgid "Last Updated by"
+msgstr "Naposledy upravil"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__write_date
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__write_date
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__write_date
+msgid "Last Updated on"
+msgstr "Naposledy upraveno"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__auto_book
+msgid ""
+"Lines recognised by this rule are booked on import when the company allows "
+"it. Leave off for rules that only suggest a type (a payee name alone, a "
+"generic label)."
+msgstr "Řádky rozpoznané tímto pravidlem se při importu zaúčtují, pokud to firma povoluje. Nechte vypnuté u pravidel, která druh jen navrhují (samotný název příjemce, obecný text)."
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__require_no_iban
+msgid ""
+"Match only lines that carry no counterparty account (bank fees, taxes the "
+"bank withholds itself)."
+msgstr "Jen řádky bez účtu protistrany (poplatky banky, daně, které banka strhává sama)."
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__missing_count
+msgid "Missing monthly payments"
+msgstr "Chybějící měsíční platby"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__account_bank_statement_line__cssk_payment_period_kind__month
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__account_move_line__cssk_payment_period_kind__month
+msgid "Month"
+msgstr "Měsíc"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_type__period_fallback__previous_month
+msgid "Month before the payment"
+msgstr "Měsíc před platbou"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_type__period_fallback__payment_month
+msgid "Month of the payment"
+msgstr "Měsíc platby"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__missing_count
+msgid ""
+"Months without a payment of a type expected every month, counted from the "
+"first month the company paid one."
+msgstr "Měsíce bez platby druhu očekávaného každý měsíc, počítané od prvního měsíce, za který ho firma zaplatila."
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__name
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__name
+msgid "Name"
+msgstr "Název"
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_net_wage
+msgid "Net wages"
+msgstr "Čisté mzdy"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__require_no_iban
+msgid "No counterparty account"
+msgstr "Bez účtu protistrany"
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+msgid "No statutory payments recognised in this range."
+msgstr "V tomto rozsahu nejsou rozpoznány žádné zákonné platby."
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.actions.act_window,help:l10n_cssk_statutory_payment.cssk_statutory_payment_line_action
+msgid "No statutory payments recognised yet"
+msgstr "Zatím nejsou rozpoznány žádné zákonné platby"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_type__period_fallback__none
+msgid "None"
+msgstr "Žádné"
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/account_bank_statement_line.py:0
+msgid "Not booked: %(details)s"
+msgstr "Nezaúčtované: %(details)s"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_rule__period_source__none
+msgid "Not stated"
+msgstr "Neuvedeno"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__note
+msgid "Note"
+msgstr "Poznámka"
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_type_view_form
+msgid "Notes"
+msgstr "Poznámky"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_type__category__other
+msgid "Other"
+msgstr "Ostatní"
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_tax_other
+msgid "Other taxes and charges"
+msgstr "Ostatní daně a poplatky"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_rule__direction__outgoing
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_line_view_search
+msgid "Outgoing"
+msgstr "Odeslané"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__untyped_count
+msgid ""
+"Outgoing payments with neither a document nor a statutory type: where a "
+"missing payroll or tax payment would hide."
+msgstr "Odchozí platby bez dokladu i bez druhu zákonné platby: tam by se skrývala chybějící platba mezd nebo daně."
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__counterpart_employee
+msgid "Payee is an employee"
+msgstr "Příjemce je zaměstnanec"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__type_id
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_line_view_search
+msgid "Payment type"
+msgstr "Druh platby"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__matrix_html
+msgid "Payments by month"
+msgstr "Platby podle měsíců"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_type__category__payroll
+msgid "Payroll"
+msgstr "Mzdy"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__period_fallback
+msgid ""
+"Payroll and insurance are paid in the month after the one they belong to. "
+"Use None where the period cannot be guessed (VAT may be monthly or "
+"quarterly)."
+msgstr "Mzdy a pojistné se platí v měsíci po tom, do kterého patří. Zvolte Žádné tam, kde období nelze odhadnout (DPH může být měsíční nebo čtvrtletní)."
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.actions.act_window,help:l10n_cssk_statutory_payment.cssk_statutory_payment_line_action
+msgid ""
+"Payroll, tax and insurance payments are recognised on the bank\n"
+"               statement lines as they are imported. Select lines and use\n"
+"               <i>Recognise statutory payments</i> to run the rules again."
+msgstr "Platby mezd, daní a pojistného se rozpoznávají na řádcích bankovních\n               výpisů při jejich importu. Vyberte řádky a použijte\n               <i>Rozpoznat zákonné platby</i>, pokud chcete pravidla spustit znovu."
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_penalty
+msgid "Penalties and default interest"
+msgstr "Pokuty a penále"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_bank_statement_line__cssk_payment_period_label
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_coverage_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_line_view_search
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_rule_view_form
+msgid "Period"
+msgstr "Období"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__period_pattern
+msgid "Period Pattern"
+msgstr "Vzor období"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__period_source
+msgid "Period Source"
+msgstr "Zdroj období"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__period_fallback
+msgid "Period when the payment does not state it"
+msgstr "Období, pokud ho platba neuvádí"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__account_bank_statement_line__cssk_payment_period_kind__quarter
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__account_move_line__cssk_payment_period_kind__quarter
+msgid "Quarter"
+msgstr "Čtvrtletí"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.actions.server,name:l10n_cssk_statutory_payment.cssk_action_statutory_classify
+msgid "Recognise statutory payments"
+msgstr "Rozpoznat zákonné platby"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_bank_statement_line__cssk_payment_rule_id
+msgid "Recognised by"
+msgstr "Rozpoznáno pravidlem"
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__to_book_count
+msgid "Recognised, not booked"
+msgstr "Rozpoznané, nezaúčtované"
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.res_config_settings_view_form
+msgid "Recognition rules"
+msgstr "Pravidla rozpoznání"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__iban_pattern
+msgid ""
+"Regular expression searched in the counterparty account, upper-case without "
+"spaces, e.g. ^SK\\d{2}8180500259"
+msgstr "Regulární výraz hledaný v účtu protistrany, velkými písmeny bez mezer, např. ^SK\\d{2}8180500259"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__label_pattern
+msgid ""
+"Regular expression searched in the label and the counterparty name, lower-"
+"case and without accents."
+msgstr "Regulární výraz hledaný v textu platby a názvu protistrany, malými písmeny a bez diakritiky."
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__period_pattern
+msgid ""
+"Regular expression with named groups yyyy and, optionally, mm. mm 01-12 is a"
+" month, 41-44 a quarter, 00 or 99 the whole year."
+msgstr "Regulární výraz s pojmenovanými skupinami yyyy a volitelně mm. mm 01-12 je měsíc, 41-44 čtvrtletí, 00 nebo 99 celý rok."
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_road_tax
+msgid "Road tax"
+msgstr "Silniční daň"
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_rule.py:0
+msgid "Rule %(rule)s matches every payment: give it at least one condition."
+msgstr "Pravidlo %(rule)s vyhovuje každé platbě: zadejte alespoň jednu podmínku."
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_rule.py:0
+msgid ""
+"Rule %(rule)s: %(field)s is not a valid regular expression (%(error)s)."
+msgstr "Pravidlo %(rule)s: %(field)s není platný regulární výraz (%(error)s)."
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_rule.py:0
+msgid "Rule %(rule)s: say how to read the period from the symbol."
+msgstr "Pravidlo %(rule)s: uveďte, jak číst období ze symbolu."
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_rule.py:0
+msgid "Rule %(rule)s: the period pattern needs a named group yyyy."
+msgstr "Pravidlo %(rule)s: vzor období potřebuje pojmenovanou skupinu yyyy."
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__sequence
+msgid "Rules are tried in this order; the first that matches wins."
+msgstr "Pravidla se zkoušejí v tomto pořadí; vyhrává první, které vyhovuje."
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__sequence
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__sequence
+msgid "Sequence"
+msgstr "Pořadí"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_account_bank_statement_line__cssk_payment_type_id
+msgid ""
+"Set by the recognition rules when the line is imported, or by hand. A type "
+"set by hand is never overwritten by the rules."
+msgstr "Nastaví ho pravidla rozpoznání při importu řádku, nebo ručně. Ručně nastavený druh pravidla nikdy nepřepíšou."
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__matched_percent
+msgid ""
+"Share of the range's bank lines that are reconciled. Figures built on the "
+"ledger are only as complete as this."
+msgstr "Podíl spárovaných bankovních pohybů z rozsahu. Čísla postavená na účetnictví jsou jen tak úplná jako tento podíl."
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_social_insurance
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_type__category__social
+msgid "Social insurance"
+msgstr "Sociální pojištění"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_rule__period_source__specific_symbol
+msgid "Specific symbol"
+msgstr "Specifický symbol"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__specific_symbol_pattern
+msgid "Specific symbol (regex)"
+msgstr "Specifický symbol (regulární výraz)"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__code
+msgid "Stable technical code, used by rules, reports and other modules."
+msgstr "Stálý technický kód, který používají pravidla, výkazy a jiné moduly."
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_res_company__cssk_statutory_auto_book
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_res_config_settings__cssk_statutory_auto_book
+msgid ""
+"Statement lines recognised by a rule marked 'Book automatically' are booked "
+"to the payment type's account as soon as they are imported. The others only "
+"get their type and period."
+msgstr "Řádky výpisu rozpoznané pravidlem s volbou „Zaúčtovat automaticky“ se hned při importu zaúčtují na účet druhu platby. Ostatní dostanou jen druh a období."
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+#: model:ir.actions.act_window,name:l10n_cssk_statutory_payment.cssk_statutory_payment_coverage_action
+#: model:ir.ui.menu,name:l10n_cssk_statutory_payment.cssk_statutory_payment_coverage_menu
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_coverage_view_form
+msgid "Statutory payment coverage"
+msgstr "Pokrytí zákonných plateb"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model,name:l10n_cssk_statutory_payment.model_cssk_statutory_payment_coverage
+msgid "Statutory payment coverage check"
+msgstr "Kontrola pokrytí zákonných plateb"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model,name:l10n_cssk_statutory_payment.model_cssk_statutory_payment_rule
+msgid "Statutory payment recognition rule"
+msgstr "Pravidlo rozpoznání zákonné platby"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.actions.act_window,name:l10n_cssk_statutory_payment.cssk_statutory_payment_rule_action
+#: model:ir.ui.menu,name:l10n_cssk_statutory_payment.cssk_statutory_payment_rule_menu
+msgid "Statutory payment rules"
+msgstr "Pravidla zákonných plateb"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model,name:l10n_cssk_statutory_payment.model_cssk_statutory_payment_type
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_bank_statement_line__cssk_payment_type_id
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_move_line__cssk_payment_type_id
+msgid "Statutory payment type"
+msgstr "Druh zákonné platby"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.actions.act_window,name:l10n_cssk_statutory_payment.cssk_statutory_payment_type_action
+#: model:ir.ui.menu,name:l10n_cssk_statutory_payment.cssk_statutory_payment_type_menu
+msgid "Statutory payment types"
+msgstr "Druhy zákonných plateb"
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/account_bank_statement_line.py:0
+#: model:ir.actions.act_window,name:l10n_cssk_statutory_payment.cssk_statutory_payment_line_action
+#: model:ir.ui.menu,name:l10n_cssk_statutory_payment.cssk_statutory_payment_config_menu
+#: model:ir.ui.menu,name:l10n_cssk_statutory_payment.cssk_statutory_payment_line_menu
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_line_view_search
+msgid "Statutory payments"
+msgstr "Zákonné platby"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__to_book_count
+msgid "Statutory payments with a type that still sit on the suspense account."
+msgstr "Zákonné platby s druhem, které jsou stále na účtu 261."
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_bank_statement_line__cssk_payment_period
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_move_line__cssk_payment_period
+msgid "Statutory period"
+msgstr "Období zákonné platby"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_bank_statement_line__cssk_payment_period_kind
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_move_line__cssk_payment_period_kind
+msgid "Statutory period kind"
+msgstr "Druh období zákonné platby"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_type__category__tax
+msgid "Tax"
+msgstr "Daň"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.constraint,message:l10n_cssk_statutory_payment.constraint_cssk_statutory_payment_type_code_uniq
+msgid "The code of a statutory payment type must be unique."
+msgstr "Kód druhu zákonné platby musí být jedinečný."
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__counterpart_employee
+msgid ""
+"The counterparty account is the bank account of an employee (requires the "
+"Employees app)."
+msgstr "Účet protistrany je bankovní účet zaměstnance (vyžaduje aplikaci Zaměstnanci)."
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__expected_monthly
+msgid ""
+"The coverage check reports a month without a payment of this type, from the "
+"first month the company paid one. Net wages, insurance and wage-tax advances"
+" are; VAT is not (it may be quarterly, or a refund)."
+msgstr "Kontrola úplnosti nahlásí měsíc bez platby tohoto druhu, a to od prvního měsíce, za který ho firma zaplatila. Čisté mzdy, pojistné a zálohy na daň ze závislé činnosti ano; DPH ne (může být čtvrtletní, nebo to může být nadměrný odpočet)."
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+msgid "The start of the range must not be after its end."
+msgstr "Začátek rozsahu nesmí být po jeho konci."
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__account_id
+msgid ""
+"This company's account for the type. Leave empty to use the code prefix."
+msgstr "Účet této firmy pro daný druh. Nechte prázdné, pokud se má použít předpona kódu."
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__date_to
+msgid "To"
+msgstr "Do"
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_line_view_search
+msgid "To book"
+msgstr "K zaúčtování"
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_line_view_list
+msgid "Total"
+msgstr "Celkem"
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__unmatched_count
+msgid "Unmatched bank lines"
+msgstr "Nespárované bankovní pohyby"
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__untyped_count
+msgid "Unmatched outgoing, no type"
+msgstr "Nespárované odchozí, bez druhu"
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_line_view_search
+msgid "Unmatched, no type"
+msgstr "Nespárované, bez druhu"
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_vat
+msgid "VAT"
+msgstr "DPH"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_rule__period_source__variable_symbol
+msgid "Variable symbol"
+msgstr "Variabilní symbol"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__variable_symbol_pattern
+msgid "Variable symbol (regex)"
+msgstr "Variabilní symbol (regulární výraz)"
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_wage_tax_advance
+msgid "Wage tax advances"
+msgstr "Zálohy na daň ze závislé činnosti"
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_withholding_tax
+msgid "Withholding tax"
+msgstr "Srážková daň"
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__account_bank_statement_line__cssk_payment_period_kind__year
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__account_move_line__cssk_payment_period_kind__year
+msgid "Year"
+msgstr "Rok"
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/account_bank_statement_line.py:0
+msgid "already reconciled"
+msgstr "již spárováno"
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+msgid "missing"
+msgstr "chybí"
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/account_bank_statement_line.py:0
+msgid "no account for type %(type)s in %(company)s"
+msgstr "druh %(type)s nemá ve firmě %(company)s účet"
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/account_bank_statement_line.py:0
+msgid "no statutory payment type"
+msgstr "bez druhu zákonné platby"
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+msgid "not booked"
+msgstr "nezaúčtováno"
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+msgid "not due yet"
+msgstr "ještě nesplatné"
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/account_bank_statement_line.py:0
+msgid "the entry is already partly matched"
+msgstr "zápis je již částečně spárován"

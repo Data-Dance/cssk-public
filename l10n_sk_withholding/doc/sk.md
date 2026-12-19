@@ -1,7 +1,7 @@
 ---
 title: Oznámenie zrážkovej dane
 summary: Rezidentské dividendy a autorské príjmy, skutočné úhrady, OZN4311v26 a príloha A.
-verified: 19.0.1.3.1
+verified: 19.0.1.3.2
 ---
 
 ## Na čo slúži {#purpose}

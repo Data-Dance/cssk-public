@@ -1,6 +1,6 @@
 {
     "name": "CZ Localization — Statutory Reference Data",
-    "version": "19.0.1.4.0",
+    "version": "19.0.1.5.0",
     "summary": "Czech statutory reference registries: finanční úřady (seeded "
                "from the official l10n_cz.tax_office codelist).",
     "description": """
@@ -27,6 +27,7 @@ and they need a type too.
     "data": [
         "views/res_company_views.xml",
         "views/account_move_views.xml",
+        "report/l10n_cz_epo_print.xml",
     ],
     "post_init_hook": "_seed_cz_tax_authorities",
     "installable": True,

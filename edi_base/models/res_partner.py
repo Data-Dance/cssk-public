@@ -1,13 +1,8 @@
 from odoo import fields, models
-from odoo.addons.base.models.res_partner import ResPartner as BaseResPartner
 
 
 class ResPartner(models.Model):
     _inherit = "res.partner"
-
-    # Let the standard name search / autocomplete also match a partner by
-    # its GLN. Reference the base list so we stay in sync if Odoo changes it.
-    _rec_names_search = BaseResPartner._rec_names_search + ["global_location_number"]
 
     edi_auto_send_override = fields.Boolean(
         string="Override EDI auto-send",

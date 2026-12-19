@@ -1,4 +1,4 @@
-# Czech Republic Payroll — Legal Reference (2025 & 2026)
+# Czech Republic Payroll — Legal Reference (2025 & 2026; 2023 & 2024 in section 11)
 
 > Scope: monthly payroll of an employed person (zaměstnanec) in the Czech Republic.
 > Compiled 2026-07-04. Figures labelled **[2026 confirmed]** are set by regulation in force; **[2025]** are prior-year values kept for comparison / historical payslips.
@@ -237,3 +237,39 @@ Sources: https://www.podnikatel.cz/clanky/exekucni-srazky-v-roce-2026-skutecna-n
 | 23 | Minimum wage monthly / hourly | 20 800 / 124,40 Kč | **22 400 / 134,40 Kč** | mpsv.gov.cz |
 
 **Confidence:** rows marked **bold 2026** are confirmed against ČSSZ / MPSV / VZP / Finanční správa 2026 publications. 2025 columns are historical. Rounding was read in the consolidated statutes on 2026-11-21 (zakonyprolidi.cz): the social assessment base up to whole crowns (§ 5d zák. 589/1992 Sb.), the social premium up to whole crowns (§ 7 odst. 3), the health premium up to whole crowns (§ 2 odst. 2 zák. 592/1992 Sb., which has no rounding of an employee's base), the advance base up to whole 100 Kč or, up to 100 Kč, to whole crowns (§ 38h odst. 1 ZDP), the advance up to whole crowns (§ 38h odst. 3), the annual tax base down to whole 100 Kč (§ 16 odst. 2) and the tax up to whole crowns (§ 146 odst. 1 daňového řádu).
+
+## 11. 2023 and 2024 (historical payslips)
+
+Added 2026-12-10 so that a client's payroll history from 2023 can be recomputed. Every figure below is stored as a dated `hr.rule.parameter.value` (2023-01-01, 2024-01-01; the social discount also 2023-02-01) in both engines; the comments in `data/hr_rule_parameter_data.xml` repeat the source.
+
+| Parameter | 2023 | 2024 | Source |
+|---|---|---|---|
+| Průměrná mzda (`avg_wage`) | 40 324 | 43 967 | NV č. 290/2022 Sb. (38 294 x 1,0530), NV č. 286/2023 Sb. (40 638 x 1,0819); https://www.cssz.gov.cz/-/prehled-nejdulezitejsich-udaju-pro-socialni-zabezpeceni-pro-rok-2023 , https://www.cssz.gov.cz/-/prehled-nejdulezitejsich-udaju-pro-socialni-zabezpeceni-pro-rok-2024 |
+| Max annual social base, 48x (`social_max_base`) | 1 935 552 | 2 110 416 | § 15a zák. č. 589/1992 Sb.; ČSSZ as above |
+| Social, employee (`social_rate_ee`) | **6.5 %** | 7.1 % | § 7 odst. 1 písm. b) zák. č. 589/1992 Sb.; nemocenské 0.6 % reintroduced from 1. 1. 2024 by zák. č. 349/2023 Sb. (ČSSZ 2024 page) |
+| Social, employer (`social_rate_er`) | 24.8 % | 24.8 % | § 7 odst. 1 písm. a) |
+| Health 4.5 / 9 % | = | = | § 2 zák. č. 592/1992 Sb.; § 9 odst. 2 zák. č. 48/1997 Sb. |
+| Minimum wage = health minimum base (`min_wage`, `health_min_base`) | 17 300 / 103.80 an hour | 18 900 / 112.50 | NV č. 465/2022 Sb., NV č. 396/2023 Sb. (amending NV č. 567/2006 Sb.); § 3 odst. 7 zák. č. 592/1992 Sb. |
+| 23 % band, monthly advance (`tax_threshold_month`) | 161 296 (4x) | 131 901 (3x) | § 38h odst. 2 ZDP; 48x → 36x a year by zák. č. 349/2023 Sb. |
+| 23 % band, annual (`tax_threshold_year`) | 1 935 552 (48x) | 1 582 812 (36x) | § 16 odst. 2 ZDP |
+| Sleva na poplatníka, ZTP/P, invalidity; child relief 1./2./3.+ | as 2025 (30 840; 16 140; 2 520 / 5 040; 15 204 / 22 320 / 27 840 a year) | as 2025 | §§ 35ba, 35c ZDP (unchanged since 2022 / 2021) |
+| Child bonus income test, monthly / annual (`bonus_min_income_*`) | 8 650 / 103 800 | 9 450 / 113 400 | § 35d odst. 4, § 35c odst. 5 ZDP: half / six times the minimum wage |
+| DPP insured from (`dpp_threshold`) | income **above** 10 000 (stored 10 000.01) | same | § 7a zák. č. 187/2006 Sb. as worded to 2024; https://www.cssz.gov.cz/web/cz/zmeny-u-dpp-od-1.-7.-2024 ("přesáhl 10 000 Kč"); § 6 odst. 4 písm. a) ZDP withholds "do úhrnné výše 10 000 Kč". The 25 % of the average wage applies from 2025 only (the "oznámená dohoda" regime was repealed by zák. č. 470/2024 Sb. before it took effect). |
+| Rozhodný příjem (`dpc_threshold`) | 4 000 | 4 000 | ČSSZ 2023 and 2024 pages |
+| Withholding tax on a small dohoda (`wh_tax_dependent`) | yes | yes | § 6 odst. 4 ZDP |
+| Meal allowance exempt per shift (`meal_exempt`) | 107.10 | 116.20 | § 6 odst. 9 písm. b) ZDP: 70 % of the upper 5-12 h stravné: vyhl. č. 467/2022 Sb. § 3 (129-153 Kč), vyhl. č. 398/2023 Sb. (140-166 Kč); https://www.epravo.cz/top/zakony/sbirka-zakonu/sb/2022/467 |
+| Náhrada mzdy reduction thresholds, hourly (`sick_rh1..3`) | 235.38 / 352.98 / 705.78 | 256.55 / 384.83 / 769.48 | § 192 odst. 2 ZP: daily x 0.175 rounded up; daily 1 345 / 2 017 / 4 033 (sdělení MPSV č. 319/2022 Sb.), 1 466 / 2 199 / 4 397 (č. 313/2023 Sb., https://www.epravo.cz/top/zakony/sbirka-zakonu/sb/2023/313) |
+| Social discount (`social_disc_*`) | none in January, 5 % from 1. 2. 2023 | 5 % | § 7a-7c zák. č. 589/1992 Sb., inserted by zák. č. 216/2022 Sb. (https://www.epravo.cz/top/zakony/sbirka-zakonu/sb/2022/216): 1.5x average wage, 1.15 % of it per hour, 8-30 h a week, 138 h a month, all in the original wording |
+| Gifts (`gift_max_pct`) | 30 % | 30 % | § 15 odst. 1 ZDP, 30 % for 2022-2026 (zák. č. 128/2022 Sb., zák. č. 24/2025 Sb.); https://financnisprava.gov.cz/cs/financni-sprava/novinky/novinky-2025/dary-a-dane-zvyseny-odpocet-prodlouzen |
+| Pension + life insurance (`pension_max_year`) | 24 000 for each of the two (§ 15 odst. 5 and 6 ZDP as worded to 2023) | 48 000 together | § 15a ZDP as worded from 2024; the annual reconciliation caps each product separately for a year before 2024 |
+| Mortgage interest (`mortgage_max_year`) | 150 000 | 150 000 | § 15 odst. 3 ZDP |
+| Garnishment: ŽM + NNB, share, unlimited above (`garnish_*`) | 4 860 + 15 597 (14 197 + 1 400 temporary), 2/3 → 13 638, 1.5x = 30 685.50 | 4 860 + 14 197, 2/3 → 12 704.67, 1.5x = 28 585.50 | NV č. 595/2006 Sb. as worded to 2025; https://www.epravo.cz/top/clanky/parametry-exekucnich-srazek-ze-mzdy-od-1-ledna-2023-nejen-valorizace-ale-i-nova-konstrukce-nezabavitelneho-minima-115932.html , https://www.epravo.cz/top/clanky/parametry-exekucnich-srazek-ze-mzdy-od-1-ledna-2024-nezabavitelne-castky-se-snizuji-protoze-odpadlo-mimoradne-navysovani-normativnich-nakladu-na-bydleni-117512.html . 2025: 4 860 + 14 680 → 13 026.67, 29 310 (https://www.mesec.cz/clanky/exekuce-nezabavitelne-minimum-2025/). No energy flat before 2026. |
+| Employer obstacles §§ 207-209 | 80 / 60 / 100 / 60 % | same | zákoník práce |
+
+Known gaps for these years (rules, not values):
+
+- **Sleva na studenta** (§ 35ba odst. 1 písm. f) ZDP, 335 Kč a month in 2023, abolished from 2024 by zák. č. 349/2023 Sb.) is not modelled: there is no field for it, so a 2023 student's advance is too high by up to 335 Kč a month.
+- **Školkovné** (§ 35bb ZDP, up to the minimum wage per child in 2023, abolished from 2024) is not in the annual reconciliation, and neither are the 2023 caps on union dues (§ 15 odst. 7, 1.5 % of income, at most 3 000) and on further education (§ 15 odst. 10): both fields are deducted as entered.
+- **Zaručená mzda** (§ 112 ZP as worded to 2024, eight work groups) is not modelled: the surcharges module tops up to the basic minimum wage only.
+- The **garnishment register** (`l10n_cssk_hr_payroll_garnishment_base`) carries 2026 Czech figures only, and its base percentage field (two decimals) cannot hold 2/3: the register cannot compute a 2023-2025 garnishment. The input-driven fallback rule can.
+- **PVPOJ and ELDP** compute 2023 and 2024 from the payslips, but the PVPOJ XML is the 2025 form and the ELDP emits no excluded periods.

@@ -396,3 +396,45 @@ msgid ""
 "Czech statutory reference registries: finanční úřady (seeded from the "
 "official l10n_cz.tax_office codelist) and person types."
 msgstr ""
+
+#. module: l10n_cz_statutory
+#. odoo-python
+#: code:addons/l10n_cz_statutory/models/l10n_cz_epo_print.py:0
+msgid "%s has no exported XML to print. Export it first."
+msgstr ""
+
+#. module: l10n_cz_statutory
+#: model_terms:ir.ui.view,arch_db:l10n_cz_statutory.report_l10n_cz_epo_print
+msgid ", DIČ"
+msgstr ""
+
+#. module: l10n_cz_statutory
+#: model_terms:ir.ui.view,arch_db:l10n_cz_statutory.report_l10n_cz_epo_print
+msgid "<b>Neodesláno.</b> Tisk posledního exportovaného XML, nikoli podaného."
+msgstr ""
+
+#. module: l10n_cz_statutory
+#: model_terms:ir.ui.view,arch_db:l10n_cz_statutory.report_l10n_cz_epo_print
+msgid "Označeno jako podané"
+msgstr ""
+
+#. module: l10n_cz_statutory
+#: model_terms:ir.ui.view,arch_db:l10n_cz_statutory.report_l10n_cz_epo_print
+msgid "SHA-256"
+msgstr ""
+
+#. module: l10n_cz_statutory
+#: model_terms:ir.ui.view,arch_db:l10n_cz_statutory.report_l10n_cz_epo_print
+msgid "Soubor"
+msgstr ""
+
+#. module: l10n_cz_statutory
+#. odoo-python
+#: code:addons/l10n_cz_statutory/models/l10n_cz_epo_print.py:0
+msgid "The XML %(name)s cannot be read: %(error)s"
+msgstr ""
+
+#. module: l10n_cz_statutory
+#: model_terms:ir.ui.view,arch_db:l10n_cz_statutory.report_l10n_cz_epo_print
+msgid "Číslo podání"
+msgstr ""

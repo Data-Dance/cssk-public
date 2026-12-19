@@ -51,6 +51,24 @@ from odoo.tools import float_compare, float_is_zero
 #: The act took effect on 1. 1. 2025.
 PAR74B_FROM = date_cls(2025, 1, 1)
 
+#: Zákon č. 180/2026 Sb., část třetí, bod 10, in force from 1. 1. 2027: "V
+#: § 74b odst. 3 se slovo „šestého“ nahrazuje slovem „třetího“ a číslo „6“
+#: se nahrazuje číslem „3“." The debtor's time limit and the quarterly
+#: payer's limit in the second sentence both become three months.
+#:
+#: Which bills the shorter limit is for: the act's transitional provision
+#: (§ 33 odst. 1) keeps the old law "pro daňové povinnosti u daně z přidané
+#: hodnoty vzniklé přede dnem nabytí účinnosti tohoto zákona", and says no
+#: more about § 74b. Read here by the day the supply was made, the day the
+#: duty to pay the tax and the right to deduct it arose (§ 21, § 73), as the
+#: rule of 461/2024 above is read by the day the right arose. A bill made
+#: in 2026 and due in 2027 keeps its six months. This is an interpretation
+#: waiting for the tax administration's: ``_l10n_cz_par74b_months`` is the
+#: one place to change.
+PAR74B_SHORT_FROM = date_cls(2027, 1, 1)
+PAR74B_MONTHS_SHORT = 3
+PAR74B_MONTHS = 6
+
 
 class AccountMove(models.Model):
     _inherit = "account.move"
@@ -86,8 +104,9 @@ class AccountMove(models.Model):
         string="Lhůta § 74b odst. 3",
         compute="_compute_l10n_cz_par74b_deadline",
         help="The last day of the sixth calendar month after the month in "
-             "which the bill fell due. On a bill payable in instalments: "
-             "of the oldest instalment not corrected yet.")
+             "which the bill fell due, or of the third for a supply made "
+             "from 1. 1. 2027. On a bill payable in instalments: of the "
+             "oldest instalment not corrected yet.")
 
     @api.depends("l10n_cz_par74b_correction_ids.state",
                  "l10n_cz_par74b_correction_ids.l10n_cz_par74b_is_reclaim")
@@ -106,6 +125,7 @@ class AccountMove(models.Model):
                 move.l10n_cz_par74b_state = "none"
 
     @api.depends("invoice_date_due", "move_type", "line_ids.date_maturity",
+                 "taxable_supply_date", "invoice_date", "date",
                  "l10n_cz_par74b_correction_ids.state",
                  "l10n_cz_par74b_correction_ids.l10n_cz_par74b_is_reclaim",
                  "l10n_cz_par74b_correction_ids.l10n_cz_par74b_maturity")
@@ -120,14 +140,31 @@ class AccountMove(models.Model):
                 if open_debts:
                     due = open_debts[0][2]
             move.l10n_cz_par74b_deadline = \
-                move._l10n_cz_par74b_deadline_of(due)
+                move._l10n_cz_par74b_deadline_of(
+                    due, move._l10n_cz_par74b_months())
+
+    def _l10n_cz_par74b_arose(self):
+        """The day the supply was made, which the right to deduct follows."""
+        self.ensure_one()
+        return self.taxable_supply_date or self.invoice_date or self.date
+
+    def _l10n_cz_par74b_months(self):
+        """The time limit of § 74b odst. 3 for this bill, in months: three
+        for a supply made from 1. 1. 2027, six before (see
+        ``PAR74B_SHORT_FROM``)."""
+        self.ensure_one()
+        arose = self._l10n_cz_par74b_arose()
+        if arose and arose >= PAR74B_SHORT_FROM:
+            return PAR74B_MONTHS_SHORT
+        return PAR74B_MONTHS
 
     @api.model
-    def _l10n_cz_par74b_deadline_of(self, due):
-        """Last day of the sixth month after the month ``due`` falls in."""
+    def _l10n_cz_par74b_deadline_of(self, due, months=PAR74B_MONTHS):
+        """Last day of the ``months``-th month after the month ``due``
+        falls in."""
         if not due:
             return False
-        return due.replace(day=1) + relativedelta(months=7, days=-1)
+        return due.replace(day=1) + relativedelta(months=months + 1, days=-1)
 
     # ------------------------------------------------------------------
     # What was deducted, and how much of the bill is unpaid
@@ -515,20 +552,22 @@ class L10nCzPar74bWizard(models.TransientModel):
         "res.company", required=True, default=lambda self: self.env.company)
     date = fields.Date(
         string="Ke dni", required=True, default=fields.Date.context_today,
-        help="Bills whose six months ran out by this day are offered.")
+        help="Bills whose time limit ran out by this day are offered: six "
+             "months after the month the bill fell due, three for a supply "
+             "made from 1. 1. 2027.")
     period_type = fields.Selection(
         [("month", "Měsíc"), ("quarter", "Čtvrtletí")],
         string="Zdaňovací období", required=True,
         default=lambda self: self._default_period_type(),
         help="A quarterly payer owes no correction for a bill paid in full "
-             "by the end of the quarter in which the six months ran out "
+             "by the end of the quarter in which the time limit ran out "
              "(§ 74b odst. 3, second sentence).")
     book_on = fields.Selection(
         [("deadline", "Poslední den lhůty (§ 74b odst. 3)"),
          ("date", "Den uvedený výše")],
         string="Datum opravy", required=True, default="deadline",
         help="The law puts the correction in the tax period the last day of "
-             "the six months belongs to. Use the other choice only where "
+             "the time limit belongs to. Use the other choice only where "
              "that period is closed and you decide to report the correction "
              "now instead of in a dodatečné přiznání.")
     correction_account_id = fields.Many2one(
@@ -545,7 +584,7 @@ class L10nCzPar74bWizard(models.TransientModel):
         "account.move", compute="_compute_bills",
         string="Faktury se splátkami",
         help="Bills in the list that are payable in instalments. Each "
-             "instalment is a debt with its own six months (§ 74b odst. 3) "
+             "instalment is a debt with its own time limit (§ 74b odst. 3) "
              "and gets a document of its own.")
 
     @api.model
@@ -588,12 +627,13 @@ class L10nCzPar74bWizard(models.TransientModel):
         correct now. The six months ran out, the deciding day has come,
         something of the debt was unpaid on it and no correction exists."""
         self.ensure_one()
-        arose = bill.taxable_supply_date or bill.invoice_date or bill.date
+        arose = bill._l10n_cz_par74b_arose()
         if arose < PAR74B_FROM or not bill._l10n_cz_par74b_deducted():
             return []
         result = []
         for maturity, lines, due in bill._l10n_cz_par74b_open_debts():
-            deadline = bill._l10n_cz_par74b_deadline_of(due)
+            deadline = bill._l10n_cz_par74b_deadline_of(
+                due, bill._l10n_cz_par74b_months())
             if not deadline:
                 continue
             decision = self._decision_day(deadline)
@@ -637,13 +677,15 @@ class L10nCzPar74bWizard(models.TransientModel):
             return Move
         if self.company_id.account_fiscal_country_id.code != "CZ":
             return Move
-        # No debt due later than this can have its six months run out by
-        # the day asked: the last day of the sixth month back. (Six months
+        # No debt due later than this can have its time limit run out by
+        # the day asked: the last day of the third month back, the shorter
+        # of the two limits; each bill is then measured by its own. (Months
         # back to the day would lose a bill due on the 31st when the day
         # asked is the 28th of February.) The bill's own due date is that of
         # its LAST instalment, so the lines are asked; a bill corrected for
         # one instalment stays a candidate for the next.
-        limit = self.date.replace(day=1) + relativedelta(months=-5, days=-1)
+        limit = self.date.replace(day=1) + relativedelta(
+            months=-(PAR74B_MONTHS_SHORT - 1), days=-1)
         candidates = Move.search([
             ("company_id", "=", self.company_id.id),
             ("move_type", "=", "in_invoice"),

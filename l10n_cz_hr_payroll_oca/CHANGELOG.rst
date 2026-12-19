@@ -5,6 +5,23 @@ Changelog
 [Unreleased]
 ------------
 
+- **19.0.1.25.0 (2026-12-19):** a health minimum-base top-up paid through another employer. An employee with more than one employer pays the top-up through the employer they choose (§ 3 odst. 10 zákona č. 592/1992 Sb.). The new field *Health minimum base topped up at another employer*, next to *State-insured person*, says the employee chose another one; the payslip then adds no top-up. It skips the whole top-up, including one this employer would owe for an obstacle on its own side.
+
+- **19.0.1.24.0 (2026-12-10):** the statutory figures of **2023 and 2024**, so a payroll history
+  from 2023 can be computed: every one of the Czech rule parameters is dated 1. 1. 2023 and 1. 1.
+  2024 (the social discount also 1. 2. 2023), each with its source in a comment and in
+  ``docs/cz_payroll_legal.md`` section 11. Until now 50 of them started in 2025 and every 2023 or
+  2024 payslip stopped with "No rule parameter". What the years differ in is carried by the values:
+  the employee's social premium 6.5 % in 2023 (no nemocenské pojistné until zák. č. 349/2023 Sb.),
+  the 23 % band at 4x the average wage a month in 2023 and 3x from 2024, a DPP insured only above 10
+  000 Kč and withheld up to it, no social discount in January 2023 (zák. č. 216/2022 Sb. from
+  February), the garnishment share of two thirds with no energy flat; the garnishment parameters
+  also get the 2025 values they lacked. The input-driven garnishment rounds the protected amount to
+  six places before rounding it up, so that two thirds cannot tip a crown (2025, five dependants: 29
+  310 Kč, not 29 311). The annual reconciliation caps penzijní spoření and životní pojištění at 24
+  000 Kč each for 2023 (§ 15 odst. 5 and 6 ZDP as worded then) and at 48 000 Kč together from 2024.
+  Not modelled for those years: the student relief of 2023 and the školkovné.
+
 - **19.0.1.23.1 (2026-11-22):** the employee form offers the salary structures shipped here. OCA
   payroll limits the *Salary Structure* field to the structures of the
   employee's own company, and the shipped ones belong to no company, so

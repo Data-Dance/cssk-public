@@ -8,8 +8,49 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Added
+~~~~~
+
+- **Print → … (PDF)** (19.0.1.25.0): a readable copy of the filing read from the
+  filed XML, with the file's SHA-256 (layout in ``l10n_cz_statutory``).
+  Ported to 18.0 as 18.0.1.18.0 on 2026-12-09.
+
+- **§ 46 odst. 1: the creditor's ground, and the small receivable checked**
+  (19.0.1.24.0). A customer credit note flagged as the creditor's correction
+  takes the ground of § 46 odst. 1 it relies on. Under ground i) it is
+  checked on posting against the invoice it reverses: the amount, the time
+  past due, the yearly cap per debtor, the two written demands and, to
+  2026, the last tax period of the year (odst. 9). From 1. 1. 2027
+  zákon č. 180/2026 Sb. (část třetí, body 3 až 7) raises the amount to
+  20 000 Kč, shortens the time to three months, caps the year at 100 000 Kč
+  per debtor and repeals odst. 9, for a supply made from 1. 1. 2025 (§ 33
+  odst. 2 of the act). Ported to 18.0 as 18.0.1.17.0 on 2026-12-09.
+
+Changed
+~~~~~~~
+
+- **§ 74b: three months for a supply made from 1. 1. 2027** (19.0.1.23.0).
+  Zákon č. 180/2026 Sb., část třetí, bod 10 shortens the debtor's time limit
+  of § 74b odst. 3 from six to three calendar months after the month the bill
+  fell due, and the quarterly payer's limit with it. The wizard and the
+  bill's deadline use three months for a bill whose taxable supply was made
+  from 1. 1. 2027 and keep six for an earlier supply, also when it falls due
+  in 2027. The act's transitional provision (§ 33 odst. 1) does not name
+  § 74b; reading it by the day of the supply is our interpretation and sits
+  in one method (``_l10n_cz_par74b_months``) to change if the tax
+  administration reads it otherwise.
+
+Carry-over to 18.0
+~~~~~~~~~~~~~~~~~~
+
+- The three-month § 74b limit from 2027 (19.0.1.23.0).
+
 Fixed
 ~~~~~
+
+- A Czech company created by an ordinary administrator gets the ř43/ř44
+  deduction tags and the refund accounts: the steps after the chart load run as
+  superuser, as the load does. Before, they found no taxes and did nothing.
 
 - **The main activity (``c_okec``) is written as EPO's code list has it**
   (19.0.1.21.3, with ``l10n_cz_statutory`` 19.0.1.3.5): six digits, 621010

@@ -42,7 +42,7 @@ The transport — the connection to an access point — comes from a provider mo
    * - GRiT Orion
      - ``edi_grit_peppol``
 
-It does **not** use Odoo's own Peppol service (``account_peppol``). If that is installed too, the two never send the same invoice: see `routing <#routing>`__.
+It does **not** use Odoo's own Peppol service (``account_peppol``). If that is installed too, the two never send the same invoice, and Odoo's registration is closed to a company that e-invoices through a provider: see `Odoo's own Peppol service <#odoo-peppol>`__.
 
 For Slovak invoices, install ``l10n_sk_ubl_bis3`` as well. It identifies Slovak parties by their DIČ and puts the variable symbol into the file where the payer's bank looks for it; this module uses its builder automatically.
 
@@ -75,14 +75,14 @@ Setting it up
      - What it does
    * - Allow e-invoicing via Peppol
      - A permission, not a routing decision. Off: no customer invoice or credit note of this company leaves through Peppol, whatever a contact says. Receiving is not affected.
-   * - Peppol scope
-     - For contacts that state no preference: **Slovak mandate: domestic B2B and B2G only**, or **Any customer with a Peppol address** (default). See `routing <#routing>`__.
+   * - Peppol for contacts with no invoice sending
+     - Only for contacts whose *Invoice sending* is empty; a choice on the contact always comes first. **Only domestic businesses and public bodies (Slovak mandate from 2027)**, or **Anyone with a Peppol address** (default). See `routing <#routing>`__.
    * - Auto-send Peppol on Invoice Post
-     - Every posted document routed to Peppol is generated and queued at once. Off: use **Send via Peppol** or *Send*.
-   * - Peppol Purchase Journal
-     - Journal for received e-invoices. Empty: the company's first purchase journal.
+     - Every posted document routed to Peppol is generated and queued at once. Off: send it with **Send**.
+   * - Journal for received Peppol invoices
+     - Received vendor bills and credit notes are created here as drafts. Empty: the company's first purchase journal.
 
-**Peppol Transport** in the same block (database-wide) chooses which provider carries the documents when more than one is installed. It must be set then: with several installed and none chosen, nothing goes through Peppol and every invoice shows **blocked** with that reason. With a single provider it does not matter. 3. **Your company's Peppol address.** On your company's contact, tab *Invoicing*, group *Customer Invoices*: **Peppol e-address (EAS)** and the endpoint next to it. A Slovak company uses scheme **0245** with its **DIČ** (ten digits) — not the IČ DPH (scheme 9950) and not the IČO; see the Slovak Peppol identifier. 4. **Each customer's and supplier's Peppol address**, in the same place. 5. **Invoice sending** on a contact (same group; Odoo normally hides it outside developer mode, this module shows it) says how that customer receives invoices. Choose **by e-invoice (Peppol)** to send every invoice of that customer through Peppol regardless of the scope. If the company works under the Slovak mandate and a Slovak business is set to anything else, the contact shows a warning that from 1. 1. 2027 its invoices must be e-invoices. 6. **Access.** The **Send via Peppol** and **Peppol Response…** buttons are shown to the *EDI User* group. Anyone who may edit the invoice can send it: posting with *Auto-send* on and **Send & Print** need no EDI group, and the EDI message is recorded on the user's behalf.
+**Peppol Transport** in the same block (database-wide) chooses which provider carries the documents when more than one is installed. It must be set then: with several installed and none chosen, nothing goes through Peppol and every invoice shows **blocked** with that reason. With a single provider it does not matter. 3. **Your company's Peppol address.** On your company's contact, tab *Invoicing*, group *Customer Invoices*: **Peppol e-address (EAS)** and the endpoint next to it. A Slovak company uses scheme **0245** with its **DIČ** (ten digits) — not the IČ DPH (scheme 9950) and not the IČO; see the Slovak Peppol identifier. 4. **Each customer's and supplier's Peppol address**, in the same place. 5. **Invoice sending** on a contact (same group; Odoo normally hides it outside developer mode, this module shows it) says how that customer receives invoices. Choose **by e-invoice (Peppol)** to send every invoice of that customer through Peppol regardless of the scope. If the company works under the Slovak mandate and a Slovak business is set to anything else, the contact shows a warning that from 1. 1. 2027 its invoices must be e-invoices. 6. **Access.** The **Peppol Response…** button is shown to the *EDI User* group. Anyone who may edit the invoice can send it: posting with *Auto-send* on and **Send & Print** need no EDI group, and the EDI message is recorded on the user's behalf.
 
 E-invoice or PDF
 ==================
@@ -124,19 +124,17 @@ The rule for the Slovak mandate follows § 85o ods. 2 and 3 as far as the data o
 Sending
 =========
 
-A posted document routed to Peppol is sent in one of three ways:
+A posted document routed to Peppol is sent in one of two ways:
 
 - **Automatically on posting**, if *Auto-send Peppol on Invoice Post* is on. An invoice that would have gone but is blocked gets a chatter line "Not sent via Peppol: …" with the reason; one whose file fails Odoo's checks gets the same line with the errors and a *Peppol e-invoice not sent* activity for its salesperson. The invoice stays posted.
 
-- **Send via Peppol** in the form header.
-
-- **Send** (Odoo's *Send* dialog). The method **by e-invoice (Peppol)** is offered and ticked; when the contact has no *Invoice sending* chosen it replaces the email default, and Odoo's own Peppol method is unticked. A failure is shown in the dialog as "The e-invoice could not be sent". A document already queued or sent is skipped.
+- **Send** (Odoo's *Send* dialog). The method **by e-invoice (Peppol)** is offered and ticked; when the contact has no *Invoice sending* chosen it replaces the email default, and Odoo's own Peppol method is unticked. A failure is shown in the dialog as "The e-invoice could not be sent". Once the e-invoice is *Queued*, *Sent* or, in production, *Done*, the method is greyed out and says "already submitted" with the status; the dialog can still e-mail the invoice. It is offered again after an error, after the e-invoice was withdrawn, and after a delivery in a test environment. A batch or scheduled send skips a document already sent and does not e-mail it instead.
 
 Sending generates the BIS 3.0 file with the builder of the customer's **eInvoice format** if that is a Peppol format, otherwise with the format Odoo suggests for the customer — for a Slovak customer with ``l10n_sk_ubl_bis3`` installed, the Slovak one. If Odoo's checks of the EN 16931 and Peppol rules fail, nothing is sent and the errors are listed. Otherwise an outbound EDI message is created, the file stored on it, the message queued at the provider and a chatter line written: "Invoice sent via Peppol: … (queued)".
 
 Each document has **one** outbound message. Sending again reuses it with a freshly generated file, through the transport and in the test or production mode in force **now** — a document first tried in a test environment goes to production once you have switched. While that message is *Queued* or *Sent*, sending again is refused ("already being sent"); once it is *Done* in production, too ("already delivered"): a delivered invoice is corrected with a credit note, not sent twice.
 
-**Attachments.** Files you add in the *Send* dialog travel inside the e-invoice, and so do documents a module adds to every sent invoice (a transport order's CMR, for example), whichever of the three ways the document goes. Only the file types Peppol allows are embedded — PDF, PNG, JPEG, CSV, XLSX and ODS; the chatter line lists what was attached and what was left out. The invoice's own PDF is not embedded: the e-invoice file is the invoice. A document larger than the access point accepts (10 MB, or the provider's own limit — 22 MB for ePošťák) is refused with a message saying so, before it reaches the access point.
+**Attachments.** Files you add in the *Send* dialog travel inside the e-invoice, and so do documents a module adds to every sent invoice (a transport order's CMR, for example), whichever of the two ways the document goes. Only the file types Peppol allows are embedded — PDF, PNG, JPEG, CSV, XLSX and ODS; the chatter line lists what was attached and what was left out. The invoice's own PDF travels too, first, as Odoo's own Peppol sends it; where none exists yet (sending on posting) it is printed with the invoice's usual report and kept on the invoice. A contact with no e-invoice format set still gets the attachment list in the *Send* dialog, and a file you remove there stays out of the e-invoice as it stays out of the e-mail. A document larger than the access point accepts (10 MB, or the provider's own limit — 22 MB for ePošťák) is refused with a message saying so, before it reaches the access point.
 
 Resetting or cancelling
 =========================
@@ -145,11 +143,11 @@ Resetting or cancelling
 
 - **Not gone yet** (*Ready* or *Queued*): it is withdrawn — the message becomes *Cancelled* and the invoice says so in its chatter. The send queue skips it, so the customer does not receive an invoice you have taken back, nor the version from before an edit. Posting the invoice again generates a fresh file and sends that.
 
-- **Handed to the network** (*Sent* or *Done*, in production): the invoice **stays posted** and the reset is refused. Peppol has no recall, so the customer has the invoice or soon will; correct it with a **credit note**.
+- **Handed to the network** (*Sent* or *Done*, in production): the invoice **stays posted**: the **Reset to Draft** button is hidden and a reset attempted another way is refused. Peppol has no recall, so the customer has the invoice or soon will; correct it with a **credit note**.
 
 - **Failed** (*Error*): the reset is allowed. A failure that never reached the access point (one a retry might still send) is withdrawn like a queued one, its error text kept; one the access point took and then failed stays as the record. Posting again sends anew.
 
-- A document sent from a **test** environment reached nobody and holds nothing back.
+- A document sent from a **test** environment reached nobody and holds nothing back. If it was still *Sent*, the reset marks it *Cancelled*, so the invoice can be posted and sent again at once.
 
 If the e-invoice is being transmitted at that very moment, the reset is refused with "being sent right now"; try again a moment later. The sender also checks the invoice once more just before sending: an e-invoice whose invoice is no longer posted is cancelled instead of sent.
 
@@ -183,13 +181,34 @@ Receiving e-invoices
 
 The provider collects documents addressed to your Peppol address (see receiving for the common steps). For a Peppol invoice or credit note:
 
-- a **draft vendor bill** is created — a credit note becomes a vendor credit note — in the *Peppol Purchase Journal*, or the company's first purchase journal, using Odoo's standard UBL import for the supplier, lines, taxes and amounts;
+- a **draft vendor bill** is created — a credit note becomes a vendor credit note — in the *Journal for received Peppol invoices*, or the company's first purchase journal, using Odoo's standard UBL import for the supplier, lines, taxes and amounts;
 
 - the XML file is attached to the bill;
 
 - the bill is **never posted automatically**; check it like any other bill;
 
-- the supplier is recognised by its Peppol endpoint, and the message moves to *Done*. If the bill cannot be created, the message moves to *Error* and keeps the file; fix the cause and press **Reprocess**.
+- the supplier is the one Odoo finds by VAT number, Peppol address, bank account, e-mail, phone or name; if there is none, Odoo creates the contact from the document. The message shows the bill's supplier as its *Partner* and moves to *Done*.
+
+Nothing is left without a word:
+
+.. list-table::
+   :header-rows: 1
+
+   * - What happened
+     - What you see
+     - What to do
+   * - The supplier was not recognised and no contact was created
+     - The bill exists without a supplier; the message is *Done* with a warning that names the supplier, and the bill has a *Choose the supplier* to-do
+     - Choose the supplier on the bill; the warning goes away
+   * - Odoo could not import the document
+     - The message is in *Error* with the reason; its draft bill is empty
+     - Fix the cause and press **Reprocess**: the same bill is filled in. A bill you have filled in by hand meanwhile is kept as it is
+   * - The import was interrupted (a server restart, a time limit)
+     - The message stays *Received*
+     - Nothing: a collection at least 30 minutes later takes it up again, three times at most, then the message moves to *Error*
+   * - ePošťák delivered something that is not a Peppol document
+     - The message is in *Error* and says what it is
+     - Download the *XML Attachment* and deal with it by hand
 
 A document already received is skipped (and acknowledged, so the provider stops delivering it) only when its number, its kind (invoice, credit note, response), its sender's endpoint and its receiver's endpoint all match a stored message. Two suppliers' invoices with the same number, an invoice and a credit note sharing a number, or one supplier's invoices to two of your companies are therefore separate documents. A document whose sender endpoint cannot be read is always stored.
 
@@ -244,6 +263,23 @@ Status codes:
 
 A reason or a note is required for *Rejected*, *Under query* and *Conditionally accepted*. The response is sent through the provider, the bill shows **Peppol Response Sent**, and the chatter records it. Nothing is sent back automatically — no response is generated when you post or pay a bill.
 
+Odoo's own Peppol service
+===========================
+
+Since December 2026 Odoo installs its own Peppol service (``account_peppol``) for Slovak companies as well; Odoo's Slovak e-invoicing module (``l10n_sk_peppol``) needs it. Its *Activate Peppol* button, under *Settings → Invoicing → Electronic Invoicing*, registers the company with Odoo as its access point.
+
+A Peppol address can be registered with **one access point only**. A company that has *Allow e-invoicing via Peppol* on, with a transport installed, is registered with that provider. With both modules installed, ``edi_base_peppol_account_peppol`` installs itself and, for such a company:
+
+- replaces the *Activate Peppol* button with a line naming the provider;
+
+- answers every other way into Odoo's registration (the prompts in the *Send* dialog, re-registering) with that message instead of the registration form;
+
+- refuses the registration itself, and refuses to let a company that already sends through Odoo start receiving there.
+
+To move a company to Odoo's service, turn *Allow e-invoicing via Peppol* off for it first. A company with the switch off is left to Odoo entirely.
+
+Routing keeps the two apart for each invoice as well: a contact whose *Invoice sending* is Odoo's *Peppol* is sent by Odoo, never by this module (see `routing <#routing>`__).
+
 Limitations
 =============
 
@@ -259,7 +295,7 @@ Module facts
 ============
 
 - **Technical name:** ``edi_base_peppol``
-- **Version:** 19.0.1.10.0
+- **Version:** 19.0.1.14.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``edi_base``, ``account_edi_ubl_cii``

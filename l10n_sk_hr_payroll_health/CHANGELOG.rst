@@ -5,6 +5,11 @@ Changelog
 Unreleased
 ~~~~~~~~~~
 
+* **19.0.1.2.7 (2026-12-08):** reads the company's DIČ from ``income_tax_id``, the
+  field of Odoo's ``l10n_sk_peppol`` (odoo/odoo#275798). ``l10n_sk_base``
+  19.0.3.0.0 hands its DIČ fields to that module and drops the second company
+  name ``l10n_sk_dic``.
+
 * **19.0.1.2.6 (2026-11-21):** on the Enterprise engine the statement reads
   the recorded fund bases too (``l10n_sk_hr_payroll_ee`` 19.0.1.28.4): wage
   400 with the deductible item shows item 340.00, base 60.00 and 5.00 % on

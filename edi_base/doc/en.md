@@ -1,7 +1,7 @@
 ---
 title: EDI Base
 summary: The common ground of every EDI and Peppol connection — the EDI message log, its states, sending and receiving, and the partner settings all providers share.
-verified: 19.0.1.10.0
+verified: 19.0.1.12.1
 ---
 
 ## What it is for {#purpose}
@@ -16,8 +16,7 @@ This module provides that log and the machinery around it:
 - the **states** a message passes through and the buttons that move it on;
 - how an outbound message is **handed to the provider** and how inbound
   documents are **collected**, stored and processed;
-- the **GLN** of every contact and a per-customer switch for automatic
-  sending.
+- a per-customer switch for automatic sending.
 
 On its own it connects to nothing. A provider module does the transport:
 
@@ -59,11 +58,10 @@ On the contact form, tab *Sales & Purchase*:
 
 | Field | What it does |
 |---|---|
-| GLN | The contact's Global Location Number. Odoo shows it only on delivery addresses; here it is shown on every contact, because any EDI party — your company, the customer, the invoicee, the delivery point — is identified by it. Contacts can be searched by GLN. |
 | Override EDI auto-send | Off (default): outbound EDI messages for this customer or vendor follow the provider's global auto-send settings. On: the provider modules show per-document choices (*always* / *never* / *default*) that take precedence for this company and all its contacts. |
 
-Two more fields belong to the EDIFACT providers and are described
-[below](#gs1).
+The GLN and two more fields belong to the EDIFACT providers and are
+described [below](#gs1).
 
 ## The message log {#messages}
 
@@ -84,7 +82,7 @@ The message form shows:
 | Message Type | ORDERS, ORDRSP, DESADV, INVOIC, … for EDIFACT; Invoice, CreditNote, MLR, InvoiceResponse for Peppol |
 | Direction | Inbound / Outbound |
 | Environment | the provider's test or production mode, stamped when the message was created; a test message carries a **TEST** ribbon |
-| Partner | resolved from the sender's (inbound) or receiver's (outbound) GLN or Peppol address |
+| Partner | resolved from the sender's (inbound) or receiver's (outbound) GLN (EDIFACT, see [below](#gs1)) or Peppol address |
 | Message ID, Message Date, Sender GLN, Receiver GLN | read from the document itself; for Peppol, the "GLN" fields hold the Peppol endpoints |
 | External Reference, Customer / Vendor Reference | your document number and the counterparty's order number, so one conversation (order → response → despatch → invoice) can be searched by one reference |
 | Provider Interchange ID, Transmission UUID | the provider's own identifiers — quote them to the provider's support |
@@ -212,6 +210,11 @@ every document:
 When the provider reports that more documents are waiting, the collection
 runs again at once instead of waiting for the next interval.
 
+Where another system reads the same mailbox, a provider can let you choose
+which document types to take. The others are neither stored nor acknowledged
+and are listed under *EDI → Left at Provider*. GRiT offers this, see
+[sharing the mailbox](module:edi_grit_connector_orion#sharing).
+
 **Reprocess** (EDI Manager, inbound messages in *Received* or *Error*) runs
 step 3 again — typically after you have created a missing product or
 recorded a contact's GLN.
@@ -251,6 +254,7 @@ does not:
 
 | Where | Field | Meaning |
 |---|---|---|
+| Contact (tab *Sales & Purchase*) | GLN | The contact's Global Location Number. Odoo shows it only on delivery addresses; with this module it is shown on every contact, because any EDIFACT party — your company, the customer, the invoicee, the delivery point — is identified by it. Contacts can be searched by GLN, and an EDI message finds its partner by the GLN in its envelope. |
 | Contact | EDI Communication Endpoint | The contact whose GLN owns the EDI mailbox, used as sender/recipient of the envelope while the buyer, invoicee and delivery place keep their own GLNs. Set it on the company; its contacts inherit it. Empty: the contact's own GLN. |
 | Contact | EDI DESADV in SSCC mode | Despatch advices for this customer use the SSCC package structure instead of a flat list of articles. Set on the company; its contacts inherit it. |
 | Warehouse (form, next to the address) | EDI GLN (Delivery Point) | The GLN of the warehouse as the delivery place in outbound documents and for matching incoming despatch advices; the company's GLN is used when empty. |

@@ -1,7 +1,7 @@
 ---
 title: CZ EC Sales List (Souhrnné hlášení)
 summary: The Czech EC sales list — souhrnné hlášení, EPO form DPHSHV — computed from the intra-EU supply taxes of Odoo's Czech chart and exported as EPO XML.
-verified: 19.0.1.7.0
+verified: 19.0.1.8.0
 ---
 
 ## What it is for {#purpose}
@@ -131,6 +131,13 @@ goods only; a service to one stops the export.
 After **Export XML**, upload the file to EPO, or use **File it**: with
 [module:l10n_cz_epo](module:l10n_cz_epo) installed the list can be sent to
 EPO in test mode or filed directly, signed with the company's certificate.
+
+## Printing the filing {#epo-print}
+
+**Print → … (PDF)** on the souhrnné hlášení prints a readable copy read from the XML that
+was filed, with the file's SHA-256; before it is marked submitted, from the
+last exported XML under the banner *Neodesláno*. See
+[printing a filing](module:l10n_cz_statutory#epo-print).
 
 ## Limitations {#limitations}
 

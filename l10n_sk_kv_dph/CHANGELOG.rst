@@ -18,6 +18,16 @@ Carry-over to 18.0: internal credit notes left out of the statement (19.0.2.10.0
 
 Carry-over to 18.0: the full IČ DPH column and the column totals of 19.0.2.11.0. DISCHARGED (18.0.2.9.0).
 
+[19.0.2.14.1] — 2026-12-14
+--------------------------
+
+Changed
+~~~~~~~
+
+- The export's message about a missing IČ DPH in A.2, B.2 or B.3.2 no longer
+  only tells the user to fill it in. For a counterparty not registered for VAT
+  it says to correct the tax on the document, and never to enter the DIČ.
+
 [19.0.2.14.0] — 2026-12-03
 --------------------------
 

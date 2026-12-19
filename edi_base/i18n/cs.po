@@ -99,6 +99,7 @@ msgstr ""
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__company_id
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__company_id
 msgid "Company"
 msgstr "Společnost"
 
@@ -129,12 +130,15 @@ msgstr ""
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__create_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__create_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_type__create_uid
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_send_wizard__create_uid
 msgid "Created by"
 msgstr "Vytvořeno uživatelem"
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__create_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_type__create_date
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_send_wizard__create_date
 msgid "Created on"
 msgstr "Vytvořeno dne"
@@ -152,6 +156,8 @@ msgstr "Směr"
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_account_move__display_name
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__display_name
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_type__display_name
 #: model:ir.model.fields,field_description:edi_base.field_edi_connector_mixin__display_name
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__display_name
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_send_wizard__display_name
@@ -162,11 +168,14 @@ msgstr "Zobrazovaný název"
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__doc_family
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__doc_family
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_type__doc_family
 msgid "Document Family"
 msgstr "Rodina dokladů"
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__name
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__name
 msgid "Document Name"
 msgstr "Název dokumentu"
 
@@ -309,6 +318,8 @@ msgstr "Má zprávu"
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_account_move__id
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__id
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_type__id
 #: model:ir.model.fields,field_description:edi_base.field_edi_connector_mixin__id
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__id
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_send_wizard__id
@@ -361,12 +372,16 @@ msgstr "Účetní záznam"
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__write_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__write_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_type__write_uid
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_send_wizard__write_uid
 msgid "Last Updated by"
 msgstr "Naposledy upraveno uživatelem"
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__write_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__write_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_type__write_date
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_send_wizard__write_date
 msgid "Last Updated on"
 msgstr "Naposledy upraveno dne"
@@ -388,6 +403,8 @@ msgstr "ID zprávy"
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__message_type
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__message_type
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_inbound_left_search
 #: model_terms:ir.ui.view,arch_db:edi_base.view_edi_message_search
 msgid "Message Type"
 msgstr "Typ zprávy"
@@ -483,12 +500,15 @@ msgstr "Produkce"
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__provider
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__provider
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_inbound_left_search
 #: model_terms:ir.ui.view,arch_db:edi_base.view_edi_message_search
 msgid "Provider"
 msgstr "Poskytovatel"
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__provider_interchange_id
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__raw_id
 msgid "Provider Interchange ID"
 msgstr "ID výměny u poskytovatele"
 
@@ -821,3 +841,136 @@ msgstr "Čeká na odeslání"
 #: code:addons/edi_base/wizards/edi_message_send_wizard.py:0
 msgid "cancelled"
 msgstr "zrušeno"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__account_key
+msgid "Account Key"
+msgstr "Klíč účtu"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_type__code
+msgid "Code"
+msgstr "Kód"
+
+#. module: edi_base
+#: model:ir.model,name:edi_base.model_edi_inbound_left
+msgid "EDI Document Left at the Provider"
+msgstr "EDI doklad ponechaný u poskytovatele"
+
+#. module: edi_base
+#: model:edi.inbound.type,name:edi_base.inbound_type_aperak
+msgid "EDI: Acknowledgement (APERAK)"
+msgstr "EDI: Potvrzení zpracování (APERAK)"
+
+#. module: edi_base
+#: model:edi.inbound.type,name:edi_base.inbound_type_retann
+msgid "EDI: Announcement of returns (RETANN)"
+msgstr "EDI: Avízo vrácení zboží (RETANN)"
+
+#. module: edi_base
+#: model:edi.inbound.type,name:edi_base.inbound_type_comdis
+msgid "EDI: Commercial dispute (COMDIS)"
+msgstr "EDI: Obchodní reklamace (COMDIS)"
+
+#. module: edi_base
+#: model:edi.inbound.type,name:edi_base.inbound_type_desadv
+msgid "EDI: Despatch advice (DESADV)"
+msgstr "EDI: Avízo dodání (DESADV)"
+
+#. module: edi_base
+#: model:edi.inbound.type,name:edi_base.inbound_type_invoic
+msgid "EDI: Invoice or credit note (INVOIC)"
+msgstr "EDI: Faktura nebo dobropis (INVOIC)"
+
+#. module: edi_base
+#: model:edi.inbound.type,name:edi_base.inbound_type_orders
+msgid "EDI: Order (ORDERS)"
+msgstr "EDI: Objednávka (ORDERS)"
+
+#. module: edi_base
+#: model:edi.inbound.type,name:edi_base.inbound_type_ordrsp
+msgid "EDI: Order response (ORDRSP)"
+msgstr "EDI: Potvrzení objednávky (ORDRSP)"
+
+#. module: edi_base
+#: model:edi.inbound.type,name:edi_base.inbound_type_recadv
+msgid "EDI: Receiving advice (RECADV)"
+msgstr "EDI: Potvrzení příjmu zboží (RECADV)"
+
+#. module: edi_base
+#: model:edi.inbound.type,name:edi_base.inbound_type_remadv
+msgid "EDI: Remittance advice (REMADV)"
+msgstr "EDI: Avízo platby (REMADV)"
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_inbound_left__message_type
+msgid "Empty when the document could not be recognised."
+msgstr "Prázdné, pokud se doklad nepodařilo rozpoznat."
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__create_date
+msgid "First Seen"
+msgstr "Poprvé zjištěno"
+
+#. module: edi_base
+#: model:ir.model,name:edi_base.model_edi_inbound_type
+msgid "Inbound EDI Document Type"
+msgstr "Typ přijímaného EDI dokladu"
+
+#. module: edi_base
+#: model:ir.actions.act_window,name:edi_base.action_edi_inbound_left
+#: model:ir.ui.menu,name:edi_base.menu_edi_inbound_left
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_inbound_left_list
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_inbound_left_search
+msgid "Left at Provider"
+msgstr "Ponechané u poskytovatele"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_type__name
+msgid "Name"
+msgstr "Název"
+
+#. module: edi_base
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_inbound_left_search
+msgid "Not recognised"
+msgstr "Nerozpoznané"
+
+#. module: edi_base
+#: model_terms:ir.actions.act_window,help:edi_base.action_edi_inbound_left
+msgid "Nothing was left at a provider"
+msgstr "U poskytovatele nezůstal žádný doklad"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__receiver
+msgid "Receiver"
+msgstr "Příjemce"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__sender
+msgid "Sender"
+msgstr "Odesílatel"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_type__sequence
+msgid "Sequence"
+msgstr "Pořadí"
+
+#. module: edi_base
+#: model:ir.model.constraint,message:edi_base.constraint_edi_inbound_left_raw_id_uniq
+msgid "This document is already recorded as left at the provider."
+msgstr "Tento doklad je již evidován jako ponechaný u poskytovatele."
+
+#. module: edi_base
+#: model:ir.model.constraint,message:edi_base.constraint_edi_inbound_type_code_uniq
+msgid "This document type already exists."
+msgstr "Tento typ dokladu již existuje."
+
+#. module: edi_base
+#: model_terms:ir.actions.act_window,help:edi_base.action_edi_inbound_left
+msgid "When the settings name the document types to receive, documents\n                of any other type stay in the provider's mailbox, unconfirmed,\n                and are listed here for as long as they wait there. An EDI\n                manager can delete an entry to have that document looked at\n                again on the next download."
+msgstr "Je-li v nastavení zvoleno, které typy dokladů se mají přijímat, doklady ostatních typů zůstanou nepotvrzené ve schránce poskytovatele a zde jsou uvedeny, dokud tam čekají. Správce EDI může záznam smazat, aby se doklad při nejbližším stažení posoudil znovu."
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_inbound_left__account_key
+msgid "Which mailbox of the provider, for a provider with several."
+msgstr "O kterou schránku poskytovatele jde, má-li jich více."

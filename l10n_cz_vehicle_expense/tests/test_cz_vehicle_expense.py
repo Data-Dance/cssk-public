@@ -56,13 +56,14 @@ class TestCzVehicleExpense(AccountTestInvoicingCommon):
             "name": "1AB 2345 Škoda Superb", "company_id": cls.company.id})
 
     def _bill(self, amounts, car=None, tax=None, bill_date="2025-03-10",
-              move_type="in_invoice", ref="FV-1", post=True):
+              move_type="in_invoice", ref="FV-1", post=True, usable=False):
         tax = tax or self.domestic
         bill = self.env["account.move"].create({
             "move_type": move_type, "partner_id": self.supplier.id,
             "ref": ref, "invoice_date": bill_date, "date": bill_date,
             "taxable_supply_date": bill_date,
             "l10n_cz_selected_car_id": car.id if car else False,
+            "l10n_cz_par72_usable_date": usable,
             "invoice_line_ids": [Command.create({
                 "name": "automobil", "quantity": 1, "price_unit": amount,
                 "account_id": self.asset_account.id,
@@ -520,6 +521,82 @@ class TestCzVehicleExpense(AccountTestInvoicingCommon):
         self.company._l10n_cz_set_vehicle_depreciation_cap()
         self.assertEqual(self.company.tax_vehicle_cap_amount, 1500000.0,
                          "a limit somebody set is theirs")
+
+    # ------------------------------------------------------------------
+    # zákon č. 180/2026 Sb.: § 72 odst. 3, 4 and 10 repealed from 1. 1. 2027
+    # ------------------------------------------------------------------
+    def test_from_2027_there_is_no_limit(self):
+        bill = self._bill([3000000.0], car=self.car, bill_date="2027-01-15")
+        self.assertFalse(bill._l10n_cz_par72_applies())
+        self.assertEqual(self._vat(bill), (630000.0, 0.0))
+
+    def test_2026_bill_for_a_car_usable_from_2027_has_no_limit(self):
+        """§ 33 odst. 5: a right that arose from 1. 1. 2024 for a car made
+        usable from 1. 1. 2027 (an advance paid in 2026, say)."""
+        bill = self._bill([3000000.0], car=self.car, bill_date="2026-11-20",
+                          usable="2027-01-10")
+        self.assertEqual(self._vat(bill), (630000.0, 0.0))
+        self.assertFalse(bill.l10n_cz_par72_increase_due,
+                         "nothing was lost to the limit")
+
+    def test_a_car_usable_in_2026_keeps_the_limit(self):
+        bill = self._bill([3000000.0], car=self.car, bill_date="2026-11-20",
+                          usable="2026-12-01")
+        self.assertEqual(self._vat(bill), (420000.0, 210000.0))
+        plain = self._bill([3000000.0], bill_date="2026-11-20", ref="FV-2")
+        self.assertEqual(self._vat(plain), (420000.0, 210000.0),
+                         "with no day given the bill is usable when made")
+
+    def test_an_improvement_from_2027_is_deducted_in_full(self):
+        """The car stays where the limit left it; an improvement whose
+        right arises in 2027 is outside the repealed paragraphs."""
+        self._bill([2000000.0], car=self.car)
+        improvement = self._bill([400000.0], car=self.car,
+                                 bill_date="2027-03-01", ref="TZ-1")
+        self.assertEqual(self._vat(improvement), (84000.0, 0.0))
+
+    def test_a_2026_improvement_usable_from_2027_is_deducted_in_full(self):
+        self._bill([2000000.0], car=self.car)
+        improvement = self._bill([400000.0], car=self.car,
+                                 bill_date="2026-12-10", ref="TZ-1",
+                                 usable="2027-02-01")
+        self.assertEqual(self._vat(improvement), (84000.0, 0.0))
+
+    def test_an_uncapped_bill_uses_none_of_the_limit(self):
+        """A 2026 improvement of a car usable in 2025, after a 2026 bill
+        that was outside the limit: only the capped documents add up."""
+        self._bill([1500000.0], car=self.car)                  # 315 000
+        self._bill([500000.0], car=self.car, bill_date="2026-11-01",
+                   ref="TZ-1", usable="2027-01-05")            # outside
+        later = self._bill([500000.0], car=self.car, bill_date="2026-12-01",
+                           ref="TZ-2")
+        self.assertEqual(self._vat(later), (105000.0, 0.0))
+
+    def test_a_2027_credit_note_of_a_capped_car_stays_in_the_limit(self):
+        """§ 33 odst. 4: a change of the deduction takes the amount of
+        § 72 odst. 3 into account."""
+        self._bill([3000000.0], car=self.car)              # 630 000, 420 000
+        credit = self._bill([500000.0], car=self.car, move_type="in_refund",
+                            bill_date="2027-02-01", ref="DOB-1")
+        self.assertTrue(credit._l10n_cz_par72_applies())
+        self.assertEqual(self._vat(credit), (0.0, 105000.0))
+
+    def test_odst_6_flags_a_capped_bill_of_a_car_usable_from_2027(self):
+        bill = self._bill([3000000.0], car=self.car, bill_date="2026-11-20")
+        self.assertEqual(self._vat(bill), (420000.0, 210000.0))
+        self.assertFalse(bill.l10n_cz_par72_increase_due)
+        # The car turned out to be made usable in January: the posted bill
+        # keeps its split, and is flagged for the dodatečné přiznání.
+        bill.l10n_cz_par72_usable_date = "2027-01-12"
+        self.assertEqual(self._vat(bill), (420000.0, 210000.0))
+        self.assertTrue(bill.l10n_cz_par72_increase_due)
+        Move = self.env["account.move"]
+        self.assertEqual(
+            Move.search([("l10n_cz_par72_increase_due", "=", True),
+                         ("company_id", "=", self.company.id)]), bill)
+        self.assertNotIn(bill, Move.search([
+            ("l10n_cz_par72_increase_due", "=", False),
+            ("id", "=", bill.id)]))
 
 
 @tagged("post_install", "-at_install")

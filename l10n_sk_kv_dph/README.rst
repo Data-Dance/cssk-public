@@ -148,7 +148,7 @@ The kinds of statement, under *Druh kontrolného výkazu* as the tlačivo prints
 
 Before rendering, the export stops and names the documents at fault when:
 
-- a row in A.2, B.2 or B.3.2 has no IČ DPH of the counterparty, or one that is not Slovak (these sections take only ``SK`` + 10 digits);
+- a row in A.2, B.2 or B.3.2 has no IČ DPH of the counterparty, or one that is not Slovak (these sections take only ``SK`` + 10 digits). If the counterparty is not registered for VAT, do not enter its DIČ instead: the tax on the document is wrong and has to be corrected;
 
 - a document number is longer than the 32 characters the form allows (spaces are removed automatically; the number is not shortened, because the tax administration matches it against the supplier's own filing);
 
@@ -188,7 +188,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_kv_dph``
-- **Version:** 19.0.2.14.0
+- **Version:** 19.0.2.14.1
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_kv_kh_base``, ``l10n_sk``

@@ -400,6 +400,17 @@ class EdiMessage(models.Model):
         "492": "ORDERS",   # CDC order
     }
 
+    @api.model
+    def _edi_partner_from_envelope_id(self, identifier):
+        """The contact an envelope's sender or receiver identifier names, or
+        an empty ``res.partner``.
+
+        Nothing here: the transport layer does not know what the identifier
+        is. ``edi_base_gs1`` reads it as a GLN; a Peppol endpoint
+        (``scheme:id``) matches no contact this way.
+        """
+        return self.env["res.partner"]
+
     @api.depends("message_xml", "attachment_id")
     def _compute_envelope_fields(self):
         for rec in self:
@@ -423,14 +434,10 @@ class EdiMessage(models.Model):
                 rec.sender_gln = sender
                 rec.receiver_gln = receiver
                 if rec.direction == "in" and sender:
-                    partner = self.env["res.partner"].search(
-                        [("global_location_number", "=", sender)], limit=1
-                    )
+                    partner = rec._edi_partner_from_envelope_id(sender)
                     rec.partner_id = partner.id if partner else False
                 elif rec.direction == "out" and receiver:
-                    partner = self.env["res.partner"].search(
-                        [("global_location_number", "=", receiver)], limit=1
-                    )
+                    partner = rec._edi_partner_from_envelope_id(receiver)
                     rec.partner_id = partner.id if partner else False
                 raw_date = (
                     parsed.get("interchange_date")
@@ -498,11 +505,16 @@ class EdiMessage(models.Model):
         verbatim.
         """
         self.ensure_one()
-        if self.message_type in self.META_MESSAGE_TYPES:
-            return self.message_type
-        if self.doc_type_code and self.doc_type_code in self.DOC_TYPE_MAP:
-            return self.DOC_TYPE_MAP[self.doc_type_code]
-        return self.message_type or ""
+        return self._effective_type(self.message_type, self.doc_type_code)
+
+    @api.model
+    def _effective_type(self, message_type, doc_type_code):
+        """:meth:`_get_effective_type` for an envelope not stored yet."""
+        if message_type in self.META_MESSAGE_TYPES:
+            return message_type
+        if doc_type_code and doc_type_code in self.DOC_TYPE_MAP:
+            return self.DOC_TYPE_MAP[doc_type_code]
+        return message_type or ""
 
     # ------------------------------------------------------------------
     # ORM overrides
@@ -896,6 +908,107 @@ class EdiMessage(models.Model):
             "external_id": pkg.get("external_id") or False,
         }
 
+    # ------------------------------------------------------------------
+    # Which inbound documents are ours to take
+    # ------------------------------------------------------------------
+
+    @api.model
+    def _inbound_accepted_types(self, provider):
+        """The ``edi.inbound.type`` records to take from the mailbox being
+        polled. Empty means every document, recognised or not.
+
+        For a provider whose mailbox keeps a document until it is
+        acknowledged. One that hands a document over by delivering it (Editel
+        eXite) has nothing to leave it in and must not offer the choice.
+        """
+        return self.env["edi.inbound.type"]
+
+    @api.model
+    def _inbound_account_key(self, provider):
+        """Which of the provider's mailboxes is being polled; never falsy
+        for a provider that has several."""
+        return "default"
+
+    @api.model
+    def _inbound_describe(self, provider, connector, xml_content):
+        """``doc_family``, ``message_type``, ``sender`` and ``receiver`` of a
+        payload that is not stored. ``message_type`` is empty when it cannot
+        be recognised. Document families override for their own payloads."""
+        try:
+            envelope = connector._parse_envelope(xml_content)
+        except Exception:
+            envelope = {}
+        return {
+            "doc_family": "edifact",
+            "message_type": self._effective_type(
+                envelope.get("message_type"), envelope.get("doc_type_code")),
+            "sender": envelope.get("sender_gln") or "",
+            "receiver": envelope.get("receiver_gln") or "",
+        }
+
+    @api.model
+    def _inbound_ids_to_leave(self, provider, listed_ids):
+        """Those of ``listed_ids``, everything now waiting in the mailbox,
+        that an earlier poll left there and that are still not wanted.
+
+        For a connector that can list without downloading, to be applied
+        before its per-run limit. Judged by the types accepted now, so
+        accepting one more picks up what was left of it. What the mailbox no
+        longer lists was taken by someone else, or expired: it is forgotten.
+        Deleting a record by hand has its document looked at again.
+        """
+        Left = self.env["edi.inbound.left"].sudo()
+        left = Left.search(Left._account_domain(
+            provider, self._inbound_account_key(provider)))
+        if not left:
+            return set()
+        listed = {str(raw_id) for raw_id in listed_ids}
+        gone = left.filtered(lambda rec: rec.raw_id not in listed)
+        left -= gone
+        gone.unlink()
+        accepted = self._inbound_accepted_types(provider)
+        if not accepted:
+            return set()
+        wanted = {(t.doc_family, t.code) for t in accepted}
+        return {
+            rec.raw_id for rec in left
+            if (rec.doc_family, rec.message_type or "") not in wanted
+        }
+
+    @api.model
+    def _inbound_leave(self, provider, connector, pkg, accepted):
+        """Whether to leave this package in the mailbox: not stored, not
+        processed and, above all, not acknowledged. Remembers it if so."""
+        raw_id = str(pkg.get("raw_id") or "")
+        Left = self.env["edi.inbound.left"].sudo()
+        key = self._inbound_account_key(provider)
+        known = Left
+        if raw_id:
+            known = Left.search(Left._account_domain(provider, key)
+                                + [("raw_id", "=", raw_id)])
+        if accepted:
+            about = self._inbound_describe(
+                provider, connector, pkg.get("xml_content", ""))
+            kind = (about["doc_family"], about["message_type"])
+            # Unrecognised never matches, whatever the types say.
+            if not kind[1] or kind not in {(t.doc_family, t.code) for t in accepted}:
+                if raw_id and not known:
+                    Left.create({
+                        **{key: value or False for key, value in about.items()},
+                        "provider": provider,
+                        "account_key": key,
+                        "raw_id": raw_id,
+                        "name": pkg.get("name") or raw_id,
+                        "company_id": self.env.company.id,
+                    })
+                _logger.info(
+                    "%s document %s (%s %s) is not of a type to receive, "
+                    "left in the mailbox", provider, raw_id, kind[0],
+                    kind[1] or "unrecognised")
+                return True
+        known.unlink()
+        return False
+
     def _inbound_dispatch_may_commit(self):
         """Whether dispatching this inbound message may COMMIT the cursor
         mid-processing, so the poll must not wrap the dispatch in a savepoint.
@@ -910,6 +1023,35 @@ class EdiMessage(models.Model):
         """
         self.ensure_one()
         return False
+
+    def _inbound_dispatch_committing(self):
+        """Process one inbound message whose importer may COMMIT midway (see
+        :meth:`_inbound_dispatch_may_commit`), and commit the result.
+
+        The message must already be committed. Runs without a savepoint, which
+        could not survive the commit; on failure the cursor is rolled back
+        and the stored message is marked as error.
+        """
+        self.ensure_one()
+        try:
+            self._lookup_related_records()
+            self.env.cr.commit()
+        except Exception as e:
+            self.env.cr.rollback()
+            self.invalidate_recordset()
+            _logger.exception("Lookup failed for edi_message id=%s", self.id)
+            try:
+                self.write({
+                    "state": "error",
+                    "error_message": "Inbound processing failed: %s" % e,
+                })
+                self.env.cr.commit()
+            except Exception:
+                self.env.cr.rollback()
+                _logger.exception(
+                    "Could not persist error state for edi_message id=%s",
+                    self.id,
+                )
 
     # ------------------------------------------------------------------
     # Durable writes from inside a queue_job
@@ -1022,12 +1164,18 @@ class EdiMessage(models.Model):
             packages = result.get("messages", []) if result else []
             has_more = bool(result.get("has_more")) if result else False
 
+        accepted = self._inbound_accepted_types(provider)
         for pkg in packages:
             xml_content = pkg.get("xml_content", "")
             filename = pkg.get("name", "")
             raw_id = pkg.get("raw_id")
             external_id = pkg.get("external_id")
             if not xml_content:
+                continue
+
+            # Before the duplicate check: a duplicate is acknowledged, which
+            # would take a document that is not ours out of the mailbox.
+            if self._inbound_leave(provider, connector, pkg, accepted):
                 continue
 
             # eXite has already transitioned the interchange server-side, so
@@ -1114,36 +1262,7 @@ class EdiMessage(models.Model):
                         raw_id,
                     )
                     continue
-                # Dispatch WITHOUT a savepoint (the importer commits
-                # internally) and commit the result per message.
-                try:
-                    msg._lookup_related_records()
-                    self.env.cr.commit()
-                except Exception as e:
-                    self.env.cr.rollback()
-                    msg.invalidate_recordset()
-                    _logger.exception(
-                        "Lookup failed for edi_message id=%s raw_id=%s",
-                        msg.id,
-                        raw_id,
-                    )
-                    try:
-                        msg.write(
-                            {
-                                "state": "error",
-                                "error_message": (
-                                    "Inbound processing failed: %s" % e
-                                ),
-                            }
-                        )
-                        self.env.cr.commit()
-                    except Exception:
-                        self.env.cr.rollback()
-                        _logger.exception(
-                            "Could not persist error state for edi_message "
-                            "id=%s",
-                            msg.id,
-                        )
+                msg._inbound_dispatch_committing()
             else:
                 try:
                     with self.env.cr.savepoint():

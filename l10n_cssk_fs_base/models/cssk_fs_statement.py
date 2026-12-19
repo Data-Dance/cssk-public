@@ -278,17 +278,17 @@ class CSSKFsStatement(models.Model):
     def _cssk_readiness_issues(self):
         """Statement identification is the DIČ, not the IČ DPH.
 
-        The SK headers (Úč POD, Úč FO) file ``l10n_sk_dic`` and fall back to
-        the VAT number; the CZ DIČ lives in ``vat``. A unit that is not a VAT
-        payer has a DIČ and no IČ DPH, and still files a závierka — the base
-        VAT-only check refused exactly those. Either identifier satisfies the
-        form, as on the income-tax return. ``l10n_sk_dic`` is read by feature
-        detection: it lives in ``l10n_sk_base``, which a Czech-only
-        deployment does not install.
+        The SK headers (Úč POD, Úč FO) file the company's DIČ
+        (``income_tax_id``) and fall back to the VAT number; the CZ DIČ lives
+        in ``vat``. A unit that is not a VAT payer has a DIČ and no IČ DPH, and
+        still files a závierka — the base VAT-only check refused exactly those.
+        Either identifier satisfies the form, as on the income-tax return.
+        ``income_tax_id`` is read by feature detection: it comes with
+        ``l10n_sk``, which a Czech-only deployment does not install.
         """
         issues = super()._cssk_readiness_issues()
         company = self.company_id
-        if not ((getattr(company, "l10n_sk_dic", False) or "").strip()
+        if not ((getattr(company, "income_tax_id", False) or "").strip()
                 or (company.vat or "").strip()):
             issues.append(self._cssk_readiness_item(
                 "fs_dic", _(

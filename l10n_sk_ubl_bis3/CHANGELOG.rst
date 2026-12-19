@@ -8,6 +8,43 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.3.9.0] — 2026-12-08
+-------------------------
+
+Changed
+~~~~~~~
+
+- **Core identifies Slovak parties by 0245 + DIČ itself now.** odoo/odoo
+  #275798 maps ``EAS_MAPPING['SK']`` to ``{'0245': 'l10n_sk_dic', '9950':
+  'vat'}``, so the overrides of ``_compute_peppol_eas``,
+  ``_get_peppol_endpoint_value`` and ``_peppol_eas_endpoint_depends`` that
+  did the same here are removed. The module depends on Odoo's
+  ``l10n_sk_peppol`` (the DIČ field) instead of ``l10n_sk_base``.
+- Still ours: moving a partner already stored on ``9950`` onto ``0245`` once
+  its DIČ is known (the action, and on the first DIČ written), which core
+  leaves alone because ``9950`` is a valid Slovak code; and putting a company
+  created with its DIČ onto ``0245``.
+
+Added
+~~~~~
+
+- **The upgrade moves partners whose DIČ Odoo just filled in.**
+  ``l10n_sk_peppol``'s install hook fills every empty Slovak DIČ from the IČ
+  DPH in SQL, past the write that would move the partner, so a migration runs
+  the adoption action for Slovak partners on ``9950`` that now hold a DIČ.
+  Without it they stayed published as ``9950:<IČ DPH>``.
+- **Installing the module does the same.** It auto-installs with
+  ``account_peppol``, which now auto-installs for Slovak companies, so a
+  database can gain it with its partners already there; its install hook runs
+  the same action, so the migration is not the only way in.
+- **A write of only the VAT number moves a partner on its first DIČ** too:
+  Odoo derives the DIČ from the VAT inside that write.
+- **The export refuses a Slovak DIČ that is not ten digits.** Odoo derives an
+  empty DIČ from whatever the VAT number holds, so a malformed IČ DPH kept from
+  an import (``SK123``) would otherwise go out as the participant ``0245:123``.
+  This can stop an invoice that exported before, for a contact whose DIČ is
+  wrong; correct the DIČ on the contact.
+
 [19.0.3.8.0] — 2026-11-21
 -------------------------
 

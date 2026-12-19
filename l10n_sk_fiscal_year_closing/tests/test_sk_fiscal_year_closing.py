@@ -12,6 +12,8 @@ class TestSkZavierka(AccountTestInvoicingCommon):
     @AccountTestInvoicingCommon.setup_country("sk")
     def setUpClass(cls):
         super().setUpClass()
+        # Warnings are matched in English: pin it, whatever languages are loaded.
+        cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
         cls.company = cls.company_data["company"]
         cls.template = cls.env.ref("l10n_sk_fiscal_year_closing.fyc_template_sk")
         cls.journal = cls.company_data["default_journal_misc"]
@@ -290,3 +292,16 @@ class TestSkZavierka(AccountTestInvoicingCommon):
         self.assertFalse(Closing._l10n_sk_closing_journal(self.company, create=True))
         if "l10n_cssk_closing_journal_ids" in self.company._fields:
             self.assertFalse(self.company.l10n_cssk_closing_journal_ids)
+
+    def test_closing_journal_has_a_slovak_name(self):
+        """The journal was made with its English name only, so a Slovak user
+        saw "Year-end closing"."""
+        self.env["res.lang"]._activate_lang("sk_SK")
+        company = self.env["res.company"].create({
+            "name": "Slovenská firma s.r.o.",
+            "country_id": self.env.ref("base.sk").id,
+        })
+        self.env["account.chart.template"].try_loading("sk", company, install_demo=False)
+        journal = self.env.ref(f"account.{company.id}_sk_closing_journal")
+        self.assertEqual(journal.with_context(lang="sk_SK").name, "Ročná uzávierka")
+        self.assertEqual(journal.with_context(lang="en_US").name, "Year-end closing")

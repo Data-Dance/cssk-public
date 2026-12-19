@@ -1,7 +1,7 @@
 ---
 title: CZ/SK lokalizace — společné jádro
 summary: Společný základ českých a slovenských zákonných modulů — nastavení, finanční úřady, kontrola IČO, období DPH dokladu, životní cyklus podání a porovnání podaného s vypočteným.
-verified: 19.0.1.28.0
+verified: 19.0.1.31.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -89,8 +89,27 @@ U kontaktů se zemí Česko nebo Slovensko:
 - Před polem DIČ je **Typ subjektu** pro zařazení partnera v zákonných
   výkazech. Nabízí jen typy země partnera a u partnerů jiných zemí je skrytý.
 
+U slovenského kontaktu musí být v poli pro **IČ DPH** číslo s předponou `SK`.
+Deset číslic bez ní je slovenské DIČ a při uložení se **odmítne**. Odoo by
+jinak předponu `SK` doplnilo samo a z DIČ firmy, která není registrovaná
+k DPH, by udělalo IČ DPH, které firma nemá. U takové firmy nechte pole prázdné.
+
 Kontakty jiných zemí se nekontrolují: německé `HRB 12345` se přijme tak, jak
 je.
+
+## Partneři, kteří nejsou plátci DPH {#non-payer}
+
+Fiskální pozici lze označit jako **Partner není plátce DPH**. Při
+automatickém určení se pak použije jen pro kontakt **bez** DIČ; Odoo umí DIČ
+vyžadovat („Vyžadováno DIČ“), ale ne vyžadovat jeho nepřítomnost, takže bez
+toho by pozice pro neplátce buď vzala každého plátce, nebo by se na ni nikdy
+nedošlo. Může tedy mít stejnou zemi jako tuzemská pozice a stát před ní.
+Rozhoduje samotné pole DIČ, ne odpověď VIES: plátce, jehož ověření ve VIES
+selhalo, zůstává plátcem.
+[module:l10n_sk_vat_return](module:l10n_sk_vat_return) přináší takovou pozici
+pro Slovensko a guardrails i AI vytěžování faktur toto označení čtou. Český
+neplátce má často DIČ v poli DIČ, proto se v Česku pozice přiřazuje na
+kontaktu ručně.
 
 ## Finanční úřady a typy subjektů {#registries}
 
@@ -115,6 +134,16 @@ je.
 Seznamy vydaných a přijatých faktur mají sloupec **DUZP** (volitelný, ve
 výchozím stavu zobrazený) a ve vyhledávání filtr i seskupení podle něj. Datum
 uskutečnění zdanitelného plnění určuje období DPH u prodeje.
+
+Na **slovenské vydané faktuře nebo dobropisu** může datum zůstat prázdné,
+pokud se plnění uskutečnilo v den vystavení faktury; zákon ho vyžaduje jen
+tehdy, když se tyto dny liší. V prázdném poli je šedě *Datum faktury* a při
+potvrzení dokladu se toto datum doplní. Datum, které jste zadali, se nikdy
+nezmění. Prázdné zůstává pole na přijatých fakturách a na dokladu, jehož datum
+zaúčtování je v jiném měsíci než datum faktury (například proto, že je měsíc
+uzamčen), aby potvrzení nikdy nepřesunulo DPH do uzavřeného období. Českých
+dokladů se to netýká: tam Odoo při vytvoření doplní dnešní datum, které na
+faktuře zadané zpětně opravte.
 
 ### Deklarované období DPH {#vat-period-declared}
 

@@ -1,0 +1,595 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cssk_vat_position
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 21:01+0000\n"
+"PO-Revision-Date: 2026-12-06 21:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: cs_CZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "%(count)s draft document(s) in the period, counted in 'With drafts'."
+msgstr "%(count)s koncept(ů) dokladů v období, započtené v „S koncepty“."
+
+#. module: l10n_cssk_vat_position
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_position.cssk_vat_position_view_form
+msgid "<span class=\"o_stat_text\">Drafts</span>"
+msgstr "<span class=\"o_stat_text\">Koncepty</span>"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,help:l10n_cssk_vat_position.field_cssk_vat_position__draft_to_pay
+msgid "As above, with the draft documents of the period posted as they are."
+msgstr "Jako výše, s koncepty dokladů období zaúčtovanými tak, jak jsou."
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__bank_balance
+msgid "Bank Balance"
+msgstr "Zůstatek na účtech"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "Bank balance"
+msgstr "Zůstatek na účtech"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "Bill"
+msgstr "Faktura"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "Billed in"
+msgstr "Fakturováno v"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,help:l10n_cssk_vat_position.field_cssk_vat_position__deferred_count
+msgid ""
+"Bills booked in this period whose deduction falls in a later one, and bills "
+"booked earlier deducted in this one."
+msgstr ""
+"Faktury zaúčtované v tomto období s odpočtem v pozdějším a faktury "
+"zaúčtované dříve s odpočtem v tomto."
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "Booked earlier, deducted in this period"
+msgstr "Zaúčtováno dříve, odpočet v tomto období"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model,name:l10n_cssk_vat_position.model_res_company
+msgid "Companies"
+msgstr "Společnosti"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__company_id
+msgid "Company"
+msgstr "Společnost"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model,name:l10n_cssk_vat_position.model_res_config_settings
+msgid "Config Settings"
+msgstr "Nastavení"
+
+#. module: l10n_cssk_vat_position
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_position.cssk_vat_position_view_form
+msgid "Create the return"
+msgstr "Vytvořit přiznání"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__create_uid
+msgid "Created by"
+msgstr "Vytvořil"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__create_date
+msgid "Created on"
+msgstr "Vytvořeno"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__currency_id
+msgid "Currency"
+msgstr "Měna"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__date_to
+msgid "Date To"
+msgstr "Do"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__deferred_count
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_position.cssk_vat_position_view_form
+msgid "Deducted elsewhere"
+msgstr "Odpočet v jiném období"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "Deducted in a later period"
+msgstr "Odpočet v pozdějším období"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "Deduction date"
+msgstr "Datum odpočtu"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__deferred_html
+msgid "Deferred Html"
+msgstr "Odpočet v jiném období (HTML)"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "Description"
+msgstr "Popis"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Zobrazovací název"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__draft_count
+msgid "Drafts"
+msgstr "Koncepty"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "Drafts in the VAT period"
+msgstr "Koncepty v období DPH"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__due_date
+msgid "Due Date"
+msgstr "Splatnost"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "Due date"
+msgstr "Splatnost"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "Estimated VAT"
+msgstr "Odhadovaná DPH"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,help:l10n_cssk_vat_position.field_res_company__cssk_vat_position_channel_id
+#: model:ir.model.fields,help:l10n_cssk_vat_position.field_res_config_settings__cssk_vat_position_channel_id
+msgid ""
+"Every Monday the VAT position of the open period is posted to this channel, "
+"with what needs attention. No channel, no digest."
+msgstr ""
+"Každé pondělí se do tohoto kanálu pošle přehled DPH otevřeného období s tím, "
+"co je třeba řešit. Bez kanálu se nic neposílá."
+
+#. module: l10n_cssk_vat_position
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_position.res_config_settings_view_form
+msgid ""
+"Every Monday, the VAT of the open period, the expected payment and what "
+"needs attention, posted to this channel."
+msgstr ""
+"Každé pondělí DPH otevřeného období, očekávaná platba a co je třeba řešit, "
+"poslané do tohoto kanálu."
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__carried_in
+msgid "Excess deduction carried in"
+msgstr "Převedený nadměrný odpočet"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__expected_count
+msgid "Expected Count"
+msgstr "Počet očekávaných faktur"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__expected_html
+msgid "Expected Html"
+msgstr "Očekávané faktury (HTML)"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__expected_vat
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_position.cssk_vat_position_view_form
+msgid "Expected bills"
+msgstr "Očekávané faktury"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__forecast_to_pay
+msgid "Expected payment"
+msgstr "Očekávaná platba"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__version_id
+msgid "Form version"
+msgstr "Verze tiskopisu"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__id
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,help:l10n_cssk_vat_position.field_cssk_vat_position__expected_vat
+msgid ""
+"Input VAT of bills that arrive every period and have not arrived yet, "
+"estimated from the supplier's earlier bills."
+msgstr ""
+"DPH na vstupu z faktur, které přicházejí každé období a ještě nepřišly, "
+"odhadnutá z předchozích faktur dodavatele."
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__is_filed
+msgid "Is Filed"
+msgstr "Podáno"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__write_uid
+msgid "Last Updated by"
+msgstr "Naposledy upravil"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__write_date
+msgid "Last Updated on"
+msgstr "Naposledy upraveno"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "Last bill"
+msgstr "Poslední faktura"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields.selection,name:l10n_cssk_vat_position.selection__cssk_vat_position__period_type__month
+msgid "Monthly"
+msgstr "Měsíčně"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "Needs attention"
+msgstr "Je třeba řešit"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "No VAT return form version covers this period for %(country)s."
+msgstr ""
+"Pro %(country)s nepokrývá toto období žádná verze tiskopisu přiznání k DPH."
+
+#. module: l10n_cssk_vat_position
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_position.res_config_settings_view_form
+msgid "No digest"
+msgstr "Bez přehledu"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid ""
+"No digest channel is set for %(company)s (Accounting settings → Taxes → VAT "
+"position digest)."
+msgstr ""
+"Společnost %(company)s nemá nastavený kanál pro přehled (Nastavení "
+"účetnictví → Daně → Týdenní přehled DPH)."
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "No regular supplier is missing from this period."
+msgstr "V tomto období nechybí žádný pravidelný dodavatel."
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "Nothing in this period yet."
+msgstr "V tomto období zatím nic není."
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "Nothing needs attention."
+msgstr "Nic není třeba řešit."
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "Open the VAT position"
+msgstr "Otevřít přehled DPH"
+
+#. module: l10n_cssk_vat_position
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_position.cssk_vat_position_view_form
+msgid "Open the return"
+msgstr "Otevřít přiznání"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__date_from
+msgid "Period"
+msgstr "Období"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__period_type
+msgid "Period Type"
+msgstr "Typ období"
+
+#. module: l10n_cssk_vat_position
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_position.cssk_vat_position_view_form
+msgid "Post to the digest channel"
+msgstr "Poslat do kanálu"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "Posted"
+msgstr "Zaúčtováno"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,help:l10n_cssk_vat_position.field_cssk_vat_position__bank_balance
+msgid "Posted balance of the company's bank accounts today."
+msgstr "Zaúčtovaný zůstatek bankovních účtů společnosti k dnešnímu dni."
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__posted_to_pay
+msgid "Posted so far"
+msgstr "Zaúčtováno dosud"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "Posted to %(channel)s."
+msgstr "Posláno do %(channel)s."
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields.selection,name:l10n_cssk_vat_position.selection__cssk_vat_position__period_type__quarter
+msgid "Quarterly"
+msgstr "Čtvrtletně"
+
+#. module: l10n_cssk_vat_position
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_position.cssk_vat_position_view_form
+msgid "Readiness"
+msgstr "Připravenost"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__readiness_html
+msgid "Readiness Html"
+msgstr "Připravenost (HTML)"
+
+#. module: l10n_cssk_vat_position
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_position.cssk_vat_position_view_form
+msgid "Refresh"
+msgstr "Obnovit"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "Regular suppliers without a bill in this period yet: %(names)s"
+msgstr "Pravidelní dodavatelé zatím bez faktury v tomto období: %(names)s"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__return_id
+msgid "Return"
+msgstr "Přiznání"
+
+#. module: l10n_cssk_vat_position
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_position.cssk_vat_position_view_form
+msgid "Return rows"
+msgstr "Řádky přiznání"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__return_state
+msgid "Return status"
+msgstr "Stav přiznání"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "Row"
+msgstr "Řádek"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__rows_html
+msgid "Rows Html"
+msgstr "Řádky (HTML)"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__short_of_cash
+msgid "Short Of Cash"
+msgstr "Nedostatek peněz"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "Supplier"
+msgstr "Dodavatel"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,help:l10n_cssk_vat_position.field_cssk_vat_position__due_date
+msgid "The 25th day after the period, moved to the next working day."
+msgstr "25. den po skončení období, posunutý na nejbližší pracovní den."
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "The company still lacks data the return needs; see Readiness."
+msgstr "Společnosti ještě chybí údaje potřebné k přiznání; viz Připravenost."
+
+#. module: l10n_cssk_vat_position
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_position.cssk_vat_position_view_form
+msgid "The expected payment is higher than the balance on the bank accounts."
+msgstr "Očekávaná platba je vyšší než zůstatek na bankovních účtech."
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid ""
+"The expected payment of %(payment)s is higher than the %(balance)s on the "
+"bank accounts."
+msgstr ""
+"Očekávaná platba %(payment)s je vyšší než %(balance)s na bankovních účtech."
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid ""
+"The form version %(version)s names no lines for the tax and the excess "
+"deduction, so no payment can be worked out."
+msgstr ""
+"Verze tiskopisu %(version)s neurčuje řádky daně a nadměrného odpočtu, platbu "
+"proto nelze vypočítat."
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,help:l10n_cssk_vat_position.field_cssk_vat_position__return_id
+msgid "The return already created for this period, if any."
+msgstr "Přiznání již vytvořené za toto období, pokud existuje."
+
+#. module: l10n_cssk_vat_position
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_position.cssk_vat_position_view_form
+msgid ""
+"The return for this period is already exported or submitted;\n"
+"                        the figures below are what the books say now."
+msgstr ""
+"Přiznání za toto období je již exportováno nebo podáno;\n"
+"                        čísla níže ukazují, co je v účetnictví nyní."
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "The return is not exported yet and is due on %(date)s."
+msgstr "Přiznání ještě není exportováno a lhůta je %(date)s."
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,help:l10n_cssk_vat_position.field_cssk_vat_position__posted_to_pay
+msgid ""
+"To pay (positive) or to refund (negative) on the posted documents of the "
+"period alone."
+msgstr ""
+"K úhradě (kladné) nebo nadměrný odpočet (záporné) jen ze zaúčtovaných "
+"dokladů období."
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "VAT"
+msgstr "DPH"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+#: model:ir.actions.act_window,name:l10n_cssk_vat_position.cssk_vat_position_action
+#: model:ir.model,name:l10n_cssk_vat_position.model_cssk_vat_position
+#: model:ir.ui.menu,name:l10n_cssk_vat_position.cssk_vat_position_menu
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_position.cssk_vat_position_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_position.res_config_settings_view_form
+msgid "VAT position"
+msgstr "Přehled DPH"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "VAT position %(period)s"
+msgstr "Přehled DPH %(period)s"
+
+#. module: l10n_cssk_vat_position
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_vat_position.res_config_settings_view_form
+msgid "VAT position digest"
+msgstr "Týdenní přehled DPH"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_res_company__cssk_vat_position_channel_id
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_res_config_settings__cssk_vat_position_channel_id
+msgid "VAT position digest channel"
+msgstr "Kanál pro týdenní přehled DPH"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.actions.server,name:l10n_cssk_vat_position.cron_cssk_vat_position_digest_ir_actions_server
+msgid "VAT position: weekly digest (CZ/SK)"
+msgstr "Přehled DPH: týdenní přehled (CZ/SK)"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "VAT return"
+msgstr "Přiznání k DPH"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__warning
+msgid "Warning"
+msgstr "Upozornění"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,help:l10n_cssk_vat_position.field_cssk_vat_position__carried_in
+msgid ""
+"What the previous return carried forward to this period (§ 79). Set on that "
+"return."
+msgstr ""
+"Co předchozí přiznání převedlo do tohoto období. Nastavuje se na tom "
+"přiznání."
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+#: model:ir.model.fields,field_description:l10n_cssk_vat_position.field_cssk_vat_position__draft_to_pay
+msgid "With drafts"
+msgstr "S koncepty"
+
+#. module: l10n_cssk_vat_position
+#: model:ir.model.fields,help:l10n_cssk_vat_position.field_cssk_vat_position__forecast_to_pay
+msgid ""
+"With drafts, less the expected bills. Positive: VAT to pay; negative: excess "
+"deduction."
+msgstr ""
+"S koncepty, minus očekávané faktury. Kladné: DPH k úhradě; záporné: nadměrný "
+"odpočet."
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "id"
+msgstr "id"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "return filed"
+msgstr "přiznání podáno"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "return not filed"
+msgstr "přiznání nepodáno"
+
+#. module: l10n_cssk_vat_position
+#. odoo-python
+#: code:addons/l10n_cssk_vat_position/models/vat_position.py:0
+msgid "this company"
+msgstr "tato společnost"

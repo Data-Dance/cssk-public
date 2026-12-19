@@ -17,6 +17,7 @@ Outbound generation + the send action live in ``account_move.py``; the actual
 transport dispatch is delegated to a provider hook there.
 """
 
+import datetime
 import logging
 from xml.etree import ElementTree
 
@@ -24,6 +25,7 @@ from markupsafe import Markup, escape
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import html2plaintext
 
 _logger = logging.getLogger(__name__)
 
@@ -54,6 +56,16 @@ _UBL_ROOTS = {
 }
 
 
+# An inbound document still "received" this long after it was last touched was
+# not processed to the end. Longer than any worker may run on one import, so a
+# document being imported right now is not taken for an interrupted one.
+INBOUND_INTERRUPTED_AFTER = datetime.timedelta(minutes=30)
+# How often an interrupted import is picked up again before it is reported: a
+# document that kills its worker every time must not stop the mailbox.
+INBOUND_MAX_RETRIES = 3
+INBOUND_RETRY_BATCH = 20
+
+
 class EdiMessage(models.Model):
     _inherit = "edi.message"
 
@@ -68,6 +80,13 @@ class EdiMessage(models.Model):
         index=True,
         help="The customer invoice/refund this Peppol message was generated "
         "from (outbound), or the vendor bill created from it (inbound).",
+    )
+
+    peppol_retry_count = fields.Integer(
+        copy=False,
+        readonly=True,
+        help="How many times an interrupted import of this received document "
+        "was started again.",
     )
 
     # ------------------------------------------------------------------
@@ -309,8 +328,6 @@ class EdiMessage(models.Model):
         if not issue_date:
             return False
         try:
-            import datetime
-
             d = datetime.date.fromisoformat(issue_date[:10])
             return datetime.datetime.combine(d, datetime.time())
         except ValueError:
@@ -365,6 +382,20 @@ class EdiMessage(models.Model):
             ]
         return domain
 
+    def _inbound_describe(self, provider, connector, xml_content):
+        if self._peppol_root_localname(xml_content) is None:
+            return super()._inbound_describe(provider, connector, xml_content)
+        try:
+            parsed = self._peppol_parse_envelope(xml_content)
+        except Exception:
+            parsed = {}
+        return {
+            "doc_family": "peppol",
+            "message_type": parsed.get("doc_kind") or "",
+            "sender": parsed.get("supplier_endpoint") or "",
+            "receiver": parsed.get("customer_endpoint") or "",
+        }
+
     def _inbound_stub_vals(self, provider, xml_content, pkg):
         vals = super()._inbound_stub_vals(provider, xml_content, pkg)
         if self._peppol_root_localname(xml_content) is not None:
@@ -382,6 +413,74 @@ class EdiMessage(models.Model):
         return super()._inbound_dispatch_may_commit()
 
     # ------------------------------------------------------------------
+    # Imports that were interrupted
+    # ------------------------------------------------------------------
+
+    @api.model
+    def _peppol_only_providers(self):
+        """Providers whose mailbox carries nothing but Peppol documents.
+
+        A payload from one of them that is not recognised as Peppol is an
+        error to report. From any other provider it may be an EDIFACT message
+        that no installed module handles, which is none of our business."""
+        return []
+
+    def _poll_provider(self, provider):
+        self._peppol_resume_interrupted(provider)
+        return super()._poll_provider(provider)
+
+    @api.model
+    def _peppol_resume_interrupted(self, provider):
+        """Process again the documents whose import never finished.
+
+        The poll stores and commits a document before importing it. When the
+        worker dies in between (time or memory limit, a restart), the message
+        stays *Received*; the provider's copy is then taken for a duplicate
+        and acknowledged, so nothing else would ever pick it up.
+        """
+        domain = [
+            ("provider", "=", provider),
+            ("direction", "=", "in"),
+            ("state", "=", "received"),
+            ("write_date", "<", fields.Datetime.now() - INBOUND_INTERRUPTED_AFTER),
+        ]
+        if provider not in self._peppol_only_providers():
+            domain.append(("doc_family", "=", "peppol"))
+        for msg in self.search(domain, order="id", limit=INBOUND_RETRY_BATCH):
+            # "Poll inbound now" may run beside the cron. A new transaction
+            # sees what the other one has taken since the search: the count
+            # below renews write_date, and is committed under the lock.
+            self.env.cr.commit()
+            msg.invalidate_recordset()
+            if not msg.try_lock_for_update() or not msg.filtered_domain(domain):
+                continue
+            if msg.company_id:
+                msg = msg.with_company(msg.company_id)
+            if msg.peppol_retry_count >= INBOUND_MAX_RETRIES:
+                msg.write({
+                    "state": "error",
+                    "blocking_level": "error",
+                    "error_message": _(
+                        "The import of this document was interrupted "
+                        "%(count)s times without finishing, most likely "
+                        "because it ran into the server's time or memory "
+                        "limit. It is not tried again automatically; press "
+                        "Reprocess to try once more.",
+                        count=msg.peppol_retry_count + 1,
+                    ),
+                })
+                self.env.cr.commit()
+                continue
+            # Committed first: the count must survive another interruption.
+            msg.peppol_retry_count += 1
+            self.env.cr.commit()
+            msg._inbound_dispatch_committing()
+
+    def action_reprocess(self):
+        self.filtered("peppol_retry_count").write({"peppol_retry_count": 0})
+        return super().action_reprocess()
+
+    # ------------------------------------------------------------------
     # Inbound dispatch — provider-agnostic, keyed on doc_family='peppol':
     #   UBL Invoice/CreditNote  → draft vendor bill
     #   ApplicationResponse     → business response on the sent document
@@ -390,19 +489,15 @@ class EdiMessage(models.Model):
     def _lookup_related_records(self):
         super()._lookup_related_records()
         for rec in self:
-            if (
-                rec.direction != "in"
-                or rec.state == "done"
-                or rec.doc_family != "peppol"
-            ):
+            if rec.direction != "in" or rec.state == "done":
+                continue
+            if rec.doc_family != "peppol" and not rec._peppol_adopt_payload():
                 continue
             try:
                 if rec.message_type in ("MLR", "InvoiceResponse", "ApplicationResponse"):
                     rec._peppol_process_application_response()
                 else:
-                    bill = rec._peppol_create_vendor_bill()
-                    if bill:
-                        rec.peppol_move_id = bill.id
+                    rec._peppol_follow_bill(rec._peppol_create_vendor_bill())
                 rec.state = "done"
             except Exception as exc:  # noqa: BLE001 - surface on the message
                 _logger.exception(
@@ -411,6 +506,87 @@ class EdiMessage(models.Model):
                 )
                 rec.state = "error"
                 rec.error_message = str(exc)
+
+    def _peppol_adopt_payload(self):
+        """Whether this message, not marked as Peppol, is to be processed as
+        Peppol after all. One from a Peppol-only provider that cannot be read
+        as a Peppol document is put in error: it used to stay *Received* for
+        good, without a word."""
+        self.ensure_one()
+        if self.provider not in self._peppol_only_providers():
+            return False
+        xml_content = self._get_xml_content()
+        if not xml_content:
+            return False
+        if self._peppol_root_localname(xml_content) is not None:
+            self.doc_family = "peppol"
+            self._compute_envelope_fields()
+            return True
+        root = self._peppol_fromstring(xml_content)
+        if root is None:
+            found = _("The content is not readable XML.")
+        else:
+            found = _(
+                "The XML is a \"%(root)s\" document.",
+                root=root.tag.rsplit("}", 1)[-1],
+            )
+        self.write({
+            "state": "error",
+            "blocking_level": "error",
+            "error_message": _(
+                "The received document is not a Peppol invoice, credit note "
+                "or response, so nothing was created from it. %(found)s",
+                found=found,
+            ),
+        })
+        return False
+
+    def _peppol_follow_bill(self, bill):
+        """Take the counterparty from the vendor bill created from this
+        document, and say so when the bill has none.
+
+        Odoo's import recognises a supplier by the VAT number, bank account,
+        e-mail or name as well, and creates a missing one, so the bill knows
+        what the Peppol endpoint alone did not tell."""
+        self.ensure_one()
+        if bill.partner_id:
+            self.write({
+                "partner_id": bill.partner_id.id,
+                "blocking_level": False,
+                "error_message": False,
+            })
+            return
+        note = _(
+            "The supplier was not recognised: %(name)s, Peppol address "
+            "%(endpoint)s. The draft bill was created without one; choose the "
+            "supplier on the bill.",
+            name=self._peppol_supplier_name() or _("no name stated"),
+            endpoint=self.sender_gln or _("not stated"),
+        )
+        self.write({"blocking_level": "warning", "error_message": note})
+        bill.activity_schedule(
+            "mail.mail_activity_data_todo",
+            summary=_("Choose the supplier"),
+            # The name is the sender's text, and an activity's note is HTML.
+            note=Markup("<p>%s</p>") % note,
+            user_id=self._edi_unresolved_activity_user_id(),
+        )
+
+    def _peppol_supplier_name(self):
+        """The supplier's name as the received UBL states it, or ''."""
+        self.ensure_one()
+        root = self._peppol_fromstring(self._get_xml_content())
+        if root is None:
+            return ""
+        party = f"{{{CAC_NS}}}AccountingSupplierParty/{{{CAC_NS}}}Party/"
+        for path in (
+            f"{party}{{{CAC_NS}}}PartyLegalEntity/{{{CBC_NS}}}RegistrationName",
+            f"{party}{{{CAC_NS}}}PartyName/{{{CBC_NS}}}Name",
+        ):
+            name = (root.findtext(path) or "").strip()
+            if name:
+                return name
+        return ""
 
     # ------------------------------------------------------------------
     # Inbound ApplicationResponse (MLR today; Invoice Response later)
@@ -580,6 +756,16 @@ class EdiMessage(models.Model):
         if not self.attachment_id:
             raise UserError(_("Inbound Peppol message has no XML attachment."))
 
+        # A bill from an earlier attempt: the importer commits midway, so an
+        # interrupted or failed import leaves an empty one behind. It is
+        # filled now rather than joined by a second; one that has its lines,
+        # imported or entered by hand, is taken as it is.
+        move = self.peppol_move_id
+        if move.state == "cancel":
+            move = move.browse()
+        if move and (move.state != "draft" or move.invoice_line_ids):
+            return self._peppol_attach_payload(move)
+
         # ``incoming_check_channel`` flags the bill as to-check where
         # account_invoice_incoming_check is installed; ignored otherwise.
         Move = (
@@ -587,22 +773,45 @@ class EdiMessage(models.Model):
             .with_company(company)
             .with_context(incoming_check_channel="peppol")
         )
-        move = Move.create(
-            {
-                "move_type": "in_invoice",
-                "journal_id": journal.id,
-                "company_id": company.id,
-            }
-        )
+        if move:
+            move = Move.browse(move.id)
+        else:
+            move = Move.create(
+                {
+                    "move_type": "in_invoice",
+                    "journal_id": journal.id,
+                    "company_id": company.id,
+                }
+            )
+            # Linked before the import, whose commit makes both durable.
+            self.peppol_move_id = move.id
         # extract_state / is_in_extractable_state are EE-only (OCR); guard.
         if "is_in_extractable_state" in move._fields:
             move.is_in_extractable_state = False
 
+        known_messages = move.message_ids
         file_data = Move._to_files_data(self.attachment_id)[0]
-        move._extend_with_attachments([file_data], new=True)
+        if not move._extend_with_attachments([file_data], new=True):
+            # Odoo catches what went wrong and writes it on the bill only.
+            # The payload stays with the message: deleting the empty bill
+            # must not take it along.
+            note = self.env.ref("mail.mt_note")
+            said = (move.message_ids - known_messages).filtered(
+                lambda m: m.subtype_id == note and m.body)
+            reason = html2plaintext(said.sorted("id")[-1:].body or "").strip()
+            raise UserError(
+                _(
+                    "Odoo could not import the document, the draft bill is "
+                    "empty. Fix the cause and press Reprocess: the same bill "
+                    "is filled in. %(reason)s",
+                    reason=reason,
+                )
+            )
+        return self._peppol_attach_payload(move)
 
-        # Reparent the payload attachment onto the created bill so it shows
-        # in the bill's attachments, mirroring account_peppol.
+    def _peppol_attach_payload(self, move):
+        """Move the payload onto the bill, so it shows among the bill's
+        attachments, mirroring account_peppol."""
         self.attachment_id.write(
             {"res_model": "account.move", "res_id": move.id}
         )

@@ -22,7 +22,7 @@
     <!--
         Writes l10n_sk_dic where it is empty and nothing else, for partners
         that need a DIČ (Peppol 0245) without having their identity rewritten.
-        A no-op without l10n_sk_base, which defines the field.
+        A no-op without l10n_sk_peppol (Odoo), which defines the field.
     -->
     <record id="action_orsf_fill_missing_dic" model="ir.actions.server">
         <field name="name">Fill missing DIČ from ORSF</field>

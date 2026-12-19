@@ -952,7 +952,13 @@ class CSSKStatutorySubmissionMixin(models.AbstractModel):
         honour_declared = (
             "cssk_vat_deduction_date" in Move._fields
             and not self.env.context.get("cssk_period_ignore_declared_date"))
-        base = [("company_id", "=", company.id), ("state", "=", "posted")]
+        # Posted moves only, unless the caller asks for others with the context
+        # key ``cssk_period_move_states``: a VAT position that previews the
+        # drafts of a period must place them in it by this same rule, not by
+        # a second copy of it.
+        states = self.env.context.get("cssk_period_move_states") or ["posted"]
+        states = [states] if isinstance(states, str) else list(states)
+        base = [("company_id", "=", company.id), ("state", "in", states)]
         by_date = [("date", ">=", date_from), ("date", "<=", date_to)]
         if "taxable_supply_date" not in Move._fields:
             return Move.search(base + by_date).ids

@@ -41,6 +41,25 @@
             </div>
         </xpath>
 
+        <!-- Payment line: a Slovak bank transfer takes digits only as the
+             variable symbol, so print the variable symbol instead of the
+             invoice number, and the BIC next to the IBAN for foreign payers -->
+        <xpath expr="//p[@name='payment_communication']" position="attributes">
+            <attribute name="t-if">not (o.l10n_cssk_variable_symbol and o.company_id.country_code == 'SK')</attribute>
+        </xpath>
+        <xpath expr="//p[@name='payment_communication']" position="after">
+            <p name="l10n_sk_payment_communication"
+               t-if="o.l10n_cssk_variable_symbol and o.company_id.country_code == 'SK'">
+                Variable Symbol: <span class="fw-bold" t-field="o.l10n_cssk_variable_symbol" />
+                <t t-if="o.partner_bank_id">
+                    <br /> on this account: <span class="fw-bold" t-field="o.partner_bank_id" />
+                    <t t-if="o.partner_bank_id.bank_bic">
+                        <br /> BIC/SWIFT: <span class="fw-bold" t-field="o.partner_bank_id.bank_bic" />
+                    </t>
+                </t>
+            </p>
+        </xpath>
+
         <!-- Mandatory §74 statutory phrases -->
         <xpath expr="//div[@name='comment']" position="after">
             <p t-if="o.l10n_sk_legal_notes and o.company_id.country_code == 'SK'"

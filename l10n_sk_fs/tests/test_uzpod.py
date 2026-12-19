@@ -293,10 +293,10 @@ class TestUzpod(AccountTestInvoicingCommon):
         neither.
         """
         self._post_sample()
-        has_dic = "l10n_sk_dic" in self.company._fields
+        has_dic = "income_tax_id" in self.company._fields
         self.company.vat = False
         if has_dic:
-            self.company.l10n_sk_dic = "2023456787"
+            self.company.income_tax_id = "2023456787"
             uz = self.env["l10n.sk.uzpod"].create({
                 "company_id": self.company.id,
                 "date_from": "2026-01-01", "date_to": "2026-12-31"})
@@ -306,7 +306,7 @@ class TestUzpod(AccountTestInvoicingCommon):
             root = etree.fromstring(
                 base64.b64decode(uz.xml_attachment_id.datas))
             self.assertEqual(root.findtext(".//hlavicka/dic"), "2023456787")
-            self.company.l10n_sk_dic = False
+            self.company.income_tax_id = False
         uz = self.env["l10n.sk.uzpod"].create({
             "company_id": self.company.id,
             "date_from": "2026-01-01", "date_to": "2026-12-31"})

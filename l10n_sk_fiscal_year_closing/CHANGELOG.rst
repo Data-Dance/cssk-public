@@ -8,6 +8,18 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.3.0] — 2026-12-04
+-------------------------
+
+Fixed
+~~~~~
+
+- **The year-end closing journal has a Slovak name, *Ročná uzávierka*.** It
+  was created with the English name only, so a Slovak user saw "Year-end
+  closing". The chart template now carries the Slovak name, the journal
+  made for a company that already had its chart gets it too, and the
+  upgrade names the journal 19.0.1.2.0 created, unless someone renamed it.
+
 [19.0.1.2.0] — 2026-12-03
 -------------------------
 

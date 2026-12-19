@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Data Dance s.r.o.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <!-- The types both countries share. The account prefixes are classes of
+         the common Czechoslovak chart (Slovak postupy účtovania, Czech
+         vyhláška 500/2002 Sb.), identical on both sides. Country modules add
+         the types only one country has. -->
+    <record id="type_net_wage" model="cssk.statutory.payment.type">
+        <field name="name">Net wages</field>
+        <field name="code">net_wage</field>
+        <field name="expected_monthly" eval="True"/>
+        <field name="sequence">10</field>
+        <field name="category">payroll</field>
+        <field name="account_code_prefix">331</field>
+        <field name="period_fallback">previous_month</field>
+    </record>
+    <record id="type_social_insurance" model="cssk.statutory.payment.type">
+        <field name="name">Social insurance</field>
+        <field name="code">social_insurance</field>
+        <field name="expected_monthly" eval="True"/>
+        <field name="sequence">20</field>
+        <field name="category">social</field>
+        <field name="account_code_prefix">336</field>
+        <field name="period_fallback">previous_month</field>
+    </record>
+    <record id="type_health_insurance" model="cssk.statutory.payment.type">
+        <field name="name">Health insurance</field>
+        <field name="code">health_insurance</field>
+        <field name="expected_monthly" eval="True"/>
+        <field name="sequence">30</field>
+        <field name="category">health</field>
+        <field name="account_code_prefix">336</field>
+        <field name="period_fallback">previous_month</field>
+    </record>
+    <record id="type_wage_tax_advance" model="cssk.statutory.payment.type">
+        <field name="name">Wage tax advances</field>
+        <field name="code">wage_tax_advance</field>
+        <field name="expected_monthly" eval="True"/>
+        <field name="sequence">40</field>
+        <field name="category">tax</field>
+        <field name="account_code_prefix">342</field>
+        <field name="period_fallback">previous_month</field>
+    </record>
+    <record id="type_withholding_tax" model="cssk.statutory.payment.type">
+        <field name="name">Withholding tax</field>
+        <field name="code">withholding_tax</field>
+        <field name="sequence">50</field>
+        <field name="category">tax</field>
+        <field name="account_code_prefix">342</field>
+        <field name="period_fallback">previous_month</field>
+    </record>
+    <record id="type_vat" model="cssk.statutory.payment.type">
+        <field name="name">VAT</field>
+        <field name="code">vat</field>
+        <field name="sequence">60</field>
+        <field name="category">tax</field>
+        <field name="account_code_prefix">343</field>
+        <field name="period_fallback">none</field>
+    </record>
+    <record id="type_income_tax" model="cssk.statutory.payment.type">
+        <field name="name">Income tax</field>
+        <field name="code">income_tax</field>
+        <field name="sequence">70</field>
+        <field name="category">tax</field>
+        <field name="account_code_prefix">341</field>
+        <field name="period_fallback">none</field>
+    </record>
+    <record id="type_road_tax" model="cssk.statutory.payment.type">
+        <field name="name">Road tax</field>
+        <field name="code">road_tax</field>
+        <field name="sequence">80</field>
+        <field name="category">tax</field>
+        <field name="account_code_prefix">345</field>
+        <field name="period_fallback">none</field>
+    </record>
+    <record id="type_tax_other" model="cssk.statutory.payment.type">
+        <field name="name">Other taxes and charges</field>
+        <field name="code">tax_other</field>
+        <field name="sequence">90</field>
+        <field name="category">tax</field>
+        <field name="account_code_prefix">345</field>
+        <field name="period_fallback">none</field>
+    </record>
+    <record id="type_penalty" model="cssk.statutory.payment.type">
+        <field name="name">Penalties and default interest</field>
+        <field name="code">penalty</field>
+        <field name="sequence">100</field>
+        <field name="category">other</field>
+        <field name="account_code_prefix">545</field>
+        <field name="period_fallback">none</field>
+    </record>
+    <record id="type_bank_fee" model="cssk.statutory.payment.type">
+        <field name="name">Bank fees</field>
+        <field name="code">bank_fee</field>
+        <field name="sequence">110</field>
+        <field name="category">bank</field>
+        <field name="account_code_prefix">568</field>
+        <field name="period_fallback">payment_month</field>
+    </record>
+</odoo>

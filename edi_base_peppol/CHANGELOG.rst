@@ -8,6 +8,106 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Changed (19.0.1.14.0)
+~~~~~~~~~~~~~~~~~~~~~
+
+- **The "Send via Peppol" button is gone; Send does it all.** It repeated what
+  Odoo's *Send* dialog offers, without a way to add files. Posting with
+  auto-send on works as before, and ``action_peppol_send`` stays for server
+  actions and custom code.
+- **The Send dialog no longer offers an e-invoice that has gone.** It kept the
+  method ticked and skipped it without a word while the e-invoice was queued
+  or sent. The method is now greyed out and gives the status; it comes back
+  after an error, a withdrawal or a delivery in a test environment. A batch
+  or scheduled send still skips such a document and does not e-mail it
+  instead, and no longer reports an error for one already delivered.
+- **Reset to Draft is hidden** where it would be refused, that is once the
+  production network has the e-invoice.
+
+Fixed (19.0.1.14.0)
+~~~~~~~~~~~~~~~~~~~
+
+- **An invoice sent to a test environment, reset and posted again could not be
+  sent** until the test environment reported the first copy delivered. The
+  reset now marks that copy *Cancelled*.
+
+Fixed (19.0.1.13.0)
+~~~~~~~~~~~~~~~~~~~
+
+- **A received document could stay in** *Received* **with no bill and no
+  explanation.** Two ways led there. A payload that is not a Peppol document,
+  from a provider that carries nothing else, was stored and never processed;
+  it now moves to *Error* and says what it is. An import interrupted by the
+  end of its worker was never taken up again, because the next poll took the
+  provider's copy for a duplicate; a poll at least 30 minutes later now
+  resumes it, three times at most, then reports it. **After the upgrade the
+  next poll does this for messages already stuck**: check the draft bills it
+  creates against those entered by hand in the meantime.
+- **A failed import was reported as** *Done*, with an empty draft bill. The
+  message now moves to *Error* with Odoo's reason, and *Reprocess* fills in
+  the same bill instead of creating another. A bill that has lines by then is
+  left as it is.
+- **The message had no partner although its bill had a supplier**, unless the
+  contact carried exactly the sender's Peppol address. It now follows the
+  bill's supplier, also when that is changed later. The upgrade fills it in on
+  messages already received.
+
+Added (19.0.1.13.0)
+~~~~~~~~~~~~~~~~~~~
+
+- **A bill created without a supplier is flagged**: a warning on the message
+  that names the supplier as the document states it, and a to-do on the bill.
+  Choosing the supplier clears the warning.
+
+Added (19.0.1.12.0)
+~~~~~~~~~~~~~~~~~~~
+
+- The Peppol document types (invoice, credit note, invoice response, MLR)
+  for the choice of documents to receive, see ``edi_base`` 19.0.1.12.0.
+
+Changed (19.0.1.11.1)
+~~~~~~~~~~~~~~~~~~~~~
+
+- **Clearer labels for two settings.** *Peppol scope* read like a rule over
+  every contact, while it only decides for contacts whose *Invoice sending*
+  is empty (the contact's own choice always came first). It is now *Peppol
+  for contacts with no invoice sending*, its options *Only domestic
+  businesses and public bodies (Slovak mandate from 2027)* and *Anyone with
+  a Peppol address*, and its help says that the contact comes first. *Peppol
+  Purchase Journal* is now *Journal for received Peppol invoices*, and its
+  help says the bills arrive there as drafts. Labels only: no behaviour
+  changes. Slovak and Czech catalogues, user pages and the two Peppol task
+  guides follow.
+
+Changed (19.0.1.11.0)
+~~~~~~~~~~~~~~~~~~~~~
+
+- **The e-invoice carries the invoice's own PDF, first**, as Odoo's own
+  Peppol export embeds it. It used to be left out on purpose (19.0.1.8.0),
+  while the *Send* dialog still listed it, so the dialog promised a file that
+  never travelled and the chatter said nothing of it. The linked PDF is
+  used; on Send & Print the one just rendered; on the *Send via Peppol*
+  button and on sending at posting, where none exists yet, one is printed
+  with the report Send & Print would use and linked to the invoice once the
+  e-invoice is stored (a send that fails leaves none behind). A copy of the
+  PDF among the attachments is still embedded only once, and the chatter's
+  *Attached:* line now names the PDF.
+
+Fixed (19.0.1.11.0)
+~~~~~~~~~~~~~~~~~~~
+
+- **A contact with no e-invoice format lost the files added in Send &
+  Print.** With nothing set on the contact, Send & Print resolved no format
+  for the *e-invoice* method, showed no attachment list and passed none on.
+  It now defaults to the Peppol format, as Odoo's ``account_peppol`` does
+  for its own method.
+- **A file removed in Send & Print still went into the e-invoice.** A
+  document added to every sent invoice (a CMR, say) or a mail template's
+  file, once taken out of the dialog, was left out of the e-mail but
+  embedded all the same. It now stays out of the e-invoice too, matched by
+  id or by name as core matches it for the e-mail. The button and sending
+  on posting have no dialog and keep every document.
+
 Added (19.0.1.10.0)
 ~~~~~~~~~~~~~~~~~~~
 

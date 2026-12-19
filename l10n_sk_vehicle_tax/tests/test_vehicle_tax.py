@@ -13,7 +13,7 @@ class TestVehicleTax(TransactionCase):
         cls.company = cls.env['res.company'].create({'name': 'Synthetic vehicle tax & company',
             'country_id': cls.env.ref('base.sk').id, 'currency_id': cls.env.ref('base.EUR').id,
             'street': 'Hlavná 1141/11', 'city': 'Bratislava', 'zip': '85110',
-            'l10n_sk_dic': '2020991234'})
+            'income_tax_id': '2020991234'})
         cls.Return = cls.env['l10n.sk.vehicle.tax.return'].with_company(cls.company).with_context(
             allowed_company_ids=[cls.company.id], lang='en_US')
         cls.Line = cls.env['l10n.sk.vehicle.tax.line'].with_company(cls.company).with_context(
@@ -767,11 +767,11 @@ class TestVehicleTax(TransactionCase):
         self.assertEqual(rec.state, 'exported')
 
     def test_readiness_the_panel_blocks_exactly_what_calculation_refuses(self):
-        good = {'l10n_sk_dic': '2020991234', 'street': 'Hlavná 1141/11',
+        good = {'income_tax_id': '2020991234', 'street': 'Hlavná 1141/11',
                 'city': 'Bratislava', 'zip': '85110'}
         cases = [
-            ('sk_dmv_dic', {'l10n_sk_dic': False}),
-            ('sk_dmv_dic', {'l10n_sk_dic': '202099123'}),
+            ('sk_dmv_dic', {'income_tax_id': False}),
+            ('sk_dmv_dic', {'income_tax_id': '202099123'}),
             ('sk_dmv_address', {'street': False}),
             ('sk_dmv_address', {'city': False}),
             ('sk_dmv_address', {'zip': False}),
@@ -797,7 +797,7 @@ class TestVehicleTax(TransactionCase):
     def test_readiness_the_export_raises_the_panels_own_message(self):
         rec = self.make_return()
         rec.action_compute_lines()
-        self.company.l10n_sk_dic = False
+        self.company.income_tax_id = False
         rec = self._lang_env(rec)
         item = next(i for i in rec._cssk_readiness_issues() if i['key'] == 'sk_dmv_dic')
         self.assertTrue(item['blocking'])
@@ -865,7 +865,7 @@ class TestVehicleTax(TransactionCase):
         arch = self.env['l10n.sk.vehicle.tax.return'].get_views(
             [(False, 'form')])['views']['form']['arch']
         self.assertIsNotNone(etree.fromstring(arch).find(".//div[@name='cssk_readiness_panel']"))
-        self.company.l10n_sk_dic = False
+        self.company.income_tax_id = False
         Model = self.env['l10n.sk.vehicle.tax.return']
         summary = dict(Model._cssk_readiness_summary(self.company))
         self.assertIn('sk_dmv_dic', {i['key'] for i in summary[self.env._(Model._cssk_form_label)]})

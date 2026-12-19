@@ -1,7 +1,7 @@
 ---
 title: SK účtovná závierka v jednoduchom účtovníctve (Úč FO)
 summary: Účtovná závierka SZČO v jednoduchom účtovníctve — výkaz o príjmoch a výdavkoch z peňažného denníka a výkaz o majetku a záväzkoch z účtovníctva, exportované ako oficiálny súbor UZFOv14.
-verified: 19.0.1.1.3
+verified: 19.0.1.1.4
 ---
 
 ## Na čo slúži {#purpose}
@@ -53,8 +53,7 @@ Ak nie je uvedené inak, odkazy sú na [zákon o účtovníctve](law:sk/2002/431
 1. **Veďte peňažný denník.** Úč FO 1-01 číta kategórie peňažného denníka;
    nastavte ich a vygenerujte denník za rok podľa
    [príručky k peňažnému denníku](module:l10n_cssk_cash_journal_base#usage).
-2. **Údaje spoločnosti pre hlavičku**: DIČ (pole *DIČ* z modulu
-   [module:l10n_sk_base](module:l10n_sk_base); ak chýba, *Tax ID* bez
+2. **Údaje spoločnosti pre hlavičku**: DIČ (pole *DIČ* spoločnosti; ak chýba, *Tax ID* bez
    predpony `SK` — bez oboch export neprebehne), *IČO*, meno, adresa — číslo
    domu na konci poľa *Ulica* (*Hlavná 12*) — telefón a e-mail a kód SK NACE
    (*NACE (main activity)* na kontakte spoločnosti, z modulu

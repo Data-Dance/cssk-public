@@ -5,6 +5,11 @@ Changelog
 Unreleased
 ----------
 
+- **Changed (19.0.2.2.2):** reads the company's DIČ from ``income_tax_id``, the
+  field of Odoo's ``l10n_sk_peppol`` (odoo/odoo#275798). ``l10n_sk_base``
+  19.0.3.0.0 hands its DIČ fields to that module and drops the second company
+  name ``l10n_sk_dic``.
+
 - **Fixed (19.0.2.2.1): what Finančná správa's HLASENIEv23 eForm refused**
   (``INE/form.574.html``, checked 2026-11-28). r. 8 is filled, as
   r. 4 + r. 5 + r. 6 + r. 7, with r. 5 and r. 6 negative as the tlačivo

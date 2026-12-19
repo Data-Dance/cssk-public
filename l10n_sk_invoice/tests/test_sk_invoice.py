@@ -82,6 +82,26 @@ class TestSkInvoice(AccountTestInvoicingCommon):
         self.assertIn("§43", html)
         self.assertIn("0308", html)
 
+    def test_payment_line_has_variable_symbol_and_bic(self):
+        bank = self.env["res.bank"].create({"name": "Tatra banka", "bic": "TATRSKBX"})
+        account = self.env["res.partner.bank"].create({
+            "acc_number": "SK0911000000002929869337",
+            "partner_id": self.company.partner_id.id,
+            "bank_id": bank.id,
+            "allow_out_payment": True,
+        })
+        inv = self._invoice(self.sk_partner, self.zero_tax)
+        inv.partner_bank_id = account
+        html = self.env["ir.actions.report"]._render_qweb_html(
+            "account.account_invoices", inv.ids
+        )[0].decode()
+        payment = html[html.index('name="l10n_sk_payment_communication"'):]
+        payment = payment[:payment.index("</p>")]
+        self.assertIn(inv.l10n_cssk_variable_symbol, payment)
+        self.assertNotIn(inv.name, payment)
+        self.assertIn("TATRSKBX", payment)
+        self.assertNotIn('name="payment_communication"', html)
+
     def _zero(self, name, scope=False):
         return self.env["account.tax"].create({
             "name": name, "amount": 0.0, "amount_type": "percent",

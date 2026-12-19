@@ -95,24 +95,66 @@ class CsskGuardrailEngine(models.AbstractModel):
                     move.invoice_date or move.date)["result"] == "invalid":
                 hits = self.env["account.move.line"]
             if hits:
+                detail = _(
+                    "%(partner)s quotes the %(state)s VAT number %(vat)s, "
+                    "yet these lines carry %(home)s VAT. Goods dispatched "
+                    "to another member state are exempt, and a service "
+                    "to a business there is taxed where the customer is, "
+                    "unless a special place-of-supply rule keeps it here "
+                    "(immovable property, admission to events, "
+                    "short-term hire):\n%(lines)s",
+                    partner=partner.display_name, state=state, vat=vat,
+                    home=home, lines=self._lines_detail(hits))
+                cause = self._domestic_delivery_cause(move, partner, home)
+                if cause:
+                    detail = "%s\n\n%s" % (detail, cause)
                 out.append({
                     "record": move, "partner": partner,
                     "date": self._move_date(move),
                     "severity": "warning",
                     "desc": _("Domestic VAT charged to an EU business"),
-                    "detail": _(
-                        "%(partner)s quotes the %(state)s VAT number %(vat)s, "
-                        "yet these lines carry %(home)s VAT. Goods dispatched "
-                        "to another member state are exempt, and a service "
-                        "to a business there is taxed where the customer is, "
-                        "unless a special place-of-supply rule keeps it here "
-                        "(immovable property, admission to events, "
-                        "short-term hire):\n%(lines)s",
-                        partner=partner.display_name, state=state, vat=vat,
-                        home=home, lines=self._lines_detail(hits)),
+                    "detail": detail,
                     "facts": (vat, state, shipping, self._lines_facts(hits)),
                 })
         return out
+
+    @api.model
+    def _domestic_delivery_cause(self, move, partner, home):
+        """Name the delivery address when it, not the customer, made the
+        document domestic.
+
+        Odoo picks the fiscal position from the DELIVERY address
+        (``address_get(['delivery'])``), so a delivery contact in the home
+        country gives a customer of another member state the domestic
+        position and domestic VAT. The customer's own record is then right
+        in every field, which is what makes the cause hard to find: an ISP
+        that files each rack or circuit end as a delivery address under the
+        customer charges domestic VAT to every foreign customer it serves
+        here. Whether such an address is a fixed establishment of the
+        customer is a question for the accountant, so the message names the
+        record and the position and asks; it does not decide.
+        """
+        if "partner_shipping_id" not in move._fields:
+            return ""
+        address = move.partner_shipping_id
+        if not address or address == partner:
+            return ""
+        if (address.country_id.code or "") != home:
+            return ""
+        if (partner.country_id.code or "") == home:
+            return ""
+        position = move.fiscal_position_id
+        return _(
+            "The delivery address %(address)s is in %(home)s, and Odoo takes "
+            "the fiscal position from the delivery address, not from the "
+            "customer: this document got %(position)s. If the customer has "
+            "no fixed establishment at that address, correct the address "
+            "(for example as an address of another type) or the document's "
+            "fiscal position.",
+            address=address.display_name, home=home,
+            position=(_("the fiscal position %s", position.display_name)
+                      if position else _("no fiscal position")),
+        )
 
     # ------------------------------------------------------------------
     # SALE_EU_GOODS_NO_VAT_ID — intra-EU 0 % goods without a valid VAT ID

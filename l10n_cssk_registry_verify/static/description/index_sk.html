@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/l10n_cssk_registry_verify/static/description/index.html">English</a> · <b>Slovenčina</b> · <a href="/l10n_cssk_registry_verify/static/description/index_cs.html">Čeština</a></nav>
 <h1>Overenie firmy v registri CZ/SK</h1>
 <p class="cssk-summary">Overí v českom alebo slovenskom registri, či IČO patrí existujúcej a aktívnej firme, a odpovede krátko uchováva vo vyrovnávacej pamäti.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.1.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a></td></tr><tr><th>Rozširujú ho</th><td><code>l10n_cssk_receipt_capture_ai</code> <span class="cssk-note">(dodáva sa samostatne)</span></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.2.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a></td></tr><tr><th>Rozširujú ho</th><td><code>l10n_cssk_receipt_capture_ai</code> <span class="cssk-note">(dodáva sa samostatne)</span></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Formálne správne IČO — také, ktoré prejde kontrolnou číslicou — ešte nie je
@@ -92,6 +92,14 @@ modul nájde za behu, no sám ich neinštaluje:</p>
 </ul>
 <p>Nainštalujte toho, ktorého pre daný štát potrebujete. Nič iné netreba
 nastavovať.</p>
+<h2 id="vat">IČ DPH kontaktu</h2>
+<p>Keď sa odpoveď uloží na kontakt a register ukazuje živú registráciu pre DPH,
+číslo sa zapíše na kontakt (jeho spoločnosť), ak žiadne nemá. Odoo podľa tohto
+poľa rozhoduje o prijatých faktúrach dodávateľa (tuzemská fiškálna pozícia ho
+potrebuje, pozícia pre neplatiteľov ho potrebuje prázdne) a číslo, ktoré nikto
+nezadal, vyzerá ako dodávateľ, ktorý nie je platiteľom DPH. Číslo, ktoré už na
+kontakte je, sa nikdy nenahradí a register, ktorý žiadne neukazuje, nič
+nevymaže.</p>
 <h2 id="cache">Uchované odpovede</h2>
 <p><em>Účtovníctvo → Konfigurácia → CZ/SK lokalizácia → Register lookups</em> zobrazí
 uchované odpovede od najnovšej: kedy, štát, IČO, názov v registri, odpoveď, či
@@ -123,7 +131,7 @@ register</em>, <em>Dissolved</em>; zoskupenie podľa štátu alebo odpovede.</p>
   kontaktu.</li>
 <li>Popisy na obrazovke nie sú preložené.</li>
 </ul>
-<footer><p>Text overený voči verzii modulu: 19.0.1.1.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text overený voči verzii modulu: 19.0.1.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

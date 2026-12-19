@@ -1,0 +1,86 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_sk_statutory_payment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-05 17:40+0000\n"
+"PO-Revision-Date: 2026-12-05 17:40+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: sk_SK\n"
+"Plural-Forms: \n"
+
+#. module: l10n_sk_statutory_payment
+#: model:ir.model,name:l10n_sk_statutory_payment.model_account_bank_statement_line
+msgid "Bank Statement Line"
+msgstr "Riadok bankového výpisu"
+
+#. module: l10n_sk_statutory_payment
+#: model:ir.model,name:l10n_sk_statutory_payment.model_res_company
+msgid "Companies"
+msgstr "Firmy"
+
+#. module: l10n_sk_statutory_payment
+#: model:ir.model,name:l10n_sk_statutory_payment.model_res_config_settings
+msgid "Config Settings"
+msgstr "Nastavenia"
+
+#. module: l10n_sk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_sk_statutory_payment.field_account_bank_statement_line__display_name
+#: model:ir.model.fields,field_description:l10n_sk_statutory_payment.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_sk_statutory_payment.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Zobrazovaný názov"
+
+#. module: l10n_sk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_sk_statutory_payment.type_financial_transaction_tax
+msgid "Financial transaction tax"
+msgstr "Daň z finančných transakcií"
+
+#. module: l10n_sk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_sk_statutory_payment.field_account_bank_statement_line__id
+#: model:ir.model.fields,field_description:l10n_sk_statutory_payment.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_sk_statutory_payment.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_sk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_sk_statutory_payment.field_res_company__l10n_sk_tax_account_number
+#: model:ir.model.fields,field_description:l10n_sk_statutory_payment.field_res_config_settings__l10n_sk_tax_account_number
+msgid "Osobný účet daňovníka (OÚD)"
+msgstr "Osobný účet daňovníka (OÚD)"
+
+#. module: l10n_sk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_sk_statutory_payment.res_config_settings_view_form
+msgid ""
+"Tax payments to another taxpayer's account are recognised but not booked "
+"automatically."
+msgstr "Platby dane na účet iného daňovníka sa rozpoznajú, ale nezaúčtujú automaticky."
+
+#. module: l10n_sk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_sk_statutory_payment.type_tax_security
+msgid "Tax security (§ 44)"
+msgstr "Zabezpečenie dane (§ 44)"
+
+#. module: l10n_sk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_sk_statutory_payment/models/res_company.py:0
+msgid "The osobný účet daňovníka is ten digits."
+msgstr "Osobný účet daňovníka má desať číslic."
+
+#. module: l10n_sk_statutory_payment
+#: model:ir.model.fields,help:l10n_sk_statutory_payment.field_res_company__l10n_sk_tax_account_number
+#: model:ir.model.fields,help:l10n_sk_statutory_payment.field_res_config_settings__l10n_sk_tax_account_number
+msgid ""
+"The ten-digit base number of the company's accounts at the Štátna "
+"pokladnica, as the daňový úrad gave it (without the six-digit prefix that "
+"names the tax). When set, a tax payment to an account with a different "
+"number (someone else's tax paid from the company's account) is recognised "
+"but never booked automatically."
+msgstr "Desaťmiestne základné číslo účtov firmy v Štátnej pokladnici, ako ho oznámil daňový úrad (bez šesťmiestneho predčíslia, ktoré určuje druh dane). Ak je zadané, platba dane na účet s iným číslom (daň niekoho iného zaplatená z účtu firmy) sa rozpozná, ale nikdy sa nezaúčtuje automaticky."

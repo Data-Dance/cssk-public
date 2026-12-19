@@ -76,12 +76,13 @@ msgstr "ID"
 msgid ""
 "No DIČ is recorded for %(partner)s, so it has no Slovak Peppol participant "
 "identifier: EAS 0245 carries the DIČ, and it is currently published as "
-"%(eas)s. Set 'DIČ' on the contact — it is not the VAT number and cannot be "
-"derived from it."
+"%(eas)s. Set 'DIČ' on the contact: the ten-digit tax identification number, "
+"which is not the IČO."
 msgstr ""
 "Pro %(partner)s není zaznamenáno slovenské DIČ, proto nemá slovenský "
 "identifikátor účastníka Peppol: EAS 0245 nese DIČ a nyní je publikován jako "
-"%(eas)s. Vyplňte u kontaktu 'DIČ' — není to IČ DPH a nelze ho z něj odvodit."
+"%(eas)s. Vyplňte u kontaktu 'DIČ': desetimístné slovenské daňové "
+"identifikační číslo, které není IČO."
 
 #. module: l10n_sk_ubl_bis3
 #: model:ir.model.fields,field_description:l10n_sk_ubl_bis3.field_account_bank_statement_line__l10n_sk_original_invoice_ref
@@ -194,3 +195,14 @@ msgstr "PSČ"
 #: code:addons/l10n_sk_ubl_bis3/models/account_edi_xml_ubl_sk.py:0
 msgid "street"
 msgstr "ulice"
+
+#. module: l10n_sk_ubl_bis3
+#. odoo-python
+#: code:addons/l10n_sk_ubl_bis3/models/account_edi_xml_ubl_sk.py:0
+msgid ""
+"The DIČ of %(partner)s, '%(dic)s', is not ten digits, so it cannot be the "
+"Slovak Peppol participant identifier. Correct 'DIČ' on the contact."
+msgstr ""
+"Slovenské DIČ kontaktu %(partner)s, '%(dic)s', nemá deset číslic, proto "
+"nemůže být slovenským identifikátorem účastníka Peppol. Opravte u kontaktu "
+"'DIČ'."

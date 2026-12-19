@@ -162,3 +162,18 @@ msgstr ""
 #~ "symboly, dátumy dodania/vyhotovenia/splatnosti a povinné zákonné formulácie "
 #~ "podľa § 74 (prenesenie daňovej povinnosti, oslobodenia). Označenia riadené "
 #~ "jazykom."
+
+#. module: l10n_sk_invoice
+#: model_terms:ir.ui.view,arch_db:l10n_sk_invoice.report_invoice_document_sk
+msgid "<br/> BIC/SWIFT:"
+msgstr "<br/> BIC/SWIFT:"
+
+#. module: l10n_sk_invoice
+#: model_terms:ir.ui.view,arch_db:l10n_sk_invoice.report_invoice_document_sk
+msgid "<br/> on this account:"
+msgstr "<br/> na tento účet:"
+
+#. module: l10n_sk_invoice
+#: model_terms:ir.ui.view,arch_db:l10n_sk_invoice.report_invoice_document_sk
+msgid "Variable Symbol:"
+msgstr "Variabilný symbol:"

@@ -27,5 +27,8 @@ class AccountChartTemplate(models.AbstractModel):
         )
         # There is nothing to flag until the chart's taxes exist, and a
         # country module that declares no templates makes this a no-op.
-        company._cssk_flag_reverse_charge_taxes()
+        # sudo: core loads the chart as superuser in the new company, but the
+        # caller's own companies do not include it, and the record rules on
+        # taxes would refuse the read (or a search would find nothing).
+        company.sudo()._cssk_flag_reverse_charge_taxes()
         return result

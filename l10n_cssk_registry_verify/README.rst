@@ -51,6 +51,11 @@ The registers are read through the partner-autocomplete providers, which this mo
 
 Install the one for each country you need. Nothing else has to be configured.
 
+The contact's VAT number
+==========================
+
+When an answer is stored on a contact and the register shows a live VAT registration, the number is written onto the contact (its company) if it has none. Odoo decides a supplier's bills by that field (the domestic fiscal position needs it, the non-payer position needs it empty), and a number nobody typed in reads like a supplier who is not a VAT payer. A number already on the contact is never replaced, and a register that shows none clears nothing.
+
 Cached answers
 ================
 
@@ -81,7 +86,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_registry_verify``
-- **Version:** 19.0.1.1.0
+- **Version:** 19.0.1.2.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_core``

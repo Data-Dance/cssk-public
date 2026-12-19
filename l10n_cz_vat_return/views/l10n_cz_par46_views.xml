@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The ground of a creditor's correction (§ 46 odst. 1), beside the
+         bad-debt flag it belongs to. -->
+    <record id="view_move_form_l10n_cz_par46" model="ir.ui.view">
+        <field name="name">account.move.form.l10n_cz_par46</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="l10n_cz_statutory.view_move_form_cz_bad_debt"/>
+        <field name="arch" type="xml">
+            <field name="l10n_cz_bad_debt" position="after">
+                <field name="l10n_cz_par46_ground"
+                       invisible="country_code != 'CZ' or move_type != 'out_refund' or l10n_cz_bad_debt != 'P'"
+                       required="country_code == 'CZ' and move_type == 'out_refund' and l10n_cz_bad_debt == 'P'"
+                       readonly="state != 'draft'"/>
+                <field name="l10n_cz_par46_demand1_date"
+                       invisible="l10n_cz_par46_ground != 'i' or move_type != 'out_refund'"
+                       readonly="state != 'draft'"/>
+                <field name="l10n_cz_par46_demand2_date"
+                       invisible="l10n_cz_par46_ground != 'i' or move_type != 'out_refund'"
+                       readonly="state != 'draft'"/>
+            </field>
+        </field>
+    </record>
+</odoo>

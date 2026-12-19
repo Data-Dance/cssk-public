@@ -8,6 +8,16 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.11.1] — 2026-12-10
+--------------------------
+
+Fixed
+~~~~~
+
+- **The readiness check filtered a year of sales lines in Python** to find
+  VAT-registered customers in other member states (seconds on every Settings
+  load). The database now does that filtering. Same lines, same result.
+
 [19.0.1.11.0] — 2026-11-30
 --------------------------
 

@@ -1,7 +1,7 @@
 ---
 title: Slovakia — Peppol BIS Billing 3.0 (eFaktúra)
 summary: Produces Slovak electronic invoices in Peppol BIS Billing 3.0, identifies Slovak parties on Peppol by their DIČ, and puts the variable symbol where the payer's bank looks for it.
-verified: 19.0.3.8.0
+verified: 19.0.3.9.0
 ---
 
 ## What it is for {#purpose}
@@ -69,10 +69,11 @@ contact and leaves the choice of what to send to you.
 ## Setting it up {#setup}
 
 1. **Record the DIČ** on your company and on your Slovak contacts: the field
-   **DIČ** from [module:l10n_sk_base](module:l10n_sk_base). It is never
-   derived from the IČ DPH — the module used to do that and stopped, because
-   a wrong derivation produces a valid-looking identifier that belongs to
-   somebody else.
+   **DIČ**, which comes from Odoo's own *Slovak - E-Invoicing (Peppol)*
+   module (`l10n_sk_peppol`). Where it is empty, Odoo fills it from the IČ DPH
+   without its `SK`. Check that number on contacts you invoice through
+   Peppol: a wrong DIČ is a valid-looking identifier that belongs to somebody
+   else.
 2. **Check the contact's Peppol address.** *Invoicing* tab of the contact
    (*Fakturácia*), group *Customer Invoices*: **Peppol e-address (EAS)**
    should read *SK Tax identification number (DIČ)* (code 0245) with the DIČ

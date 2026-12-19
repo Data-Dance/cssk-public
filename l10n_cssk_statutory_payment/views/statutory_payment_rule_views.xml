@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Data Dance s.r.o.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="cssk_statutory_payment_rule_view_list" model="ir.ui.view">
+        <field name="name">cssk.statutory.payment.rule.list</field>
+        <field name="model">cssk.statutory.payment.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="type_id"/>
+                <field name="country_id" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="iban_pattern" optional="show"/>
+                <field name="constant_symbols" optional="show"/>
+                <field name="label_pattern" optional="show"/>
+                <field name="period_source" optional="show"/>
+                <field name="auto_book"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="cssk_statutory_payment_rule_view_form" model="ir.ui.view">
+        <field name="name">cssk.statutory.payment.rule.form</field>
+        <field name="model">cssk.statutory.payment.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="type_id"/>
+                            <field name="sequence"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="country_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="auto_book"/>
+                        </group>
+                    </group>
+                    <group string="Conditions (all that are set must hold)">
+                        <group>
+                            <field name="direction"/>
+                            <field name="iban_pattern"/>
+                            <field name="require_no_iban"/>
+                            <field name="counterpart_employee"/>
+                        </group>
+                        <group>
+                            <field name="constant_symbols"/>
+                            <field name="variable_symbol_pattern"/>
+                            <field name="specific_symbol_pattern"/>
+                            <field name="label_pattern"/>
+                        </group>
+                    </group>
+                    <group string="Period">
+                        <group>
+                            <field name="period_source"/>
+                            <field name="period_pattern" invisible="period_source == 'none'"
+                                   required="period_source != 'none'"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="cssk_statutory_payment_rule_action" model="ir.actions.act_window">
+        <field name="name">Statutory payment rules</field>
+        <field name="res_model">cssk.statutory.payment.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="cssk_statutory_payment_rule_menu"
+              action="cssk_statutory_payment_rule_action"
+              parent="cssk_statutory_payment_config_menu"
+              sequence="20"/>
+</odoo>

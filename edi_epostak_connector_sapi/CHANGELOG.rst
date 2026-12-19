@@ -8,6 +8,18 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Fixed (19.0.1.3.0)
+~~~~~~~~~~~~~~~~~~
+
+- **Received invoices were collected and never processed when**
+  ``edi_epostak_peppol`` **was not installed.** The connector alone stored each
+  document, acknowledged it to ePošťák and left it *Received*, with no bill
+  and no explanation; only the guide said that the two belong together. The
+  connector now depends on it, so upgrading the connector installs it, and
+  the next poll processes the documents already stuck (``edi_base_peppol``
+  19.0.1.13.0). Check the draft bills it creates against those entered by
+  hand in the meantime.
+
 Fixed
 ~~~~~
 

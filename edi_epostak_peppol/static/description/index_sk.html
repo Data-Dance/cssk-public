@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/edi_epostak_peppol/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>ePošťák — elektronická fakturácia Peppol</h1>
 <p class="cssk-summary">Odosiela a prijíma elektronické faktúry a obchodné odpovede Peppol cez slovenský prístupový bod ePošťák — s vlastnou zmluvou s ePošťákom alebo cez hostovanú službu Data Dance.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.2.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/edi_base_peppol/static/description/index_sk.html"><code>edi_base_peppol</code></a>, <a href="/edi_epostak_base/static/description/index_sk.html"><code>edi_epostak_base</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.3.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/edi_base_peppol/static/description/index_sk.html"><code>edi_base_peppol</code></a>, <a href="/edi_epostak_base/static/description/index_sk.html"><code>edi_epostak_base</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="/edi_epostak_connector_sapi/static/description/index_sk.html"><code>edi_epostak_connector_sapi</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p><strong>ePošťák</strong> je slovenský prístupový bod siete Peppol. Tieto moduly k nemu
@@ -271,7 +271,7 @@ podpore ePošťáka.</p>
 dispatch)</em> pre viac správ). Odošle sa <strong>ten istý súbor</strong> a ePošťák ho spozná
 podľa kľúča idempotencie (<em>Transmission UUID</em>, odvodeného z obsahu súboru):
 ak predchádzajúci pokus v skutočnosti pred chybou prešiel, opakovanie sa
-zlúči a nedoručí sa dvakrát. <strong>Odoslať cez Peppol</strong> na faktúre vytvorí súbor
+zlúči a nedoručí sa dvakrát. <strong>Poslať</strong> na faktúre vytvorí súbor
 nanovo; ak sa v ňom čokoľvek zmenilo, je to pre ePošťák nový doklad.</p>
 <h2 id="receiving">Prijímanie</h2>
 <p>Naplánovaná akcia <strong>ePošťák: Poll Inbound Documents</strong> beží každých
@@ -377,7 +377,7 @@ nie je pripravený na sieť (<em>not network-ready</em>).</p>
   údajov, neodosiela (jej doklady skončia v <em>Error</em> s menom spoločnosti) ani
   nevyzdvihuje.</li>
 <li>Správa si počas odosielania ponechá prostredie, v ktorom vznikla;
-  opätovné stlačenie <em>Odoslať cez Peppol</em> ju vytvorí znova v prostredí
+  opätovné odoslanie faktúry ju vytvorí znova v prostredí
   aktívnom <strong>teraz</strong> (pozri <a href="/edi_base_peppol/static/description/index_sk.html#sending">odoslanie</a>).</li>
 <li>Trvalo neúspešné odoslanie sa automaticky neopakuje. Dočasné zlyhanie sa
   zopakuje po Retry-After od ePošťáku alebo po rastúcej pauze, najviac päťkrát
@@ -388,7 +388,7 @@ nie je pripravený na sieť (<em>not network-ready</em>).</p>
 <li>Či je ePošťák certifikovaným poskytovateľom doručovacej služby podľa § 76a
   zákona o DPH, musí potvrdiť ePošťák; tento modul to neoveruje.</li>
 </ul>
-<footer><p>Text overený voči verzii modulu: 19.0.1.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text overený voči verzii modulu: 19.0.1.3.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

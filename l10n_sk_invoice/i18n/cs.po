@@ -163,3 +163,18 @@ msgstr ""
 #~ "Slovenské rozložení faktury: blok strany s DIČ/IČO/IČ DPH, platební symboly,"
 #~ " data dodání, vystavení a splatnosti a povinné zákonné formulace podle § 74 "
 #~ "(přenesení daňové povinnosti, osvobození). Popisky se řídí jazykem."
+
+#. module: l10n_sk_invoice
+#: model_terms:ir.ui.view,arch_db:l10n_sk_invoice.report_invoice_document_sk
+msgid "<br/> BIC/SWIFT:"
+msgstr "<br/> BIC/SWIFT:"
+
+#. module: l10n_sk_invoice
+#: model_terms:ir.ui.view,arch_db:l10n_sk_invoice.report_invoice_document_sk
+msgid "<br/> on this account:"
+msgstr "<br/> na tento účet:"
+
+#. module: l10n_sk_invoice
+#: model_terms:ir.ui.view,arch_db:l10n_sk_invoice.report_invoice_document_sk
+msgid "Variable Symbol:"
+msgstr "Variabilní symbol:"

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Data Dance s.r.o.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <!-- § 44 zákona č. 595/2003 Z. z.: the payer of certain income to a
+         non-resident withholds a security for the recipient's tax. -->
+    <record id="type_tax_security" model="cssk.statutory.payment.type">
+        <field name="name">Tax security (§ 44)</field>
+        <field name="code">sk_tax_security</field>
+        <field name="sequence">55</field>
+        <field name="category">tax</field>
+        <field name="account_code_prefix">342</field>
+        <field name="period_fallback">previous_month</field>
+    </record>
+    <!-- Zákon č. 279/2024 Z. z. o dani z finančných transakcií: an expense
+         of the period, not a liability that waits to be settled. -->
+    <record id="type_financial_transaction_tax" model="cssk.statutory.payment.type">
+        <field name="name">Financial transaction tax</field>
+        <field name="code">sk_financial_transaction_tax</field>
+        <field name="sequence">85</field>
+        <field name="category">tax</field>
+        <field name="account_code_prefix">538</field>
+        <field name="period_fallback">previous_month</field>
+    </record>
+</odoo>

@@ -3,3 +3,4 @@
 
 from . import test_verify
 from . import test_person_type
+from . import test_store_vat

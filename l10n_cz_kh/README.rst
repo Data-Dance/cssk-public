@@ -131,6 +131,11 @@ The readiness panel also shows the filer checks of ``l10n_cz_statutory``: the fi
 
 To send the file to EPO from Odoo, see ``l10n_cz_epo``.
 
+Printing the filing
+=====================
+
+**Print → … (PDF)** on the kontrolní hlášení prints a readable copy read from the XML that was filed, with the file's SHA-256; before it is marked submitted, from the last exported XML under the banner *Neodesláno*. See printing a filing.
+
 Limitations
 =============
 
@@ -146,7 +151,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_kh``
-- **Version:** 19.0.1.14.1
+- **Version:** 19.0.1.15.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_kv_kh_base``, ``l10n_cz``, ``l10n_cz_statutory``

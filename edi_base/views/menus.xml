@@ -12,6 +12,13 @@
         sequence="10"
         groups="edi_base.group_edi_user"/>
 
+    <menuitem id="menu_edi_inbound_left"
+        name="Left at Provider"
+        parent="menu_edi_root"
+        action="action_edi_inbound_left"
+        sequence="20"
+        groups="edi_base.group_edi_user"/>
+
     <!-- Configuration > Settings -->
     <record id="action_edi_config_settings" model="ir.actions.act_window">
         <field name="name">Settings</field>

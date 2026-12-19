@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kontrolný výkaz DPH (KV DPH)</title>
 <meta name="cssk-guide-topic" content="vat">
-<meta name="cssk-guide-order" content="5">
+<meta name="cssk-guide-order" content="6">
 <meta name="cssk-guide-country" content="sk">
 <style>
 body{margin:0;background:#fff;color:#1f2328;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/l10n_sk_kv_dph/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>Kontrolný výkaz DPH (KV DPH)</h1>
 <p class="cssk-summary">Slovenský kontrolný výkaz DPH — oddiely A.1 až D.2 vypočítané z účtovníctva, skontrolované podľa požiadaviek tlačiva a exportované ako XML Finančnej správy vo vzore platnom pre dané obdobie.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.2.14.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cssk_kv_kh_base/static/description/index_sk.html"><code>l10n_cssk_kv_kh_base</code></a>, <code>l10n_sk</code></td></tr><tr><th>Rozširujú ho</th><td><a href="/l10n_sk_datadance/static/description/index_sk.html"><code>l10n_sk_datadance</code></a>, <a href="/l10n_sk_kv_dph_pos/static/description/index_sk.html"><code>l10n_sk_kv_dph_pos</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.2.14.1</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cssk_kv_kh_base/static/description/index_sk.html"><code>l10n_cssk_kv_kh_base</code></a>, <code>l10n_sk</code></td></tr><tr><th>Rozširujú ho</th><td><a href="/l10n_sk_datadance/static/description/index_sk.html"><code>l10n_sk_datadance</code></a>, <a href="/l10n_sk_kv_dph_pos/static/description/index_sk.html"><code>l10n_sk_kv_dph_pos</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Platiteľ DPH podáva <strong>kontrolný výkaz DPH</strong> za každé zdaňovacie obdobie, za
@@ -308,7 +308,9 @@ a podajte dodatočné daňové priznanie a kontrolný výkaz.</p>
 <p>Pred vytvorením súboru export zastaví a vymenuje chybné doklady, ak:</p>
 <ul>
 <li>riadok v A.2, B.2 alebo B.3.2 nemá IČ DPH druhej strany alebo má iné ako
-  slovenské (tieto oddiely prijmú len <code>SK</code> + 10 číslic);</li>
+  slovenské (tieto oddiely prijmú len <code>SK</code> + 10 číslic). Ak druhá strana nie
+  je registrovaná pre DPH, nezadávajte namiesto neho DIČ: na doklade je chybná
+  daň a treba ju opraviť;</li>
 <li>číslo dokladu je dlhšie ako 32 znakov, ktoré tlačivo dovoľuje (medzery sa
   odstránia automaticky; číslo sa neskracuje, lebo finančná správa ho páruje
   s podaním dodávateľa);</li>
@@ -360,7 +362,7 @@ mesiac alebo rok a štvrťrok).</p>
 <p>Daň pre § 69 ods. 12 písm. a) až e) použite pri šrote, emisných kvótach,
 nehnuteľnostiach a tovare ako predmete záruky. Tieto dodania uvádza len príjemca
 v B.1, vo výkaze dodávateľa sa preto neobjavia.</p>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text overený voči verzii modulu: 19.0.2.14.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text overený voči verzii modulu: 19.0.2.14.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

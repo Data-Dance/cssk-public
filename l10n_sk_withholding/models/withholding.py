@@ -733,7 +733,7 @@ class Withholding(models.Model):
         self.ensure_one()
         street, number = split_street(self.company_id)
         return {
-            "dic": self.company_id.l10n_sk_dic or "",
+            "dic": self.company_id.income_tax_id or "",
             "ico": self.company_id.company_registry or "",
             "name": self.company_id.name,
             "street": street,

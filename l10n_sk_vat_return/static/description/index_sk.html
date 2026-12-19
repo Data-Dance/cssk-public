@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/l10n_sk_vat_return/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>SK Daňové priznanie k DPH</h1>
 <p class="cssk-summary">Slovenské daňové priznanie k DPH vypočítané z daňových značiek slovenskej účtovej osnovy Odoo, vo vzore platnom pre dané obdobie, exportované ako XML finančnej správy a overené voči jej XSD.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.22.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cssk_vat_return_base/static/description/index_sk.html"><code>l10n_cssk_vat_return_base</code></a>, <code>l10n_sk</code>, <a href="/l10n_sk_statutory/static/description/index_sk.html"><code>l10n_sk_statutory</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="/l10n_sk_datadance/static/description/index_sk.html"><code>l10n_sk_datadance</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.23.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cssk_vat_return_base/static/description/index_sk.html"><code>l10n_cssk_vat_return_base</code></a>, <code>l10n_sk</code>, <a href="/l10n_sk_statutory/static/description/index_sk.html"><code>l10n_sk_statutory</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="/l10n_sk_datadance/static/description/index_sk.html"><code>l10n_sk_datadance</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Slovenská vrstva <a href="/l10n_cssk_vat_return_base/static/description/index_sk.html">spoločného základu daňového priznania</a>.
@@ -322,6 +322,30 @@ predmetu dane v tuzemsku“):</p>
 dodávateľa z EÚ s miestom dodania na Slovensku patrí pod <em>EÚ S</em> (vyššie), nie
 sem. Daň sa doplní každej slovenskej spoločnosti pri inštalácii a
 aktualizácii modulu, len ak chýba.</p>
+<h2 id="non-payer">Dodávatelia, ktorí nie sú platiteľmi DPH</h2>
+<p>Živnostník pod hranicou registrácie (<em>neplatiteľ DPH</em>) fakturuje bez DPH:
+nie je čo odpočítať (§ 49 ods. 1, § 51 ods. 1 písm. a)) a prijatá faktúra
+nepatrí do žiadneho riadku priznania ani do žiadnej časti KV DPH. Modul
+pridáva fiškálnu pozíciu <strong>Tuzemsko – neplatiteľ DPH</strong> a nákupnú daň
+<strong>0 % NEPL</strong> („Nákup od neplatiteľa DPH“):</p>
+<ul>
+<li>pozícia sa určí automaticky pre slovenský kontakt <strong>bez IČ DPH</strong> a nikdy
+  pre kontakt s IČ DPH (pozri
+  <a href="/l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a>); stojí tesne pred pozíciou
+  „Obchody v SK“, ktorá sa dodáva bez „Vyžadované IČ DPH“ a inak by zobrala
+  každý slovenský kontakt;</li>
+<li>mapuje každú tuzemskú daň na vstupe (23 %, 19 %, 5 % a ich varianty <em>S</em>
+  a <em>K</em>) na 0 % NEPL, ktorá <strong>nemá riadok priznania</strong> ani účet, takže bežná
+  nákupná daň produktu dá prijatú faktúru bez DPH sama;</li>
+<li>predaj sa nemapuje: slovenskému zákazníkovi bez IČ DPH sa DPH účtuje ako
+  doteraz.</li>
+</ul>
+<p>Platiteľ DPH, ktorému na kontakte chýba IČ DPH, by túto pozíciu dostal tiež
+a prišiel by o odpočet: doplňte číslo, alebo ho nechajte doplniť z registra
+modulom <a href="/l10n_cssk_registry_verify/static/description/index_sk.html"><code>l10n_cssk_registry_verify</code></a>.
+Pozícia aj daň sa pridajú každej slovenskej spoločnosti pri inštalácii alebo
+aktualizácii modulu, len ak chýbajú; zaúčtované doklady si fiškálnu pozíciu
+ponechajú.</p>
 <h2 id="exempt-rows">Oslobodené plnenia: riadky 13, 14 a 15</h2>
 <ul>
 <li><strong>Riadok 14</strong> je základ dane za <strong>tovar</strong> dodaný do iného členského štátu
@@ -506,7 +530,7 @@ znížená sadzba a druhá rodina s rovnakým názvom by s nimi kolidovala.</p>
 <li>Odtiaľto sa nič nepodáva: XML exportujte, podajte na portáli finančnej správy
   a priznanie potom označte ako podané.</li>
 </ul>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/">Zákon č. 563/2009 Z. z. o správe daní (daňový poriadok) a o zmene a doplnení niektorých zákonov</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.22.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/">Zákon č. 563/2009 Z. z. o správe daní (daňový poriadok) a o zmene a doplnení niektorých zákonov</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.23.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

@@ -8,5 +8,7 @@ class ResConfigSettings(models.TransientModel):
 
     cssk_guardrails_banner = fields.Boolean(
         related="company_id.cssk_guardrails_banner", readonly=False)
+    cssk_guardrails_supply_early_days = fields.Integer(
+        related="company_id.cssk_guardrails_supply_early_days", readonly=False)
     cssk_guardrails_vies_max_age = fields.Integer(
         related="company_id.cssk_guardrails_vies_max_age", readonly=False)

@@ -387,7 +387,7 @@ class CSSKIncomeTaxReturn(models.Model):
     def _l10n_sk_dppo_header(self):
         """The company-derived DPPO ``hlavicka`` values, for every vzor.
 
-        * ``dic`` — the Slovak DIČ (``l10n_sk_dic``); the IČ DPH only as a
+        * ``dic`` — the Slovak DIČ (``income_tax_id``); the IČ DPH only as a
           fallback and without its "SK", which is not part of a DIČ.
         * ``k1``/``k2``/``k3`` — SK NACE from ``partner_nace`` when installed
           and filled; the schema makes them mandatory digits, so "0" otherwise.
@@ -403,8 +403,7 @@ class CSSKIncomeTaxReturn(models.Model):
         self.ensure_one()
         company = self.company_id
         partner = company.partner_id
-        dic = ((company.l10n_sk_dic if "l10n_sk_dic" in company._fields
-                else "") or "").strip()
+        dic = (company.income_tax_id or "").strip()
         if not dic:
             dic = (company.vat or "").replace(" ", "")
             if dic[:2].upper() == "SK":

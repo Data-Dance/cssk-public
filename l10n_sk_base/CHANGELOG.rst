@@ -8,6 +8,49 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Fixed (19.0.3.0.1)
+~~~~~~~~~~~~~~~~~~
+
+- **Upgrading to 19.0.3.0.0 failed on a database with a Slovak payroll
+  module** (or any other module of ours that adds to the company form).
+  Odoo removes a module's dropped views only at the end of ``-u``, so until
+  then the old company view still named ``res.company.l10n_sk_dic``, and the
+  next module that loaded a company-form view stopped with "Field
+  l10n_sk_dic does not exist in model res.company". A pre-migration now
+  deletes the three dropped views before anything else loads.
+
+[19.0.3.0.0] — 2026-12-08
+-------------------------
+
+Changed
+~~~~~~~
+
+- **The DIČ field is Odoo's now.** Odoo's ``l10n_sk_peppol`` (odoo/odoo
+  #275798, in 19.0 since 2026-12-04) defines ``res.partner.l10n_sk_dic`` under
+  the same name and makes ``res.company.income_tax_id`` the company's view of
+  it — the two definitions this module had. Both are deleted here and the
+  module depends on ``l10n_sk_peppol``, so **it needs an Odoo 19.0 checkout
+  from 2026-12-04 or later**. Recorded values stay: the column keeps its name
+  and ``-u`` installs the new dependency before this module is upgraded.
+- **Odoo fills an empty DIČ from the IČ DPH** (without its ``SK``); that is
+  the upstream field's own compute. A DIČ that is set is never replaced.
+
+Removed
+~~~~~~~
+
+- ``res.company.l10n_sk_dic``, our second name for the company's DIČ. Every
+  reader in this repository reads ``income_tax_id`` instead.
+- The DIČ fields on the contact and company forms; Odoo's modules show them.
+- The check refusing two different DIČ values for the company in one call:
+  with one field left there is nothing to conflict.
+
+Fixed
+~~~~~
+
+- The first-install carry-over from ``l10n_cssk_dic`` and from the old
+  payroll company column also replaces a DIČ that Odoo has just derived from
+  the IČ DPH, so a hand-typed legacy value no longer loses to that guess.
+
 [19.0.2.0.1] — 2026-11-05
 -------------------------
 

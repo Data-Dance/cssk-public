@@ -11,6 +11,10 @@
                              help="Show the checks marked for the banner on the invoice or bill itself. Switch on only after the period sweep's findings were checked on this company's data.">
                         <field name="cssk_guardrails_banner"/>
                     </setting>
+                    <setting id="cssk_guardrails_supply_early_days" string="Supply of the previous month"
+                             help="Warn about a customer invoice dated within this many first days of a month, unless its taxable supply date or delivery date shows when the supply was made (0: never).">
+                        <field name="cssk_guardrails_supply_early_days"/>
+                    </setting>
                     <setting id="cssk_guardrails_vies_max_age" string="VIES confirmation valid for"
                              help="A VIES confirmation older than this many days counts as not checked (0: any age).">
                         <field name="cssk_guardrails_vies_max_age"/>

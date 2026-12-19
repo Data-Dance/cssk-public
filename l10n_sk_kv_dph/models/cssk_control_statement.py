@@ -223,8 +223,12 @@ class CSSKControlStatement(models.Model):
                 if bad:
                     problems.append(_(
                         "%(sec)s: %(n)d row(s) without the counterparty's "
-                        "IČ DPH — set the VAT number on the partner "
-                        "(Contacts → partner → Tax ID): %(refs)s",
+                        "IČ DPH. If the counterparty is registered for "
+                        "VAT, enter its IČ DPH on the contact (Tax ID). If it "
+                        "is not, leave the Tax ID empty, never enter its DIČ "
+                        "there, and correct the tax on the document: this "
+                        "section is only for counterparties registered for "
+                        "VAT: %(refs)s",
                         sec=code, n=len(bad),
                         refs=self._kv_offenders_detail(bad)))
                 # A FOREIGN number here is not a missing-data problem, it is a

@@ -1,7 +1,7 @@
 ---
 title: Ověření firmy v registru CZ/SK
 summary: Ověří v českém nebo slovenském registru, zda IČO patří existující a aktivní firmě, a odpovědi krátce uchovává v mezipaměti.
-verified: 19.0.1.1.0
+verified: 19.0.1.2.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -47,6 +47,16 @@ modul najde za běhu, ale sám je neinstaluje:
 
 Nainstalujte toho, kterého pro daný stát potřebujete. Nic jiného není třeba
 nastavovat.
+
+## DIČ kontaktu {#vat}
+
+Když se odpověď uloží na kontakt a registr ukazuje živou registraci k DPH,
+číslo se zapíše na kontakt (jeho společnost), pokud žádné nemá. Odoo podle
+tohoto pole rozhoduje o přijatých fakturách dodavatele (tuzemská fiskální
+pozice ho potřebuje, pozice pro neplátce ho potřebuje prázdné) a číslo, které
+nikdo nezadal, vypadá jako dodavatel, který není plátcem DPH. Číslo, které už
+na kontaktu je, se nikdy nenahradí a registr, který žádné neukazuje, nic
+nevymaže.
 
 ## Uchované odpovědi {#cache}
 

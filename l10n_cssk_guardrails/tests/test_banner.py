@@ -17,7 +17,9 @@ from .common import GuardrailsCase
 #: data/cssk_guardrail_rule_data.xml. A rule joins this set deliberately.
 BANNER_RULES = {"PARTNER_VIES", "SALE_DOMESTIC_VAT_EU", "PARTNER_VAT_PREFIX",
                 "PARTNER_EU_NO_COUNTRY", "INVOICE_NO_RECEIVABLE", "LINE_NO_TAX",
-                "LINE_TAX_OVERRIDDEN"}
+                "LINE_TAX_OVERRIDDEN", "BILL_VAT_FROM_NON_PAYER",
+                "BILL_NON_PAYER_FPOS_VAT_PAYER",
+                "SUPPLY_DATE_MISMATCH"}
 #: Rules of bridge modules qualified for the banner, when installed.
 BRIDGE_BANNER_RULES = {"BILL_QTY_NOT_RECEIVED", "BILL_PRICE_NOT_PO"}
 

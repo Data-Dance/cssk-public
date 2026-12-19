@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_cssk_core/static/description/index_sk.html">Slovenčina</a> · <a href="/l10n_cssk_core/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ/SK Localization — Shared Core</h1>
 <p class="cssk-summary">The common foundation of the Czech and Slovak statutory modules — settings, tax offices, IČO checking, the VAT period of a document, the life cycle of a statutory filing and the filed-versus-computed comparison.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.28.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code></td></tr><tr><th>Extended by</th><td><code>account_edi_isdoc</code>, <code>l10n_cssk_account_financial_report</code>, <code>l10n_cssk_accrual</code>, <code>l10n_cssk_cash_journal_base</code>, <code>l10n_cssk_ec_summary_base</code>, <code>l10n_cssk_fs_base</code>, <code>l10n_cssk_guide</code>, <code>l10n_cssk_income_tax_base</code>, <code>l10n_cssk_intrastat_footprint</code>, <code>l10n_cssk_kv_kh_base</code>, <code>l10n_cssk_oss_base</code>, <code>l10n_cssk_partner_balances</code>, <code>l10n_cssk_payment_reliability</code>, <a href="/l10n_cssk_public_holidays/static/description/index.html"><code>l10n_cssk_public_holidays</code></a>, <code>l10n_cssk_receipt_capture</code>, <code>l10n_cssk_registry_verify</code>, <code>l10n_cssk_reports_footprint_ee</code>, <code>l10n_cssk_submission_base</code>, <code>l10n_cssk_vat_return_base</code>, <code>l10n_cz_datadance</code>, <code>l10n_cz_invoice</code>, <code>l10n_cz_statutory</code>, <code>l10n_cz_vat_status</code>, <code>l10n_sk_datadance</code>, <code>l10n_sk_invoice</code>, <code>l10n_sk_statutory</code>, <code>l10n_sk_vehicle_tax</code>, <code>purchase_order_advance_invoice</code>, <a href="/sale_order_advance_invoice/static/description/index.html"><code>sale_order_advance_invoice</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.31.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code></td></tr><tr><th>Extended by</th><td><code>account_edi_isdoc</code>, <code>l10n_cssk_account_financial_report</code>, <code>l10n_cssk_accrual</code>, <code>l10n_cssk_cash_journal_base</code>, <code>l10n_cssk_ec_summary_base</code>, <code>l10n_cssk_fs_base</code>, <code>l10n_cssk_guide</code>, <code>l10n_cssk_income_tax_base</code>, <code>l10n_cssk_intrastat_footprint</code>, <code>l10n_cssk_kv_kh_base</code>, <code>l10n_cssk_oss_base</code>, <code>l10n_cssk_partner_balances</code>, <code>l10n_cssk_payment_reliability</code>, <a href="/l10n_cssk_public_holidays/static/description/index.html"><code>l10n_cssk_public_holidays</code></a>, <code>l10n_cssk_receipt_capture</code>, <code>l10n_cssk_registry_verify</code>, <code>l10n_cssk_reports_footprint_ee</code>, <code>l10n_cssk_submission_base</code>, <code>l10n_cssk_vat_return_base</code>, <code>l10n_cz_datadance</code>, <code>l10n_cz_invoice</code>, <code>l10n_cz_statutory</code>, <code>l10n_cz_vat_status</code>, <code>l10n_sk_datadance</code>, <code>l10n_sk_invoice</code>, <code>l10n_sk_statutory</code>, <code>l10n_sk_vehicle_tax</code>, <code>purchase_order_advance_invoice</code>, <a href="/sale_order_advance_invoice/static/description/index.html"><code>sale_order_advance_invoice</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>Every Czech and Slovak statutory module of this localization — VAT returns,
@@ -137,8 +137,25 @@ entered there into <em>Trade Registry</em> if that was empty.</p>
   in statutory forms. It offers only the types of the partner's country, and
   is hidden for partners of other countries.</li>
 </ul>
+<p>On a Slovak contact the <strong>VAT number</strong> (Tax ID) must be an IČ DPH with its <code>SK</code>
+prefix. Ten digits without it are a DIČ and are <strong>refused when you save</strong>. Odoo
+would otherwise add <code>SK</code> by itself and turn the DIČ of a company that is not
+registered for VAT into a VAT number it does not have. For such a company
+leave the field empty.</p>
 <p>Contacts of other countries are not checked: a German <code>HRB 12345</code> is accepted
 as it is.</p>
+<h2 id="non-payer">Partners who are not VAT payers</h2>
+<p>A fiscal position can be marked <strong>Partner not a VAT payer</strong>. Detected
+automatically, it then applies only to a contact <strong>without</strong> a VAT number;
+Odoo can require a VAT number ("VAT required") but not its absence, so
+without this a position for non-payers would either catch every VAT payer
+or never be reached. It can therefore share its country with the domestic
+position and come before it. The bare VAT field decides, not the VIES
+answer: a VAT payer whose VIES check failed stays a payer.
+<code>l10n_sk_vat_return</code> ships such a position
+for Slovakia, and the guardrails and the AI bill extraction read the mark. A
+Czech neplátce often holds a DIČ in the VAT field, so in Czechia the
+position is assigned on the contact by hand.</p>
 <h2 id="registries">Tax offices and entity types</h2>
 <p><em>Accounting → Configuration → CZ/SK Localization</em>:</p>
 <ul>
@@ -161,6 +178,15 @@ as it is.</p>
 (optional, shown by default), and the search gets a filter and a grouping by
 it. The taxable supply date (<em>deň dodania</em> / <em>DUZP</em>) decides the VAT period of
 a sale.</p>
+<p>On a <strong>Slovak customer invoice or credit note</strong>, the date may be left empty
+when the supply was made on the invoice date; the law asks for it only when
+the two differ. The empty field says <em>Invoice Date</em> in grey, and confirming
+the document fills that date in. A date you entered is never changed. If you
+delivered on another day, enter that day before confirming: Odoo cannot know
+it. The field stays empty on vendor bills, and on a document whose accounting
+date is in another month than its invoice date (for example because the month
+is locked), so that confirming never moves its VAT to a closed period. Czech
+documents are not affected: Odoo fills in today's date when they are created.</p>
 <h3 id="vat-period-declared">VAT period declared</h3>
 <p>On invoices, credit notes and bills, after the due date, <strong>VAT period
 declared</strong> names the period in which the VAT is reported when that differs
@@ -492,7 +518,7 @@ mapping applies to the preview, the XML and the drill-down alike.</p>
   does not promise that the export will pass: the checks on the statement's
   rows and the schema validation come only at export.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/">Zákon č. 563/2009 Z. z. o správe daní (daňový poriadok) a o zmene a doplnení niektorých zákonov</a></li><li><a href="https://e-sbirka.gov.cz/sb/2009/280">Zákon č. 280/2009 Sb., daňový řád</a></li></ul><p>Text checked against module version: 19.0.1.28.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/">Zákon č. 563/2009 Z. z. o správe daní (daňový poriadok) a o zmene a doplnení niektorých zákonov</a></li><li><a href="https://e-sbirka.gov.cz/sb/2009/280">Zákon č. 280/2009 Sb., daňový řád</a></li></ul><p>Text checked against module version: 19.0.1.31.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

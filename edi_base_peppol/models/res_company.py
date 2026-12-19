@@ -18,26 +18,33 @@ class ResCompany(models.Model):
         "e-invoicing MAY be used, never that a given invoice will be. Which "
         "documents actually leave through Peppol is decided per contact, by "
         "'Invoice sending' on the contact, and for contacts that state no "
-        "preference by the Peppol scope below.\n\n"
+        "preference by the setting 'Peppol for contacts with no invoice "
+        "sending'.\n\n"
         "Off: no customer invoice or credit note of this company ever goes out "
         "through Peppol, whatever a contact is set to — the invoice says so on "
         "its Peppol badge. Receiving vendor bills is unaffected; that is the "
         "provider's inbound poll, not this.")
     peppol_scope = fields.Selection(
-        [("sk_mandate", "Slovak mandate: domestic B2B and B2G only"),
-         ("addressable", "Any customer with a Peppol address")],
-        string="Peppol scope",
+        [("sk_mandate", "Only domestic businesses and public bodies (Slovak mandate from 2027)"),
+         ("addressable", "Anyone with a Peppol address")],
+        string="Peppol for contacts with no invoice sending",
         default="addressable",
-        help="Slovak mandate: a document goes through Peppol only when both "
-        "parties are Slovak and the customer is a business or a public body; "
-        "consumers, Czech and other foreign customers get the PDF.")
+        help="Applies only to contacts whose 'Invoice sending' is empty; a "
+        "choice made on the contact always comes first.\n\n"
+        "Only domestic businesses and public bodies: a document goes through "
+        "Peppol only when both parties are Slovak and the customer is a "
+        "business or a public body; consumers, Czech and other foreign "
+        "customers get the PDF.\n\n"
+        "Anyone with a Peppol address: every customer that has one gets an "
+        "e-invoice, the others the PDF.")
     peppol_auto_send = fields.Boolean(
         string="Auto-send Peppol on Invoice Post",
         help="Every posted customer document routed to Peppol is generated "
-        "and queued at once. Off: use the 'Send via Peppol' button.")
+        "and queued at once. Off: send it with the Send button.")
     peppol_purchase_journal_id = fields.Many2one(
         "account.journal",
-        string="Peppol Purchase Journal",
+        string="Journal for received Peppol invoices",
         domain="[('type', '=', 'purchase'), ('company_id', '=', id)]",
-        help="Journal for inbound Peppol vendor bills. Empty: the company's "
-        "first purchase journal.")
+        help="Received Peppol vendor bills and credit notes are created in "
+        "this journal as drafts for review. Empty: the company's first "
+        "purchase journal.")

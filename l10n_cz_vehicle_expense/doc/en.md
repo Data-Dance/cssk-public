@@ -1,7 +1,7 @@
 ---
 title: CZ Selected Passenger Car — VAT and Depreciation Limits
 summary: The 420 000 Kč cap on the input VAT of a category M1 passenger car and its technical improvements (§ 72 odst. 3 and 4 of the VAT Act) as purchase taxes that split each bill, and the 2 000 000 Kč cap on its tax depreciation (§ 30e of the Income Tax Act) handed to the depreciation register.
-verified: 19.0.1.2.0
+verified: 19.0.1.3.0
 ---
 
 ## What it is for {#purpose}
@@ -152,6 +152,36 @@ those first.
   2 000 000 Kč where *Apply Vehicle Depreciation Cap* is ticked on the
   asset; see [the register](module:account_asset_tax#usage).
 
+## From 2027: the limit is repealed {#repeal-2027}
+
+Act No. 180/2026 Sb. (part three, point 9) repeals § 72 odst. 3, 4 and 10
+from **1 January 2027**. The 2 000 000 Kč depreciation limit of § 30e of the
+Income Tax Act stays: the same act does not touch it. The module follows the
+act's transitional provisions (§ 33 odst. 4 to 6) by two dates on each bill:
+the day the supply was made and the day the car, or the technical
+improvement the bill is for, was made fit for use (*Uvedeno do stavu
+způsobilého k užívání*, on the *Other Info* tab next to the car).
+
+- **A supply made from 1 January 2027** is deducted in full. It is outside
+  the repealed paragraphs and uses none of the car's limit.
+- **A supply made from 1 January 2024 for a car or improvement made usable
+  from 1 January 2027** is deducted in full as well (§ 33 odst. 5): an
+  advance paid in 2026 for a car delivered in 2027, for instance. Enter the
+  day it became usable before posting.
+- **A car or improvement made usable before 2027** stays in the limit for
+  what was deducted under it, and a later change of the deduction, such as
+  a credit note in 2027, takes the limit into account (§ 33 odst. 4).
+- Left empty, the day of use is taken to be the day of the supply.
+
+**Raising a deduction claimed under the limit (§ 33 odst. 6).** A bill that
+lost VAT to the limit before 2027 for a car or improvement made usable
+from 1 January 2027 may have its deduction raised to the full VAT, in a
+dodatečné přiznání for the period of the original deduction, **by
+31 January 2027**. Enter the day of use on the posted bill: it then shows a
+warning and is listed under the filter *Navýšení odpočtu u automobilu*. The
+bill itself does not change. Book the VAT that went into the cost of the
+car back to 343 and file the dodatečné přiznání yourself.
+
 ## Limitations {#limitations}
 
 - **Which vehicle is limited is your decision.** The module does not know
@@ -171,7 +201,8 @@ those first.
   business (§ 75) is reported with a proportional base, and a payer with a
   coefficient (§ 76) deducts less still; neither is computed. Nor is the
   correction of § 77a for a car that becomes a long-term asset later
-  (ř. 45).
+  (ř. 45; repealed from 2027, but still owed for a car acquired before
+  under § 33 odst. 7 of Act No. 180/2026 Sb.).
 - **One car per bill.** A bill for two limited cars would give them one
   limit; enter them as two bills.
 - **Bills are counted as posted, not by date.** A bill entered late for an

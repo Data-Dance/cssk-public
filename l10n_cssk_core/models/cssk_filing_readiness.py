@@ -29,6 +29,7 @@ company's master data and the configuration of the taxes it used are what this
 form needs.
 """
 import logging
+from collections import defaultdict
 
 from dateutil.relativedelta import relativedelta
 from markupsafe import Markup, escape
@@ -233,14 +234,26 @@ class CSSKStatutorySubmissionMixin(models.AbstractModel):
     @staticmethod
     def _cssk_lines_taxes(lines):
         """``{tax: lines}`` of the taxes on ``lines``, group taxes flattened.
+
+        Built from ids and browsed once per tax: adding lines to a recordset
+        one at a time copies it on every step, which over a year of posted
+        lines (tens of thousands) took half a minute on each Settings load.
+        A period uses few distinct tax combinations, so each is flattened once.
         """
-        out = {}
+        flattened = {}
+        line_ids = defaultdict(list)
         for line in lines:
-            taxes = (line.tax_ids | line.tax_line_id).flatten_taxes_hierarchy()
-            for tax in taxes:
-                out.setdefault(tax, line.browse())
-                out[tax] |= line
-        return out
+            combo = (line.tax_ids._ids, line.tax_line_id.id)
+            tax_ids = flattened.get(combo)
+            if tax_ids is None:
+                tax_ids = flattened[combo] = (
+                    line.tax_ids | line.tax_line_id
+                ).flatten_taxes_hierarchy()._ids
+            for tax_id in tax_ids:
+                line_ids[tax_id].append(line.id)
+        Tax = lines.env["account.tax"]
+        return {Tax.browse(tax_id): lines.browse(ids)
+                for tax_id, ids in line_ids.items()}
 
     # ------------------------------------------------------------------
     # enforcement and rendering

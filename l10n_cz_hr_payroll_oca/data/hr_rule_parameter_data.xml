@@ -12,6 +12,17 @@
         <field name="code">l10n_cz_avg_wage</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <!-- průměrná mzda (§ 15a zák. č. 589/1992 Sb.): 2023 NV č. 290/2022 Sb. 38 294 x 1,0530 = 40 324; 2024 NV č. 286/2023 Sb. 40 638 x 1,0819 = 43 967 -->
+    <record id="rule_parameter_avg_wage_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">40324</field>
+        <field name="rule_parameter_id" ref="rule_parameter_avg_wage"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_avg_wage_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">43967</field>
+        <field name="rule_parameter_id" ref="rule_parameter_avg_wage"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_avg_wage_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">46557</field>
         <field name="rule_parameter_id" ref="rule_parameter_avg_wage"/>
@@ -35,6 +46,17 @@
         <field name="code">l10n_cz_social_max_base</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <!-- 48 x průměrná mzda (§ 15a zák. č. 589/1992 Sb.): 2023 48 x 40 324, 2024 48 x 43 967 -->
+    <record id="rule_parameter_social_max_base_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">1935552</field>
+        <field name="rule_parameter_id" ref="rule_parameter_social_max_base"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_social_max_base_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">2110416</field>
+        <field name="rule_parameter_id" ref="rule_parameter_social_max_base"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_social_max_base_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">2234736</field>
         <field name="rule_parameter_id" ref="rule_parameter_social_max_base"/>
@@ -57,6 +79,17 @@
         <field name="name">Czech Republic: Social rate employee %</field>
         <field name="code">l10n_cz_social_rate_ee</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <!-- 2023: důchodové pojištění only, an employee paid no nemocenské pojistné; zák. č. 349/2023 Sb. (konsolidační balíček) reintroduced 0.6 % from 1 January 2024 (§ 7 odst. 1 písm. b) zák. č. 589/1992 Sb.) -->
+    <record id="rule_parameter_social_rate_ee_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">6.5</field>
+        <field name="rule_parameter_id" ref="rule_parameter_social_rate_ee"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_social_rate_ee_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">7.1</field>
+        <field name="rule_parameter_id" ref="rule_parameter_social_rate_ee"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_social_rate_ee_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">7.1</field>
@@ -87,6 +120,17 @@
         <field name="code">l10n_cz_social_rate_er</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <!-- § 7 odst. 1 písm. a) zák. č. 589/1992 Sb.: 21.5 + 2.1 + 1.2, unchanged 2023 and 2024 -->
+    <record id="rule_parameter_social_rate_er_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">24.8</field>
+        <field name="rule_parameter_id" ref="rule_parameter_social_rate_er"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_social_rate_er_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">24.8</field>
+        <field name="rule_parameter_id" ref="rule_parameter_social_rate_er"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_social_rate_er_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">24.8</field>
         <field name="rule_parameter_id" ref="rule_parameter_social_rate_er"/>
@@ -103,6 +147,17 @@
         <field name="name">Czech Republic: Health rate employee %</field>
         <field name="code">l10n_cz_health_rate_ee</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <!-- 13.5 % (§ 2 zák. č. 592/1992 Sb.), one third the employee's (§ 9 odst. 2 zák. č. 48/1997 Sb.) -->
+    <record id="rule_parameter_health_rate_ee_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">4.5</field>
+        <field name="rule_parameter_id" ref="rule_parameter_health_rate_ee"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_health_rate_ee_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">4.5</field>
+        <field name="rule_parameter_id" ref="rule_parameter_health_rate_ee"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_health_rate_ee_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">4.5</field>
@@ -121,6 +176,16 @@
         <field name="code">l10n_cz_health_rate_er</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <record id="rule_parameter_health_rate_er_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">9.0</field>
+        <field name="rule_parameter_id" ref="rule_parameter_health_rate_er"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_health_rate_er_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">9.0</field>
+        <field name="rule_parameter_id" ref="rule_parameter_health_rate_er"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_health_rate_er_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">9.0</field>
         <field name="rule_parameter_id" ref="rule_parameter_health_rate_er"/>
@@ -137,6 +202,17 @@
         <field name="name">Czech Republic: Min health base (= min wage)</field>
         <field name="code">l10n_cz_health_min_base</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <!-- minimum wage (§ 3 odst. 7 zák. č. 592/1992 Sb.; § 2 NV č. 567/2006 Sb.): 2023 NV č. 465/2022 Sb. 17 300 / 103.80; 2024 NV č. 396/2023 Sb. 18 900 / 112.50 -->
+    <record id="rule_parameter_health_min_base_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">17300</field>
+        <field name="rule_parameter_id" ref="rule_parameter_health_min_base"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_health_min_base_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">18900</field>
+        <field name="rule_parameter_id" ref="rule_parameter_health_min_base"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_health_min_base_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">20800</field>
@@ -161,6 +237,17 @@
         <field name="code">l10n_cz_tax_rate_1</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <!-- § 16 ZDP, unchanged 2023 and 2024 -->
+    <record id="rule_parameter_tax_rate_1_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">15</field>
+        <field name="rule_parameter_id" ref="rule_parameter_tax_rate_1"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_tax_rate_1_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">15</field>
+        <field name="rule_parameter_id" ref="rule_parameter_tax_rate_1"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_tax_rate_1_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">15</field>
         <field name="rule_parameter_id" ref="rule_parameter_tax_rate_1"/>
@@ -178,6 +265,16 @@
         <field name="code">l10n_cz_tax_rate_2</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <record id="rule_parameter_tax_rate_2_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">23</field>
+        <field name="rule_parameter_id" ref="rule_parameter_tax_rate_2"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_tax_rate_2_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">23</field>
+        <field name="rule_parameter_id" ref="rule_parameter_tax_rate_2"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_tax_rate_2_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">23</field>
         <field name="rule_parameter_id" ref="rule_parameter_tax_rate_2"/>
@@ -194,6 +291,17 @@
         <field name="name">Czech Republic: Monthly 23% threshold (3x avg)</field>
         <field name="code">l10n_cz_tax_threshold_month</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <!-- § 38h odst. 2 ZDP: 2023 4 x průměrná mzda (4 x 40 324); 2024 3 x (3 x 43 967), lowered by zák. č. 349/2023 Sb. -->
+    <record id="rule_parameter_tax_threshold_month_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">161296</field>
+        <field name="rule_parameter_id" ref="rule_parameter_tax_threshold_month"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_tax_threshold_month_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">131901</field>
+        <field name="rule_parameter_id" ref="rule_parameter_tax_threshold_month"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_tax_threshold_month_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">139671</field>
@@ -218,6 +326,17 @@
         <field name="code">l10n_cz_credit_taxpayer</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <!-- § 35ba odst. 1 ZDP, monthly = annual / 12; unchanged 2023 and 2024 -->
+    <record id="rule_parameter_credit_taxpayer_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">2570</field>
+        <field name="rule_parameter_id" ref="rule_parameter_credit_taxpayer"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_credit_taxpayer_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">2570</field>
+        <field name="rule_parameter_id" ref="rule_parameter_credit_taxpayer"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_credit_taxpayer_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">2570</field>
         <field name="rule_parameter_id" ref="rule_parameter_credit_taxpayer"/>
@@ -234,6 +353,16 @@
         <field name="name">Czech Republic: ZTP/P holder credit / month</field>
         <field name="code">l10n_cz_credit_ztpp</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <record id="rule_parameter_credit_ztpp_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">1345</field>
+        <field name="rule_parameter_id" ref="rule_parameter_credit_ztpp"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_credit_ztpp_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">1345</field>
+        <field name="rule_parameter_id" ref="rule_parameter_credit_ztpp"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_credit_ztpp_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">1345</field>
@@ -252,6 +381,16 @@
         <field name="code">l10n_cz_credit_disab_12</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <record id="rule_parameter_credit_disab_12_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">210</field>
+        <field name="rule_parameter_id" ref="rule_parameter_credit_disab_12"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_credit_disab_12_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">210</field>
+        <field name="rule_parameter_id" ref="rule_parameter_credit_disab_12"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_credit_disab_12_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">210</field>
         <field name="rule_parameter_id" ref="rule_parameter_credit_disab_12"/>
@@ -268,6 +407,16 @@
         <field name="name">Czech Republic: Invalidity III credit / month</field>
         <field name="code">l10n_cz_credit_disab_3</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <record id="rule_parameter_credit_disab_3_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">420</field>
+        <field name="rule_parameter_id" ref="rule_parameter_credit_disab_3"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_credit_disab_3_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">420</field>
+        <field name="rule_parameter_id" ref="rule_parameter_credit_disab_3"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_credit_disab_3_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">420</field>
@@ -286,6 +435,17 @@
         <field name="code">l10n_cz_child_1</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <!-- § 35c odst. 1 ZDP (15 204 / 22 320 / 27 840 a year), unchanged 2023 and 2024 -->
+    <record id="rule_parameter_child_1_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">1267</field>
+        <field name="rule_parameter_id" ref="rule_parameter_child_1"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_child_1_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">1267</field>
+        <field name="rule_parameter_id" ref="rule_parameter_child_1"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_child_1_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">1267</field>
         <field name="rule_parameter_id" ref="rule_parameter_child_1"/>
@@ -302,6 +462,16 @@
         <field name="name">Czech Republic: Child benefit 2nd tier / month</field>
         <field name="code">l10n_cz_child_2</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <record id="rule_parameter_child_2_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">1860</field>
+        <field name="rule_parameter_id" ref="rule_parameter_child_2"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_child_2_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">1860</field>
+        <field name="rule_parameter_id" ref="rule_parameter_child_2"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_child_2_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">1860</field>
@@ -320,6 +490,16 @@
         <field name="code">l10n_cz_child_3</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <record id="rule_parameter_child_3_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">2320</field>
+        <field name="rule_parameter_id" ref="rule_parameter_child_3"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_child_3_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">2320</field>
+        <field name="rule_parameter_id" ref="rule_parameter_child_3"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_child_3_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">2320</field>
         <field name="rule_parameter_id" ref="rule_parameter_child_3"/>
@@ -336,6 +516,17 @@
         <field name="name">Czech Republic: Bonus monthly income test (1/2 min wage)</field>
         <field name="code">l10n_cz_bonus_min_income_month</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <!-- § 35d odst. 4 ZDP: half the minimum wage (2023 17 300, 2024 18 900) -->
+    <record id="rule_parameter_bonus_min_income_month_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">8650</field>
+        <field name="rule_parameter_id" ref="rule_parameter_bonus_min_income_month"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_bonus_min_income_month_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">9450</field>
+        <field name="rule_parameter_id" ref="rule_parameter_bonus_min_income_month"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_bonus_min_income_month_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">10400</field>
@@ -366,6 +557,17 @@
         <field name="code">l10n_cz_dpp_threshold</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <!-- 2023 and 2024: a DPP is insured when the month's income "přesáhl 10 000 Kč" (§ 7a odst. 1 zák. č. 187/2006 Sb. as worded to 2024, ČSSZ "Změny u DPP od 1. 7. 2024"), and § 6 odst. 4 písm. a) ZDP withholds a DPP "do úhrnné výše 10 000 Kč". The rules test income >= this value, so 10 000 itself is not insured and is withheld: stored as 10 000.01. The 25 % of the average wage applies only from 2025. -->
+    <record id="rule_parameter_dpp_threshold_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">10000.01</field>
+        <field name="rule_parameter_id" ref="rule_parameter_dpp_threshold"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_dpp_threshold_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">10000.01</field>
+        <field name="rule_parameter_id" ref="rule_parameter_dpp_threshold"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_dpp_threshold_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">11500</field>
         <field name="rule_parameter_id" ref="rule_parameter_dpp_threshold"/>
@@ -395,6 +597,17 @@
         <field name="code">l10n_cz_wh_tax_dependent</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <!-- srážková daň on a small dohoda (§ 6 odst. 4 ZDP), in force 2023 and 2024 -->
+    <record id="rule_parameter_wh_tax_dependent_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">True</field>
+        <field name="rule_parameter_id" ref="rule_parameter_wh_tax_dependent"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_wh_tax_dependent_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">True</field>
+        <field name="rule_parameter_id" ref="rule_parameter_wh_tax_dependent"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_wh_tax_dependent_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">True</field>
         <field name="rule_parameter_id" ref="rule_parameter_wh_tax_dependent"/>
@@ -413,6 +626,17 @@
         <field name="name">Czech Republic: DPČ insurance threshold</field>
         <field name="code">l10n_cz_dpc_threshold</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <!-- rozhodný příjem (§ 6 odst. 1 písm. e) zák. č. 187/2006 Sb.), ČSSZ přehled 2023 and 2024: 4 000 -->
+    <record id="rule_parameter_dpc_threshold_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">4000</field>
+        <field name="rule_parameter_id" ref="rule_parameter_dpc_threshold"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_dpc_threshold_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">4000</field>
+        <field name="rule_parameter_id" ref="rule_parameter_dpc_threshold"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_dpc_threshold_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">4500</field>
@@ -437,6 +661,17 @@
         <field name="code">l10n_cz_meal_exempt</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <!-- § 6 odst. 9 písm. b) ZDP: 70 % of the upper stravné limit for 5-12 h (§ 176 odst. 1 písm. a) ZP): 2023 vyhl. č. 467/2022 Sb. 153 Kč x 0.7; 2024 vyhl. č. 398/2023 Sb. 166 Kč x 0.7 -->
+    <record id="rule_parameter_meal_exempt_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">107.10</field>
+        <field name="rule_parameter_id" ref="rule_parameter_meal_exempt"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_meal_exempt_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">116.20</field>
+        <field name="rule_parameter_id" ref="rule_parameter_meal_exempt"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_meal_exempt_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">123.90</field>
         <field name="rule_parameter_id" ref="rule_parameter_meal_exempt"/>
@@ -453,6 +688,17 @@
         <field name="name">Czech Republic: Minimum wage / month</field>
         <field name="code">l10n_cz_min_wage</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <!-- minimum wage (§ 3 odst. 7 zák. č. 592/1992 Sb.; § 2 NV č. 567/2006 Sb.): 2023 NV č. 465/2022 Sb. 17 300 / 103.80; 2024 NV č. 396/2023 Sb. 18 900 / 112.50 -->
+    <record id="rule_parameter_min_wage_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">17300</field>
+        <field name="rule_parameter_id" ref="rule_parameter_min_wage"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_min_wage_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">18900</field>
+        <field name="rule_parameter_id" ref="rule_parameter_min_wage"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_min_wage_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">20800</field>
@@ -479,6 +725,16 @@
         <field name="name">Czech Republic: Minimum wage / hour</field>
         <field name="code">l10n_cz_min_wage_hourly</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <record id="rule_parameter_min_wage_hourly_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">103.80</field>
+        <field name="rule_parameter_id" ref="rule_parameter_min_wage_hourly"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_min_wage_hourly_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">112.50</field>
+        <field name="rule_parameter_id" ref="rule_parameter_min_wage_hourly"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_min_wage_hourly_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">124.40</field>
@@ -515,6 +771,22 @@
         <field name="code">l10n_cz_garnish_subsistence</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <!-- NV č. 595/2006 Sb. as worded to 2025: the debtor keeps 2/3 of (životní minimum jednotlivce + normativní náklady na bydlení for one person, a rented flat in a municipality of 70 000+), a quarter of that per dependant, and the remainder above 1.5 x the same sum is seized without limit. No energy flat before 2026. 2023: 4 860 + 15 597 (14 197 + the 1 400 temporary increase); 2024: 4 860 + 14 197; 2025: 4 860 + 14 680 -->
+    <record id="rule_parameter_garnish_subsistence_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">4860</field>
+        <field name="rule_parameter_id" ref="rule_parameter_garnish_subsistence"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_garnish_subsistence_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">4860</field>
+        <field name="rule_parameter_id" ref="rule_parameter_garnish_subsistence"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_garnish_subsistence_2025" model="hr.rule.parameter.value">
+        <field name="parameter_value">4860</field>
+        <field name="rule_parameter_id" ref="rule_parameter_garnish_subsistence"/>
+        <field name="date_from" eval="datetime(2025, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_garnish_subsistence_2026" model="hr.rule.parameter.value">
         <field name="parameter_value">4860</field>
         <field name="rule_parameter_id" ref="rule_parameter_garnish_subsistence"/>
@@ -526,6 +798,21 @@
         <field name="name">Czech Republic: Garnishment - normative rent</field>
         <field name="code">l10n_cz_garnish_normative_rent</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <record id="rule_parameter_garnish_normative_rent_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">15597</field>
+        <field name="rule_parameter_id" ref="rule_parameter_garnish_normative_rent"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_garnish_normative_rent_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">14197</field>
+        <field name="rule_parameter_id" ref="rule_parameter_garnish_normative_rent"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_garnish_normative_rent_2025" model="hr.rule.parameter.value">
+        <field name="parameter_value">14680</field>
+        <field name="rule_parameter_id" ref="rule_parameter_garnish_normative_rent"/>
+        <field name="date_from" eval="datetime(2025, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_garnish_normative_rent_2026" model="hr.rule.parameter.value">
         <field name="parameter_value">9430</field>
@@ -539,6 +826,21 @@
         <field name="code">l10n_cz_garnish_energy</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <record id="rule_parameter_garnish_energy_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">0</field>
+        <field name="rule_parameter_id" ref="rule_parameter_garnish_energy"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_garnish_energy_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">0</field>
+        <field name="rule_parameter_id" ref="rule_parameter_garnish_energy"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_garnish_energy_2025" model="hr.rule.parameter.value">
+        <field name="parameter_value">0</field>
+        <field name="rule_parameter_id" ref="rule_parameter_garnish_energy"/>
+        <field name="date_from" eval="datetime(2025, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_garnish_energy_2026" model="hr.rule.parameter.value">
         <field name="parameter_value">2300</field>
         <field name="rule_parameter_id" ref="rule_parameter_garnish_energy"/>
@@ -550,6 +852,22 @@
         <field name="name">Czech Republic: Garnishment - base % of sum</field>
         <field name="code">l10n_cz_garnish_base_pct</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <!-- two thirds, written as the nearest float to 200/3 -->
+    <record id="rule_parameter_garnish_base_pct_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">66.66666666666667</field>
+        <field name="rule_parameter_id" ref="rule_parameter_garnish_base_pct"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_garnish_base_pct_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">66.66666666666667</field>
+        <field name="rule_parameter_id" ref="rule_parameter_garnish_base_pct"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_garnish_base_pct_2025" model="hr.rule.parameter.value">
+        <field name="parameter_value">66.66666666666667</field>
+        <field name="rule_parameter_id" ref="rule_parameter_garnish_base_pct"/>
+        <field name="date_from" eval="datetime(2025, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_garnish_base_pct_2026" model="hr.rule.parameter.value">
         <field name="parameter_value">85</field>
@@ -563,6 +881,22 @@
         <field name="name">Czech Republic: Garnishment - unlimited-seizure limit</field>
         <field name="code">l10n_cz_garnish_unlimited_limit</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <!-- 1.5 x 20 457 / 19 057 / 19 540; the regulation does not round it -->
+    <record id="rule_parameter_garnish_unlimited_limit_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">30685.50</field>
+        <field name="rule_parameter_id" ref="rule_parameter_garnish_unlimited_limit"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_garnish_unlimited_limit_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">28585.50</field>
+        <field name="rule_parameter_id" ref="rule_parameter_garnish_unlimited_limit"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_garnish_unlimited_limit_2025" model="hr.rule.parameter.value">
+        <field name="parameter_value">29310</field>
+        <field name="rule_parameter_id" ref="rule_parameter_garnish_unlimited_limit"/>
+        <field name="date_from" eval="datetime(2025, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_garnish_unlimited_limit_2026" model="hr.rule.parameter.value">
         <field name="parameter_value">31521</field>
@@ -588,6 +922,17 @@
         <field name="code">l10n_cz_sick_rh1</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <!-- § 192 odst. 2 ZP: the daily redukční hranice x 0.175, rounded up to haléře. 2023 sdělení MPSV č. 319/2022 Sb. 1 345 / 2 017 / 4 033; 2024 sdělení č. 313/2023 Sb. 1 466 / 2 199 / 4 397 -->
+    <record id="rule_parameter_sick_rh1_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">235.38</field>
+        <field name="rule_parameter_id" ref="rule_parameter_sick_rh1"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_sick_rh1_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">256.55</field>
+        <field name="rule_parameter_id" ref="rule_parameter_sick_rh1"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_sick_rh1_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">271.60</field>
         <field name="rule_parameter_id" ref="rule_parameter_sick_rh1"/>
@@ -611,6 +956,16 @@
         <field name="code">l10n_cz_sick_rh2</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <record id="rule_parameter_sick_rh2_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">352.98</field>
+        <field name="rule_parameter_id" ref="rule_parameter_sick_rh2"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_sick_rh2_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">384.83</field>
+        <field name="rule_parameter_id" ref="rule_parameter_sick_rh2"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_sick_rh2_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">407.40</field>
         <field name="rule_parameter_id" ref="rule_parameter_sick_rh2"/>
@@ -633,6 +988,16 @@
         <field name="name">Czech Republic: Sick pay reduction threshold 3 (hourly)</field>
         <field name="code">l10n_cz_sick_rh3</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <record id="rule_parameter_sick_rh3_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">705.78</field>
+        <field name="rule_parameter_id" ref="rule_parameter_sick_rh3"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_sick_rh3_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">769.48</field>
+        <field name="rule_parameter_id" ref="rule_parameter_sick_rh3"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_sick_rh3_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">814.80</field>
@@ -664,6 +1029,17 @@
         <field name="code">l10n_cz_tax_threshold_year</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <!-- § 16 odst. 2 ZDP: 2023 48 x 40 324; 2024 36 x 43 967 (zák. č. 349/2023 Sb.) -->
+    <record id="rule_parameter_tax_threshold_year_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">1935552</field>
+        <field name="rule_parameter_id" ref="rule_parameter_tax_threshold_year"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_tax_threshold_year_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">1582812</field>
+        <field name="rule_parameter_id" ref="rule_parameter_tax_threshold_year"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_tax_threshold_year_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">1676052</field>
         <field name="rule_parameter_id" ref="rule_parameter_tax_threshold_year"/>
@@ -687,6 +1063,17 @@
         <field name="code">l10n_cz_credit_taxpayer_year</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <!-- § 35ba odst. 1 ZDP, unchanged 2023 and 2024 -->
+    <record id="rule_parameter_credit_taxpayer_year_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">30840</field>
+        <field name="rule_parameter_id" ref="rule_parameter_credit_taxpayer_year"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_credit_taxpayer_year_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">30840</field>
+        <field name="rule_parameter_id" ref="rule_parameter_credit_taxpayer_year"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_credit_taxpayer_year_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">30840</field>
         <field name="rule_parameter_id" ref="rule_parameter_credit_taxpayer_year"/>
@@ -703,6 +1090,16 @@
         <field name="name">Czech Republic: ZTP/P holder credit / year</field>
         <field name="code">l10n_cz_credit_ztpp_year</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <record id="rule_parameter_credit_ztpp_year_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">16140</field>
+        <field name="rule_parameter_id" ref="rule_parameter_credit_ztpp_year"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_credit_ztpp_year_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">16140</field>
+        <field name="rule_parameter_id" ref="rule_parameter_credit_ztpp_year"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_credit_ztpp_year_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">16140</field>
@@ -721,6 +1118,16 @@
         <field name="code">l10n_cz_credit_disab_12_year</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <record id="rule_parameter_credit_disab_12_year_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">2520</field>
+        <field name="rule_parameter_id" ref="rule_parameter_credit_disab_12_year"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_credit_disab_12_year_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">2520</field>
+        <field name="rule_parameter_id" ref="rule_parameter_credit_disab_12_year"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_credit_disab_12_year_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">2520</field>
         <field name="rule_parameter_id" ref="rule_parameter_credit_disab_12_year"/>
@@ -737,6 +1144,16 @@
         <field name="name">Czech Republic: Invalidity III credit / year</field>
         <field name="code">l10n_cz_credit_disab_3_year</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <record id="rule_parameter_credit_disab_3_year_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">5040</field>
+        <field name="rule_parameter_id" ref="rule_parameter_credit_disab_3_year"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_credit_disab_3_year_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">5040</field>
+        <field name="rule_parameter_id" ref="rule_parameter_credit_disab_3_year"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_credit_disab_3_year_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">5040</field>
@@ -755,6 +1172,17 @@
         <field name="code">l10n_cz_child_1_year</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <!-- § 35c odst. 1 ZDP, unchanged 2023 and 2024 -->
+    <record id="rule_parameter_child_1_year_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">15204</field>
+        <field name="rule_parameter_id" ref="rule_parameter_child_1_year"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_child_1_year_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">15204</field>
+        <field name="rule_parameter_id" ref="rule_parameter_child_1_year"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_child_1_year_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">15204</field>
         <field name="rule_parameter_id" ref="rule_parameter_child_1_year"/>
@@ -771,6 +1199,16 @@
         <field name="name">Czech Republic: Child benefit 2nd tier / year</field>
         <field name="code">l10n_cz_child_2_year</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <record id="rule_parameter_child_2_year_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">22320</field>
+        <field name="rule_parameter_id" ref="rule_parameter_child_2_year"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_child_2_year_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">22320</field>
+        <field name="rule_parameter_id" ref="rule_parameter_child_2_year"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_child_2_year_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">22320</field>
@@ -789,6 +1227,16 @@
         <field name="code">l10n_cz_child_3_year</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <record id="rule_parameter_child_3_year_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">27840</field>
+        <field name="rule_parameter_id" ref="rule_parameter_child_3_year"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_child_3_year_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">27840</field>
+        <field name="rule_parameter_id" ref="rule_parameter_child_3_year"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_child_3_year_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">27840</field>
         <field name="rule_parameter_id" ref="rule_parameter_child_3_year"/>
@@ -805,6 +1253,17 @@
         <field name="name">Czech Republic: Bonus annual income test (6x min wage)</field>
         <field name="code">l10n_cz_bonus_min_income_year</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <!-- § 35c odst. 5 ZDP: 6 x the minimum wage (2023 17 300, 2024 18 900) -->
+    <record id="rule_parameter_bonus_min_income_year_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">103800</field>
+        <field name="rule_parameter_id" ref="rule_parameter_bonus_min_income_year"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_bonus_min_income_year_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">113400</field>
+        <field name="rule_parameter_id" ref="rule_parameter_bonus_min_income_year"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_bonus_min_income_year_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">124800</field>
@@ -829,6 +1288,17 @@
         <field name="code">l10n_cz_pension_max_year</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <!-- 2024 (zák. č. 349/2023 Sb.): 48 000 for penzijní spoření and životní pojištění together (§ 15a ZDP). 2023 capped EACH at 24 000 (§ 15 odst. 5 and 6 ZDP as worded to 2023), so the 2023 value is the cap per product and the annual reconciliation applies it to each -->
+    <record id="rule_parameter_pension_max_year_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">24000</field>
+        <field name="rule_parameter_id" ref="rule_parameter_pension_max_year"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_pension_max_year_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">48000</field>
+        <field name="rule_parameter_id" ref="rule_parameter_pension_max_year"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_pension_max_year_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">48000</field>
         <field name="rule_parameter_id" ref="rule_parameter_pension_max_year"/>
@@ -845,6 +1315,17 @@
         <field name="name">Czech Republic: Mortgage-interest deduction cap / year</field>
         <field name="code">l10n_cz_mortgage_max_year</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <!-- § 15 odst. 3 ZDP, unchanged 2023 and 2024 -->
+    <record id="rule_parameter_mortgage_max_year_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">150000</field>
+        <field name="rule_parameter_id" ref="rule_parameter_mortgage_max_year"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_mortgage_max_year_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">150000</field>
+        <field name="rule_parameter_id" ref="rule_parameter_mortgage_max_year"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_mortgage_max_year_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">150000</field>
@@ -871,6 +1352,22 @@
         <field name="code">l10n_cz_social_disc_rate</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <!-- § 7a-7c zák. č. 589/1992 Sb., inserted by zák. č. 216/2022 Sb. with effect from 1 February 2023: no discount for January 2023, 5 % from February; the conditions (1.5 x average wage, 1.15 % of it per hour, 8-30 h a week, 138 h a month) unchanged since -->
+    <record id="rule_parameter_social_disc_rate_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">0</field>
+        <field name="rule_parameter_id" ref="rule_parameter_social_disc_rate"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_social_disc_rate_2023_02" model="hr.rule.parameter.value">
+        <field name="parameter_value">5</field>
+        <field name="rule_parameter_id" ref="rule_parameter_social_disc_rate"/>
+        <field name="date_from" eval="datetime(2023, 2, 1).date()"/>
+    </record>
+    <record id="rule_parameter_social_disc_rate_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">5</field>
+        <field name="rule_parameter_id" ref="rule_parameter_social_disc_rate"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_social_disc_rate_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">5</field>
         <field name="rule_parameter_id" ref="rule_parameter_social_disc_rate"/>
@@ -887,6 +1384,16 @@
         <field name="name">Czech Republic: Social discount base cap (x avg wage)</field>
         <field name="code">l10n_cz_social_disc_base_mult</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <record id="rule_parameter_social_disc_base_mult_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">1.5</field>
+        <field name="rule_parameter_id" ref="rule_parameter_social_disc_base_mult"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_social_disc_base_mult_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">1.5</field>
+        <field name="rule_parameter_id" ref="rule_parameter_social_disc_base_mult"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_social_disc_base_mult_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">1.5</field>
@@ -905,6 +1412,16 @@
         <field name="code">l10n_cz_social_disc_hours_min</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <record id="rule_parameter_social_disc_hours_min_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">8</field>
+        <field name="rule_parameter_id" ref="rule_parameter_social_disc_hours_min"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_social_disc_hours_min_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">8</field>
+        <field name="rule_parameter_id" ref="rule_parameter_social_disc_hours_min"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_social_disc_hours_min_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">8</field>
         <field name="rule_parameter_id" ref="rule_parameter_social_disc_hours_min"/>
@@ -922,6 +1439,16 @@
         <field name="code">l10n_cz_social_disc_hours_max</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <record id="rule_parameter_social_disc_hours_max_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">30</field>
+        <field name="rule_parameter_id" ref="rule_parameter_social_disc_hours_max"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_social_disc_hours_max_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">30</field>
+        <field name="rule_parameter_id" ref="rule_parameter_social_disc_hours_max"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_social_disc_hours_max_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">30</field>
         <field name="rule_parameter_id" ref="rule_parameter_social_disc_hours_max"/>
@@ -938,6 +1465,16 @@
         <field name="name">Czech Republic: Social discount max hours/month</field>
         <field name="code">l10n_cz_social_disc_hours_month_max</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <record id="rule_parameter_social_disc_hours_month_max_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">138</field>
+        <field name="rule_parameter_id" ref="rule_parameter_social_disc_hours_month_max"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_social_disc_hours_month_max_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">138</field>
+        <field name="rule_parameter_id" ref="rule_parameter_social_disc_hours_month_max"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_social_disc_hours_month_max_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">138</field>
@@ -957,6 +1494,16 @@
         <field name="code">l10n_cz_social_disc_hourly_pct</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <record id="rule_parameter_social_disc_hourly_pct_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">1.15</field>
+        <field name="rule_parameter_id" ref="rule_parameter_social_disc_hourly_pct"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_social_disc_hourly_pct_2024" model="hr.rule.parameter.value">
+        <field name="parameter_value">1.15</field>
+        <field name="rule_parameter_id" ref="rule_parameter_social_disc_hourly_pct"/>
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_social_disc_hourly_pct_2025" model="hr.rule.parameter.value">
         <field name="parameter_value">1.15</field>
         <field name="rule_parameter_id" ref="rule_parameter_social_disc_hourly_pct"/>
@@ -972,6 +1519,12 @@
         <field name="name">Czechia: Gift deduction cap (% of the annual tax base)</field>
         <field name="code">l10n_cz_gift_max_pct</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <!-- § 15 odst. 1 ZDP: 30 % for 2022 and 2023 (zák. č. 128/2022 Sb.), as for 2024-2026 -->
+    <record id="rule_parameter_gift_max_pct_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">30</field>
+        <field name="rule_parameter_id" ref="rule_parameter_gift_max_pct"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_gift_max_pct_v" model="hr.rule.parameter.value">
         <field name="parameter_value">30</field>
@@ -1002,6 +1555,12 @@
         <field name="code">l10n_cz_prekazka_prostoj_pct</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <!-- §§ 207-209 ZP, unchanged in 2023 -->
+    <record id="rule_parameter_prekazka_prostoj_pct_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">80</field>
+        <field name="rule_parameter_id" ref="rule_parameter_prekazka_prostoj_pct"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_prekazka_prostoj_pct_v" model="hr.rule.parameter.value">
         <field name="parameter_value">80</field>
         <field name="rule_parameter_id" ref="rule_parameter_prekazka_prostoj_pct"/>
@@ -1013,6 +1572,11 @@
         <field name="code">l10n_cz_prekazka_povetrnost_pct</field>
         <field name="country_id" ref="base.cz"/>
     </record>
+    <record id="rule_parameter_prekazka_povetrnost_pct_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">60</field>
+        <field name="rule_parameter_id" ref="rule_parameter_prekazka_povetrnost_pct"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+    </record>
     <record id="rule_parameter_prekazka_povetrnost_pct_v" model="hr.rule.parameter.value">
         <field name="parameter_value">60</field>
         <field name="rule_parameter_id" ref="rule_parameter_prekazka_povetrnost_pct"/>
@@ -1023,6 +1587,11 @@
         <field name="name">Czechia: Employer obstacle — other (%)</field>
         <field name="code">l10n_cz_prekazka_jine_pct</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <record id="rule_parameter_prekazka_jine_pct_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">100</field>
+        <field name="rule_parameter_id" ref="rule_parameter_prekazka_jine_pct"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_prekazka_jine_pct_v" model="hr.rule.parameter.value">
         <field name="parameter_value">100</field>
@@ -1037,6 +1606,11 @@
         <field name="name">Czechia: Employer obstacle — short-time working, statutory minimum (%)</field>
         <field name="code">l10n_cz_prekazka_castecna_pct</field>
         <field name="country_id" ref="base.cz"/>
+    </record>
+    <record id="rule_parameter_prekazka_castecna_pct_2023" model="hr.rule.parameter.value">
+        <field name="parameter_value">60</field>
+        <field name="rule_parameter_id" ref="rule_parameter_prekazka_castecna_pct"/>
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
     </record>
     <record id="rule_parameter_prekazka_castecna_pct_v" model="hr.rule.parameter.value">
         <field name="parameter_value">60</field>

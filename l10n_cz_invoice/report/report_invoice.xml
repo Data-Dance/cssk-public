@@ -17,7 +17,7 @@
 
             Slovakia is the case that genuinely needs two lines: there DIČ and
             IČ DPH are different identifiers, and `l10n_sk_invoice` prints the
-            DIČ from `l10n_sk_base`'s own field.
+            DIČ from its own field (`l10n_sk_dic`, Odoo's `l10n_sk_peppol`).
         -->
 
         <!-- Payment symbols (variabilní/konstantní/specifický) in the info row -->

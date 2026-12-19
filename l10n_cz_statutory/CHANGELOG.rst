@@ -11,6 +11,13 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 Added
 ~~~~~
 
+- **The printout of a filing** (19.0.1.5.0): ``_l10n_cz_epo_print_data()`` on
+  the statutory submission mixin reads the filed XML (else the last export)
+  section by section, and the report layout
+  ``report_l10n_cz_epo_print`` prints it with the file's SHA-256. The form
+  modules caption their sections and attach the Print action. Ported to 18.0
+  as 18.0.1.4.0 on 2026-12-09.
+
 - ``res.company._l10n_cz_epo_nace()`` (19.0.1.3.5): the company's main
   activity as EPO's číselník Činnosti has it, a number of six digits (the
   CZ-NACE code filled up with zeros on the right). The income tax return and

@@ -353,8 +353,7 @@ class AccountMove(models.Model):
     def _compute_peppol_status(self):
         # Read the linked EDI messages as sudo: simply *viewing* a customer
         # invoice must not require edi.message access (EDI User/Manager). A
-        # normal accounting user sees the derived Peppol status badge; the
-        # "Send via Peppol" action stays gated to the EDI groups on the button.
+        # normal accounting user sees the derived Peppol status badge.
         for move in self:
             outbound = move.sudo().peppol_message_ids.filtered(
                 lambda m: m.direction == "out"
@@ -433,8 +432,61 @@ class AccountMove(models.Model):
     # Attachments (BG-24, cac:AdditionalDocumentReference)
     # ------------------------------------------------------------------
 
-    def _peppol_attachments_to_embed(self, attachments=None, pdf_raw=None):
-        """Split the files offered for embedding into (accepted, skipped).
+    def _peppol_invoice_pdf(self, pdf_values=None):
+        """The invoice's own PDF, to travel first in the e-invoice, as core's
+        UBL export embeds it: ``(values, to_link)`` with ``values`` a dict of
+        ``name``, ``raw`` and ``mimetype``.
+
+        The linked PDF if there is one; else ``pdf_values``, the PDF Send &
+        Print has just rendered and links itself afterwards; else one
+        rendered here with the report Send & Print would use, through core's
+        own ``_prepare_invoice_pdf_report``. That happens on the "Send via
+        Peppol" button and on posting with auto-send, where no PDF need exist
+        yet; ``to_link`` then holds the data for ``_peppol_link_invoice_pdf``,
+        called once the message exists, so that a send that fails leaves no
+        PDF behind and does not mark the invoice sent.
+        """
+        self.ensure_one()
+        pdf = self.invoice_pdf_report_id
+        if pdf:
+            return {"name": pdf.name, "raw": pdf.raw,
+                    "mimetype": pdf.mimetype or "application/pdf"}, None
+        if pdf_values and pdf_values.get("raw"):
+            return {"name": pdf_values["name"], "raw": pdf_values["raw"],
+                    "mimetype": pdf_values.get("mimetype")
+                    or "application/pdf"}, None
+        Send = self.env["account.move.send"]
+        data = {self: {"pdf_report": Send._get_default_pdf_report_id(self)}}
+        Send._prepare_invoice_pdf_report(data)
+        values = data[self]["pdf_attachment_values"]
+        return {"name": values["name"], "raw": values["raw"],
+                "mimetype": values["mimetype"]}, data
+
+    def _peppol_link_invoice_pdf(self, to_link):
+        """Link a PDF ``_peppol_invoice_pdf`` rendered, as Send & Print links
+        its own: the invoice keeps the very PDF its e-invoice carries, and a
+        later send embeds that one rather than a new rendering.
+
+        As superuser, like the message itself: the sender has passed
+        ``_peppol_check_send_access``, and an EDI Manager may send an invoice
+        they cannot write. A failure here is logged, never raised: the
+        e-invoice is already on its way, and posting with auto-send must not
+        stop over the copy kept on the invoice."""
+        self.ensure_one()
+        if not to_link or self.invoice_pdf_report_id:
+            return
+        try:
+            with self.env.cr.savepoint():
+                self.env["account.move.send"].sudo()._link_invoice_documents(
+                    {self.sudo(): to_link[self]})
+        except Exception:  # noqa: BLE001 - see the docstring
+            _logger.exception(
+                "Could not keep the Peppol invoice PDF on %s", self.name)
+
+    def _peppol_attachments_to_embed(self, attachments=None, pdf_raw=None,
+                                     removed=None):
+        """Split the files offered for embedding, besides the invoice PDF,
+        into (accepted, skipped).
 
         Offered are the invoice's extra attachments
         (``account.move.send._get_invoice_extra_attachments``: a module that
@@ -443,11 +495,16 @@ class AccountMove(models.Model):
         the button or on posting) plus ``attachments``, the files the user
         added in Send & Print.
 
-        The invoice's own PDF is never embedded, though core lists it among
-        the extras: the UBL is the invoice, and its picture only adds size.
-        A copy of it (``pdf_raw`` is the one Send & Print has just rendered
-        and not yet linked) is recognised by content and left out too, as is
-        any second copy of one file.
+        The invoice's own PDF is not among them, though core lists it among
+        the extras: ``_peppol_invoice_pdf`` supplies it and ``_peppol_emit``
+        puts it first. A copy of it (``pdf_raw`` is the one about to be
+        embedded when it is not linked) is recognised by content and left
+        out, as is any second copy of one file.
+
+        ``removed`` is ``(ids, names)`` of the extras the user took out in
+        Send & Print (rows core keeps with ``skip``); they stay out, matched
+        by id or by name as core's ``_get_mail_params`` leaves them out of
+        the e-mail. The button and posting have no dialog and pass none.
 
         Only non-empty files of the MIME types Peppol BIS 3 allows in
         ``mimeCode`` are accepted (core's ``SUPPORTED_FILE_TYPES``), and none
@@ -460,9 +517,15 @@ class AccountMove(models.Model):
             # environment of its first operand: without this, any attachment
             # id put in the wizard's list would be read and sent as superuser.
             attachments.with_env(self.env(su=False)).check_access("read")
+        extras = self.env["account.move.send"]._get_invoice_extra_attachments(
+            self)
+        if removed:
+            removed_ids, removed_names = removed
+            extras = extras.filtered(
+                lambda a: a.id not in removed_ids
+                and a.name not in removed_names)
         offered = (
-            self.env["account.move.send"]._get_invoice_extra_attachments(self)
-            | (attachments or Attachment)
+            extras | (attachments or Attachment)
         ) - self.invoice_pdf_report_id - self.ubl_cii_xml_id
         seen = {self.invoice_pdf_report_id.checksum} - {False}
         if pdf_raw:
@@ -482,17 +545,27 @@ class AccountMove(models.Model):
             lambda a: a.mimetype in SUPPORTED_FILE_TYPES and a.file_size)
         return accepted, unique - accepted
 
-    def _peppol_embed_attachments(self, xml_bytes, attachments):
+    def _peppol_embed_attachments(self, xml_bytes, attachments, invoice_pdf=None):
         """Return the UBL with each attachment inserted as a
-        ``cac:AdditionalDocumentReference`` (BG-24), in the given order.
+        ``cac:AdditionalDocumentReference`` (BG-24), in the given order, the
+        invoice PDF (``invoice_pdf``, a dict from ``_peppol_invoice_pdf``)
+        first.
 
         The node is the one core builds in ``account.move.send.
-        _postprocess_invoice_ubl_xml``; that method cannot be called as is,
-        because it always adds the invoice PDF. The ``cbc:ID`` (BT-122) is
-        the file name, made unique when two files share one.
+        _postprocess_invoice_ubl_xml``, ``cbc:DocumentTypeCode`` on the PDF
+        included where the builder gives one; that method cannot be called
+        as is, because it reads the wizard's data and filters the extras by
+        its own rules. The ``cbc:ID`` (BT-122) is the file name, made unique
+        when two files share one.
         """
         self.ensure_one()
-        if not attachments:
+        documents = [
+            {"name": a.name, "raw": a.raw, "mimetype": a.mimetype}
+            for a in attachments
+        ]
+        if invoice_pdf:
+            documents.insert(0, dict(invoice_pdf, invoice_pdf=True))
+        if not documents:
             return xml_bytes
         tree = etree.fromstring(xml_bytes)
         anchors = ATTACHMENT_ANCHORS.get(etree.QName(tree).localname, ())
@@ -511,20 +584,23 @@ class AccountMove(models.Model):
             (node.findtext("{*}ID") or "").strip()
             for node in tree.findall("{*}AdditionalDocumentReference")
         }
-        for attachment in attachments:
-            doc_id, n = attachment.name, 1
+        type_code = builder._get_document_type_code_node(self, vals)
+        for document in documents:
+            doc_id, n = document["name"], 1
             while doc_id in used:
                 n += 1
-                doc_id = f"{attachment.name} ({n})"
+                doc_id = f"{document['name']} ({n})"
             used.add(doc_id)
             node = dict_to_xml({
                 "_tag": "cac:AdditionalDocumentReference",
                 "cbc:ID": {"_text": doc_id},
+                "cbc:DocumentTypeCode": (
+                    type_code if document.get("invoice_pdf") else None),
                 "cac:Attachment": {
                     "cbc:EmbeddedDocumentBinaryObject": {
-                        "_text": base64.b64encode(attachment.raw).decode(),
-                        "mimeCode": attachment.mimetype,
-                        "filename": attachment.name,
+                        "_text": base64.b64encode(document["raw"]).decode(),
+                        "mimeCode": document["mimetype"],
+                        "filename": document["name"],
                     },
                 },
             }, nsmap=nsmap)
@@ -565,15 +641,16 @@ class AccountMove(models.Model):
             self.check_access("write")
 
     def _peppol_emit(self, queue_send=True, raise_on_error=True,
-                     attachments=None, pdf_raw=None):
+                     attachments=None, pdf_values=None, removed=None):
         """Generate the BIS3 UBL and create the outbound edi.message in
         state='ready'. When ``queue_send``, also dispatch it via the provider
         transport hook; otherwise leave it for manual send.
 
-        The invoice's extra attachments are embedded, never its PDF;
+        The invoice's PDF is embedded first, then its extra attachments;
         ``attachments`` adds the files chosen in Send & Print, and
-        ``pdf_raw`` is the PDF Send & Print has just rendered, so that a copy
-        of it is recognised (see ``_peppol_attachments_to_embed``). The
+        ``pdf_values`` is the PDF Send & Print has just rendered and not yet
+        linked (see ``_peppol_invoice_pdf``), and ``removed`` the extras the
+        user took out there (see ``_peppol_attachments_to_embed``). The
         message keeps the very document that is sent.
 
         Generation failures propagate when ``raise_on_error`` (default);
@@ -626,9 +703,11 @@ class AccountMove(models.Model):
         provider = self._peppol_provider()
         try:
             xml_bytes, filename = self._peppol_generate_ubl()
+            invoice_pdf, pdf_to_link = self._peppol_invoice_pdf(pdf_values)
             embedded, skipped = self._peppol_attachments_to_embed(
-                attachments, pdf_raw=pdf_raw)
-            xml_bytes = self._peppol_embed_attachments(xml_bytes, embedded)
+                attachments, pdf_raw=invoice_pdf["raw"], removed=removed)
+            xml_bytes = self._peppol_embed_attachments(
+                xml_bytes, embedded, invoice_pdf=invoice_pdf)
             # Measured as stored, and so as sent: _store_xml re-indents.
             xml_bytes = self.env["edi.message"]._beautify_xml(xml_bytes)
             self._peppol_check_payload_size(
@@ -681,6 +760,7 @@ class AccountMove(models.Model):
         msg._store_xml(xml_str, filename=filename)
         if queue_send:
             self.sudo()._peppol_send(msg)
+        self._peppol_link_invoice_pdf(pdf_to_link)
 
         link = Markup(
             '<a href="#" data-oe-model="edi.message" data-oe-id="%d">%s</a>'
@@ -696,9 +776,8 @@ class AccountMove(models.Model):
             "link": link,
             "state": _("queued") if queue_send else _("awaiting manual send"),
         }
-        if embedded:
-            body += Markup("<br/>") + escape(
-                _("Attached: %s", ", ".join(embedded.mapped("name"))))
+        body += Markup("<br/>") + escape(_("Attached: %s", ", ".join(
+            [invoice_pdf["name"]] + embedded.mapped("name"))))
         if skipped:
             # Peppol BIS 3 allows a short list of file types (and a format
             # may embed none); what stays out is said aloud, not dropped.
@@ -716,7 +795,7 @@ class AccountMove(models.Model):
         try:
             self.message_post(body=_(
                 "Not sent via Peppol: the e-invoice could not be generated. "
-                "%(error)s Correct it and use Send via Peppol.",
+                "%(error)s Correct it and send it again with Send.",
                 error=str(error)))
             self.activity_schedule(
                 "mail.mail_activity_data_warning",
@@ -737,6 +816,23 @@ class AccountMove(models.Model):
         manual button is the default flow."""
         return self.company_id.sudo().peppol_auto_send
 
+    def write(self, vals):
+        res = super().write(vals)
+        if vals.get("partner_id"):
+            self._peppol_supplier_chosen()
+        return res
+
+    def _peppol_supplier_chosen(self):
+        """The message a vendor bill came from names the bill's supplier, and
+        stops warning once there is one."""
+        bills = self.filtered(
+            lambda m: m.move_type in ("in_invoice", "in_refund") and m.partner_id)
+        # sudo: whoever edits the bill need not be an EDI manager.
+        for msg in bills.sudo().peppol_message_ids.filtered(
+                lambda m: m.direction == "in" and m.state == "done"):
+            if msg.partner_id != msg.peppol_move_id.partner_id:
+                msg._peppol_follow_bill(msg.peppol_move_id)
+
     def action_post(self):
         res = super().action_post()
         for move in self.filtered(lambda m: m._peppol_is_eligible()):
@@ -754,12 +850,49 @@ class AccountMove(models.Model):
     # Reset to draft / cancel
     # ------------------------------------------------------------------
 
+    def _peppol_outbound_taken(self):
+        """The outbound message of this invoice that is on its way or at the
+        customer, or an empty recordset: queued, accepted by the access point,
+        or delivered. While there is one the e-invoice is not offered again.
+
+        Delivered from a sandbox does not count, that document reached nobody
+        and may still go to production; nor does one withdrawn or failed."""
+        self.ensure_one()
+        return self.sudo().peppol_message_ids.filtered(
+            lambda m: m.direction == "out" and (
+                m.state in ("queued", "sent")
+                or (m.state == "done" and not m.is_test_mode))
+        )[:1]
+
+    def _peppol_transmitted(self):
+        """The outbound message that keeps this posted invoice posted: handed
+        to the production network, from which there is no recall."""
+        self.ensure_one()
+        if (self.state != "posted"
+                or self.move_type not in ("out_invoice", "out_refund")):
+            return self.env["edi.message"]
+        return self.sudo().peppol_message_ids.filtered(
+            lambda m: m.direction == "out"
+            and m.state in ("sent", "done")
+            and not m.is_test_mode
+        )[:1]
+
+    @api.depends("peppol_message_ids.state", "peppol_message_ids.direction",
+                 "peppol_message_ids.is_test_mode")
+    def _compute_show_reset_to_draft_button(self):
+        """No button where ``_peppol_refuse_if_transmitted`` would refuse."""
+        super()._compute_show_reset_to_draft_button()
+        for move in self:
+            if move.show_reset_to_draft_button and move._peppol_transmitted():
+                move.show_reset_to_draft_button = False
+
     def _check_draftable(self):
         """Reset to draft, and with it Cancel (``button_cancel`` resets a
         posted entry first) and deleting a posted one, all come here."""
         super()._check_draftable()
         self._peppol_refuse_if_transmitted()
         self._peppol_withdraw_unsent()
+        self._peppol_drop_sandbox_sent()
 
     def _peppol_refuse_if_transmitted(self):
         """A posted invoice whose e-invoice the access point has taken stays
@@ -775,15 +908,8 @@ class AccountMove(models.Model):
         states = dict(
             self.env["edi.message"]._fields["state"]._description_selection(
                 self.env))
-        for move in self.filtered(
-            lambda m: m.state == "posted"
-            and m.move_type in ("out_invoice", "out_refund")
-        ):
-            gone = move.sudo().peppol_message_ids.filtered(
-                lambda m: m.direction == "out"
-                and m.state in ("sent", "done")
-                and not m.is_test_mode
-            )[:1]
+        for move in self:
+            gone = move._peppol_transmitted()
             if gone:
                 raise UserError(_(
                     "%(name)s cannot be reset to draft or cancelled: its "
@@ -834,9 +960,38 @@ class AccountMove(models.Model):
         messages._edi_cancel(
             reason=_("The invoice was reset to draft or cancelled."))
 
+    def _peppol_drop_sandbox_sent(self):
+        """Stop following the sandbox transmissions of these invoices.
+
+        One still ``sent`` would otherwise count as on its way, and the
+        invoice, edited and posted again, could not be sent until the sandbox
+        reported a delivery that matters to nobody."""
+        messages = self.filtered(
+            lambda m: m.move_type in ("out_invoice", "out_refund")
+        ).sudo().peppol_message_ids.filtered(
+            lambda m: m.direction == "out" and m.state == "sent"
+            and m.is_test_mode
+        )
+        if not messages:
+            return
+        try:
+            messages.lock_for_update(allow_referencing=True)
+        except LockError:
+            raise UserError(_(
+                "The e-invoice of this invoice is being updated right now. "
+                "Try again in a moment."
+            )) from None
+        messages.write({"state": "cancelled"})
+        for message in messages:
+            message.message_post(body=_(
+                "The invoice was reset to draft or cancelled. This document "
+                "went to a test environment only and is no longer followed."))
+
     def action_peppol_send(self):
-        """Manual button: emit + queue a Peppol BIS3 document for a posted
-        customer invoice/refund."""
+        """Emit + queue a Peppol BIS3 document for posted customer invoices
+        and credit notes, without the Send dialog. No button calls it: in the
+        interface an e-invoice goes out through Send (``account.move.send``)
+        or on posting. Kept for server actions and custom code."""
         for move in self:
             if not move._peppol_is_eligible():
                 raise UserError(

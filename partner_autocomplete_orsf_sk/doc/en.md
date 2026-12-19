@@ -1,7 +1,7 @@
 ---
 title: Partner Autocomplete from the Slovak Registers (ORSF)
 summary: Fills Slovak contacts from the state registers through ORSF — identity, address, IČ DPH, DIČ, register entry, status and activities — and refreshes many contacts at once.
-verified: 19.0.1.4.2
+verified: 19.0.1.4.3
 ---
 
 ## What it is for {#purpose}
@@ -48,7 +48,7 @@ value follows.
 | Mapping | Standard field | Provided by |
 |---|---|---|
 | IČO | *Company ID* | Odoo |
-| DIČ | DIČ | [module:l10n_sk_base](module:l10n_sk_base) |
+| DIČ | DIČ | `l10n_sk_peppol` (Odoo) |
 | SK NACE | NACE (main activity) | [module:partner_nace](module:partner_nace) |
 | Právna forma, Register, Registrový súd, Číslo zápisu, Stav subjektu, Veľkostná kategória, Dátum vzniku, Dátum zániku | the register fields of the same names | [module:l10n_sk_trade_registry](module:l10n_sk_trade_registry) |
 | Druh registrácie DPH (§), Platiteľ DPH od | Druh registrácie DPH, Platiteľ DPH od | [module:l10n_sk_vat_registration](module:l10n_sk_vat_registration) |
@@ -124,9 +124,9 @@ person with no parent company (a sole trader) — the same rule as **Update**.
 **Fill missing DIČ from ORSF** writes the DIČ into contacts whose **DIČ** is
 empty and changes nothing else — no name, address or IČ DPH. A DIČ already on
 a contact, typed by hand or not, is never overwritten, so the action can be
-run again at any time. It needs
-[module:l10n_sk_base](module:l10n_sk_base), which adds the field; without it
-the action only says so. A notification counts the contacts filled, the IČOs
+run again at any time. It needs Odoo's
+*Slovak - E-Invoicing (Peppol)* module (`l10n_sk_peppol`), which adds the
+field; without it the action only says so. A notification counts the contacts filled, the IČOs
 not in the register, those with no DIČ published and those without a usable
 IČO.
 

@@ -1,7 +1,7 @@
 ---
 title: Kontrolný výkaz DPH (KV DPH)
 summary: Slovenský kontrolný výkaz DPH — oddiely A.1 až D.2 vypočítané z účtovníctva, skontrolované podľa požiadaviek tlačiva a exportované ako XML Finančnej správy vo vzore platnom pre dané obdobie.
-verified: 19.0.2.14.0
+verified: 19.0.2.14.1
 ---
 
 ## Na čo slúži {#purpose}
@@ -228,7 +228,9 @@ a podajte dodatočné daňové priznanie a kontrolný výkaz.
 Pred vytvorením súboru export zastaví a vymenuje chybné doklady, ak:
 
 - riadok v A.2, B.2 alebo B.3.2 nemá IČ DPH druhej strany alebo má iné ako
-  slovenské (tieto oddiely prijmú len `SK` + 10 číslic);
+  slovenské (tieto oddiely prijmú len `SK` + 10 číslic). Ak druhá strana nie
+  je registrovaná pre DPH, nezadávajte namiesto neho DIČ: na doklade je chybná
+  daň a treba ju opraviť;
 - číslo dokladu je dlhšie ako 32 znakov, ktoré tlačivo dovoľuje (medzery sa
   odstránia automaticky; číslo sa neskracuje, lebo finančná správa ho páruje
   s podaním dodávateľa);

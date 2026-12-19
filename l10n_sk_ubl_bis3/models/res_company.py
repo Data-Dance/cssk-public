@@ -12,12 +12,13 @@ class ResCompany(models.Model):
         Core creates the company's partner from a fixed list of values —
         ``name``, ``vat``, ``country_id`` and a few more, never the DIČ — and
         flushes it, so ``peppol_eas`` is computed before the related
-        ``l10n_sk_dic`` is written through. With an IČ DPH that yields
-        ``9950:<IČ DPH>``; without one, core falls back to the first SK code,
-        which is also ``9950``, with no endpoint at all. When the DIČ arrives a
-        moment later, ``9950`` is a valid SK code and the compute treats it as
-        chosen, so one save on the company form leaves the partner on a scheme
-        nobody picked, while the same values on a contact give ``0245``.
+        ``income_tax_id`` writes the DIČ through to it. With an IČ DPH that
+        yields ``9950:<IČ DPH>`` — unless ``l10n_sk_peppol``'s compute has
+        derived the DIČ from it first, in which case the partner is already on
+        ``0245`` and this does nothing. When a DIČ that differs from that
+        derivation arrives a moment later, ``9950`` is a valid SK code and the
+        compute treats it as chosen, so one save on the company form would
+        leave the partner on a scheme nobody picked.
 
         Only partners core created here are moved. A ``partner_id`` passed in
         is an existing contact, and its scheme may well be a decision.

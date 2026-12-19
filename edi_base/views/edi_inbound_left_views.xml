@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edi_inbound_left_list" model="ir.ui.view">
+        <field name="name">edi.inbound.left.list</field>
+        <field name="model">edi.inbound.left</field>
+        <field name="arch" type="xml">
+            <list string="Left at Provider" create="0" edit="0">
+                <field name="create_date"/>
+                <field name="provider"/>
+                <field name="name"/>
+                <field name="doc_family"/>
+                <field name="message_type"/>
+                <field name="sender"/>
+                <field name="receiver"/>
+                <field name="raw_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_edi_inbound_left_search" model="ir.ui.view">
+        <field name="name">edi.inbound.left.search</field>
+        <field name="model">edi.inbound.left</field>
+        <field name="arch" type="xml">
+            <search string="Left at Provider">
+                <field name="name"/>
+                <field name="message_type"/>
+                <field name="sender"/>
+                <field name="receiver"/>
+                <field name="raw_id"/>
+                <filter name="unrecognised" string="Not recognised"
+                    domain="[('message_type', '=', False)]"/>
+                <separator/>
+                <filter name="group_type" string="Message Type" domain="[]"
+                    context="{'group_by': 'message_type'}"/>
+                <filter name="group_provider" string="Provider" domain="[]"
+                    context="{'group_by': 'provider'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_edi_inbound_left" model="ir.actions.act_window">
+        <field name="name">Left at Provider</field>
+        <field name="res_model">edi.inbound.left</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing was left at a provider</p>
+            <p>
+                When the settings name the document types to receive, documents
+                of any other type stay in the provider's mailbox, unconfirmed,
+                and are listed here for as long as they wait there. An EDI
+                manager can delete an entry to have that document looked at
+                again on the next download.
+            </p>
+        </field>
+    </record>
+</odoo>

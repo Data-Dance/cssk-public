@@ -59,10 +59,11 @@ odberatelia na faktúre bežne očakávajú.
 
 ## Nastavenie {#setup}
 
-1. **Vyplňte DIČ — odberateľa aj vlastné.** Na kontakte pole **DIČ** (pridáva
-   ho modul [module:l10n_sk_base](module:l10n_sk_base)); pre vašu spoločnosť
-   to isté pole na formulári spoločnosti (*Nastavenia → Spoločnosti*). Z IČ DPH
-   sa neodvodzuje, takže pri prázdnom poli hlavička riadok DIČ nemá.
+1. **Vyplňte DIČ — odberateľa aj vlastné.** Na kontakte pole **DIČ** (z modulu
+   Odoo *Slovak - E-Invoicing (Peppol)*); pre vašu spoločnosť pole **DIČ** na
+   formulári spoločnosti (*Nastavenia → Spoločnosti*). Prázdne DIČ Odoo doplní
+   z IČ DPH bez predpony `SK`; bez DIČ aj bez slovenského IČ DPH hlavička
+   riadok DIČ nemá.
 2. **Platobné symboly** pochádzajú z modulu
    [module:l10n_cssk_payment_symbols](module:l10n_cssk_payment_symbols), ktorý
    sa nainštaluje spolu s týmto modulom. Jeho nastavenia určujú, ako sa tvorí

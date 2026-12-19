@@ -242,7 +242,7 @@ class VehicleTaxReturn(models.Model):
 
     def _l10n_sk_dmv_dic_ok(self):
         self.ensure_one()
-        return bool(re.fullmatch(r'[0-9]{10}', self.company_id.l10n_sk_dic or ''))
+        return bool(re.fullmatch(r'[0-9]{10}', self.company_id.income_tax_id or ''))
 
     def _l10n_sk_dmv_missing_address(self):
         """The fields of the registered office the form needs and the company
@@ -355,7 +355,7 @@ class VehicleTaxReturn(models.Model):
         company, version = self.company_id, self.version_id
         template = version.xml_template_ref_id
         return {'company': company.id, 'year': self.year,
-            'company_facts': {'name': company.name, 'dic': company.l10n_sk_dic,
+            'company_facts': {'name': company.name, 'dic': company.income_tax_id,
                 'street': company.street, 'street2': company.street2 or '',
                 'split_street': list(split_street(company)), 'zip': company.zip,
                 'city': company.city, 'country': company.country_id.name,

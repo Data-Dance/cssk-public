@@ -105,3 +105,45 @@ msgstr "%(company)s podáva ako právnická osoba, ale oprávnená osoba (Opráv
 #: code:addons/l10n_cz_statutory/models/cssk_statutory_submission.py:0
 msgid "%(company)s files as a natural person (typ_ds F), but its first name and surname (Jméno, Příjmení) are not filled in on the company."
 msgstr "%(company)s podáva ako fyzická osoba (typ_ds F), ale meno a priezvisko (Jméno, Příjmení) nie sú pri spoločnosti vyplnené."
+
+#. module: l10n_cz_statutory
+#. odoo-python
+#: code:addons/l10n_cz_statutory/models/l10n_cz_epo_print.py:0
+msgid "%s has no exported XML to print. Export it first."
+msgstr "%s nemá žiadne exportované XML na tlač. Najprv ho exportujte."
+
+#. module: l10n_cz_statutory
+#: model_terms:ir.ui.view,arch_db:l10n_cz_statutory.report_l10n_cz_epo_print
+msgid ", DIČ"
+msgstr ""
+
+#. module: l10n_cz_statutory
+#: model_terms:ir.ui.view,arch_db:l10n_cz_statutory.report_l10n_cz_epo_print
+msgid "<b>Neodesláno.</b> Tisk posledního exportovaného XML, nikoli podaného."
+msgstr ""
+
+#. module: l10n_cz_statutory
+#: model_terms:ir.ui.view,arch_db:l10n_cz_statutory.report_l10n_cz_epo_print
+msgid "Označeno jako podané"
+msgstr ""
+
+#. module: l10n_cz_statutory
+#: model_terms:ir.ui.view,arch_db:l10n_cz_statutory.report_l10n_cz_epo_print
+msgid "SHA-256"
+msgstr ""
+
+#. module: l10n_cz_statutory
+#: model_terms:ir.ui.view,arch_db:l10n_cz_statutory.report_l10n_cz_epo_print
+msgid "Soubor"
+msgstr ""
+
+#. module: l10n_cz_statutory
+#. odoo-python
+#: code:addons/l10n_cz_statutory/models/l10n_cz_epo_print.py:0
+msgid "The XML %(name)s cannot be read: %(error)s"
+msgstr "XML %(name)s nemožno prečítať: %(error)s"
+
+#. module: l10n_cz_statutory
+#: model_terms:ir.ui.view,arch_db:l10n_cz_statutory.report_l10n_cz_epo_print
+msgid "Číslo podání"
+msgstr ""

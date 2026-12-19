@@ -1,7 +1,7 @@
 ---
 title: Slovak withholding tax notice
 summary: Resident dividends and author income, actual settlements, OZN4311v26 and Annex A.
-verified: 19.0.1.3.1
+verified: 19.0.1.3.2
 ---
 
 ## What it is for {#purpose}

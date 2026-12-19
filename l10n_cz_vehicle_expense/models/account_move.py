@@ -1,10 +1,14 @@
 # Copyright 2026 Data Dance s.r.o.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import _, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
-from .account_tax import PAR72_VAT_LIMIT
+from .account_tax import (
+    PAR72_REPEALED_FROM,
+    PAR72_TRANSITION_FROM,
+    PAR72_VAT_LIMIT,
+)
 
 
 class AccountMove(models.Model):
@@ -19,6 +23,96 @@ class AccountMove(models.Model):
              "VAT (odst. 4), so the later bills need the car to know what "
              "the earlier ones used. Without a car the bill is capped on "
              "its own.")
+    l10n_cz_par72_usable_date = fields.Date(
+        string="Uvedeno do stavu způsobilého k užívání", copy=False,
+        help="The day the car, or the technical improvement this bill is "
+             "for, was made fit for use. From 1. 1. 2027 the limit of "
+             "420 000 Kč is repealed (zákon č. 180/2026 Sb.): it no longer "
+             "applies to a bill whose car or improvement is made usable "
+             "from that day, even where the bill is older (§ 33 odst. 5 of "
+             "that act). Left empty, the bill is taken to be usable when "
+             "it was made.")
+    l10n_cz_par72_increase_due = fields.Boolean(
+        string="Navýšení odpočtu (§ 33 odst. 6 zák. 180/2026)",
+        compute="_compute_l10n_cz_par72_increase_due",
+        search="_search_l10n_cz_par72_increase_due",
+        help="This bill deducted VAT up to the limit of 420 000 Kč, but its "
+             "car or improvement is made usable from 1. 1. 2027, where the "
+             "limit does not apply. The deduction may be raised to the full "
+             "VAT in a dodatečné přiznání for the period of the original "
+             "deduction, by 31. 1. 2027.")
+
+    def _l10n_cz_par72_arose(self):
+        """The day the right to deduct arose: the supply was made."""
+        self.ensure_one()
+        return self.taxable_supply_date or self.invoice_date or self.date
+
+    def _l10n_cz_par72_applies(self):
+        """Whether the limit of § 72 odst. 3 and 4 applies to this document.
+
+        * A right to deduct arising from 1. 1. 2027 has no limit: the
+          paragraphs are repealed.
+        * A right that arose from 1. 1. 2024, for a car or an improvement
+          made usable from 1. 1. 2027, has none either (§ 33 odst. 5).
+        * A credit note follows the bill it corrects, and one of a car whose
+          documents were capped stays in the limit: a change of the
+          deduction takes the amount of § 72 odst. 3 or 4 into account
+          (§ 33 odst. 4).
+        """
+        self.ensure_one()
+        if self.move_type == "in_refund":
+            origin = self.reversed_entry_id
+            if origin:
+                return origin._l10n_cz_par72_applies()
+            car = self.l10n_cz_selected_car_id
+            if car and (car._l10n_cz_posted_moves() - self._origin - self
+                        ).filtered(lambda m: m.move_type == "in_invoice"
+                                   and m._l10n_cz_par72_applies()):
+                return True
+        arose = self._l10n_cz_par72_arose()
+        if arose and arose >= PAR72_REPEALED_FROM:
+            return False
+        usable = self.l10n_cz_par72_usable_date
+        if usable and usable >= PAR72_REPEALED_FROM and (
+                not arose or arose >= PAR72_TRANSITION_FROM):
+            return False
+        return True
+
+    @api.depends("state", "move_type", "l10n_cz_par72_usable_date",
+                 "taxable_supply_date", "invoice_date", "date",
+                 "line_ids.balance", "line_ids.tax_repartition_line_id")
+    def _compute_l10n_cz_par72_increase_due(self):
+        for move in self:
+            move.l10n_cz_par72_increase_due = move._l10n_cz_par72_increase()
+
+    def _l10n_cz_par72_increase(self):
+        """§ 33 odst. 6: a deduction claimed under the limit for a car made
+        usable from 1. 1. 2027. Only a bill that did lose VAT to the limit
+        counts."""
+        self.ensure_one()
+        if self.state != "posted" or self.move_type != "in_invoice":
+            return False
+        arose = self._l10n_cz_par72_arose()
+        usable = self.l10n_cz_par72_usable_date
+        if not (arose and usable and usable >= PAR72_REPEALED_FROM
+                and PAR72_TRANSITION_FROM <= arose < PAR72_REPEALED_FROM):
+            return False
+        undeducted = self._l10n_cz_par72_tax_lines().filtered(
+            lambda l: not l.tax_repartition_line_id.factor)
+        return not self.company_id.currency_id.is_zero(
+            sum(undeducted.mapped("balance")))
+
+    def _search_l10n_cz_par72_increase_due(self, operator, value):
+        if operator not in ("in", "not in"):
+            return NotImplemented
+        candidates = self.search([
+            ("move_type", "=", "in_invoice"), ("state", "=", "posted"),
+            ("l10n_cz_par72_usable_date", ">=", PAR72_REPEALED_FROM)])
+        due = candidates.filtered(lambda m: m._l10n_cz_par72_increase())
+        positive = True in value
+        if operator == "not in":
+            positive = not positive
+        return [("id", "in" if positive else "not in", due.ids)]
 
     def _l10n_cz_par72_tax_lines(self):
         """The car-tax lines of these documents: both legs of the input
@@ -80,6 +174,8 @@ class AccountMove(models.Model):
             # Never more than the VAT of the document itself, whatever the
             # lines of the bill were made to say.
             return currency.round(min(vat, vat * deducted / charged))
+        if not self._l10n_cz_par72_applies():
+            return vat
         refund = (self.move_type == "in_refund") != bool(reverse)
         signed = -vat if refund else vat
         charged = deducted = 0.0
@@ -87,7 +183,10 @@ class AccountMove(models.Model):
         if not car:
             return min(vat, PAR72_VAT_LIMIT)
         if car:
-            others = car._l10n_cz_posted_moves() - self._origin - self
+            # Only what the limit applied to adds up (§ 72 odst. 4): a bill
+            # outside it (zákon č. 180/2026 Sb.) used none of the limit.
+            others = (car._l10n_cz_posted_moves() - self._origin - self
+                      ).filtered(lambda m: m._l10n_cz_par72_applies())
             for line in others._l10n_cz_par72_tax_lines():
                 charged += line.balance
                 if line.tax_repartition_line_id.factor > 0:
@@ -143,7 +242,8 @@ class AccountMove(models.Model):
 
     def write(self, vals):
         res = super().write(vals)
-        if "l10n_cz_selected_car_id" in vals:
+        if {"l10n_cz_selected_car_id", "l10n_cz_par72_usable_date",
+                "taxable_supply_date"} & set(vals):
             self.action_l10n_cz_par72_recompute()
         return res
 

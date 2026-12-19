@@ -1,7 +1,7 @@
 import logging
 from datetime import timedelta
 
-from odoo import _, fields, models
+from odoo import _, api, fields, models
 
 _logger = logging.getLogger(__name__)
 
@@ -30,6 +30,77 @@ class AccountMove(models.Model):
         "accounting history imported from a system that records the two dates "
         "separately.",
     )
+
+    # ------------------------------------------------------------------
+    # Slovak sales: an empty taxable supply date becomes the invoice date
+    # ------------------------------------------------------------------
+    #: Receipts are left out: they carry no § 74 contents of their own.
+    CSSK_SUPPLY_DATE_FILL_TYPES = ("out_invoice", "out_refund")
+
+    @api.depends("country_code", "move_type")
+    def _compute_taxable_supply_date_placeholder(self):
+        """Say on the draft what confirming will do with an empty date."""
+        super()._compute_taxable_supply_date_placeholder()
+        for move in self:
+            if (move.country_code == "SK"
+                    and move.move_type in self.CSSK_SUPPLY_DATE_FILL_TYPES):
+                move.taxable_supply_date_placeholder = _("Invoice Date")
+
+    def _cssk_fill_supply_date(self, soft=True):
+        """Give Slovak customer invoices and credit notes about to be posted
+        the invoice date as their taxable supply date, where none was entered.
+
+        § 74 ods. 1 písm. d) ZDPH asks for the date of supply only where it
+        differs from the issue date, so an empty field already MEANS the issue
+        date. Writing it down makes that assumption visible on the document
+        and in the lists. 19.0's ``l10n_sk`` leaves the field empty; 20.0
+        defaults it while drafting, which keeps a stale date when the invoice
+        date moves afterwards. Here the invoice date is final.
+
+        Left empty:
+
+        * vendor bills, where the date may decide the period of the deduction
+          (``res.company.cssk_vat_claim_period_basis``);
+        * a document whose accounting date is, or is about to be moved by a
+          lock date to, another month than its invoice date. An empty date
+          reports it in the period of the accounting date; filling it in would
+          take it out of the open return and put it in a closed one, unseen.
+        * a future document that ``soft`` posting only schedules: it is filled
+          when it is posted.
+
+        The accounting date and the currency rate are protected: both are
+        computed from this field among others, and a value entered by hand
+        must survive.
+        """
+        today = fields.Date.context_today(self)
+        for move in self:
+            if (move.country_code != "SK"
+                    or move.move_type not in self.CSSK_SUPPLY_DATE_FILL_TYPES
+                    or move.state != "draft"
+                    or move.taxable_supply_date):
+                continue
+            # Core sets an empty invoice date to today in the same call, and
+            # the accounting date with it.
+            supply_date = move.invoice_date or today
+            if move.invoice_date:
+                if soft and move.date > today:
+                    continue
+                if (move.date.year, move.date.month) != (
+                        supply_date.year, supply_date.month):
+                    continue
+            if move._get_violated_lock_dates(
+                    supply_date, move._affect_tax_report()):
+                continue
+            protected = [self._fields["date"],
+                         self._fields["invoice_currency_rate"]]
+            with self.env.protecting(protected, move):
+                move.with_context(
+                    skip_is_manually_modified=True,
+                ).taxable_supply_date = supply_date
+
+    def _post(self, soft=True):
+        self._cssk_fill_supply_date(soft=soft)
+        return super()._post(soft=soft)
 
     def _cssk_rate_date(self):
         """The date whose VAT rates governed this document.

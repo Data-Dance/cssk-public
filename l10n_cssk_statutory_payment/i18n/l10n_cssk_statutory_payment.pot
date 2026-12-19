@@ -1,0 +1,848 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cssk_statutory_payment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-05 18:12+0000\n"
+"PO-Revision-Date: 2026-12-05 18:12+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/account_bank_statement_line.py:0
+msgid "%(count)s lines booked."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/account_bank_statement_line.py:0
+msgid "%(found)s of %(total)s lines have a statutory payment type."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_coverage_view_form
+msgid "<span class=\"o_stat_text\">Not booked</span>"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_coverage_view_form
+msgid "<span class=\"o_stat_text\">Outgoing, no type</span>"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_coverage_view_form
+msgid "<span class=\"o_stat_text\">Unmatched</span>"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__account_id
+msgid "Account"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__active
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__active
+msgid "Active"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+msgid ""
+"Amounts paid for the month the payment belongs to. * Expected every month "
+"from the first month paid."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_rule__direction__any
+msgid "Any"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__country_id
+msgid ""
+"Applies only to companies of this country (their fiscal country). Empty: "
+"every company."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_rule_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_type_view_form
+msgid "Archived"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_type__category__bank
+msgid "Bank"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model,name:l10n_cssk_statutory_payment.model_account_bank_statement_line
+msgid "Bank Statement Line"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_bank_fee
+msgid "Bank fees"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__line_count
+msgid "Bank lines"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__unmatched_count
+msgid ""
+"Bank lines in the range still on the suspense account: no document, no "
+"statutory booking."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__matched_percent
+msgid "Bank lines matched"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__auto_book
+msgid "Book automatically"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.res_config_settings_view_form
+msgid ""
+"Book recognised payroll, tax and insurance payments to their accounts as "
+"soon as the bank statement is imported."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.actions.server,name:l10n_cssk_statutory_payment.cssk_action_statutory_book
+msgid "Book statutory payments"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_res_company__cssk_statutory_auto_book
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_res_config_settings__cssk_statutory_auto_book
+msgid "Book statutory payments on import"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__account_code_prefix
+msgid ""
+"Booking goes to the company's first account whose code starts with this "
+"prefix, unless an account is set below. The Czech and Slovak charts share "
+"their classes (331, 336, 342, 343 ...), so one prefix serves both."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__category
+msgid "Category"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__code
+msgid "Code"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__constant_symbols
+msgid ""
+"Comma-separated constant symbols, any of which matches; leading zeros are "
+"ignored."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model,name:l10n_cssk_statutory_payment.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__company_id
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__company_id
+msgid "Company"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_rule_view_form
+msgid "Conditions (all that are set must hold)"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model,name:l10n_cssk_statutory_payment.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__constant_symbols
+msgid "Constant Symbols"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__iban_pattern
+msgid "Counterparty IBAN (regex)"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__country_id
+msgid "Country"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__create_uid
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__create_uid
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__create_date
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__create_date
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_line_view_search
+msgid "Date"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__account_code_prefix
+msgid "Default account (code prefix)"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__direction
+msgid "Direction"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_bank_statement_line__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__company_id
+msgid "Empty: every company."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__expected_monthly
+msgid "Expected every month"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_account_bank_statement_line__cssk_payment_period
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_account_move_line__cssk_payment_period
+msgid "First day of the month, quarter or year the payment belongs to."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__date_from
+msgid "From"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_health_insurance
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_type__category__health
+msgid "Health insurance"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_bank_statement_line__id
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_move_line__id
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__id
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__id
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__id
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_income_tax
+msgid "Income tax"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_rule__direction__incoming
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_line_view_search
+msgid "Incoming"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_line_view_search
+msgid "Journal"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model,name:l10n_cssk_statutory_payment.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__label_pattern
+msgid "Label (regex)"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__write_uid
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__write_uid
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__write_date
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__write_date
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__auto_book
+msgid ""
+"Lines recognised by this rule are booked on import when the company allows "
+"it. Leave off for rules that only suggest a type (a payee name alone, a "
+"generic label)."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__require_no_iban
+msgid ""
+"Match only lines that carry no counterparty account (bank fees, taxes the "
+"bank withholds itself)."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__missing_count
+msgid "Missing monthly payments"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__account_bank_statement_line__cssk_payment_period_kind__month
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__account_move_line__cssk_payment_period_kind__month
+msgid "Month"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_type__period_fallback__previous_month
+msgid "Month before the payment"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_type__period_fallback__payment_month
+msgid "Month of the payment"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__missing_count
+msgid ""
+"Months without a payment of a type expected every month, counted from the "
+"first month the company paid one."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__name
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__name
+msgid "Name"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_net_wage
+msgid "Net wages"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__require_no_iban
+msgid "No counterparty account"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+msgid "No statutory payments recognised in this range."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.actions.act_window,help:l10n_cssk_statutory_payment.cssk_statutory_payment_line_action
+msgid "No statutory payments recognised yet"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_type__period_fallback__none
+msgid "None"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/account_bank_statement_line.py:0
+msgid "Not booked: %(details)s"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_rule__period_source__none
+msgid "Not stated"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__note
+msgid "Note"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_type_view_form
+msgid "Notes"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_type__category__other
+msgid "Other"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_tax_other
+msgid "Other taxes and charges"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_rule__direction__outgoing
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_line_view_search
+msgid "Outgoing"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__untyped_count
+msgid ""
+"Outgoing payments with neither a document nor a statutory type: where a "
+"missing payroll or tax payment would hide."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__counterpart_employee
+msgid "Payee is an employee"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__type_id
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_line_view_search
+msgid "Payment type"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__matrix_html
+msgid "Payments by month"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_type__category__payroll
+msgid "Payroll"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__period_fallback
+msgid ""
+"Payroll and insurance are paid in the month after the one they belong to. "
+"Use None where the period cannot be guessed (VAT may be monthly or "
+"quarterly)."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.actions.act_window,help:l10n_cssk_statutory_payment.cssk_statutory_payment_line_action
+msgid ""
+"Payroll, tax and insurance payments are recognised on the bank\n"
+"               statement lines as they are imported. Select lines and use\n"
+"               <i>Recognise statutory payments</i> to run the rules again."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_penalty
+msgid "Penalties and default interest"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_bank_statement_line__cssk_payment_period_label
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_coverage_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_line_view_search
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_rule_view_form
+msgid "Period"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__period_pattern
+msgid "Period Pattern"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__period_source
+msgid "Period Source"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__period_fallback
+msgid "Period when the payment does not state it"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__account_bank_statement_line__cssk_payment_period_kind__quarter
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__account_move_line__cssk_payment_period_kind__quarter
+msgid "Quarter"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.actions.server,name:l10n_cssk_statutory_payment.cssk_action_statutory_classify
+msgid "Recognise statutory payments"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_bank_statement_line__cssk_payment_rule_id
+msgid "Recognised by"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__to_book_count
+msgid "Recognised, not booked"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.res_config_settings_view_form
+msgid "Recognition rules"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__iban_pattern
+msgid ""
+"Regular expression searched in the counterparty account, upper-case without "
+"spaces, e.g. ^SK\\d{2}8180500259"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__label_pattern
+msgid ""
+"Regular expression searched in the label and the counterparty name, lower-"
+"case and without accents."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__period_pattern
+msgid ""
+"Regular expression with named groups yyyy and, optionally, mm. mm 01-12 is a"
+" month, 41-44 a quarter, 00 or 99 the whole year."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_road_tax
+msgid "Road tax"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_rule.py:0
+msgid "Rule %(rule)s matches every payment: give it at least one condition."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_rule.py:0
+msgid ""
+"Rule %(rule)s: %(field)s is not a valid regular expression (%(error)s)."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_rule.py:0
+msgid "Rule %(rule)s: say how to read the period from the symbol."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_rule.py:0
+msgid "Rule %(rule)s: the period pattern needs a named group yyyy."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__sequence
+msgid "Rules are tried in this order; the first that matches wins."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__sequence
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_account_bank_statement_line__cssk_payment_type_id
+msgid ""
+"Set by the recognition rules when the line is imported, or by hand. A type "
+"set by hand is never overwritten by the rules."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__matched_percent
+msgid ""
+"Share of the range's bank lines that are reconciled. Figures built on the "
+"ledger are only as complete as this."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_social_insurance
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_type__category__social
+msgid "Social insurance"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_rule__period_source__specific_symbol
+msgid "Specific symbol"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__specific_symbol_pattern
+msgid "Specific symbol (regex)"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__code
+msgid "Stable technical code, used by rules, reports and other modules."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_res_company__cssk_statutory_auto_book
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_res_config_settings__cssk_statutory_auto_book
+msgid ""
+"Statement lines recognised by a rule marked 'Book automatically' are booked "
+"to the payment type's account as soon as they are imported. The others only "
+"get their type and period."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+#: model:ir.actions.act_window,name:l10n_cssk_statutory_payment.cssk_statutory_payment_coverage_action
+#: model:ir.ui.menu,name:l10n_cssk_statutory_payment.cssk_statutory_payment_coverage_menu
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_coverage_view_form
+msgid "Statutory payment coverage"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model,name:l10n_cssk_statutory_payment.model_cssk_statutory_payment_coverage
+msgid "Statutory payment coverage check"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model,name:l10n_cssk_statutory_payment.model_cssk_statutory_payment_rule
+msgid "Statutory payment recognition rule"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.actions.act_window,name:l10n_cssk_statutory_payment.cssk_statutory_payment_rule_action
+#: model:ir.ui.menu,name:l10n_cssk_statutory_payment.cssk_statutory_payment_rule_menu
+msgid "Statutory payment rules"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model,name:l10n_cssk_statutory_payment.model_cssk_statutory_payment_type
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_bank_statement_line__cssk_payment_type_id
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_move_line__cssk_payment_type_id
+msgid "Statutory payment type"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.actions.act_window,name:l10n_cssk_statutory_payment.cssk_statutory_payment_type_action
+#: model:ir.ui.menu,name:l10n_cssk_statutory_payment.cssk_statutory_payment_type_menu
+msgid "Statutory payment types"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/account_bank_statement_line.py:0
+#: model:ir.actions.act_window,name:l10n_cssk_statutory_payment.cssk_statutory_payment_line_action
+#: model:ir.ui.menu,name:l10n_cssk_statutory_payment.cssk_statutory_payment_config_menu
+#: model:ir.ui.menu,name:l10n_cssk_statutory_payment.cssk_statutory_payment_line_menu
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_line_view_search
+msgid "Statutory payments"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__to_book_count
+msgid "Statutory payments with a type that still sit on the suspense account."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_bank_statement_line__cssk_payment_period
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_move_line__cssk_payment_period
+msgid "Statutory period"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_bank_statement_line__cssk_payment_period_kind
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_account_move_line__cssk_payment_period_kind
+msgid "Statutory period kind"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_type__category__tax
+msgid "Tax"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.constraint,message:l10n_cssk_statutory_payment.constraint_cssk_statutory_payment_type_code_uniq
+msgid "The code of a statutory payment type must be unique."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__counterpart_employee
+msgid ""
+"The counterparty account is the bank account of an employee (requires the "
+"Employees app)."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__expected_monthly
+msgid ""
+"The coverage check reports a month without a payment of this type, from the "
+"first month the company paid one. Net wages, insurance and wage-tax advances"
+" are; VAT is not (it may be quarterly, or a refund)."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+msgid "The start of the range must not be after its end."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,help:l10n_cssk_statutory_payment.field_cssk_statutory_payment_type__account_id
+msgid ""
+"This company's account for the type. Leave empty to use the code prefix."
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__date_to
+msgid "To"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_line_view_search
+msgid "To book"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_line_view_list
+msgid "Total"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__unmatched_count
+msgid "Unmatched bank lines"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_coverage__untyped_count
+msgid "Unmatched outgoing, no type"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_statutory_payment.cssk_statutory_payment_line_view_search
+msgid "Unmatched, no type"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_vat
+msgid "VAT"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__cssk_statutory_payment_rule__period_source__variable_symbol
+msgid "Variable symbol"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields,field_description:l10n_cssk_statutory_payment.field_cssk_statutory_payment_rule__variable_symbol_pattern
+msgid "Variable symbol (regex)"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_wage_tax_advance
+msgid "Wage tax advances"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:cssk.statutory.payment.type,name:l10n_cssk_statutory_payment.type_withholding_tax
+msgid "Withholding tax"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__account_bank_statement_line__cssk_payment_period_kind__year
+#: model:ir.model.fields.selection,name:l10n_cssk_statutory_payment.selection__account_move_line__cssk_payment_period_kind__year
+msgid "Year"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/account_bank_statement_line.py:0
+msgid "already reconciled"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+msgid "missing"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/account_bank_statement_line.py:0
+msgid "no account for type %(type)s in %(company)s"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/account_bank_statement_line.py:0
+msgid "no statutory payment type"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+msgid "not booked"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/statutory_payment_coverage.py:0
+msgid "not due yet"
+msgstr ""
+
+#. module: l10n_cssk_statutory_payment
+#. odoo-python
+#: code:addons/l10n_cssk_statutory_payment/models/account_bank_statement_line.py:0
+msgid "the entry is already partly matched"
+msgstr ""

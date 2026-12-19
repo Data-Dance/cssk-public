@@ -1,7 +1,7 @@
 ---
 title: Účtovné výkazy CZ/SK
 summary: Slovenské a české účtovné výkazy zostavené z účtovníctva riadok po riadku, s porovnateľným obdobím, ručne zadanými údajmi tam, kde ich účtovníctvo nedá, kontrolou, či sa každý účet dostal do niektorého riadku, a evidenciou podania.
-verified: 19.0.1.11.0
+verified: 19.0.1.11.1
 ---
 
 ## Na čo slúži {#purpose}

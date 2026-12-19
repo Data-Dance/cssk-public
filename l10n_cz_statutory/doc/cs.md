@@ -1,7 +1,7 @@
 ---
 title: CZ statutární číselníky a údaje podávajícího
 summary: Finanční úřady a údaje o podávajícím, které potřebuje každé české elektronické podání (EPO), a příznak opravy u nedobytné pohledávky na fakturách.
-verified: 19.0.1.4.0
+verified: 19.0.1.5.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -136,6 +136,22 @@ Pole lze měnit jen u dokladu ve stavu návrh a změny se zapisují do
 chatteru. Hodnotu podle dřívějšího § 44 Odoo odmítne, pokud je opravovaný
 doklad (ten, který dobropis opravuje) z doby po 31. 3. 2019, a příznak
 odmítne úplně u společnosti, která české DPH nepodává.
+
+## Tisk podání {#epo-print}
+
+České přiznání k DPH, kontrolní hlášení a souhrnné hlášení mají v nabídce
+**Tisk → … (PDF)**: čitelný opis podání **načtený z podaného XML**
+(*Filed XML*), nikoli z řádků, které Odoo počítá teď a které po vrácení do
+konceptu nebo přepočtu nemusí odpovídat tomu, co odešlo na finanční úřad.
+První strana uvádí název souboru a jeho **SHA-256**, takže papír lze spárovat
+se souborem uloženým na portálu. Následují oddíly XML (Údaje o podání, Daňový
+subjekt, oddíly formuláře): opakované řádky jako tabulka, ostatní jako seznam
+popsaných hodnot. Atribut bez popisku se vytiskne pod svým názvem z EPO, takže
+z papíru nic nevypadne.
+
+Dokud podání není označeno jako podané, tiskne se poslední exportované XML
+s pruhem **Neodesláno**. Bez exportu není co tisknout a akce to oznámí.
+Položka se nabízí jen u záznamů českých společností.
 
 ## Omezení {#limitations}
 

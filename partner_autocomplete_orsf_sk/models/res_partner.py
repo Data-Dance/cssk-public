@@ -102,7 +102,7 @@ class ResPartner(models.Model):
                 "title": _("ORSF DIČ backfill"),
                 "message": _(
                     "There is no DIČ field to fill: it comes with the module "
-                    "l10n_sk_base, which is not installed."
+                    "l10n_sk_peppol, which is not installed."
                 ),
             })
             return True

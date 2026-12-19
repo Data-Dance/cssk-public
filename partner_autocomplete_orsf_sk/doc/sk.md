@@ -1,7 +1,7 @@
 ---
 title: Automatické dopĺňanie partnerov zo slovenských registrov (ORSF)
 summary: Dopĺňa slovenské kontakty zo štátnych registrov cez ORSF — identifikáciu, adresu, IČ DPH, DIČ, zápis v registri, stav a predmety podnikania — a aktualizuje veľa kontaktov naraz.
-verified: 19.0.1.4.2
+verified: 19.0.1.4.3
 ---
 
 ## Na čo slúži {#purpose}
@@ -48,7 +48,7 @@ pôjde tam.
 | Mapovanie | Štandardné pole | Poskytuje ho |
 |---|---|---|
 | IČO | *IČO* (*Company ID*) | Odoo |
-| DIČ | DIČ | [module:l10n_sk_base](module:l10n_sk_base) |
+| DIČ | DIČ | `l10n_sk_peppol` (Odoo) |
 | SK NACE | NACE (main activity) | [module:partner_nace](module:partner_nace) |
 | Právna forma, Register, Registrový súd, Číslo zápisu, Stav subjektu, Veľkostná kategória, Dátum vzniku, Dátum zániku | rovnomenné polia registra | [module:l10n_sk_trade_registry](module:l10n_sk_trade_registry) |
 | Druh registrácie DPH (§), Platiteľ DPH od | Druh registrácie DPH, Platiteľ DPH od | [module:l10n_sk_vat_registration](module:l10n_sk_vat_registration) |
@@ -124,8 +124,8 @@ len pri spoločnosti alebo pri fyzickej osobe bez nadradenej spoločnosti
 **Doplniť chýbajúce DIČ z ORSF** zapíše DIČ do kontaktov, ktoré majú pole
 **DIČ** prázdne, a nič iné nemení — ani názov, adresu, ani IČ DPH. DIČ, ktoré
 už na kontakte je, sa nikdy neprepíše, takže akciu možno spustiť kedykoľvek
-znova. Potrebuje modul [module:l10n_sk_base](module:l10n_sk_base), ktorý pole
-pridáva; bez neho akcia len oznámi, že nie je čo doplniť. Oznámenie spočíta
+znova. Potrebuje modul Odoo *Slovak - E-Invoicing (Peppol)* (`l10n_sk_peppol`),
+ktorý pole pridáva; bez neho akcia len oznámi, že nie je čo doplniť. Oznámenie spočíta
 doplnené kontakty, IČO, ktoré register nepozná, kontakty bez zverejneného DIČ a
 kontakty bez použiteľného IČO.
 

@@ -86,7 +86,7 @@ msgstr ""
 #: model:ir.model.fields,help:edi_base_peppol.field_res_company__peppol_send_enabled
 #: model:ir.model.fields,help:edi_base_peppol.field_res_config_settings__peppol_send_enabled
 msgid ""
-"A permission for this company, not a routing decision: it says e-invoicing MAY be used, never that a given invoice will be. Which documents actually leave through Peppol is decided per contact, by 'Invoice sending' on the contact, and for contacts that state no preference by the Peppol scope below.\n"
+"A permission for this company, not a routing decision: it says e-invoicing MAY be used, never that a given invoice will be. Which documents actually leave through Peppol is decided per contact, by 'Invoice sending' on the contact, and for contacts that state no preference by the setting 'Peppol for contacts with no invoice sending'.\n"
 "\n"
 "Off: no customer invoice or credit note of this company ever goes out through Peppol, whatever a contact is set to — the invoice says so on its Peppol badge. Receiving vendor bills is unaffected; that is the provider's inbound poll, not this."
 msgstr ""
@@ -99,7 +99,8 @@ msgid ""
 "                            actually do is set per contact, in\n"
 "                            <i>Invoice sending</i> on the contact\n"
 "                            (\"by e-invoice (Peppol)\"), and for contacts that\n"
-"                            state no preference by the scope below.\n"
+"                            state no preference by\n"
+"                            <i>Peppol for contacts with no invoice sending</i>.\n"
 "                            <br/>\n"
 "                            Off, no customer invoice or credit note of this\n"
 "                            company goes out through Peppol, whatever a contact\n"
@@ -157,7 +158,7 @@ msgstr ""
 
 #. module: edi_base_peppol
 #: model:ir.model.fields.selection,name:edi_base_peppol.selection__res_company__peppol_scope__addressable
-msgid "Any customer with a Peppol address"
+msgid "Anyone with a Peppol address"
 msgstr ""
 
 #. module: edi_base_peppol
@@ -287,9 +288,7 @@ msgstr ""
 #. module: edi_base_peppol
 #: model:ir.model.fields,help:edi_base_peppol.field_res_company__peppol_auto_send
 #: model:ir.model.fields,help:edi_base_peppol.field_res_config_settings__peppol_auto_send
-msgid ""
-"Every posted customer document routed to Peppol is generated and queued at "
-"once. Off: use the 'Send via Peppol' button."
+msgid "Every posted customer document routed to Peppol is generated and queued at once. Off: send it with the Send button."
 msgstr ""
 
 #. module: edi_base_peppol
@@ -313,15 +312,6 @@ msgstr ""
 #. module: edi_base_peppol
 #: model_terms:ir.ui.view,arch_db:edi_base_peppol.view_move_form_peppol
 msgid "From"
-msgstr ""
-
-#. module: edi_base_peppol
-#: model_terms:ir.ui.view,arch_db:edi_base_peppol.view_move_form_peppol
-msgid ""
-"Generate a Peppol BIS 3.0 UBL document for this posted                     "
-"customer invoice/credit note and queue it for sending                     "
-"through the installed transport provider. Auto-send on post"
-"                     can be enabled in Settings > EDI > Peppol BIS3."
 msgstr ""
 
 #. module: edi_base_peppol
@@ -398,8 +388,8 @@ msgstr ""
 #: model:ir.model.fields,help:edi_base_peppol.field_res_company__peppol_purchase_journal_id
 #: model:ir.model.fields,help:edi_base_peppol.field_res_config_settings__peppol_purchase_journal_id
 msgid ""
-"Journal for inbound Peppol vendor bills. Empty: the company's first purchase"
-" journal."
+"Received Peppol vendor bills and credit notes are created in this journal as"
+" drafts for review. Empty: the company's first purchase journal."
 msgstr ""
 
 #. module: edi_base_peppol
@@ -498,9 +488,7 @@ msgstr ""
 #. module: edi_base_peppol
 #. odoo-python
 #: code:addons/edi_base_peppol/models/account_move.py:0
-msgid ""
-"Not sent via Peppol: the e-invoice could not be generated. %(error)s Correct"
-" it and use Send via Peppol."
+msgid "Not sent via Peppol: the e-invoice could not be generated. %(error)s Correct it and send it again with Send."
 msgstr ""
 
 #. module: edi_base_peppol
@@ -612,7 +600,7 @@ msgstr ""
 #. module: edi_base_peppol
 #: model:ir.model.fields,field_description:edi_base_peppol.field_res_company__peppol_purchase_journal_id
 #: model:ir.model.fields,field_description:edi_base_peppol.field_res_config_settings__peppol_purchase_journal_id
-msgid "Peppol Purchase Journal"
+msgid "Journal for received Peppol invoices"
 msgstr ""
 
 #. module: edi_base_peppol
@@ -677,7 +665,7 @@ msgstr ""
 #. module: edi_base_peppol
 #: model:ir.model.fields,field_description:edi_base_peppol.field_res_company__peppol_scope
 #: model:ir.model.fields,field_description:edi_base_peppol.field_res_config_settings__peppol_scope
-msgid "Peppol scope"
+msgid "Peppol for contacts with no invoice sending"
 msgstr ""
 
 #. module: edi_base_peppol
@@ -751,11 +739,6 @@ msgid ""
 msgstr ""
 
 #. module: edi_base_peppol
-#: model_terms:ir.ui.view,arch_db:edi_base_peppol.view_move_form_peppol
-msgid "Send via Peppol"
-msgstr ""
-
-#. module: edi_base_peppol
 #: model:ir.model.fields,field_description:edi_base_peppol.field_account_bank_statement_line__peppol_route
 #: model:ir.model.fields,field_description:edi_base_peppol.field_account_move__peppol_route
 msgid "Sent as"
@@ -786,14 +769,16 @@ msgstr ""
 #: model:ir.model.fields,help:edi_base_peppol.field_res_company__peppol_scope
 #: model:ir.model.fields,help:edi_base_peppol.field_res_config_settings__peppol_scope
 msgid ""
-"Slovak mandate: a document goes through Peppol only when both parties are "
-"Slovak and the customer is a business or a public body; consumers, Czech and"
-" other foreign customers get the PDF."
+"Applies only to contacts whose 'Invoice sending' is empty; a choice made on the contact always comes first.\n"
+"\n"
+"Only domestic businesses and public bodies: a document goes through Peppol only when both parties are Slovak and the customer is a business or a public body; consumers, Czech and other foreign customers get the PDF.\n"
+"\n"
+"Anyone with a Peppol address: every customer that has one gets an e-invoice, the others the PDF."
 msgstr ""
 
 #. module: edi_base_peppol
 #: model:ir.model.fields.selection,name:edi_base_peppol.selection__res_company__peppol_scope__sk_mandate
-msgid "Slovak mandate: domestic B2B and B2G only"
+msgid "Only domestic businesses and public bodies (Slovak mandate from 2027)"
 msgstr ""
 
 #. module: edi_base_peppol
@@ -986,4 +971,112 @@ msgstr ""
 #. odoo-python
 #: code:addons/edi_base_peppol/models/edi_message.py:0
 msgid "The Peppol e-invoice %(link)s was withdrawn and will not be sent. %(reason)s"
+msgstr ""
+
+#. module: edi_base_peppol
+#: model:edi.inbound.type,name:edi_base_peppol.inbound_type_credit_note
+msgid "Peppol: Credit note"
+msgstr ""
+
+#. module: edi_base_peppol
+#: model:edi.inbound.type,name:edi_base_peppol.inbound_type_invoice
+msgid "Peppol: Invoice"
+msgstr ""
+
+#. module: edi_base_peppol
+#: model:edi.inbound.type,name:edi_base_peppol.inbound_type_invoice_response
+msgid "Peppol: Invoice response"
+msgstr ""
+
+#. module: edi_base_peppol
+#: model:edi.inbound.type,name:edi_base_peppol.inbound_type_mlr
+msgid "Peppol: Message level response (MLR)"
+msgstr ""
+
+#. module: edi_base_peppol
+#: model:ir.model.fields,field_description:edi_base_peppol.field_edi_message__peppol_retry_count
+msgid "Peppol Retry Count"
+msgstr ""
+
+#. module: edi_base_peppol
+#: model:ir.model.fields,help:edi_base_peppol.field_edi_message__peppol_retry_count
+msgid "How many times an interrupted import of this received document was started again."
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "The import of this document was interrupted %(count)s times without finishing, most likely because it ran into the server's time or memory limit. It is not tried again automatically; press Reprocess to try once more."
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "The content is not readable XML."
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "The XML is a \"%(root)s\" document."
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "The received document is not a Peppol invoice, credit note or response, so nothing was created from it. %(found)s"
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "The supplier was not recognised: %(name)s, Peppol address %(endpoint)s. The draft bill was created without one; choose the supplier on the bill."
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "no name stated"
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "not stated"
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "Choose the supplier"
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "Odoo could not import the document, the draft bill is empty. Fix the cause and press Reprocess: the same bill is filled in. %(reason)s"
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/account_move.py:0
+msgid "The e-invoice of this invoice is being updated right now. Try again in a moment."
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/account_move.py:0
+msgid "The invoice was reset to draft or cancelled. This document went to a test environment only and is no longer followed."
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/wizards/account_move_send_wizard.py:0
+msgid "%(method)s: already submitted, status: %(status)s"
+msgstr ""
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/wizards/account_move_send_wizard.py:0
+msgid "The e-invoice of %(name)s has been submitted in the meantime (status: %(status)s). Close this window and open Send again."
 msgstr ""

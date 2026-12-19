@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Data Dance s.r.o.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Account prefixes: vyhláška MF SR č. 378/2011 Z. z. o označovaní platby dane,
+         as listed by the Finančná správa (podpora.financnasprava.sk, "Platba dane
+         bezhotovostným prevodom", checked 2026-12-05). Variable symbol: four digits
+         for the kind of payment (1100 preddavok / zabezpečenie, 1700 daň z priznania
+         alebo zrážková, 8100 preddavok platený zamestnancom) and MMRRRR for the period.
+         These are statutory data: an update of this module rewrites them. Add your
+         own rules instead of editing these. -->
+    <record id="rule_fs_dph" model="cssk.statutory.payment.rule">
+        <field name="name">Finančná správa: daň z pridanej hodnoty (500240)</field>
+        <field name="sequence">10</field>
+        <field name="type_id" ref="l10n_cssk_statutory_payment.type_vat"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="iban_pattern">^SK\d{2}8180500240\d{10}$</field>
+        <field name="period_source">variable_symbol</field>
+        <field name="period_pattern">^(?:1100|1700|8100)(?P&lt;mm&gt;\d{2})(?P&lt;yyyy&gt;\d{4})$</field>
+        <field name="auto_book" eval="True"/>
+    </record>
+    <record id="rule_fs_zavisla" model="cssk.statutory.payment.rule">
+        <field name="name">Finančná správa: preddavky na daň zo závislej činnosti (500259)</field>
+        <field name="sequence">11</field>
+        <field name="type_id" ref="l10n_cssk_statutory_payment.type_wage_tax_advance"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="iban_pattern">^SK\d{2}8180500259\d{10}$</field>
+        <field name="period_source">variable_symbol</field>
+        <field name="period_pattern">^(?:1100|1700|8100)(?P&lt;mm&gt;\d{2})(?P&lt;yyyy&gt;\d{4})$</field>
+        <field name="auto_book" eval="True"/>
+    </record>
+    <record id="rule_fs_zrazka" model="cssk.statutory.payment.rule">
+        <field name="name">Finančná správa: daň vyberaná zrážkou (500267)</field>
+        <field name="sequence">12</field>
+        <field name="type_id" ref="l10n_cssk_statutory_payment.type_withholding_tax"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="iban_pattern">^SK\d{2}8180500267\d{10}$</field>
+        <field name="period_source">variable_symbol</field>
+        <field name="period_pattern">^(?:1100|1700|8100)(?P&lt;mm&gt;\d{2})(?P&lt;yyyy&gt;\d{4})$</field>
+        <field name="auto_book" eval="True"/>
+    </record>
+    <record id="rule_fs_dppo" model="cssk.statutory.payment.rule">
+        <field name="name">Finančná správa: daň z príjmov právnických osôb (500224, 500232)</field>
+        <field name="sequence">13</field>
+        <field name="type_id" ref="l10n_cssk_statutory_payment.type_income_tax"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="iban_pattern">^SK\d{2}81805002(?:24|32)\d{10}$</field>
+        <field name="period_source">variable_symbol</field>
+        <field name="period_pattern">^(?:1100|1700|8100)(?P&lt;mm&gt;\d{2})(?P&lt;yyyy&gt;\d{4})$</field>
+        <field name="auto_book" eval="True"/>
+    </record>
+    <record id="rule_fs_dpfo" model="cssk.statutory.payment.rule">
+        <field name="name">Finančná správa: daň z príjmov fyzických osôb (500208, 500216)</field>
+        <field name="sequence">14</field>
+        <field name="type_id" ref="l10n_cssk_statutory_payment.type_income_tax"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="iban_pattern">^SK\d{2}81805002(?:08|16)\d{10}$</field>
+        <field name="period_source">variable_symbol</field>
+        <field name="period_pattern">^(?:1100|1700|8100)(?P&lt;mm&gt;\d{2})(?P&lt;yyyy&gt;\d{4})$</field>
+        <field name="auto_book" eval="True"/>
+    </record>
+    <record id="rule_fs_zabezpecenie" model="cssk.statutory.payment.rule">
+        <field name="name">Finančná správa: zabezpečenie dane podľa § 44 (501120, 501139)</field>
+        <field name="sequence">15</field>
+        <field name="type_id" ref="l10n_sk_statutory_payment.type_tax_security"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="iban_pattern">^SK\d{2}81805011(?:20|39)\d{10}$</field>
+        <field name="period_source">variable_symbol</field>
+        <field name="period_pattern">^(?:1100|1700|8100)(?P&lt;mm&gt;\d{2})(?P&lt;yyyy&gt;\d{4})$</field>
+        <field name="auto_book" eval="True"/>
+    </record>
+    <record id="rule_fs_dmv" model="cssk.statutory.payment.rule">
+        <field name="name">Finančná správa: daň z motorových vozidiel (501163)</field>
+        <field name="sequence">16</field>
+        <field name="type_id" ref="l10n_cssk_statutory_payment.type_road_tax"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="iban_pattern">^SK\d{2}8180501163\d{10}$</field>
+        <field name="period_source">variable_symbol</field>
+        <field name="period_pattern">^(?:1100|1700|8100)(?P&lt;mm&gt;\d{2})(?P&lt;yyyy&gt;\d{4})$</field>
+        <field name="auto_book" eval="True"/>
+    </record>
+    <record id="rule_fs_dft" model="cssk.statutory.payment.rule">
+        <field name="name">Finančná správa: daň z finančných transakcií (501403)</field>
+        <field name="sequence">17</field>
+        <field name="type_id" ref="l10n_sk_statutory_payment.type_financial_transaction_tax"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="iban_pattern">^SK\d{2}8180501403\d{10}$</field>
+        <field name="period_source">variable_symbol</field>
+        <field name="period_pattern">^(?:1100|1700|8100)(?P&lt;mm&gt;\d{2})(?P&lt;yyyy&gt;\d{4})$</field>
+        <field name="auto_book" eval="True"/>
+    </record>
+    <record id="rule_fs_ostatne" model="cssk.statutory.payment.rule">
+        <field name="name">Finančná správa: daň z poistenia, osobitný odvod, daň zo sladených nápojov, dorovnávacia daň (501219, 501382, 501390, 501411)</field>
+        <field name="sequence">18</field>
+        <field name="type_id" ref="l10n_cssk_statutory_payment.type_tax_other"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="iban_pattern">^SK\d{2}818050(?:1219|1382|1390|1411)\d{10}$</field>
+        <field name="period_source">variable_symbol</field>
+        <field name="period_pattern">^(?:1100|1700|8100)(?P&lt;mm&gt;\d{2})(?P&lt;yyyy&gt;\d{4})$</field>
+        <field name="auto_book" eval="False"/>
+    </record>
+    <record id="rule_sp_penale" model="cssk.statutory.payment.rule">
+        <field name="name">Sociálna poisťovňa: pokuty a penále (KS 1118)</field>
+        <field name="sequence">30</field>
+        <field name="type_id" ref="l10n_cssk_statutory_payment.type_penalty"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="iban_pattern">^SK\d{2}8180</field>
+        <field name="constant_symbols">1118</field>
+        <field name="auto_book" eval="False"/>
+    </record>
+    <record id="rule_sp_poistne" model="cssk.statutory.payment.rule">
+        <field name="name">Sociálna poisťovňa: poistné (Štátna pokladnica, KS 3118 / 3114)</field>
+        <field name="sequence">31</field>
+        <field name="type_id" ref="l10n_cssk_statutory_payment.type_social_insurance"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="iban_pattern">^SK\d{2}8180</field>
+        <field name="constant_symbols">3118,3114</field>
+        <field name="period_source">specific_symbol</field>
+        <field name="period_pattern">(?P&lt;mm&gt;0[1-9]|1[0-2])(?P&lt;yyyy&gt;20\d{2})$</field>
+        <field name="auto_book" eval="True"/>
+    </record>
+    <record id="rule_zp_poistne" model="cssk.statutory.payment.rule">
+        <field name="name">Zdravotná poisťovňa: poistné (Štátna pokladnica, názov poisťovne)</field>
+        <field name="sequence">40</field>
+        <field name="type_id" ref="l10n_cssk_statutory_payment.type_health_insurance"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="iban_pattern">^SK\d{2}8180</field>
+        <field name="label_pattern">dovera|vszp|vseobecna zdravotna|union zdravotna|zdravotna poistovna</field>
+        <field name="period_source">specific_symbol</field>
+        <field name="period_pattern">(?P&lt;mm&gt;0[1-9]|1[0-2])(?P&lt;yyyy&gt;20\d{2})$</field>
+        <field name="auto_book" eval="True"/>
+    </record>
+    <record id="rule_dft_banka" model="cssk.statutory.payment.rule">
+        <field name="name">Daň z finančných transakcií zrazená bankou (VS 999, KS 8148)</field>
+        <field name="sequence">50</field>
+        <field name="type_id" ref="l10n_sk_statutory_payment.type_financial_transaction_tax"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="variable_symbol_pattern">^999$</field>
+        <field name="constant_symbols">8148</field>
+        <field name="period_source">specific_symbol</field>
+        <field name="period_pattern">^(?P&lt;yyyy&gt;20\d{2})(?P&lt;mm&gt;0[1-9]|1[0-2])$</field>
+        <field name="auto_book" eval="True"/>
+    </record>
+    <record id="rule_dft_text" model="cssk.statutory.payment.rule">
+        <field name="name">Daň z finančných transakcií zrazená bankou (text banky)</field>
+        <field name="sequence">51</field>
+        <field name="type_id" ref="l10n_sk_statutory_payment.type_financial_transaction_tax"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="label_pattern">transakcn\w* dan</field>
+        <field name="period_source">specific_symbol</field>
+        <field name="period_pattern">^(?P&lt;yyyy&gt;20\d{2})(?P&lt;mm&gt;0[1-9]|1[0-2])$</field>
+        <field name="auto_book" eval="True"/>
+    </record>
+    <record id="rule_sp_nazov" model="cssk.statutory.payment.rule">
+        <field name="name">Sociálna poisťovňa podľa názvu (návrh)</field>
+        <field name="sequence">60</field>
+        <field name="type_id" ref="l10n_cssk_statutory_payment.type_social_insurance"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="label_pattern">socialna poistovna|\bsoc\. ?poist</field>
+        <field name="period_source">specific_symbol</field>
+        <field name="period_pattern">(?P&lt;mm&gt;0[1-9]|1[0-2])(?P&lt;yyyy&gt;20\d{2})$</field>
+        <field name="auto_book" eval="False"/>
+    </record>
+    <record id="rule_zp_nazov" model="cssk.statutory.payment.rule">
+        <field name="name">Zdravotná poisťovňa podľa názvu (návrh)</field>
+        <field name="sequence">61</field>
+        <field name="type_id" ref="l10n_cssk_statutory_payment.type_health_insurance"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="label_pattern">dovera|vszp|vseobecna zdravotna|union zdravotna|zdravotna poistovna</field>
+        <field name="period_source">specific_symbol</field>
+        <field name="period_pattern">(?P&lt;mm&gt;0[1-9]|1[0-2])(?P&lt;yyyy&gt;20\d{2})$</field>
+        <field name="auto_book" eval="False"/>
+    </record>
+    <record id="rule_fs_nazov" model="cssk.statutory.payment.rule">
+        <field name="name">Finančná správa podľa názvu, bez osobného účtu (návrh)</field>
+        <field name="sequence">62</field>
+        <field name="type_id" ref="l10n_cssk_statutory_payment.type_tax_other"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="label_pattern">financne riaditelstvo|financny urad|financna sprava|danovy urad</field>
+        <field name="period_source">variable_symbol</field>
+        <field name="period_pattern">^(?:1100|1700|8100)(?P&lt;mm&gt;\d{2})(?P&lt;yyyy&gt;\d{4})$</field>
+        <field name="auto_book" eval="False"/>
+    </record>
+    <!-- Constant symbol 0038 / 0138: the Czechoslovak banking convention for a
+         wage transfer (a convention, not a statute; the payer chooses it, so
+         it is as reliable as the payroll that set it). Payroll software
+         commonly puts the month in the variable symbol as 0000MMRRRR. -->
+    <record id="rule_mzda_ks" model="cssk.statutory.payment.rule">
+        <field name="name">Mzda podľa konštantného symbolu 0038 / 0138</field>
+        <field name="sequence">55</field>
+        <field name="type_id" ref="l10n_cssk_statutory_payment.type_net_wage"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="constant_symbols">0038,0138</field>
+        <field name="period_source">variable_symbol</field>
+        <field name="period_pattern">^0{0,4}(?P&lt;mm&gt;0[1-9]|1[0-2])(?P&lt;yyyy&gt;20\d{2})$</field>
+        <field name="auto_book" eval="True"/>
+    </record>
+    <record id="rule_cestna_dan_nazov" model="cssk.statutory.payment.rule">
+        <field name="name">Daň z motorových vozidiel podľa textu, bez osobného účtu (návrh)</field>
+        <field name="sequence">63</field>
+        <field name="type_id" ref="l10n_cssk_statutory_payment.type_road_tax"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="label_pattern">cestn\w* dan|dan z motorovych vozidiel</field>
+        <field name="auto_book" eval="False"/>
+    </record>
+    <record id="rule_poplatok" model="cssk.statutory.payment.rule">
+        <field name="name">Poplatok banky (návrh)</field>
+        <field name="sequence">70</field>
+        <field name="type_id" ref="l10n_cssk_statutory_payment.type_bank_fee"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="require_no_iban" eval="True"/>
+        <field name="label_pattern">^(?:\d+ - )?(?:poplatok|popl\.|vedenie (?:uctu|konta))</field>
+        <field name="auto_book" eval="False"/>
+    </record>
+    <record id="rule_mzda_zamestnanec" model="cssk.statutory.payment.rule">
+        <field name="name">Platba na účet zamestnanca (návrh: mzda)</field>
+        <field name="sequence">80</field>
+        <field name="type_id" ref="l10n_cssk_statutory_payment.type_net_wage"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="counterpart_employee" eval="True"/>
+        <field name="auto_book" eval="False"/>
+    </record>
+    <record id="rule_mzda_text" model="cssk.statutory.payment.rule">
+        <field name="name">Mzda podľa textu platby (návrh)</field>
+        <field name="sequence">81</field>
+        <field name="type_id" ref="l10n_cssk_statutory_payment.type_net_wage"/>
+        <field name="country_id" ref="base.sk"/>
+        <field name="label_pattern">\bmzda\b|\bvyplata\b|\bvyplata mzdy\b</field>
+        <field name="auto_book" eval="False"/>
+    </record>
+</odoo>

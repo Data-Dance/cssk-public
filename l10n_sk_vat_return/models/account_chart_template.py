@@ -30,6 +30,18 @@ SK_OUT_OF_SCOPE_TAX = "vs_mimo_0"
 #: (``l10n.sk.vat.coefficient``) writes the year's percentage onto them.
 SK_PAR50_TAXES = ("vs_tuz_23_k", "vs_tuz_19_k", "vs_tuz_5_k")
 
+#: A bill from a supplier who is not a VAT payer (neplatiteľ DPH, typically a
+#: živnostník below the § 4 threshold). His invoice carries no VAT, so there is
+#: nothing to deduct (§ 49 ods. 1 gives the right only for VAT charged by a
+#: platiteľ) and nothing to report: no row of the return, no section of KV DPH
+#: (§ 73 covers invoices from platitelia only). The fiscal position below
+#: applies on its own to a Slovak contact WITHOUT a VAT number
+#: (``cssk_vat_non_payer``, ``l10n_cssk_core``) and maps every domestic
+#: purchase tax to this 0 % one, which carries no tag, so the bill comes out
+#: right from the product's ordinary purchase tax and says why it is untaxed.
+SK_NON_PAYER_POSITION = "fp_sk_non_payer"
+SK_NON_PAYER_TAX = "vs_neplatitel_0"
+
 #: Stock ``l10n_sk`` taxes that carry tag ``14`` and must not.
 #:
 #: r14 is "základ dane za dodané tovary oslobodené od dane podľa § 43 ods. 1
@@ -51,12 +63,16 @@ class AccountChartTemplate(models.AbstractModel):
         result = super()._load(
             template_code, company, install_demo, force_create=force_create)
         if template_code == "sk":
+            # sudo: core loads the chart as superuser in the new company, but the
+            # caller's own companies do not include it, and the record rules on
+            # taxes would refuse the read (or a search would find nothing).
+            loader = self.sudo()
             # After super(): a reload rewrites the taxes from the template and
             # brings tag 14 back with them.
-            self._cssk_sk_drop_r14_tag(company or self.env.company)
+            loader._cssk_sk_drop_r14_tag(company or self.env.company)
             # ... and ships the § 25a bad-debt taxes with r26/r27 on the
             # invoice legs only, which leaves the relief document untagged.
-            self._cssk_sk_tag_bad_debt_refund_legs(company or self.env.company)
+            loader._cssk_sk_tag_bad_debt_refund_legs(company or self.env.company)
         return result
 
     def _cssk_sk_drop_r14_tag(self, companies):
@@ -306,7 +322,9 @@ class AccountChartTemplate(models.AbstractModel):
         ``5% K`` (``SK_PAR50_TAXES``), and ``0% OUT``
         (``SK_OUT_OF_SCOPE_TAX``), the purchase outside the
         scope of Slovak VAT: no fiscal position maps to or from it, and it
-        carries no tag.
+        carries no tag. And ``0% NP`` (``SK_NON_PAYER_TAX``), the bill of a
+        supplier who is not a VAT payer, which every domestic purchase tax
+        maps to under "Domestic, not a VAT payer"; no tag either.
         """
         data = self._parse_csv("sk", "account.tax", module="l10n_sk_vat_return")
         self._deref_account_tags("sk", data)
@@ -324,9 +342,48 @@ class AccountChartTemplate(models.AbstractModel):
                     data[xmlid]["cssk_control_is_reverse_charge"] = True
         return data
 
+    @template("sk", "account.fiscal.position")
+    def _get_sk_vat_return_account_fiscal_position(self):
+        """The domestic position for contacts who are not VAT payers
+        (``SK_NON_PAYER_POSITION``), just BEFORE the stock "Domestic": that
+        one ships without ``vat_required`` and would otherwise take every
+        Slovak contact, and both must come before the EU positions, whose
+        country group includes Slovakia. Being first is safe because this
+        one never matches a contact with a VAT number."""
+        return {
+            SK_NON_PAYER_POSITION: {
+                "name": "Domestic, not a VAT payer",
+                "name@sk": "Tuzemsko – neplatiteľ DPH",
+                "sequence": 9,
+                "auto_apply": True,
+                "vat_required": False,
+                "country_id": "base.sk",
+                "cssk_vat_non_payer": True,
+            },
+        }
+
+    def _cssk_load_sk_non_payer_position(self, company):
+        """Create ``SK_NON_PAYER_POSITION`` in an existing company that lacks
+        it; True when created. Placed one below the company's own domestic
+        position, not at the template's 9: a company that renumbered its
+        positions (1, 2, 3 …) would otherwise have it after "Eu private",
+        which would take every Slovak contact without a VAT number first."""
+        loader = self.sudo().with_company(company)
+        if loader.ref(SK_NON_PAYER_POSITION, raise_if_not_found=False):
+            return False
+        data = loader._get_sk_vat_return_account_fiscal_position()
+        domestic = loader.ref("fiscal_position_template_1",
+                              raise_if_not_found=False)
+        if domestic:
+            data[SK_NON_PAYER_POSITION]["sequence"] = domestic.sequence - 1
+        loader._load_data({"account.fiscal.position": data})
+        return True
+
     def _cssk_load_sk_eu_service_taxes(self, companies):
         """Load the taxes above into companies that already have the chart:
-        the received EU services and, since 19.0.1.19.0, ``0% OUT``.
+        the received EU services and, since 19.0.1.19.0, ``0% OUT``; since
+        19.0.1.23.0 also ``0% NP`` with its fiscal position "Domestic, not a
+        VAT payer" (``_cssk_load_sk_non_payer_position``).
 
         ``@template`` data only materialises when a chart is loaded, so an
         existing company would never get them. Reuses the chart loader for the
@@ -346,6 +403,18 @@ class AccountChartTemplate(models.AbstractModel):
             }
             if not missing:
                 continue
+            if SK_NON_PAYER_TAX in missing:
+                # The position the tax belongs to, first. Its failure costs
+                # the non-payer tax only (below), like a missing "Eu intra"
+                # costs the EU-service taxes.
+                try:
+                    with self.env.cr.savepoint():
+                        self._cssk_load_sk_non_payer_position(company)
+                except Exception:
+                    _logger.warning(
+                        "Fiscal position %s not loaded for %s",
+                        SK_NON_PAYER_POSITION, company.display_name,
+                        exc_info=True)
             # A company that deleted "Eu intra" or a VAT tax group cannot take
             # these taxes as shipped. That must cost it those taxes, not cost
             # every company the module: this runs in the install hook and the

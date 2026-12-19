@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="inbound_type_invoice" model="edi.inbound.type">
+        <field name="name">Peppol: Invoice</field>
+        <field name="code">Invoice</field>
+        <field name="doc_family">peppol</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="inbound_type_credit_note" model="edi.inbound.type">
+        <field name="name">Peppol: Credit note</field>
+        <field name="code">CreditNote</field>
+        <field name="doc_family">peppol</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="inbound_type_invoice_response" model="edi.inbound.type">
+        <field name="name">Peppol: Invoice response</field>
+        <field name="code">InvoiceResponse</field>
+        <field name="doc_family">peppol</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="inbound_type_mlr" model="edi.inbound.type">
+        <field name="name">Peppol: Message level response (MLR)</field>
+        <field name="code">MLR</field>
+        <field name="doc_family">peppol</field>
+        <field name="sequence">40</field>
+    </record>
+</odoo>

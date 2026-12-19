@@ -79,7 +79,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_withholding``
-- **Version:** 19.0.1.3.1
+- **Version:** 19.0.1.3.2
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_sk_base``, ``l10n_cssk_submission_base``

@@ -1,7 +1,7 @@
 ---
 title: CZ Vybraný osobní automobil — limit odpočtu DPH a odpisů
 summary: Limit 420 000 Kč pro daň na vstupu u osobního automobilu kategorie M1 a jeho technických zhodnocení (§ 72 odst. 3 a 4 zákona o DPH) jako daně na přijaté faktuře, které doklad samy rozdělí, a limit 2 000 000 Kč pro daňové odpisy (§ 30e zákona o daních z příjmů) předaný evidenci daňových odpisů.
-verified: 19.0.1.2.0
+verified: 19.0.1.3.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -151,6 +151,38 @@ doklady téhož automobilu: nejprve vraťte ty.
   z 2 000 000 Kč, je-li na majetku zaškrtnuto *Apply Vehicle Depreciation
   Cap*; viz [evidence](module:account_asset_tax#usage).
 
+## Od roku 2027: limit se ruší {#repeal-2027}
+
+Zákon č. 180/2026 Sb. (část třetí, bod 9) ruší § 72 odst. 3, 4 a 10
+s účinností od **1. ledna 2027**. Limit 2 000 000 Kč pro daňové odpisy
+podle § 30e zákona o daních z příjmů zůstává, tentýž zákon jej nemění.
+Modul se řídí přechodnými ustanoveními zákona (§ 33 odst. 4 až 6) podle
+dvou dat na každé faktuře: dne uskutečnění plnění a dne, kdy byl automobil
+nebo technické zhodnocení, za které faktura je, uveden do stavu způsobilého
+k užívání (pole *Uvedeno do stavu způsobilého k užívání* na záložce *Další
+informace* vedle automobilu).
+
+- **Plnění uskutečněné od 1. ledna 2027** se odpočítá celé. Zrušená
+  ustanovení se na ně nevztahují a z limitu automobilu nic nespotřebuje.
+- **Plnění uskutečněné od 1. ledna 2024 pro automobil nebo zhodnocení
+  uvedené do stavu způsobilého k užívání od 1. ledna 2027** se také
+  odpočítá celé (§ 33 odst. 5), například záloha zaplacená v roce 2026 za
+  automobil dodaný v roce 2027. Den uvedení do užívání vyplňte před
+  zaúčtováním.
+- **Automobil nebo zhodnocení uvedené do užívání před rokem 2027** zůstává
+  v limitu pro to, co se pod ním odpočetlo, a pozdější změna odpočtu,
+  například dobropis v roce 2027, k limitu přihlédne (§ 33 odst. 4).
+- Není-li den uvedení do užívání vyplněn, bere se den uskutečnění plnění.
+
+**Navýšení odpočtu uplatněného v limitu (§ 33 odst. 6).** U faktury, jejíž
+odpočet byl před rokem 2027 krácen limitem, za automobil nebo zhodnocení
+uvedené do užívání od 1. ledna 2027, lze odpočet zvýšit až do plné výše
+daně v dodatečném daňovém přiznání za období původního odpočtu, **nejpozději
+do 31. ledna 2027**. Vyplňte den uvedení do užívání na zaúčtované faktuře:
+faktura pak ukáže upozornění a najdete ji pod filtrem *Navýšení odpočtu
+u automobilu*. Faktura sama se nemění. Daň, která šla do ceny automobilu,
+přeúčtujte zpět na 343 a dodatečné přiznání podejte sami.
+
 ## Omezení {#limitations}
 
 - **Které vozidlo je omezeno, rozhodujete vy.** Modul nezná kategorii
@@ -170,7 +202,8 @@ doklady téhož automobilu: nejprve vraťte ty.
   ekonomickou činnost (§ 75) se vykazuje s poměrným základem a plátce
   s koeficientem (§ 76) odpočte ještě méně; ani jedno se nepočítá. Stejně
   tak oprava podle § 77a u automobilu, který se stane dlouhodobým majetkem
-  později (ř. 45).
+  později (ř. 45; od roku 2027 zrušena, u automobilu pořízeného dříve ji
+  však § 33 odst. 7 zákona č. 180/2026 Sb. ponechává).
 - **Jeden automobil na doklad.** Doklad na dva omezené automobily by jim
   dal jeden limit; zadejte je jako dva doklady.
 - **Doklady se počítají podle zaúčtování, ne podle data.** Dodatečně zadaný

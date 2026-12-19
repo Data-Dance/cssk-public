@@ -1,7 +1,7 @@
 ---
 title: SK Corporate Income Tax Return (DPPO)
 summary: The Slovak corporate income tax return — every official form edition since 2013, the accounting result from the books, the tax computation with the rate and minimum tax of the year, and an XML file checked against the Financial Administration's schema.
-verified: 19.0.1.8.1
+verified: 19.0.1.8.2
 ---
 
 ## What it is for {#purpose}
@@ -87,7 +87,7 @@ is filled from it:
 
 | Company field | Goes to |
 |---|---|
-| DIČ (from [module:l10n_sk_base](module:l10n_sk_base)), or *Tax ID* without its "SK" if empty | DIČ |
+| The company's DIČ, or *Tax ID* without its "SK" if empty | DIČ |
 | *Company ID* | IČO |
 | Company name | obchodné meno (first 75 characters) |
 | Street / ZIP / City / Country | sídlo — the house number is the number at the end of *Street* (*Hlavná 1141/11*); *Street2* is used only when it holds nothing but a number |

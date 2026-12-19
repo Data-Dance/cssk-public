@@ -15,6 +15,22 @@
         hours, and the two do not reconcile exactly — see min_wage_hourly()
         and min_wage_topup_monthly() in surcharge_calc.py for why that matters.
     -->
+    <!-- 2023: NV č. 465/2022 Sb. 2023 and 2024 also had the nejnižší
+         úrovně zaručené mzdy in the private sector (§ 112 ZP as worded to
+         2024, § 3 NV č. 567/2006 Sb.), higher for the 2nd to 8th work group;
+         they are not modelled here, so a top-up compares with the basic rate
+         only. -->
+    <record id="minimum_wage_2023" model="l10n.cz.minimum.wage">
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+        <field name="amount_monthly">17300</field>
+        <field name="amount_hourly">103.80</field>
+    </record>
+    <!-- 2024: NV č. 396/2023 Sb. -->
+    <record id="minimum_wage_2024" model="l10n.cz.minimum.wage">
+        <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
+        <field name="amount_monthly">18900</field>
+        <field name="amount_hourly">112.50</field>
+    </record>
     <record id="minimum_wage_2025" model="l10n.cz.minimum.wage">
         <field name="date_from" eval="datetime(2025, 1, 1).date()"/>
         <field name="amount_monthly">20800</field>

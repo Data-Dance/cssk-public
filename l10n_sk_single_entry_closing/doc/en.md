@@ -1,7 +1,7 @@
 ---
 title: SK Single-Entry Financial Statements (Úč FO)
 summary: The účtovná závierka of a Slovak self-employed person keeping single-entry books — the výkaz o príjmoch a výdavkoch from the cash journal and the výkaz o majetku a záväzkoch from the ledger, exported as the official UZFOv14 file.
-verified: 19.0.1.1.3
+verified: 19.0.1.1.4
 ---
 
 ## What it is for {#purpose}
@@ -51,8 +51,7 @@ All references are to the [Accounting Act](law:sk/2002/431).
 1. **Keep the cash journal.** The categories of the peňažný denník are what
    Úč FO 1-01 reads; set them up and generate the journal for the year as
    described in [the cash journal guide](module:l10n_cssk_cash_journal_base#usage).
-2. **Company data for the header**: the DIČ (the *DIČ* field of
-   [module:l10n_sk_base](module:l10n_sk_base); without it the *Tax ID* with
+2. **Company data for the header**: the DIČ (the company's *DIČ* field; without it the *Tax ID* with
    its `SK` prefix removed — the export refuses to run with neither),
    *Company ID* (IČO), name, address — the house number at the end of
    *Street* (*Hlavná 12*) — phone and e-mail, and the SK NACE code

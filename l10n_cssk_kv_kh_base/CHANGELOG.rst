@@ -8,6 +8,13 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Fixed
+~~~~~
+
+- Creating a company as an ordinary administrator no longer fails with an access
+  error on its taxes: flagging the reverse-charge taxes after the chart load runs
+  as superuser, as the chart load itself does.
+
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
 
@@ -17,6 +24,15 @@ Carry-over to 18.0
   documents and of self-assessed taxes, and the posted deducted part.
 - **19.0.2.4.2 (2026-11-05), not yet on 18.0:** drop the "Country modules
   inject per-section tabs here." note from the *Sections* tab.
+
+[19.0.2.7.1] — 2026-12-10
+-------------------------
+
+Fixed
+~~~~~
+
+- The readiness check picks the domestic suppliers' lines in the database
+  instead of filtering a year of lines in Python. Same lines, same result.
 
 [19.0.2.7.0] — 2026-11-30
 -------------------------

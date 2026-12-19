@@ -8,3 +8,6 @@ from . import test_cz_asset_acquisition
 from . import test_row_names
 from . import test_cz_triangular
 from . import test_cz_par74b
+from . import test_cz_par46
+from . import test_cz_epo_print
+from . import test_chart_load_as_admin

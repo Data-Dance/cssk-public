@@ -24,7 +24,7 @@ class TestPrehladManual(TransactionCase):
             "name": "SK Rucny Prehlad s.r.o.",
             "country_id": cls.env.ref("base.sk").id,
             "company_registry": "12345679",
-            "l10n_sk_dic": "1234567890",
+            "income_tax_id": "1234567890",
             "street": "Hlavna 1",
             "city": "Bratislava",
             "zip": "81101",

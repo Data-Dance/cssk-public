@@ -21,3 +21,23 @@ Consumers repointed at the same time: `l10n_sk_invoice`, `l10n_sk_dppo`
 `l10n_cssk_income_tax_base` — that last one through `getattr`, since it is
 the shared CZ/SK base and a Czech-only deployment installs it with no Slovak
 module.
+
+## Handed to upstream (19.0.3.0.0, 2026-12)
+
+Odoo's `l10n_sk_peppol` (odoo/odoo#275798, merged to 18.0/19.0/20.0 on
+2026-12-04) defines `res.partner.l10n_sk_dic` under the same name and makes
+`res.company.income_tax_id` a stored related on it — the same two definitions
+this module had. They are deleted here and this module depends on
+`l10n_sk_peppol`; our second company name for the value,
+`res.company.l10n_sk_dic`, went too, and every reader moved to
+`income_tax_id`.
+
+The hand-over is safe on upgrade because `-u l10n_sk_base` installs the new
+dependency first, and `ir.model.data._process_end` removes only our xmlid
+from a field that another module's xmlid still names; the column and its
+values stay.
+
+Upstream differs from what we had in one respect: its compute fills an empty
+DIČ from `vat` minus `SK`. `l10n_sk_ubl_bis3` withdrew exactly that guess once
+(the ePošťák sandbox firms carry a synthetic IČ DPH); it is upstream's field
+now, and the compute never touches a DIČ that is set.

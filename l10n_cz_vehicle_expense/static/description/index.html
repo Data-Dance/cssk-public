@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CZ Selected Passenger Car — VAT and Depreciation Limits</title>
 <meta name="cssk-guide-topic" content="vat">
-<meta name="cssk-guide-order" content="18">
+<meta name="cssk-guide-order" content="19">
 <meta name="cssk-guide-country" content="cz">
 <style>
 body{margin:0;background:#fff;color:#1f2328;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_cz_vehicle_expense/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ Selected Passenger Car — VAT and Depreciation Limits</h1>
 <p class="cssk-summary">The 420 000 Kč cap on the input VAT of a category M1 passenger car and its technical improvements (§ 72 odst. 3 and 4 of the VAT Act) as purchase taxes that split each bill, and the 2 000 000 Kč cap on its tax depreciation (§ 30e of the Income Tax Act) handed to the depreciation register.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.2.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/l10n_cz_vat_return/static/description/index.html"><code>l10n_cz_vat_return</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.3.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/l10n_cz_vat_return/static/description/index.html"><code>l10n_cz_vat_return</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>Since 1 January 2024 a passenger car that is a long-term asset is limited
@@ -208,6 +208,34 @@ those first.</p>
   2 000 000 Kč where <em>Apply Vehicle Depreciation Cap</em> is ticked on the
   asset; see <a href="/account_asset_tax/static/description/index.html#usage">the register</a>.</li>
 </ul>
+<h2 id="repeal-2027">From 2027: the limit is repealed</h2>
+<p>Act No. 180/2026 Sb. (part three, point 9) repeals § 72 odst. 3, 4 and 10
+from <strong>1 January 2027</strong>. The 2 000 000 Kč depreciation limit of § 30e of the
+Income Tax Act stays: the same act does not touch it. The module follows the
+act's transitional provisions (§ 33 odst. 4 to 6) by two dates on each bill:
+the day the supply was made and the day the car, or the technical
+improvement the bill is for, was made fit for use (<em>Uvedeno do stavu
+způsobilého k užívání</em>, on the <em>Other Info</em> tab next to the car).</p>
+<ul>
+<li><strong>A supply made from 1 January 2027</strong> is deducted in full. It is outside
+  the repealed paragraphs and uses none of the car's limit.</li>
+<li><strong>A supply made from 1 January 2024 for a car or improvement made usable
+  from 1 January 2027</strong> is deducted in full as well (§ 33 odst. 5): an
+  advance paid in 2026 for a car delivered in 2027, for instance. Enter the
+  day it became usable before posting.</li>
+<li><strong>A car or improvement made usable before 2027</strong> stays in the limit for
+  what was deducted under it, and a later change of the deduction, such as
+  a credit note in 2027, takes the limit into account (§ 33 odst. 4).</li>
+<li>Left empty, the day of use is taken to be the day of the supply.</li>
+</ul>
+<p><strong>Raising a deduction claimed under the limit (§ 33 odst. 6).</strong> A bill that
+lost VAT to the limit before 2027 for a car or improvement made usable
+from 1 January 2027 may have its deduction raised to the full VAT, in a
+dodatečné přiznání for the period of the original deduction, <strong>by
+31 January 2027</strong>. Enter the day of use on the posted bill: it then shows a
+warning and is listed under the filter <em>Navýšení odpočtu u automobilu</em>. The
+bill itself does not change. Book the VAT that went into the cost of the
+car back to 343 and file the dodatečné přiznání yourself.</p>
 <h2 id="limitations">Limitations</h2>
 <ul>
 <li><strong>Which vehicle is limited is your decision.</strong> The module does not know
@@ -227,7 +255,8 @@ those first.</p>
   business (§ 75) is reported with a proportional base, and a payer with a
   coefficient (§ 76) deducts less still; neither is computed. Nor is the
   correction of § 77a for a car that becomes a long-term asset later
-  (ř. 45).</li>
+  (ř. 45; repealed from 2027, but still owed for a car acquired before
+  under § 33 odst. 7 of Act No. 180/2026 Sb.).</li>
 <li><strong>One car per bill.</strong> A bill for two limited cars would give them one
   limit; enter them as two bills.</li>
 <li><strong>Bills are counted as posted, not by date.</strong> A bill entered late for an
@@ -237,7 +266,7 @@ those first.</p>
 <li><strong>Advance payments</strong> for a car are bills of the car like any other: set
   the car on them.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/1992/586">Zákon č. 586/1992 Sb., o daních z příjmů</a></li></ul><p>Text checked against module version: 19.0.1.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/1992/586">Zákon č. 586/1992 Sb., o daních z příjmů</a></li></ul><p>Text checked against module version: 19.0.1.3.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

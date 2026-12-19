@@ -1,7 +1,7 @@
 ---
 title: ePošťák — Peppol e-invoicing
 summary: Sends and receives Peppol e-invoices and business responses through the Slovak access point ePošťák, with your own ePošťák contract or through the Data Dance hosted service.
-verified: 19.0.1.2.0
+verified: 19.0.1.3.0
 ---
 
 ## What it is for {#purpose}
@@ -161,8 +161,8 @@ To retry, press **Send** on the EDI message (or *Actions → Send (queue
 dispatch)* for several). It sends the **same file** again, and ePošťák
 recognises it by its idempotency key (*Transmission UUID*, derived from the
 file's content): if the earlier attempt had in fact got through before the
-error, the repeat is collapsed instead of delivered twice. **Send via
-Peppol** on the invoice generates the file anew; if anything in it changed,
+error, the repeat is collapsed instead of delivered twice. **Send**
+on the invoice generates the file anew; if anything in it changed,
 it is a new document to ePošťák.
 
 ## Receiving {#receiving}
@@ -229,7 +229,7 @@ Block *Transfer Tuning*; the defaults suit most databases.
   that allows e-invoicing without credentials of its own neither sends (its
   documents end in *Error*, naming the company) nor collects.
 - A message keeps the environment it was created in while it is being
-  sent; pressing *Send via Peppol* again generates it anew in the
+  sent; sending the invoice again generates it anew in the
   environment active **now** (see
   [sending](module:edi_base_peppol#sending)).
 - A send that fails permanently is not retried automatically. A temporary

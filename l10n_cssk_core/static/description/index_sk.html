@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/l10n_cssk_core/static/description/index.html">English</a> · <b>Slovenčina</b> · <a href="/l10n_cssk_core/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ/SK lokalizácia — spoločné jadro</h1>
 <p class="cssk-summary">Spoločný základ českých a slovenských štatutárnych modulov — nastavenia, daňové úrady, kontrola IČO, obdobie DPH dokladu, životný cyklus podania a porovnanie podaného s vypočítaným.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.28.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <code>mail</code></td></tr><tr><th>Rozširujú ho</th><td><code>account_edi_isdoc</code>, <code>l10n_cssk_account_financial_report</code>, <code>l10n_cssk_accrual</code>, <code>l10n_cssk_cash_journal_base</code>, <code>l10n_cssk_ec_summary_base</code>, <code>l10n_cssk_fs_base</code>, <code>l10n_cssk_guide</code>, <code>l10n_cssk_income_tax_base</code>, <code>l10n_cssk_intrastat_footprint</code>, <code>l10n_cssk_kv_kh_base</code>, <code>l10n_cssk_oss_base</code>, <code>l10n_cssk_partner_balances</code>, <code>l10n_cssk_payment_reliability</code>, <a href="/l10n_cssk_public_holidays/static/description/index_sk.html"><code>l10n_cssk_public_holidays</code></a>, <code>l10n_cssk_receipt_capture</code>, <code>l10n_cssk_registry_verify</code>, <code>l10n_cssk_reports_footprint_ee</code>, <code>l10n_cssk_submission_base</code>, <code>l10n_cssk_vat_return_base</code>, <code>l10n_cz_datadance</code>, <code>l10n_cz_invoice</code>, <code>l10n_cz_statutory</code>, <code>l10n_cz_vat_status</code>, <code>l10n_sk_datadance</code>, <code>l10n_sk_invoice</code>, <code>l10n_sk_statutory</code>, <code>l10n_sk_vehicle_tax</code>, <code>purchase_order_advance_invoice</code>, <a href="/sale_order_advance_invoice/static/description/index_sk.html"><code>sale_order_advance_invoice</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.31.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <code>mail</code></td></tr><tr><th>Rozširujú ho</th><td><code>account_edi_isdoc</code>, <code>l10n_cssk_account_financial_report</code>, <code>l10n_cssk_accrual</code>, <code>l10n_cssk_cash_journal_base</code>, <code>l10n_cssk_ec_summary_base</code>, <code>l10n_cssk_fs_base</code>, <code>l10n_cssk_guide</code>, <code>l10n_cssk_income_tax_base</code>, <code>l10n_cssk_intrastat_footprint</code>, <code>l10n_cssk_kv_kh_base</code>, <code>l10n_cssk_oss_base</code>, <code>l10n_cssk_partner_balances</code>, <code>l10n_cssk_payment_reliability</code>, <a href="/l10n_cssk_public_holidays/static/description/index_sk.html"><code>l10n_cssk_public_holidays</code></a>, <code>l10n_cssk_receipt_capture</code>, <code>l10n_cssk_registry_verify</code>, <code>l10n_cssk_reports_footprint_ee</code>, <code>l10n_cssk_submission_base</code>, <code>l10n_cssk_vat_return_base</code>, <code>l10n_cz_datadance</code>, <code>l10n_cz_invoice</code>, <code>l10n_cz_statutory</code>, <code>l10n_cz_vat_status</code>, <code>l10n_sk_datadance</code>, <code>l10n_sk_invoice</code>, <code>l10n_sk_statutory</code>, <code>l10n_sk_vehicle_tax</code>, <code>purchase_order_advance_invoice</code>, <a href="/sale_order_advance_invoice/static/description/index_sk.html"><code>sale_order_advance_invoice</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Na tomto module stavia každý český a slovenský štatutárny modul lokalizácie —
@@ -138,8 +138,24 @@ register</em>, ak bolo prázdne.</p>
   výkazoch. Ponúka len typy krajiny partnera a pri partneroch iných krajín je
   skrytý.</li>
 </ul>
+<p>Pri slovenskom kontakte musí byť v poli <strong>IČ DPH</strong> číslo s predponou <code>SK</code>.
+Desať číslic bez nej je DIČ a pri uložení sa <strong>odmietne</strong>. Odoo by inak
+predponu <code>SK</code> doplnilo samo a z DIČ firmy, ktorá nie je registrovaná pre DPH,
+by urobilo IČ DPH, ktoré firma nemá. Pri takej firme nechajte pole prázdne.</p>
 <p>Kontakty iných krajín sa nekontrolujú: nemecké <code>HRB 12345</code> sa prijme tak, ako
 je.</p>
+<h2 id="non-payer">Partneri, ktorí nie sú platiteľmi DPH</h2>
+<p>Fiškálnu pozíciu možno označiť ako <strong>Partner nie je platiteľ DPH</strong>. Pri
+automatickom určení sa potom použije len pre kontakt <strong>bez</strong> IČ DPH; Odoo vie
+IČ DPH vyžadovať („Vyžadované IČ DPH“), ale nie vyžadovať jeho absenciu, takže
+bez toho by pozícia pre neplatiteľov buď zobrala každého platiteľa, alebo by
+sa na ňu nikdy nedošlo. Môže teda mať rovnakú krajinu ako tuzemská pozícia
+a stáť pred ňou. Rozhoduje samotné pole IČ DPH, nie odpoveď VIES: platiteľ,
+ktorého overenie vo VIES zlyhalo, zostáva platiteľom.
+<code>l10n_sk_vat_return</code> prináša takú pozíciu
+pre Slovensko a guardrails aj AI vyťažovanie faktúr toto označenie čítajú.
+Český neplátce má často DIČ v poli IČ DPH, preto sa v Česku pozícia priraďuje
+na kontakte ručne.</p>
 <h2 id="registries">Daňové úrady a typy subjektov</h2>
 <p><em>Účtovníctvo → Konfigurácia → CZ/SK lokalizácia</em>:</p>
 <ul>
@@ -161,6 +177,16 @@ je.</p>
 <p>Zoznamy odberateľských a dodávateľských faktúr majú stĺpec <strong>Dátum
 zdaniteľného plnenia</strong> (voliteľný, predvolene zobrazený) a vo vyhľadávaní
 filter aj zoskupenie podľa neho. Deň dodania určuje obdobie DPH pri predaji.</p>
+<p>Na <strong>slovenskej odberateľskej faktúre alebo dobropise</strong> môže dátum zostať
+prázdny, ak sa plnenie uskutočnilo v deň vystavenia faktúry; zákon ho vyžaduje
+len vtedy, keď sa tieto dni líšia. V prázdnom poli je sivou <em>Dátum vystavenia</em> a
+pri potvrdení dokladu sa tento dátum doplní. Dátum, ktorý ste zadali, sa nikdy
+nezmení. Ak ste dodali v iný deň, zadajte ho pred potvrdením: Odoo ho nemá
+odkiaľ vedieť. Prázdne zostáva pole na dodávateľských faktúrach a na doklade,
+ktorého dátum účtovania je v inom mesiaci než dátum vystavenia (napríklad preto,
+že mesiac je uzamknutý), aby potvrdenie nikdy nepresunulo DPH do uzavretého
+obdobia. Českých dokladov sa to netýka: tam Odoo pri vytvorení doplní dnešný
+dátum.</p>
 <h3 id="vat-period-declared">Deklarované obdobie DPH</h3>
 <p>Na faktúrach, dobropisoch a dodávateľských faktúrach je za dátumom splatnosti
 pole <strong>Deklarované obdobie DPH</strong>: obdobie, v ktorom sa DPH vykáže, ak je iné
@@ -498,7 +524,7 @@ platí rovnako pre náhľad, XML aj rozpad riadku.</p>
   Nesľubuje, že export prejde: kontroly riadkov výkazu a overenie voči schéme
   prídu až pri exporte.</li>
 </ul>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/">Zákon č. 563/2009 Z. z. o správe daní (daňový poriadok) a o zmene a doplnení niektorých zákonov</a></li><li><a href="https://e-sbirka.gov.cz/sb/2009/280">Zákon č. 280/2009 Sb., daňový řád</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.28.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/">Zákon č. 563/2009 Z. z. o správe daní (daňový poriadok) a o zmene a doplnení niektorých zákonov</a></li><li><a href="https://e-sbirka.gov.cz/sb/2009/280">Zákon č. 280/2009 Sb., daňový řád</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.31.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

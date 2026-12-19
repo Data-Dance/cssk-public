@@ -11,11 +11,42 @@
                         invisible="state != 'draft' or move_type not in ('in_invoice', 'in_refund') or country_code != 'CZ' or not l10n_cz_selected_car_id"
                         groups="account.group_account_invoice"/>
             </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning mb-0" role="alert"
+                     invisible="not l10n_cz_par72_increase_due">
+                    Tento doklad uplatnil odpočet daně jen do limitu
+                    420 000 Kč (§ 72 odst. 3 a 4), ale automobil nebo jeho
+                    technické zhodnocení byl uveden do stavu způsobilého
+                    k užívání až od 1. 1. 2027. Podle § 33 odst. 6 zákona
+                    č. 180/2026 Sb. lze odpočet zvýšit až do plné výše, a to
+                    v dodatečném daňovém přiznání za zdaňovací období
+                    původního odpočtu, nejpozději do 31. 1. 2027. Doklad sám
+                    se nemění: daň, která šla do ceny automobilu, je třeba
+                    přeúčtovat na 343 a dodatečné přiznání podat zvlášť.
+                </div>
+            </xpath>
             <xpath expr="//page[@id='other_tab']//group[@name='accounting_info_group']"
                    position="inside">
                 <field name="l10n_cz_selected_car_id"
                        invisible="move_type not in ('in_invoice', 'in_refund') or country_code != 'CZ'"
                        readonly="state != 'draft'"/>
+                <field name="l10n_cz_par72_usable_date"
+                       invisible="move_type not in ('in_invoice', 'in_refund') or country_code != 'CZ' or not l10n_cz_selected_car_id"/>
+                <field name="l10n_cz_par72_increase_due" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_invoice_filter_l10n_cz_par72" model="ir.ui.view">
+        <field name="name">account.move.search.l10n_cz_par72</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="l10n_cz_par72_increase_due"
+                        string="Navýšení odpočtu u automobilu (§ 33 odst. 6 zák. 180/2026)"
+                        domain="[('l10n_cz_par72_increase_due', '=', True)]"/>
             </xpath>
         </field>
     </record>

@@ -1,7 +1,7 @@
 ---
 title: SK Daňové priznanie k DPH
 summary: Slovenské daňové priznanie k DPH vypočítané z daňových značiek slovenskej účtovej osnovy Odoo, vo vzore platnom pre dané obdobie, exportované ako XML finančnej správy a overené voči jej XSD.
-verified: 19.0.1.22.0
+verified: 19.0.1.23.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -226,6 +226,32 @@ Použite ju len na nákupy bez slovenskej DPH a bez samozdanenia. Služba od
 dodávateľa z EÚ s miestom dodania na Slovensku patrí pod *EÚ S* (vyššie), nie
 sem. Daň sa doplní každej slovenskej spoločnosti pri inštalácii a
 aktualizácii modulu, len ak chýba.
+
+## Dodávatelia, ktorí nie sú platiteľmi DPH {#non-payer}
+
+Živnostník pod hranicou registrácie (*neplatiteľ DPH*) fakturuje bez DPH:
+nie je čo odpočítať (§ 49 ods. 1, § 51 ods. 1 písm. a)) a prijatá faktúra
+nepatrí do žiadneho riadku priznania ani do žiadnej časti KV DPH. Modul
+pridáva fiškálnu pozíciu **Tuzemsko – neplatiteľ DPH** a nákupnú daň
+**0 % NEPL** („Nákup od neplatiteľa DPH“):
+
+- pozícia sa určí automaticky pre slovenský kontakt **bez IČ DPH** a nikdy
+  pre kontakt s IČ DPH (pozri
+  [module:l10n_cssk_core](module:l10n_cssk_core)); stojí tesne pred pozíciou
+  „Obchody v SK“, ktorá sa dodáva bez „Vyžadované IČ DPH“ a inak by zobrala
+  každý slovenský kontakt;
+- mapuje každú tuzemskú daň na vstupe (23 %, 19 %, 5 % a ich varianty *S*
+  a *K*) na 0 % NEPL, ktorá **nemá riadok priznania** ani účet, takže bežná
+  nákupná daň produktu dá prijatú faktúru bez DPH sama;
+- predaj sa nemapuje: slovenskému zákazníkovi bez IČ DPH sa DPH účtuje ako
+  doteraz.
+
+Platiteľ DPH, ktorému na kontakte chýba IČ DPH, by túto pozíciu dostal tiež
+a prišiel by o odpočet: doplňte číslo, alebo ho nechajte doplniť z registra
+modulom [module:l10n_cssk_registry_verify](module:l10n_cssk_registry_verify).
+Pozícia aj daň sa pridajú každej slovenskej spoločnosti pri inštalácii alebo
+aktualizácii modulu, len ak chýbajú; zaúčtované doklady si fiškálnu pozíciu
+ponechajú.
 
 ## Oslobodené plnenia: riadky 13, 14 a 15 {#exempt-rows}
 

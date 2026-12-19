@@ -68,10 +68,10 @@ class CsskFsStatement(models.Model):
     def _cssk_uzfo_header(self):
         """The UZFOv14 ``hlavicka`` values that come from the company.
 
-        DIČ is the Slovak DIČ (``l10n_sk_dic``), not the IČ DPH: a fyzická
+        DIČ is the Slovak DIČ (``income_tax_id``), not the IČ DPH: a fyzická
         osoba in JÚ is often not a VAT payer at all, and when she is the
         IČ DPH is a different number. The IČ DPH minus its "SK" is only the
-        fallback for a database that has no DIČ field. SK NACE is the
+        fallback for a company whose DIČ is empty. SK NACE is the
         partner's NACE code (``partner_nace``, a dependency since the form
         refuses a file without it: "Polozka 'SK NACE' musi byť vyplnená").
         Where it is still empty the ``skNace`` element is left out rather
@@ -80,8 +80,7 @@ class CsskFsStatement(models.Model):
         self.ensure_one()
         company = self.company_id
         partner = company.partner_id
-        dic = ((company.l10n_sk_dic if "l10n_sk_dic" in company._fields
-                else "") or "").strip()
+        dic = (company.income_tax_id or "").strip()
         if not dic:
             dic = (company.vat or "").replace(" ", "")
             if dic[:2].upper() == "SK":

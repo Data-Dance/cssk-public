@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Data Dance s.r.o.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <data noupdate="1">
+        <!-- Weekly, early on Monday: the week starts with what the 25th will
+             cost. Companies without a digest channel are skipped. -->
+        <record id="cron_cssk_vat_position_digest" model="ir.cron">
+            <field name="name">VAT position: weekly digest (CZ/SK)</field>
+            <field name="model_id" ref="model_cssk_vat_position"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_cssk_post_digest()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">weeks</field>
+            <field name="nextcall" eval="(DateTime.now() + relativedelta(weekday=0, days=1)).strftime('%Y-%m-%d 05:00:00')"/>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

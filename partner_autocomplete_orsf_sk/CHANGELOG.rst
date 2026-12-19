@@ -8,6 +8,15 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.4.3] — 2026-12-08
+-------------------------
+
+Changed
+~~~~~~~
+
+- Names Odoo's ``l10n_sk_peppol`` as the module that brings the DIČ field (odoo/odoo#275798). ``l10n_sk_base`` 19.0.3.0.0 hands its DIČ fields to
+  that module and drops the second company name ``l10n_sk_dic``.
+
 Fixed
 ~~~~~
 

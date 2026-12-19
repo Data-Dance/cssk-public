@@ -1,7 +1,7 @@
 ---
 title: CZ Přiznání k DPH (DPHDP3)
 summary: České přiznání k DPH vypočtené z daňových štítků české účtové osnovy Odoo a exportované jako XML DPHDP3 pro EPO, pro každé období ověřené proti aktuálnímu úřednímu XSD.
-verified: 19.0.1.22.0
+verified: 19.0.1.25.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -207,6 +207,35 @@ je-li to prodejní doklad, nebo na **ř. 34**, je-li to nákupní doklad, vedle
 případných záznamů ručně označených štítkem *VAT 33* / *VAT 34*. Řádky 62 a 63
 ř. 33 a ř. 34 nesčítají.
 
+### Důvod opravy věřitele a malá pohledávka {#par46}
+
+Dobropis vydaný s příznakem opravy věřitele žádá **Důvod opravy (§ 46 odst.
+1)**: důvod podle [§ 46 odst. 1](law:cz/2004/235), o který se oprava opírá.
+Důvody a) až h) stojí na exekuci, insolvenci nebo dědictví, které účetnictví
+nevidí, a jen se zaznamenají. Důvod **i), malá pohledávka**, se při zaúčtování
+dobropisu ověří proti faktuře, kterou dobropis stornuje (*Storno k*), a pokud
+některá podmínka splněna není, zaúčtování se odmítne s uvedením důvodů:
+
+| Podmínka | Do 31. 12. 2026 | Od 1. 1. 2027 |
+|---|---|---|
+| Pohledávka (částka faktury včetně daně) | nejvýše 10 000 Kč | nejvýše 20 000 Kč |
+| Po splatnosti ke dni opravy | alespoň 6 měsíců | alespoň 3 měsíce |
+| Pohledávky opravené podle písm. i) vůči jednomu dlužníkovi v kalendářním roce | nejvýše 20 000 Kč | nejvýše 100 000 Kč |
+| Zdaňovací období opravy | poslední v roce (§ 46 odst. 9), u opravy datované nejpozději v roce 2026 | kterékoli |
+| Dvě písemné výzvy k úhradě | obě | obě |
+
+Nový sloupec zavádí [zákon č. 180/2026 Sb.](law:cz/2026/180), část třetí,
+body 3 až 7. Podle jeho § 33 odst. 2 se použije na plnění uskutečněné od
+1. 1. 2025, opravované ve zdaňovacím období začínajícím 1. 1. 2027 nebo
+později. Starší plnění se posuzuje podle starého sloupce, i když se opravuje
+v roce 2027. Data **dvou písemných výzev** zapište na dobropis. Ostatní
+podmínky písm. i), tedy že věřitel vyvinul přiměřené úsilí a že nenastal
+žádný z důvodů a) až h), potvrzujete vy. Měsíční nebo čtvrtletní zdaňovací
+období se bere z posledního českého přiznání společnosti. Roční limit
+počítá každou opravenou fakturu jednou a v roce 2027 sčítá opravy starších
+i novějších plnění dohromady, což je přísnější výklad obou limitů. Dobropis
+s budoucím datem se ověří až při zaúčtování.
+
 ## Faktury po splatnosti: odpočet podle § 74b {#par74b}
 
 Od 1. ledna 2025 musí plátce, který dodavatelskou fakturu zcela neuhradil
@@ -217,12 +246,21 @@ za zdaňovací období, do kterého tento den náleží:
 v poměru toho, co bylo uhrazeno (odst. 4). Pravidlo se nepoužije na nárok
 na odpočet vzniklý před rokem 2025 (zákon č. 461/2024 Sb., čl. II bod 17).
 
+**Od 1. ledna 2027 je lhůta tříměsíční** (zákon č. 180/2026 Sb., část
+třetí, bod 10), pro dlužníka i pro čtvrtletního plátce. Modul počítá tři
+měsíce u faktury za plnění uskutečněné od 1. ledna 2027 a šest měsíců
+u dřívějšího plnění, i když je splatné až v roce 2027. Toto rozhraní je náš
+výklad přechodného ustanovení zákona (§ 33 odst. 1, dosavadní právní
+úprava pro daňové povinnosti vzniklé před 1. lednem 2027), které § 74b
+nejmenuje; dokud finanční správa nezveřejní vlastní výklad, ověřte jej se
+svým daňovým poradcem.
+
 **Příprava oprav.** *Účetnictví → Účetnictví → Oprava odpočtu daně
 (§ 74b)*:
 
 | Pole | Význam |
 |---|---|
-| Ke dni | Nabídnou se faktury, jimž lhůta šesti měsíců uplynula do tohoto dne. |
+| Ke dni | Nabídnou se faktury, jimž lhůta uplynula do tohoto dne: šest měsíců po měsíci splatnosti, tři u plnění uskutečněného od 1. ledna 2027. |
 | Zdaňovací období | Měsíc nebo čtvrtletí. Čtvrtletnímu plátci povinnost nevzniká u faktury zcela uhrazené do konce čtvrtletí, v němž lhůta uplynula; faktura do té doby uhrazená zčásti se opraví o to, co zůstalo neuhrazeno ke konci čtvrtletí. |
 | Datum opravy | *Poslední den lhůty* datuje každou opravu dnem, který určuje zákon. Je-li toto období uzamčeno, průvodce opravy odmítne a faktury vyjmenuje: období otevřete a podejte dodatečné přiznání, nebo zvolte *Den uvedený výše* a opravy vykažte k zadanému dni. |
 | Účet nákladu | Kam se zaúčtuje daň, kterou už nelze odpočíst; navrhuje se 538. |
@@ -233,7 +271,7 @@ k rozhodnému dni ne zcela uhrazené a dosud neopravené. Úhrada po rozhodném
 dni fakturu ze seznamu neodstraní; odpočet se díky ní vrátí až následně.
 
 **Faktury splatné ve splátkách.** Každá splátka je dluh splatný ve svůj
-vlastní den, a má proto vlastní šestiměsíční lhůtu. Taková faktura se
+vlastní den, a má proto vlastní lhůtu. Taková faktura se
 nabídne, jakmile uplyne lhůta její nejstarší neopravené splátky, a ke každé
 splátce vznikne samostatný doklad s datem posledního dne její lhůty, na tu
 část splátky, která k rozhodnému dni nebyla uhrazena, vyjádřenou podílem na
@@ -333,6 +371,13 @@ základní sazbu (ř. 1/2, odpočet ř. 40) od snížené (ř. 3/4, ř. 41):
 10 % je jedna daň pro obě svá období (2010–2011 a 2015–2023), takže tři roky
 mezi nimi její data nevylučují.
 
+## Tisk podání {#epo-print}
+
+**Tisk → … (PDF)** vytiskne přiznání jako čitelný opis načtený z podaného
+XML, se SHA-256 souboru; dokud není označeno jako podané, z posledního
+exportovaného XML s pruhem *Neodesláno*. Viz
+[tisk podání](module:l10n_cz_statutory#epo-print).
+
 ## Omezení {#limitations}
 
 - **Opravy podle § 74b odst. 1 a 2 modul připraví, ale nenajde.** Nemůže
@@ -342,7 +387,7 @@ mezi nimi její data nevylučují.
   postupníkovi) a doklad dodavatele neposuzuje.
 - **§ 74b odst. 3 a 4.** Faktury v režimu přenesení
   daňové povinnosti se vynechávají: dodavateli se z nich žádná daň nedluží.
-  Že má každá splátka vlastní šestiměsíční lhůtu, je náš výklad odst. 3
+  Že má každá splátka vlastní lhůtu, je náš výklad odst. 3
   (zákon splátky nejmenuje); stejně tak to, že se neuhrazená část splátky
   měří podle plateb, které Odoo spárovalo s řádkem této splátky.
   „Uhrazeno“ znamená spárováno v Odoo, s datem

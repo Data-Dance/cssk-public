@@ -237,3 +237,65 @@ msgstr "Koľko si ešte môže odpočítať ďalšie technické zhodnotenie."
 #: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_l10n_cz_selected_car__vat_room
 msgid "Zbývá do limitu 420 000 Kč"
 msgstr ""
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_account_bank_statement_line__l10n_cz_par72_usable_date
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_account_move__l10n_cz_par72_usable_date
+msgid "Uvedeno do stavu způsobilého k užívání"
+msgstr ""
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,help:l10n_cz_vehicle_expense.field_account_bank_statement_line__l10n_cz_par72_usable_date
+#: model:ir.model.fields,help:l10n_cz_vehicle_expense.field_account_move__l10n_cz_par72_usable_date
+msgid ""
+"The day the car, or the technical improvement this bill is for, was made fit"
+" for use. From 1. 1. 2027 the limit of 420 000 Kč is repealed (zákon č. "
+"180/2026 Sb.): it no longer applies to a bill whose car or improvement is "
+"made usable from that day, even where the bill is older (§ 33 odst. 5 of "
+"that act). Left empty, the bill is taken to be usable when it was made."
+msgstr ""
+"Deň, keď bol automobil alebo technické zhodnotenie, za ktoré je táto "
+"faktúra, uvedený do stavu spôsobilého na užívanie. Od 1. 1. 2027 sa limit "
+"420 000 Kč ruší (zákon č. 180/2026 Sb.): nevzťahuje sa už na faktúru, ktorej"
+" automobil alebo zhodnotenie je uvedené do užívania od tohto dňa, ani keď je"
+" faktúra staršia (§ 33 odst. 5 tohto zákona). Ak nie je vyplnené, berie sa, "
+"že doklad bol spôsobilý na užívanie v deň plnenia."
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_account_bank_statement_line__l10n_cz_par72_increase_due
+#: model:ir.model.fields,field_description:l10n_cz_vehicle_expense.field_account_move__l10n_cz_par72_increase_due
+msgid "Navýšení odpočtu (§ 33 odst. 6 zák. 180/2026)"
+msgstr ""
+
+#. module: l10n_cz_vehicle_expense
+#: model:ir.model.fields,help:l10n_cz_vehicle_expense.field_account_bank_statement_line__l10n_cz_par72_increase_due
+#: model:ir.model.fields,help:l10n_cz_vehicle_expense.field_account_move__l10n_cz_par72_increase_due
+msgid ""
+"This bill deducted VAT up to the limit of 420 000 Kč, but its car or "
+"improvement is made usable from 1. 1. 2027, where the limit does not apply. "
+"The deduction may be raised to the full VAT in a dodatečné přiznání for the "
+"period of the original deduction, by 31. 1. 2027."
+msgstr ""
+"Táto faktúra uplatnila odpočet len do limitu 420 000 Kč, ale jej automobil "
+"alebo zhodnotenie je uvedené do užívania od 1. 1. 2027, keď sa limit "
+"nepoužije. Odpočet možno zvýšiť až do plnej výšky dane v dodatočnom priznaní"
+" za obdobie pôvodného odpočtu, najneskôr do 31. 1. 2027."
+
+#. module: l10n_cz_vehicle_expense
+#: model_terms:ir.ui.view,arch_db:l10n_cz_vehicle_expense.view_move_form_l10n_cz_selected_car
+msgid ""
+"Tento doklad uplatnil odpočet daně jen do limitu\n                    420 "
+"000 Kč (§ 72 odst. 3 a 4), ale automobil nebo jeho\n                    "
+"technické zhodnocení byl uveden do stavu způsobilého\n                    k "
+"užívání až od 1. 1. 2027. Podle § 33 odst. 6 zákona\n                    č. "
+"180/2026 Sb. lze odpočet zvýšit až do plné výše, a to\n                    v"
+" dodatečném daňovém přiznání za zdaňovací období\n                    "
+"původního odpočtu, nejpozději do 31. 1. 2027. Doklad sám\n"
+"                    se nemění: daň, která šla do ceny automobilu, je třeba\n"
+"                    přeúčtovat na 343 a dodatečné přiznání podat zvlášť."
+msgstr ""
+
+#. module: l10n_cz_vehicle_expense
+#: model_terms:ir.ui.view,arch_db:l10n_cz_vehicle_expense.view_account_invoice_filter_l10n_cz_par72
+msgid "Navýšení odpočtu u automobilu (§ 33 odst. 6 zák. 180/2026)"
+msgstr ""

@@ -1,7 +1,7 @@
 ---
 title: Czech Payroll
 summary: The Czech payroll family in one place — the monthly payslip for a pracovní poměr, DPP and DPČ on either the OCA payroll app or Odoo Enterprise Payroll, with dated statutory rates, time off, the annual tax reconciliation and posting to the general ledger.
-verified: 19.0.1.6.0
+verified: 19.0.1.7.0
 ---
 
 ## What it is for {#purpose}
@@ -146,6 +146,7 @@ checked against the consolidated texts in force in October 2026.
 | Taxpayer declaration signed | The employee signed the *prohlášení poplatníka* with this employer: the monthly tax credits and the child tax benefit are applied, and an agreement below the threshold is taxed by advance instead of by withholding. |
 | Employee Holds ZTP/P, Invalidity Degree | Add the ZTP/P credit, or the basic (I/II) or extended (III) disability credit. |
 | State-insured person | The health insurance minimum base is not applied. Tick it only when one of the § 3 odst. 8 exemptions lasts the whole month. |
+| Health minimum base topped up at another employer | The employee has more than one employer and pays the minimum-base top-up through another of them (§ 3 odst. 10). This payslip adds no top-up. Leave it unticked at the employer the employee chose. |
 | Meal allowance / shift | The *stravenkový paušál* in money per shift, paid for each worked day. Exempt up to the limit; what is above it is paid too, taxed and insured. |
 | Average hourly earnings | Overrides the computed average hourly earnings (never below the hourly minimum wage). Leave empty to let the payslip compute it. |
 | Garnishment dependents | Dependants raising the non-seizable amount when a garnishment is entered as a payslip input. |
@@ -222,7 +223,8 @@ In the order the rules run:
    care, paid personal obstacles and maternity or parental leave — the
    employee also pays 13.5 % of the difference. The employer pays it instead
    when an employer-side obstacle is on the payslip; nobody pays it for a
-   state-insured person or a ZTP/P card holder.
+   state-insured person or a ZTP/P card holder, and it is not added for an
+   employee who pays it through another employer.
 8. Agreements below their threshold pay neither insurance.
 9. **Tax Base** = gross pay; sickness compensation of the first 14 days is exempt (§ 6 odst. 9 písm. p) ZDP) and stays outside. **Income Tax Advance**: the base rounded up to
    whole hundreds of crowns, 15 % up to the monthly threshold and 23 % above.

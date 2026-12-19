@@ -27,7 +27,7 @@ car, and hands the 2 000 000 Kč limit to the tax depreciation register.
 """,
     "author": "Data Dance s.r.o.",
     "website": "https://www.datadance.eu",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.3.0",
     "category": "Accounting/Localizations",
     "license": "AGPL-3",
     "depends": ["l10n_cz_vat_return"],

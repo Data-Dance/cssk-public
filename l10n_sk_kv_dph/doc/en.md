@@ -1,7 +1,7 @@
 ---
 title: SK VAT Control Statement (KV DPH)
 summary: The Slovak kontrolný výkaz DPH — sections A.1 to D.2 computed from the books, checked against the form's requirements and exported as the Finančná správa XML in the form version in force for the period.
-verified: 19.0.2.14.0
+verified: 19.0.2.14.1
 ---
 
 ## What it is for {#purpose}
@@ -236,7 +236,9 @@ a supplementary VAT return and control statement.
 Before rendering, the export stops and names the documents at fault when:
 
 - a row in A.2, B.2 or B.3.2 has no IČ DPH of the counterparty, or one that is
-  not Slovak (these sections take only `SK` + 10 digits);
+  not Slovak (these sections take only `SK` + 10 digits). If the counterparty
+  is not registered for VAT, do not enter its DIČ instead: the tax on the
+  document is wrong and has to be corrected;
 - a document number is longer than the 32 characters the form allows (spaces
   are removed automatically; the number is not shortened, because the tax
   administration matches it against the supplier's own filing);

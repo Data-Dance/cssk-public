@@ -100,12 +100,12 @@ msgstr ""
 #: model:ir.model.fields,help:l10n_cz_vat_return.field_l10n_cz_par74b_wizard__period_type
 msgid ""
 "A quarterly payer owes no correction for a bill paid in full by the end of "
-"the quarter in which the six months ran out (§ 74b odst. 3, second "
+"the quarter in which the time limit ran out (§ 74b odst. 3, second "
 "sentence)."
 msgstr ""
 "Štvrťročnému platiteľovi povinnosť opravy nevzniká pri faktúre úplne "
-"uhradenej do konca štvrťroka, v ktorom lehota šiestich mesiacov uplynula (§ "
-"74b odst. 3 druhá veta)."
+"uhradenej do konca štvrťroka, v ktorom lehota uplynula (§ 74b odst. 3 druhá "
+"veta)."
 
 #. module: l10n_cz_vat_return
 #: model:ir.model,name:l10n_cz_vat_return.model_account_chart_template
@@ -126,16 +126,19 @@ msgstr "Pred rokom 2025"
 #: model:ir.model.fields,help:l10n_cz_vat_return.field_l10n_cz_par74b_wizard__instalment_bill_ids
 msgid ""
 "Bills in the list that are payable in instalments. Each instalment is a debt"
-" with its own six months (§ 74b odst. 3) and gets a document of its own."
+" with its own time limit (§ 74b odst. 3) and gets a document of its own."
 msgstr ""
 "Faktúry v zozname, ktoré sú splatné v splátkach. Každá splátka je dlh s "
-"vlastnou šesťmesačnou lehotou (§ 74b odst. 3) a dostane vlastný doklad."
+"vlastnou lehotou (§ 74b odst. 3) a dostane vlastný doklad."
 
 #. module: l10n_cz_vat_return
 #: model:ir.model.fields,help:l10n_cz_vat_return.field_l10n_cz_par74b_wizard__date
-msgid "Bills whose six months ran out by this day are offered."
+msgid ""
+"Bills whose time limit ran out by this day are offered: six months after the"
+" month the bill fell due, three for a supply made from 1. 1. 2027."
 msgstr ""
-"Ponúknu sa faktúry, ktorým lehota šiestich mesiacov uplynula do tohto dňa."
+"Ponúknu sa faktúry, ktorým lehota uplynula do tohto dňa: šesť mesiacov po "
+"mesiaci splatnosti, tri pri plnení uskutočnenom od 1. 1. 2027."
 
 #. module: l10n_cz_vat_return
 #: model:ir.model.fields,help:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__net_corrected
@@ -473,7 +476,8 @@ msgstr ""
 msgid ""
 "Připraví snížení uplatněného odpočtu daně u přijatých\n"
 "                    faktur, které nebyly zcela uhrazeny do posledního dne\n"
-"                    šestého kalendářního měsíce po měsíci splatnosti\n"
+"                    šestého kalendářního měsíce po měsíci splatnosti,\n"
+"                    u plnění uskutečněného od 1. 1. 2027 třetího\n"
 "                    (§ 74b odst. 3 zákona o DPH). Oprava je v poměru\n"
 "                    neuhrazené části. U faktury splatné ve splátkách se\n"
 "                    každá splátka posuzuje samostatně. Doklady vzniknou jako\n"
@@ -576,24 +580,23 @@ msgstr ""
 #: model:ir.model.fields,help:l10n_cz_vat_return.field_account_move__l10n_cz_par74b_deadline
 msgid ""
 "The last day of the sixth calendar month after the month in which the bill "
-"fell due. On a bill payable in instalments: of the oldest instalment not "
-"corrected yet."
+"fell due, or of the third for a supply made from 1. 1. 2027. On a bill "
+"payable in instalments: of the oldest instalment not corrected yet."
 msgstr ""
 "Posledný deň šiesteho kalendárneho mesiaca po mesiaci, v ktorom sa faktúra "
-"stala splatnou. Pri faktúre splatnej v splátkach: najstaršej splátky, ktorá "
-"ešte nebola opravená."
+"stala splatnou, pri plnení uskutočnenom od 1. 1. 2027 tretieho. Pri faktúre "
+"splatnej v splátkach: najstaršej splátky, ktorá ešte nebola opravená."
 
 #. module: l10n_cz_vat_return
 #: model:ir.model.fields,help:l10n_cz_vat_return.field_l10n_cz_par74b_wizard__book_on
 msgid ""
-"The law puts the correction in the tax period the last day of the six months"
+"The law puts the correction in the tax period the last day of the time limit"
 " belongs to. Use the other choice only where that period is closed and you "
 "decide to report the correction now instead of in a dodatečné přiznání."
 msgstr ""
 "Zákon zaraďuje opravu do zdaňovacieho obdobia, do ktorého patrí posledný deň"
-" šesťmesačnej lehoty. Druhú možnosť použite len vtedy, ak je toto obdobie "
-"uzavreté a rozhodnete sa opravu vykázať teraz namiesto dodatočného "
-"priznania."
+" lehoty. Druhú možnosť použite len vtedy, ak je toto obdobie uzavreté a "
+"rozhodnete sa opravu vykázať teraz namiesto dodatočného priznania."
 
 #. module: l10n_cz_vat_return
 #: model:ir.model.fields,help:l10n_cz_vat_return.field_l10n_cz_par74b_creditor_wizard__creditor_document
@@ -665,7 +668,7 @@ msgstr "Tento doklad vracia opravený odpočet po úhrade."
 #: model_terms:ir.ui.view,arch_db:l10n_cz_vat_return.view_l10n_cz_par74b_wizard_form
 msgid ""
 "Tyto faktury jsou splatné ve splátkách. Každá splátka má\n"
-"                    vlastní šestiměsíční lhůtu (§ 74b odst. 3): oprava se\n"
+"                    vlastní lhůtu (§ 74b odst. 3): oprava se\n"
 "                    připraví zvlášť pro každou splátku, jejíž lhůta už\n"
 "                    uplynula, v poměru její neuhrazené části."
 msgstr ""
@@ -794,4 +797,187 @@ msgstr ""
 #. module: l10n_cz_vat_return
 #: model:ir.model.fields.selection,name:l10n_cz_vat_return.selection__l10n_cz_par74b_wizard__period_type__quarter
 msgid "Čtvrtletí"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par46.py:0
+msgid ""
+"%(move)s cannot be posted as a correction under § 46:\n"
+"\n"
+"%(problems)s"
+msgstr ""
+"%(move)s nemožno zaúčtovať ako opravu podľa § 46:\n"
+"\n"
+"%(problems)s"
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_account_bank_statement_line__l10n_cz_par46_demand1_date
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_account_move__l10n_cz_par46_demand1_date
+msgid "1. písemná výzva"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_account_bank_statement_line__l10n_cz_par46_demand2_date
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_account_move__l10n_cz_par46_demand2_date
+msgid "2. písemná výzva"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_account_bank_statement_line__l10n_cz_par46_ground
+#: model:ir.model.fields,field_description:l10n_cz_vat_return.field_account_move__l10n_cz_par46_ground
+msgid "Důvod opravy (§ 46 odst. 1)"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par46.py:0
+msgid ""
+"Enter the days of the two written demands to pay: písm. i) asks that the "
+"creditor demanded payment in writing at least twice."
+msgstr "Zadajte dátumy dvoch písomných výziev na úhradu: písm. i) vyžaduje, aby veriteľ dlžníka aspoň dvakrát písomne vyzval."
+
+#. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par46.py:0
+msgid ""
+"The credit note names no invoice (Reversal of): the small receivable is "
+"judged on the invoice it corrects."
+msgstr "Dobropis neuvádza žiadnu faktúru (Storno k): malá pohľadávka sa posudzuje podľa faktúry, ktorú opravuje."
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,help:l10n_cz_vat_return.field_account_bank_statement_line__l10n_cz_par46_demand1_date
+#: model:ir.model.fields,help:l10n_cz_vat_return.field_account_move__l10n_cz_par46_demand1_date
+msgid "The day of the first written demand to pay (§ 46 odst. 1 písm. i))."
+msgstr "Deň prvej písomnej výzvy na úhradu (§ 46 odst. 1 písm. i))."
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,help:l10n_cz_vat_return.field_account_bank_statement_line__l10n_cz_par46_demand2_date
+#: model:ir.model.fields,help:l10n_cz_vat_return.field_account_move__l10n_cz_par46_demand2_date
+msgid "The day of the second written demand to pay (§ 46 odst. 1 písm. i))."
+msgstr "Deň druhej písomnej výzvy na úhradu (§ 46 odst. 1 písm. i))."
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields,help:l10n_cz_vat_return.field_account_bank_statement_line__l10n_cz_par46_ground
+#: model:ir.model.fields,help:l10n_cz_vat_return.field_account_move__l10n_cz_par46_ground
+msgid ""
+"The ground of § 46 odst. 1 the correction relies on. For the small "
+"receivable (písm. i) the credit note is checked against the conditions "
+"before it is posted: the amount, the time past due, the yearly cap per "
+"debtor and the two written demands."
+msgstr "Dôvod podľa § 46 odst. 1, o ktorý sa oprava opiera. Pri malej pohľadávke (písm. i) sa dobropis pred zaúčtovaním overí voči podmienkam: suma, doba po splatnosti, ročný limit na dlžníka a dve písomné výzvy."
+
+#. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par46.py:0
+msgid "The invoice %s has no due date."
+msgstr "Faktúra %s nemá dátum splatnosti."
+
+#. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par46.py:0
+msgid ""
+"The invoice fell due on %(due)s: it must be at least %(months)s months past "
+"due, that is from %(since)s (§ 46 odst. 1 písm. i) bod 2, %(wording)s)."
+msgstr "Faktúra bola splatná %(due)s: musí byť aspoň %(months)s mesiacov po splatnosti, teda od %(since)s (§ 46 odst. 1 písm. i) bod 2, %(wording)s)."
+
+#. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par46.py:0
+msgid ""
+"The receivable is %(amount)s Kč including tax; § 46 odst. 1 písm. i) bod 1 "
+"(%(wording)s) allows at most %(limit)s Kč."
+msgstr "Pohľadávka je %(amount)s Kč vrátane dane; § 46 odst. 1 písm. i) bod 1 (%(wording)s) pripúšťa najviac %(limit)s Kč."
+
+#. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par46.py:0
+msgid ""
+"The two written demands must be on different days, both before the "
+"correction."
+msgstr "Dve písomné výzvy musia byť z rôznych dní, obe pred opravou."
+
+#. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par46.py:0
+msgid ""
+"Under the wording in force until 31. 12. 2026 the correction of a small "
+"receivable belongs to the last tax period of the calendar year (§ 46 odst. "
+"9): date it between %(first)s and %(last)s."
+msgstr "Podľa znenia účinného do 31. 12. 2026 patrí oprava malej pohľadávky do posledného zdaňovacieho obdobia kalendárneho roka (§ 46 odst. 9): datujte ju medzi %(first)s a %(last)s."
+
+#. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par46.py:0
+msgid ""
+"With this one, the receivables corrected under písm. i) against %(partner)s "
+"in %(year)s come to %(total)s Kč; the cap is %(cap)s Kč including tax "
+"(%(wording)s)."
+msgstr "S touto opravou sú pohľadávky opravené podľa písm. i) voči %(partner)s v roku %(year)s spolu %(total)s Kč; limit je %(cap)s Kč vrátane dane (%(wording)s)."
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields.selection,name:l10n_cz_vat_return.selection__account_move__l10n_cz_par46_ground__a
+msgid "a) exekuce trvá alespoň 1 rok"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par46.py:0
+msgid "as amended by zákon č. 180/2026 Sb."
+msgstr "v znení zákona č. 180/2026 Sb."
+
+#. module: l10n_cz_vat_return
+#. odoo-python
+#: code:addons/l10n_cz_vat_return/models/l10n_cz_par46.py:0
+msgid "as in force until 31. 12. 2026"
+msgstr "v znení účinnom do 31. 12. 2026"
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields.selection,name:l10n_cz_vat_return.selection__account_move__l10n_cz_par46_ground__b
+msgid "b) exekuce zastavena pro nemajetnost"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields.selection,name:l10n_cz_vat_return.selection__account_move__l10n_cz_par46_ground__c
+msgid "c) insolvence: konkurs, oddlužení nebo zastavení pro nemajetnost"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields.selection,name:l10n_cz_vat_return.selection__account_move__l10n_cz_par46_ground__d
+msgid "d) dědictví: pohledávka nebude uspokojena"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields.selection,name:l10n_cz_vat_return.selection__account_move__l10n_cz_par46_ground__e
+msgid "e) řízení trvá a od plnění uplynuly 3 roky"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields.selection,name:l10n_cz_vat_return.selection__account_move__l10n_cz_par46_ground__f
+msgid "f) insolvence: pohledávka nepřihlášena včas"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields.selection,name:l10n_cz_vat_return.selection__account_move__l10n_cz_par46_ground__g
+msgid "g) jiná pohledávka: exekuce zastavena pro nemajetnost"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields.selection,name:l10n_cz_vat_return.selection__account_move__l10n_cz_par46_ground__h
+msgid "h) jiná pohledávka: exekuce trvá alespoň 1 rok"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.model.fields.selection,name:l10n_cz_vat_return.selection__account_move__l10n_cz_par46_ground__i
+msgid "i) malá pohledávka"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.actions.report,print_report_name:l10n_cz_vat_return.action_report_l10n_cz_epo_print_dphdp3
+msgid "'dphdp3_%s' % (object.display_name or object.id)"
+msgstr ""
+
+#. module: l10n_cz_vat_return
+#: model:ir.actions.report,name:l10n_cz_vat_return.action_report_l10n_cz_epo_print_dphdp3
+msgid "Přiznání k DPH (PDF)"
 msgstr ""

@@ -518,8 +518,8 @@ class TestUzfoV14(AccountTestInvoicingCommon):
         import base64
         from lxml import etree
         partner = self.company.partner_id
-        if "l10n_sk_dic" in self.company._fields:
-            self.company.l10n_sk_dic = "1020304050"
+        if "income_tax_id" in self.company._fields:
+            self.company.income_tax_id = "1020304050"
         partner.write({"street": "Hlavná 1141/11", "street2": "3. poschodie",
                        "zip": "811 01", "city": "Bratislava"})
         statement = self._statement()
@@ -528,7 +528,7 @@ class TestUzfoV14(AccountTestInvoicingCommon):
         root = etree.fromstring(
             base64.b64decode(statement.xml_attachment_id.datas))
         head = root.find("hlavicka")
-        if "l10n_sk_dic" in self.company._fields:
+        if "income_tax_id" in self.company._fields:
             self.assertEqual(head.findtext("dic"), "1020304050")
         self.assertEqual(head.findtext("uctovnaZavierka/riadna"), "")
         self.assertEqual(head.findtext("uctovnaZavierka/mimoriadna"), "1")

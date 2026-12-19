@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/edi_base_peppol/static/description/index.html">English</a> · <a href="/edi_base_peppol/static/description/index_sk.html">Slovenčina</a> · <b>Čeština</b></nav>
 <h1>Elektronická fakturace Peppol (BIS Billing 3.0)</h1>
 <p class="cssk-summary">Odesílá faktury a opravné daňové doklady odběratelům jako elektronické faktury Peppol BIS Billing 3.0, z přijatých elektronických faktur vytváří koncepty přijatých faktur a zpracovává obchodní odpovědi — přes kteréhokoli nainstalovaného poskytovatele EDI.</p>
-<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.10.0</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/edi_base/static/description/index_cs.html"><code>edi_base</code></a>, <code>account_edi_ubl_cii</code></td></tr><tr><th>Rozšiřují jej</th><td><code>edi_editel_peppol</code>, <code>edi_epostak_peppol</code>, <code>edi_grit_peppol</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.14.0</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/edi_base/static/description/index_cs.html"><code>edi_base</code></a>, <code>account_edi_ubl_cii</code></td></tr><tr><th>Rozšiřují jej</th><td><code>edi_base_peppol_account_peppol</code>, <code>edi_editel_peppol</code>, <code>edi_epostak_peppol</code>, <code>edi_grit_peppol</code></td></tr></table>
 
 <h2 id="purpose">K čemu slouží</h2>
 <p><strong>Peppol</strong> je evropská síť pro výměnu elektronických faktur. Firma se do ní
@@ -77,8 +77,9 @@ evropské normy EN 16931.</p>
 </tbody>
 </table>
 <p>Modul <strong>nepoužívá</strong> službu Peppol od Odoo (<code>account_peppol</code>). Je-li
-nainstalovaná také, tutéž fakturu nikdy neodešlou obě — viz
-<a href="#routing">směrování</a>.</p>
+nainstalovaná také, tutéž fakturu nikdy neodešlou obě a registrace v Odoo je
+uzavřená pro společnost, která posílá e-faktury přes poskytovatele — viz
+<a href="#odoo-peppol">služba Peppol od Odoo</a>.</p>
 <p>Uživatelské rozhraní je přeloženo do češtiny; anglické názvy polí
 a tlačítek uvedené v tomto návodu (v závorce nebo kurzívou) odpovídají
 anglické verzi.</p>
@@ -124,16 +125,16 @@ syntaxi UBL.</p>
 <td>Povolení, ne rozhodnutí o směrování. Vypnuto: žádná faktura ani opravný doklad této společnosti neodejde přes Peppol, ať je na kontaktu cokoli. Příjmu se to netýká.</td>
 </tr>
 <tr>
-<td>Rozsah Peppol (<em>Peppol scope</em>)</td>
-<td>Pro kontakty bez vlastní volby: <strong>Slovak mandate: domestic B2B and B2G only</strong> (slovenská povinnost) nebo <strong>Any customer with a Peppol address</strong> (každý odběratel s Peppol adresou, výchozí). Viz <a href="#routing">směrování</a>.</td>
+<td>Peppol pro kontakty bez nastaveného odesílání faktur</td>
+<td>Jen pro kontakty s prázdným polem <em>Odesílání faktur</em>; volba na kontaktu má vždy přednost. <strong>Jen tuzemským firmám a veřejné správě (slovenská povinnost od 2027)</strong> nebo <strong>Každému s Peppol adresou</strong> (výchozí). Viz <a href="#routing">směrování</a>.</td>
 </tr>
 <tr>
 <td>Automaticky odeslat při zaúčtování (<em>Auto-send Peppol on Invoice Post</em>)</td>
-<td>Každý zaúčtovaný doklad směrovaný na Peppol se hned vytvoří a zařadí do fronty. Vypnuto: použijte <strong>Send via Peppol</strong> nebo <em>Odeslat</em>.</td>
+<td>Každý zaúčtovaný doklad směrovaný na Peppol se hned vytvoří a zařadí do fronty. Vypnuto: odešlete ho tlačítkem <strong>Odeslat</strong>.</td>
 </tr>
 <tr>
-<td>Nákupní deník pro Peppol (<em>Peppol Purchase Journal</em>)</td>
-<td>Deník pro přijaté elektronické faktury. Prázdné: první nákupní deník společnosti.</td>
+<td>Deník pro přijaté Peppol faktury</td>
+<td>Přijaté faktury a dobropisy se zde vytvoří jako koncepty. Prázdné: první nákupní deník společnosti.</td>
 </tr>
 </tbody>
 </table>
@@ -153,7 +154,7 @@ syntaxi UBL.</p>
    vývojáře skrývá, tento modul ho zobrazí) určuje, jak odběratel faktury
    dostává. Volba <strong>by e-invoice (Peppol)</strong> pošle přes Peppol každou jeho
    fakturu bez ohledu na rozsah.
-6. <strong>Přístup.</strong> Tlačítka <strong>Send via Peppol</strong> a <strong>Peppol Response…</strong> vidí
+6. <strong>Přístup.</strong> Tlačítko <strong>Peppol Response…</strong> vidí
    skupina <em>EDI User</em>. Fakturu může odeslat každý, kdo ji smí upravovat:
    zaúčtování se zapnutým automatickým odesíláním i <strong>Odeslat a vytisknout</strong>
    nevyžadují žádnou EDI skupinu, EDI zprávu systém zapíše za uživatele.</p>
@@ -222,19 +223,23 @@ ní, přestože má také 0 %. Místo plnění se nesleduje. Zjednodušené fakt
 nikdy. Vychází-li zákon pro některého odběratele jinak, nastavte na jeho
 kontaktu <strong>Odeslání faktury</strong>.</p>
 <h2 id="sending">Odeslání</h2>
-<p>Zaúčtovaný doklad směrovaný na Peppol se odešle jedním ze tří způsobů:</p>
+<p>Zaúčtovaný doklad směrovaný na Peppol se odešle jedním ze dvou způsobů:</p>
 <ul>
 <li><strong>Automaticky při zaúčtování</strong>, je-li zapnuté <em>Auto-send Peppol on Invoice
   Post</em>. Faktura, která by odešla, ale je zablokovaná, dostane v historii
   řádek „Not sent via Peppol: …“ s důvodem; faktura, jejíž soubor neprojde
   kontrolami Odoo, dostane stejný řádek s chybami a aktivitu <em>Peppol
   e-invoice not sent</em> pro svého obchodníka. Faktura zůstane zaúčtovaná.</li>
-<li>Tlačítkem <strong>Send via Peppol</strong> v záhlaví formuláře.</li>
 <li>Tlačítkem <strong>Odeslat</strong> (dialog Odoo pro odeslání). Způsob <strong>by e-invoice
   (Peppol)</strong> je nabídnut a zaškrtnut; nemá-li kontakt zvolené <em>Odeslání
   faktury</em>, nahradí výchozí e-mail a způsob služby Peppol od Odoo se
   odškrtne. Selhání se ukáže v dialogu jako „The e-invoice could not be
-  sent“. Doklad, který je už ve frontě nebo odeslaný, se přeskočí.</li>
+  sent“. Když je e-faktura ve stavu <em>Queued</em>, <em>Sent</em> nebo
+  v produkci <em>Done</em>, způsob je neaktivní a uvádí „už zadáno“ se stavem;
+  e-mailem lze fakturu z dialogu poslat i nadále. Znovu se nabídne po chybě,
+  po stažení e-faktury a po doručení v testovacím prostředí. Hromadné nebo
+  plánované odeslání už odeslaný doklad přeskočí a nepošle ho místo toho
+  e-mailem.</li>
 </ul>
 <p>Odeslání vytvoří soubor BIS 3.0 generátorem podle <strong>formátu e-faktury</strong>
 odběratele, jde-li o formát Peppol, jinak podle formátu, který Odoo pro
@@ -252,10 +257,13 @@ opravným daňovým dokladem, ne druhým odesláním.</p>
 <p><strong>Přílohy.</strong> Soubory, které přidáte v dialogu <em>Odeslat</em>, jdou uvnitř
 elektronické faktury, stejně jako doklady, které modul přidává ke každé
 odeslané faktuře (například CMR k přepravní objednávce), ať doklad odejde
-kterýmkoli ze tří způsobů. Vloží se jen typ souboru, který Peppol povoluje —
+kterýmkoli ze dvou způsobů. Vloží se jen typ souboru, který Peppol povoluje —
 PDF, PNG, JPEG, CSV, XLSX a ODS; řádek v historii uvede, co se přiložilo
-a co ne. Vlastní PDF faktury se nevkládá: fakturou je soubor elektronické
-faktury. Doklad větší, než přístupový bod přijme (10 MB nebo limit
+a co ne. Jde i vlastní PDF faktury, jako první, tak jak ho posílá Peppol od
+Odoo; kde ještě neexistuje (odeslání při zaúčtování), vytiskne se obvyklou sestavou faktury a uloží se k faktuře.
+Kontakt bez nastaveného formátu elektronické faktury dostane seznam příloh
+v dialogu <em>Odeslat</em> také a soubor, který tam odeberete, do elektronické
+faktury nejde, stejně jako do e-mailu. Doklad větší, než přístupový bod přijme (10 MB nebo limit
 poskytovatele — 22 MB u ePošťáku), se odmítne se zprávou, ještě než se
 dostane k přístupovému bodu.</p>
 <h2 id="cancelling">Vrácení do konceptu a zrušení</h2>
@@ -268,14 +276,16 @@ nejprve vrátí do konceptu) se podívají na e-fakturu dokladu:</p>
   verzi před úpravou. Po opětovném zaúčtování se vygeneruje nový soubor a
   odešle se ten.</li>
 <li><strong>Předaná do sítě</strong> (<em>Sent</em> nebo <em>Done</em>, v produkci): faktura <strong>zůstane
-  zaúčtovaná</strong> a vrácení se odmítne. Peppol nemá způsob, jak doklad
+  zaúčtovaná</strong>: tlačítko <strong>Vrátit do konceptu</strong> se nezobrazí a vrácení jiným
+  způsobem se odmítne. Peppol nemá způsob, jak doklad
   odvolat, odběratel ho má nebo brzy mít bude; opravte ho <strong>dobropisem</strong>.</li>
 <li><strong>Selhala</strong> (<em>Error</em>): vrácení je povoleno. Chyba, která se k přístupovému
   bodu nedostala (a kterou by opakovaný pokus ještě mohl odeslat), se stáhne
   jako zařazená, text chyby zůstane; ta, kterou přístupový bod převzal a pak
   selhala, zůstane jako záznam. Po opětovném zaúčtování se odešle znovu.</li>
 <li>Doklad odeslaný z <strong>testovacího</strong> prostředí nikomu nepřišel a nic
-  neblokuje.</li>
+  neblokuje. Byl-li ještě ve stavu <em>Sent</em>, vrácení ho označí jako
+  <em>Cancelled</em>, takže fakturu lze hned znovu zaúčtovat a odeslat.</li>
 </ul>
 <p>Pokud se e-faktura právě v tu chvíli odesílá, vrácení se odmítne se
 zprávou, že se právě odesílá; zkuste to za chvíli znovu. Odesílání navíc
@@ -326,16 +336,49 @@ kroky viz <a href="/edi_base/static/description/index_cs.html#receiving">příje
 dokladu Peppol:</p>
 <ul>
 <li>vznikne <strong>koncept přijaté faktury</strong> — z opravného dokladu přijatý opravný
-  doklad — v <em>nákupním deníku pro Peppol</em> nebo v prvním nákupním deníku
+  doklad — v <em>deníku pro přijaté Peppol faktury</em> nebo v prvním nákupním deníku
   společnosti; dodavatele, řádky, daně a částky vyplní standardní import UBL
   v Odoo;</li>
 <li>soubor XML se přiloží k faktuře;</li>
 <li>faktura se <strong>nikdy nezaúčtuje automaticky</strong>; zkontrolujte ji jako každou
   jinou;</li>
-<li>dodavatel se rozpozná podle Peppol koncového bodu a zpráva přejde do stavu
-  <em>Done</em>. Nelze-li fakturu vytvořit, zpráva přejde do stavu <em>Error</em> a soubor
-  si ponechá; odstraňte příčinu a stiskněte <strong>Reprocess</strong>.</li>
+<li>dodavatel je ten, kterého Odoo najde podle DIČ, adresy Peppol, bankovního
+  účtu, e-mailu, telefonu nebo názvu; pokud takový není, Odoo založí kontakt
+  z údajů dokladu. Zpráva ukazuje dodavatele z faktury v poli <em>Partner</em>
+  a přejde do stavu <em>Done</em>.</li>
 </ul>
+<p>Nic nezůstane bez vysvětlení:</p>
+<table>
+<thead>
+<tr>
+<th>Co se stalo</th>
+<th>Co uvidíte</th>
+<th>Co udělat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dodavatel se nerozpoznal a kontakt nevznikl</td>
+<td>Faktura existuje bez dodavatele; zpráva je <em>Done</em> s upozorněním, které dodavatele pojmenuje, a na faktuře je úkol <em>Vyberte dodavatele</em></td>
+<td>Vyberte dodavatele na faktuře; upozornění zmizí</td>
+</tr>
+<tr>
+<td>Odoo nedokázalo doklad načíst</td>
+<td>Zpráva je ve stavu <em>Error</em> s důvodem; její koncept faktury je prázdný</td>
+<td>Odstraňte příčinu a stiskněte <strong>Reprocess</strong>: doplní se tatáž faktura. Faktura, kterou jste mezitím vyplnili ručně, zůstane, jak je</td>
+</tr>
+<tr>
+<td>Načtení se přerušilo (restart serveru, časový limit)</td>
+<td>Zpráva zůstane ve stavu <em>Received</em></td>
+<td>Nic: vyzvednutí nejdříve za 30 minut ji zpracuje znovu, nejvýše třikrát, potom zpráva přejde do stavu <em>Error</em></td>
+</tr>
+<tr>
+<td>ePošťák doručil něco, co není doklad Peppol</td>
+<td>Zpráva je ve stavu <em>Error</em> a řekne, co to je</td>
+<td>Stáhněte <em>XML Attachment</em> a vyřiďte jej ručně</td>
+</tr>
+</tbody>
+</table>
 <p>Již přijatý doklad se přeskočí (a potvrdí se, takže ho poskytovatel přestane
 doručovat) jen tehdy, když se s uloženou zprávou shoduje jeho číslo, druh
 (faktura, opravný doklad, odpověď), koncový bod odesílatele i koncový bod
@@ -428,6 +471,31 @@ označí se za vyřízenou a s ničím se nepropojí.</p>
 poznámka povinná. Odpověď odejde přes poskytovatele, faktura ukáže <strong>Peppol
 Response Sent</strong> a historie ji zaznamená. Nic se neposílá automaticky — při
 zaúčtování ani úhradě faktury žádná odpověď nevznikne.</p>
+<h2 id="odoo-peppol">Služba Peppol od Odoo</h2>
+<p>Od prosince 2026 Odoo instaluje svou službu Peppol (<code>account_peppol</code>) také pro
+slovenské společnosti; potřebuje ji slovenský modul elektronické fakturace od
+Odoo (<code>l10n_sk_peppol</code>). Její tlačítko <em>Aktivovat Peppol</em> v <em>Nastavení →
+Fakturace → Elektronická fakturace</em> zaregistruje společnost v Odoo jako jejím
+přístupovém bodu.</p>
+<p>Peppol adresa může být zaregistrována <strong>jen v jednom přístupovém bodu</strong>.
+Společnost, která má zapnuté <em>Povolit e-fakturaci přes Peppol</em> a nainstalovaný
+přenos, je zaregistrována u tohoto poskytovatele. Jsou-li nainstalovány oba
+moduly, nainstaluje se sám
+<code>edi_base_peppol_account_peppol</code>
+a pro takovou společnost:</p>
+<ul>
+<li>nahradí tlačítko <em>Aktivovat Peppol</em> řádkem se jménem poskytovatele;</li>
+<li>na každou jinou cestu do registrace v Odoo (výzvy v dialogu <em>Odeslat</em>,
+  opětovnou registraci) odpoví touto zprávou místo registračního formuláře;</li>
+<li>odmítne samotnou registraci a nedovolí společnosti, která už přes Odoo
+  posílá, začít tam také přijímat.</li>
+</ul>
+<p>Chcete-li společnost přesunout do služby Odoo, nejprve jí vypněte <em>Povolit
+e-fakturaci přes Peppol</em>. Společnost s vypnutým přepínačem nechává modul
+zcela na Odoo.</p>
+<p>Směrování je drží odděleně i u každé faktury: kontakt, jehož <em>Odesílání
+faktur</em> je <em>Peppol</em> od Odoo, odešle Odoo, nikdy ne tento modul
+(viz <a href="#routing">směrování</a>).</p>
 <h2 id="limitations">Omezení</h2>
 <ul>
 <li>Přijatý doklad, u kterého nelze přečíst koncový bod odesílatele, se uloží
@@ -440,7 +508,7 @@ zaúčtování ani úhradě faktury žádná odpověď nevznikne.</p>
 <li>Jeden přenos Peppol slouží celé databázi; nemůže se lišit podle
   společnosti.</li>
 </ul>
-<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.10.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.14.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

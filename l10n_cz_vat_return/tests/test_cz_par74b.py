@@ -1,6 +1,7 @@
 # Copyright 2026 Data Dance s.r.o.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
-"""§ 74b odst. 3 a 4: the deduction on a bill six months overdue."""
+"""§ 74b odst. 3 a 4: the deduction on a bill six (from 2027: three)
+months overdue."""
 
 from datetime import date
 
@@ -35,12 +36,13 @@ class TestCzPar74b(AccountTestInvoicingCommon):
         cls.bank = cls.company_data["default_journal_bank"]
 
     def _bill(self, amount=1000.0, bill_date="2025-01-10", due="2025-01-24",
-              tax=None, ref="FV-2025-001"):
+              tax=None, ref="FV-2025-001", supply=None):
         tax = tax or self.purchase21
         bill = self.env["account.move"].create({
             "move_type": "in_invoice", "partner_id": self.supplier.id,
             "ref": ref, "invoice_date": bill_date, "date": bill_date,
-            "taxable_supply_date": bill_date, "invoice_date_due": due,
+            "taxable_supply_date": supply or bill_date,
+            "invoice_date_due": due,
             "invoice_line_ids": [Command.create({
                 "name": "zboží", "quantity": 1, "price_unit": amount,
                 "tax_ids": [Command.set(tax.ids)]})],
@@ -87,6 +89,57 @@ class TestCzPar74b(AccountTestInvoicingCommon):
         self.assertEqual(deadline(date(2025, 8, 1)), date(2026, 2, 28))
         self.assertEqual(deadline(date(2027, 8, 31)), date(2028, 2, 29))
         self.assertFalse(deadline(False))
+        # zákon č. 180/2026 Sb.: three months from 1. 1. 2027
+        self.assertEqual(deadline(date(2027, 1, 24), 3), date(2027, 4, 30))
+        self.assertEqual(deadline(date(2027, 11, 30), 3), date(2028, 2, 29))
+
+    # ------------------------------------------------------------------
+    # zákon č. 180/2026 Sb.: three months for a supply made from 1. 1. 2027
+    # ------------------------------------------------------------------
+    def test_a_supply_from_2027_has_three_months(self):
+        bill = self._bill(bill_date="2027-01-10", due="2027-01-24",
+                          ref="FV-2027-001")
+        self.assertEqual(bill._l10n_cz_par74b_months(), 3)
+        self.assertEqual(bill.l10n_cz_par74b_deadline, date(2027, 4, 30))
+        self.assertFalse(self._wizard(on="2027-04-29").bill_ids)
+        self.assertEqual(self._wizard(on="2027-04-30").bill_ids, bill)
+        correction = self._correct(on="2027-05-10")
+        self.assertEqual(correction.date, date(2027, 4, 30))
+        self.assertEqual(correction.amount_tax, 210.0)
+
+    def test_a_supply_of_2026_keeps_six_months_into_2027(self):
+        """The supply was made under the old law (§ 33 odst. 1 of the
+        act): a bill of December 2026 due in January 2027 keeps six
+        months, while a bill made in January and due the same day has
+        three."""
+        old = self._bill(bill_date="2026-12-15", due="2027-01-24",
+                         ref="FV-2026-120")
+        new = self._bill(bill_date="2027-01-04", due="2027-01-24",
+                         ref="FV-2027-002")
+        self.assertEqual(old._l10n_cz_par74b_months(), 6)
+        self.assertEqual(old.l10n_cz_par74b_deadline, date(2027, 7, 31))
+        self.assertEqual(self._wizard(on="2027-04-30").bill_ids, new)
+        self.assertEqual(self._wizard(on="2027-07-31").bill_ids, old | new)
+
+    def test_the_taxable_supply_date_decides_not_the_bill_date(self):
+        """A bill received in January 2027 for a supply made in December
+        2026 keeps six months."""
+        bill = self._bill(bill_date="2027-01-08", due="2027-01-22",
+                          ref="FV-2027-003", supply="2026-12-30")
+        self.assertEqual(bill._l10n_cz_par74b_months(), 6)
+        self.assertEqual(bill.l10n_cz_par74b_deadline, date(2027, 7, 31))
+
+    def test_a_quarterly_payer_from_2027(self):
+        """The quarterly payer's limit becomes three months as well: the
+        decision moves to the end of the quarter the three months end
+        in."""
+        bill = self._bill(bill_date="2027-01-10", due="2027-01-24",
+                          ref="FV-2027-004")             # deadline 30. 4.
+        self._pay(bill, 1210.0, "2027-06-15")            # same quarter
+        self.assertFalse(
+            self._wizard(on="2027-07-05", period_type="quarter").bill_ids)
+        self.assertEqual(
+            self._wizard(on="2027-07-05", period_type="month").bill_ids, bill)
 
     def test_a_bill_due_at_a_month_end_is_found_on_its_last_day(self):
         """Due 31. 8. 2025, six months out on 28. 2. 2026: six months back

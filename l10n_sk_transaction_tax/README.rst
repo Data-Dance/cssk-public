@@ -86,7 +86,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_transaction_tax``
-- **Version:** 19.0.1.2.0
+- **Version:** 19.0.1.2.1
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_sk_base``, ``l10n_cssk_submission_base``, ``base_iban``

@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_cz_vat_return/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ VAT Return (DPHDP3)</h1>
 <p class="cssk-summary">The Czech VAT return computed from the tax tags of Odoo&#x27;s Czech chart and exported as the EPO DPHDP3 XML, validated against the current official XSD for every period.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.22.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/l10n_cssk_vat_return_base/static/description/index.html"><code>l10n_cssk_vat_return_base</code></a>, <code>l10n_cz</code>, <a href="/l10n_cz_statutory/static/description/index.html"><code>l10n_cz_statutory</code></a></td></tr><tr><th>Extended by</th><td><a href="/l10n_cz_datadance/static/description/index.html"><code>l10n_cz_datadance</code></a>, <a href="/l10n_cz_vat_status/static/description/index.html"><code>l10n_cz_vat_status</code></a>, <a href="/l10n_cz_vehicle_expense/static/description/index.html"><code>l10n_cz_vehicle_expense</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.25.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/l10n_cssk_vat_return_base/static/description/index.html"><code>l10n_cssk_vat_return_base</code></a>, <code>l10n_cz</code>, <a href="/l10n_cz_statutory/static/description/index.html"><code>l10n_cz_statutory</code></a></td></tr><tr><th>Extended by</th><td><a href="/l10n_cz_datadance/static/description/index.html"><code>l10n_cz_datadance</code></a>, <a href="/l10n_cz_vat_status/static/description/index.html"><code>l10n_cz_vat_status</code></a>, <a href="/l10n_cz_vehicle_expense/static/description/index.html"><code>l10n_cz_vehicle_expense</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>The Czech layer of the <a href="/l10n_cssk_vat_return_base/static/description/index.html">shared VAT-return engine</a>.
@@ -288,6 +288,62 @@ for the creditor and ř. 40/41 for the debtor, where it lowers the tax due. Its
 tax is also shown on <strong>ř. 33</strong> when it is a sales document or <strong>ř. 34</strong> when it
 is a purchase document, in addition to any entry tagged <em>VAT 33</em> / <em>VAT 34</em> by
 hand. ř. 62 and ř. 63 do not add ř. 33 and ř. 34.</p>
+<h3 id="par46">The creditor's ground and the small receivable</h3>
+<p>A customer credit note with the flag set to the creditor's correction asks
+for <strong>Důvod opravy (§ 46 odst. 1)</strong>: the ground of <a href="https://e-sbirka.gov.cz/sb/2004/235">§ 46 odst.
+1</a> the correction relies on. Grounds a) to h) rest on an
+execution, an insolvency or an inheritance the books cannot see, and are
+recorded only. Ground <strong>i), the small receivable</strong>, is checked when the credit
+note is posted, against the invoice it reverses (<em>Reversal of</em>), and posting
+is refused with the reasons when a condition is not met:</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>To 31. 12. 2026</th>
+<th>From 1. 1. 2027</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The receivable (the invoice total, tax included)</td>
+<td>at most 10 000 Kč</td>
+<td>at most 20 000 Kč</td>
+</tr>
+<tr>
+<td>Past due on the day of the correction</td>
+<td>at least 6 months</td>
+<td>at least 3 months</td>
+</tr>
+<tr>
+<td>Receivables corrected under i) against one debtor in the calendar year</td>
+<td>at most 20 000 Kč</td>
+<td>at most 100 000 Kč</td>
+</tr>
+<tr>
+<td>The tax period of the correction</td>
+<td>the last one of the year (§ 46 odst. 9), for a correction dated in 2026 or before</td>
+<td>any</td>
+</tr>
+<tr>
+<td>Two written demands to pay</td>
+<td>both</td>
+<td>both</td>
+</tr>
+</tbody>
+</table>
+<p>The new column is <a href="https://e-sbirka.gov.cz/sb/2026/180">zákon č. 180/2026 Sb.</a>, část třetí,
+body 3 to 7. By its § 33 odst. 2 it applies to a supply made from
+1. 1. 2025 corrected in a tax period that begins on or after 1. 1. 2027.
+An older supply is judged by the old column even when corrected in 2027.
+Enter the days of the <strong>two written demands</strong> on the credit note. The other
+conditions of ground i), that the creditor made reasonable efforts and that
+none of grounds a) to h) has occurred, are yours to confirm. The quarter or
+month of the tax period is taken from the company's last Czech return.
+The yearly cap counts each corrected invoice once, and in 2027 counts the
+corrections of older and newer supplies together, which is the stricter
+reading of the two caps. A credit note dated in the future is checked when
+it is posted.</p>
 <h2 id="par74b">Overdue bills: the deduction under § 74b</h2>
 <p>From 1 January 2025 a VAT payer who has not paid a supplier's bill in full
 by the <strong>last day of the sixth calendar month after the month in which it
@@ -297,6 +353,14 @@ part, in the tax period that day belongs to:
 deduction comes back in proportion to what was paid (odst. 4). The rule
 does not apply to a deduction that arose before 2025 (Act No. 461/2024 Sb.,
 čl. II bod 17).</p>
+<p><strong>From 1 January 2027 the time limit is three months</strong> (Act No. 180/2026
+Sb., part three, point 10), for the debtor and for the quarterly payer
+alike. The module applies three months to a bill whose taxable supply was
+made from 1 January 2027 and keeps six months for an earlier supply, even
+when it falls due in 2027. That cut-over is our reading of the act's
+transitional provision (§ 33 odst. 1, the old law for VAT duties that arose
+before 1 January 2027), which does not name § 74b; confirm it with your tax
+adviser until the tax administration has published its own reading.</p>
 <p><strong>Preparing the corrections.</strong> <em>Accounting → Accounting → Oprava odpočtu
 daně (§ 74b)</em>:</p>
 <table>
@@ -309,11 +373,11 @@ daně (§ 74b)</em>:</p>
 <tbody>
 <tr>
 <td>Ke dni</td>
-<td>Bills whose six months ran out by this day are offered.</td>
+<td>Bills whose time limit ran out by this day are offered: six months after the month the bill fell due, three for a supply made from 1 January 2027.</td>
 </tr>
 <tr>
 <td>Zdaňovací období</td>
-<td>Month or quarter. A quarterly payer owes no correction for a bill paid in full by the end of the quarter in which the six months ran out; a bill paid in part by then is corrected for what was still unpaid at the end of the quarter.</td>
+<td>Month or quarter. A quarterly payer owes no correction for a bill paid in full by the end of the quarter in which the time limit ran out; a bill paid in part by then is corrected for what was still unpaid at the end of the quarter.</td>
 </tr>
 <tr>
 <td>Datum opravy</td>
@@ -331,7 +395,7 @@ out, not fully paid on the deciding day and not corrected yet. Payments made
 after the deciding day do not remove a bill from the list; they give the
 deduction back afterwards.</p>
 <p><strong>Bills payable in instalments.</strong> Each instalment is a debt that falls due
-on its own day, so each has its own six months. Such a bill is offered as
+on its own day, so each has its own time limit. Such a bill is offered as
 soon as the time limit of its oldest uncorrected instalment has run out, and
 gets one document per instalment, dated on that instalment's last day, for
 the part of the instalment still unpaid on the deciding day, as a share of
@@ -486,6 +550,11 @@ rate (rows 1/2, deduction row 40) apart from the reduced one (rows 3/4, row 41):
 </table>
 <p>10 % is one tax for both of its periods (2010–2011 and 2015–2023), so the
 three years between are not excluded by its dates.</p>
+<h2 id="epo-print">Printing the filing</h2>
+<p><strong>Print → … (PDF)</strong> on the return prints a readable copy read from the XML that
+was filed, with the file's SHA-256; before it is marked submitted, from the
+last exported XML under the banner <em>Neodesláno</em>. See
+<a href="/l10n_cz_statutory/static/description/index.html#epo-print">printing a filing</a>.</p>
 <h2 id="limitations">Limitations</h2>
 <ul>
 <li><strong>§ 74b odst. 1 and 2 are prepared, not found.</strong> The module cannot know
@@ -496,7 +565,7 @@ three years between are not excluded by its dates.</p>
   supplier's document.</li>
 <li><strong>§ 74b odst. 3 and 4.</strong> Bills under
   reverse charge are left out: no VAT is owed to the supplier there. That
-  each instalment has its own six months is our reading of odst. 3 (the law
+  each instalment has its own time limit is our reading of odst. 3 (the law
   does not name instalments); so is measuring the unpaid part of an
   instalment from the payments Odoo reconciled against that instalment's
   line. "Paid" means reconciled in Odoo,
@@ -517,7 +586,7 @@ three years between are not excluded by its dates.</p>
 <li>The rows follow <code>l10n_cz</code>'s tags. A tax created by hand without the right
   tags reaches the wrong row or none.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/2009/280">Zákon č. 280/2009 Sb., daňový řád</a></li></ul><p>Text checked against module version: 19.0.1.22.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/2009/280">Zákon č. 280/2009 Sb., daňový řád</a></li><li><a href="https://e-sbirka.gov.cz/sb/2026/180">Zákon č. 180/2026 Sb., o evidenci tržeb a o změně některých dalších zákonů</a></li></ul><p>Text checked against module version: 19.0.1.25.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

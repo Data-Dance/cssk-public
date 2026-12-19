@@ -1,7 +1,7 @@
 ---
 title: Kontrolní hlášení DPH (DPHKH1)
 summary: České kontrolní hlášení (DPHKH1) — oddíly A.1 až B.3 vypočtené z účetnictví s hranicí 10 000 Kč, zkontrolované podle požadavků formuláře a exportované jako XML pro EPO v aktuální struktuře pro jakékoli období.
-verified: 19.0.1.14.1
+verified: 19.0.1.15.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -195,6 +195,13 @@ Panel připravenosti ukazuje také kontroly podávajícího z modulu
 úřad (blokuje export) a kdo podává (upozornění).
 
 Odeslání souboru na EPO přímo z Odoo popisuje [module:l10n_cz_epo](module:l10n_cz_epo).
+
+## Tisk podání {#epo-print}
+
+**Tisk → … (PDF)** vytiskne kontrolní hlášení jako čitelný opis načtený z podaného
+XML, se SHA-256 souboru; dokud není označeno jako podané, z posledního
+exportovaného XML s pruhem *Neodesláno*. Viz
+[tisk podání](module:l10n_cz_statutory#epo-print).
 
 ## Omezení {#limitations}
 

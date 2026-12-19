@@ -77,15 +77,16 @@ access point, so leave it off when you use ePošťák.</p>
 <h2 id="setup">Setup</h2>
 <ol>
 <li><strong>Permission.</strong> <em>Settings → EDI</em>, block <strong>Peppol BIS3 (this company)</strong>:
-   tick <strong>Allow e-invoicing via Peppol</strong> and choose the <strong>Peppol scope</strong>:</li>
-<li><em>Slovak mandate: domestic B2B and B2G only</em> — the invoices the Slovak
-     mandate covers go electronically, the rest as PDF;</li>
-<li><em>Any customer with a Peppol address</em> — electronically to everyone who has
-     one.</li>
+   tick <strong>Allow e-invoicing via Peppol</strong> and choose <strong>Peppol for contacts
+   with no invoice sending</strong>. It applies only to contacts whose <em>Invoice
+   sending</em> is empty; a choice on the contact always comes first:</li>
+<li><em>Only domestic businesses and public bodies (Slovak mandate from 2027)</em> —
+     the invoices the Slovak mandate covers go electronically, the rest as PDF;</li>
+<li><em>Anyone with a Peppol address</em> — electronically to everyone who has one.</li>
 </ol>
 <p><strong>Auto-send Peppol on Invoice Post</strong> sends an invoice as soon as it is
-   posted; without it you send it with <strong>Send</strong>. <strong>Peppol Purchase Journal</strong>
-   is the journal for received invoices.</p>
+   posted; without it you send it with <strong>Send</strong>. <strong>Journal for received
+   Peppol invoices</strong> is where received bills arrive, as drafts.</p>
 <p><img alt="EDI settings: the Peppol BIS3 block with e-invoicing allowed, the scope and auto-send; the ePošťák section below" src="img/settings.en.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
 <ol>
 <li><strong>Your company's Peppol address.</strong> On the company's contact, <em>Invoicing</em>
@@ -178,7 +179,7 @@ taxes, and post it.</p>
 poll</strong>; <strong>Poll inbound now</strong> collects immediately.</p>
 <h2 id="access">Who may do what</h2>
 <p>Anyone who may edit an invoice can send it via Peppol — on posting and with
-<strong>Send</strong>. The <strong>Send via Peppol</strong> and <strong>Peppol Response…</strong> buttons and the
+<strong>Send</strong>. The <strong>Peppol Response…</strong> button and the
 <strong>Peppol EDI Messages</strong> tab are visible to users with the <em>EDI User</em> group. All
 messages are also in the <em>EDI → Messages</em> app.</p>
 <footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Walked through on Odoo 19.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>

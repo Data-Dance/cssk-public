@@ -16,7 +16,7 @@ class TestOrsfDicBackfill(TransactionCase):
     def setUp(self):
         super().setUp()
         if "l10n_sk_dic" not in self.env["res.partner"]._fields:
-            self.skipTest("l10n_sk_base not installed")
+            self.skipTest("l10n_sk_peppol not installed")
         self.sk = self.env.ref("base.sk")
 
     def _partner(self, **vals):

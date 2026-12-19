@@ -1,3 +1,5 @@
+import re
+
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
@@ -6,6 +8,9 @@ from ..tools import ICO_LENGTH, is_valid_ico, normalize_registry
 #: The countries whose company registry is an IČO. The mod-11 check and the
 #: eight-digit shape are identical in both; nowhere else does either apply.
 REGISTRY_COUNTRIES = ("CZ", "SK")
+
+#: A Slovak DIČ as it is typed: ten digits and no country prefix.
+_SK_BARE_DIC_RE = re.compile(r"\d{10}")
 
 
 class ResPartner(models.Model):
@@ -132,6 +137,45 @@ class ResPartner(models.Model):
                     length=ICO_LENGTH,
                 )
             )
+
+    # ------------------------------------------------------------------
+    # A Slovak DIČ in the Tax ID
+    # ------------------------------------------------------------------
+
+    def _check_vat(self, validation="error"):
+        """Refuse a bare ten-digit number as the Tax ID of a Slovak partner.
+
+        Every Slovak taxpayer has a DIČ; only a VAT-registered one has an
+        IČ DPH, and that is "SK" plus the same ten digits. Since odoo/odoo
+        a2825bced0f (2026-09-30) base_vat adds a missing country prefix on
+        save, and a DIČ passes the IČ DPH check digit, so a DIČ typed here
+        silently became the VAT number of a company that has none. KV DPH then
+        accepts it, because it has the right shape.
+
+        Overridden here and not in ``_run_vat_checks``: this method is defined
+        by ``account`` alone, while base_vat replaces the other one without
+        calling super and may load after this module. Only the validating call
+        is refused; the onchange (``validation=False``) leaves the value as
+        typed, so the message comes once, on save.
+        """
+        if validation == "error" and not self.env.context.get("no_vat_validation"):
+            for partner in self:
+                if partner.commercial_partner_id.country_id.code != "SK":
+                    continue
+                number = re.sub(r"[\s-]", "", partner.vat or "")
+                if _SK_BARE_DIC_RE.fullmatch(number):
+                    raise ValidationError(_(
+                        "%(number)s on %(partner)s is a DIČ, not a VAT number "
+                        "(IČ DPH).\n\n"
+                        "If the company is registered for VAT, enter its "
+                        "IČ DPH including the SK prefix, as stated in the "
+                        "register of VAT payers. If it is not registered, "
+                        "leave the VAT number empty: adding SK to a DIČ does "
+                        "not make it a VAT number.",
+                        number=number,
+                        partner=partner.display_name or _("this contact"),
+                    ))
+        return super()._check_vat(validation=validation)
 
     @api.model
     def _get_company_registry_labels(self):

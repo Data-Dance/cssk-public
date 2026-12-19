@@ -26,7 +26,7 @@ class TestDppoCreditAnnexes(AccountTestInvoicingCommon):
     def setUpClass(cls):
         super().setUpClass()
         cls.company = cls.company_data["company"]
-        cls.company.write({"name": "Synthetic tax-credit company", "l10n_sk_dic": "2020317068",
+        cls.company.write({"name": "Synthetic tax-credit company", "income_tax_id": "2020317068",
                            "company_registry": "36000001", "street": "Hlavná 12",
                            "city": "Bratislava", "zip": "81101", "country_id": cls.env.ref("base.sk").id,
                            "phone": "+421905111222", "email": "test@example.invalid"})

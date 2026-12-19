@@ -1,7 +1,7 @@
 ---
 title: Souhrnné hlášení CZ
 summary: České souhrnné hlášení — tiskopis EPO DPHSHV — vypočtené z daní pro plnění do EU v české účtové osnově Odoo a exportované jako XML pro EPO.
-verified: 19.0.1.7.0
+verified: 19.0.1.8.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -127,6 +127,13 @@ něj export zastaví.
 Po **Exportovat XML** nahrajte soubor do EPO, nebo použijte **Podat**: s
 modulem [module:l10n_cz_epo](module:l10n_cz_epo) lze hlášení odeslat na EPO ke
 kontrole, nebo ho rovnou podat, podepsané certifikátem společnosti.
+
+## Tisk podání {#epo-print}
+
+**Tisk → … (PDF)** vytiskne souhrnné hlášení jako čitelný opis načtený z podaného
+XML, se SHA-256 souboru; dokud není označeno jako podané, z posledního
+exportovaného XML s pruhem *Neodesláno*. Viz
+[tisk podání](module:l10n_cz_statutory#epo-print).
 
 ## Omezení {#limitations}
 

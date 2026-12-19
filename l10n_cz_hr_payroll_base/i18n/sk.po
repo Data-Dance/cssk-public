@@ -621,3 +621,24 @@ msgstr "Držiteľ ZTP/P"
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_base.field_hr_version__l10n_cz_children_ztpp
 msgid "of which ZTP/P Children"
 msgstr "z toho deti so ZTP/P"
+
+#. module: l10n_cz_hr_payroll_base
+#: model:ir.model.fields,help:l10n_cz_hr_payroll_base.field_hr_employee__l10n_cz_health_min_base_elsewhere
+#: model:ir.model.fields,help:l10n_cz_hr_payroll_base.field_hr_version__l10n_cz_health_min_base_elsewhere
+msgid ""
+"An employee with more than one employer pays the health-insurance minimum-"
+"base top-up through the employer they choose (§ 3 odst. 10 zákona č. "
+"592/1992 Sb.). Tick it when the employee chose another employer: the "
+"payslip then adds no top-up. Leave it unticked at the employer they chose."
+msgstr ""
+"Zamestnanec, ktorý má viac zamestnávateľov, dopláca poistné do "
+"minimálneho vymeriavacieho základu prostredníctvom zamestnávateľa, ktorého "
+"si zvolí (§ 3 ods. 10 zákona č. 592/1992 Sb.). Začiarknite, ak si zvolil "
+"iného zamestnávateľa: páska potom doplatok nepripočíta. U zvoleného "
+"zamestnávateľa nechajte nezačiarknuté."
+
+#. module: l10n_cz_hr_payroll_base
+#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_base.field_hr_employee__l10n_cz_health_min_base_elsewhere
+#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_base.field_hr_version__l10n_cz_health_min_base_elsewhere
+msgid "Health minimum base topped up at another employer"
+msgstr "Doplatok do minimálneho základu ZP u iného zamestnávateľa"

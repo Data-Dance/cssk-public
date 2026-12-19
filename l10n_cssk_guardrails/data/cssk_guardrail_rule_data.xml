@@ -51,6 +51,10 @@
     INVOICE_NO_RECEIVABLE carries the documents. PAYMENT_UNMATCHED is a
     detect rule (it needs the partner's other documents).
 
+    SUPPLY_DATE_MISMATCH (2026-12-19) is on the banner by the owner's
+    decision, NOT by the measurement above: its false positives have not been
+    measured on real data.
+
     banner is the module's verdict and a module update rewrites it; a company
     takes a qualified rule off its own banner with banner_enabled, which an
     update leaves alone. Nothing shows anywhere until the company switches
@@ -71,6 +75,7 @@
     FPOS_ORDER                         yes          -                 yes
     LINE_NO_TAX                        yes          yes               -
     LINE_TAX_OVERRIDDEN                yes          yes               -
+    SUPPLY_DATE_MISMATCH               yes          yes               -
     PARTNER_ACCOUNT_TYPE, INVOICE_NO_RECEIVABLE, PAYMENT_UNMATCHED: none
 
     A line with no tax, or with a tax other than the product's mapped one,
@@ -285,7 +290,7 @@ Then on the document, if it still shows as paid: Reset to Draft, clear the conta
         <field name="module">l10n_cssk_guardrails</field>
         <field name="sequence">120</field>
         <field name="name">Invoice line without a tax</field>
-        <field name="description">A line of an invoice or bill carries no tax at all, in a company that is a VAT payer. Such a line reaches no row of the VAT return or the control statement. The cause is nearly always the product (no sales or purchase tax) or the contact's fiscal position. A supply that is genuinely outside the scope of VAT, or exempt, still takes a tax: the 0 % tax for it. Left alone: lines of zero amount, a rounding difference booked as a line (no product, at most half a cent per line plus two cents), a down payment or an advance deducted (a negative line without a product), lines on a receivable or payable account (a set-off), and, with our VAT registration modules installed, a company that is not a full VAT payer or a document dated before its registration.</field>
+        <field name="description">A line of an invoice or bill carries no tax at all, in a company that is a VAT payer. Such a line reaches no row of the VAT return or the control statement. The cause is nearly always the product (no sales or purchase tax) or the contact's fiscal position. A supply that is genuinely outside the scope of VAT, or exempt, still takes a tax: the 0 % tax for it. Left alone: lines of zero amount, a rounding difference booked as a line (no product, at most half a cent per line plus two cents), a down payment or an advance deducted (a negative line without a product), lines on a receivable or payable account (a set-off), a bill from a supplier the data marks as not a VAT payer (the bill's fiscal position is the one for non-payers, or the state register found no VAT registration), and, with our VAT registration modules installed, a company that is not a full VAT payer or a document dated before its registration.</field>
         <field name="category">vat</field>
         <field name="scope">document</field>
         <field name="level">warn</field>
@@ -294,8 +299,45 @@ Then on the document, if it still shows as paid: Reset to Draft, clear the conta
         <field name="fix_hint">Product: does it have a Sales Tax (for invoices) and a Purchase Tax (for bills)? No tax on the product, or a wrong one, means an invoice that does not reach the VAT return, or reaches the wrong row.
 Contact: is its fiscal position the right one? A fiscal position maps the product's tax to another one.
 A purchase genuinely outside the scope of VAT (a flight ticket, a hotel or fuel abroad, a foreign supplier's own VAT) or an exempt supply takes the 0 % tax for it, not an empty tax field.
+A supplier who is not a VAT payer (a sole trader without a VAT number): give the contact the fiscal position for non-payers ("Domestic, not a VAT payer"), or leave its VAT number empty and Odoo chooses that position itself.
 Then on the document: Reset to Draft, click "Update Taxes and Accounts", save and confirm.</field>
         <field name="guide_anchor">line-no-tax</field>
+    </record>
+
+    <record id="rule_bill_vat_from_non_payer" model="cssk.guardrail.rule">
+        <field name="code">BILL_VAT_FROM_NON_PAYER</field>
+        <field name="banner" eval="True"/>
+        <field name="module">l10n_cssk_guardrails</field>
+        <field name="sequence">121</field>
+        <field name="name">VAT deducted from a supplier who is not a VAT payer</field>
+        <field name="description">A bill that deducts VAT although its supplier is not a VAT payer: the bill's fiscal position is the one for non-payers, or the state register found no VAT registration of the supplier. Only a VAT payer charges VAT, and only the VAT a payer charged can be deducted, so the tax office takes such a deduction back with a penalty. Either the bill carries the wrong tax, or the supplier has registered for VAT since and the contact is out of date. A tax the buyer assesses himself (reverse charge) is left alone; a missing VAT number alone never counts as "not a payer".</field>
+        <field name="category">vat</field>
+        <field name="scope">document</field>
+        <field name="level">warn</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="filing_keys">vat_return,control_statement</field>
+        <field name="statute_ref">SK § 49 ods. 1, § 51 ods. 1 písm. a) ZDPH; CZ § 72 odst. 1, § 73 odst. 1 ZDPH</field>
+        <field name="fix_hint">Does the supplier's invoice show VAT and the supplier's VAT number? If not, the supplier is not a VAT payer: the line takes the 0 % tax for non-payers, not a VAT rate.
+If it does, the supplier has registered for VAT: enter the VAT number on the contact (Odoo then chooses the domestic fiscal position) and remove the non-payer fiscal position if it was set on the contact by hand.
+Then on the document: Reset to Draft, click "Update Taxes and Accounts", save and confirm.</field>
+        <field name="guide_anchor">bill-vat-from-non-payer</field>
+    </record>
+
+    <record id="rule_bill_non_payer_fpos_vat_payer" model="cssk.guardrail.rule">
+        <field name="code">BILL_NON_PAYER_FPOS_VAT_PAYER</field>
+        <field name="banner" eval="True"/>
+        <field name="module">l10n_cssk_guardrails</field>
+        <field name="sequence">122</field>
+        <field name="name">Bill from a VAT payer booked as from a non-payer</field>
+        <field name="description">A bill booked under the fiscal position for suppliers who are not VAT payers, from a supplier who is one: the contact has a VAT number, or the state register showed a VAT registration (for a Czech contact only the register counts, since a Czech non-payer holds a DIČ in the VAT field as well). That position applies on its own only to a contact without a VAT number, so it was chosen by hand, or the contact got its VAT number after the bill was made. The VAT the supplier charged is then not deducted.</field>
+        <field name="category">vat</field>
+        <field name="scope">document</field>
+        <field name="level">warn</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="filing_keys">vat_return,control_statement</field>
+        <field name="fix_hint">Contact, Invoicing tab: is a fiscal position for non-payers set by hand? Remove it, and enter the VAT number if it is missing; Odoo then chooses the domestic fiscal position.
+Then on the document: Reset to Draft, select the contact again (Odoo takes its fiscal position anew), click "Update Taxes and Accounts", save and confirm.</field>
+        <field name="guide_anchor">bill-non-payer-fpos-vat-payer</field>
     </record>
 
     <record id="rule_line_tax_overridden" model="cssk.guardrail.rule">
@@ -331,5 +373,25 @@ Never book a payment only to 311 / 321 without the document: the partner ledger 
 If the automatic matching booked it this way, check the reconciliation model: it must not book a payment that is not the full amount to the receivable or payable account.
 A bank line without a partner: fill in the partner, then match it.</field>
         <field name="guide_anchor">payment-unmatched</field>
+    </record>
+
+    <record id="rule_supply_date_mismatch" model="cssk.guardrail.rule">
+        <field name="code">SUPPLY_DATE_MISMATCH</field>
+        <field name="banner" eval="True"/>
+        <field name="module">l10n_cssk_guardrails</field>
+        <field name="sequence">150</field>
+        <field name="name">Taxable supply date does not fit the other dates</field>
+        <field name="description">A customer invoice or credit note whose taxable supply date falls in another month than its invoice date, or differs from the delivery date. The taxable supply date decides the VAT period of a sale. With no date entered, the invoice date stands for it. An invoice dated in the first days of a month (the number is set in Settings) is reported as well, unless a taxable supply date was chosen or a delivery date is known: its supply may belong to the previous month. Supplies of the previous month invoiced within the 15-day deadline are ordinary and listed only as information, and not at all when the delivery date confirms them; the same goes for a delivery on another day of the same month, which leaves the VAT period right. The delivery date is not compared on credit notes and on tax documents for advances received. Vendor bills are not checked.</field>
+        <field name="category">vat</field>
+        <field name="scope">document</field>
+        <field name="level">warn</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="filing_keys">vat_return,control_statement</field>
+        <field name="statute_ref">SK § 19, § 73, § 74 ods. 1 písm. d) ZDPH; CZ § 21, § 28, § 29 odst. 1 písm. h) ZDPH</field>
+        <field name="fix_hint">When were the goods delivered or the service completed? That day is the taxable supply date, whatever the day the invoice was issued.
+Czech companies: Odoo fills in today's date when the document is created. On an invoice entered later with an earlier invoice date, correct it by hand.
+Document not yet sent: Reset to Draft, correct the Taxable Supply Date, confirm.
+Document already sent, or its period already filed: agree the correction with your accountant before changing anything.</field>
+        <field name="guide_anchor">supply-date-mismatch</field>
     </record>
 </odoo>

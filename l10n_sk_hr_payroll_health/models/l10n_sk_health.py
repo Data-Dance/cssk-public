@@ -166,7 +166,7 @@ class L10nSkHealth(models.Model):
             # checked. _digits() turns a missing DIČ into "", so the dávka went
             # to the insurer with an empty tax code and no error anywhere —
             # unlike the Prehľad and the Hlásenie, which have always refused.
-            dic = self._digits(getattr(company, "l10n_sk_dic", ""))
+            dic = self._digits(company.income_tax_id)
             if not (dic.isdigit() and len(dic) == 10):
                 raise UserError(_(
                     "Company '%(company)s' needs a 10-digit DIČ (tax "
@@ -461,7 +461,7 @@ class L10nSkHealth(models.Model):
             "nazov": (company.name or "")[:80],
             "ico": ident["ico"],
             "cislo_platitela": ident["cislo_platitela"],
-            "dic": self._digits(getattr(company, "l10n_sk_dic", ""))[:12],
+            "dic": self._digits(company.income_tax_id)[:12],
             "iban": iban,
         }
         agg = {"pocet": str(n), "preddavok_spolu": "%.2f" % spolu}

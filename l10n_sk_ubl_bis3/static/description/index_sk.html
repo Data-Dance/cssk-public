@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/l10n_sk_ubl_bis3/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>Slovensko — Peppol BIS Billing 3.0 (eFaktúra)</h1>
 <p class="cssk-summary">Vyhotovuje slovenské elektronické faktúry vo formáte Peppol BIS Billing 3.0, identifikuje slovenské subjekty v sieti Peppol podľa DIČ a zapisuje variabilný symbol tam, kde ho hľadá banka platiteľa.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.3.8.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Nainštaluje sa sám, keď sú nainštalované</th><td><code>account_edi_ubl_cii</code>, <code>l10n_sk</code>, <a href="/l10n_sk_base/static/description/index_sk.html"><code>l10n_sk_base</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.3.9.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Nainštaluje sa sám, keď sú nainštalované</th><td><code>account_edi_ubl_cii</code>, <code>l10n_sk</code>, <code>l10n_sk_peppol</code></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Odoo vie zapísať faktúru ako súbor Peppol BIS Billing 3.0 (UBL 2.1,
@@ -91,9 +91,10 @@ ponecháva na vás.</p>
 <h2 id="setup">Nastavenie</h2>
 <ol>
 <li><strong>Vyplňte DIČ</strong> vašej spoločnosti a slovenských kontaktov — pole <strong>DIČ</strong>
-   z modulu <a href="/l10n_sk_base/static/description/index_sk.html"><code>l10n_sk_base</code></a>. Z IČ DPH sa nikdy
-   neodvodzuje — modul to kedysi robil a prestal, pretože chybné odvodenie
-   vytvorí platne vyzerajúci identifikátor, ktorý patrí niekomu inému.</li>
+   z modulu Odoo <em>Slovak - E-Invoicing (Peppol)</em> (<code>l10n_sk_peppol</code>). Ak je
+   prázdne, Odoo ho doplní z IČ DPH bez predpony <code>SK</code>. Na kontaktoch, ktorým
+   fakturujete cez Peppol, toto číslo skontrolujte: chybné DIČ je platne
+   vyzerajúci identifikátor, ktorý patrí niekomu inému.</li>
 <li><strong>Skontrolujte adresu Peppol kontaktu.</strong> Karta <em>Fakturácia</em> na kontakte,
    skupina <em>Zákaznícke faktúry</em>: <strong>Peppol e-adresa (EAS)</strong> má byť <em>SK Daňové
    identifikačné číslo (DIČ)</em> (kód 0245) a vedľa neho DIČ. Pole <strong>formát
@@ -307,7 +308,7 @@ novšej verzie sú v súbore modulu <code>data/TRANSPOSITION_VERSION</code>.</p>
 <li>Pri odinštalovaní sa formát z kontaktov odstráni; ich adresy Peppol
   zostanú.</li>
 </ul>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text overený voči verzii modulu: 19.0.3.8.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Text overený voči verzii modulu: 19.0.3.9.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

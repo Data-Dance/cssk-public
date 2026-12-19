@@ -1784,6 +1784,8 @@ class TestSkKvDphCompute(AccountTestInvoicingCommon):
         msg = str(cm.exception)
         self.assertIn("B.2", msg)
         self.assertIn(bill.name, msg, "the offending document must be named")
+        self.assertIn("correct the tax on the document", msg,
+                      "a supplier with no IČ DPH is a wrong tax, not a gap to fill")
         self.assertEqual(st.state, "preview", "fail-early: nothing exported")
 
     def test_preflight_missing_supply_date_names_invoice(self):

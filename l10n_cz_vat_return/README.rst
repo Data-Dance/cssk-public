@@ -156,10 +156,41 @@ Bad-debt corrections
 
 A document flagged with **Oprava u nedobytné pohledávky** (a field added by ``l10n_cz_statutory``) is reported twice, as the Financial Administration's information of 4 December 2019 requires. It stays on its ordinary row, ř. 1/2 for the creditor and ř. 40/41 for the debtor, where it lowers the tax due. Its tax is also shown on **ř. 33** when it is a sales document or **ř. 34** when it is a purchase document, in addition to any entry tagged *VAT 33* / *VAT 34* by hand. ř. 62 and ř. 63 do not add ř. 33 and ř. 34.
 
+The creditor's ground and the small receivable
+------------------------------------------------
+
+A customer credit note with the flag set to the creditor's correction asks for **Důvod opravy (§ 46 odst. 1)**: the ground of `§ 46 odst. 1 <https://e-sbirka.gov.cz/sb/2004/235>`__ the correction relies on. Grounds a) to h) rest on an execution, an insolvency or an inheritance the books cannot see, and are recorded only. Ground **i), the small receivable**, is checked when the credit note is posted, against the invoice it reverses (*Reversal of*), and posting is refused with the reasons when a condition is not met:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Condition
+     - To 31. 12. 2026
+     - From 1. 1. 2027
+   * - The receivable (the invoice total, tax included)
+     - at most 10 000 Kč
+     - at most 20 000 Kč
+   * - Past due on the day of the correction
+     - at least 6 months
+     - at least 3 months
+   * - Receivables corrected under i) against one debtor in the calendar year
+     - at most 20 000 Kč
+     - at most 100 000 Kč
+   * - The tax period of the correction
+     - the last one of the year (§ 46 odst. 9), for a correction dated in 2026 or before
+     - any
+   * - Two written demands to pay
+     - both
+     - both
+
+The new column is `zákon č. 180/2026 Sb. <https://e-sbirka.gov.cz/sb/2026/180>`__, část třetí, body 3 to 7. By its § 33 odst. 2 it applies to a supply made from 1. 1. 2025 corrected in a tax period that begins on or after 1. 1. 2027. An older supply is judged by the old column even when corrected in 2027. Enter the days of the **two written demands** on the credit note. The other conditions of ground i), that the creditor made reasonable efforts and that none of grounds a) to h) has occurred, are yours to confirm. The quarter or month of the tax period is taken from the company's last Czech return. The yearly cap counts each corrected invoice once, and in 2027 counts the corrections of older and newer supplies together, which is the stricter reading of the two caps. A credit note dated in the future is checked when it is posted.
+
 Overdue bills: the deduction under § 74b
 ==========================================
 
 From 1 January 2025 a VAT payer who has not paid a supplier's bill in full by the **last day of the sixth calendar month after the month in which it fell due** must reduce the deduction claimed, in proportion to the unpaid part, in the tax period that day belongs to: `§ 74b odst. 3 <https://e-sbirka.gov.cz/sb/2004/235>`__. When the bill is paid later, the deduction comes back in proportion to what was paid (odst. 4). The rule does not apply to a deduction that arose before 2025 (Act No. 461/2024 Sb., čl. II bod 17).
+
+**From 1 January 2027 the time limit is three months** (Act No. 180/2026 Sb., part three, point 10), for the debtor and for the quarterly payer alike. The module applies three months to a bill whose taxable supply was made from 1 January 2027 and keeps six months for an earlier supply, even when it falls due in 2027. That cut-over is our reading of the act's transitional provision (§ 33 odst. 1, the old law for VAT duties that arose before 1 January 2027), which does not name § 74b; confirm it with your tax adviser until the tax administration has published its own reading.
 
 **Preparing the corrections.** *Accounting → Accounting → Oprava odpočtu daně (§ 74b)*:
 
@@ -169,9 +200,9 @@ From 1 January 2025 a VAT payer who has not paid a supplier's bill in full by th
    * - Field
      - Meaning
    * - Ke dni
-     - Bills whose six months ran out by this day are offered.
+     - Bills whose time limit ran out by this day are offered: six months after the month the bill fell due, three for a supply made from 1 January 2027.
    * - Zdaňovací období
-     - Month or quarter. A quarterly payer owes no correction for a bill paid in full by the end of the quarter in which the six months ran out; a bill paid in part by then is corrected for what was still unpaid at the end of the quarter.
+     - Month or quarter. A quarterly payer owes no correction for a bill paid in full by the end of the quarter in which the time limit ran out; a bill paid in part by then is corrected for what was still unpaid at the end of the quarter.
    * - Datum opravy
      - *Poslední den lhůty* dates each correction on the day the law names. If that period is locked the wizard refuses and names the bills: reopen the period and file a dodatečné přiznání, or choose *Den uvedený výše* to report the corrections on the day entered.
    * - Účet nákladu
@@ -179,7 +210,7 @@ From 1 January 2025 a VAT payer who has not paid a supplier's bill in full by th
 
 The list shows the bills found: posted vendor bills of the company with a deduction, a taxable supply date from 1 January 2025, the time limit run out, not fully paid on the deciding day and not corrected yet. Payments made after the deciding day do not remove a bill from the list; they give the deduction back afterwards.
 
-**Bills payable in instalments.** Each instalment is a debt that falls due on its own day, so each has its own six months. Such a bill is offered as soon as the time limit of its oldest uncorrected instalment has run out, and gets one document per instalment, dated on that instalment's last day, for the part of the instalment still unpaid on the deciding day, as a share of the whole bill. A bill of 1 210 Kč in two halves due in January and in March is corrected by 105 Kč at the end of July and by another 105 Kč at the end of September. A payment is set against the oldest instalment first, as Odoo reconciles it. The document names its instalment under *Other Info* (*Splatnost splátky (§ 74b)*). The wizard names such bills below the list.
+**Bills payable in instalments.** Each instalment is a debt that falls due on its own day, so each has its own time limit. Such a bill is offered as soon as the time limit of its oldest uncorrected instalment has run out, and gets one document per instalment, dated on that instalment's last day, for the part of the instalment still unpaid on the deciding day, as a share of the whole bill. A bill of 1 210 Kč in two halves due in January and in March is corrected by 105 Kč at the end of July and by another 105 Kč at the end of September. A payment is set against the oldest instalment first, as Odoo reconciles it. The document names its instalment under *Other Info* (*Splatnost splátky (§ 74b)*). The wizard names such bills below the list.
 
 **Připravit opravy** creates one draft document per bill (per instalment for a bill payable in instalments) and opens them. Check and post them. Each is a vendor credit note for **zero**:
 
@@ -263,12 +294,17 @@ On install and whenever a company loads the Czech chart, the rates no longer in 
 
 10 % is one tax for both of its periods (2010–2011 and 2015–2023), so the three years between are not excluded by its dates.
 
+Printing the filing
+=====================
+
+**Print → … (PDF)** on the return prints a readable copy read from the XML that was filed, with the file's SHA-256; before it is marked submitted, from the last exported XML under the banner *Neodesláno*. See printing a filing.
+
 Limitations
 =============
 
 - **§ 74b odst. 1 and 2 are prepared, not found.** The module cannot know that a supplier corrected an unrecoverable receivable; it builds the document from what you enter and keeps the limits of odst. 6 and 8. It does not check odst. 5 (after an assignment the deduction is raised only up to the base of what you paid the assignee) and does not judge the supplier's document.
 
-- **§ 74b odst. 3 and 4.** Bills under reverse charge are left out: no VAT is owed to the supplier there. That each instalment has its own six months is our reading of odst. 3 (the law does not name instalments); so is measuring the unpaid part of an instalment from the payments Odoo reconciled against that instalment's line. "Paid" means reconciled in Odoo, dated by the later of the two entries reconciled; a supplier's credit note set against the bill counts as payment. Whether the bill is unpaid is read from the books, so reconcile payments before running the wizard.
+- **§ 74b odst. 3 and 4.** Bills under reverse charge are left out: no VAT is owed to the supplier there. That each instalment has its own time limit is our reading of odst. 3 (the law does not name instalments); so is measuring the unpaid part of an instalment from the payments Odoo reconciled against that instalment's line. "Paid" means reconciled in Odoo, dated by the later of the two entries reconciled; a supplier's credit note set against the bill counts as payment. Whether the bill is unpaid is read from the books, so reconcile payments before running the wizard.
 
 - The reduced-amount deductions, rows 45, 52, 53 and 60, are manual (see `above <#usage>`__), and so is the § 108 odst. 4 g)/h) part of row 62.
 
@@ -286,7 +322,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_vat_return``
-- **Version:** 19.0.1.22.0
+- **Version:** 19.0.1.25.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_vat_return_base``, ``l10n_cz``, ``l10n_cz_statutory``

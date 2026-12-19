@@ -13,6 +13,9 @@ class TestPeppolRoute(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # The assertions read the English reasons; with Slovak or Czech
+        # loaded they would otherwise come out translated.
+        cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
         cls.sk = cls.env.ref("base.sk")
         cls.cz = cls.env.ref("base.cz")
         cls.company = cls.env["res.company"].create({

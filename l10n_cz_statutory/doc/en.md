@@ -1,7 +1,7 @@
 ---
 title: CZ Statutory Reference Data
 summary: The Czech tax offices and filer details that every Czech electronic filing (EPO) needs, and the bad-debt correction flag on invoices.
-verified: 19.0.1.4.0
+verified: 19.0.1.5.0
 ---
 
 ## What it is for {#purpose}
@@ -140,6 +140,23 @@ The field can be changed only while the document is a draft, and changes are
 logged in the chatter. Odoo refuses the old § 44 value when the corrected
 invoice (the one the credit note reverses) is dated after 31 March 2019, and
 refuses the flag altogether on a company that does not file Czech VAT.
+
+## Printing a filing {#epo-print}
+
+The Czech VAT return, kontrolní hlášení and souhrnné hlášení each get
+**Print → … (PDF)**: a readable copy of the filing **read from the XML that
+was filed** (*Filed XML*), not from the lines Odoo computes now, which after
+a reset or a recompute need not be what went to the finanční úřad. The first
+page names the file and its **SHA-256**, so the paper can be matched to the
+file kept by the portal. Each section of the XML (Údaje o podání, Daňový
+subjekt, the form's own sections) follows: rows the form repeats as a table,
+anything else as a list of captioned values. An attribute without a caption
+prints under its EPO name, so nothing in the file is left off the paper.
+
+Before the filing is marked submitted the printout shows the last exported
+XML under the banner **Neodesláno**. With no export at all there is nothing
+to print, and the action says so. The entry appears only on records of Czech
+companies.
 
 ## Limitations {#limitations}
 

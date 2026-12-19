@@ -761,7 +761,9 @@ elif 'GARNISHMENT_PREF' in inputs.dict or 'GARNISHMENT_NONPREF' in inputs.dict:
     base_neza = base_sum * payslip.rule_parameter('l10n_cz_garnish_base_pct') / 100.0
     neza = base_neza + contract.l10n_cz_garnishment_dependents * (base_neza / 4.0)
     # total protected amount rounded up to whole crowns
-    neza = int(-(-neza // 1))
+    # (rounded to 6 places first: two thirds of the sum, before 2026, is
+    # not exact in binary and must not tip a whole crown up)
+    neza = int(-(-round(neza, 6) // 1))
     limit = payslip.rule_parameter('l10n_cz_garnish_unlimited_limit')
     zbytek = net - neza
     if zbytek &lt;= 0:

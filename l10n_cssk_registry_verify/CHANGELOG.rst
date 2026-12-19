@@ -8,6 +8,22 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.2.0] — 2026-12-05
+-------------------------
+
+Added
+~~~~~
+
+- **An empty VAT number is filled from the register.** Storing a
+  ``verified`` answer that carries a live VAT registration
+  (``_cssk_store_verification``) now writes that number onto the partner (its
+  commercial entity) when it has none. Odoo decides the bills of a supplier
+  from the VAT number on the contact, and a number nobody typed in reads like
+  a supplier who is not a VAT payer. A typed number is never replaced, a
+  register showing none clears nothing, and a number the VAT check refuses
+  leaves the contact as it was (logged), since signup and the bill extraction
+  call this.
+
 [19.0.1.1.0] — 2026-11-24
 -------------------------
 

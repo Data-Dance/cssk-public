@@ -31,7 +31,7 @@ class TestWithholdingNative(AccountTestInvoicingCommon):
         cls.company.write(
             {
                 "company_registry": "36000001",
-                "l10n_sk_dic": "2020000000",
+                "income_tax_id": "2020000000",
                 "street": "Testovacia1",
                 "zip": "85110",
                 "city": "Bratislava",
@@ -1687,11 +1687,11 @@ class TestWithholdingNative(AccountTestInvoicingCommon):
     def test_readiness_the_panel_blocks_exactly_what_the_notice_refuses(self):
         """Each piece of the payer's identification: the panel blocks when,
         and only when, "Review sources" refuses."""
-        good = {"l10n_sk_dic": "2020000000", "company_registry": "36000001",
+        good = {"income_tax_id": "2020000000", "company_registry": "36000001",
                 "city": "Bratislava", "zip": "85110"}
         cases = [
-            ("sk_wht_dic", {"l10n_sk_dic": False}),
-            ("sk_wht_dic", {"l10n_sk_dic": "20200000"}),
+            ("sk_wht_dic", {"income_tax_id": False}),
+            ("sk_wht_dic", {"income_tax_id": "20200000"}),
             ("sk_wht_ico", {"company_registry": False}),
             ("sk_wht_address", {"city": False}),
             ("sk_wht_address", {"zip": False}),
@@ -1710,7 +1710,7 @@ class TestWithholdingNative(AccountTestInvoicingCommon):
     def test_readiness_the_export_raises_the_panels_own_message(self):
         notice = self.notice()
         notice.action_compute_lines()
-        self.company.l10n_sk_dic = False
+        self.company.income_tax_id = False
         notice = self._lang_env(notice)
         item = next(i for i in notice._cssk_readiness_issues()
                     if i["key"] == "sk_wht_dic")

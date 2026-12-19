@@ -1,7 +1,7 @@
 ---
 title: CZ/SK Statutory Guardrails
 summary: Finds the documents, partners and settings that would make a Slovak or Czech VAT filing, or the books, come out wrong, before the filing does, and says which record and why.
-verified: 19.0.1.4.0
+verified: 19.0.1.6.0
 ---
 
 ## What it is for {#purpose}
@@ -46,6 +46,9 @@ and the findings list filters and groups by it.
 
 - **Statutory warnings on documents** shows the checks on the invoice or bill
   itself (see below). It is **off** by default, also after an update.
+- **Supply of the previous month** is the number of first days of a month in
+  which an invoice is questioned (see
+  [the rule](#supply-date-mismatch)). The default is 5; 0 switches it off.
 - **VIES confirmation valid for** is the number of days after which a VIES
   confirmation counts as not checked. The default is 365; 0 accepts any age.
 - **Statutory check rules** lets you switch a rule off for this company.
@@ -77,6 +80,9 @@ off with **On the banner** if it is noisy for you):
 - with [module:l10n_cssk_guardrails_purchase](module:l10n_cssk_guardrails_purchase):
   Billed quantity not received, and Billed price differs from the purchase
   order.
+
+Since 2026-12-19, also by the owner's decision and not measured: Taxable supply
+date does not fit the other dates.
 
 The other rules stay in the period sweep. The document is checked again each
 time it is saved, posted or reset to draft, for that document and its partner
@@ -137,6 +143,14 @@ Not reported:
 A service whose place of supply stays domestic under a special rule
 (immovable property, admission to events, short-term hire) cannot be told
 from the data; dismiss it with that reason.
+
+When the document's delivery address is in the home country but the customer
+is not, the finding also names that address and the fiscal position the
+document got. Odoo takes the fiscal position from the delivery address, not
+from the customer, so a delivery contact filed at home (a branch, a site
+where a service is provided) makes the document domestic while the
+customer's own record looks right. If the customer has no fixed
+establishment there, correct that address or the document's fiscal position.
 
 ### Intra-EU 0 % goods without a valid VAT number {#sale-eu-goods-no-vat-id}
 
@@ -217,6 +231,40 @@ finding:
 - an automatic EU position that maps sales to 0 % without requiring a VAT
   number, which gives the exemption to consumers too.
 
+### Taxable supply date does not fit the other dates {#supply-date-mismatch}
+
+The taxable supply date (*deň dodania* / *DUZP*) decides the VAT period of a
+sale. The rule compares it with the other dates of customer invoices and
+credit notes; with no date entered, the invoice date stands for it.
+
+| What it finds | Level |
+|---|---|
+| Supply date in a later month than the invoice date. Typical for Czech companies: Odoo fills in today's date, also on an invoice entered later with an earlier date. | Warning |
+| Supply date in an earlier month, and the invoice issued more than 15 days after the end of that month. | Warning |
+| Delivery date in another month than the supply date. | Warning |
+| Invoice dated in the first days of a month (5 by default, set in Settings), and nothing shows when the supply was made. | Warning; information once the invoice was sent |
+| No supply date, and the accounting date in another month than the invoice date. | Warning |
+| Supply of the previous month invoiced within those 15 days. This is ordinary; it is not reported at all when the delivery date confirms it. | Information |
+| Delivery on another day of the same month: the VAT period is right, the date shown is not. | Information |
+
+The delivery date is not compared on credit notes and on tax documents for
+advances received, whose date is the day of the payment. Vendor bills are not
+checked, nor are documents with **VAT period declared** filled in. An order delivered in several parts carries the date of its first
+delivery on every invoice, so a finding there may be wrong: dismiss it
+with a reason. The rule works in the period sweep and on the readiness panels
+of the VAT return and the control statement, and on the document banner.
+
+**The first days of a month.** An invoice dated 3 December often bills what was
+supplied in November. The check asks about it when the supply date is empty or
+is the one Odoo filled in. To answer: enter the day of the supply if it was in
+the previous month, or dismiss the finding with a reason if it was not. An
+invoice with a delivery date, or with a supply date somebody chose, is not
+questioned.
+
+The warning appears when the invoice is **saved**. If you type a new invoice
+and click *Confirm* straight away, you see it on the confirmed invoice, before
+you send it.
+
 ## Accounting checks {#accounting}
 
 From the accountant's list of her most common errors. They make the books
@@ -255,10 +303,42 @@ exempt one, takes the **0 % tax** for it, not an empty tax field. Left alone:
 lines of zero amount; a rounding difference booked as a line (no product, at
 most half a cent per line plus two cents, as the AI bill extraction adds
 one); a down payment or an advance deducted (a negative line without a
-product); and lines on a receivable or payable account (a set-off). A company counts as a VAT payer when it has a VAT
+product); lines on a receivable or payable account (a set-off); and a bill
+from a supplier the data marks as not a VAT payer (below). A company counts as a VAT payer when it has a VAT
 number; with [module:l10n_sk_vat_registration](module:l10n_sk_vat_registration)
 or [module:l10n_cz_vat_registration](module:l10n_cz_vat_registration) the
 recorded registration and its date decide.
+
+### Suppliers who are not VAT payers {#bill-vat-from-non-payer}
+
+A sole trader below the registration threshold invoices without VAT: there is
+nothing to deduct and nothing to report. With
+[module:l10n_cssk_core](module:l10n_cssk_core) a fiscal position can be marked
+**Partner not a VAT payer**; detected automatically, it then applies only to a
+contact **without** a VAT number. The Slovak chart
+([module:l10n_sk_vat_return](module:l10n_sk_vat_return)) ships one, "Domestic,
+not a VAT payer", which maps every domestic purchase tax to **0 % NP**, a 0 %
+tax with no grids, so the product's ordinary purchase tax gives the right
+result on its own. A bill under that position, or from a supplier the state
+register ([module:l10n_cssk_registry_verify](module:l10n_cssk_registry_verify))
+found without a VAT registration, is not reported for lines without a tax. The
+rules themselves never read a missing VAT number as "not a payer", since it
+is just as often a number nobody typed in. The automatic position does: a
+VAT payer without a VAT number on the contact gets it and loses the
+deduction, so keep the numbers filled in (the register check fills them).
+
+**VAT deducted from a supplier who is not a VAT payer** reports such a bill
+when a line deducts VAT anyway: only the VAT a payer charged can be deducted
+(SK § 49 ods. 1, § 51 ods. 1 písm. a) ZDPH; CZ § 72 odst. 1, § 73 odst. 1
+ZDPH). Either the tax is wrong or the supplier has registered since.
+
+### Bill from a VAT payer booked as from a non-payer {#bill-non-payer-fpos-vat-payer}
+
+The opposite: a bill under the non-payer fiscal position from a supplier who
+has a VAT number, or whom the register showed as registered (for a Czech
+contact only the register counts: a Czech neplátce holds a DIČ too). The position was
+set by hand, or the contact got its number later; the VAT on the bill is not
+deducted.
 
 ### Tax differs from the one Odoo proposes {#line-tax-overridden}
 
@@ -272,7 +352,7 @@ without a product, lines with no tax at all (the rule above reports them)
 and down-payment lines are left alone. A posted document is compared with
 what Odoo proposes today, so a fiscal position or product tax changed after
 posting makes the older documents differ as well: that is the setting to
-question, but it makes the sweep of an old period long.
+question, but it makes the sweep of an old period long. A tax that books and reports exactly like the proposed one (same rate, accounts, tax grids and statutory settings, differing only in name or in the service / goods scope, such as "23%" and "23% S") is not reported: the line is not wrong.
 
 ### Payment not matched with the invoice {#payment-unmatched}
 

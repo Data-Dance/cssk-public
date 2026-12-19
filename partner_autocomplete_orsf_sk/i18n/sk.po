@@ -371,10 +371,10 @@ msgstr "Stav subjektu"
 #. odoo-python
 #: code:addons/partner_autocomplete_orsf_sk/models/res_partner.py:0
 msgid ""
-"There is no DIČ field to fill: it comes with the module l10n_sk_base, which "
+"There is no DIČ field to fill: it comes with the module l10n_sk_peppol, which "
 "is not installed."
 msgstr ""
-"Nie je čo doplniť: pole DIČ pridáva modul l10n_sk_base, ktorý nie je "
+"Nie je čo doplniť: pole DIČ pridáva modul l10n_sk_peppol, ktorý nie je "
 "nainštalovaný."
 
 #. module: partner_autocomplete_orsf_sk

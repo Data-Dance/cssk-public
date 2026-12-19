@@ -1,7 +1,7 @@
 ---
 title: SK daňové priznanie k dani z príjmov PO (DPPO)
 summary: Slovenské daňové priznanie k dani z príjmov právnických osôb — všetky vzory od roku 2013, výsledok hospodárenia z účtovníctva, výpočet dane so sadzbou a minimálnou daňou daného roka a XML overené proti schéme finančnej správy.
-verified: 19.0.1.8.1
+verified: 19.0.1.8.2
 ---
 
 ## Na čo slúži {#purpose}
@@ -83,7 +83,7 @@ vypĺňa hlavička XML:
 
 | Pole spoločnosti | Kam ide |
 |---|---|
-| DIČ (z modulu [module:l10n_sk_base](module:l10n_sk_base)), ak je prázdne, tak *IČ DPH* bez „SK“ | DIČ |
+| DIČ spoločnosti, ak je prázdne, tak *IČ DPH* bez „SK“ | DIČ |
 | *IČO* | IČO |
 | Názov spoločnosti | obchodné meno (prvých 75 znakov) |
 | Ulica / PSČ / Mesto / Krajina | sídlo — číslo je číslo na konci poľa *Ulica* (*Hlavná 1141/11*); *Ulica2* sa použije, len ak obsahuje iba číslo |

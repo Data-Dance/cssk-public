@@ -1,7 +1,7 @@
 ---
 title: CZ/SK Company Registry Verification
 summary: Checks against the Czech or Slovak business register whether an IČO belongs to an existing, active company, and keeps the answers in a short-lived cache.
-verified: 19.0.1.1.0
+verified: 19.0.1.2.0
 ---
 
 ## What it is for {#purpose}
@@ -46,6 +46,16 @@ module finds at run time but does not install:
 - Czech Republic — [module:partner_autocomplete_ares_cz](module:partner_autocomplete_ares_cz) (ARES).
 
 Install the one for each country you need. Nothing else has to be configured.
+
+## The contact's VAT number {#vat}
+
+When an answer is stored on a contact and the register shows a live VAT
+registration, the number is written onto the contact (its company) if it has
+none. Odoo decides a supplier's bills by that field (the domestic fiscal
+position needs it, the non-payer position needs it empty), and a number
+nobody typed in reads like a supplier who is not a VAT payer. A number
+already on the contact is never replaced, and a register that shows none
+clears nothing.
 
 ## Cached answers {#cache}
 

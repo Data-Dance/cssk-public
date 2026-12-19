@@ -179,6 +179,19 @@ A flight is taxed where the transport takes place (§ 16 ods. 4), a foreign toll
 
 Use it only for purchases with no Slovak VAT and no self-assessment. A service from an EU supplier whose place of supply is Slovakia is *EÚ S* (above), not this. The tax is added to every Slovak company when the module is installed or upgraded, only where missing.
 
+Suppliers who are not VAT payers
+==================================
+
+A sole trader below the registration threshold (*neplatiteľ DPH*) invoices without VAT: there is nothing to deduct (§ 49 ods. 1, § 51 ods. 1 písm. a)), and the bill is on no row of the return and in no section of KV DPH. The module adds the fiscal position **Domestic, not a VAT payer** ("Tuzemsko – neplatiteľ DPH") and the purchase tax **0 % NEPL** (*0% NP*, "Nákup od neplatiteľa DPH"):
+
+- the position is detected automatically for a Slovak contact **without a VAT number**, and never for one with a number (see ``l10n_cssk_core``); it sits just before "Domestic", which ships without "VAT required" and would otherwise take every Slovak contact;
+
+- it maps every domestic purchase tax (23 %, 19 %, 5 % and their *S* and *K* variants) to 0 % NEPL, which has **no tax grid** and no account, so the product's ordinary purchase tax gives a bill with no VAT on its own;
+
+- sales are not mapped: a Slovak customer without a VAT number is charged VAT as before.
+
+A VAT payer whose VAT number is missing on the contact would get this position too, and lose the deduction: fill in the number, or let ``l10n_cssk_registry_verify`` fill it from the register. Both are added to every Slovak company when the module is installed or upgraded, only where missing; documents already booked keep their fiscal position.
+
 Exempt supplies: rows 13, 14 and 15
 =====================================
 
@@ -295,7 +308,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_vat_return``
-- **Version:** 19.0.1.22.0
+- **Version:** 19.0.1.23.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_vat_return_base``, ``l10n_sk``, ``l10n_sk_statutory``

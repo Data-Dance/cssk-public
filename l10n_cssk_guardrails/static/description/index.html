@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CZ/SK Statutory Guardrails</title>
 <meta name="cssk-guide-topic" content="vat">
-<meta name="cssk-guide-order" content="10">
+<meta name="cssk-guide-order" content="11">
 <meta name="cssk-guide-country" content="both">
 <style>
 body{margin:0;background:#fff;color:#1f2328;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_cssk_guardrails/static/description/index_sk.html">Slovenčina</a> · <a href="/l10n_cssk_guardrails/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ/SK Statutory Guardrails</h1>
 <p class="cssk-summary">Finds the documents, partners and settings that would make a Slovak or Czech VAT filing, or the books, come out wrong, before the filing does, and says which record and why.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.4.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code></td></tr><tr><th>Extended by</th><td><code>l10n_cssk_guardrails_ec_summary</code>, <code>l10n_cssk_guardrails_kv_kh</code>, <a href="/l10n_cssk_guardrails_purchase/static/description/index.html"><code>l10n_cssk_guardrails_purchase</code></a>, <code>l10n_cssk_guardrails_vat_return</code>, <code>l10n_cz_reports_guardrails</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.6.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code></td></tr><tr><th>Extended by</th><td><code>l10n_cssk_guardrails_ec_summary</code>, <code>l10n_cssk_guardrails_kv_kh</code>, <a href="/l10n_cssk_guardrails_purchase/static/description/index.html"><code>l10n_cssk_guardrails_purchase</code></a>, <code>l10n_cssk_guardrails_vat_return</code>, <code>l10n_cz_reports_guardrails</code></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>A fault in master data or in a document usually shows up only when a filing
@@ -73,6 +73,9 @@ and the findings list filters and groups by it.</p>
 <ul>
 <li><strong>Statutory warnings on documents</strong> shows the checks on the invoice or bill
   itself (see below). It is <strong>off</strong> by default, also after an update.</li>
+<li><strong>Supply of the previous month</strong> is the number of first days of a month in
+  which an invoice is questioned (see
+  <a href="#supply-date-mismatch">the rule</a>). The default is 5; 0 switches it off.</li>
 <li><strong>VIES confirmation valid for</strong> is the number of days after which a VIES
   confirmation counts as not checked. The default is 365; 0 accepts any age.</li>
 <li><strong>Statutory check rules</strong> lets you switch a rule off for this company.
@@ -104,6 +107,8 @@ off with <strong>On the banner</strong> if it is noisy for you):</p>
   Billed quantity not received, and Billed price differs from the purchase
   order.</li>
 </ul>
+<p>Since 2026-12-19, also by the owner's decision and not measured: Taxable supply
+date does not fit the other dates.</p>
 <p>The other rules stay in the period sweep. The document is checked again each
 time it is saved, posted or reset to draft, for that document and its partner
 only. The findings list is updated at the same moment.</p>
@@ -154,6 +159,13 @@ customer is (SK § 15 ods. 1, CZ § 9 odst. 1).</p>
 <p>A service whose place of supply stays domestic under a special rule
 (immovable property, admission to events, short-term hire) cannot be told
 from the data; dismiss it with that reason.</p>
+<p>When the document's delivery address is in the home country but the customer
+is not, the finding also names that address and the fiscal position the
+document got. Odoo takes the fiscal position from the delivery address, not
+from the customer, so a delivery contact filed at home (a branch, a site
+where a service is provided) makes the document domestic while the
+customer's own record looks right. If the customer has no fixed
+establishment there, correct that address or the document's fiscal position.</p>
 <h3 id="sale-eu-goods-no-vat-id">Intra-EU 0 % goods without a valid VAT number</h3>
 <p>Since 1 January 2020 the customer's VAT identification in another member state
 is a material condition of the exemption (Directive 2018/1910, the "Quick
@@ -218,6 +230,63 @@ finding:</p>
 <li>an automatic EU position that maps sales to 0 % without requiring a VAT
   number, which gives the exemption to consumers too.</li>
 </ul>
+<h3 id="supply-date-mismatch">Taxable supply date does not fit the other dates</h3>
+<p>The taxable supply date (<em>deň dodania</em> / <em>DUZP</em>) decides the VAT period of a
+sale. The rule compares it with the other dates of customer invoices and
+credit notes; with no date entered, the invoice date stands for it.</p>
+<table>
+<thead>
+<tr>
+<th>What it finds</th>
+<th>Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supply date in a later month than the invoice date. Typical for Czech companies: Odoo fills in today's date, also on an invoice entered later with an earlier date.</td>
+<td>Warning</td>
+</tr>
+<tr>
+<td>Supply date in an earlier month, and the invoice issued more than 15 days after the end of that month.</td>
+<td>Warning</td>
+</tr>
+<tr>
+<td>Delivery date in another month than the supply date.</td>
+<td>Warning</td>
+</tr>
+<tr>
+<td>Invoice dated in the first days of a month (5 by default, set in Settings), and nothing shows when the supply was made.</td>
+<td>Warning; information once the invoice was sent</td>
+</tr>
+<tr>
+<td>No supply date, and the accounting date in another month than the invoice date.</td>
+<td>Warning</td>
+</tr>
+<tr>
+<td>Supply of the previous month invoiced within those 15 days. This is ordinary; it is not reported at all when the delivery date confirms it.</td>
+<td>Information</td>
+</tr>
+<tr>
+<td>Delivery on another day of the same month: the VAT period is right, the date shown is not.</td>
+<td>Information</td>
+</tr>
+</tbody>
+</table>
+<p>The delivery date is not compared on credit notes and on tax documents for
+advances received, whose date is the day of the payment. Vendor bills are not
+checked, nor are documents with <strong>VAT period declared</strong> filled in. An order delivered in several parts carries the date of its first
+delivery on every invoice, so a finding there may be wrong: dismiss it
+with a reason. The rule works in the period sweep and on the readiness panels
+of the VAT return and the control statement, and on the document banner.</p>
+<p><strong>The first days of a month.</strong> An invoice dated 3 December often bills what was
+supplied in November. The check asks about it when the supply date is empty or
+is the one Odoo filled in. To answer: enter the day of the supply if it was in
+the previous month, or dismiss the finding with a reason if it was not. An
+invoice with a delivery date, or with a supply date somebody chose, is not
+questioned.</p>
+<p>The warning appears when the invoice is <strong>saved</strong>. If you type a new invoice
+and click <em>Confirm</em> straight away, you see it on the confirmed invoice, before
+you send it.</p>
 <h2 id="accounting">Accounting checks</h2>
 <p>From the accountant's list of her most common errors. They make the books
 wrong rather than a VAT filing, except the two tax-line checks, which are
@@ -249,10 +318,37 @@ exempt one, takes the <strong>0 % tax</strong> for it, not an empty tax field. L
 lines of zero amount; a rounding difference booked as a line (no product, at
 most half a cent per line plus two cents, as the AI bill extraction adds
 one); a down payment or an advance deducted (a negative line without a
-product); and lines on a receivable or payable account (a set-off). A company counts as a VAT payer when it has a VAT
+product); lines on a receivable or payable account (a set-off); and a bill
+from a supplier the data marks as not a VAT payer (below). A company counts as a VAT payer when it has a VAT
 number; with <code>l10n_sk_vat_registration</code>
 or <code>l10n_cz_vat_registration</code> the
 recorded registration and its date decide.</p>
+<h3 id="bill-vat-from-non-payer">Suppliers who are not VAT payers</h3>
+<p>A sole trader below the registration threshold invoices without VAT: there is
+nothing to deduct and nothing to report. With
+<a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a> a fiscal position can be marked
+<strong>Partner not a VAT payer</strong>; detected automatically, it then applies only to a
+contact <strong>without</strong> a VAT number. The Slovak chart
+(<code>l10n_sk_vat_return</code>) ships one, "Domestic,
+not a VAT payer", which maps every domestic purchase tax to <strong>0 % NP</strong>, a 0 %
+tax with no grids, so the product's ordinary purchase tax gives the right
+result on its own. A bill under that position, or from a supplier the state
+register (<code>l10n_cssk_registry_verify</code>)
+found without a VAT registration, is not reported for lines without a tax. The
+rules themselves never read a missing VAT number as "not a payer", since it
+is just as often a number nobody typed in. The automatic position does: a
+VAT payer without a VAT number on the contact gets it and loses the
+deduction, so keep the numbers filled in (the register check fills them).</p>
+<p><strong>VAT deducted from a supplier who is not a VAT payer</strong> reports such a bill
+when a line deducts VAT anyway: only the VAT a payer charged can be deducted
+(SK § 49 ods. 1, § 51 ods. 1 písm. a) ZDPH; CZ § 72 odst. 1, § 73 odst. 1
+ZDPH). Either the tax is wrong or the supplier has registered since.</p>
+<h3 id="bill-non-payer-fpos-vat-payer">Bill from a VAT payer booked as from a non-payer</h3>
+<p>The opposite: a bill under the non-payer fiscal position from a supplier who
+has a VAT number, or whom the register showed as registered (for a Czech
+contact only the register counts: a Czech neplátce holds a DIČ too). The position was
+set by hand, or the contact got its number later; the VAT on the bill is not
+deducted.</p>
 <h3 id="line-tax-overridden">Tax differs from the one Odoo proposes</h3>
 <p>A product line whose taxes are not the ones Odoo itself computes from the
 product and the document's fiscal position (the computation behind <strong>Update
@@ -264,7 +360,7 @@ without a product, lines with no tax at all (the rule above reports them)
 and down-payment lines are left alone. A posted document is compared with
 what Odoo proposes today, so a fiscal position or product tax changed after
 posting makes the older documents differ as well: that is the setting to
-question, but it makes the sweep of an old period long.</p>
+question, but it makes the sweep of an old period long. A tax that books and reports exactly like the proposed one (same rate, accounts, tax grids and statutory settings, differing only in name or in the service / goods scope, such as "23%" and "23% S") is not reported: the line is not wrong.</p>
 <h3 id="payment-unmatched">Payment not matched with the invoice</h3>
 <p>A payment or bank statement line left, wholly or in part, on the receivable or
 payable account (311 / 321) while the same partner has an open invoice or bill
@@ -372,7 +468,7 @@ lists the documents that look in scope but are not included, with the reason:</p
 <li><code>l10n_cssk_guardrails_kv_kh</code>, for the control statement (KV DPH / KH);</li>
 <li><code>l10n_cssk_guardrails_ec_summary</code>, for the EC sales list, which also lists its two rules there.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text checked against module version: 19.0.1.4.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text checked against module version: 19.0.1.6.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

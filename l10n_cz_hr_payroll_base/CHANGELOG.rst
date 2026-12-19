@@ -26,6 +26,14 @@ children's counts on ``hr.contract``; the month helpers go on the contract,
 and the reconciliation reads the contract in force on each month's first day
 instead of ``_get_version``.
 
+[19.0.1.7.0] — 2026-12-19
+-------------------------
+
+Added
+~~~~~
+
+- The field *Health minimum base topped up at another employer* (``l10n_cz_health_min_base_elsewhere``) on the contract version and the employee, read by the payslip of both engines (§ 3 odst. 10 zákona č. 592/1992 Sb.).
+
 [19.0.1.6.0] — 2026-11-21
 -------------------------
 

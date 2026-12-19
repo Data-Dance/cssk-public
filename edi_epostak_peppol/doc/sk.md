@@ -1,7 +1,7 @@
 ---
 title: ePošťák — elektronická fakturácia Peppol
 summary: Odosiela a prijíma elektronické faktúry a obchodné odpovede Peppol cez slovenský prístupový bod ePošťák — s vlastnou zmluvou s ePošťákom alebo cez hostovanú službu Data Dance.
-verified: 19.0.1.2.0
+verified: 19.0.1.3.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -168,7 +168,7 @@ Na opakovanie stlačte **Send** na EDI správe (alebo *Akcie → Send (queue
 dispatch)* pre viac správ). Odošle sa **ten istý súbor** a ePošťák ho spozná
 podľa kľúča idempotencie (*Transmission UUID*, odvodeného z obsahu súboru):
 ak predchádzajúci pokus v skutočnosti pred chybou prešiel, opakovanie sa
-zlúči a nedoručí sa dvakrát. **Odoslať cez Peppol** na faktúre vytvorí súbor
+zlúči a nedoručí sa dvakrát. **Poslať** na faktúre vytvorí súbor
 nanovo; ak sa v ňom čokoľvek zmenilo, je to pre ePošťák nový doklad.
 
 ## Prijímanie {#receiving}
@@ -234,7 +234,7 @@ Blok *Transfer Tuning*; predvolené hodnoty vyhovujú väčšine databáz.
   údajov, neodosiela (jej doklady skončia v *Error* s menom spoločnosti) ani
   nevyzdvihuje.
 - Správa si počas odosielania ponechá prostredie, v ktorom vznikla;
-  opätovné stlačenie *Odoslať cez Peppol* ju vytvorí znova v prostredí
+  opätovné odoslanie faktúry ju vytvorí znova v prostredí
   aktívnom **teraz** (pozri [odoslanie](module:edi_base_peppol#sending)).
 - Trvalo neúspešné odoslanie sa automaticky neopakuje. Dočasné zlyhanie sa
   zopakuje po Retry-After od ePošťáku alebo po rastúcej pauze, najviac päťkrát

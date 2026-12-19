@@ -35,7 +35,7 @@ class TestHealth514(TransactionCase):
             "name": "SK Health Co s.r.o.",
             "country_id": cls.env.ref("base.sk").id,
             "company_registry": "12345679",
-            "l10n_sk_dic": "1234567890",
+            "income_tax_id": "1234567890",
             "l10n_sk_health_insurer_code": "24",
             "l10n_sk_health_payer_number": "9900112233",
         })
@@ -278,7 +278,7 @@ class TestHealth514(TransactionCase):
         """The silent failure this guards: no DIČ produced an empty
         <CompanyIDTaxCode> and no error. The Prehľad and the Hlásenie always
         refused in that situation; the dávka 514 did not."""
-        self.company.l10n_sk_dic = False
+        self.company.income_tax_id = False
         decl = self.env["l10n.sk.health"].with_company(self.company).create({
             "company_id": self.company.id,
             "year": "2026",

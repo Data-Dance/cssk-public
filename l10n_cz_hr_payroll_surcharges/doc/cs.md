@@ -1,7 +1,7 @@
 ---
 title: Příplatky ke mzdě (CZ)
 summary: Zákonné příplatky ke mzdě za práci přesčas, ve svátek, v noci, v sobotu a v neděli a ve ztíženém pracovním prostředí, mzda za práci přesčas a doplatek do minimální mzdy, z datovaných sazeb, pro obě mzdová jádra.
-verified: 19.0.1.2.1
+verified: 19.0.1.3.0
 ---
 
 ## Na co slouží {#purpose}
@@ -65,7 +65,8 @@ nese příplatek podle § 114, § 116 i § 118.
 1. Nainstalujte modul pro své mzdové jádro (viz [Mzdová jádra](#engines)).
 2. Zkontrolujte sazby v *Zaměstnanci → Konfigurace → Czech Wage Surcharges*:
    - **Minimální mzda** (*Czech Minimum Wage*) — jeden záznam na datum
-     účinnosti s měsíční a hodinovou částkou. Dodávají se roky 2025
+     účinnosti s měsíční a hodinovou částkou. Dodávají se roky 2023
+     (17 300 Kč / 103,80 Kč), 2024 (18 900 Kč / 112,50 Kč), 2025
      (20 800 Kč / 124,40 Kč), 2026 (22 400 Kč / 134,40 Kč) a 2027 (24 900 Kč /
      148,30 Kč); záznam na další
      rok přidejte, jakmile ho MPSV vyhlásí.
@@ -74,7 +75,7 @@ nese příplatek podle § 114, § 116 i § 118.
      holiday %*) 100, noční práce (*Night work %*) 10, sobota a neděle
      (*Saturday/Sunday %*) 10, ztížené prostředí (*Difficult environment %*)
      10 a stanovená týdenní pracovní doba (*Standard weekly hours*) 40.
-     Dodává se jeden záznam od 1. 1. 2024. Platíte-li víc než minimum,
+     Dodávají se záznamy od 1. 1. 2023 a od 1. 1. 2024. Platíte-li víc než minimum,
      zvyšte hodnotu nebo přidejte záznam s datem účinnosti dohody. Sjednané
      sazby pro noční a víkendovou práci (*Night work % (agreed)*,
      *Saturday/Sunday % (agreed)*) jsou prázdné; vyplňte je, jen pokud

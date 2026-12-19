@@ -27,7 +27,7 @@ class TestDppoTables(AccountTestInvoicingCommon):
     def setUpClass(cls):
         super().setUpClass()
         cls.company = cls.company_data["company"]
-        cls.company.l10n_sk_dic = "2020317068"
+        cls.company.income_tax_id = "2020317068"
         cls.company.company_registry = "36000001"
         cls.company.write({"city": "Bratislava", "zip": "81101",
                            "street": "Test 1"})
@@ -243,7 +243,7 @@ class TestDppoTablesFromRegister(AccountTestInvoicingCommon):
     def setUpClass(cls):
         super().setUpClass()
         cls.company = cls.company_data["company"]
-        cls.company.l10n_sk_dic = "2020317068"
+        cls.company.income_tax_id = "2020317068"
         cls.company.company_registry = "36000001"
         cls.company.write({"city": "Bratislava", "zip": "81101",
                            "street": "Test 1"})

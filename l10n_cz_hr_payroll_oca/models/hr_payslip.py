@@ -357,9 +357,10 @@ class HrPayslip(models.Model):
         (§ 9 odst. 2 zák. 48/1997), at least from the minimum base prorated by
         calendar days (§ 3 odst. 9 zák. 592/1992). The minimum base applies to
         standard employment only, and not to a state-insured person or a
-        ZTP/P holder (§ 3 odst. 8 písm. a) and d)). When an employer-side
-        obstacle (§§ 207-209 ZP) is on the payslip the employer pays the
-        top-up (§ 3 odst. 10, last sentence).
+        ZTP/P holder (§ 3 odst. 8 písm. a) and d)), nor to an employee who
+        pays the top-up through another of their employers (§ 3 odst. 10).
+        When an employer-side obstacle (§§ 207-209 ZP) is on the payslip the
+        employer pays the top-up (§ 3 odst. 10, last sentence).
         """
         self.ensure_one()
         version = self._l10n_cz_version()
@@ -367,6 +368,7 @@ class HrPayslip(models.Model):
         if (
             version.l10n_cz_agreement_type == "standard"
             and not version.l10n_cz_is_state_insured
+            and not version.l10n_cz_health_min_base_elsewhere
             and not version.l10n_cz_claim_ztpp
         ):
             min_base = self.rule_parameter(

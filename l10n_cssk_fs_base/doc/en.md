@@ -1,7 +1,7 @@
 ---
 title: CZ/SK Financial Statements
 summary: The Slovak and Czech financial statements computed from the ledger, row by row, with a comparative period, figures entered by hand where the books cannot supply them, checks that every account reached a row, and the filing record.
-verified: 19.0.1.11.0
+verified: 19.0.1.11.1
 ---
 
 ## What it is for {#purpose}

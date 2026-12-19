@@ -34,7 +34,7 @@ from `partner_autocomplete_dispatcher`, this module's only dependency.
 **The SK sibling modules, detected at runtime rather than depended on** — the
 same move `partner_autocomplete` itself makes for `base_address_extended`:
 
-`l10n_sk_base`
+`l10n_sk_peppol` (Odoo's own, since 2026-12-04; `l10n_sk_base` before)
     `l10n_sk_dic` — DIČ.
 `l10n_sk_trade_registry`
     Register coordinates, status, dissolution date, and the predmety

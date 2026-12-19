@@ -134,7 +134,7 @@ When sending fails
 
 A temporary failure is **retried automatically** on every run of *EDI: send queued messages (no job runner)*, every 2 minutes, until ePošťák accepts the document or refuses it for good; there is no limit on the number of attempts, and a *Retry-After* wait requested by ePošťák is not observed beyond that interval. A permanent failure moves the message to *Error*, where it stays until someone sends it again. One failed document does not stop or undo the others sent in the same run. ePošťák's correlation ID, if it gave one, is in brackets at the end of the error — quote it to ePošťák support.
 
-To retry, press **Send** on the EDI message (or *Actions → Send (queue dispatch)* for several). It sends the **same file** again, and ePošťák recognises it by its idempotency key (*Transmission UUID*, derived from the file's content): if the earlier attempt had in fact got through before the error, the repeat is collapsed instead of delivered twice. **Send via Peppol** on the invoice generates the file anew; if anything in it changed, it is a new document to ePošťák.
+To retry, press **Send** on the EDI message (or *Actions → Send (queue dispatch)* for several). It sends the **same file** again, and ePošťák recognises it by its idempotency key (*Transmission UUID*, derived from the file's content): if the earlier attempt had in fact got through before the error, the repeat is collapsed instead of delivered twice. **Send** on the invoice generates the file anew; if anything in it changed, it is a new document to ePošťák.
 
 Receiving
 ===========
@@ -203,7 +203,7 @@ Limitations
 
 - **One environment per database.** Sandbox or production applies to every company; the credentials and the Firm ID are each company's own. A company that allows e-invoicing without credentials of its own neither sends (its documents end in *Error*, naming the company) nor collects.
 
-- A message keeps the environment it was created in while it is being sent; pressing *Send via Peppol* again generates it anew in the environment active **now** (see sending).
+- A message keeps the environment it was created in while it is being sent; sending the invoice again generates it anew in the environment active **now** (see sending).
 
 - A send that fails permanently is not retried automatically. A temporary failure is retried after ePošťák's Retry-After or a growing pause, at most five times (see sending).
 
@@ -215,7 +215,7 @@ Module facts
 ============
 
 - **Technical name:** ``edi_epostak_peppol``
-- **Version:** 19.0.1.2.0
+- **Version:** 19.0.1.3.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``edi_base_peppol``, ``edi_epostak_base``

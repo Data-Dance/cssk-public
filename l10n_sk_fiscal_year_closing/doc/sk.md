@@ -1,7 +1,7 @@
 ---
 title: SK účtovná závierka — závierkové účty 701 / 702 / 710
 summary: Uzavretie účtovných kníh na konci roka cez závierkové účty 710, 702 a 701 — a predovšetkým to, aby sa na tieto účty vôbec dalo účtovať.
-verified: 19.0.1.2.0
+verified: 19.0.1.3.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -111,7 +111,7 @@ uzatvárajú zostatkom.
 Pred prvou uzávierkou:
 
 - **Denník pre uzávierku je pripravený.** Každá slovenská spoločnosť dostane
-  vlastný denník **Year-end closing** (kód *UZAV*) pri inštalácii či
+  vlastný denník **Ročná uzávierka** (kód *UZAV*) pri inštalácii či
   aktualizácii modulu aj pri neskoršom načítaní slovenskej účtovej osnovy.
   Kroky uzávierky ho predvolene použijú namiesto `MISC`. Zároveň sa zaradí
   medzi **denníky koncoročnej uzávierky** spoločnosti (pole *Denníky

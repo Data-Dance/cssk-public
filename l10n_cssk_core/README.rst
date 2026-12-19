@@ -87,7 +87,14 @@ On contacts whose country is the Czech Republic or Slovakia:
 
 - **Entity Type** appears before the VAT number, for classifying the partner in statutory forms. It offers only the types of the partner's country, and is hidden for partners of other countries.
 
+On a Slovak contact the **VAT number** (Tax ID) must be an IČ DPH with its ``SK`` prefix. Ten digits without it are a DIČ and are **refused when you save**. Odoo would otherwise add ``SK`` by itself and turn the DIČ of a company that is not registered for VAT into a VAT number it does not have. For such a company leave the field empty.
+
 Contacts of other countries are not checked: a German ``HRB 12345`` is accepted as it is.
+
+Partners who are not VAT payers
+=================================
+
+A fiscal position can be marked **Partner not a VAT payer**. Detected automatically, it then applies only to a contact **without** a VAT number; Odoo can require a VAT number ("VAT required") but not its absence, so without this a position for non-payers would either catch every VAT payer or never be reached. It can therefore share its country with the domestic position and come before it. The bare VAT field decides, not the VIES answer: a VAT payer whose VIES check failed stays a payer. ``l10n_sk_vat_return`` ships such a position for Slovakia, and the guardrails and the AI bill extraction read the mark. A Czech neplátce often holds a DIČ in the VAT field, so in Czechia the position is assigned on the contact by hand.
 
 Tax offices and entity types
 ==============================
@@ -107,6 +114,8 @@ Taxable supply date
 ---------------------
 
 The customer invoice and bill lists get a **Taxable Supply Date** column (optional, shown by default), and the search gets a filter and a grouping by it. The taxable supply date (*deň dodania* / *DUZP*) decides the VAT period of a sale.
+
+On a **Slovak customer invoice or credit note**, the date may be left empty when the supply was made on the invoice date; the law asks for it only when the two differ. The empty field says *Invoice Date* in grey, and confirming the document fills that date in. A date you entered is never changed. If you delivered on another day, enter that day before confirming: Odoo cannot know it. The field stays empty on vendor bills, and on a document whose accounting date is in another month than its invoice date (for example because the month is locked), so that confirming never moves its VAT to a closed period. Czech documents are not affected: Odoo fills in today's date when they are created.
 
 VAT period declared
 ---------------------
@@ -310,7 +319,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_core``
-- **Version:** 19.0.1.28.0
+- **Version:** 19.0.1.31.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``account``, ``mail``

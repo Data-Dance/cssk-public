@@ -47,6 +47,9 @@ class HrEmployee(models.Model):
     l10n_cz_is_state_insured = fields.Boolean(
         readonly=False, related="version_id.l10n_cz_is_state_insured",
         inherited=True, groups=CZ_PAYROLL_GROUP)
+    l10n_cz_health_min_base_elsewhere = fields.Boolean(
+        readonly=False, related="version_id.l10n_cz_health_min_base_elsewhere",
+        inherited=True, groups=CZ_PAYROLL_GROUP)
     l10n_cz_agreement_type = fields.Selection(
         readonly=False, related="version_id.l10n_cz_agreement_type",
         inherited=True, groups=CZ_PAYROLL_GROUP)

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="inbound_type_orders" model="edi.inbound.type">
+        <field name="name">EDI: Order (ORDERS)</field>
+        <field name="code">ORDERS</field>
+        <field name="doc_family">edifact</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="inbound_type_ordrsp" model="edi.inbound.type">
+        <field name="name">EDI: Order response (ORDRSP)</field>
+        <field name="code">ORDRSP</field>
+        <field name="doc_family">edifact</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="inbound_type_desadv" model="edi.inbound.type">
+        <field name="name">EDI: Despatch advice (DESADV)</field>
+        <field name="code">DESADV</field>
+        <field name="doc_family">edifact</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="inbound_type_recadv" model="edi.inbound.type">
+        <field name="name">EDI: Receiving advice (RECADV)</field>
+        <field name="code">RECADV</field>
+        <field name="doc_family">edifact</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="inbound_type_retann" model="edi.inbound.type">
+        <field name="name">EDI: Announcement of returns (RETANN)</field>
+        <field name="code">RETANN</field>
+        <field name="doc_family">edifact</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="inbound_type_invoic" model="edi.inbound.type">
+        <field name="name">EDI: Invoice or credit note (INVOIC)</field>
+        <field name="code">INVOIC</field>
+        <field name="doc_family">edifact</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="inbound_type_remadv" model="edi.inbound.type">
+        <field name="name">EDI: Remittance advice (REMADV)</field>
+        <field name="code">REMADV</field>
+        <field name="doc_family">edifact</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="inbound_type_comdis" model="edi.inbound.type">
+        <field name="name">EDI: Commercial dispute (COMDIS)</field>
+        <field name="code">COMDIS</field>
+        <field name="doc_family">edifact</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="inbound_type_aperak" model="edi.inbound.type">
+        <field name="name">EDI: Acknowledgement (APERAK)</field>
+        <field name="code">APERAK</field>
+        <field name="doc_family">edifact</field>
+        <field name="sequence">90</field>
+    </record>
+</odoo>

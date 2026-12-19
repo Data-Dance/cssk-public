@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/partner_autocomplete_orsf_sk/static/description/index_sk.html">Slovenčina</a></nav>
 <h1>Partner Autocomplete from the Slovak Registers (ORSF)</h1>
 <p class="cssk-summary">Fills Slovak contacts from the state registers through ORSF — identity, address, IČ DPH, DIČ, register entry, status and activities — and refreshes many contacts at once.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.4.2</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/partner_autocomplete_dispatcher/static/description/index.html"><code>partner_autocomplete_dispatcher</code></a></td></tr><tr><th>Extended by</th><td><a href="/partner_autocomplete_orsf_sk_related_parties/static/description/index.html"><code>partner_autocomplete_orsf_sk_related_parties</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.4.3</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/partner_autocomplete_dispatcher/static/description/index.html"><code>partner_autocomplete_dispatcher</code></a></td></tr><tr><th>Extended by</th><td><a href="/partner_autocomplete_orsf_sk_related_parties/static/description/index.html"><code>partner_autocomplete_orsf_sk_related_parties</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>ORSF (orsf.sk) publishes the Slovak state registers through one open
@@ -111,7 +111,7 @@ value follows.</p>
 <tr>
 <td>DIČ</td>
 <td>DIČ</td>
-<td><a href="/l10n_sk_base/static/description/index.html"><code>l10n_sk_base</code></a></td>
+<td><code>l10n_sk_peppol</code> (Odoo)</td>
 </tr>
 <tr>
 <td>SK NACE</td>
@@ -233,9 +233,9 @@ person with no parent company (a sole trader) — the same rule as <strong>Updat
 <p><strong>Fill missing DIČ from ORSF</strong> writes the DIČ into contacts whose <strong>DIČ</strong> is
 empty and changes nothing else — no name, address or IČ DPH. A DIČ already on
 a contact, typed by hand or not, is never overwritten, so the action can be
-run again at any time. It needs
-<a href="/l10n_sk_base/static/description/index.html"><code>l10n_sk_base</code></a>, which adds the field; without it
-the action only says so. A notification counts the contacts filled, the IČOs
+run again at any time. It needs Odoo's
+<em>Slovak - E-Invoicing (Peppol)</em> module (<code>l10n_sk_peppol</code>), which adds the
+field; without it the action only says so. A notification counts the contacts filled, the IČOs
 not in the register, those with no DIČ published and those without a usable
 IČO.</p>
 <h2 id="limitations">Limitations</h2>
@@ -256,7 +256,7 @@ IČO.</p>
 <li>Only Slovak subjects. Other countries go to their own provider or to the
   company's provider.</li>
 </ul>
-<footer><p>Text checked against module version: 19.0.1.4.2 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text checked against module version: 19.0.1.4.3 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

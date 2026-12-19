@@ -8,6 +8,36 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Fixed
+~~~~~
+
+- Creating a Slovak company as an ordinary administrator no longer fails with an
+  access error on its taxes, and its § 25a bad-debt taxes get r26/r27 on the
+  refund legs: the steps after the chart load run as superuser, as the load does.
+
+[19.0.1.23.0] — 2026-12-05
+--------------------------
+
+Added
+~~~~~
+
+- **Fiscal position "Domestic, not a VAT payer"** (``fp_sk_non_payer``,
+  sk "Tuzemsko – neplatiteľ DPH") and tax **0% NP** (``vs_neplatitel_0``, sk
+  "0 % NEPL", "Nákup od neplatiteľa DPH"). The position is marked **Partner
+  not a VAT payer** (``l10n_cssk_core``), so it applies on its own to a
+  Slovak contact without a VAT number, and maps every domestic purchase tax
+  (``23%``/``19%``/``5%``, their ``S`` and ``K`` variants) to 0% NP, which
+  carries no tag and no account: a bill from a živnostník who is not a VAT
+  payer comes out with no VAT, on no row of the return and in no section of
+  KV DPH, from the product's ordinary purchase tax. Sales are not mapped, so
+  a Slovak customer without a VAT number is still charged VAT. Placed just
+  before the stock "Domestic", which ships without ``vat_required`` and would
+  otherwise take every Slovak contact; in an existing company, one below its
+  own domestic position, since companies renumber their positions.
+  Existing companies get both through the same per-xmlid loader as ``0% OUT``
+  (install hook and the 19.0.1.23.0 migration); documents already booked
+  keep their fiscal position.
+
 [19.0.1.22.0] — 2026-12-03
 --------------------------
 

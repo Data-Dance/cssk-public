@@ -8,6 +8,20 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.1.3] — 2026-12-16
+-------------------------
+
+Fixed
+~~~~~
+
+- **The payment line gives the variable symbol, not the invoice number.**
+  Core prints "Payment Communication: FAK/2026/00002", which a Slovak bank
+  transfer cannot take as a variable symbol (digits only), so the invoice
+  carried two different payment references. On a Slovak company's invoice
+  with a variable symbol the line now reads "Variabilný symbol: 202600002".
+- **The BIC/SWIFT is printed under the company's bank account**, when its
+  bank has one, for payers abroad.
+
 [19.0.1.1.2] — 2026-11-25
 -------------------------
 

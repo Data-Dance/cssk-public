@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CZ Vybraný osobní automobil — limit odpočtu DPH a odpisů</title>
 <meta name="cssk-guide-topic" content="vat">
-<meta name="cssk-guide-order" content="18">
+<meta name="cssk-guide-order" content="19">
 <meta name="cssk-guide-country" content="cz">
 <style>
 body{margin:0;background:#fff;color:#1f2328;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/l10n_cz_vehicle_expense/static/description/index.html">English</a> · <b>Čeština</b></nav>
 <h1>CZ Vybraný osobní automobil — limit odpočtu DPH a odpisů</h1>
 <p class="cssk-summary">Limit 420 000 Kč pro daň na vstupu u osobního automobilu kategorie M1 a jeho technických zhodnocení (§ 72 odst. 3 a 4 zákona o DPH) jako daně na přijaté faktuře, které doklad samy rozdělí, a limit 2 000 000 Kč pro daňové odpisy (§ 30e zákona o daních z příjmů) předaný evidenci daňových odpisů.</p>
-<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.2.0</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cz_vat_return/static/description/index_cs.html"><code>l10n_cz_vat_return</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.3.0</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cz_vat_return/static/description/index_cs.html"><code>l10n_cz_vat_return</code></a></td></tr></table>
 
 <h2 id="purpose">K čemu slouží</h2>
 <p>Od 1. ledna 2024 je osobní automobil, který je dlouhodobým majetkem,
@@ -207,6 +207,36 @@ doklady téhož automobilu: nejprve vraťte ty.</p>
   z 2 000 000 Kč, je-li na majetku zaškrtnuto <em>Apply Vehicle Depreciation
   Cap</em>; viz <a href="/account_asset_tax/static/description/index_cs.html#usage">evidence</a>.</li>
 </ul>
+<h2 id="repeal-2027">Od roku 2027: limit se ruší</h2>
+<p>Zákon č. 180/2026 Sb. (část třetí, bod 9) ruší § 72 odst. 3, 4 a 10
+s účinností od <strong>1. ledna 2027</strong>. Limit 2 000 000 Kč pro daňové odpisy
+podle § 30e zákona o daních z příjmů zůstává, tentýž zákon jej nemění.
+Modul se řídí přechodnými ustanoveními zákona (§ 33 odst. 4 až 6) podle
+dvou dat na každé faktuře: dne uskutečnění plnění a dne, kdy byl automobil
+nebo technické zhodnocení, za které faktura je, uveden do stavu způsobilého
+k užívání (pole <em>Uvedeno do stavu způsobilého k užívání</em> na záložce <em>Další
+informace</em> vedle automobilu).</p>
+<ul>
+<li><strong>Plnění uskutečněné od 1. ledna 2027</strong> se odpočítá celé. Zrušená
+  ustanovení se na ně nevztahují a z limitu automobilu nic nespotřebuje.</li>
+<li><strong>Plnění uskutečněné od 1. ledna 2024 pro automobil nebo zhodnocení
+  uvedené do stavu způsobilého k užívání od 1. ledna 2027</strong> se také
+  odpočítá celé (§ 33 odst. 5), například záloha zaplacená v roce 2026 za
+  automobil dodaný v roce 2027. Den uvedení do užívání vyplňte před
+  zaúčtováním.</li>
+<li><strong>Automobil nebo zhodnocení uvedené do užívání před rokem 2027</strong> zůstává
+  v limitu pro to, co se pod ním odpočetlo, a pozdější změna odpočtu,
+  například dobropis v roce 2027, k limitu přihlédne (§ 33 odst. 4).</li>
+<li>Není-li den uvedení do užívání vyplněn, bere se den uskutečnění plnění.</li>
+</ul>
+<p><strong>Navýšení odpočtu uplatněného v limitu (§ 33 odst. 6).</strong> U faktury, jejíž
+odpočet byl před rokem 2027 krácen limitem, za automobil nebo zhodnocení
+uvedené do užívání od 1. ledna 2027, lze odpočet zvýšit až do plné výše
+daně v dodatečném daňovém přiznání za období původního odpočtu, <strong>nejpozději
+do 31. ledna 2027</strong>. Vyplňte den uvedení do užívání na zaúčtované faktuře:
+faktura pak ukáže upozornění a najdete ji pod filtrem <em>Navýšení odpočtu
+u automobilu</em>. Faktura sama se nemění. Daň, která šla do ceny automobilu,
+přeúčtujte zpět na 343 a dodatečné přiznání podejte sami.</p>
 <h2 id="limitations">Omezení</h2>
 <ul>
 <li><strong>Které vozidlo je omezeno, rozhodujete vy.</strong> Modul nezná kategorii
@@ -226,7 +256,8 @@ doklady téhož automobilu: nejprve vraťte ty.</p>
   ekonomickou činnost (§ 75) se vykazuje s poměrným základem a plátce
   s koeficientem (§ 76) odpočte ještě méně; ani jedno se nepočítá. Stejně
   tak oprava podle § 77a u automobilu, který se stane dlouhodobým majetkem
-  později (ř. 45).</li>
+  později (ř. 45; od roku 2027 zrušena, u automobilu pořízeného dříve ji
+  však § 33 odst. 7 zákona č. 180/2026 Sb. ponechává).</li>
 <li><strong>Jeden automobil na doklad.</strong> Doklad na dva omezené automobily by jim
   dal jeden limit; zadejte je jako dva doklady.</li>
 <li><strong>Doklady se počítají podle zaúčtování, ne podle data.</strong> Dodatečně zadaný
@@ -236,7 +267,7 @@ doklady téhož automobilu: nejprve vraťte ty.</p>
 <li><strong>Zálohy</strong> na automobil jsou doklady automobilu jako každé jiné: nastavte
   na nich automobil.</li>
 </ul>
-<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/1992/586">Zákon č. 586/1992 Sb., o daních z příjmů</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.2.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/1992/586">Zákon č. 586/1992 Sb., o daních z příjmů</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.3.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

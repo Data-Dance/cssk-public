@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Data Dance s.r.o.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="cssk_statutory_payment_coverage_view_form" model="ir.ui.view">
+        <field name="name">cssk.statutory.payment.coverage.form</field>
+        <field name="model">cssk.statutory.payment.coverage</field>
+        <field name="arch" type="xml">
+            <form string="Statutory payment coverage" create="0">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_unmatched" type="object"
+                                class="oe_stat_button" icon="fa-university">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="unmatched_count"/></span>
+                                <span class="o_stat_text">Unmatched</span>
+                            </div>
+                        </button>
+                        <button name="action_open_to_book" type="object"
+                                class="oe_stat_button" icon="fa-pencil-square-o">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="to_book_count"/></span>
+                                <span class="o_stat_text">Not booked</span>
+                            </div>
+                        </button>
+                        <button name="action_open_untyped" type="object"
+                                class="oe_stat_button" icon="fa-question-circle">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="untyped_count"/></span>
+                                <span class="o_stat_text">Outgoing, no type</span>
+                            </div>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="date_from" string="Period" widget="daterange"
+                                   options="{'end_date_field': 'date_to'}"/>
+                            <field name="date_to" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="line_count"/>
+                            <field name="matched_percent" widget="progressbar"/>
+                            <field name="missing_count"
+                                   decoration-danger="missing_count &gt; 0"/>
+                        </group>
+                    </group>
+                    <field name="matrix_html" nolabel="1" readonly="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="cssk_statutory_payment_coverage_action" model="ir.actions.act_window">
+        <field name="name">Statutory payment coverage</field>
+        <field name="res_model">cssk.statutory.payment.coverage</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="cssk_statutory_payment_coverage_menu"
+              action="cssk_statutory_payment_coverage_action"
+              parent="account.account_reports_management_menu"
+              sequence="60"
+              groups="account.group_account_readonly,account.group_account_manager"/>
+</odoo>

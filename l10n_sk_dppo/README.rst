@@ -59,7 +59,7 @@ There are no settings. Before the first return, check the company record (*Setti
 
    * - Company field
      - Goes to
-   * - DIČ (from ``l10n_sk_base``), or *Tax ID* without its "SK" if empty
+   * - The company's DIČ, or *Tax ID* without its "SK" if empty
      - DIČ
    * - *Company ID*
      - IČO
@@ -412,7 +412,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_dppo``
-- **Version:** 19.0.1.8.1
+- **Version:** 19.0.1.8.2
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_income_tax_base``, ``l10n_sk``, ``l10n_sk_base``

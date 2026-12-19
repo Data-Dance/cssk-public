@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Data Dance s.r.o.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.cssk.statutory.payment</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block id="bank_cash" position="inside">
+                <setting id="cssk_statutory_auto_book" company_dependent="1"
+                         help="Book recognised payroll, tax and insurance payments to their accounts as soon as the bank statement is imported.">
+                    <field name="cssk_statutory_auto_book"/>
+                    <div class="mt8">
+                        <button name="%(cssk_statutory_payment_rule_action)d" type="action"
+                                string="Recognition rules" class="btn-link" icon="oi-arrow-right"/>
+                    </div>
+                </setting>
+            </block>
+        </field>
+    </record>
+</odoo>

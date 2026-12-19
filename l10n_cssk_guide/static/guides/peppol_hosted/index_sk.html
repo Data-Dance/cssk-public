@@ -70,15 +70,16 @@ pripojenie cez Data Dance ho nepotrebuje.</p>
 <ol>
 <li><strong>Povolenie.</strong> <em>Nastavenia → EDI</em>, blok <strong>Peppol BIS3 (táto
    spoločnosť)</strong>: zaškrtnite <strong>Povoliť e-fakturáciu cez Peppol</strong> a zvoľte
-   <strong>Rozsah Peppol</strong>:</li>
-<li><em>Slovenská povinnosť: len domáce B2B a B2G</em> — elektronicky odídu faktúry,
-     ktorých sa slovenská povinnosť týka, ostatné ako PDF;</li>
-<li><em>Každý odberateľ s Peppol adresou</em> — elektronicky každému, kto Peppol
-     adresu má.</li>
+   <strong>Peppol pre kontakty bez nastaveného odosielania faktúr</strong>. Platí len pre
+   kontakty s prázdnym poľom <em>Odosielanie faktúr</em>; voľba na kontakte má vždy
+   prednosť:</li>
+<li><em>Len domácim firmám a verejnej správe (povinnosť od 2027)</em> — elektronicky
+     odídu faktúry, ktorých sa slovenská povinnosť týka, ostatné ako PDF;</li>
+<li><em>Každému s Peppol adresou</em> — elektronicky každému, kto Peppol adresu má.</li>
 </ol>
 <p><strong>Automaticky odoslať cez Peppol pri zaúčtovaní faktúry</strong> pošle faktúru
-   hneď po zaúčtovaní; bez neho ju pošlete tlačidlom <strong>Odoslať</strong>. <strong>Nákupný
-   denník pre Peppol</strong> je denník pre prijaté faktúry.</p>
+   hneď po zaúčtovaní; bez neho ju pošlete tlačidlom <strong>Odoslať</strong>. <strong>Denník pre prijaté
+   Peppol faktúry</strong> je denník, do ktorého prídu prijaté faktúry ako koncepty.</p>
 <p><img alt="Nastavenia EDI: blok Peppol BIS3 s povolením e-fakturácie, rozsahom a automatickým odosielaním; pod ním časť ePošťák" src="img/settings.sk.png" style="display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid #d1d9e0;border-radius:6px"></p>
 <ol>
 <li><strong>Peppol adresa vašej spoločnosti.</strong> Na kontakte spoločnosti, karta
@@ -173,7 +174,7 @@ vyzdvihnutie prijatých dokladov</strong>; <strong>Vyzdvihnúť prijaté teraz</
 hneď.</p>
 <h2 id="access">Kto čo smie</h2>
 <p>Faktúru cez Peppol pošle každý, kto ju smie upravovať — pri zaúčtovaní aj cez
-<strong>Odoslať</strong>. Tlačidlá <strong>Odoslať cez Peppol</strong> a <strong>Peppol odpoveď…</strong> a záložku
+<strong>Odoslať</strong>. Tlačidlo <strong>Peppol odpoveď…</strong> a záložku
 <strong>Peppol EDI správy</strong> vidia používatelia so skupinou <em>Používateľ EDI</em>. Všetky
 správy sú aj v aplikácii <em>EDI → Správy</em>.</p>
 <footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li></ul><p>Overené krok za krokom na Odoo 19.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>

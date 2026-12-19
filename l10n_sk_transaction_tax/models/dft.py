@@ -721,7 +721,7 @@ class TransactionTax(models.Model):
         street, number = split_street(company)
         return {
             "ico": company.company_registry or "",
-            "dic": company.l10n_sk_dic or "",
+            "dic": company.income_tax_id or "",
             "name": company.name,
             "street": street,
             "number": number,

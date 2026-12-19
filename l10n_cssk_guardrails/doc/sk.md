@@ -1,7 +1,7 @@
 ---
 title: CZ/SK zákonné kontroly
 summary: Nájde doklady, partnerov a nastavenia, kvôli ktorým by slovenské alebo české podanie k DPH alebo účtovníctvo vyšlo nesprávne, skôr než to ukáže samotné podanie, a povie, ktorý záznam a prečo.
-verified: 19.0.1.4.0
+verified: 19.0.1.6.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -44,6 +44,9 @@ spustí jeden druh a zoznam zistení podľa neho filtruje a zoskupuje.
 
 - **Zákonné upozornenia na dokladoch** zobrazí kontroly priamo na faktúre
   (pozri nižšie). Predvolene je to **vypnuté**, aj po aktualizácii.
+- **Plnenie predchádzajúceho mesiaca** je počet prvých dní mesiaca, v ktorých sa
+  kontrola na faktúru opýta (pozri [pravidlo](#supply-date-mismatch)).
+  Predvolene 5; 0 ju vypne.
 - **Potvrdenie z VIES platí** je počet dní, po ktorých sa potvrdenie z VIES
   považuje za neoverené. Predvolene 365; 0 prijme akýkoľvek vek.
 - **Pravidlá zákonných kontrol** umožní pravidlo pre túto spoločnosť vypnúť.
@@ -77,6 +80,9 @@ vám niektoré robí šum, stiahnite ho cez **Na upozornení**):
 - s modulom [module:l10n_cssk_guardrails_purchase](module:l10n_cssk_guardrails_purchase):
   Fakturované množstvo nie je prijaté a Fakturovaná cena sa líši od nákupnej
   objednávky.
+
+Od 19. 12. 2026 je tam, tiež z rozhodnutia majiteľa a bez merania, aj pravidlo
+Dátum zdaniteľného plnenia nesedí s ostatnými dátumami.
 
 Ostatné pravidlá zostávajú v kontrole obdobia. Doklad sa znova posúdi pri
 každom uložení, zaúčtovaní či vrátení do konceptu, a to len tento doklad a
@@ -137,6 +143,13 @@ Nehlási sa:
 Službu, ktorej miesto dodania zostáva podľa osobitného pravidla v tuzemsku
 (nehnuteľnosť, vstupné na podujatia, krátkodobý nájom), z údajov rozoznať
 nemožno; zamietnite ju s týmto dôvodom.
+
+Ak je dodacia adresa dokladu v tuzemsku, ale zákazník nie, nález uvedie aj
+túto adresu a fiškálnu pozíciu, ktorú doklad dostal. Odoo berie fiškálnu
+pozíciu z dodacej adresy, nie od zákazníka, takže dodací kontakt evidovaný v
+tuzemsku (pobočka, miesto, kde sa služba poskytuje) urobí doklad tuzemským,
+hoci karta zákazníka vyzerá správne. Ak zákazník na tejto adrese nemá stálu
+prevádzkareň, opravte túto adresu alebo fiškálnu pozíciu dokladu.
 
 ### Tovar v rámci EÚ za 0 % bez platného IČ DPH {#sale-eu-goods-no-vat-id}
 
@@ -216,6 +229,38 @@ zistení:
 - automatická pozícia pre EÚ, ktorá mapuje predaj na 0 % bez požiadavky na
   IČ DPH, čím oslobodenie dostanú aj spotrebitelia.
 
+### Dátum zdaniteľného plnenia nesedí s ostatnými dátumami {#supply-date-mismatch}
+
+Dátum zdaniteľného plnenia (deň dodania) určuje obdobie DPH pri predaji.
+Pravidlo ho porovnáva s ostatnými dátumami odberateľských faktúr a dobropisov;
+ak nie je zadaný, platí dátum vystavenia.
+
+| Čo nájde | Úroveň |
+|---|---|
+| Dátum zdaniteľného plnenia v neskoršom mesiaci než dátum vystavenia. Typické pre české spoločnosti: Odoo doplní dnešný dátum aj na faktúru zadanú neskôr so skorším dátumom. | Upozornenie |
+| Dátum zdaniteľného plnenia v skoršom mesiaci a faktúra vystavená viac než 15 dní po konci toho mesiaca. | Upozornenie |
+| Dátum dodania v inom mesiaci než dátum zdaniteľného plnenia. | Upozornenie |
+| Faktúra vystavená v prvých dňoch mesiaca (predvolene 5, určíte v Nastaveniach) a nič neukazuje, kedy sa plnenie uskutočnilo. | Upozornenie; po odoslaní faktúry informácia |
+| Dátum zdaniteľného plnenia chýba a dátum účtovania je v inom mesiaci než dátum vystavenia. | Upozornenie |
+| Plnenie predchádzajúceho mesiaca fakturované v týchto 15 dňoch. Je to bežné; ak ho potvrdzuje dátum dodania, neuvedie sa vôbec. | Informácia |
+| Dodanie v iný deň toho istého mesiaca: obdobie DPH je správne, uvedený dátum nie. | Informácia |
+
+Dátum dodania sa neporovnáva pri dobropisoch a pri daňových dokladoch k
+prijatým zálohám, ktorých dátumom je deň platby. Dodávateľské faktúry a
+doklady s vyplneným poľom **Deklarované obdobie DPH** sa nekontrolujú. Objednávka dodaná po častiach má na každej faktúre dátum prvej
+dodávky, nález na nej preto nemusí byť správny: zamietnite ho s
+odôvodnením. Pravidlo funguje pri kontrole obdobia a na paneloch pripravenosti
+priznania k DPH a kontrolného výkazu a zobrazuje sa aj na faktúre.
+
+**Prvé dni mesiaca.** Faktúra vystavená 3. decembra často účtuje to, čo sa
+dodalo v novembri. Kontrola sa na to opýta, keď je dátum zdaniteľného plnenia
+prázdny alebo ho doplnilo Odoo. Ak sa plnenie uskutočnilo v predchádzajúcom
+mesiaci, zadajte jeho deň; ak nie, zamietnite zistenie s dôvodom. Faktúry s
+dátumom dodania alebo s dátumom plnenia, ktorý niekto zvolil, sa netýka.
+
+Upozornenie sa objaví po **uložení** faktúry. Ak novú faktúru vyplníte a hneď
+kliknete na *Potvrdiť*, uvidíte ho na potvrdenej faktúre, ešte pred odoslaním.
+
 ## Účtovné kontroly {#accounting}
 
 Zo zoznamu najčastejších chýb od účtovníčky. Pokazia účtovníctvo, nie podanie
@@ -255,11 +300,42 @@ prázdne pole dane. Nehlásia sa:
 riadky s nulovou sumou; rozdiel zo zaokrúhlenia zaúčtovaný ako riadok (bez
 produktu, najviac pol centa na riadok a dva centy, ako ho pridá AI
 vyťažovanie faktúr); záloha alebo jej odpočet (záporný riadok bez produktu);
-a riadky na účte pohľadávok alebo záväzkov (zápočet). Spoločnosť sa považuje za
+riadky na účte pohľadávok alebo záväzkov (zápočet); a prijatá faktúra od
+dodávateľa, ktorého údaje označujú ako neplatiteľa DPH (nižšie). Spoločnosť sa považuje za
 platiteľa, ak má IČ DPH; s modulom
 [module:l10n_sk_vat_registration](module:l10n_sk_vat_registration) alebo
 [module:l10n_cz_vat_registration](module:l10n_cz_vat_registration) rozhoduje
 zaznamenaná registrácia a jej dátum.
+
+### Dodávatelia, ktorí nie sú platiteľmi DPH {#bill-vat-from-non-payer}
+
+Živnostník pod hranicou registrácie fakturuje bez DPH: nie je čo odpočítať ani
+čo vykázať. S modulom [module:l10n_cssk_core](module:l10n_cssk_core) možno
+fiškálnu pozíciu označiť ako **Partner nie je platiteľ DPH**; pri automatickom
+určení sa potom použije len pre kontakt **bez** IČ DPH. Slovenská účtová
+osnova ([module:l10n_sk_vat_return](module:l10n_sk_vat_return)) prináša
+pozíciu „Tuzemsko – neplatiteľ DPH“, ktorá mapuje každú tuzemskú daň na vstupe
+na **0 % NEPL**, 0 % daň bez riadkov priznania, takže bežná nákupná daň
+produktu dá správny výsledok sama. Prijatá faktúra s touto pozíciou alebo od
+dodávateľa, pri ktorom štátny register
+([module:l10n_cssk_registry_verify](module:l10n_cssk_registry_verify)) nenašiel
+registráciu pre DPH, sa pre riadky bez dane nehlási. Samotné pravidlá
+chýbajúce IČ DPH nikdy nečítajú ako „neplatiteľ“, lebo rovnako často je to
+číslo, ktoré nikto nezadal. Automatická pozícia áno: platiteľ bez IČ DPH na
+kontakte ju dostane a príde o odpočet, preto majte čísla vyplnené (overenie
+v registri ich doplní).
+
+**Odpočet DPH od dodávateľa, ktorý nie je platiteľom** hlási takú faktúru, keď
+riadok aj tak odpočítava DPH: odpočítať možno len daň, ktorú fakturoval
+platiteľ (§ 49 ods. 1, § 51 ods. 1 písm. a) ZDPH; CZ § 72 odst. 1, § 73
+odst. 1 ZDPH). Buď je daň zlá, alebo sa dodávateľ medzitým zaregistroval.
+
+### Faktúra od platiteľa zaúčtovaná ako od neplatiteľa {#bill-non-payer-fpos-vat-payer}
+
+Opačný prípad: prijatá faktúra s pozíciou pre neplatiteľov od dodávateľa, ktorý
+má IČ DPH alebo ho register ukázal ako registrovaného (pri českom kontakte
+rozhoduje len register: české DIČ má aj neplátca). Pozícia bola nastavená
+ručne alebo kontakt dostal IČ DPH neskôr; DPH z faktúry sa neodpočíta.
 
 ### Daň sa líši od tej, ktorú navrhuje Odoo {#line-tax-overridden}
 
@@ -273,7 +349,7 @@ akejkoľvek dane (tie hlási pravidlo vyššie) a riadky záloh sa nehlásia.
 Zaúčtovaný doklad sa porovnáva s tým, čo Odoo navrhuje dnes, takže zmena
 fiškálnej pozície alebo dane produktu po zaúčtovaní sa prejaví aj na
 starších dokladoch: práve toto nastavenie treba preveriť, ale kontrola
-starého obdobia je preto dlhá.
+starého obdobia je preto dlhá. Daň, ktorá účtuje a vykazuje presne ako navrhnutá (rovnaká sadzba, účty, daňové mriežky aj zákonné nastavenia, líši sa len názvom alebo rozsahom služba / tovar, napríklad „23%“ a „23% S“), sa nehlási: riadok nie je chybný.
 
 ### Platba nespárovaná s faktúrou {#payment-unmatched}
 

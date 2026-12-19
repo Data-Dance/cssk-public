@@ -1,7 +1,7 @@
 ---
 title: CZ VAT Control Statement (Kontrolní hlášení)
 summary: The Czech kontrolní hlášení (DPHKH1) — sections A.1 to B.3 computed from the books with the 10 000 CZK split, checked against the form's requirements and exported as the EPO XML in the current structure for any period.
-verified: 19.0.1.14.1
+verified: 19.0.1.15.0
 ---
 
 ## What it is for {#purpose}
@@ -207,6 +207,13 @@ The readiness panel also shows the filer checks of
 finanční úřad (blocks export) and who files (advisory).
 
 To send the file to EPO from Odoo, see [module:l10n_cz_epo](module:l10n_cz_epo).
+
+## Printing the filing {#epo-print}
+
+**Print → … (PDF)** on the kontrolní hlášení prints a readable copy read from the XML that
+was filed, with the file's SHA-256; before it is marked submitted, from the
+last exported XML under the banner *Neodesláno*. See
+[printing a filing](module:l10n_cz_statutory#epo-print).
 
 ## Limitations {#limitations}
 

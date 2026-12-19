@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "CZ/SK Statutory Guardrails",
-    "version": "19.0.1.4.0",
+    "version": "19.0.1.6.0",
     "summary": "Finds the documents, partners and settings that would make "
                "a Slovak or Czech VAT filing, or the books, come out wrong — "
                "before the filing does — and says which record and why.",

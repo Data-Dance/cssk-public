@@ -14,3 +14,4 @@ from . import account_move_line
 from . import account_tax
 from . import account_move_vat_deferral
 from . import account_chart_template
+from . import account_fiscal_position

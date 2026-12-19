@@ -86,10 +86,10 @@ module prints it because Slovak customers routinely expect to see it.</p>
 <h2 id="setup">Setting it up</h2>
 <ol>
 <li><strong>Record the DIČ — the customer's and your own.</strong> On the contact, the
-   field <strong>DIČ</strong> (added by <a href="/l10n_sk_base/static/description/index.html"><code>l10n_sk_base</code></a>); for
-   your company, the same field on the company form (<em>Settings → Companies</em>).
-   It is not derived from the VAT number, so with the field empty the header
-   simply has no DIČ line.</li>
+   field <strong>DIČ</strong> (from Odoo's <em>Slovak - E-Invoicing (Peppol)</em> module); for
+   your company, the <strong>DIČ</strong> field on the company form (<em>Settings →
+   Companies</em>). Odoo fills an empty DIČ from the IČ DPH without its <code>SK</code>;
+   with no DIČ and no Slovak IČ DPH, the header simply has no DIČ line.</li>
 <li><strong>Payment symbols.</strong> They come from
    <a href="/l10n_cssk_payment_symbols/static/description/index.html"><code>l10n_cssk_payment_symbols</code></a>, which
    is installed with this module. Its settings decide how the variable symbol

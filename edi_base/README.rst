@@ -22,7 +22,7 @@ Every electronic document Odoo exchanges with a trading partner through an EDI p
 
 - how an outbound message is **handed to the provider** and how inbound documents are **collected**, stored and processed;
 
-- the **GLN** of every contact and a per-customer switch for automatic sending.
+- a per-customer switch for automatic sending.
 
 On its own it connects to nothing. A provider module does the transport:
 
@@ -67,12 +67,10 @@ On the contact form, tab *Sales & Purchase*:
 
    * - Field
      - What it does
-   * - GLN
-     - The contact's Global Location Number. Odoo shows it only on delivery addresses; here it is shown on every contact, because any EDI party — your company, the customer, the invoicee, the delivery point — is identified by it. Contacts can be searched by GLN.
    * - Override EDI auto-send
      - Off (default): outbound EDI messages for this customer or vendor follow the provider's global auto-send settings. On: the provider modules show per-document choices (*always* / *never* / *default*) that take precedence for this company and all its contacts.
 
-Two more fields belong to the EDIFACT providers and are described `below <#gs1>`__.
+The GLN and two more fields belong to the EDIFACT providers and are described `below <#gs1>`__.
 
 The message log
 =================
@@ -99,7 +97,7 @@ The message form shows:
    * - Environment
      - the provider's test or production mode, stamped when the message was created; a test message carries a **TEST** ribbon
    * - Partner
-     - resolved from the sender's (inbound) or receiver's (outbound) GLN or Peppol address
+     - resolved from the sender's (inbound) or receiver's (outbound) GLN (EDIFACT, see `below <#gs1>`__) or Peppol address
    * - Message ID, Message Date, Sender GLN, Receiver GLN
      - read from the document itself; for Peppol, the "GLN" fields hold the Peppol endpoints
    * - External Reference, Customer / Vendor Reference
@@ -199,6 +197,8 @@ Each provider has its own scheduled action that collects new documents. For ever
 
 When the provider reports that more documents are waiting, the collection runs again at once instead of waiting for the next interval.
 
+Where another system reads the same mailbox, a provider can let you choose which document types to take. The others are neither stored nor acknowledged and are listed under *EDI → Left at Provider*. GRiT offers this, see sharing the mailbox.
+
 **Reprocess** (EDI Manager, inbound messages in *Received* or *Error*) runs step 3 again — typically after you have created a missing product or recorded a contact's GLN.
 
 Matching products
@@ -230,6 +230,9 @@ EDIFACT party identity (GS1)
    * - Where
      - Field
      - Meaning
+   * - Contact (tab *Sales & Purchase*)
+     - GLN
+     - The contact's Global Location Number. Odoo shows it only on delivery addresses; with this module it is shown on every contact, because any EDIFACT party — your company, the customer, the invoicee, the delivery point — is identified by it. Contacts can be searched by GLN, and an EDI message finds its partner by the GLN in its envelope.
    * - Contact
      - EDI Communication Endpoint
      - The contact whose GLN owns the EDI mailbox, used as sender/recipient of the envelope while the buyer, invoicee and delivery place keep their own GLNs. Set it on the company; its contacts inherit it. Empty: the contact's own GLN.
@@ -253,10 +256,10 @@ Module facts
 ============
 
 - **Technical name:** ``edi_base``
-- **Version:** 19.0.1.10.0
+- **Version:** 19.0.1.12.1
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
-- **Requires:** ``account``, ``account_add_gln``
+- **Requires:** ``account``
 
 Documentation
 =============

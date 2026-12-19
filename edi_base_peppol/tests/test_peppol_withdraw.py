@@ -100,6 +100,46 @@ class TestPeppolWithdraw(AccountTestInvoicingCommon):
         self.assertEqual(move.state, "draft")
         self.assertEqual(message.state, "done")
 
+    def test_a_sandbox_document_under_way_does_not_block_the_next_send(self):
+        """Reset, edited and posted again, the invoice may go at once, not
+        only after the sandbox has reported the first copy delivered."""
+        move = self._invoice()
+        message = self._message(move, "sent", provider_interchange_id="P1")
+        message.is_test_mode = True
+        self.assertEqual(move._peppol_outbound_taken(), message)
+        move.button_draft()
+        self.assertEqual(move.state, "draft")
+        self.assertEqual(message.state, "cancelled")
+        self.assertEqual(message.provider_interchange_id, "P1")
+        move.action_post()
+        self.assertFalse(move._peppol_outbound_taken())
+
+    # -- the buttons say the same ---------------------------------------
+    def test_the_reset_button_is_there_only_where_the_reset_works(self):
+        for state, test_mode, shown in (
+                ("ready", False, True), ("queued", False, True),
+                ("error", False, True), ("cancelled", False, True),
+                ("sent", False, False), ("done", False, False),
+                ("sent", True, True), ("done", True, True)):
+            move = self._invoice()
+            message = self._message(move, state)
+            message.is_test_mode = test_mode
+            self.assertEqual(move.show_reset_to_draft_button, shown,
+                             (state, test_mode))
+
+    def test_the_reset_button_goes_when_the_access_point_takes_it(self):
+        move = self._invoice()
+        message = self._message(move, "queued")
+        self.assertTrue(move.show_reset_to_draft_button)
+        message.state = "sent"
+        self.assertFalse(move.show_reset_to_draft_button)
+
+    def test_send_is_the_only_button_that_sends(self):
+        arch = self.env["account.move"].get_view(
+            self.env.ref("account.view_move_form").id, "form")["arch"]
+        self.assertNotIn("action_peppol_send", arch)
+        self.assertIn("action_invoice_sent", arch)
+
     def test_a_transmission_that_failed_can_be_corrected(self):
         """Taken by the provider and then failed: nothing goes out again on
         its own, so the message is left as it is."""

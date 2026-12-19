@@ -165,8 +165,7 @@ class CSSKFsStatement(models.Model):
         self.ensure_one()
         company = self.company_id
         partner = company.partner_id
-        dic = ((company.l10n_sk_dic if "l10n_sk_dic" in company._fields
-                else "") or company.vat or "").strip()
+        dic = (company.income_tax_id or company.vat or "").strip()
         if dic[:2].upper() == "SK":
             dic = dic[2:]
         # SK NACE: division, group+class, subclass (k1 k2 k3).

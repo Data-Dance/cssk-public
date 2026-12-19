@@ -25,7 +25,7 @@ class TestDftNative(AccountTestInvoicingCommon):
         cls.company.write(
             {
                 "company_registry": "36000001",
-                "l10n_sk_dic": "2020000000",
+                "income_tax_id": "2020000000",
                 "vat": False,
                 "street": "Testovacia1",
                 "city": "Bratislava",
@@ -1328,11 +1328,11 @@ class TestDftNative(AccountTestInvoicingCommon):
         self.assertEqual(notice.state, "exported")
 
     def test_readiness_the_panel_blocks_exactly_what_the_notice_refuses(self):
-        good = {"l10n_sk_dic": "2020000000", "company_registry": "36000001",
+        good = {"income_tax_id": "2020000000", "company_registry": "36000001",
                 "city": "Bratislava", "zip": "85110"}
         cases = [
-            ("sk_dft_dic", {"l10n_sk_dic": False}),
-            ("sk_dft_dic", {"l10n_sk_dic": "SK2020000000"}),
+            ("sk_dft_dic", {"income_tax_id": False}),
+            ("sk_dft_dic", {"income_tax_id": "SK2020000000"}),
             ("sk_dft_ico", {"company_registry": False}),
             ("sk_dft_address", {"city": False}),
             ("sk_dft_address", {"zip": " "}),
@@ -1409,7 +1409,7 @@ class TestDftNative(AccountTestInvoicingCommon):
             [(False, "form")])["views"]["form"]["arch"]
         self.assertIsNotNone(etree.fromstring(arch).find(
             ".//div[@name='cssk_readiness_panel']"))
-        self.company.l10n_sk_dic = False
+        self.company.income_tax_id = False
         Model = self.env[MODEL]
         summary = dict(Model._cssk_readiness_summary(self.company))
         self.assertIn("sk_dft_dic", {

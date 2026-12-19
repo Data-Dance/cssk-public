@@ -46,7 +46,7 @@ Whether a particular invoice falls under the mandate is a question of the law, n
 Setting it up
 ===============
 
-1. **Record the DIČ** on your company and on your Slovak contacts: the field **DIČ** from ``l10n_sk_base``. It is never derived from the IČ DPH — the module used to do that and stopped, because a wrong derivation produces a valid-looking identifier that belongs to somebody else.
+1. **Record the DIČ** on your company and on your Slovak contacts: the field **DIČ**, which comes from Odoo's own *Slovak - E-Invoicing (Peppol)* module (``l10n_sk_peppol``). Where it is empty, Odoo fills it from the IČ DPH without its ``SK``. Check that number on contacts you invoice through Peppol: a wrong DIČ is a valid-looking identifier that belongs to somebody else.
 
 2. **Check the contact's Peppol address.** *Invoicing* tab of the contact (*Fakturácia*), group *Customer Invoices*: **Peppol e-address (EAS)** should read *SK Tax identification number (DIČ)* (code 0245) with the DIČ next to it. The format field, **eInvoice format**, is shown only in developer mode and is filled automatically.
 
@@ -181,10 +181,10 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_ubl_bis3``
-- **Version:** 19.0.3.8.0
+- **Version:** 19.0.3.9.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
-- **Requires:** ``account_edi_ubl_cii``, ``l10n_sk``, ``l10n_sk_base``
+- **Requires:** ``account_edi_ubl_cii``, ``l10n_sk``, ``l10n_sk_peppol``
 
 Documentation
 =============

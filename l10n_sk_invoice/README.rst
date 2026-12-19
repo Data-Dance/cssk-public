@@ -44,7 +44,7 @@ The phrases are printed in Slovak whatever the language of the invoice, with an 
 Setting it up
 ===============
 
-1. **Record the DIČ — the customer's and your own.** On the contact, the field **DIČ** (added by ``l10n_sk_base``); for your company, the same field on the company form (*Settings → Companies*). It is not derived from the VAT number, so with the field empty the header simply has no DIČ line.
+1. **Record the DIČ — the customer's and your own.** On the contact, the field **DIČ** (from Odoo's *Slovak - E-Invoicing (Peppol)* module); for your company, the **DIČ** field on the company form (*Settings → Companies*). Odoo fills an empty DIČ from the IČ DPH without its ``SK``; with no DIČ and no Slovak IČ DPH, the header simply has no DIČ line.
 
 2. **Payment symbols.** They come from ``l10n_cssk_payment_symbols``, which is installed with this module. Its settings decide how the variable symbol is formed and whether a default constant symbol is used — see setting up payment symbols.
 

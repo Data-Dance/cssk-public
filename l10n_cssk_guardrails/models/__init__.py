@@ -5,6 +5,7 @@ from . import cssk_guardrail_rules_partner
 from . import cssk_guardrail_rules_document
 from . import cssk_guardrail_rules_config
 from . import cssk_guardrail_rules_accounting
+from . import cssk_guardrail_rules_supply_date
 from . import cssk_guardrail_filing
 from . import account_move
 from . import res_company

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CZ VAT Control Statement (Kontrolní hlášení)</title>
 <meta name="cssk-guide-topic" content="vat">
-<meta name="cssk-guide-order" content="4">
+<meta name="cssk-guide-order" content="5">
 <meta name="cssk-guide-country" content="cz">
 <style>
 body{margin:0;background:#fff;color:#1f2328;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_cz_kh/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ VAT Control Statement (Kontrolní hlášení)</h1>
 <p class="cssk-summary">The Czech kontrolní hlášení (DPHKH1) — sections A.1 to B.3 computed from the books with the 10 000 CZK split, checked against the form&#x27;s requirements and exported as the EPO XML in the current structure for any period.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.14.1</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/l10n_cssk_kv_kh_base/static/description/index.html"><code>l10n_cssk_kv_kh_base</code></a>, <code>l10n_cz</code>, <a href="/l10n_cz_statutory/static/description/index.html"><code>l10n_cz_statutory</code></a></td></tr><tr><th>Extended by</th><td><a href="/account_edi_isdoc_kh/static/description/index.html"><code>account_edi_isdoc_kh</code></a>, <a href="/l10n_cz_datadance/static/description/index.html"><code>l10n_cz_datadance</code></a>, <a href="/l10n_cz_vat_status/static/description/index.html"><code>l10n_cz_vat_status</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.15.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/l10n_cssk_kv_kh_base/static/description/index.html"><code>l10n_cssk_kv_kh_base</code></a>, <code>l10n_cz</code>, <a href="/l10n_cz_statutory/static/description/index.html"><code>l10n_cz_statutory</code></a></td></tr><tr><th>Extended by</th><td><a href="/account_edi_isdoc_kh/static/description/index.html"><code>account_edi_isdoc_kh</code></a>, <a href="/l10n_cz_datadance/static/description/index.html"><code>l10n_cz_datadance</code></a>, <a href="/l10n_cz_vat_status/static/description/index.html"><code>l10n_cz_vat_status</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>A Czech VAT payer files a <strong>kontrolní hlášení</strong> (VAT control statement)
@@ -265,6 +265,11 @@ specifics:</p>
 <a href="/l10n_cz_statutory/static/description/index.html#export-check"><code>l10n_cz_statutory</code></a>: the
 finanční úřad (blocks export) and who files (advisory).</p>
 <p>To send the file to EPO from Odoo, see <a href="/l10n_cz_epo/static/description/index.html"><code>l10n_cz_epo</code></a>.</p>
+<h2 id="epo-print">Printing the filing</h2>
+<p><strong>Print → … (PDF)</strong> on the kontrolní hlášení prints a readable copy read from the XML that
+was filed, with the file's SHA-256; before it is marked submitted, from the
+last exported XML under the banner <em>Neodesláno</em>. See
+<a href="/l10n_cz_statutory/static/description/index.html#epo-print">printing a filing</a>.</p>
 <h2 id="limitations">Limitations</h2>
 <ul>
 <li><strong>EU suppliers charging Czech VAT.</strong> A received invoice from a partner
@@ -285,7 +290,7 @@ finanční úřad (blocks export) and who files (advisory).</p>
   uncollectible-receivable corrections in particular still need confirmation
   by a Czech accountant. Review each statement before filing.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text checked against module version: 19.0.1.14.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text checked against module version: 19.0.1.15.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

@@ -1,7 +1,7 @@
 ---
 title: Česká mzdová agenda
 summary: Česká mzdová agenda na jednom místě — měsíční výplatní páska pro pracovní poměr, DPP a DPČ v aplikaci OCA payroll nebo v Odoo Enterprise Payroll, s datovanými zákonnými sazbami, nepřítomnostmi, ročním zúčtováním daně a zaúčtováním do hlavní knihy.
-verified: 19.0.1.6.0
+verified: 19.0.1.7.0
 ---
 
 ## Na co slouží {#purpose}
@@ -71,7 +71,8 @@ paragrafy byly ověřeny proti úplným zněním účinným v říjnu 2026.
   překážek na straně zaměstnavatele — pak rozdíl doplácí zaměstnavatel
   ([§ 3 odst. 10](law:cz/1992/592)); minimální vyměřovací základ neplatí pro
   osoby uvedené v § 3 odst. 8, mezi nimi pro držitele průkazu ZTP a ZTP/P a
-  pro ty, za které platí pojistné stát.
+  pro ty, za které platí pojistné stát. Má-li zaměstnanec více
+  zaměstnavatelů, doplácí prostřednictvím toho, kterého si zvolí.
 - **Dohody.** Zaměstnanec na DPP je účasten nemocenského pojištění v měsíci,
   kdy příjem dosáhne 25 % průměrné mzdy zaokrouhlených na celé pětisetkoruny
   dolů ([§ 7a zákona č. 187/2006 Sb.](law:cz/2006/187)); na DPČ, jako u
@@ -150,6 +151,7 @@ paragrafy byly ověřeny proti úplným zněním účinným v říjnu 2026.
 | Podepsané prohlášení poplatníka | Zaměstnanec podepsal u tohoto zaměstnavatele prohlášení poplatníka: uplatní se měsíční slevy na dani a daňové zvýhodnění a dohoda pod hranicí se zdaní zálohou místo srážkové daně. |
 | Zaměstnanec je držitelem ZTP/P, Stupeň invalidity | Přidá slevu na držitele ZTP/P, nebo základní (I./II. stupeň) či rozšířenou (III. stupeň) slevu na invaliditu. |
 | Osoba, za kterou platí pojistné stát | Neuplatní se minimální vyměřovací základ zdravotního pojištění. Zaškrtněte jen tehdy, trvá-li některá z výjimek podle § 3 odst. 8 po celý měsíc. |
+| Doplatek do minimálního základu ZP u jiného zaměstnavatele | Zaměstnanec má více zaměstnavatelů a doplatek do minimálního vyměřovacího základu platí prostřednictvím jiného z nich (§ 3 odst. 10). Tato páska doplatek nepřičte. U zaměstnavatele, kterého si zaměstnanec zvolil, nechte nezaškrtnuté. |
 | Stravenkový paušál / směna | Peněžitý stravenkový paušál za směnu, vyplácený za každý odpracovaný den. Do limitu je osvobozen; část nad limit se vyplatí také, zdaní a pojistí. |
 | Průměrný hodinový výdělek | Nahradí vypočtený průměrný hodinový výdělek (nikdy ne pod hodinovou minimální mzdu). Ponechte prázdné, má-li ho páska spočítat sama. |
 | Vyživované osoby pro exekuci | Vyživované osoby zvyšující nezabavitelnou částku, zadává-li se srážka jako vstup výplatní pásky. |

@@ -125,6 +125,8 @@ Employee and contract data
      - Add the ZTP/P credit, or the basic (I/II) or extended (III) disability credit.
    * - State-insured person
      - The health insurance minimum base is not applied. Tick it only when one of the § 3 odst. 8 exemptions lasts the whole month.
+   * - Health minimum base topped up at another employer
+     - The employee has more than one employer and pays the minimum-base top-up through another of them (§ 3 odst. 10). This payslip adds no top-up. Leave it unticked at the employer the employee chose.
    * - Meal allowance / shift
      - The *stravenkový paušál* in money per shift, paid for each worked day. Exempt up to the limit; what is above it is paid too, taxed and insured.
    * - Average hourly earnings
@@ -170,7 +172,7 @@ In the order the rules run:
 
 6. **Social Insurance** employee and employer, on gross pay up to what remains of the annual cap after the year's earlier validated payslips. **Social Insurance Discount (Employer)** for an eligible employee in standard employment: gross pay at most 1.5 times the average wage and at most 1.15 % of it per hour (hours worked and hours paid as a wage replacement); except under 21, also an agreed 8–30 hours a week and at most 138 hours in the month. It lowers the employer cost but not the premium.
 
-7. **Health Insurance**: 13.5 % of gross pay rounded up to whole crowns; the employee pays one third, rounded up, and the employer the rest. When gross pay of a standard employee is below the minimum base — the minimum wage, reduced by calendar days outside the employment and of sickness, family care, paid personal obstacles and maternity or parental leave — the employee also pays 13.5 % of the difference. The employer pays it instead when an employer-side obstacle is on the payslip; nobody pays it for a state-insured person or a ZTP/P card holder.
+7. **Health Insurance**: 13.5 % of gross pay rounded up to whole crowns; the employee pays one third, rounded up, and the employer the rest. When gross pay of a standard employee is below the minimum base — the minimum wage, reduced by calendar days outside the employment and of sickness, family care, paid personal obstacles and maternity or parental leave — the employee also pays 13.5 % of the difference. The employer pays it instead when an employer-side obstacle is on the payslip; nobody pays it for a state-insured person or a ZTP/P card holder, and it is not added for an employee who pays it through another employer.
 
 8. Agreements below their threshold pay neither insurance.
 
@@ -431,7 +433,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_hr_payroll_base``
-- **Version:** 19.0.1.6.0
+- **Version:** 19.0.1.7.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``hr``, ``hr_holidays``

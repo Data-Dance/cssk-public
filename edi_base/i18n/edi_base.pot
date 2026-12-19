@@ -121,6 +121,7 @@ msgstr ""
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__company_id
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__company_id
 msgid "Company"
 msgstr ""
 
@@ -149,12 +150,15 @@ msgstr ""
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__create_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__create_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_type__create_uid
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_send_wizard__create_uid
 msgid "Created by"
 msgstr ""
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__create_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_type__create_date
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_send_wizard__create_date
 msgid "Created on"
 msgstr ""
@@ -172,6 +176,8 @@ msgstr ""
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_account_move__display_name
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__display_name
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_type__display_name
 #: model:ir.model.fields,field_description:edi_base.field_edi_connector_mixin__display_name
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__display_name
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_send_wizard__display_name
@@ -182,11 +188,14 @@ msgstr ""
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__doc_family
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__doc_family
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_type__doc_family
 msgid "Document Family"
 msgstr ""
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__name
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__name
 msgid "Document Name"
 msgstr ""
 
@@ -320,6 +329,8 @@ msgstr ""
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_account_move__id
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__id
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_type__id
 #: model:ir.model.fields,field_description:edi_base.field_edi_connector_mixin__id
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__id
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_send_wizard__id
@@ -372,12 +383,16 @@ msgstr ""
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__write_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__write_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_type__write_uid
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_send_wizard__write_uid
 msgid "Last Updated by"
 msgstr ""
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__write_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__write_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_type__write_date
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_send_wizard__write_date
 msgid "Last Updated on"
 msgstr ""
@@ -399,6 +414,8 @@ msgstr ""
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__message_type
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__message_type
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_inbound_left_search
 #: model_terms:ir.ui.view,arch_db:edi_base.view_edi_message_search
 msgid "Message Type"
 msgstr ""
@@ -508,12 +525,15 @@ msgstr ""
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__provider
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__provider
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_inbound_left_search
 #: model_terms:ir.ui.view,arch_db:edi_base.view_edi_message_search
 msgid "Provider"
 msgstr ""
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__provider_interchange_id
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__raw_id
 msgid "Provider Interchange ID"
 msgstr ""
 
@@ -785,4 +805,137 @@ msgstr ""
 #. odoo-python
 #: code:addons/edi_base/wizards/edi_message_send_wizard.py:0
 msgid "state '%s'"
+msgstr ""
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__account_key
+msgid "Account Key"
+msgstr ""
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_type__code
+msgid "Code"
+msgstr ""
+
+#. module: edi_base
+#: model:ir.model,name:edi_base.model_edi_inbound_left
+msgid "EDI Document Left at the Provider"
+msgstr ""
+
+#. module: edi_base
+#: model:edi.inbound.type,name:edi_base.inbound_type_aperak
+msgid "EDI: Acknowledgement (APERAK)"
+msgstr ""
+
+#. module: edi_base
+#: model:edi.inbound.type,name:edi_base.inbound_type_retann
+msgid "EDI: Announcement of returns (RETANN)"
+msgstr ""
+
+#. module: edi_base
+#: model:edi.inbound.type,name:edi_base.inbound_type_comdis
+msgid "EDI: Commercial dispute (COMDIS)"
+msgstr ""
+
+#. module: edi_base
+#: model:edi.inbound.type,name:edi_base.inbound_type_desadv
+msgid "EDI: Despatch advice (DESADV)"
+msgstr ""
+
+#. module: edi_base
+#: model:edi.inbound.type,name:edi_base.inbound_type_invoic
+msgid "EDI: Invoice or credit note (INVOIC)"
+msgstr ""
+
+#. module: edi_base
+#: model:edi.inbound.type,name:edi_base.inbound_type_orders
+msgid "EDI: Order (ORDERS)"
+msgstr ""
+
+#. module: edi_base
+#: model:edi.inbound.type,name:edi_base.inbound_type_ordrsp
+msgid "EDI: Order response (ORDRSP)"
+msgstr ""
+
+#. module: edi_base
+#: model:edi.inbound.type,name:edi_base.inbound_type_recadv
+msgid "EDI: Receiving advice (RECADV)"
+msgstr ""
+
+#. module: edi_base
+#: model:edi.inbound.type,name:edi_base.inbound_type_remadv
+msgid "EDI: Remittance advice (REMADV)"
+msgstr ""
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_inbound_left__message_type
+msgid "Empty when the document could not be recognised."
+msgstr ""
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__create_date
+msgid "First Seen"
+msgstr ""
+
+#. module: edi_base
+#: model:ir.model,name:edi_base.model_edi_inbound_type
+msgid "Inbound EDI Document Type"
+msgstr ""
+
+#. module: edi_base
+#: model:ir.actions.act_window,name:edi_base.action_edi_inbound_left
+#: model:ir.ui.menu,name:edi_base.menu_edi_inbound_left
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_inbound_left_list
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_inbound_left_search
+msgid "Left at Provider"
+msgstr ""
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_type__name
+msgid "Name"
+msgstr ""
+
+#. module: edi_base
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_inbound_left_search
+msgid "Not recognised"
+msgstr ""
+
+#. module: edi_base
+#: model_terms:ir.actions.act_window,help:edi_base.action_edi_inbound_left
+msgid "Nothing was left at a provider"
+msgstr ""
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__receiver
+msgid "Receiver"
+msgstr ""
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_left__sender
+msgid "Sender"
+msgstr ""
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_inbound_type__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: edi_base
+#: model:ir.model.constraint,message:edi_base.constraint_edi_inbound_left_raw_id_uniq
+msgid "This document is already recorded as left at the provider."
+msgstr ""
+
+#. module: edi_base
+#: model:ir.model.constraint,message:edi_base.constraint_edi_inbound_type_code_uniq
+msgid "This document type already exists."
+msgstr ""
+
+#. module: edi_base
+#: model_terms:ir.actions.act_window,help:edi_base.action_edi_inbound_left
+msgid "When the settings name the document types to receive, documents\n                of any other type stay in the provider's mailbox, unconfirmed,\n                and are listed here for as long as they wait there. An EDI\n                manager can delete an entry to have that document looked at\n                again on the next download."
+msgstr ""
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_inbound_left__account_key
+msgid "Which mailbox of the provider, for a provider with several."
 msgstr ""

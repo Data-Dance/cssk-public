@@ -1,7 +1,7 @@
 ---
 title: EDI — základ
 summary: Společný základ každého připojení EDI a Peppol — evidence EDI zpráv, jejich stavy, odesílání a příjem a nastavení partnerů, která sdílejí všichni poskytovatelé.
-verified: 19.0.1.10.0
+verified: 19.0.1.12.1
 ---
 
 ## K čemu slouží {#purpose}
@@ -16,8 +16,7 @@ jedna **EDI zpráva**. Modul poskytuje tuto evidenci a vše kolem ní:
 - **stavy**, kterými zpráva prochází, a tlačítka, která ji posouvají dál;
 - způsob, jakým se odchozí zpráva **předá poskytovateli** a jak se příchozí
   doklady **vyzvednou**, uloží a zpracují;
-- **GLN** každého kontaktu a přepínač automatického odesílání pro jednotlivé
-  odběratele.
+- přepínač automatického odesílání pro jednotlivé odběratele.
 
 Sám se nikam nepřipojuje. Přenos zajišťuje modul poskytovatele:
 
@@ -64,10 +63,9 @@ Na formuláři kontaktu, záložka *Nákup a Prodej*:
 
 | Pole | Význam |
 |---|---|
-| GLN | Globální lokalizační číslo kontaktu. Odoo ho standardně zobrazuje jen na dodacích adresách; zde je vidět na každém kontaktu, protože každá strana EDI — vaše společnost, odběratel, příjemce faktury, místo dodání — se identifikuje právě jím. Kontakty lze podle GLN i vyhledávat. |
 | Přepsat automatické odesílání EDI (*Override EDI auto-send*) | Vypnuto (výchozí): odchozí EDI zprávy pro tohoto odběratele či dodavatele se řídí globálním nastavením poskytovatele. Zapnuto: moduly poskytovatelů zobrazí volbu pro jednotlivé doklady (*always* / *never* / *default*), která má pro tuto firmu a všechny její kontakty přednost. |
 
-Další dvě pole patří poskytovatelům EDIFACT a jsou popsána [níže](#gs1).
+GLN a další dvě pole patří poskytovatelům EDIFACT a jsou popsána [níže](#gs1).
 
 ## Evidence zpráv {#messages}
 
@@ -89,7 +87,7 @@ Formulář zprávy obsahuje:
 | Message Type | ORDERS, ORDRSP, DESADV, INVOIC, … pro EDIFACT; Invoice, CreditNote, MLR, InvoiceResponse pro Peppol |
 | Direction | přijatá (*Inbound*) / odeslaná (*Outbound*) |
 | Environment | testovací nebo produkční režim poskytovatele v okamžiku vytvoření zprávy; testovací zpráva má pásku **TEST** |
-| Partner | určen podle GLN či Peppol adresy odesílatele (přijaté) nebo příjemce (odeslané) |
+| Partner | určen podle GLN (EDIFACT, viz [níže](#gs1)) či Peppol adresy odesílatele (přijaté) nebo příjemce (odeslané) |
 | Message ID, Message Date, Sender GLN, Receiver GLN | údaje přečtené ze samotného dokladu; u Peppolu obsahují pole „GLN“ Peppol adresy |
 | External Reference, Customer / Vendor Reference | vaše číslo dokladu a číslo objednávky protistrany, aby šla celá komunikace (objednávka → potvrzení → avízo → faktura) najít podle jedné reference |
 | Provider Interchange ID, Transmission UUID | identifikátory poskytovatele — uvádějte je podpoře poskytovatele |
@@ -212,6 +210,11 @@ doklady. Pro každý doklad platí:
 Hlásí-li poskytovatel, že čekají další doklady, vyzvednutí se spustí znovu
 hned, ne až v dalším intervalu.
 
+Pokud stejnou schránku čte i jiný systém, poskytovatel může nabídnout volbu
+typů dokladů, které se mají přebírat. Ostatní se neuloží ani nepotvrdí
+a ukazuje je seznam *EDI → Left at Provider*. Tuto volbu má GRiT, viz
+[společná schránka](module:edi_grit_connector_orion#sharing).
+
 **Reprocess** (EDI Manager, přijaté zprávy ve stavu *Received* nebo *Error*)
 spustí krok 3 znovu — typicky poté, co jste založili chybějící produkt nebo
 doplnili GLN kontaktu.
@@ -251,6 +254,7 @@ EDIFACT, a Peppol ne:
 
 | Kde | Pole | Význam |
 |---|---|---|
+| Kontakt (záložka *Nákup a Prodej*) | GLN | Globální lokalizační číslo kontaktu. Odoo ho standardně zobrazuje jen na dodacích adresách; s tímto modulem je vidět na každém kontaktu, protože každá strana EDIFACT — vaše společnost, odběratel, příjemce faktury, místo dodání — se identifikuje právě jím. Kontakty lze podle GLN i vyhledávat a zpráva EDI podle GLN v obálce najde svého partnera. |
 | Kontakt | Komunikační koncový bod EDI (*EDI Communication Endpoint*) | Kontakt, jehož GLN vlastní schránku EDI; použije se jako odesílatel či adresát obálky, zatímco kupující, příjemce faktury a místo dodání si ponechají vlastní GLN. Nastavte ho na firmě, její kontakty ho zdědí. Prázdné: vlastní GLN kontaktu. |
 | Kontakt | DESADV v režimu SSCC (*EDI DESADV in SSCC mode*) | Avíza o expedici pro tohoto odběratele se posílají ve struktuře balení SSCC místo plochého seznamu zboží. Nastavuje se na firmě, kontakty ho zdědí. |
 | Sklad (formulář, u adresy) | GLN místa dodání (*EDI GLN (Delivery Point)*) | GLN skladu jako místa dodání v odchozích dokladech a při párování přijatých avíz; je-li prázdné, použije se GLN společnosti. |

@@ -53,7 +53,7 @@ class VehicleTaxReturn(models.Model):
                     "Company '%(company)s' has no valid DIČ ('%(dic)s'). The return identifies the "
                     "filer by its ten-digit DIČ, also when it has no IČ DPH. Fill in the DIČ on the "
                     "company (%(where)s).",
-                    company=company.display_name, dic=company.l10n_sk_dic or '', where=where),
+                    company=company.display_name, dic=company.income_tax_id or '', where=where),
                 company, blocking=True))
         missing = self._l10n_sk_dmv_missing_address()
         if missing:

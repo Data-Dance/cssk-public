@@ -25,6 +25,10 @@ SK_ZAVIERKOVE_UCTY = {
 
 SK_CLOSING_JOURNAL_XMLID = "sk_closing_journal"
 SK_CLOSING_JOURNAL_CODE = "UZAV"
+#: The journal's Slovak name. The English one goes through _() at creation,
+#: where the language is the installing user's, so a Slovak user would see
+#: the English name.
+SK_CLOSING_JOURNAL_NAME_SK = "Ročná uzávierka"
 
 
 class AccountChartTemplate(models.AbstractModel):
@@ -50,6 +54,7 @@ class AccountChartTemplate(models.AbstractModel):
         return {
             SK_CLOSING_JOURNAL_XMLID: {
                 "name": _("Year-end closing"),
+                "name@sk": SK_CLOSING_JOURNAL_NAME_SK,
                 "code": SK_CLOSING_JOURNAL_CODE,
                 "type": "general",
                 "show_on_dashboard": False,

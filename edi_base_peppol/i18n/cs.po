@@ -113,20 +113,13 @@ msgstr ""
 #: model:ir.model.fields,help:edi_base_peppol.field_res_company__peppol_send_enabled
 #: model:ir.model.fields,help:edi_base_peppol.field_res_config_settings__peppol_send_enabled
 msgid ""
-"A permission for this company, not a routing decision: it says e-invoicing MAY be used, never that a given invoice will be. Which documents actually leave through Peppol is decided per contact, by 'Invoice sending' on the contact, and for contacts that state no preference by the Peppol scope below.\n"
+"A permission for this company, not a routing decision: it says e-invoicing MAY be used, never that a given invoice will be. Which documents actually leave through Peppol is decided per contact, by 'Invoice sending' on the contact, and for contacts that state no preference by the setting 'Peppol for contacts with no invoice sending'.\n"
 "\n"
 "Off: no customer invoice or credit note of this company ever goes out through Peppol, whatever a contact is set to — the invoice says so on its Peppol badge. Receiving vendor bills is unaffected; that is the provider's inbound poll, not this."
 msgstr ""
-"Oprávnění této společnosti, nikoli rozhodnutí o směrování: říká, že "
-"e-fakturaci SMÍ používat, nikdy že ji použije konkrétní faktura. Které "
-"doklady skutečně odejdou přes Peppol, se rozhoduje u každého kontaktu "
-"volbou 'Invoice sending' na kontaktu a u kontaktů bez preference rozsahem "
-"Peppol níže.\n"
+"Oprávnění této společnosti, nikoli rozhodnutí o směrování: říká, že e-fakturaci SMÍ používat, nikdy že ji použije konkrétní faktura. Které doklady skutečně odejdou přes Peppol, se rozhoduje u každého kontaktu volbou 'Invoice sending' na kontaktu a u kontaktů bez preference nastavením „Peppol pro kontakty bez nastaveného odesílání faktur“.\n"
 "\n"
-"Vypnuto: žádná faktura ani dobropis odběrateli této společnosti nikdy "
-"neodejde přes Peppol, ať je kontakt nastaven jakkoli — faktura to uvádí na "
-"svém štítku Peppol. Příjem přijatých faktur tím není dotčen; ten zajišťuje "
-"příchozí stahování poskytovatele, ne toto nastavení."
+"Vypnuto: žádná faktura ani dobropis odběrateli této společnosti nikdy neodejde přes Peppol, ať je kontakt nastaven jakkoli — faktura to uvádí na svém štítku Peppol. Příjem přijatých faktur tím není dotčen; ten zajišťuje příchozí stahování poskytovatele, ne toto nastavení."
 
 #. module: edi_base_peppol
 #: model_terms:ir.ui.view,arch_db:edi_base_peppol.view_res_config_settings_peppol
@@ -136,22 +129,17 @@ msgid ""
 "                            actually do is set per contact, in\n"
 "                            <i>Invoice sending</i> on the contact\n"
 "                            (\"by e-invoice (Peppol)\"), and for contacts that\n"
-"                            state no preference by the scope below.\n"
+"                            state no preference by\n"
+"                            <i>Peppol for contacts with no invoice sending</i>.\n"
 "                            <br/>\n"
 "                            Off, no customer invoice or credit note of this\n"
 "                            company goes out through Peppol, whatever a contact\n"
 "                            says — each invoice shows why on its Peppol badge.\n"
 "                            Receiving vendor bills is unaffected."
 msgstr ""
-"Oprávnění, nikoli rozhodnutí o směrování. Je-li zapnuto, tato společnost "
-"<b>smí</b> e-fakturovat; které doklady to skutečně dělají, se nastavuje u "
-"každého kontaktu v <i>Invoice sending</i> na kontaktu (\"by e-invoice "
-"(Peppol)\") a u kontaktů bez preference rozsahem níže.\n"
+"Oprávnění, nikoli rozhodnutí o směrování. Je-li zapnuto, tato společnost <b>smí</b> e-fakturovat; které doklady to skutečně dělají, se nastavuje u každého kontaktu v <i>Invoice sending</i> na kontaktu (\"by e-invoice (Peppol)\") a u kontaktů bez preference nastavením <i>Peppol pro kontakty bez nastaveného odesílání faktur</i>.\n"
 "                            <br/>\n"
-"                            Je-li vypnuto, žádná faktura ani dobropis "
-"odběrateli této společnosti neodejde přes Peppol, ať kontakt uvádí cokoli — "
-"každá faktura ukazuje důvod na svém štítku Peppol. Příjem přijatých faktur "
-"tím není dotčen."
+"                            Je-li vypnuto, žádná faktura ani dobropis odběrateli této společnosti neodejde přes Peppol, ať kontakt uvádí cokoli — každá faktura ukazuje důvod na svém štítku Peppol. Příjem přijatých faktur tím není dotčen."
 
 #. module: edi_base_peppol
 #. odoo-python
@@ -209,8 +197,8 @@ msgstr "Povolit e-fakturaci přes Peppol"
 
 #. module: edi_base_peppol
 #: model:ir.model.fields.selection,name:edi_base_peppol.selection__res_company__peppol_scope__addressable
-msgid "Any customer with a Peppol address"
-msgstr "Každý odběratel s Peppol adresou"
+msgid "Anyone with a Peppol address"
+msgstr "Každému s Peppol adresou"
 
 #. module: edi_base_peppol
 #: model:ir.model.fields,field_description:edi_base_peppol.field_res_company__peppol_auto_send
@@ -341,12 +329,8 @@ msgstr "EDI zpráva"
 #. module: edi_base_peppol
 #: model:ir.model.fields,help:edi_base_peppol.field_res_company__peppol_auto_send
 #: model:ir.model.fields,help:edi_base_peppol.field_res_config_settings__peppol_auto_send
-msgid ""
-"Every posted customer document routed to Peppol is generated and queued at "
-"once. Off: use the 'Send via Peppol' button."
-msgstr ""
-"Každý zaúčtovaný doklad odběrateli směrovaný do Peppolu se ihned vygeneruje "
-"a zařadí do fronty. Vypnuto: použijte tlačítko 'Send via Peppol'."
+msgid "Every posted customer document routed to Peppol is generated and queued at once. Off: send it with the Send button."
+msgstr "Každý zaúčtovaný doklad odběrateli směrovaný do Peppolu se ihned vygeneruje a zařadí do fronty. Vypnuto: odešlete ho tlačítkem „Odeslat“."
 
 #. module: edi_base_peppol
 #: model:edi.peppol.clarification,name:edi_base_peppol.clar_reason_fin
@@ -362,19 +346,6 @@ msgstr "Upřesnění volným textem zaslané dodavateli."
 #: model_terms:ir.ui.view,arch_db:edi_base_peppol.view_move_form_peppol
 msgid "From"
 msgstr "Od"
-
-#. module: edi_base_peppol
-#: model_terms:ir.ui.view,arch_db:edi_base_peppol.view_move_form_peppol
-msgid ""
-"Generate a Peppol BIS 3.0 UBL document for this posted                     "
-"customer invoice/credit note and queue it for sending                     "
-"through the installed transport provider. Auto-send on post"
-"                     can be enabled in Settings > EDI > Peppol BIS3."
-msgstr ""
-"Vygeneruje pro tuto zaúčtovanou fakturu / dobropis odběrateli doklad Peppol "
-"BIS 3.0 UBL a zařadí jej do fronty k odeslání přes nainstalovaného "
-"poskytovatele přenosu. Automatické odeslání při zaúčtování lze zapnout v "
-"Nastavení > EDI > Peppol BIS3."
 
 #. module: edi_base_peppol
 #: model:ir.model.fields,help:edi_base_peppol.field_account_bank_statement_line__peppol_route
@@ -446,11 +417,11 @@ msgstr "Účetní záznam"
 #: model:ir.model.fields,help:edi_base_peppol.field_res_company__peppol_purchase_journal_id
 #: model:ir.model.fields,help:edi_base_peppol.field_res_config_settings__peppol_purchase_journal_id
 msgid ""
-"Journal for inbound Peppol vendor bills. Empty: the company's first purchase"
-" journal."
+"Received Peppol vendor bills and credit notes are created in this journal as"
+" drafts for review. Empty: the company's first purchase journal."
 msgstr ""
-"Deník pro přijaté faktury doručené přes Peppol. Prázdné: první nákupní "
-"deník společnosti."
+"Přijaté Peppol faktury a dobropisy se v tomto deníku vytvoří jako koncepty "
+"ke kontrole. Prázdné: první nákupní deník společnosti."
 
 #. module: edi_base_peppol
 #: model:ir.model.fields,field_description:edi_base_peppol.field_edi_peppol_clarification__write_uid
@@ -549,12 +520,8 @@ msgstr "Neodesláno přes Peppol: %s"
 #. module: edi_base_peppol
 #. odoo-python
 #: code:addons/edi_base_peppol/models/account_move.py:0
-msgid ""
-"Not sent via Peppol: the e-invoice could not be generated. %(error)s Correct"
-" it and use Send via Peppol."
-msgstr ""
-"Neodesláno přes Peppol: e-fakturu se nepodařilo vygenerovat. %(error)s "
-"Opravte ji a použijte Send via Peppol."
+msgid "Not sent via Peppol: the e-invoice could not be generated. %(error)s Correct it and send it again with Send."
+msgstr "Neodesláno přes Peppol: e-fakturu se nepodařilo vygenerovat. %(error)s Opravte ji a odešlete znovu tlačítkem Odeslat."
 
 #. module: edi_base_peppol
 #: model:ir.model.fields,field_description:edi_base_peppol.field_edi_peppol_invoice_response_wizard__note
@@ -669,8 +636,8 @@ msgstr "Zprávy Peppol"
 #. module: edi_base_peppol
 #: model:ir.model.fields,field_description:edi_base_peppol.field_res_company__peppol_purchase_journal_id
 #: model:ir.model.fields,field_description:edi_base_peppol.field_res_config_settings__peppol_purchase_journal_id
-msgid "Peppol Purchase Journal"
-msgstr "Nákupní deník Peppol"
+msgid "Journal for received Peppol invoices"
+msgstr "Deník pro přijaté Peppol faktury"
 
 #. module: edi_base_peppol
 #: model:ir.model.fields,field_description:edi_base_peppol.field_account_bank_statement_line__peppol_ir_reason
@@ -736,8 +703,8 @@ msgstr "E-faktura Peppol nebyla odeslána"
 #. module: edi_base_peppol
 #: model:ir.model.fields,field_description:edi_base_peppol.field_res_company__peppol_scope
 #: model:ir.model.fields,field_description:edi_base_peppol.field_res_config_settings__peppol_scope
-msgid "Peppol scope"
-msgstr "Rozsah Peppol"
+msgid "Peppol for contacts with no invoice sending"
+msgstr "Peppol pro kontakty bez nastaveného odesílání faktur"
 
 #. module: edi_base_peppol
 #: model:ir.model.fields.selection,name:edi_base_peppol.selection__account_move__peppol_route__blocked
@@ -812,11 +779,6 @@ msgstr ""
 "(přijmout / odmítnout / rozporovat)."
 
 #. module: edi_base_peppol
-#: model_terms:ir.ui.view,arch_db:edi_base_peppol.view_move_form_peppol
-msgid "Send via Peppol"
-msgstr "Odeslat přes Peppol"
-
-#. module: edi_base_peppol
 #: model:ir.model.fields,field_description:edi_base_peppol.field_account_bank_statement_line__peppol_route
 #: model:ir.model.fields,field_description:edi_base_peppol.field_account_move__peppol_route
 msgid "Sent as"
@@ -846,18 +808,22 @@ msgstr ""
 #: model:ir.model.fields,help:edi_base_peppol.field_res_company__peppol_scope
 #: model:ir.model.fields,help:edi_base_peppol.field_res_config_settings__peppol_scope
 msgid ""
-"Slovak mandate: a document goes through Peppol only when both parties are "
-"Slovak and the customer is a business or a public body; consumers, Czech and"
-" other foreign customers get the PDF."
+"Applies only to contacts whose 'Invoice sending' is empty; a choice made on the contact always comes first.\n"
+"\n"
+"Only domestic businesses and public bodies: a document goes through Peppol only when both parties are Slovak and the customer is a business or a public body; consumers, Czech and other foreign customers get the PDF.\n"
+"\n"
+"Anyone with a Peppol address: every customer that has one gets an e-invoice, the others the PDF."
 msgstr ""
-"Slovenský mandát: doklad jde přes Peppol, jen pokud jsou obě strany "
-"slovenské a odběratel je podnikatel nebo veřejný subjekt; spotřebitelé, "
-"čeští a další zahraniční odběratelé dostanou PDF."
+"Platí jen pro kontakty, které nemají vyplněné pole „Odesílání faktur“; volba na kontaktu má vždy přednost.\n"
+"\n"
+"Jen tuzemským firmám a veřejné správě: doklad jde přes Peppol, jen pokud jsou obě strany slovenské a odběratel je podnikatel nebo veřejný subjekt; spotřebitelé, čeští a další zahraniční odběratelé dostanou PDF.\n"
+"\n"
+"Každému s Peppol adresou: každý odběratel, který ji má, dostane e-fakturu, ostatní PDF."
 
 #. module: edi_base_peppol
 #: model:ir.model.fields.selection,name:edi_base_peppol.selection__res_company__peppol_scope__sk_mandate
-msgid "Slovak mandate: domestic B2B and B2G only"
-msgstr "Slovenský mandát: jen tuzemské B2B a B2G"
+msgid "Only domestic businesses and public bodies (Slovak mandate from 2027)"
+msgstr "Jen tuzemským firmám a veřejné správě (slovenská povinnost od 2027)"
 
 #. module: edi_base_peppol
 #: model:ir.model.fields,help:edi_base_peppol.field_account_bank_statement_line__peppol_status
@@ -1091,3 +1057,111 @@ msgstr "Doklad %(name)s už není zaúčtovaný, e-faktura se neodešle."
 #: code:addons/edi_base_peppol/models/edi_message.py:0
 msgid "The Peppol e-invoice %(link)s was withdrawn and will not be sent. %(reason)s"
 msgstr "Peppol e-faktura %(link)s byla stažena a neodešle se. %(reason)s"
+
+#. module: edi_base_peppol
+#: model:edi.inbound.type,name:edi_base_peppol.inbound_type_credit_note
+msgid "Peppol: Credit note"
+msgstr "Peppol: Dobropis"
+
+#. module: edi_base_peppol
+#: model:edi.inbound.type,name:edi_base_peppol.inbound_type_invoice
+msgid "Peppol: Invoice"
+msgstr "Peppol: Faktura"
+
+#. module: edi_base_peppol
+#: model:edi.inbound.type,name:edi_base_peppol.inbound_type_invoice_response
+msgid "Peppol: Invoice response"
+msgstr "Peppol: Odpověď na fakturu (Invoice Response)"
+
+#. module: edi_base_peppol
+#: model:edi.inbound.type,name:edi_base_peppol.inbound_type_mlr
+msgid "Peppol: Message level response (MLR)"
+msgstr "Peppol: Odpověď na úrovni zprávy (MLR)"
+
+#. module: edi_base_peppol
+#: model:ir.model.fields,field_description:edi_base_peppol.field_edi_message__peppol_retry_count
+msgid "Peppol Retry Count"
+msgstr "Počet opakování Peppol"
+
+#. module: edi_base_peppol
+#: model:ir.model.fields,help:edi_base_peppol.field_edi_message__peppol_retry_count
+msgid "How many times an interrupted import of this received document was started again."
+msgstr "Kolikrát se přerušené načtení tohoto přijatého dokladu spustilo znovu."
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "The import of this document was interrupted %(count)s times without finishing, most likely because it ran into the server's time or memory limit. It is not tried again automatically; press Reprocess to try once more."
+msgstr "Načtení tohoto dokladu se přerušilo bez dokončení (počet pokusů: %(count)s), nejspíš proto, že narazilo na časový nebo paměťový limit serveru. Automaticky se už neopakuje; chcete-li ho zkusit ještě jednou, stiskněte Znovu zpracovat."
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "The content is not readable XML."
+msgstr "Obsah není čitelné XML."
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "The XML is a \"%(root)s\" document."
+msgstr "XML je dokument „%(root)s“."
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "The received document is not a Peppol invoice, credit note or response, so nothing was created from it. %(found)s"
+msgstr "Přijatý doklad není faktura, dobropis ani odpověď Peppol, proto se z něj nic nevytvořilo. %(found)s"
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "The supplier was not recognised: %(name)s, Peppol address %(endpoint)s. The draft bill was created without one; choose the supplier on the bill."
+msgstr "Dodavatel se nerozpoznal: %(name)s, adresa Peppol %(endpoint)s. Koncept faktury vznikl bez dodavatele; vyberte ho na faktuře."
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "no name stated"
+msgstr "název neuveden"
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "not stated"
+msgstr "neuvedena"
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "Choose the supplier"
+msgstr "Vyberte dodavatele"
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "Odoo could not import the document, the draft bill is empty. Fix the cause and press Reprocess: the same bill is filled in. %(reason)s"
+msgstr "Odoo nedokázalo doklad načíst, koncept faktury je prázdný. Odstraňte příčinu a stiskněte Znovu zpracovat: doplní se tatáž faktura. %(reason)s"
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/account_move.py:0
+msgid "The e-invoice of this invoice is being updated right now. Try again in a moment."
+msgstr "E-faktura k této faktuře se právě aktualizuje. Zkuste to za chvíli znovu."
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/account_move.py:0
+msgid "The invoice was reset to draft or cancelled. This document went to a test environment only and is no longer followed."
+msgstr "Faktura byla vrácena do konceptu nebo zrušena. Tento doklad odešel jen do testovacího prostředí a dále se nesleduje."
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/wizards/account_move_send_wizard.py:0
+msgid "%(method)s: already submitted, status: %(status)s"
+msgstr "%(method)s: už zadáno, stav: %(status)s"
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/wizards/account_move_send_wizard.py:0
+msgid "The e-invoice of %(name)s has been submitted in the meantime (status: %(status)s). Close this window and open Send again."
+msgstr "E-faktura k %(name)s byla mezitím zadána k odeslání (stav: %(status)s). Zavřete toto okno a otevřete odeslání znovu."

@@ -9,7 +9,8 @@
                 <p class="text-muted">
                     Připraví snížení uplatněného odpočtu daně u přijatých
                     faktur, které nebyly zcela uhrazeny do posledního dne
-                    šestého kalendářního měsíce po měsíci splatnosti
+                    šestého kalendářního měsíce po měsíci splatnosti,
+                    u plnění uskutečněného od 1. 1. 2027 třetího
                     (§ 74b odst. 3 zákona o DPH). Oprava je v poměru
                     neuhrazené části. U faktury splatné ve splátkách se
                     každá splátka posuzuje samostatně. Doklady vzniknou jako
@@ -43,7 +44,7 @@
                 <div class="alert alert-info" role="alert"
                      invisible="not instalment_bill_ids">
                     Tyto faktury jsou splatné ve splátkách. Každá splátka má
-                    vlastní šestiměsíční lhůtu (§ 74b odst. 3): oprava se
+                    vlastní lhůtu (§ 74b odst. 3): oprava se
                     připraví zvlášť pro každou splátku, jejíž lhůta už
                     uplynula, v poměru její neuhrazené části.
                     <field name="instalment_bill_ids" widget="many2many_tags"

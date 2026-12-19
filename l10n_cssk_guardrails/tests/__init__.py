@@ -5,3 +5,5 @@ from . import test_findings
 from . import test_banner
 from . import test_filing
 from . import test_rules_accounting
+from . import test_rules_non_payer
+from . import test_rules_supply_date

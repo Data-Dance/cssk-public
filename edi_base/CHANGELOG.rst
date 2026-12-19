@@ -8,6 +8,43 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Changed (19.0.1.12.1)
+~~~~~~~~~~~~~~~~~~~~~
+
+- The part of the poll that processes a message whose importer commits midway
+  is a method of its own, ``_inbound_dispatch_committing``, so that a document
+  family can process a stored message again the same way. No change in
+  behaviour.
+
+Added (19.0.1.12.0)
+~~~~~~~~~~~~~~~~~~~
+
+- **A provider mailbox can be shared with another system.** A provider
+  module can let a company choose the document types to take
+  (``edi.inbound.type``, hook ``edi.message._inbound_accepted_types``). A
+  document of any other type, or of none we recognise, is not stored, not
+  processed and not acknowledged, and is listed under *EDI → Left at
+  Provider* (``edi.inbound.left``) while it waits in the mailbox. The type is
+  looked at before the duplicate check, which acknowledges. With nothing
+  chosen everything is taken, as before. ``edi_grit_base`` offers the choice;
+  Editel eXite cannot, since fetching a document removes it there.
+
+Changed (19.0.1.11.0)
+~~~~~~~~~~~~~~~~~~~~~
+
+- **The GLN moved to** ``edi_base_gs1``, which already held the rest of the
+  EDIFACT party layer. ``edi_base`` no longer depends on ``account_add_gln``,
+  no longer shows the GLN on every contact or searches contacts by it, and
+  no longer reads the envelope's sender/receiver as a GLN: the envelope
+  compute asks ``edi.message._edi_partner_from_envelope_id(identifier)``,
+  which finds nobody here and the GLN contact in ``edi_base_gs1``. Peppol
+  never read the GLN, so a Peppol-only database now shows the GLN where
+  Odoo does, on delivery addresses only. ``account_add_gln`` itself stays
+  installed everywhere: Odoo installs it with Accounting. Every EDIFACT
+  provider already depends on ``edi_base_gs1``, so nothing changes there.
+- *Override EDI auto-send* is placed at the end of the contact's *Misc*
+  group instead of after the GLN, which ``edi_base`` no longer has.
+
 Fixed (19.0.1.10.0)
 ~~~~~~~~~~~~~~~~~~~
 

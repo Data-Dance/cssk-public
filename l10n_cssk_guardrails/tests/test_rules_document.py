@@ -82,6 +82,38 @@ class TestDocumentRules(GuardrailsCase):
             fires = self._move(ctx, after, [(ctx["service"], ctx["vat"])])
             self.assertFires("SALE_DOMESTIC_VAT_EU", ctx, fires)
 
+    def test_domestic_vat_names_domestic_delivery_address(self):
+        """Odoo takes the fiscal position from the delivery address, so a
+        delivery contact at home makes a foreign customer's document
+        domestic. The customer's record is right, so the finding names the
+        address and the position that came of it. A delivery address in the
+        customer's own state, or none, adds nothing."""
+        customer = self.partners["de_business"]
+        for ctx in self.countries():
+            site = self._partner("Service site %s" % ctx["code"], ctx["code"],
+                                 is_company=False, type="delivery",
+                                 parent_id=customer.id)
+            abroad = self._partner("Berlin site %s" % ctx["code"], "DE",
+                                   is_company=False, type="delivery",
+                                   parent_id=customer.id)
+            line = [(ctx["service"], ctx["vat"])]
+            at_home = self._move(ctx, customer, line,
+                                 partner_shipping_id=site.id)
+            (finding,) = self._fired_on("SALE_DOMESTIC_VAT_EU", ctx, at_home)
+            # Language-neutral on purpose: the suite runs under sk_SK too.
+            self.assertIn(site.display_name, finding["detail"])
+            self.assertIn("\n\n", finding["detail"])
+            if at_home.fiscal_position_id:
+                self.assertIn(at_home.fiscal_position_id.display_name,
+                              finding["detail"])
+            for move in (
+                    self._move(ctx, customer, line,
+                               partner_shipping_id=abroad.id),
+                    self._move(ctx, customer, line)):
+                (finding,) = self._fired_on("SALE_DOMESTIC_VAT_EU", ctx, move)
+                self.assertNotIn("\n\n", finding["detail"])
+                self.assertNotIn(abroad.display_name, finding["detail"])
+
     # SALE_EU_GOODS_NO_VAT_ID ------------------------------------------
     def test_eu_goods_without_vat_id_fires(self):
         for ctx in self.countries():

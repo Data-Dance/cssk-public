@@ -63,7 +63,7 @@ Under **Field mapping** each register value has a target field on the contact. C
      - Odoo
    * - DIČ
      - DIČ
-     - ``l10n_sk_base``
+     - ``l10n_sk_peppol`` (Odoo)
    * - SK NACE
      - NACE (main activity)
      - ``partner_nace``
@@ -144,7 +144,7 @@ A contact person inside a company is **skipped** and counted among those without
 Filling a missing DIČ
 -----------------------
 
-**Fill missing DIČ from ORSF** writes the DIČ into contacts whose **DIČ** is empty and changes nothing else — no name, address or IČ DPH. A DIČ already on a contact, typed by hand or not, is never overwritten, so the action can be run again at any time. It needs ``l10n_sk_base``, which adds the field; without it the action only says so. A notification counts the contacts filled, the IČOs not in the register, those with no DIČ published and those without a usable IČO.
+**Fill missing DIČ from ORSF** writes the DIČ into contacts whose **DIČ** is empty and changes nothing else — no name, address or IČ DPH. A DIČ already on a contact, typed by hand or not, is never overwritten, so the action can be run again at any time. It needs Odoo's *Slovak - E-Invoicing (Peppol)* module (``l10n_sk_peppol``), which adds the field; without it the action only says so. A notification counts the contacts filled, the IČOs not in the register, those with no DIČ published and those without a usable IČO.
 
 Limitations
 =============
@@ -163,7 +163,7 @@ Module facts
 ============
 
 - **Technical name:** ``partner_autocomplete_orsf_sk``
-- **Version:** 19.0.1.4.2
+- **Version:** 19.0.1.4.3
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``partner_autocomplete_dispatcher``

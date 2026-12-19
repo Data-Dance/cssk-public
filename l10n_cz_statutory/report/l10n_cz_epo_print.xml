@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The printout of an EPO filing (DPHDP3, kontrolní hlášení, souhrnné
+         hlášení), read from the filed XML. Statutory text, Czech throughout.
+         The report actions live in the form modules; this is the layout they
+         share. -->
+    <record id="paperformat_l10n_cz_epo_print" model="report.paperformat">
+        <field name="name">Podání EPO (A4)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">12</field>
+        <field name="margin_bottom">12</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <template id="report_l10n_cz_epo_print">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="data" t-value="o._l10n_cz_epo_print_data()"/>
+                <t t-call="web.basic_layout">
+                    <div class="page" style="font-size:10px;">
+                        <h3 style="text-align:center;" t-out="data['form']"/>
+                        <p style="text-align:center;">
+                            <span t-field="o.company_id.name"/>
+                            <t t-if="o.company_id.vat">, DIČ <span t-field="o.company_id.vat"/></t>
+                        </p>
+                        <div t-if="not data['filed']"
+                             style="border:2px solid #b00;color:#b00;padding:4px;text-align:center;margin-bottom:8px;">
+                            <b>Neodesláno.</b> Tisk posledního exportovaného XML, nikoli podaného.
+                        </div>
+                        <table class="table table-sm table-borderless" style="width:100%;">
+                            <tr><td style="width:30%;">Soubor</td><td t-out="data['file_name']"/></tr>
+                            <tr><td>SHA-256</td><td style="font-family:monospace;" t-out="data['sha256']"/></tr>
+                            <tr t-if="data['filed'] and o.submitted_date"><td>Označeno jako podané</td>
+                                <td><span t-field="o.submitted_date"/></td></tr>
+                            <tr t-if="o.submission_reference"><td>Číslo podání</td>
+                                <td t-out="o.submission_reference"/></tr>
+                        </table>
+                        <t t-foreach="data['sections']" t-as="section">
+                            <h5 style="margin-top:10px;" t-out="section['title']"/>
+                            <table t-if="section['kind'] == 'fields'" class="table table-sm" style="width:100%;">
+                                <tr t-foreach="section['rows']" t-as="row">
+                                    <td style="width:70%;" t-out="row[0]"/>
+                                    <td style="text-align:right;" t-out="row[1]"/>
+                                </tr>
+                            </table>
+                            <table t-else="" class="table table-sm" style="width:100%;font-size:9px;">
+                                <thead><tr>
+                                    <th t-foreach="section['columns']" t-as="column" t-out="column"/>
+                                </tr></thead>
+                                <tbody>
+                                    <tr t-foreach="section['rows']" t-as="row">
+                                        <td t-foreach="row" t-as="value" t-out="value"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

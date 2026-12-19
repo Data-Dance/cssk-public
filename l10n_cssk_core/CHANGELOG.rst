@@ -28,6 +28,77 @@ Carry-over to 18.0
   ``_cssk_filer_needs_company_vat()``. Nothing on 18.0 would call it until the
   Slovak DPH return's *Postavenie osoby* is ported; port the two together.
 
+[19.0.1.31.0] — 2026-12-19
+--------------------------
+
+Added
+~~~~~
+
+- Confirming a Slovak customer invoice or credit note without a taxable supply
+  date fills in the invoice date, and the empty field says so on the draft
+  (19.0 ``l10n_sk`` shows the field but leaves it empty). § 74 ods. 1 písm. d)
+  ZDPH asks for the date only where it differs from the issue date, so this
+  writes down what an empty field already meant. An entered date, the
+  accounting date and a currency rate set by hand are kept. Left empty: vendor
+  bills, and a document whose accounting date is in another month than its
+  invoice date, whose VAT would otherwise move to a closed period.
+
+[19.0.1.30.0] — 2026-12-14
+--------------------------
+
+Changed
+~~~~~~~
+
+- **A DIČ is refused as the VAT number of a Slovak contact.** Since
+  2026-09-30 Odoo adds a missing country prefix to the Tax ID on save. A DIČ
+  passes the check digit of an IČ DPH, so the DIČ of a company not registered
+  for VAT was stored as ``SK`` + DIČ and reached KV DPH as a valid-looking
+  IČ DPH. Ten digits without the prefix now stop the save with an explanation.
+  Values already stored are not touched, and neither is a number an e-invoice
+  import has already prefixed.
+
+[19.0.1.29.2] — 2026-12-10
+--------------------------
+
+Fixed
+~~~~~
+
+- **Settings took half a minute to open on a database with a year of posted
+  tax lines.** ``_cssk_lines_taxes``, which the readiness checks of the VAT
+  return, the EC sales list and the control statement use on every Settings
+  load, added each line to its tax's recordset one at a time, copying the
+  recordset on every step: quadratic in the lines per tax (30 s for about
+  50,000 lines on a customer database). It now collects ids and browses each
+  tax's lines once, and flattens each distinct tax combination once.
+
+[19.0.1.29.1] — 2026-12-06
+--------------------------
+
+Added
+~~~~~
+
+- ``_cssk_period_move_ids`` takes the move states from the context key
+  ``cssk_period_move_states`` (posted only by default, as before), so a VAT
+  position previewing a period's drafts places them in it by the same rule
+  as the return.
+
+[19.0.1.29.0] — 2026-12-05
+--------------------------
+
+Added
+~~~~~
+
+- **Partner not a VAT payer** (``cssk_vat_non_payer``) on the fiscal
+  position. Detected automatically, such a position applies only to a
+  contact WITHOUT a VAT number (a criterion added to
+  ``_get_fpos_validation_functions``; core can require a VAT number but not
+  its absence), so it can come before the domestic position of the same
+  country. The bare ``vat`` field decides, not ``_get_vat_required_valid``:
+  with ``base_vat`` that also asks for a VIES answer, and a payer whose VIES
+  check failed must not lose the deduction. ``l10n_sk_vat_return`` ships such
+  a position for Slovakia; the guardrails and the AI bill extraction read the
+  flag.
+
 [19.0.1.28.0] — 2026-12-03
 --------------------------
 

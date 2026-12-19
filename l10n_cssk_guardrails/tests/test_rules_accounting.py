@@ -381,6 +381,43 @@ class TestAccountingRules(GuardrailsCase):
             free.action_post()
             self.assertSilent("LINE_TAX_OVERRIDDEN", ctx, free)
 
+    def test_line_tax_overridden_ignores_an_equivalent_tax(self):
+        """A chart that splits a rate into service and goods taxes ("23%"
+        vs "23% S"): a line posted with the old tax books and reports the
+        same as the product's new one, so it is no finding. A copy that
+        reports elsewhere (another tax grid) still is."""
+        for ctx in self.countries():
+            ctx["service"].taxes_id = ctx["vat"]
+            # An explicit "Tax Excluded" equals the company default of
+            # excluded: compared by effect, as on a chart split in prod data.
+            twin = ctx["vat"].copy({
+                "name": "twin %s" % ctx["code"], "tax_scope": "service",
+                "price_include_override": (
+                    "tax_included" if ctx["vat"].price_include
+                    else "tax_excluded")})
+            for old, new in zip(ctx["vat"].invoice_repartition_line_ids,
+                                twin.invoice_repartition_line_ids):
+                new.tag_ids = old.tag_ids
+            for old, new in zip(ctx["vat"].refund_repartition_line_ids,
+                                twin.refund_repartition_line_ids):
+                new.tag_ids = old.tag_ids
+            self.assertTrue(self.engine._taxes_equivalent(twin, ctx["vat"]))
+            same = self._move(ctx, ctx["home_business"],
+                              [(ctx["service"], twin)])
+            self.assertSilent("LINE_TAX_OVERRIDDEN", ctx, same)
+
+            other = ctx["vat"].copy({"name": "other %s" % ctx["code"]})
+            tag = self.env["account.account.tag"].create({
+                "name": "elsewhere %s" % ctx["code"],
+                "applicability": "taxes",
+                "country_id": ctx["company"].account_fiscal_country_id.id})
+            other.invoice_repartition_line_ids.filtered(
+                lambda r: r.repartition_type == "tax").tag_ids = tag
+            self.assertFalse(self.engine._taxes_equivalent(other, ctx["vat"]))
+            moved = self._move(ctx, ctx["home_business"],
+                               [(ctx["service"], other)])
+            self.assertFires("LINE_TAX_OVERRIDDEN", ctx, moved)
+
     def test_line_tax_overridden_leaves_no_tax_to_line_no_tax(self):
         for ctx in self.countries():
             ctx["service"].taxes_id = ctx["vat"]

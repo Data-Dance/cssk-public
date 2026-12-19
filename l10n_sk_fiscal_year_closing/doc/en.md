@@ -1,7 +1,7 @@
 ---
 title: SK Year-End Closing (accounts 701 / 702 / 710)
 summary: Closes the Slovak books at year end through the closing accounts 710, 702 and 701, and makes those accounts postable in the first place.
-verified: 19.0.1.2.0
+verified: 19.0.1.3.0
 ---
 
 ## What it is for {#purpose}
@@ -109,7 +109,7 @@ are closed by their balance.
 Before the first closing:
 
 - **The closing journal is ready.** Every Slovak company gets a journal of
-  its own, **Year-end closing** (code *UZAV*), when the module is installed or
+  its own, **Year-end closing** (*Ročná uzávierka* in Slovak, code *UZAV*), when the module is installed or
   upgraded and when the Slovak chart is loaded later. The closing steps use it
   by default instead of `MISC`. It is also registered as a **year-end closing
   journal** of the company (field *Year-end closing journals*, *Denníky

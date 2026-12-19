@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/edi_base/static/description/index.html">English</a> · <a href="/edi_base/static/description/index_sk.html">Slovenčina</a> · <b>Čeština</b></nav>
 <h1>EDI — základ</h1>
 <p class="cssk-summary">Společný základ každého připojení EDI a Peppol — evidence EDI zpráv, jejich stavy, odesílání a příjem a nastavení partnerů, která sdílejí všichni poskytovatelé.</p>
-<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.10.0</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <code>account_add_gln</code></td></tr><tr><th>Rozšiřují jej</th><td><code>edi_base_gs1</code>, <a href="/edi_base_peppol/static/description/index_cs.html"><code>edi_base_peppol</code></a>, <code>edi_base_purchase</code>, <code>edi_base_queue_job</code>, <code>edi_base_sale</code>, <code>edi_editel_base</code>, <code>edi_epostak_base</code>, <code>edi_grit_base</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.12.1</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code></td></tr><tr><th>Rozšiřují jej</th><td><code>edi_base_gs1</code>, <a href="/edi_base_peppol/static/description/index_cs.html"><code>edi_base_peppol</code></a>, <code>edi_base_purchase</code>, <code>edi_base_queue_job</code>, <code>edi_base_sale</code>, <code>edi_editel_base</code>, <code>edi_epostak_base</code>, <code>edi_grit_base</code></td></tr></table>
 
 <h2 id="purpose">K čemu slouží</h2>
 <p>Každý elektronický doklad, který Odoo vyměňuje s obchodním partnerem přes
@@ -45,8 +45,7 @@ jedna <strong>EDI zpráva</strong>. Modul poskytuje tuto evidenci a vše kolem n
 <li><strong>stavy</strong>, kterými zpráva prochází, a tlačítka, která ji posouvají dál;</li>
 <li>způsob, jakým se odchozí zpráva <strong>předá poskytovateli</strong> a jak se příchozí
   doklady <strong>vyzvednou</strong>, uloží a zpracují;</li>
-<li><strong>GLN</strong> každého kontaktu a přepínač automatického odesílání pro jednotlivé
-  odběratele.</li>
+<li>přepínač automatického odesílání pro jednotlivé odběratele.</li>
 </ul>
 <p>Sám se nikam nepřipojuje. Přenos zajišťuje modul poskytovatele:</p>
 <table>
@@ -123,16 +122,12 @@ anglické verzi.</p>
 </thead>
 <tbody>
 <tr>
-<td>GLN</td>
-<td>Globální lokalizační číslo kontaktu. Odoo ho standardně zobrazuje jen na dodacích adresách; zde je vidět na každém kontaktu, protože každá strana EDI — vaše společnost, odběratel, příjemce faktury, místo dodání — se identifikuje právě jím. Kontakty lze podle GLN i vyhledávat.</td>
-</tr>
-<tr>
 <td>Přepsat automatické odesílání EDI (<em>Override EDI auto-send</em>)</td>
 <td>Vypnuto (výchozí): odchozí EDI zprávy pro tohoto odběratele či dodavatele se řídí globálním nastavením poskytovatele. Zapnuto: moduly poskytovatelů zobrazí volbu pro jednotlivé doklady (<em>always</em> / <em>never</em> / <em>default</em>), která má pro tuto firmu a všechny její kontakty přednost.</td>
 </tr>
 </tbody>
 </table>
-<p>Další dvě pole patří poskytovatelům EDIFACT a jsou popsána <a href="#gs1">níže</a>.</p>
+<p>GLN a další dvě pole patří poskytovatelům EDIFACT a jsou popsána <a href="#gs1">níže</a>.</p>
 <h2 id="messages">Evidence zpráv</h2>
 <p><em>EDI → Messages</em> zobrazuje všechny zprávy od nejnovější. Červené řádky jsou
 chybné, oranžové mají upozornění nebo pocházejí z testovacího prostředí,
@@ -176,7 +171,7 @@ seskupení podle poskytovatele, typu zprávy, směru, stavu nebo partnera.</p>
 </tr>
 <tr>
 <td>Partner</td>
-<td>určen podle GLN či Peppol adresy odesílatele (přijaté) nebo příjemce (odeslané)</td>
+<td>určen podle GLN (EDIFACT, viz <a href="#gs1">níže</a>) či Peppol adresy odesílatele (přijaté) nebo příjemce (odeslané)</td>
 </tr>
 <tr>
 <td>Message ID, Message Date, Sender GLN, Receiver GLN</td>
@@ -341,6 +336,10 @@ doklady. Pro každý doklad platí:</p>
 </ol>
 <p>Hlásí-li poskytovatel, že čekají další doklady, vyzvednutí se spustí znovu
 hned, ne až v dalším intervalu.</p>
+<p>Pokud stejnou schránku čte i jiný systém, poskytovatel může nabídnout volbu
+typů dokladů, které se mají přebírat. Ostatní se neuloží ani nepotvrdí
+a ukazuje je seznam <em>EDI → Left at Provider</em>. Tuto volbu má GRiT, viz
+společná schránka.</p>
 <p><strong>Reprocess</strong> (EDI Manager, přijaté zprávy ve stavu <em>Received</em> nebo <em>Error</em>)
 spustí krok 3 znovu — typicky poté, co jste založili chybějící produkt nebo
 doplnili GLN kontaktu.</p>
@@ -381,6 +380,11 @@ EDIFACT, a Peppol ne:</p>
 </thead>
 <tbody>
 <tr>
+<td>Kontakt (záložka <em>Nákup a Prodej</em>)</td>
+<td>GLN</td>
+<td>Globální lokalizační číslo kontaktu. Odoo ho standardně zobrazuje jen na dodacích adresách; s tímto modulem je vidět na každém kontaktu, protože každá strana EDIFACT — vaše společnost, odběratel, příjemce faktury, místo dodání — se identifikuje právě jím. Kontakty lze podle GLN i vyhledávat a zpráva EDI podle GLN v obálce najde svého partnera.</td>
+</tr>
+<tr>
 <td>Kontakt</td>
 <td>Komunikační koncový bod EDI (<em>EDI Communication Endpoint</em>)</td>
 <td>Kontakt, jehož GLN vlastní schránku EDI; použije se jako odesílatel či adresát obálky, zatímco kupující, příjemce faktury a místo dodání si ponechají vlastní GLN. Nastavte ho na firmě, její kontakty ho zdědí. Prázdné: vlastní GLN kontaktu.</td>
@@ -407,7 +411,7 @@ EDIFACT, a Peppol ne:</p>
   <a href="/edi_base_peppol/static/description/index_cs.html#limitations">omezení Peppolu</a>).</li>
 <li>Zprávy nelze z uživatelského rozhraní smazat; právo mazat je nemá nikdo.</li>
 </ul>
-<footer><p>Text ověřen vůči verzi modulu: 19.0.1.10.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text ověřen vůči verzi modulu: 19.0.1.12.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

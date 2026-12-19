@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Data Dance s.r.o.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.cssk.vat.position</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block name="default_taxes_setting_container" position="inside">
+                <setting id="cssk_vat_position_channel" company_dependent="1"
+                         string="VAT position digest"
+                         help="Every Monday, the VAT of the open period, the expected payment and what needs attention, posted to this channel.">
+                    <field name="cssk_vat_position_channel_id"
+                           options="{'no_create': True}"
+                           placeholder="No digest"/>
+                    <div class="mt8">
+                        <button name="%(cssk_vat_position_action)d" type="action"
+                                string="VAT position" class="btn-link" icon="oi-arrow-right"/>
+                    </div>
+                </setting>
+            </block>
+        </field>
+    </record>
+</odoo>

@@ -11,6 +11,13 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 Added
 ~~~~~
 
+- **A document from ePošťák that is not a Peppol document is reported**
+  (19.0.1.3.0): the message moves to *Error* instead of staying *Received*
+  (``edi_base_peppol`` 19.0.1.13.0).
+
+Added
+~~~~~
+
 - **ePošťák's document size limit** (19.0.1.2.0): a Peppol document with
   attachments may be up to 22 MB (23 068 672 characters, SAPI error
   ``SAPI-DOC-016`` above it), instead of the provider-neutral 10 MB.

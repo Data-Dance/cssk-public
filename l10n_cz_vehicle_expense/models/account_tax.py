@@ -21,10 +21,23 @@ in B.2 of the kontrolní hlášení alike (Informace GFŘ č. j.
 2032/24/7100-30116-010207, bod 8).
 """
 
+from datetime import date
+
 from odoo import api, fields, models
 
 #: § 72 odst. 3 písm. a).
 PAR72_VAT_LIMIT = 420000.0
+
+#: Zákon č. 180/2026 Sb., část třetí, bod 9, repeals § 72 odst. 3, 4 and 10
+#: from 1. 1. 2027: a right to deduct that arises from that day has no
+#: limit. Its § 33 keeps the limit, for a right that arose from 1. 1. 2024,
+#: only where the car or its technical improvement was "uveden[o] do stavu
+#: způsobilého k užívání přede dnem nabytí účinnosti tohoto zákona" (odst.
+#: 4); where it is made usable from 1. 1. 2027 the limit is not applied at
+#: all (odst. 5), and a deduction already claimed under it may be raised in
+#: a dodatečné přiznání by the end of January 2027 (odst. 6).
+PAR72_REPEALED_FROM = date(2027, 1, 1)
+PAR72_TRANSITION_FROM = date(2024, 1, 1)
 
 
 class AccountTax(models.Model):

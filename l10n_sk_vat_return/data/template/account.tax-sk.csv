@@ -51,3 +51,7 @@
 "","","","","","","","","","","","","","base","refund","","",""
 "","","","","","","","","","","","","","tax","refund","chart_sk_343110","100.0","28"
 "","","","","","","","","","","","","","tax","refund","","0.0",""
+"vs_neplatitel_0","0% NP","0 % NEPL","Purchase from a supplier who is not a VAT payer","Nákup od neplatiteľa DPH","0.0","percent","purchase","65","tax_group_vat_0","","fp_sk_non_payer","vs_tuz_23,vs_tuz_19,vs_tuz_5,vs_tuz_23_s,vs_tuz_19_s,vs_tuz_5_s,vs_tuz_23_k,vs_tuz_19_k,vs_tuz_5_k","base","invoice","","",""
+"","","","","","","","","","","","","","tax","invoice","","",""
+"","","","","","","","","","","","","","base","refund","","",""
+"","","","","","","","","","","","","","tax","refund","","",""

@@ -8,8 +8,37 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Fixed
+~~~~~
+
+- The car taxes of a company created by an ordinary administrator are made as
+  superuser, as the chart load is.
+
+Changed
+~~~~~~~
+
+- **The 420 000 Kč limit ends with 2026** (19.0.1.3.0). Zákon č. 180/2026
+  Sb., část třetí, bod 9 repeals § 72 odst. 3, 4 and 10 from 1. 1. 2027. A
+  supply made from that day is deducted in full and uses none of the car's
+  limit. So is a supply made from 1. 1. 2024 for a car or technical
+  improvement made usable from 1. 1. 2027 (§ 33 odst. 5 of the act), for
+  which the bill gets *Uvedeno do stavu způsobilého k užívání*. A car made
+  usable before stays in the limit, and a 2027 credit note of it too
+  (§ 33 odst. 4).
+
+Added
+~~~~~
+
+- **§ 33 odst. 6 of zákon č. 180/2026 Sb.**: a posted bill that lost VAT to
+  the limit before 2027, for a car or improvement made usable from
+  1. 1. 2027, shows a warning and is found under the filter *Navýšení
+  odpočtu u automobilu*: its deduction may be raised in a dodatečné
+  přiznání by 31. 1. 2027. The bill itself is not changed.
+
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
+
+- The 2027 repeal of the limit and the § 33 odst. 6 flag (19.0.1.3.0).
 
 - The module. DISCHARGED 2026-11-26 (18.0.1.0.0, with the hook in
   ``l10n_cssk_kv_kh_base`` 18.0.2.4.0) — do not port this again.

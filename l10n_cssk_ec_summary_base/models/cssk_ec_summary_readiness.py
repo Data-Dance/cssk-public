@@ -22,16 +22,16 @@ class CSSKEcSummaryStatement(models.Model):
         europe = self.env.ref("base.europe", raise_if_not_found=False)
         if not europe:
             return issues
-        lines = self._cssk_readiness_period_lines([
+        # VAT-registered customers in the other member states, asked of the
+        # database: filtering a year of lines in Python took seconds.
+        other_states = europe.country_ids - company.account_fiscal_country_id
+        eu_lines = self._cssk_readiness_period_lines([
             ("move_id.move_type", "in", ("out_invoice", "out_refund")),
             ("tax_ids", "!=", False),
+            ("partner_id.commercial_partner_id.country_id", "in",
+             other_states.ids),
+            ("partner_id.commercial_partner_id.vat", "!=", False),
         ])
-        home = company.account_fiscal_country_id
-        eu_lines = lines.filtered(
-            lambda l: (l.partner_id.commercial_partner_id.country_id
-                       in europe.country_ids)
-            and l.partner_id.commercial_partner_id.country_id != home
-            and l.partner_id.commercial_partner_id.vat)
         for tax, tax_lines in sorted(self._cssk_lines_taxes(eu_lines).items(),
                                      key=lambda kv: kv[0].name or ""):
             if tax.cssk_ec_summary_code or tax.type_tax_use != "sale":

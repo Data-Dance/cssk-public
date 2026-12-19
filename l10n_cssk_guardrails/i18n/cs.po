@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 02:20+0000\n"
+"POT-Creation-Date: 2026-12-10 18:31+0000\n"
 "PO-Revision-Date: 2026-11-30 00:41+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -56,6 +56,17 @@ msgid ""
 msgstr ""
 "%(partner)s (%(vat)s) je dodavatel z %(state)s a tyto řádky nenesou žádnou daň. Pokud se plnění daní v zahraničí (přeprava osob, hotel, palivo, dálniční známka nebo konference v zahraničí, s DPH dodavatele), zaúčtujte řádky s 0 %% daní na vstupu pro plnění nepodléhající tuzemské dani, nebo zamítněte s tímto důvodem:\n"
 "%(lines)s"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+msgid ""
+"%(partner)s has the VAT number %(vat)s, but the bill uses %(fpos)s, the "
+"fiscal position for suppliers who are not VAT payers, so the VAT on it is "
+"not deducted."
+msgstr ""
+"%(partner)s má DIČ %(vat)s, ale přijatá faktura používá %(fpos)s, fiskální "
+"pozici pro dodavatele, kteří nejsou plátci DPH, takže DPH z ní se neodečte."
 
 #. module: l10n_cssk_guardrails
 #. odoo-python
@@ -129,6 +140,24 @@ msgstr ""
 "libovolné stáří)."
 
 #. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_bill_non_payer_fpos_vat_payer
+msgid ""
+"A bill booked under the fiscal position for suppliers who are not VAT "
+"payers, from a supplier who is one: the contact has a VAT number, or the "
+"state register showed a VAT registration (for a Czech contact only the "
+"register counts, since a Czech non-payer holds a DIČ in the VAT field as "
+"well). That position applies on its own only to a contact without a VAT "
+"number, so it was chosen by hand, or the contact got its VAT number after "
+"the bill was made. The VAT the supplier charged is then not deducted."
+msgstr ""
+"Přijatá faktura zaúčtovaná s fiskální pozicí pro dodavatele, kteří nejsou "
+"plátci DPH, od dodavatele, který plátcem je: kontakt má IČ DPH nebo státní "
+"registr ukázal registraci k DPH (u českého kontaktu rozhoduje jen registr, "
+"protože české DIČ má i neplátce). Tato pozice se sama použije jen pro "
+"kontakt bez DIČ, takže byla zvolena ručně, nebo kontakt dostal DIČ až po "
+"vytvoření faktury. DPH, kterou dodavatel fakturoval, se pak neodečte."
+
+#. module: l10n_cssk_guardrails
 #: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_purchase_eu_no_self_assessment
 msgid ""
 "A bill from a supplier with a VAT number of another member state, with lines"
@@ -146,6 +175,27 @@ msgstr ""
 "dodavatele (hotel, palivo, dálniční známka, konference). Zaúčtované bez daně"
 " se od zapomenutého samovyměření rozlišit nedají; zamítněte je s tímto "
 "důvodem."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_bill_vat_from_non_payer
+msgid ""
+"A bill that deducts VAT although its supplier is not a VAT payer: the bill's"
+" fiscal position is the one for non-payers, or the state register found no "
+"VAT registration of the supplier. Only a VAT payer charges VAT, and only the"
+" VAT a payer charged can be deducted, so the tax office takes such a "
+"deduction back with a penalty. Either the bill carries the wrong tax, or the"
+" supplier has registered for VAT since and the contact is out of date. A tax"
+" the buyer assesses himself (reverse charge) is left alone; a missing VAT "
+"number alone never counts as \"not a payer\"."
+msgstr ""
+"Přijatá faktura, která odečítá DPH, ačkoli její dodavatel není plátcem DPH: "
+"fiskální pozice faktury je ta pro neplátce, nebo státní registr nenašel "
+"registraci dodavatele k DPH. DPH fakturuje jen plátce a odečíst lze jen daň,"
+" kterou plátce fakturoval, takže finanční úřad takový odpočet doměří i s "
+"pokutou. Buď má faktura špatnou daň, nebo se dodavatel mezitím zaregistroval"
+" k DPH a kontakt není aktuální. Daň, kterou si odběratel přizná sám "
+"(přenesení daňové povinnosti), se nehlásí; samotné chybějící DIČ se nikdy "
+"nepočítá jako „neplátce“."
 
 #. module: l10n_cssk_guardrails
 #: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_partner_account_type
@@ -189,9 +239,11 @@ msgid ""
 "lines of zero amount, a rounding difference booked as a line (no product, at"
 " most half a cent per line plus two cents), a down payment or an advance "
 "deducted (a negative line without a product), lines on a receivable or "
-"payable account (a set-off), and, with our VAT registration modules "
-"installed, a company that is not a full VAT payer or a document dated before"
-" its registration."
+"payable account (a set-off), a bill from a supplier the data marks as not a "
+"VAT payer (the bill's fiscal position is the one for non-payers, or the "
+"state register found no VAT registration), and, with our VAT registration "
+"modules installed, a company that is not a full VAT payer or a document "
+"dated before its registration."
 msgstr ""
 "Řádek faktury nebo přijaté faktury nenese žádnou daň, ve společnosti, která "
 "je plátcem DPH. Takový řádek se nedostane do žádného řádku přiznání k DPH "
@@ -201,9 +253,11 @@ msgstr ""
 "Nehlásí se: řádky s nulovou částkou, rozdíl ze zaokrouhlení zaúčtovaný jako "
 "řádek (bez produktu, nejvýš půl centu na řádek a dva centy), záloha nebo "
 "její odpočet (záporný řádek bez produktu), řádky na účtu pohledávek nebo "
-"závazků (zápočet) a, jsou-li nainstalované naše moduly registrace k DPH, "
-"společnost, která není plátcem daně, nebo doklad s datem před její "
-"registrací."
+"závazků (zápočet), přijatá faktura od dodavatele, kterého údaje označují "
+"jako neplátce DPH (fiskální pozice faktury je ta pro neplátce nebo státní "
+"registr nenašel registraci k DPH) a, jsou-li nainstalované naše moduly "
+"registrace k DPH, společnost, která není plátcem daně, nebo doklad s datem "
+"před její registrací."
 
 #. module: l10n_cssk_guardrails
 #: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_payment_unmatched
@@ -396,6 +450,13 @@ msgid "Attachment Count"
 msgstr "Počet příloh"
 
 #. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails.rule_bill_non_payer_fpos_vat_payer
+msgid "Bill from a VAT payer booked as from a non-payer"
+msgstr "Faktura od plátce DPH zaúčtovaná jako od neplátce"
+
+#. module: l10n_cssk_guardrails
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_dismiss_view_form
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_sweep_view_form
 msgid "Cancel"
@@ -486,6 +547,15 @@ msgstr ""
 "Kontakt, záložka Fakturace: vyberte Účet pohledávek typu Pohledávky (311…) a Účet závazků typu Závazky (321…). Do té doby Odoo odmítne uložit fakturu pro kontakt („Jakákoliv účetní položka s pohledávkovým účtem musí obsahovat datum splatnosti a vice versa.“).\n"
 "Je-li účet správný, ale má nesprávný typ (po importu nebo po změně v osnově), opravte typ v Účetnictví › Konfigurace › Účtová osnova. Tím se opraví i výchozí účet společnosti a doklady již zaúčtované na účtu budou znovu k úhradě.\n"
 "Potom zkontrolujte doklady kontaktu, které jsou uhrazené: pravidlo „Faktura uhrazená hned po zaúčtování“."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails.rule_bill_non_payer_fpos_vat_payer
+msgid ""
+"Contact, Invoicing tab: is a fiscal position for non-payers set by hand? Remove it, and enter the VAT number if it is missing; Odoo then chooses the domestic fiscal position.\n"
+"Then on the document: Reset to Draft, select the contact again (Odoo takes its fiscal position anew), click \"Update Taxes and Accounts\", save and confirm."
+msgstr ""
+"Kontakt, záložka Fakturace: je ručně nastavená fiskální pozice pro neplátce? Odstraňte ji a doplňte DIČ, pokud chybí; Odoo pak zvolí tuzemskou fiskální pozici.\n"
+"Potom na dokladu: Resetovat na návrh, vyberte kontakt znovu (Odoo převezme jeho fiskální pozici nanovo), klikněte na „Aktualizovat daně a účty“, uložte a zaúčtujte."
 
 #. module: l10n_cssk_guardrails
 #: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails.rule_sale_domestic_vat_eu
@@ -633,6 +703,17 @@ msgstr "Zobrazovaný název"
 #: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_rule__scope__document
 msgid "Document"
 msgstr "Doklad"
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails.rule_bill_vat_from_non_payer
+msgid ""
+"Does the supplier's invoice show VAT and the supplier's VAT number? If not, the supplier is not a VAT payer: the line takes the 0 % tax for non-payers, not a VAT rate.\n"
+"If it does, the supplier has registered for VAT: enter the VAT number on the contact (Odoo then chooses the domestic fiscal position) and remove the non-payer fiscal position if it was set on the contact by hand.\n"
+"Then on the document: Reset to Draft, click \"Update Taxes and Accounts\", save and confirm."
+msgstr ""
+"Uvádí faktura dodavatele DPH a DIČ dodavatele jako plátce? Pokud ne, dodavatel není plátcem DPH: řádek má 0% daň pro neplátce, ne sazbu DPH.\n"
+"Pokud ano, dodavatel se zaregistroval k DPH: zadejte DIČ na kontakt (Odoo pak zvolí tuzemskou fiskální pozici) a odstraňte fiskální pozici pro neplátce, pokud byla na kontaktu nastavená ručně.\n"
+"Potom na dokladu: Resetovat na návrh, klikněte na „Aktualizovat daně a účty“, uložte a zaúčtujte."
 
 #. module: l10n_cssk_guardrails
 #. odoo-python
@@ -1119,11 +1200,13 @@ msgid ""
 "Product: does it have a Sales Tax (for invoices) and a Purchase Tax (for bills)? No tax on the product, or a wrong one, means an invoice that does not reach the VAT return, or reaches the wrong row.\n"
 "Contact: is its fiscal position the right one? A fiscal position maps the product's tax to another one.\n"
 "A purchase genuinely outside the scope of VAT (a flight ticket, a hotel or fuel abroad, a foreign supplier's own VAT) or an exempt supply takes the 0 % tax for it, not an empty tax field.\n"
+"A supplier who is not a VAT payer (a sole trader without a VAT number): give the contact the fiscal position for non-payers (\"Domestic, not a VAT payer\"), or leave its VAT number empty and Odoo chooses that position itself.\n"
 "Then on the document: Reset to Draft, click \"Update Taxes and Accounts\", save and confirm."
 msgstr ""
 "Produkt: má Prodejní daň (pro faktury) a Nákupní daň (pro přijaté faktury)? Žádná daň na produktu nebo chybná daň na produktu = faktura, která nejde do přiznání, nebo jde do špatného řádku.\n"
 "Kontakt: je jeho fiskální pozice správná? Fiskální pozice mapuje daň produktu na jinou.\n"
 "Nákup, který opravdu nepodléhá DPH (letenka, hotel nebo palivo v zahraničí, zahraniční DPH dodavatele), nebo osvobozené plnění má 0% daň pro takové plnění, ne prázdné pole daně.\n"
+"Dodavatel, který není plátcem DPH (živnostník bez DIČ): dejte kontaktu fiskální pozici pro neplátce, nebo nechte jeho DIČ prázdné a Odoo tuto pozici zvolí samo.\n"
 "Potom na dokladu: Resetovat na návrh, klikněte na „Aktualizovat daně a účty“, uložte a zaúčtujte."
 
 #. module: l10n_cssk_guardrails
@@ -1518,6 +1601,21 @@ msgstr ""
 
 #. module: l10n_cssk_guardrails
 #. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_document.py:0
+msgid ""
+"The delivery address %(address)s is in %(home)s, and Odoo takes the fiscal "
+"position from the delivery address, not from the customer: this document got"
+" %(position)s. If the customer has no fixed establishment at that address, "
+"correct the address (for example as an address of another type) or the "
+"document's fiscal position."
+msgstr ""
+"Dodací adresa %(address)s je v %(home)s a Odoo bere fiskální pozici z dodací"
+" adresy, ne od zákazníka: tento doklad dostal %(position)s. Pokud zákazník "
+"na této adrese nemá provozovnu, opravte adresu (například jako adresu jiného"
+" typu) nebo fiskální pozici dokladu."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
 #: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
 msgid ""
 "The document has no line with the amount due, so Odoo sees nothing to pay on"
@@ -1612,6 +1710,18 @@ msgstr ""
 "způsobilá."
 
 #. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+msgid ""
+"The state register shows a VAT registration of %(partner)s, but the bill "
+"uses %(fpos)s, the fiscal position for suppliers who are not VAT payers, so "
+"the VAT on it is not deducted."
+msgstr ""
+"Státní registr ukazuje registraci k DPH dodavatele %(partner)s, ale přijatá "
+"faktura používá %(fpos)s, fiskální pozici pro dodavatele, kteří nejsou "
+"plátci DPH, takže DPH z ní se neodečte."
+
+#. module: l10n_cssk_guardrails
 #: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails.rule_tax_no_tags
 msgid ""
 "The tax (Accounting, Configuration, Taxes): add the tax grids to its distribution lines, for invoices and for credit notes.\n"
@@ -1640,6 +1750,16 @@ msgstr ""
 "%s"
 
 #. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+msgid ""
+"These lines deduct VAT, but %(why)s:\n"
+"%(lines)s"
+msgstr ""
+"Tyto řádky odečítají DPH, ale %(why)s:\n"
+"%(lines)s"
+
+#. module: l10n_cssk_guardrails
 #: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_rule__category__vat
 #: model:ir.model.fields.selection,name:l10n_cssk_guardrails.selection__cssk_guardrail_sweep__category__vat
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_finding_view_search
@@ -1651,6 +1771,13 @@ msgstr "DPH"
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.cssk_guardrail_sweep_view_form
 msgid "VAT and accounting"
 msgstr "DPH i účetnictví"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails.rule_bill_vat_from_non_payer
+msgid "VAT deducted from a supplier who is not a VAT payer"
+msgstr "Odpočet DPH od dodavatele, který není plátcem DPH"
 
 #. module: l10n_cssk_guardrails
 #. odoo-python
@@ -1837,6 +1964,12 @@ msgstr "řádek %s"
 
 #. module: l10n_cssk_guardrails
 #. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_document.py:0
+msgid "no fiscal position"
+msgstr "žádnou fiskální pozici"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
 #: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_engine.py:0
 msgid "no tax"
 msgstr "bez daně"
@@ -1881,6 +2014,16 @@ msgstr "DIČ %s není DIČ z EU"
 
 #. module: l10n_cssk_guardrails
 #. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+msgid ""
+"the bill's fiscal position %s is the one for suppliers who are not VAT "
+"payers"
+msgstr ""
+"fiskální pozice přijaté faktury %s je ta pro dodavatele, kteří nejsou plátci"
+" DPH"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
 #: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_engine.py:0
 msgid "the customer has no VAT number"
 msgstr "zákazník nemá DIČ"
@@ -1890,6 +2033,18 @@ msgstr "zákazník nemá DIČ"
 #: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_filing.py:0
 msgid "the findings (%d)"
 msgstr "nálezy (%d)"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_document.py:0
+msgid "the fiscal position %s"
+msgstr "fiskální pozici %s"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
+msgid "the state register shows no VAT registration of the supplier"
+msgstr "státní registr neukazuje registraci dodavatele k DPH"
 
 #. module: l10n_cssk_guardrails
 #. odoo-python
@@ -1912,3 +2067,190 @@ msgstr "• %(account)s: %(amount)s nespárováno, bez partnera"
 #: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_accounting.py:0
 msgid "• %(line)s: %(taxes)s, Odoo proposes %(proposed)s"
 msgstr "• %(line)s: %(taxes)s, Odoo navrhuje %(proposed)s"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_supply_date.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails.rule_supply_date_mismatch
+msgid "Taxable supply date does not fit the other dates"
+msgstr "DUZP nesedí s ostatními daty"
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_supply_date.py:0
+msgid ""
+"The taxable supply date %(supply)s is in a later month than the invoice date"
+" %(invoice)s, so the VAT goes to the later period. An invoice is normally "
+"issued after the supply: check that the date was not just filled in with the"
+" day the document was entered."
+msgstr ""
+"DUZP %(supply)s je v pozdějším měsíci než datum faktury %(invoice)s, DPH "
+"proto patří do pozdějšího období. Faktura se běžně vystavuje až po "
+"uskutečnění plnění: zkontrolujte, zda se jako DUZP jen nedoplnil den, kdy "
+"byl doklad zadán."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_supply_date.py:0
+msgid ""
+"The taxable supply date %(supply)s is in an earlier month than the invoice "
+"date %(invoice)s, and more than %(days)s days passed since the end of that "
+"month. The VAT belongs to the earlier period, whose return may already be "
+"filed."
+msgstr ""
+"DUZP %(supply)s je v dřívějším měsíci než datum faktury %(invoice)s a od "
+"konce toho měsíce uplynulo více než %(days)s dnů. DPH patří do dřívějšího "
+"období, za které už mohlo být podáno přiznání."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_supply_date.py:0
+msgid ""
+"The taxable supply date %(supply)s is in the month before the invoice date "
+"%(invoice)s, so the VAT goes to the earlier period. That is right if the "
+"supply was made then."
+msgstr ""
+"DUZP %(supply)s je v měsíci před datem faktury %(invoice)s, DPH proto patří "
+"do dřívějšího období. Je to správně, pokud se plnění uskutečnilo tehdy."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_supply_date.py:0
+msgid ""
+"The VAT is then reported in the wrong period, if the delivery date is right."
+msgstr "Je-li správné datum dodání, DPH se vykáže v nesprávném období."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_supply_date.py:0
+msgid ""
+"The VAT period is the same, but the invoice and the control statement show "
+"the wrong date, if the delivery date is right."
+msgstr ""
+"Období DPH je stejné, ale je-li správné datum dodání, na faktuře a v "
+"kontrolním hlášení je nesprávné datum."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_supply_date.py:0
+msgid ""
+"The taxable supply date is %(supply)s, but the goods were delivered on "
+"%(delivery)s."
+msgstr "DUZP je %(supply)s, ale zboží bylo dodáno %(delivery)s."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_supply_date.py:0
+msgid ""
+"No taxable supply date is entered, so the invoice date %(supply)s stands for"
+" it, but the goods were delivered on %(delivery)s."
+msgstr ""
+"DUZP není zadáno, platí proto datum faktury %(supply)s, ale zboží bylo "
+"dodáno %(delivery)s."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_supply_date.py:0
+msgid ""
+"No taxable supply date is entered and the accounting date %(date)s is in "
+"another month than the invoice date %(invoice)s. The VAT is reported in the "
+"period of the accounting date, although the supply counts as made on the "
+"invoice date."
+msgstr ""
+"DUZP není zadáno a datum zaúčtování %(date)s je v jiném měsíci než datum "
+"faktury %(invoice)s. DPH se vykáže v období data zaúčtování, ačkoli se "
+"plnění považuje za uskutečněné v den vystavení faktury."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_supply_date_mismatch
+msgid ""
+"A customer invoice or credit note whose taxable supply date falls in another"
+" month than its invoice date, or differs from the delivery date. The taxable"
+" supply date decides the VAT period of a sale. With no date entered, the "
+"invoice date stands for it. An invoice dated in the first days of a month "
+"(the number is set in Settings) is reported as well, unless a taxable supply"
+" date was chosen or a delivery date is known: its supply may belong to the "
+"previous month. Supplies of the previous month invoiced within the 15-day "
+"deadline are ordinary and listed only as information, and not at all when "
+"the delivery date confirms them; the same goes for a delivery on another day"
+" of the same month, which leaves the VAT period right. The delivery date is "
+"not compared on credit notes and on tax documents for advances received. "
+"Vendor bills are not checked."
+msgstr ""
+"Vydaná faktura nebo opravný daňový doklad, jejichž DUZP je v jiném měsíci "
+"než datum faktury nebo se liší od data dodání. DUZP určuje období DPH u "
+"prodeje. Není-li zadáno, platí datum faktury. Nahlásí se i faktura vystavená"
+" v prvních dnech měsíce (jejich počet určíte v Nastavení), pokud nikdo "
+"nezvolil DUZP a není známo datum dodání: plnění může patřit do předchozího "
+"měsíce. Plnění předchozího měsíce fakturovaná v 15denní lhůtě jsou běžná: "
+"uvedou se jen jako informace, a potvrzuje-li je datum dodání, neuvedou se "
+"vůbec. Jen jako informace se uvede i dodání v jiný den téhož měsíce, u "
+"kterého je období DPH správné. Datum dodání se neporovnává u opravných "
+"daňových dokladů a u daňových dokladů k přijatým zálohám. Přijaté faktury se"
+" nekontrolují."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails.rule_supply_date_mismatch
+msgid ""
+"When were the goods delivered or the service completed? That day is the taxable supply date, whatever the day the invoice was issued.\n"
+"Czech companies: Odoo fills in today's date when the document is created. On an invoice entered later with an earlier invoice date, correct it by hand.\n"
+"Document not yet sent: Reset to Draft, correct the Taxable Supply Date, confirm.\n"
+"Document already sent, or its period already filed: agree the correction with your accountant before changing anything."
+msgstr ""
+"Kdy bylo zboží dodáno nebo služba dokončena? To je DUZP bez ohledu na den vystavení faktury.\n"
+"České společnosti: Odoo při vytvoření dokladu doplní dnešní datum. Na faktuře zadané později s dřívějším datem ho opravte ručně.\n"
+"Doklad ještě nebyl odeslán: vraťte jej do návrhu, opravte DUZP, potvrďte.\n"
+"Doklad už byl odeslán nebo za jeho období už bylo podáno přiznání: před jakoukoli změnou se na opravě dohodněte s účetní."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_supply_date.py:0
+msgid ""
+"The invoice is dated %(invoice)s, at the beginning of the month, and the "
+"supply counts as made on %(supply)s. If it was made in the previous month, "
+"enter that day as the taxable supply date: the VAT belongs to the previous "
+"period."
+msgstr ""
+"Faktura má datum %(invoice)s, tedy ze začátku měsíce, a za den plnění se "
+"považuje %(supply)s. Pokud se plnění uskutečnilo v předchozím měsíci, "
+"zadejte ten den jako DUZP: DPH patří do předchozího období."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_res_company__cssk_guardrails_supply_early_days
+#: model:ir.model.fields,field_description:l10n_cssk_guardrails.field_res_config_settings__cssk_guardrails_supply_early_days
+msgid "Ask about the previous month's supply (days)"
+msgstr "Upozornit na plnění předchozího měsíce (dny)"
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_res_company__cssk_guardrails_supply_early_days
+#: model:ir.model.fields,help:l10n_cssk_guardrails.field_res_config_settings__cssk_guardrails_supply_early_days
+msgid ""
+"An invoice dated within this many first days of a month is reported when "
+"nothing shows that its taxable supply date was considered: the supply may "
+"have been made in the previous month. 0: never."
+msgstr ""
+"Faktura vystavená v tomto počtu prvních dnů měsíce se nahlásí, pokud nic "
+"nenasvědčuje tomu, že její DUZP někdo zvážil: plnění se mohlo uskutečnit v "
+"předchozím měsíci. 0: nikdy."
+
+#. module: l10n_cssk_guardrails
+#: model:ir.model.constraint,message:l10n_cssk_guardrails.constraint_res_company_cssk_guardrails_supply_early_days_range
+msgid ""
+"The number of days at the beginning of the month must be between 0 and 31."
+msgstr "Počet dnů na začátku měsíce musí být od 0 do 31."
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.res_config_settings_view_form_cssk_guardrails
+msgid "Supply of the previous month"
+msgstr "Plnění předchozího měsíce"
+
+#. module: l10n_cssk_guardrails
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_guardrails.res_config_settings_view_form_cssk_guardrails
+msgid ""
+"Warn about a customer invoice dated within this many first days of a month, "
+"unless its taxable supply date or delivery date shows when the supply was "
+"made (0: never)."
+msgstr ""
+"Upozornit na vydanou fakturu vystavenou v tomto počtu prvních dnů měsíce, "
+"pokud z DUZP ani z data dodání nevyplývá, kdy se plnění uskutečnilo (0: "
+"nikdy)."

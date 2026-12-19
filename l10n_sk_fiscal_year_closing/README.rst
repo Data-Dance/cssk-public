@@ -101,7 +101,7 @@ Receivable and payable accounts are closed **per partner** (*Un-reconciled*), so
 
 Before the first closing:
 
-- **The closing journal is ready.** Every Slovak company gets a journal of its own, **Year-end closing** (code *UZAV*), when the module is installed or upgraded and when the Slovak chart is loaded later. The closing steps use it by default instead of ``MISC``. It is also registered as a **year-end closing journal** of the company (field *Year-end closing journals*, *Denníky koncoročnej uzávierky* in Slovak, provided by ``l10n_cssk_core``): the statutory financial statements and the income tax return leave entries in those journals out, and ``l10n_cssk_account_financial_report`` can do the same in the ledger reports. Otherwise the closing entries would count as ordinary activity, and on the last day of the year every closed account would show zero.
+- **The closing journal is ready.** Every Slovak company gets a journal of its own, **Year-end closing** (*Ročná uzávierka* in Slovak, code *UZAV*), when the module is installed or upgraded and when the Slovak chart is loaded later. The closing steps use it by default instead of ``MISC``. It is also registered as a **year-end closing journal** of the company (field *Year-end closing journals*, *Denníky koncoročnej uzávierky* in Slovak, provided by ``l10n_cssk_core``): the statutory financial statements and the income tax return leave entries in those journals out, and ``l10n_cssk_account_financial_report`` can do the same in the ledger reports. Otherwise the closing entries would count as ordinary activity, and on the last day of the year every closed account would show zero.
 
 - **Keep ordinary entries out of that journal.** If a company already had a journal with code *UZAV* holding ordinary entries, it is neither used by default nor left out of the statements — that would drop the ordinary entries too. Posting a closing hands its journal to the year-end closing journals only when the journal holds nothing but closings, and the pre-close list warns when a closing is set to post into a journal that also holds ordinary entries. A closing posted into ``MISC`` by an earlier version is not moved.
 
@@ -161,7 +161,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_fiscal_year_closing``
-- **Version:** 19.0.1.2.0
+- **Version:** 19.0.1.3.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_sk``, ``account_fiscal_year_closing``

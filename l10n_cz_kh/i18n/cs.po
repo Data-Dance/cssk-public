@@ -1166,3 +1166,13 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:l10n_cz_kh.cssk_control_statement_view_form_cz
 msgid "✓"
 msgstr ""
+
+#. module: l10n_cz_kh
+#: model:ir.actions.report,print_report_name:l10n_cz_kh.action_report_l10n_cz_epo_print_dphkh1
+msgid "'dphkh1_%s' % (object.display_name or object.id)"
+msgstr ""
+
+#. module: l10n_cz_kh
+#: model:ir.actions.report,name:l10n_cz_kh.action_report_l10n_cz_epo_print_dphkh1
+msgid "Kontrolní hlášení (PDF)"
+msgstr ""

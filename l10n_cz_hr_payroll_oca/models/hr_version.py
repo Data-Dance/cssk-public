@@ -24,6 +24,7 @@ class HrVersion(models.Model):
     l10n_cz_children_t3 = fields.Integer(groups=CZ_PAYROLL_GROUP)
     l10n_cz_children_ztpp = fields.Integer(groups=CZ_PAYROLL_GROUP)
     l10n_cz_is_state_insured = fields.Boolean(groups=CZ_PAYROLL_GROUP)
+    l10n_cz_health_min_base_elsewhere = fields.Boolean(groups=CZ_PAYROLL_GROUP)
     l10n_cz_agreement_type = fields.Selection(groups=CZ_PAYROLL_GROUP)
     l10n_cz_meal_allowance = fields.Monetary(groups=CZ_PAYROLL_GROUP)
     l10n_cz_garnishment_dependents = fields.Integer(groups=CZ_PAYROLL_GROUP)

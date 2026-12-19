@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Data Dance s.r.o.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="cssk_statutory_payment_line_view_list" model="ir.ui.view">
+        <field name="name">account.bank.statement.line.cssk.statutory.list</field>
+        <field name="model">account.bank.statement.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0" delete="0">
+                <field name="company_id" column_invisible="True"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="date" readonly="1"/>
+                <field name="journal_id" readonly="1" optional="hide"/>
+                <field name="payment_ref" readonly="1"/>
+                <field name="partner_name" readonly="1" optional="show"/>
+                <field name="account_number" readonly="1" optional="hide"/>
+                <field name="variable_symbol" readonly="1" optional="show"/>
+                <field name="constant_symbol" readonly="1" optional="hide"/>
+                <field name="specific_symbol" readonly="1" optional="show"/>
+                <field name="amount" readonly="1" sum="Total"/>
+                <field name="cssk_payment_type_id" readonly="is_reconciled"
+                       options="{'no_create': True}"/>
+                <field name="cssk_payment_period" readonly="is_reconciled" optional="hide"/>
+                <field name="cssk_payment_period_kind" readonly="is_reconciled" optional="hide"/>
+                <field name="cssk_payment_period_label" optional="show"/>
+                <field name="cssk_payment_rule_id" optional="hide"/>
+                <field name="is_reconciled" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="cssk_statutory_payment_line_view_search" model="ir.ui.view">
+        <field name="name">account.bank.statement.line.cssk.statutory.search</field>
+        <field name="model">account.bank.statement.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="payment_ref"/>
+                <field name="partner_name"/>
+                <field name="cssk_payment_type_id"/>
+                <field name="journal_id"/>
+                <field name="variable_symbol"/>
+                <field name="specific_symbol"/>
+                <filter name="statutory" string="Statutory payments"
+                        domain="[('cssk_payment_type_id', '!=', False)]"/>
+                <filter name="to_book" string="To book"
+                        domain="[('cssk_payment_type_id', '!=', False), ('is_reconciled', '=', False)]"/>
+                <filter name="unrecognised" string="Unmatched, no type"
+                        domain="[('cssk_payment_type_id', '=', False), ('is_reconciled', '=', False)]"/>
+                <separator/>
+                <filter name="outgoing" string="Outgoing" domain="[('amount', '&lt;', 0)]"/>
+                <filter name="incoming" string="Incoming" domain="[('amount', '&gt;', 0)]"/>
+                <separator/>
+                <filter name="date" string="Date" date="date"/>
+                <separator/>
+                <filter name="group_type" string="Payment type" domain="[]"
+                        context="{'group_by': 'cssk_payment_type_id'}"/>
+                <filter name="group_period" string="Period" domain="[]"
+                        context="{'group_by': 'cssk_payment_period:month'}"/>
+                <filter name="group_journal" string="Journal" domain="[]"
+                        context="{'group_by': 'journal_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="cssk_statutory_payment_line_action" model="ir.actions.act_window">
+        <field name="name">Statutory payments</field>
+        <field name="res_model">account.bank.statement.line</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="cssk_statutory_payment_line_view_list"/>
+        <field name="search_view_id" ref="cssk_statutory_payment_line_view_search"/>
+        <field name="context">{'search_default_statutory': 1, 'search_default_group_type': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No statutory payments recognised yet</p>
+            <p>Payroll, tax and insurance payments are recognised on the bank
+               statement lines as they are imported. Select lines and use
+               <i>Recognise statutory payments</i> to run the rules again.</p>
+        </field>
+    </record>
+
+    <menuitem id="cssk_statutory_payment_line_menu"
+              action="cssk_statutory_payment_line_action"
+              parent="account.account_transactions_menu"
+              sequence="20"
+              groups="account.group_account_user,account.group_account_manager"/>
+
+    <record id="cssk_action_statutory_classify" model="ir.actions.server">
+        <field name="name">Recognise statutory payments</field>
+        <field name="model_id" ref="account.model_account_bank_statement_line"/>
+        <field name="binding_model_id" ref="account.model_account_bank_statement_line"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(4, ref('account.group_account_user')), (4, ref('account.group_account_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_cssk_classify()</field>
+    </record>
+
+    <record id="cssk_action_statutory_book" model="ir.actions.server">
+        <field name="name">Book statutory payments</field>
+        <field name="model_id" ref="account.model_account_bank_statement_line"/>
+        <field name="binding_model_id" ref="account.model_account_bank_statement_line"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(4, ref('account.group_account_user')), (4, ref('account.group_account_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_cssk_book()</field>
+    </record>
+</odoo>

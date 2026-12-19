@@ -122,8 +122,15 @@ class CsskGuardrailEngine(models.AbstractModel):
     def _fpos_covers(self, first, later):
         """Every partner ``later`` matches is matched by ``first`` too, by
         the criteria of ``account.fiscal.position._get_fpos_validation_functions``
-        (VAT required, zip range, states, country, country group)."""
+        (VAT required, VAT absent for a non-payer position, zip range,
+        states, country, country group)."""
         if first.vat_required and not later.vat_required:
+            return False
+        # A position for partners who are not VAT payers (l10n_cssk_core)
+        # matches only those WITHOUT a VAT number, so it covers no position
+        # that also takes partners with one.
+        if "cssk_vat_non_payer" in first._fields and first.cssk_vat_non_payer \
+                and not later.cssk_vat_non_payer:
             return False
         c_first, c_later = self._fpos_countries(first), self._fpos_countries(later)
         if c_first is not None and (c_later is None or not c_later <= c_first):

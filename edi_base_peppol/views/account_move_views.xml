@@ -6,14 +6,6 @@
         <field name="inherit_id" ref="account.view_move_form"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
-                <button name="action_peppol_send" type="object"
-                    string="Send via Peppol"
-                    invisible="not peppol_active"
-                    groups="edi_base.group_edi_user"
-                    help="Generate a Peppol BIS 3.0 UBL document for this posted
-                    customer invoice/credit note and queue it for sending
-                    through the installed transport provider. Auto-send on post
-                    can be enabled in Settings &gt; EDI &gt; Peppol BIS3."/>
                 <button name="action_peppol_invoice_response" type="object"
                     string="Peppol Response…"
                     invisible="not peppol_ir_can_respond"
@@ -21,7 +13,6 @@
                     help="Send a Peppol Invoice Response (accept / reject /
                     dispute) back to the supplier for this received vendor
                     bill."/>
-                <field name="peppol_active" invisible="1"/>
                 <field name="peppol_route" widget="badge"
                     invisible="not peppol_route or state != 'posted'"
                     decoration-info="peppol_route == 'peppol'"

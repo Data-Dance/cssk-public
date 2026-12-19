@@ -25,12 +25,11 @@ class CSSKControlStatement(models.Model):
         home = self.company_id.account_fiscal_country_id
         if not home:
             return issues
-        lines = self._cssk_readiness_period_lines([
+        domestic = self._cssk_readiness_period_lines([
             ("move_id.move_type", "in", ("in_invoice", "in_refund", "entry")),
             ("tax_ids", "!=", False),
+            ("partner_id.commercial_partner_id.country_id", "=", home.id),
         ])
-        domestic = lines.filtered(
-            lambda l: l.partner_id.commercial_partner_id.country_id == home)
         for tax, tax_lines in sorted(self._cssk_lines_taxes(domestic).items(),
                                      key=lambda kv: kv[0].name or ""):
             if (tax.cssk_control_is_reverse_charge

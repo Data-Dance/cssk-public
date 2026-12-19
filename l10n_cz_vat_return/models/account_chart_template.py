@@ -18,7 +18,10 @@ class AccountChartTemplate(models.AbstractModel):
         """
         result = super()._load(template_code, company, install_demo, force_create)
         if template_code == "cz":
-            companies = company or self.env.company
+            # sudo: core loads the chart as superuser in the new company, but the
+            # caller's own companies do not include it, and the record rules on
+            # taxes would refuse the read (or a search would find nothing).
+            companies = (company or self.env.company).sudo()
             companies._cz_tag_selfassessed_deduction()
             companies._cz_fix_refund_repartition_accounts()
             companies._cz_map_intra_community_purchase_taxes()

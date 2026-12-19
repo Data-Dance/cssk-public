@@ -1,6 +1,6 @@
 {
     "name": "CZ/SK Localization — Shared Core",
-    "version": "19.0.1.28.0",
+    "version": "19.0.1.31.0",
     "summary": "Country-neutral foundation for the Czech & Slovak statutory "
                "localization: tax-authority registry, person types, shared "
                "company/partner fields, settings and security.",
@@ -48,6 +48,7 @@ country layers.
         "views/res_company_views.xml",
         "views/res_partner_views.xml",
         "views/account_move_views.xml",
+        "views/account_fiscal_position_views.xml",
         "views/cssk_statutory_footprint_views.xml",
         "views/cssk_filing_comparison_views.xml",
         "views/cssk_filing_discrepancy_views.xml",

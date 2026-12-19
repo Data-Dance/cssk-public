@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Data Dance s.r.o.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="cssk_vat_position_view_form" model="ir.ui.view">
+        <field name="name">cssk.vat.position.form</field>
+        <field name="model">cssk.vat.position</field>
+        <field name="arch" type="xml">
+            <form string="VAT position" create="0">
+                <header>
+                    <button name="action_refresh" type="object" string="Refresh"
+                            class="btn-secondary"/>
+                    <button name="action_open_return" type="object"
+                            string="Open the return" class="btn-primary"
+                            invisible="not return_id"/>
+                    <button name="action_open_return" type="object"
+                            string="Create the return" class="btn-secondary"
+                            invisible="return_id"/>
+                    <button name="action_post_digest" type="object"
+                            string="Post to the digest channel" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_drafts" type="object"
+                                class="oe_stat_button" icon="fa-pencil">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="draft_count"/></span>
+                                <span class="o_stat_text">Drafts</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not warning">
+                        <field name="warning" readonly="1"/>
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="not is_filed">
+                        The return for this period is already exported or submitted;
+                        the figures below are what the books say now.
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not short_of_cash">
+                        The expected payment is higher than the balance on the bank accounts.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="period_type"/>
+                            <field name="date_from" widget="cssk_period"
+                                   options="{'period_type_field': 'period_type'}"/>
+                            <field name="date_to" invisible="1"/>
+                            <field name="version_id" readonly="1"
+                                   options="{'no_open': True}"/>
+                            <field name="return_id" readonly="1" invisible="not return_id"/>
+                            <field name="return_state" invisible="not return_id"/>
+                            <field name="is_filed" invisible="1"/>
+                            <field name="short_of_cash" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="posted_to_pay"/>
+                            <field name="draft_to_pay"/>
+                            <field name="expected_vat"/>
+                            <field name="forecast_to_pay" class="fw-bold"
+                                   decoration-danger="short_of_cash"/>
+                            <field name="carried_in" invisible="not carried_in"/>
+                            <field name="due_date"/>
+                            <field name="bank_balance"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Return rows" name="rows">
+                            <field name="rows_html" nolabel="1" readonly="1"/>
+                        </page>
+                        <page string="Expected bills" name="expected">
+                            <field name="expected_count" invisible="1"/>
+                            <field name="expected_html" nolabel="1" readonly="1"/>
+                        </page>
+                        <page string="Deducted elsewhere" name="deferred"
+                              invisible="not deferred_count">
+                            <field name="deferred_count" invisible="1"/>
+                            <field name="deferred_html" nolabel="1" readonly="1"/>
+                        </page>
+                        <page string="Readiness" name="readiness"
+                              invisible="not readiness_html">
+                            <field name="readiness_html" nolabel="1" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="cssk_vat_position_action" model="ir.actions.act_window">
+        <field name="name">VAT position</field>
+        <field name="res_model">cssk.vat.position</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="cssk_vat_position_menu"
+              action="cssk_vat_position_action"
+              parent="account.account_reports_management_menu"
+              sequence="55"
+              groups="account.group_account_readonly,account.group_account_manager"/>
+</odoo>
