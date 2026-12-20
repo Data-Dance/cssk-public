@@ -160,6 +160,49 @@ class TestCzPayrollAccount(TransactionCase):
         self.assertFalse(
             move.line_ids.filtered(lambda l: l.name == "Adjustment Entry"))
 
+    def test_bonus_is_posted_once_with_the_gross_wage(self):
+        """The bonus is part of GROSS, which is what is posted: 521 carries
+        60 000 for a wage of 50 000 and a bonus of 10 000, and the BONUS rule
+        has no accounts of its own."""
+        employee = self.env["hr.employee"].with_company(self.company).create({
+            "name": "CZ Emp Bonus",
+            "company_id": self.company.id,
+            "resource_calendar_id": self.calendar.id,
+            "date_version": date(2024, 1, 1),
+            "contract_date_start": date(2024, 1, 1),
+            "wage": 50000.0,
+            "struct_id": self.structure.id,
+        })
+        version = employee.version_id
+        version.l10n_cz_tax_declaration = True
+        payslip = self.env["hr.payslip"].with_company(self.company).create({
+            "name": "Payslip CZ bonus",
+            "employee_id": employee.id,
+            "contract_id": version.id,
+            "struct_id": self.structure.id,
+            "company_id": self.company.id,
+            "date_from": date(2026, 3, 1),
+            "date_to": date(2026, 3, 31),
+            "input_line_ids": [(0, 0, {
+                "name": "Bonus", "code": "BONUS", "amount": 10000.0,
+                "contract_id": version.id})],
+        })
+        payslip.compute_sheet()
+        totals = {line.code: line.total for line in payslip.line_ids}
+        self.assertAlmostEqual(totals["BONUS"], 10000.0, 2)
+        payslip.action_payslip_done()
+        move = payslip.move_id
+
+        def balance(code):
+            lines = move.line_ids.filtered(
+                lambda l: l.account_id == self._account(code))
+            return sum(lines.mapped("debit")) - sum(lines.mapped("credit"))
+
+        self.assertAlmostEqual(balance("521"), 60000.0, 2)
+        self.assertAlmostEqual(-balance("331"), totals["NET"], 2)
+        self.assertFalse(
+            move.line_ids.filtered(lambda l: l.name == "Adjustment Entry"))
+
     def test_every_mapping_key_resolves(self):
         """Every code in the map is a rule of the Czech structure and got both
         accounts. A key that resolves to nothing would be skipped silently."""

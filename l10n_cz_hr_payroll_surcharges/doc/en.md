@@ -166,8 +166,8 @@ itself.
   hourly minimum wage is raised only when the company's calendar has fewer
   weekly hours than *Standard weekly hours*. Keep the company calendar at the
   employer's stanovená týdenní pracovní doba.
-- **Average earnings** come from the Czech payroll module, which counts only
-  the basic wage of the previous quarter.
+- **Average earnings** come from the Czech payroll module, which counts the
+  basic wage and the bonuses of the previous quarter, not the surcharges.
 - The contract fields are on the contract template form only; a value reaches
   an employee when the template is applied to the contract.
 - No Czech translation ships with this module, so its screens are in English.

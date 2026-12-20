@@ -192,7 +192,9 @@ V pořadí, v jakém pravidla běží:
    období a o část období mimo trvání smlouvy. Svátek v pracovním kalendáři
    je u měsíční mzdy placená doba (viz [Nepřítomnosti](#leave)).
 2. **Příplatky ke mzdě** a **Mzda za práci přesčas** za hodiny přesčas, je-li
-   nainstalována skupina příplatků.
+   nainstalována skupina příplatků. **Odměna**: částka vstupu výplatní pásky
+   *Odměna* (*Bonus*, kód `BONUS`), jednorázová zdanitelná odměna. Je součástí
+   hrubé mzdy, platí se z ní tedy pojistné i daň; nepřítomnost ji nekrátí.
 3. **Náhrady mzdy** ve výši průměrného hodinového výdělku: *Náhrada mzdy za
    dovolenou*, *Náhrada za překážky v práci* (lékař, doprovod, dárcovství
    krve, veřejná funkce a další důvody podle §§ 199–206) a *Employer Work
@@ -201,7 +203,7 @@ V pořadí, v jakém pravidla běží:
    V Enterprise dostává hodinová mzda také *Náhradu mzdy za svátek*, který
    připadl na obvyklý pracovní den ([§ 115 odst. 3](law:cz/2006/262)).
    Průměrný hodinový
-   výdělek je základní mzda z potvrzených výplatních pásek předchozího
+   výdělek je základní mzda a odměny z potvrzených výplatních pásek předchozího
    kalendářního čtvrtletí dělená jejich odpracovanými hodinami; bez takového
    čtvrtletí mzda ze smlouvy dělená hodinami období podle rozvrhu; nikdy
    méně než hodinová minimální mzda.
@@ -473,8 +475,11 @@ ustanovení. Stránka každého hlášení uvádí za která.
   neschopnost vzniklá po odpracované směně (kdy lhůta začíná až následujícím
   dnem) a snížená či nepřiznaná náhrada (§ 192 odst. 4 a 5) vyžadují ruční
   opravu. Hodiny zadané vstupem *Hodiny nemoci* se proplatí, jak jsou.
-- **Průměrný výdělek** zahrnuje jen základní mzdu předchozího čtvrtletí, ne
-  příplatky ani odměny, a místo 21 odpracovaných dnů testuje „alespoň nějaké
+- **Průměrný výdělek** zahrnuje základní mzdu a vstupy *Odměna* předchozího
+  čtvrtletí, ne příplatky. Odměna za delší období než čtvrtletí se
+  nerozpočítává do dalších čtvrtletí ([§ 358](law:cz/2006/262)), započte se
+  celá do čtvrtletí, kdy byla vyplacena; v takovém případě zadejte průměr
+  ručně. Místo 21 odpracovaných dnů se testuje „alespoň nějaké
   odpracované hodiny“.
 - **Daňové zvýhodnění.** Pořadí dítěte a ZTP/P platí po celou dobu
   uplatňování; když se změní, ukončete záznam a přidejte nový. Bez záznamů

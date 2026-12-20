@@ -62,6 +62,7 @@ from odoo.addons.l10n_cssk_payroll_declaration_base.rule_codes import (  # noqa:
 #   later_version — {"date": (y, m, d), "values": {...}}: a second contract
 #               version inside the employment.
 #   inputs    — (input code, amount) lines typed on the saved payslip.
+#   seed_inputs — the same, on the payslip that seeds the average earnings.
 #   seed      — False to skip the worked March 2026 that seeds the average
 #               earnings (a scenario outside it, or one that pins its own).
 #   expected  — canonical concept -> amount, in CZK, to 2 decimals.
@@ -708,6 +709,115 @@ SCENARIOS = [
         },
     },
     {
+        "key": "bonus",
+        "doc": "A one-off bonus is wage: on top of the basic wage, in gross, "
+        "and from there in both insurances, the tax and the net pay.",
+        "requires": [],
+        "wage": WAGE,
+        "period": PERIOD,
+        "seed": False,
+        "version": {"l10n_cz_tax_declaration": True},
+        "leaves": [],
+        "inputs": [("BONUS", 10000.0)],
+        # Social 60000 x 7.1 % and x 24.8 %; health 8100, a third of it the
+        # employee's; tax 9000 less 2570.
+        "expected": {
+            "BASIC": 50000.00,
+            "BONUS": 10000.00,
+            "GROSS": 60000.00,
+            "SOCIAL_EE_TOTAL": -4260.00,
+            "SOCIAL_ER_TOTAL": 14880.00,
+            "HEALTH_EE": -2700.00,
+            "HEALTH_ER": 5400.00,
+            "TAX_BASE": 60000.00,
+            "INCOME_TAX": -9000.00,
+            "NET": 46610.00,
+        },
+    },
+    {
+        "key": "two_bonuses",
+        "doc": "Two bonuses on one payslip are added up, hellers kept.",
+        "requires": [],
+        "wage": WAGE,
+        "period": PERIOD,
+        "seed": False,
+        "version": {"l10n_cz_tax_declaration": True},
+        "leaves": [],
+        "inputs": [("BONUS", 4000.50), ("BONUS", 2000.0)],
+        "expected": {
+            "BONUS": 6000.50,
+            "GROSS": 56000.50,
+        },
+    },
+    {
+        "key": "bonus_with_child_tax_bonus",
+        "doc": "A bonus raises the tax, so the child benefit covers more tax "
+        "and less of it is paid out as the child tax bonus.",
+        "requires": [],
+        "wage": 25000.0,
+        "period": PERIOD,
+        "seed": False,
+        "version": {
+            "l10n_cz_tax_declaration": True,
+            "l10n_cz_children_t1": 1,
+            "l10n_cz_children_t2": 1,
+        },
+        "leaves": [],
+        "inputs": [("BONUS", 3000.0)],
+        # Social 28000 x 7.1 % = 1988; health 3780, a third 1260; tax 4200 -
+        # 2570 = 1630. Benefit 1267 + 1860 = 3127: 1630 off the tax, 1497
+        # paid out (1947 without the bonus). 28000 - 1988 - 1260 + 1497.
+        "expected": {
+            "GROSS": 28000.00,
+            "INCOME_TAX": -4200.00,
+            "CHILD_BONUS": 1497.00,
+            "NET": 26249.00,
+        },
+    },
+    {
+        "key": "bonus_beside_sickness",
+        "doc": "The wage is reduced for the 48 hours of sickness, the bonus "
+        "is not; the sickness compensation does not move with it.",
+        "requires": [],
+        "wage": WAGE,
+        "period": JANUARY,
+        "seed": False,
+        "holidays": [NEW_YEAR],
+        "version": {
+            "l10n_cz_tax_declaration": True,
+            "l10n_cz_avg_hourly_earnings": 300.0,
+        },
+        "leaves": [
+            ("leave_type_cz_sick", (2026, 1, 2), (2026, 1, 9)),
+        ],
+        "inputs": [("BONUS", 10000.0)],
+        # As sick_beside_public_holiday, plus the whole bonus.
+        "expected": {
+            "BASIC": 36363.64,
+            "BONUS": 10000.00,
+            "GROSS": 46363.64,
+            "SICK_NAHRADA": 7654.00,
+        },
+    },
+    {
+        "key": "bonus_in_min_wage_comparison",
+        "doc": "§ 111 odst. 1 ZP keeps overtime and the surcharges out of "
+        "the wage compared with the minimum, not a bonus: it lowers the "
+        "top-up.",
+        "requires": ["l10n_cz_hr_payroll_surcharges"],
+        "wage": 22400.0,
+        "period": JANUARY,
+        "seed": False,
+        "version": {"l10n_cz_tax_declaration": True},
+        "leaves": [],
+        "inputs": [("BONUS", 1000.0)],
+        # 176 x 134.40 = 23654.40, less 22400 and 1000.
+        "expected": {
+            "MIN_WAGE_TOPUP": 254.40,
+            "GROSS": 23654.40,
+        },
+    },
+    {
         "key": "typed_attachment_inputs",
         "doc": "An attachment of salary (twice), child support and an "
         "assignment of salary typed on a saved payslip are deducted on both "
@@ -792,6 +902,20 @@ AVG_EARNINGS_SCENARIOS = [
         "leaves": [],
         "seed_prior_quarter": True,
         "expected_hourly": round(50000.0 / 176.0, 4),
+    },
+    {
+        "key": "phv_counts_the_bonus_of_the_prior_quarter",
+        "doc": "§ 353 odst. 1 ZP: the average is taken from the gross wage "
+        "accounted in the quarter, so two bonuses paid in March count in "
+        "June, and June's own does not: (50000 + 8800) / 176.",
+        "requires": [],
+        "wage": WAGE,
+        "period": PERIOD,
+        "version": {"l10n_cz_tax_declaration": True},
+        "leaves": [],
+        "seed_inputs": [("BONUS", 8000.0), ("BONUS", 800.0)],
+        "inputs": [("BONUS", 5000.0)],
+        "expected_hourly": round(58800.0 / 176.0, 4),
     },
 ]
 

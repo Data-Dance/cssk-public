@@ -830,6 +830,42 @@ class TestCzPayroll(TransactionCase):
         self.assertEqual(self._t(p, "GARNISHMENT"), -8389.0)
         self.assertEqual(self._t(p, "NET"), 30881.0)  # 39270 - 8389
 
+    def test_bonus_input_is_offered_and_names_the_line(self):
+        """The payslip form offers an empty BONUS input. Left empty it makes
+        no line; filled, the line takes the description typed on it, or the
+        translated name of the rule."""
+        self.env["res.lang"]._activate_lang("cs_CZ")
+        self.env["ir.module.module"].search([
+            ("name", "=", "l10n_cz_hr_payroll_oca")
+        ])._update_translations(["cs_CZ"])
+        emp, con = self._employee(
+            "Odmena", wage=50000.0, l10n_cz_tax_declaration=True
+        )
+        offered = [
+            i for i in self.env["hr.payslip"].new({
+                "employee_id": emp.id, "struct_id": self.structure.id,
+                "contract_id": con.id,
+            }).get_inputs(con, date(2026, 3, 1), date(2026, 3, 31))
+            if i["code"] == "BONUS"
+        ]
+        self.assertEqual([i["name"] for i in offered], ["Bonus"])
+
+        empty = {"code": "BONUS", "name": "Bonus", "amount": 0.0}
+        p = self._payslip_with_inputs(emp, con, [empty])
+        self.assertFalse(p.line_ids.filtered(lambda l: l.code == "BONUS"))
+        self.assertEqual(self._t(p, "NET"), 39270.0)
+
+        p = self._payslip_with_inputs(emp, con, [
+            empty, {"code": "BONUS", "name": "Christmas", "amount": 1000.0}])
+        self.assertEqual(
+            p.line_ids.filtered(lambda l: l.code == "BONUS").name, "Christmas")
+
+        p = self._payslip_with_inputs(
+            emp, con, [dict(empty, amount=1000.0)])
+        p.with_context(lang="cs_CZ").compute_sheet()
+        self.assertEqual(
+            p.line_ids.filtered(lambda l: l.code == "BONUS").name, "Odměna")
+
     def test_garnishment_none_without_input(self):
         """No garnishment input -> no GARNISHMENT line, NET unchanged."""
         emp, con = self._employee(

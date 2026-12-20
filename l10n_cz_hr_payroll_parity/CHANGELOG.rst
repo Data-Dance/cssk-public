@@ -13,6 +13,16 @@ Unreleased
   Enterprise, which OEEL forbids from carrying it. What differs between modules
   is now whether they are published, not how they are licensed.
 
+[19.0.1.2.7] — 2026-12-20
+=========================
+
+Added
+~~~~~
+
+- Scenarios for the ``BONUS`` input: a plain month, two bonuses, a bonus with
+  a child tax bonus, beside a sickness, in the minimum wage comparison, and in
+  the average earnings of the next quarter.
+
 [19.0.1.2.6] — 2026-11-21
 =========================
 

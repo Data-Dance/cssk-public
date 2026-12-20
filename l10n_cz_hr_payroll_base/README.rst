@@ -162,9 +162,9 @@ In the order the rules run:
 
 1. **Basic Salary.** The contract wage, reduced for every absence in the period and for the part of the period outside the contract. A public holiday on the working calendar is paid time of a monthly wage (see `Time off <#leave>`__).
 
-2. **Wage surcharges** and the **Overtime Wage** for overtime hours, when the surcharges family is installed.
+2. **Wage surcharges** and the **Overtime Wage** for overtime hours, when the surcharges family is installed. **Bonus**: the amount of the *Bonus* payslip input (code ``BONUS``), a one-off taxable bonus. It is part of gross pay, so it is insured and taxed; absences do not reduce it.
 
-3. **Wage replacements** at average hourly earnings: *Holiday Pay*, *Paid Obstacle* (doctor, escort, blood donation, public office and the other § 199–206 reasons) and *Employer Work Obstacle (§§ 207–209)* at 80, 60, 100 % (short-time working: the company's agreed rate, 100 % by default). On Enterprise an hourly wage also gets *Public Holiday Compensation* for a public holiday on a usual working day (`§ 115 odst. 3 <https://e-sbirka.gov.cz/sb/2006/262>`__). Average hourly earnings are the basic wage of the validated payslips of the previous calendar quarter divided by their worked hours; without such a quarter, the contract wage over the period's scheduled hours; never less than the hourly minimum wage.
+3. **Wage replacements** at average hourly earnings: *Holiday Pay*, *Paid Obstacle* (doctor, escort, blood donation, public office and the other § 199–206 reasons) and *Employer Work Obstacle (§§ 207–209)* at 80, 60, 100 % (short-time working: the company's agreed rate, 100 % by default). On Enterprise an hourly wage also gets *Public Holiday Compensation* for a public holiday on a usual working day (`§ 115 odst. 3 <https://e-sbirka.gov.cz/sb/2006/262>`__). Average hourly earnings are the basic wage and the bonuses of the validated payslips of the previous calendar quarter divided by their worked hours; without such a quarter, the contract wage over the period's scheduled hours; never less than the hourly minimum wage.
 
 4. **Sickness Compensation**: 60 % of average hourly earnings reduced by the three reduction thresholds (90 / 60 / 30 %), for the hours of sick leave that fall in the first 14 calendar days of the incapacity (or the *Sick Hours* input), rounded up to whole crowns. Consecutive sick-leave requests count as one incapacity. It is kept out of gross pay, so it carries no insurance, but it is part of the tax base and of net pay.
 
@@ -411,7 +411,7 @@ Limitations
 
 - **Sickness compensation.** The 14 days are counted from the first day of the sick leave; an incapacity that began after a shift already worked (when the 14 days start the next day) and a reduced or forfeited compensation (§ 192 odst. 4 and 5) need a manual correction. Hours entered through the *Sick Hours* input are paid as entered.
 
-- **Average earnings** count only the basic wage of the previous quarter, not surcharges or bonuses, and test "any hours worked" instead of 21 days.
+- **Average earnings** count the basic wage and the *Bonus* inputs of the previous quarter, not surcharges. A bonus for a longer period than a quarter is not spread over the following quarters (`§ 358 <https://e-sbirka.gov.cz/sb/2006/262>`__): it counts whole in the quarter it is paid in; enter the average by hand then. They test "any hours worked" instead of 21 days.
 
 - **Child tax benefit.** A child's order and ZTP/P hold for its whole claim; when they change, end the record and add another. Without child records the contract's counts are used, and a ZTP/P child is then doubled at the first child's amount; the reconciliation applies the counts of the version in force on each month's first day, and the first version's counts to the months before it. Whether another person in the household claims the same child (`§ 35c odst. 9 <https://e-sbirka.gov.cz/sb/1992/586>`__) is not checked.
 

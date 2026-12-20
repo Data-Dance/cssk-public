@@ -158,6 +158,11 @@ msgid "Blood Donation (dárcovství krve, § 203)"
 msgstr ""
 
 #. module: l10n_cz_hr_payroll_oca
+#: model:hr.salary.rule,name:l10n_cz_hr_payroll_oca.cz_bonus_rule
+msgid "Bonus"
+msgstr "Odmena"
+
+#. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__l10n_cz_bonus_doplatek
 msgid "Bonus top-up"
 msgstr "Doplatok daňového bonusu"

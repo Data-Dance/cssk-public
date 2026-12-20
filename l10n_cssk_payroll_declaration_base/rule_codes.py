@@ -122,6 +122,11 @@ RULE_CODES = {
         "HEALTH_EE": {ENGINE_OCA: ("HEALTHEE",), ENGINE_EE: ("HEALTHEE",)},
         "HEALTH_ER": {ENGINE_OCA: ("HEALTHER",), ENGINE_EE: ("HEALTHER",)},
         "BASIC": {ENGINE_OCA: ("BASIC",), ENGINE_EE: ("BASIC",)},
+        # A one-off taxable bonus (odměna), not the daňový bonus below.
+        "BONUS": {ENGINE_OCA: ("BONUS",), ENGINE_EE: ("BONUS",)},
+        "CHILD_BONUS": {
+            ENGINE_OCA: ("CHILDBONUS",), ENGINE_EE: ("CHILDBONUS",),
+        },
         "HOLIDAY_NAHRADA": {
             ENGINE_OCA: ("HOLIDAYNAHRADA",), ENGINE_EE: ("HOLIDAYNAHRADA",),
         },

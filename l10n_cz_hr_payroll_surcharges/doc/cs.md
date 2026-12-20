@@ -169,7 +169,7 @@ se nenainstaluje sám.
   společnosti.** Hodinová minimální mzda se zvýší jen tehdy, má-li kalendář
   společnosti méně týdenních hodin než *Standard weekly hours*. Udržujte
   kalendář společnosti na stanovené týdenní pracovní době zaměstnavatele.
-- **Průměrný výdělek** přebírá modul z české mzdové agendy, která počítá jen
-  základní mzdu předchozího čtvrtletí.
+- **Průměrný výdělek** přebírá modul z české mzdové agendy, která počítá
+  základní mzdu a odměny předchozího čtvrtletí, ne příplatky.
 - Pole smlouvy jsou jen na formuláři vzoru smlouvy; k zaměstnanci se
   hodnota dostane použitím vzoru na smlouvu.

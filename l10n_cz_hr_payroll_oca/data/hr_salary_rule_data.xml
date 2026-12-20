@@ -37,6 +37,41 @@ result = payslip.l10n_cz_basic_wage()
         </field>
     </record>
 
+    <!-- 70. BONUS (odměna, prémie). A one-off taxable wage component entered
+         as the BONUS input. It is wage (§ 109 odst. 2 zákoníku práce),
+         so it goes into GROSS through ALW: insured, taxed, and counted in the
+         average earnings of the next quarter (§ 353 odst. 1). It is
+         paid as entered: no absence reduces it. Before the minimum wage
+         top-up (95), because § 111 odst. 1 does not exclude a bonus from the
+         wage compared with the minimum. -->
+    <record id="cz_bonus_rule" model="hr.salary.rule">
+        <field name="company_id" eval="False"/>
+        <field name="category_id" ref="ALW"/>
+        <field name="name">Bonus</field>
+        <field name="sequence">70</field>
+        <field name="code">BONUS</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = round(payslip.l10n_cz_input_amount('BONUS'), 2) != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+result = round(payslip.l10n_cz_input_amount('BONUS'), 2)
+# The descriptions typed on the inputs. An input left with the name it is
+# offered under (cz_bonus_input) says nothing: the line then takes the name of
+# the rule, which is translated.
+names = [line.name for line in payslip.input_line_ids
+         if line.code == 'BONUS' and line.amount and line.name and line.name != 'Bonus']
+result_name = ', '.join(dict.fromkeys(names))
+        </field>
+        <field name="appears_on_payslip" eval="True"/>
+    </record>
+    <!-- A record of its own, not a (0, 0, ...) on the rule: that adds one more
+         input at every upgrade. -->
+    <record id="cz_bonus_input" model="hr.rule.input">
+        <field name="name">Bonus</field>
+        <field name="code">BONUS</field>
+        <field name="input_id" ref="cz_bonus_rule"/>
+    </record>
+
     <!-- 80. MEAL ALLOWANCE in money (peněžitý příspěvek na stravování), the
          part exempt from the tax: up to 70 % of the upper meal limit for a
          shift (§ 6 odst. 9 písm. b) ZDP). Memo category MEALEE: kept OUT of

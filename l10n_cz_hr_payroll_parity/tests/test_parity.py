@@ -237,12 +237,13 @@ class TestCzPayrollEngineParity(TransactionCase):
             vals["input_type_id"] = input_type.id
         return self.env["hr.payslip.input"].create(vals)
 
-    def _seed_prior_quarter(self, employee):
+    def _seed_prior_quarter(self, employee, inputs=()):
         """A plain worked March 2026, marked done/validated so it counts as the
         rozhodné období for a June slip."""
         (y1, m1, d1), (y2, m2, d2) = SEED_PERIOD
         seed = self._compute(
-            employee, date(y1, m1, d1), date(y2, m2, d2), "CZ Parity seed"
+            employee, date(y1, m1, d1), date(y2, m2, d2), "CZ Parity seed",
+            inputs=inputs,
         )
         seed.write({"state": "done" if self.engine == ENGINE_OCA else "validated"})
         return seed
@@ -277,7 +278,8 @@ class TestCzPayrollEngineParity(TransactionCase):
         calendar = self._scenario_calendar(scenario)
         employee = self._make_employee(scenario, calendar)
         if scenario.get("seed", True):
-            self._seed_prior_quarter(employee)
+            self._seed_prior_quarter(
+                employee, inputs=scenario.get("seed_inputs", ()))
         for name, d_from, d_to in scenario.get("leaves", ()):
             self._book_leave(employee, name, date(*d_from), date(*d_to))
         (y1, m1, d1), (y2, m2, d2) = scenario["period"]

@@ -554,14 +554,16 @@ class HrPayslip(models.Model):
         earnings in that quarter / hours worked in that quarter. The manual
         ``l10n_cz_avg_hourly_earnings`` field, if set, is used as an override.
         Otherwise the PHV is computed from the employee's prior-quarter payslips
-        (counted gross = the BASIC worked-time wage, which per §356 excludes
-        náhrady mzdy; worked hours = WORK100 minus absences). When there is no
-        usable prior quarter, pravděpodobný výdělek is used (§355). The result is
-        floored at the minimum-wage hourly rate (§357).
+        (counted gross = the BASIC worked-time wage and the BONUS, without the
+        náhrady mzdy, which are no wage; worked hours = WORK100 minus
+        absences). When there is no usable prior quarter, pravděpodobný
+        výdělek is used (§355). The result is floored at the minimum-wage hourly rate (§357).
 
         Sources: §351-362 zákona 262/2006 Sb.; MPSV metodika XXI (příručka).
-        Simplifications: counted gross approximated by BASIC; the "21 worked
-        days" test approximated by "any worked hours in the quarter".
+        Simplifications: the wage surcharges are not counted, and a bonus for
+        a period longer than a quarter (§358) counts whole in its quarter;
+        the "21 worked days" test approximated by "any worked hours in the
+        quarter".
         """
         self.ensure_one()
         contract = self._l10n_cz_version()
@@ -576,7 +578,10 @@ class HrPayslip(models.Model):
             ("date_from", ">=", q_start),
             ("date_to", "<=", q_end),
         ])
-        counted = sum(p.get_salary_line_total("BASIC") for p in prior)
+        counted = sum(
+            p.get_salary_line_total("BASIC") + p.get_salary_line_total("BONUS")
+            for p in prior
+        )
         hours = 0.0
         for p in prior:
             work = sum(

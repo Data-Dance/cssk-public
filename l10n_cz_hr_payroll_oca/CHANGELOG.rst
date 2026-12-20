@@ -5,6 +5,15 @@ Changelog
 [Unreleased]
 ------------
 
+- **19.0.1.26.0 (2026-12-20):** a one-off taxable bonus (odměna, prémie). The new payslip input
+  *Bonus* (code ``BONUS``) becomes a payslip line of its own, rule ``BONUS``, inside gross pay: both
+  insurances, the tax, the child tax bonus and net pay follow it. Absences do not reduce it. It
+  counts in the average earnings of the next quarter (§ 353 odst. 1 zákoníku práce) and in the wage
+  compared with the minimum wage (§ 111 odst. 1). It is posted with the gross wage. An upgrade adds
+  the input and the rule; a database where a rule or an input with the code ``BONUS`` was made by
+  hand must drop its own, or the bonus is paid twice. Not handled: a bonus for a period longer than
+  a quarter (§ 358) counts whole in the quarter it is paid in.
+
 - **19.0.1.25.0 (2026-12-19):** a health minimum-base top-up paid through another employer. An employee with more than one employer pays the top-up through the employer they choose (§ 3 odst. 10 zákona č. 592/1992 Sb.). The new field *Health minimum base topped up at another employer*, next to *State-insured person*, says the employee chose another one; the payslip then adds no top-up. It skips the whole top-up, including one this employer would owe for an obstacle on its own side.
 
 - **19.0.1.24.0 (2026-12-10):** the statutory figures of **2023 and 2024**, so a payroll history
@@ -30,6 +39,10 @@ Changelog
 
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
+
+Owed to the 18.0 branch: 19.0.1.26.0 (2026-12-20: the ``BONUS`` input and rule, and
+the bonus in the average earnings).
+DISCHARGED 2026-12-20 by e44320164 on 18.0 (18.0.1.21.0) — do not port this again.
 
 Owed to the 18.0 branch: 19.0.1.23.0 (2026-11-21: the public holiday inside
 a sickness, the meal allowance above its exempt limit) and all the

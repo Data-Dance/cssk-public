@@ -12,6 +12,7 @@
         <field name="company_id" eval="False"/>
         <field name="rule_ids" eval="[(6, 0, [
             ref('cz_basic_salary_rule'),
+            ref('cz_bonus_rule'),
             ref('cz_meal_allowance_rule'),
             ref('cz_meal_allowance_taxable_rule'),
             ref('cz_holiday_nahrada_rule'),
