@@ -5,15 +5,6 @@ Changelog
 [Unreleased]
 ------------
 
-Fixed
-~~~~~
-
-- **Installing Slovak or Czech failed.** Two code messages (the agreements total and the yearly parameter check) and one selection label had no ``#. module:``
-  comment in the template and both catalogues, and Odoo 19's PoFileReader
-  stops on such an entry, so loading either language failed in every
-  database with this module installed. The line is restored; the same
-  defect as cssk-public#33 in l10n_sk_vat_return.
-
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
 
@@ -25,6 +16,19 @@ Owed to the 18.0 branch: the child records and the month helpers
 children's counts on ``hr.contract``; the month helpers go on the contract,
 and the reconciliation reads the contract in force on each month's first day
 instead of ``_get_version``.
+
+[19.0.1.7.1] — 2026-12-20
+-------------------------
+
+Fixed
+~~~~~
+
+- **Nobody could enter an employee's children.** The access rule of the child records (``security/ir.model.access.csv``) was not loaded since 19.0.1.5.0, so every user, HR and payroll managers included, was refused with "You are not allowed to create … records". Upgrading the module restores the access; no data is affected.
+- **Installing Slovak or Czech failed.** Two code messages (the agreements total and the yearly parameter check) and one selection label had no ``#. module:``
+  comment in the template and both catalogues, and Odoo 19's PoFileReader
+  stops on such an entry, so loading either language failed in every
+  database with this module installed. The line is restored; the same
+  defect as cssk-public#33 in l10n_sk_vat_return.
 
 [19.0.1.7.0] — 2026-12-19
 -------------------------

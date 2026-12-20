@@ -324,7 +324,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_guardrails``
-- **Version:** 19.0.1.6.0
+- **Version:** 19.0.1.6.1
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``account``, ``mail``

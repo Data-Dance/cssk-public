@@ -16,12 +16,16 @@ class AccountMove(models.Model):
     #: A write touching one of these re-evaluates the banner rules on the
     #: document. ``state`` covers posting and resetting to draft (``_post``
     #: and ``button_draft`` both write it); the rest are what the document
-    #: rules judge. Anything else (payment state, sending, chatter) leaves
-    #: the verdict as it was and costs nothing.
+    #: rules judge. Anything else (payment state, chatter) leaves the verdict
+    #: as it was and costs nothing. ``is_move_sent``, ``delivery_date`` and
+    #: ``cssk_vat_deduction_date`` (l10n_cssk_core) are there for
+    #: SUPPLY_DATE_MISMATCH. A delivery date Odoo computes from a transfer is
+    #: not written through ``write``; the sweep brings that finding up to date.
     _CSSK_GUARDRAIL_TRIGGERS = frozenset({
         "state", "move_type", "partner_id", "partner_shipping_id",
         "fiscal_position_id", "invoice_line_ids", "line_ids",
         "invoice_date", "date", "taxable_supply_date", "company_id",
+        "delivery_date", "is_move_sent", "cssk_vat_deduction_date",
     })
 
     cssk_guardrail_banner = fields.Html(

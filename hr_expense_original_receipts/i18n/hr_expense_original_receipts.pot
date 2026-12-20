@@ -1,0 +1,235 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_expense_original_receipts
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 10:41+0000\n"
+"PO-Revision-Date: 2026-12-20 10:41+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/models/ir_actions_report.py:0
+msgid "%s: neither a PDF nor a picture that can be printed."
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/models/ir_actions_report.py:0
+msgid "%s: the file is damaged or protected by a password."
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/models/ir_actions_report.py:0
+msgid "%s: the file is not available."
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Account"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Amount on the receipt"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Category"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Company"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Company currency"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Currency"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Date"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Description"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#: model:ir.model.fields,field_description:hr_expense_original_receipts.field_hr_expense__display_name
+#: model:ir.model.fields,field_description:hr_expense_original_receipts.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:hr_expense_original_receipts.field_report_hr_expense_original_receipts_receipt_list_xlsx__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Employee"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Exchange rate"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#: model:ir.model,name:hr_expense_original_receipts.model_hr_expense
+msgid "Expense"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Files"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#: model:ir.model.fields,field_description:hr_expense_original_receipts.field_hr_expense__id
+#: model:ir.model.fields,field_description:hr_expense_original_receipts.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:hr_expense_original_receipts.field_report_hr_expense_original_receipts_receipt_list_xlsx__id
+msgid "ID"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/models/ir_actions_report.py:0
+msgid "No receipt is attached."
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/models/ir_actions_report.py:0
+msgid "Not in this file (%s)"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#: model:ir.actions.report,name:hr_expense_original_receipts.action_report_original_receipts
+msgid "Original Receipts"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Paid by"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#: model:ir.actions.report,name:hr_expense_original_receipts.action_report_receipt_list_xlsx
+msgid "Receipt List (XLSX)"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#: model:ir.model,name:hr_expense_original_receipts.model_report_hr_expense_original_receipts_receipt_list_xlsx
+msgid "Receipt list of expenses (XLSX)"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Receipts"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#: model:ir.model,name:hr_expense_original_receipts.model_ir_actions_report
+msgid "Report Action"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Status"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Taxes"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Total"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Total (%s)"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "VAT (%s)"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Vendor"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Vendor VAT number"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Vendor country"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Without VAT (%s)"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "company currency"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/models/ir_actions_report.py:0
+msgid "file %(number)s of %(total)s"
+msgstr ""
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/models/ir_actions_report.py:0
+msgid "page %(number)s of %(total)s"
+msgstr ""

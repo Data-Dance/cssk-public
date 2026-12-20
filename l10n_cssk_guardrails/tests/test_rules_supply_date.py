@@ -211,6 +211,30 @@ class TestSupplyDateRule(GuardrailsCase):
         self.assertEqual(finding.state, "dismissed")
         self.assertNotIn(CODE, str(move.cssk_guardrail_banner))
 
+    def test_stored_finding_follows_the_document(self):
+        """Delivery date, sending and the declared VAT period change the
+        verdict, so the stored finding must not wait for the next sweep."""
+        for ctx in self.countries():
+            ctx["company"].cssk_guardrails_banner = True
+            for vals, expected in (
+                ({"delivery_date": date(2026, 10, 2)}, ("resolved", "warning")),
+                ({"is_move_sent": True}, ("open", "info")),
+                ({"cssk_vat_deduction_date": date(2026, 10, 2)},
+                 ("resolved", "warning")),
+            ):
+                if not vals.keys() <= self.env["account.move"]._fields.keys():
+                    continue
+                move = self._invoice(ctx, day=date(2026, 10, 2),
+                                     taxable_supply_date=date(2026, 10, 2))
+                finding = self.env["cssk.guardrail.finding"].search([
+                    ("rule_id.code", "=", CODE), ("res_id", "=", move.id),
+                    ("res_model", "=", "account.move")])
+                self.assertEqual((finding.state, finding.severity),
+                                 ("open", "warning"), (ctx["code"], vals))
+                move.write(vals)
+                self.assertEqual((finding.state, finding.severity), expected,
+                                 (ctx["code"], vals))
+
     def test_metadata(self):
         rule = self._rule(CODE)
         self.assertTrue(rule.banner)

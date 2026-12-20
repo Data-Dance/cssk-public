@@ -8,6 +8,17 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.6.1] — 2026-12-20
+-------------------------
+
+Fixed
+~~~~~
+
+- A stored ``SUPPLY_DATE_MISMATCH`` finding follows the document at once when
+  a delivery date or a declared VAT period is entered or the invoice is sent.
+  The warning on the invoice was already right, but the finding in the list
+  stayed an open warning until the next sweep or a change of another date.
+
 [19.0.1.6.0] — 2026-12-19
 -------------------------
 

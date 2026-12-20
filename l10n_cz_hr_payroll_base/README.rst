@@ -433,7 +433,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_hr_payroll_base``
-- **Version:** 19.0.1.7.0
+- **Version:** 19.0.1.7.1
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``hr``, ``hr_holidays``

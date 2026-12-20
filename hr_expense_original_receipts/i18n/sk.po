@@ -1,0 +1,236 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_expense_original_receipts
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 10:41+0000\n"
+"PO-Revision-Date: 2026-12-20 10:41+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sk_SK\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/models/ir_actions_report.py:0
+msgid "%s: neither a PDF nor a picture that can be printed."
+msgstr "%s: nie je to PDF ani obrázok, ktorý sa dá vytlačiť."
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/models/ir_actions_report.py:0
+msgid "%s: the file is damaged or protected by a password."
+msgstr "%s: súbor je poškodený alebo chránený heslom."
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/models/ir_actions_report.py:0
+msgid "%s: the file is not available."
+msgstr "%s: súbor nie je dostupný."
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Account"
+msgstr "Účet"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Amount on the receipt"
+msgstr "Suma na doklade"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Category"
+msgstr "Kategória"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Company"
+msgstr "Spoločnosť"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Company currency"
+msgstr "Mena spoločnosti"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Currency"
+msgstr "Mena"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Date"
+msgstr "Dátum"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Description"
+msgstr "Popis"
+
+#. module: hr_expense_original_receipts
+#: model:ir.model.fields,field_description:hr_expense_original_receipts.field_hr_expense__display_name
+#: model:ir.model.fields,field_description:hr_expense_original_receipts.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:hr_expense_original_receipts.field_report_hr_expense_original_receipts_receipt_list_xlsx__display_name
+msgid "Display Name"
+msgstr "Zobrazovaný názov"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Employee"
+msgstr "Zamestnanec"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Exchange rate"
+msgstr "Výmenný kurz"
+
+#. module: hr_expense_original_receipts
+#: model:ir.model,name:hr_expense_original_receipts.model_hr_expense
+msgid "Expense"
+msgstr "Výdavok"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Files"
+msgstr "Súbory"
+
+#. module: hr_expense_original_receipts
+#: model:ir.model.fields,field_description:hr_expense_original_receipts.field_hr_expense__id
+#: model:ir.model.fields,field_description:hr_expense_original_receipts.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:hr_expense_original_receipts.field_report_hr_expense_original_receipts_receipt_list_xlsx__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/models/ir_actions_report.py:0
+msgid "No receipt is attached."
+msgstr "Doklad nie je priložený."
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/models/ir_actions_report.py:0
+msgid "Not in this file (%s)"
+msgstr "Chýba v tomto súbore (%s)"
+
+#. module: hr_expense_original_receipts
+#: model:ir.actions.report,name:hr_expense_original_receipts.action_report_original_receipts
+msgid "Original Receipts"
+msgstr "Pôvodné doklady"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Paid by"
+msgstr "Zaplatil"
+
+#. module: hr_expense_original_receipts
+#: model:ir.actions.report,name:hr_expense_original_receipts.action_report_receipt_list_xlsx
+msgid "Receipt List (XLSX)"
+msgstr "Zoznam dokladov (XLSX)"
+
+#. module: hr_expense_original_receipts
+#: model:ir.model,name:hr_expense_original_receipts.model_report_hr_expense_original_receipts_receipt_list_xlsx
+msgid "Receipt list of expenses (XLSX)"
+msgstr "Zoznam dokladov výdavkov (XLSX)"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Receipts"
+msgstr "Doklady"
+
+#. module: hr_expense_original_receipts
+#: model:ir.model,name:hr_expense_original_receipts.model_ir_actions_report
+msgid "Report Action"
+msgstr "Akcia zostavy"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Status"
+msgstr "Stav"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Taxes"
+msgstr "Dane"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Total"
+msgstr "Spolu"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Total (%s)"
+msgstr "Spolu (%s)"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "VAT (%s)"
+msgstr "DPH (%s)"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Vendor"
+msgstr "Dodávateľ"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Vendor VAT number"
+msgstr "IČ DPH dodávateľa"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Vendor country"
+msgstr "Krajina dodávateľa"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "Without VAT (%s)"
+msgstr "Bez DPH (%s)"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/report/receipt_list_xlsx.py:0
+msgid "company currency"
+msgstr "mena spoločnosti"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/models/ir_actions_report.py:0
+msgid "file %(number)s of %(total)s"
+msgstr "súbor %(number)s z %(total)s"
+
+#. module: hr_expense_original_receipts
+#. odoo-python
+#: code:addons/hr_expense_original_receipts/models/ir_actions_report.py:0
+msgid "page %(number)s of %(total)s"
+msgstr "strana %(number)s z %(total)s"

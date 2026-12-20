@@ -1,7 +1,7 @@
 ---
 title: CZ/SK zákonné kontroly
 summary: Najde doklady, partnery a nastavení, kvůli kterým by slovenské nebo české podání k DPH nebo účetnictví vyšlo chybně, dřív než to ukáže samotné podání, a řekne, který záznam a proč.
-verified: 19.0.1.6.0
+verified: 19.0.1.6.1
 ---
 
 ## K čemu slouží {#purpose}

@@ -1,7 +1,7 @@
 ---
 title: CZ/SK Statutory Guardrails
 summary: Finds the documents, partners and settings that would make a Slovak or Czech VAT filing, or the books, come out wrong, before the filing does, and says which record and why.
-verified: 19.0.1.6.0
+verified: 19.0.1.6.1
 ---
 
 ## What it is for {#purpose}

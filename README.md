@@ -45,7 +45,7 @@ this repository. Add them to the addons path as well:
 
 ## Modules
 
-224 module(s), grouped by the country or domain they serve. Every one of them is licensed `AGPL-3`.
+225 module(s), grouped by the country or domain they serve. Every one of them is licensed `AGPL-3`.
 
 ### Czech Republic (52)
 
@@ -72,7 +72,7 @@ this repository. Add them to the addons path as well:
 | `l10n_cz_fs` | 19.0.1.4.0 | Czech balance sheet (Rozvaha), P&L (Výkaz zisku a ztráty), cash flow and changes in equity on the shared FS framework — account-code line mappings + XML. |
 | `l10n_cz_hr_payroll_account_oca` | 19.0.1.1.3 | Post Czech payslips to the general ledger |
 | `l10n_cz_hr_payroll_annual_tax_settlement` | 19.0.1.2.0 | Annual Czech income-tax reconciliation (annual tax settlement statement, DPZVD6) for the Finanční správa — advance income tax aggregated over the year, EPO XML… |
-| `l10n_cz_hr_payroll_base` | 19.0.1.7.0 | Engine-neutral base for the Czech payroll: the Czech employee data (agreement type, taxpayer declaration, children, insurance flags) and the statutory… |
+| `l10n_cz_hr_payroll_base` | 19.0.1.7.1 | Engine-neutral base for the Czech payroll: the Czech employee data (agreement type, taxpayer declaration, children, insurance flags) and the statutory… |
 | `l10n_cz_hr_payroll_eldp` | 19.0.1.0.6 | Annual Czech pension-insurance record (ELDP) for the ČSSZ — per-employee assessment base and days aggregated over the calendar year, XML validated against the… |
 | `l10n_cz_hr_payroll_health` | 19.0.1.2.0 | Czech health-insurance employer e-filings — monthly premium overview (PPPZ, payslip-aggregate) and bulk employee enrol/terminate notification (HOZ, employee… |
 | `l10n_cz_hr_payroll_kiosk_oca` | 19.0.1.0.0 | Offers the doctor's-visit time off type of the Czech payroll (OCA payroll) as reasons for leaving at the attendance kiosk. |
@@ -185,7 +185,7 @@ this repository. Add them to the addons path as well:
 | `l10n_cssk_ec_summary_vies` | 19.0.1.0.4 | Validate EC sales list partners against VIES at export and snapshot the consultation number onto each line. |
 | `l10n_cssk_fs_base` | 19.0.1.11.1 | Country-neutral framework for the Slovak and Czech financial statements (balance sheet + P&L): line trees computed from account-code balances + aggregates… |
 | `l10n_cssk_fs_xlsx` | 19.0.1.0.0 | Export a financial statement to Excel: every row with its brutto / korekcia / netto and the analytic accounts behind it. |
-| `l10n_cssk_guardrails` | 19.0.1.6.0 | Finds the documents, partners and settings that would make a Slovak or Czech VAT filing, or the books, come out wrong — before the filing does — and says which… |
+| `l10n_cssk_guardrails` | 19.0.1.6.1 | Finds the documents, partners and settings that would make a Slovak or Czech VAT filing, or the books, come out wrong — before the filing does — and says which… |
 | `l10n_cssk_guardrails_ec_summary` | 19.0.1.3.0 | Why isn't this invoice in my EC sales list? Lists the period's documents that look intra-EU but are missing from the súhrnný výkaz / souhrnné hlášení, each… |
 | `l10n_cssk_guardrails_kv_kh` | 19.0.1.0.1 | The control statement's readiness panel (KV DPH / KH) lists what the statutory checks found in its period: domestic VAT to an EU business, missing… |
 | `l10n_cssk_guardrails_purchase` | 19.0.1.0.0 | Warns on a vendor bill that bills more than was received on its purchase order, or at another price than ordered. |
@@ -240,11 +240,12 @@ this repository. Add them to the addons path as well:
 | `edi_epostak_connector_sapi` | 19.0.1.3.0 | Concrete REST connector for the ePošťák Peppol access point (SAPI-SK 1.0): send and receive UBL, acknowledge, track delivery |
 | `edi_epostak_peppol` | 19.0.1.3.0 | Send & receive Peppol BIS Billing 3.0 (invoices, credit notes, business responses) through the ePošťák access point |
 
-### Payroll (3)
+### Payroll (4)
 
 | Module | Version | What it does |
 |---|---|---|
 | `hr_attendance_holidays_kiosk` | 19.0.1.1.0 | Pick a Time Off reason when checking out at the attendance kiosk; a draft time off is created for HR to approve. |
+| `hr_expense_original_receipts` | 19.0.1.1.0 | Print the original receipts of the selected expenses as one PDF, and the expenses as an Excel list in the same order. |
 | `payroll_dashboard` | 19.0.1.2.0 | A lightweight graph + pivot dashboard of payroll headline figures (gross, net, employer cost, income tax) per period and employee, for the community payroll… |
 | `payroll_worked_days_timeline` | 19.0.1.0.0 | Timeline and pivot views of payslip worked days and inputs, per employee over time — a community alternative to the Enterprise work-entries gantt for reviewing… |
 

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Never printed: the PDF is the attachments themselves (see
+         models/ir_actions_report.py). The report engine needs a template to
+         exist, as account.report_original_vendor_bill does. -->
+    <template id="report_original_receipts">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <div class="article" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id"/>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_original_receipts" model="ir.actions.report">
+        <field name="name">Original Receipts</field>
+        <field name="model">hr.expense</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_expense_original_receipts.report_original_receipts</field>
+        <field name="report_file">hr_expense_original_receipts.report_original_receipts</field>
+        <field name="binding_model_id" ref="hr_expense.model_hr_expense"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_receipt_list_xlsx" model="ir.actions.report">
+        <field name="name">Receipt List (XLSX)</field>
+        <field name="model">hr.expense</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">hr_expense_original_receipts.receipt_list_xlsx</field>
+        <field name="report_file">hr_expense_original_receipts.receipt_list_xlsx</field>
+        <field name="binding_model_id" ref="hr_expense.model_hr_expense"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>
