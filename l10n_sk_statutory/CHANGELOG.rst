@@ -8,6 +8,17 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[18.0.1.1.2] — 2026-11-26
+-------------------------
+
+Changed
+~~~~~~~
+
+- The Slovak person types (SK-FO, SK-PO) moved to
+  ``l10n_cssk_core`` (18.0.1.19.0), which re-homes the existing records.
+  ``l10n_sk_statutory.sk_person_type_fo`` / ``_po`` are now
+  ``l10n_cssk_core.sk_person_type_fo`` / ``_po``.
+
 [18.0.1.1.1] — 2026-11-18
 -------------------------
 

@@ -97,7 +97,7 @@ class TestDeclarationParity(TransactionCase):
             }
         )
         for field, value in (
-            ("l10n_sk_dic", "1234567890"),
+            ("income_tax_id", "1234567890"),
             ("l10n_sk_sp_vs", "1234567890"),
             ("l10n_sk_health_payer_number", "1234567890"),
             ("l10n_sk_health_insurer_code", "24"),

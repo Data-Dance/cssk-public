@@ -8,6 +8,27 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[18.0.1.1.1] — 2026-12-08
+-------------------------
+
+Changed
+~~~~~~~
+
+- The company's DIČ is read from ``income_tax_id``, the field Odoo's
+  ``l10n_sk_peppol`` (odoo/odoo#275798) makes the company's view of the
+  partner's DIČ, instead of ``l10n_sk_base``'s ``l10n_sk_dic`` alias, which is
+  gone.
+
+Fixed
+~~~~~
+
+- **The Úč FO header comes from the company, and SK NACE can be entered** (18.0.1.1.0), carrying 19.0's header fix and its eForm fix. The header filed NACE 00.00.0, always a riadna závierka, the balance-sheet date as the day of compilation, the IČ DPH as the DIČ and ``street2`` as the house number. Now: the DIČ of ``l10n_sk_base`` (the IČ DPH without ``SK`` only as a fallback); SK NACE from the company contact's NACE code, ``partner_nace`` being a new dependency because Finančná správa's UZFOv14 form (``UV/form.300.html``, checked 2026-11-28 on 19.0) refuses a file without it ("Polozka 'SK NACE' musi byť vyplnená"); without a code the element is left out rather than filed as 00.00.0; street and house number through ``l10n_cssk_core``'s ``split_street``; the day of compilation is the day of the export; and a new field *Druh závierky (Úč FO)* (riadna, mimoriadna, priebežná, default riadna).
+
+Fixed
+~~~~~
+
+- **The phone number is written without spaces** (18.0.1.0.3), as on 19.0.
+
 Fixed
 ~~~~~
 

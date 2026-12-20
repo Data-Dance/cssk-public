@@ -52,6 +52,16 @@ class TestCzVatReturn(AccountTestInvoicingCommon):
         self.assertEqual(ret.state, "exported")
         self.assertTrue(ret.xml_attachment_id)
 
+    def test_row_53_is_written_only_with_an_amount(self):
+        """The portal's check (2026-11-26) reports a written zero on ř. 53
+        outside the last period of the year (chyba 35)."""
+        ret = self._return()
+        ret.action_export_xml()
+        veta5 = self._root(ret).find(".//Veta5")
+        self.assertIsNone(veta5.get("koef_p20_vypor"))
+        self.assertIsNone(veta5.get("vypor_odp"))
+        self.assertEqual(veta5.get("koef_p20_nov"), "0")
+
     def _root(self, ret):
         import base64
 
@@ -68,7 +78,7 @@ class TestCzVatReturn(AccountTestInvoicingCommon):
         root = self._root(ret)
         # c_okec: the prevailing CZ-NACE 2025 activity (EPO: serious error if
         # missing); d_poddp: the filing date.
-        self.assertEqual(root.find(".//VetaD").get("c_okec"), "62101")
+        self.assertEqual(root.find(".//VetaD").get("c_okec"), "621010")
         self.assertRegex(root.find(".//VetaD").get("d_poddp") or "", r"^\d{2}\.\d{2}\.\d{4}$")
         self.assertEqual(root.find(".//VetaP").get("typ_ds"), "P")
         self.assertEqual(root.find(".//VetaP").get("email"), "a@b.cz")

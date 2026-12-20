@@ -125,6 +125,8 @@ Employee and contract data
      - Add the ZTP/P credit, or the basic (I/II) or extended (III) disability credit.
    * - State-insured person
      - The health insurance minimum base is not applied. Tick it only when one of the § 3 odst. 8 exemptions lasts the whole month.
+   * - Health minimum base topped up at another employer
+     - The employee has more than one employer and pays the minimum-base top-up through another of them (§ 3 odst. 10). This payslip adds no top-up. Leave it unticked at the employer the employee chose.
    * - Meal allowance / shift
      - The *stravenkový paušál* per shift, capped at the tax-exempt limit and paid for each worked day.
    * - Average hourly earnings
@@ -421,7 +423,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_hr_payroll_base``
-- **Version:** 18.0.1.3.0
+- **Version:** 18.0.1.4.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``hr_contract``, ``hr_holidays``

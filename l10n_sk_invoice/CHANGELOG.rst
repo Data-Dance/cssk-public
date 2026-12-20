@@ -17,6 +17,16 @@ Added
   same invoices by payments and statement lines (§ 6 ods. 2). A statement
   line also notes it in the chatter.
 
+[18.0.1.0.4] — 2026-11-26
+-------------------------
+
+Fixed
+~~~~~
+
+- **The cash payment limit warning was English for everybody.** Its text was
+  built in a function where Odoo cannot read the user's language, so the
+  translation in the catalogue was never used.
+
 [18.0.1.0.3] — 2026-11-02
 -------------------------
 

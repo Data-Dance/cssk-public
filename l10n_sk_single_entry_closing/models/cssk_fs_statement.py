@@ -3,6 +3,8 @@
 
 from odoo import _, api, fields, models
 
+from odoo.addons.l10n_cssk_core.tools import split_street
+
 
 class CsskFsStatement(models.Model):
     """Evaluate the rows that read the denník.
@@ -24,6 +26,14 @@ class CsskFsStatement(models.Model):
              "immediately preceding period — which the books cannot tell, so "
              "the guess below is editable.",
     )
+
+    cssk_uzfo_nature = fields.Selection(
+        [("riadna", "Riadna"), ("mimoriadna", "Mimoriadna"),
+         ("priebezna", "Priebežná")],
+        string="Druh závierky (Úč FO)", default="riadna", copy=True,
+        help="Riadna, mimoriadna (§ 17 ods. 6 zákona o účtovníctve: konkurz, "
+             "likvidácia, skončenie podnikania) or priebežná. The books cannot "
+             "tell which, so the filer declares it.")
 
     @api.depends("company_id", "date_from")
     def _compute_cssk_first_zavierka(self):
@@ -49,8 +59,47 @@ class CsskFsStatement(models.Model):
         ctx.update({
             "whole": self._cssk_whole_euros,
             "prior_empty": self.cssk_first_zavierka,
+            "uzfo": self._cssk_uzfo_header(),
         })
         return ctx
+
+    def _cssk_uzfo_header(self):
+        """The UZFOv14 ``hlavicka`` values that come from the company.
+
+        DIČ is the Slovak DIČ (``income_tax_id``), not the IČ DPH: a fyzická
+        osoba in JÚ is often not a VAT payer at all, and when she is the
+        IČ DPH is a different number. The IČ DPH minus its "SK" is only the
+        fallback for a database that has no DIČ field. SK NACE is the
+        partner's NACE code (``partner_nace``, a dependency since the form
+        refuses a file without it: "Polozka 'SK NACE' musi byť vyplnená").
+        Where it is still empty the ``skNace`` element is left out rather
+        than filed as 00.00.0, which is not a code.
+        """
+        self.ensure_one()
+        company = self.company_id
+        partner = company.partner_id
+        dic = (company.income_tax_id or "").strip()
+        if not dic:
+            dic = (company.vat or "").replace(" ", "")
+            if dic[:2].upper() == "SK":
+                dic = dic[2:]
+        nace = ((partner.nace_code if "nace_code" in partner._fields else "")
+                or "").replace(".", "")
+        nace = nace.ljust(5, "0") if nace.isdigit() else ""
+        street, number = split_street(partner)
+        nature = self.cssk_uzfo_nature or "riadna"
+        return {
+            "dic": dic,
+            "ico": (company.company_registry or "").replace(" ", ""),
+            "nace": nace and {"k1": nace[:2], "k2": nace[2:4], "k3": nace[4:5]},
+            "druh": {tag: "1" if tag == nature else ""
+                     for tag in ("riadna", "mimoriadna", "priebezna")},
+            "ulica": street,
+            "cislo": number,
+            # The day the závierka is compiled — § 17 ods. 2 písm. f) — which
+            # is the day it is exported, not the balance-sheet date.
+            "zostavena": fields.Date.context_today(self).strftime("%d.%m.%Y"),
+        }
 
     @api.model
     def _cssk_whole_euros(self, value):

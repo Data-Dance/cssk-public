@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "Slovakia — Health monthly advances (dávka 514)",
-    "version": "18.0.1.0.1",
+    "version": "18.0.1.0.2",
     "category": "Human Resources/Payroll",
     "countries": ["sk"],
     "summary": "Monthly Slovak health-insurance advances statement "
@@ -14,7 +14,7 @@
     "website": "https://github.com/Data-Dance/l10n_cssk",
     "license": "AGPL-3",
     "depends": [
-        "l10n_cssk_payroll_declaration_base",
+        "l10n_cssk_payroll_declaration_base", "l10n_sk_base",
     ],
     "data": [
         "security/ir.model.access.csv",

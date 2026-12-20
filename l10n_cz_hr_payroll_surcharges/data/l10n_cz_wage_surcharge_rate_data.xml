@@ -21,6 +21,18 @@
         by default, and a populated default would quietly apply somebody
         else's collective agreement to every employee.
     -->
+    <!-- 2023: the same statutory minima (§§ 114, 115, 116, 117, 118 ZP
+         were not amended between 2023 and 2024), so that a 2023 payslip
+         finds a rate. -->
+    <record id="wage_surcharge_rate_2023" model="l10n.cz.wage.surcharge.rate">
+        <field name="date_from" eval="datetime(2023, 1, 1).date()"/>
+        <field name="prescas_pct">25</field>
+        <field name="svatek_pct">100</field>
+        <field name="nocni_pct">10</field>
+        <field name="vikend_pct">10</field>
+        <field name="ztizene_pct">10</field>
+        <field name="standard_weekly_hours">40</field>
+    </record>
     <record id="wage_surcharge_rate_2024" model="l10n.cz.wage.surcharge.rate">
         <field name="date_from" eval="datetime(2024, 1, 1).date()"/>
         <!-- % of average earnings (průměrný výdělek) -->

@@ -9,6 +9,17 @@ Slovakia Base Localization
 
 | The Slovak **DIČ** — the income-tax identifier.
 
+.. note::
+
+   **Since 18.0.3.0.0 the field is Odoo's own.** Odoo's ``l10n_sk_peppol``
+   (odoo/odoo#275798, in 18.0 from 2026-12-04) defines
+   ``res.partner.l10n_sk_dic`` and makes ``res.company.income_tax_id`` the
+   company's view of it. This module now depends on that module (so it needs an
+   Odoo 18.0 checkout from 2026-12-04 or later) and keeps only the carry-over of
+   older DIČ columns on first install. Odoo fills an empty DIČ from the IČ DPH
+   without its ``SK``; a DIČ that is set is never replaced. The sections below
+   describe the field, which keeps its name.
+
 **Table of contents**
 
 .. contents::

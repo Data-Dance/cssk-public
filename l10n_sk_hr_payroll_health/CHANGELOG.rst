@@ -2,6 +2,15 @@
 Changelog
 =========
 
+18.0.1.0.2 (2026-12-08)
+-----------------------
+
+* The company DIČ is read from ``income_tax_id``, Odoo's company view of the
+  partner DIČ (``l10n_sk_peppol``, odoo/odoo#275798), instead of an
+  ``l10n_sk_dic`` that a sibling module defined. Read through ``getattr``
+  before, so with neither sibling installed the dávka went out with an empty
+  DIČ; the module now depends on ``l10n_sk_base``.
+
 18.0.1.0.1 (2026-07-06)
 -----------------------
 

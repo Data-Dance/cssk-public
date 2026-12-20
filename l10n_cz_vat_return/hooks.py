@@ -36,6 +36,9 @@ def post_init_hook(env):
         # historical rates are then generated again.
         companies._cz_create_asset_acquisition_taxes()
         companies._cssk_create_historic_vat_taxes()
+        # 18.0: the Intra-Community fiscal position l10n_cz lacks; after the
+        # twins, so it maps them too. See the method.
+        companies._cz_ensure_intra_community_position()
         _logger.info(
             "l10n_cz_vat_return: historical VAT rates prepared for %s company "
             "(companies)", len(companies),

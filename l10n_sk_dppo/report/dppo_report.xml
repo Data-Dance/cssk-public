@@ -3,9 +3,9 @@
   <template id="dppo2025_xml">
     <dokument>
       <hlavicka>
-        <dic><t t-out="company.l10n_sk_dic or company.vat or ''"/></dic>
-        <ico><t t-out="company.company_registry or ''"/></ico>
-        <pravnaForma><t t-out="''"/></pravnaForma>
+        <dic><t t-out="hdr['dic']"/></dic>
+        <ico><t t-out="hdr['ico']"/></ico>
+        <pravnaForma><t t-out="hdr['pravna_forma']"/></pravnaForma>
         <typDP>
           <rdp><t t-out="'1' if statement.statement_type_id.code == 'R' else '0'"/></rdp>
           <odp><t t-out="'1' if statement.statement_type_id.code == 'O' else '0'"/></odp>
@@ -15,17 +15,17 @@
           <od><t t-out="statement.date_from.strftime('%d.%m.%Y')"/></od>
           <do><t t-out="statement.date_to.strftime('%d.%m.%Y')"/></do>
         </zdanovacieObdobie>
-        <skNace><k1>0</k1><k2>0</k2><k3>0</k3><cinnost/></skNace>
+        <skNace><k1><t t-out="hdr['k1']"/></k1><k2><t t-out="hdr['k2']"/></k2><k3><t t-out="hdr['k3']"/></k3><cinnost/></skNace>
         <obchodneMeno>
           <riadok><t t-out="(company.name or '')[:75]"/></riadok>
           <riadok/>
         </obchodneMeno>
         <sidlo>
-          <ulica><t t-out="company.street or ''"/></ulica>
-          <cislo><t t-out="company.street2 or ''"/></cislo>
-          <psc><t t-out="company.zip or ''"/></psc>
-          <obec><t t-out="company.city or ''"/></obec>
-          <stat><t t-out="company.country_id.name or ''"/></stat>
+          <ulica><t t-out="hdr['ulica']"/></ulica>
+          <cislo><t t-out="hdr['cislo']"/></cislo>
+          <psc><t t-out="hdr['psc']"/></psc>
+          <obec><t t-out="hdr['obec']"/></obec>
+          <stat><t t-out="hdr['stat']"/></stat>
           <tel/>
           <emailFax/>
         </sidlo>
@@ -77,7 +77,9 @@
           <r502><t t-out="('%.2f' % values['r502']) if values.get('r502') else ''"/></r502>
           <r503><t t-out="('%.2f' % values['r503']) if values.get('r503') else ''"/></r503>
           <r510><t t-out="('%.2f' % values['r510']) if values.get('r510') else ''"/></r510>
-          <r550><t t-out="('%.2f' % values['r550']) if values.get('r550') else ''"/></r550>
+          <!-- A whole number: the form takes two characters here and
+               refuses "10.00". -->
+          <r550><t t-out="('%g' % values['r550']) if values.get('r550') else ''"/></r550>
           <r560><t t-out="('%.2f' % values['r560']) if values.get('r560') else ''"/></r560>
           <r600><t t-out="('%.2f' % values['r600']) if values.get('r600') else ''"/></r600>
           <r610>
@@ -122,31 +124,31 @@
           <r1191><t t-out="('%.2f' % values['r1191']) if values.get('r1191') else ''"/></r1191>
           <r1192><t t-out="('%.2f' % values['r1192']) if values.get('r1192') else ''"/></r1192>
           <tabA>
-            <r01/>
-            <r02/>
-            <r03/>
-            <r04/>
-            <r05/>
-            <r06/>
-            <r07/>
-            <r08/>
-            <r09/>
-            <r10/>
-            <r11/>
-            <r12/>
-            <r13/>
-            <r14/>
-            <r15/>
-            <r16/>
-            <r17/>
+            <r01 t-out="values_tab.get('a01', '')"/>
+            <r02 t-out="values_tab.get('a02', '')"/>
+            <r03 t-out="values_tab.get('a03', '')"/>
+            <r04 t-out="values_tab.get('a04', '')"/>
+            <r05 t-out="values_tab.get('a05', '')"/>
+            <r06 t-out="values_tab.get('a06', '')"/>
+            <r07 t-out="values_tab.get('a07', '')"/>
+            <r08 t-out="values_tab.get('a08', '')"/>
+            <r09 t-out="values_tab.get('a09', '')"/>
+            <r10 t-out="values_tab.get('a10', '')"/>
+            <r11 t-out="values_tab.get('a11', '')"/>
+            <r12 t-out="values_tab.get('a12', '')"/>
+            <r13 t-out="values_tab.get('a13', '')"/>
+            <r14 t-out="values_tab.get('a14', '')"/>
+            <r15 t-out="values_tab.get('a15', '')"/>
+            <r16 t-out="values_tab.get('a16', '')"/>
+            <r17 t-out="values_tab.get('a17', '')"/>
           </tabA>
           <tabB>
-            <r01/>
-            <r02/>
-            <r03/>
-            <r04/>
-            <r05/>
-            <r06/>
+            <r01 t-out="values_tab.get('b01', '')"/>
+            <r02 t-out="values_tab.get('b02', '')"/>
+            <r03 t-out="values_tab.get('b03', '')"/>
+            <r04 t-out="values_tab.get('b04', '')"/>
+            <r05 t-out="values_tab.get('b05', '')"/>
+            <r06 t-out="values_tab.get('b06', '')"/>
           </tabB>
           <tabC1>
             <r01/>
@@ -238,9 +240,9 @@
             <r10/>
           </tabE>
           <tabF>
-            <r01/>
-            <r02/>
-            <r03/>
+            <r01 t-out="tab_f.get('r01', '')"/>
+            <r02 t-out="tab_f.get('r02', '')"/>
+            <r03 t-out="tab_f.get('r03', '')"/>
           </tabF>
           <tabG1>
             <r01/>
@@ -590,7 +592,7 @@
               <s2/>
             </r14>
           </vynosyZoStatnychDlhopisov>
-          <c7paragraf50>0</c7paragraf50>
+          <c7paragraf50 t-out="'1' if statement.l10n_sk_no_par50 else '0'"/>
           <suhlasZasl>0</suhlasZasl>
           <c7r1/>
           <c7r2/>
@@ -622,8 +624,8 @@
               <emailFax/>
             </trvalyPobyt>
           </opravnenaOsoba>
-          <pocetPriloh/>
-          <datumVyhlasenia/>
+          <pocetPriloh t-out="str(statement.l10n_sk_attachment_count) if statement.l10n_sk_attachment_count else ''"/>
+          <datumVyhlasenia><t t-out="hdr['datum_vyhlasenia']"/></datumVyhlasenia>
           <platenieDanePar17f>
             <ziadam17f>0</ziadam17f>
             <splatka>

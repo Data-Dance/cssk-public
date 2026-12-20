@@ -36,7 +36,7 @@ Engine-neutral: it reads payslips through the shared
 .. rubric:: Module facts
 
 - **Technical name:** ``l10n_sk_hr_payroll_monthly_tax_overview``
-- **Version:** 18.0.1.1.0
+- **Version:** 18.0.1.1.1
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_payroll_declaration_base``
 

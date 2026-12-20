@@ -53,8 +53,10 @@ class AccountAssetTaxClass(models.Model):
         help="Coefficient applied after a technical improvement (CZ §32 / SK §28).",
     )
 
+    # 19.0 declares this as models.Constraint; 18.0 reads _sql_constraints.
     _sql_constraints = [
-        ("code_uniq", "unique(code)", "The tax depreciation group code must be unique."),
+        ("code_uniq", "unique(code)",
+         "The tax depreciation group code must be unique."),
     ]
 
     @api.depends("code", "name", "useful_life_years")

@@ -153,6 +153,11 @@ msgid "Blood Donation (dárcovství krve, § 203)"
 msgstr "Darování krve (dárcovství krve, § 203)"
 
 #. module: l10n_cz_hr_payroll_oca
+#: model:hr.salary.rule,name:l10n_cz_hr_payroll_oca.cz_bonus_rule
+msgid "Bonus"
+msgstr "Odměna"
+
+#. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__l10n_cz_bonus_doplatek
 msgid "Bonus top-up"
 msgstr "Doplatek na daňovém bonusu"
@@ -1614,3 +1619,24 @@ msgstr "Česká mzdová agenda"
 
 #~ msgid "Employee Contract / Version"
 #~ msgstr "Pracovní smlouva / verze"
+
+#. module: l10n_cz_hr_payroll_oca
+#: model:ir.model.fields,help:l10n_cz_hr_payroll_oca.field_hr_employee__l10n_cz_health_min_base_elsewhere
+#: model:ir.model.fields,help:l10n_cz_hr_payroll_oca.field_hr_contract__l10n_cz_health_min_base_elsewhere
+msgid ""
+"An employee with more than one employer pays the health-insurance minimum-"
+"base top-up through the employer they choose (§ 3 odst. 10 zákona č. "
+"592/1992 Sb.). Tick it when the employee chose another employer: the "
+"payslip then adds no top-up. Leave it unticked at the employer they chose."
+msgstr ""
+"Zaměstnanec, který má více zaměstnavatelů, doplácí pojistné do "
+"minimálního vyměřovacího základu prostřednictvím zaměstnavatele, kterého si "
+"zvolí (§ 3 odst. 10 zákona č. 592/1992 Sb.). Zaškrtněte, pokud si zvolil "
+"jiného zaměstnavatele: páska pak doplatek nepřičte. U zvoleného "
+"zaměstnavatele nechte nezaškrtnuté."
+
+#. module: l10n_cz_hr_payroll_oca
+#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_employee__l10n_cz_health_min_base_elsewhere
+#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_contract__l10n_cz_health_min_base_elsewhere
+msgid "Health minimum base topped up at another employer"
+msgstr "Doplatek do minimálního základu ZP u jiného zaměstnavatele"

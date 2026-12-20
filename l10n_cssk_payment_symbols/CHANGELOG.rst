@@ -8,17 +8,6 @@ Versioning follows the Odoo manifest (``18.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
-Fixed
-~~~~~
-
-- **Two open documents with one variable symbol and one amount: the first was
-  taken** (cssk-public#7). Two sale journals can both issue a ``…00001``;
-  when a bank line with that VS and no identified payer matched both, the
-  matcher reconciled the lower id, though its own rule is to accept a single
-  document only. Both now fit, so neither is chosen and the line waits for a
-  person. A known payer, or an amount only one of them has, still decides
-  it.
-
 Carry-over to 19.0
 ~~~~~~~~~~~~~~~~~~
 
@@ -35,6 +24,59 @@ Carry-over to 19.0
   existing database**, so the view specs are the fix and the catalogue entry is
   a fresh-install convenience. Re-verify the node count against 19.0 core
   rather than assuming the line numbers carry over.
+
+[18.0.1.5.0] — 2026-12-03
+-------------------------
+
+Fixed
+~~~~~
+
+- **Two open documents with one variable symbol and one amount: the first was
+  taken** (cssk-public#7). Two sale journals can both issue a ``…00001``;
+  when a bank line with that VS and no identified payer matched both, the
+  matcher reconciled the lower id, though its own rule is to accept a single
+  document only. Both now fit, so neither is chosen and the line waits for a
+  person. A known payer, or an amount only one of them has, still decides
+  it.
+
+- **A vendor bill's variable symbol is now the one the supplier asked for.**
+  It used to be the digits of ``ref``, the supplier's document number. On a
+  client database that was almost never the symbol: ``ref`` held an order or
+  document number (``ODV262652``, ``4700001579_NAK1064``), while the
+  accountants typed the supplier's VS into ``payment_reference`` — the field
+  core ``cs_CZ`` labels "Variabilní symbol". Every open bill disagreed, e.g.
+  ``ODV262652`` → ``262652`` against a real ``2026118139``, and
+  ``4700001579_NAK1064`` → ``0015791064``, two numbers glued together. The
+  payment register copies the bill's symbol onto the payment and the
+  bank-file builders prefer it over the memo, so a batch built with them
+  would have carried the wrong VS on most supplier payments.
+
+  The rule is now: ``payment_reference`` when it is a symbol (digits, at most
+  ten, spaces tolerated); if it holds anything else — ``NEPLATIT …``, an RF
+  reference, a 12-digit number — the bill has no VS; only when it is empty
+  does ``ref`` count, and then again only if it is itself a symbol. Nothing
+  is mined for digits any more: a blank symbol leaves the payment to its
+  memo, a mined one sends a number nobody will match. The bill's own number
+  in ``payment_reference`` counts as empty — automations that fill a blank
+  ``payment_reference`` with the move's name are common, and our sequence
+  is never the supplier's symbol.
+
+  Customer documents are unchanged.
+
+Migration
+~~~~~~~~~
+
+- ``post-migrate`` rewrites the stored symbol on vendor documents, and on
+  outgoing payments that are still ``draft`` / ``in_process`` and not in a
+  sent batch — in both cases only where the stored value is still exactly
+  what the old rule produced, so a hand-typed symbol survives. Sent and paid
+  payments keep what they were submitted with. Rehearsed on 18.0 against a
+  copy of a client database: 1 431 of 1 453 vendor documents changed, with
+  planted controls confirming that a manual bill symbol, a manual payment
+  symbol and a payment in a sent batch are left alone. The old rule stored
+  ``''`` rather than NULL for a ``ref`` without digits; the update treats the
+  two alike, which a first version of the guard did not, and silently
+  skipped exactly those bills.
 
 [18.0.1.4.0] — 2026-10-24
 -------------------------

@@ -22,7 +22,7 @@ Partner Autocomplete ORSF SK
 #. Company type (company vs sole trader)
 #. With the sibling modules installed, straight into their own fields:
 
-   * DIČ — ``l10n_sk_base``
+   * DIČ — ``l10n_sk_peppol`` (Odoo's own field)
    * Register, registrový súd, číslo zápisu, stav, dátum zániku, predmety
      podnikania, účtovné závierky, predchádzajúce názvy a sídla —
      ``l10n_sk_trade_registry``
@@ -157,8 +157,9 @@ from ``partner_autocomplete_dispatcher``, this module's only dependency.
 **The SK sibling modules, detected at runtime rather than depended on** — the
 same move ``partner_autocomplete`` itself makes for ``base_address_extended``:
 
-``l10n_sk_base``
-    ``l10n_sk_dic`` — DIČ.
+``l10n_sk_peppol``
+    ``l10n_sk_dic`` — DIČ, Odoo's own field since odoo/odoo#275798 (it used to
+    be ``l10n_sk_base``'s).
 ``l10n_sk_trade_registry``
     Register coordinates, status, dissolution date, and the predmety
     podnikania / účtovné závierky / previous-names lists.

@@ -21,7 +21,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_hr_payroll_oca``
-- **Version:** 18.0.1.18.0
+- **Version:** 18.0.1.21.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cz_hr_payroll_base``, ``payroll``

@@ -5,6 +5,12 @@ Changelog
 Unreleased
 ----------
 
+* **The company DIČ is Odoo's field now** (18.0.1.1.2). The module's own plain ``res.company.l10n_sk_dic`` is gone; the form reads ``income_tax_id``, which Odoo's ``l10n_sk_peppol`` (odoo/odoo#275798)
+  relates to the company partner's DIČ, and the module depends on ``l10n_sk_base``. A DIČ typed into the old column is carried over when ``l10n_sk_base`` is installed (its install hook reads that
+  column); a database that already had ``l10n_sk_base`` keeps the value it showed there.
+
+* **Fixed (18.0.1.1.1): what Finančná správa's PREHLADv26 eForm refused**, as on 19.0 (``INE/form.624.html``, checked 2026-11-28). r. 5 is written NEGATIVE: the tlačivo prints it "Priznaná a vyplatená suma (-)" and r. 8 as r. 4 + r. 5 + r. 6 + r. 7, and the form wants r. 5 and r. B of opposite signs. r. 8, r. B and r. C are unchanged. The phone is written without spaces (limit 13).
+
 * **Renamed from ``l10n_sk_hr_payroll_prehlad`` to ``l10n_sk_hr_payroll_monthly_tax_overview``.**
   Carries 19.0's c81297e1 to this branch. The technical name is English now, like
   every other module here; the statutory form keeps its Slovak name in the module

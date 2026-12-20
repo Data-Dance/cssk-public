@@ -11,6 +11,9 @@ from datetime import date
 from lxml import etree
 
 from odoo.exceptions import UserError, ValidationError
+from odoo.addons.l10n_cssk_payroll_declaration_base.tests.common import (
+    confirm_payslips,
+)
 from odoo.tests import TransactionCase, tagged
 from odoo.tools import file_path
 
@@ -23,8 +26,8 @@ class TestPrehlad(TransactionCase):
         cls.company = cls.env["res.company"].create({
             "name": "SK Prehlad Co s.r.o.",
             "country_id": cls.env.ref("base.sk").id,
-            "company_registry": "12345678",
-            "l10n_sk_dic": "1234567890",
+            "company_registry": "12345679",
+            "income_tax_id": "1234567890",
             "street": "Hlavna 1",
             "city": "Bratislava",
             "zip": "81101",
@@ -67,6 +70,7 @@ class TestPrehlad(TransactionCase):
             "date_to": date(2026, 3, 31),
         })
         slip.compute_sheet()
+        confirm_payslips(slip)
         return employee, slip
 
     def test_generate_and_validate(self):
@@ -107,18 +111,38 @@ class TestPrehlad(TransactionCase):
             float(root.findtext("telo/cast1/r01/suma")), tax, 2)
         self.assertAlmostEqual(
             float(root.findtext("telo/cast1/r04")), tax, 2)
-        # r08 = r04 - r05 (no children here -> equals the advance)
+        # r08 = r04 + r05, r05 negative (no children here -> equals the advance)
         r05 = float(root.findtext("telo/cast1/r05"))
         r08 = float(root.findtext("telo/cast1/r08"))
-        self.assertAlmostEqual(r08, round(tax - r05, 2), 2)
+        self.assertAlmostEqual(r08, round(tax + r05, 2), 2)
 
     def test_missing_dic_raises(self):
         self._employee_payslip()
-        self.company.l10n_sk_dic = False
+        self.company.income_tax_id = False
         decl = self.env["l10n.sk.prehlad"].with_company(self.company).create({
             "company_id": self.company.id, "year": "2026", "month": "3"})
         with self.assertRaises(UserError):
             decl.action_generate()
+
+    def test_what_the_fs_eform_refused(self):
+        """PREHLADv26 (pfseform …/INE/form.624.html), 2026-11-28: the form's
+        own check refused the phone over 13 characters, and wants r. 8 =
+        r. 4 + r. 5 with r. 5 the bonus as a negative figure."""
+        self._employee_payslip()
+        self.company.phone = "+421 2 1234 5678"
+        decl = self.env["l10n.sk.prehlad"].with_company(self.company).create({
+            "company_id": self.company.id, "year": "2026", "month": "3",
+            "payment_date": date(2026, 3, 31)})
+        decl.action_generate()
+        root = etree.fromstring(base64.b64decode(decl.xml_attachment_id.datas))
+        tels = [el.text for el in root.iter("tel")]
+        self.assertTrue(tels)
+        self.assertEqual(set(tels), {"+421212345678"})
+        r05 = float(root.findtext("telo/cast1/r05"))
+        self.assertLessEqual(r05, 0.0, "r. 5 is printed '(-)'")
+        self.assertAlmostEqual(
+            float(root.findtext("telo/cast1/r04")) + r05,
+            float(root.findtext("telo/cast1/r08")), 2)
 
     # ------------------------------------------------------------------
     # Corrections (opravný)

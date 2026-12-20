@@ -8,6 +8,57 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Fixed
+~~~~~
+
+- **The company's phone is written without spaces** (18.0.1.2.3, as
+  19.0.1.16.3): Finančná správa's own form counts them into its limit of 13
+  characters and refuses a longer number.
+
+[18.0.1.2.2] — 2026-11-26
+-------------------------
+
+Fixed
+~~~~~
+
+- **§ 53b ods. 4: the re-claim counted what was paid before the correction.**
+  It took the corrected tax times the paid share of the whole bill. A bill
+  half paid before the correction and a further quarter after it gave back
+  three quarters of the correction (86.25 of 115) where the tax of the later
+  payment is a quarter of the bill's tax (57.50): "vo výške zodpovedajúcej
+  sume protihodnoty, ktorá bola zaplatená". The re-claim is now the corrected
+  tax less the tax of what is still unpaid, less what was already given
+  back. A bill wholly unpaid at the correction was computed right before and
+  is unchanged. Re-claims already posted are not touched: check corrected
+  bills that were partly paid before their correction.
+
+Carry-over to 18.0
+~~~~~~~~~~~~~~~~~~
+
+- **19.0.1.16.1 (2026-11-18):** the DIČ check and the ASCII digits are on
+  18.0 (18.0.1.2.1) — DISCHARGED, do not port them again. Filing by DIČ
+  without an IČ DPH is NOT on 18.0 and has nothing to attach to there: 18.0
+  has no *Postavenie osoby* and files as *Platiteľ dane* only. It goes with
+  the Hlavička fields (19.0.1.15.x) when those are ported, together with
+  ``_cssk_filer_needs_company_vat`` of ``l10n_cssk_core``.
+
+- DISCHARGED 2026-11-17 (18.0.1.2.0) — do not port this again.
+  **19.0.1.16.0 (2026-11-17), not yet on 18.0:** the export check that the
+  company's Tax ID is a Slovak IČ DPH, and ``<dic>`` from the DIČ field.
+
+- **19.0.1.15.1 (2026-11-09), not yet on 18.0:** the export guard for an empty
+  tax office and the authorised-person warning.
+
+- **19.0.1.14.2 and 19.0.1.15.0 (2026-11-05), not yet on 18.0:** the row
+  captions of every vzor and the two migrations that write them. 18.0's data
+  files still name the rows by their code.
+
+- **19.0.1.12.0 (2026-09-21), not yet on 18.0.** EU-service purchase taxes
+  and their *Eu intra* mapping (commit d380b99). Verify the 18.0 ``l10n_sk``
+  chart's tax xmlids, tags and fiscal-position mapping mechanism first: the
+  CSV mirrors 19.0's ``vs_tuz_*`` / ``vs_rc_*``, and 18.0 maps through
+  ``account.fiscal.position.tax`` rows rather than ``original_tax_ids``.
+
 [18.0.1.2.1] — 2026-11-18
 -------------------------
 

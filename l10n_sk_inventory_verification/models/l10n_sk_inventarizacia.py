@@ -8,8 +8,13 @@ from odoo.exceptions import UserError
 class L10nSkInventarizacia(models.Model):
     _name = "l10n.sk.inventarizacia"
     _description = "Inventarizácia (§ 29 zákona 431/2002)"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = [
+        "mail.thread",
+        "mail.activity.mixin",
+        "l10n_cssk.inventory.difference.mixin",
+    ]
     _order = "date_as_of desc, id desc"
+    _cssk_sheets_field = "supis_ids"
 
     name = fields.Char(default="New", readonly=True, copy=False, index="trigram")
     company_id = fields.Many2one(
@@ -17,7 +22,14 @@ class L10nSkInventarizacia(models.Model):
     )
     currency_id = fields.Many2one(related="company_id.currency_id")
 
-    # § 30 ods. 2 prescribes three distinct dates, not one.
+    # § 30 ods. 5 to 7: the inventarizačné rozdiely and their vyúčtovanie.
+    difference_line_ids = fields.One2many(
+        "l10n.sk.inventarizacny.rozdiel",
+        "inventory_id",
+        string="Vyúčtovanie inventarizačných rozdielov",
+    )
+
+    # § 30 ods. 2 písm. b) prescribes three distinct dates, not one.
     date_start = fields.Date(
         string="Deň začatia inventúry", required=True, tracking=True
     )
@@ -25,7 +37,7 @@ class L10nSkInventarizacia(models.Model):
         string="Deň, ku ktorému bola inventúra vykonaná",
         required=True,
         tracking=True,
-        help="Spravidla deň, ku ktorému sa zostavuje účtovná závierka (§ 29 ods. 1).",
+        help="Spravidla deň, ku ktorému sa zostavuje účtovná závierka (§ 29 ods. 2).",
     )
     date_end = fields.Date(
         string="Deň skončenia inventúry", required=True, tracking=True
@@ -48,8 +60,9 @@ class L10nSkInventarizacia(models.Model):
     )
     approved_by_id = fields.Many2one(
         "res.users",
-        string="Zápis vyhotovil",
-        help="Podpisový záznam osoby zodpovednej za vyhotovenie zápisu.",
+        string="Zodpovedný za vykonanie inventarizácie",
+        help="§ 30 ods. 3 písm. d) — meno, priezvisko a podpisový záznam osoby "
+             "zodpovednej za vykonanie inventarizácie v účtovnej jednotke.",
     )
 
     book_amount = fields.Monetary(compute="_compute_totals", string="Účtovný stav")
@@ -116,12 +129,40 @@ class L10nSkInventarizacia(models.Model):
         self.write({"state": "done"})
 
     def action_draft(self):
+        # Reopening takes the booked differences back: the súpisy are about
+        # to change, and an entry built from the old ones would stay behind.
+        self._cssk_cancel_difference_entries()
         self.write({"state": "draft"})
+
+    def action_refresh_book_amounts(self):
+        """Re-read the ledger for every dokladová inventúra of the exercise.
+
+        The účtovný stav follows the account and the deň ku ktorému on its
+        own, but not entries posted afterwards — this picks those up.
+        """
+        self.supis_ids.action_refresh_book_amount()
+
+    def action_print_supisy(self):
+        """Print every inventúrny súpis of the exercise in one PDF.
+
+        A súpis is edited inside the inventarizácia, never on a screen of its
+        own, so the report bound to the súpis model had no Print menu to
+        appear in.
+        """
+        self.ensure_one()
+        if not self.supis_ids:
+            raise UserError(
+                self.env._("Inventarizácia zatiaľ nemá žiadny inventúrny súpis.")
+            )
+        return self.env.ref(
+            "l10n_sk_inventory_verification.action_report_inventurny_supis"
+        ).report_action(self.supis_ids)
 
 
 class L10nSkInventurnySupis(models.Model):
     _name = "l10n.sk.inventurny.supis"
     _description = "Inventúrny súpis (§ 30 ods. 2 zákona 431/2002)"
+    _inherit = ["l10n_cssk.inventory.sheet.mixin"]
     _order = "inventarizacia_id, sequence, id"
 
     name = fields.Char(required=True)
@@ -140,22 +181,30 @@ class L10nSkInventurnySupis(models.Model):
         ],
         required=True,
         default="fyzicka",
-        help="§ 29 ods. 2: fyzická pri majetku hmotnej povahy, dokladová pri "
-             "záväzkoch a majetku, pri ktorom nemožno vykonať fyzickú inventúru.",
+        help="§ 30 ods. 1: fyzická pri majetku hmotnej a nehmotnej povahy, "
+             "dokladová pri záväzkoch, rozdiele majetku a záväzkov a majetku, "
+             "pri ktorom nemožno vykonať fyzickú inventúru.",
     )
     account_id = fields.Many2one(
         "account.account",
         string="Účet",
         domain="[('company_ids', 'in', company_id)]",
-        help="Pri dokladovej inventúre — účet, ktorého zostatok sa overuje.",
+        help="Pri dokladovej inventúre — účet, ktorého zostatok sa overuje. "
+             "Pri fyzickej inventúre účet, na ktorom sa majetok vedie; "
+             "navrhne sa z neho zaúčtovanie inventarizačného rozdielu.",
+    )
+    difference_line_ids = fields.One2many(
+        "l10n.sk.inventarizacny.rozdiel",
+        "sheet_id",
+        string="Vyúčtovanie rozdielu",
     )
     location = fields.Char(
-        string="Miesto uloženia majetku", help="§ 30 ods. 2 písm. f)."
+        string="Miesto uloženia majetku", help="§ 30 ods. 2 písm. d)."
     )
     responsible_person_id = fields.Many2one(
         "res.partner",
         string="Hmotne zodpovedná osoba",
-        help="§ 30 ods. 2 písm. g) — meno a podpisový záznam.",
+        help="§ 30 ods. 2 písm. e) — meno, priezvisko a podpisový záznam.",
     )
     counted_by_id = fields.Many2one(
         "res.users",
@@ -171,23 +220,38 @@ class L10nSkInventurnySupis(models.Model):
 
     book_amount = fields.Monetary(
         string="Účtovný stav",
-        compute="_compute_amounts",
+        compute="_compute_book_amount",
         store=True,
         readonly=False,
         help="Pri dokladovej inventúre sa načíta zo zostatku účtu ku dňu, ku "
              "ktorému bola inventúra vykonaná.",
     )
     actual_amount = fields.Monetary(
-        string="Skutočný stav", compute="_compute_amounts", store=True
+        string="Skutočný stav", compute="_compute_actual_amount", store=True
     )
-    difference = fields.Monetary(compute="_compute_amounts", store=True)
+    difference = fields.Monetary(compute="_compute_difference", store=True)
 
-    @api.depends("line_ids.amount", "account_id", "date_as_of", "inventory_type")
-    def _compute_amounts(self):
+    # Three methods, not one. Odoo protects every field of a compute method
+    # while one of them is being written, so with one method a typed účtovný
+    # stav saved in the same request as the items left the skutočný stav and
+    # the rozdiel at zero.
+    @api.depends("line_ids.amount")
+    def _compute_actual_amount(self):
         for supis in self:
             supis.actual_amount = sum(supis.line_ids.mapped("amount"))
+
+    @api.depends("account_id", "date_as_of", "inventory_type")
+    def _compute_book_amount(self):
+        for supis in self:
             if supis.inventory_type == "dokladova" and supis.account_id:
                 supis.book_amount = supis._account_book_balance()
+            else:
+                # typed in: keep what is there
+                supis.book_amount = supis.book_amount
+
+    @api.depends("actual_amount", "book_amount")
+    def _compute_difference(self):
+        for supis in self:
             supis.difference = supis.actual_amount - (supis.book_amount or 0.0)
 
     def _account_book_balance(self):
@@ -208,8 +272,15 @@ class L10nSkInventurnySupis(models.Model):
         return groups[0][0] if groups else 0.0
 
     def action_refresh_book_amount(self):
+        """Re-read the ledger balance of a dokladová inventúra.
+
+        Only a súpis with an account has a balance to read: a fyzická
+        inventúra's účtovný stav is typed in, and must not be overwritten
+        with zero.
+        """
         for supis in self:
-            supis.book_amount = supis._account_book_balance()
+            if supis.inventory_type == "dokladova" and supis.account_id:
+                supis.book_amount = supis._account_book_balance()
 
 
 class L10nSkInventurnySupisLine(models.Model):
@@ -224,7 +295,7 @@ class L10nSkInventurnySupisLine(models.Model):
     currency_id = fields.Many2one(related="supis_id.currency_id")
     name = fields.Char(string="Popis", required=True)
     product_id = fields.Many2one("product.product", string="Produkt")
-    # § 30 ods. 2 písm. e): "stav majetku s uvedením jednotiek množstva a ceny"
+    # § 30 ods. 2 písm. c): "stav majetku s uvedením jednotiek množstva a ceny"
     # — quantity, unit AND price, all three.
     quantity = fields.Float(string="Množstvo", default=1.0)
     uom_name = fields.Char(string="Jednotka")
@@ -236,3 +307,73 @@ class L10nSkInventurnySupisLine(models.Model):
     def _compute_amount(self):
         for line in self:
             line.amount = (line.quantity or 0.0) * (line.unit_price or 0.0)
+
+
+class L10nSkInventarizacnyRozdiel(models.Model):
+    _name = "l10n.sk.inventarizacny.rozdiel"
+    _description = "Vyúčtovanie inventarizačného rozdielu (§ 30 ods. 5 až 7)"
+    _inherit = ["l10n_cssk.inventory.difference.line"]
+
+    inventory_id = fields.Many2one(
+        "l10n.sk.inventarizacia",
+        string="Inventarizácia",
+        required=True,
+        ondelete="cascade",
+        index=True,
+    )
+    sheet_id = fields.Many2one(
+        "l10n.sk.inventurny.supis",
+        string="Inventúrny súpis",
+        required=True,
+        ondelete="cascade",
+        index=True,
+        domain="[('inventarizacia_id', '=', inventory_id)]",
+    )
+    company_id = fields.Many2one(related="inventory_id.company_id", store=True)
+    currency_id = fields.Many2one(related="company_id.currency_id")
+
+    @api.constrains("inventory_id", "sheet_id")
+    def _check_sheet(self):
+        self._cssk_check_sheet("inventarizacia_id")
+
+    # Opatrenie MF SR č. 23054/2002-92 (postupy účtovania v podvojnom
+    # účtovníctve). Proposals only: the user may overwrite both accounts,
+    # and where the postupy give no single answer, none is proposed.
+    def _cssk_claim_account_code(self):
+        # § 55 ods. 9 písm. a): "pohľadávka voči zodpovednej osobe na
+        # náhradu škody alebo manka, súvzťažne s účtom 648"
+        return "378"
+
+    def _cssk_counterpart_code(self, kind, account):
+        code = account.code or ""
+        if kind == "claim":
+            return "648"  # § 55 ods. 9 písm. a), § 78 ods. 4
+        if not code:
+            return False
+        group = code[:2]
+        if group == "21":
+            # § 11 ods. 1 písm. b): the schodok of cash and ceniny is no
+            # expense, it "sa účtuje ako pohľadávka voči hmotne zodpovednej
+            # osobe" (335, § 51 ods. 3). The prebytok goes to "príslušné
+            # účty výnosov"; 668 is the residual financial one (§ 80 ods. 8).
+            return {"shortage": "335", "surplus": "668"}.get(kind, False)
+        if group in ("11", "13"):
+            # § 43 ods. 2 písm. d), § 68 ods. 8
+            return {
+                "shortage": "549",
+                "natural_loss": "501" if group == "11" else "504",
+                "surplus": "648",
+            }[kind]
+        if group == "12":
+            # § 43 ods. 3 písm. b): 121 → 611 … 124 → 614
+            return "549" if kind == "shortage" else "61" + code[2:3]
+        if group in ("01", "02"):
+            # § 21 ods. 2: newly found, at reálna hodnota, against 384. A
+            # manko takes the zostatková cena through the oprávky (§ 36
+            # ods. 4 písm. e)), which is the asset register's entry, not one
+            # line here.
+            return "384" if kind == "surplus" else False
+        if group == "03":
+            # § 11 ods. 4, § 21 ods. 2, § 68 ods. 8: not depreciated
+            return {"shortage": "549", "surplus": "648"}.get(kind, False)
+        return False

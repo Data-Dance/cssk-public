@@ -41,12 +41,18 @@ msgstr "DIČ:"
 #. module: l10n_cz_invoice
 #: model:ir.model.fields,field_description:l10n_cz_invoice.field_account_move__display_name
 #: model:ir.model.fields,field_description:l10n_cz_invoice.field_account_tax__display_name
+#: model:ir.model.fields,field_description:l10n_cz_invoice.field_account_bank_statement_line__display_name
+#: model:ir.model.fields,field_description:l10n_cz_invoice.field_account_payment__display_name
+#: model:ir.model.fields,field_description:l10n_cz_invoice.field_account_payment_register__display_name
 msgid "Display Name"
 msgstr ""
 
 #. module: l10n_cz_invoice
 #: model:ir.model.fields,field_description:l10n_cz_invoice.field_account_move__id
 #: model:ir.model.fields,field_description:l10n_cz_invoice.field_account_tax__id
+#: model:ir.model.fields,field_description:l10n_cz_invoice.field_account_bank_statement_line__id
+#: model:ir.model.fields,field_description:l10n_cz_invoice.field_account_payment__id
+#: model:ir.model.fields,field_description:l10n_cz_invoice.field_account_payment_register__id
 msgid "ID"
 msgstr ""
 
@@ -59,3 +65,89 @@ msgstr "Účetní zápis"
 #: model:ir.model,name:l10n_cz_invoice.model_account_tax
 msgid "Tax"
 msgstr "Daň"
+
+#. module: l10n_cz_invoice
+#: model:ir.model,name:l10n_cz_invoice.model_account_bank_statement_line
+msgid "Bank Statement Line"
+msgstr ""
+
+#. module: l10n_cz_invoice
+#: model:ir.model.fields,field_description:l10n_cz_invoice.field_account_bank_statement_line__l10n_cz_legal_notes
+#: model:ir.model.fields,field_description:l10n_cz_invoice.field_account_move__l10n_cz_legal_notes
+msgid "CZ Statutory Phrases"
+msgstr "CZ zákonné formulace"
+
+#. module: l10n_cz_invoice
+#. odoo-python
+#: code:addons/l10n_cz_invoice/models/account_payment.py:0
+msgid ""
+"Cash paid to %(partner)s on %(day)s totals %(total).2f Kč, above the 270 000"
+" Kč limit of § 4 zákona č. 254/2004 Sb. All cash payments between the same "
+"payer and payee in one calendar day are added together (§ 4 odst. 4). Check "
+"that the payment is outside the duty under § 3 odst. 2, or pay by bank "
+"transfer."
+msgstr ""
+"Hotovost zaplacená partnerovi %(partner)s dne %(day)s činí celkem "
+"%(total).2f Kč, což je nad limitem 270 000 Kč podle § 4 zákona č. 254/2004 "
+"Sb. Sčítají se všechny hotovostní platby mezi týmž poskytovatelem a týmž "
+"příjemcem v jednom kalendářním dni (§ 4 odst. 4). Ověřte, zda jde o platbu "
+"mimo povinnost podle § 3 odst. 2, nebo plaťte převodem."
+
+#. module: l10n_cz_invoice
+#. odoo-python
+#: code:addons/l10n_cz_invoice/models/account_payment.py:0
+msgid ""
+"Cash received from %(partner)s on %(day)s totals %(total).2f Kč, above the "
+"270 000 Kč limit of § 4 zákona č. 254/2004 Sb. All cash payments between the"
+" same payer and payee in one calendar day are added together (§ 4 odst. 4). "
+"Check that the payment is outside the duty under § 3 odst. 2, or have it "
+"paid by bank transfer."
+msgstr ""
+"Hotovost přijatá od partnera %(partner)s dne %(day)s činí celkem %(total).2f"
+" Kč, což je nad limitem 270 000 Kč podle § 4 zákona č. 254/2004 Sb. Sčítají "
+"se všechny hotovostní platby mezi týmž poskytovatelem a týmž příjemcem v "
+"jednom kalendářním dni (§ 4 odst. 4). Ověřte, zda jde o platbu mimo "
+"povinnost podle § 3 odst. 2, nebo požadujte úhradu převodem."
+
+#. module: l10n_cz_invoice
+#: model:ir.model.fields,help:l10n_cz_invoice.field_account_bank_statement_line__l10n_cz_legal_note_manual
+#: model:ir.model.fields,help:l10n_cz_invoice.field_account_move__l10n_cz_legal_note_manual
+msgid ""
+"Free-text statutory note printed on the CZ invoice in addition to any auto-"
+"detected phrase."
+msgstr ""
+"Volný zákonný text tištěný na české faktuře navíc k automaticky zjištěným "
+"formulacím."
+
+#. module: l10n_cz_invoice
+#: model:ir.model.fields,field_description:l10n_cz_invoice.field_account_bank_statement_line__l10n_cz_legal_note_manual
+#: model:ir.model.fields,field_description:l10n_cz_invoice.field_account_move__l10n_cz_legal_note_manual
+msgid "Invoice Legal Note (manual)"
+msgstr "Zákonná poznámka faktury (ručně)"
+
+#. module: l10n_cz_invoice
+#: model:ir.model.fields,field_description:l10n_cz_invoice.field_account_bank_statement_line__l10n_cz_cash_limit_warning
+#: model:ir.model.fields,field_description:l10n_cz_invoice.field_account_payment__l10n_cz_cash_limit_warning
+#: model:ir.model.fields,field_description:l10n_cz_invoice.field_account_payment_register__l10n_cz_cash_limit_warning
+msgid "L10N Cz Cash Limit Warning"
+msgstr ""
+
+#. module: l10n_cz_invoice
+#: model:ir.model.fields,help:l10n_cz_invoice.field_account_bank_statement_line__l10n_cz_legal_notes
+#: model:ir.model.fields,help:l10n_cz_invoice.field_account_move__l10n_cz_legal_notes
+msgid ""
+"Mandatory invoice phrases auto-detected from the taxes and the customer's "
+"country, plus the manual note."
+msgstr ""
+"Povinné formulace na faktuře automaticky zjištěné z daní a země odběratele, "
+"plus ruční poznámka."
+
+#. module: l10n_cz_invoice
+#: model:ir.model,name:l10n_cz_invoice.model_account_payment_register
+msgid "Pay"
+msgstr ""
+
+#. module: l10n_cz_invoice
+#: model:ir.model,name:l10n_cz_invoice.model_account_payment
+msgid "Payments"
+msgstr ""

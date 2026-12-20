@@ -187,7 +187,7 @@ class L10nSkHealth(models.Model):
             "nazov": (company.name or "")[:80],
             "ico": ident["ico"],
             "cislo_platitela": ident["cislo_platitela"],
-            "dic": self._digits(getattr(company, "l10n_sk_dic", ""))[:12],
+            "dic": self._digits(company.income_tax_id)[:12],
             "iban": iban,
         }
         agg = {

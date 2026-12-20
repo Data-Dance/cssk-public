@@ -98,6 +98,30 @@ class TestCzAnnualReconRules(TransactionCase):
         self.assertAlmostEqual(recon.l10n_cz_advances_withheld, 75160.0, 2)
         self.assertAlmostEqual(recon.l10n_cz_overpayment, 1000.0, 2)
 
+    def test_pension_and_life_caps_2023_each_2024_together(self):
+        """§ 15 odst. 5 and 6 ZDP as worded to 2023 capped penzijní spoření
+        and životní pojištění at 24 000 each; § 15a from 2024 caps them at
+        48 000 together. 30 000 + 10 000: 34 000 for 2023, 40 000 for 2024."""
+        employee = create_employee(self.env["hr.employee"].with_company(self.company), {
+            "name": "Penzijni Strop",
+            "company_id": self.company.id,
+            "resource_calendar_id": self.calendar.id,
+            "date_version": date(2023, 1, 1),
+            "contract_date_start": date(2023, 1, 1),
+            "wage": 50000.0,
+            "struct_id": self.structure.id,
+        })
+        for year, expected in ((2023, 34000.0), (2024, 40000.0)):
+            recon = self.env["hr.payroll.cz.annual.tax.recon"].create({
+                "employee_id": employee.id,
+                "company_id": self.company.id,
+                "year": year,
+                "l10n_cz_pension_contrib": 30000.0,
+                "l10n_cz_life_insurance": 10000.0,
+            })
+            recon.action_compute()
+            self.assertAlmostEqual(recon.l10n_cz_nontaxable_total, expected, 2, year)
+
     def test_one_reconciliation_per_employee_and_year(self):
         """The uniqueness rule was a dropped _sql_constraints list on 19.0."""
         from psycopg2 import IntegrityError

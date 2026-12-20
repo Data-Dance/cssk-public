@@ -94,8 +94,40 @@ class TestIncomeTaxBase(AccountTestInvoicingCommon):
         ret.action_compute_lines()
         return ret
 
+    def _set_dic(self, value):
+        """Set the Slovak DIČ, if this install has one.
+
+        This module depends on ``account``, ``mail``, ``l10n_cssk_core`` and
+        ``l10n_cssk_submission_base`` — NOT on ``l10n_sk``, which is what
+        puts ``income_tax_id`` on the company. Production knows that and
+        feature-detects with ``getattr``; the tests wrote the field
+        unconditionally, so the suite raised ``AttributeError`` on a CZ-only
+        install — the very configuration the dependency list promises works.
+
+        Returns whether the field was there, so a caller can assert the DIČ
+        path only where there is a DIČ to assert it with.
+        """
+        if "income_tax_id" not in self.company._fields:
+            return False
+        self.company.income_tax_id = value
+        return True
+
     def _val(self, ret, code):
         return ret.line_ids.filtered(lambda l: l.code == code).value
+
+    def test_a_period_without_a_version_warns(self):
+        """The shared warning, which no longer claims the form is unpublished:
+        it is also shown for a form that exists but is not installed (an SK
+        vzor before 2013, a CZ period before the one structure). Language-
+        independent: the suite runs with sk_SK loaded, so only the warning's
+        presence and the ISO dates are asserted."""
+        draft = self.env["cssk.income.tax.return"].new({
+            "company_id": self.company.id,
+            "date_from": "2010-01-01", "date_to": "2010-12-31"})
+        result = draft._onchange_period_version()
+        self.assertTrue(result and result.get("warning"))
+        self.assertIn("2010-01-01", result["warning"]["message"])
+        self.assertIn("2010-12-31", result["warning"]["message"])
 
     def test_accounting_result_from_pl(self):
         self._post_pl(revenue=2000.0, expense=800.0)
@@ -148,12 +180,17 @@ class TestIncomeTaxBase(AccountTestInvoicingCommon):
         self._post_pl(revenue=2000.0, expense=800.0)
         ret = self._make_return()
         self.company.vat = False
-        self.company.l10n_sk_dic = False
+        self._set_dic(False)
         with self.assertRaises(UserError) as cm:
             ret.action_export_xml()
         self.assertIn("DIČ", str(cm.exception))
-        # a DIČ alone (no VAT number) satisfies the DPPO identification
-        self.company.l10n_sk_dic = "2020317068"
+
+        # A DIČ alone (no VAT number) satisfies the DPPO identification —
+        # assertable only where l10n_sk_base is installed to provide it.
+        # Everywhere else the VAT number is the other accepted half, and that
+        # half must be asserted on every install, not skipped with it.
+        if not self._set_dic("2020317068"):
+            self.company.vat = "SK2020317068"
         ret.action_export_xml()
         self.assertEqual(ret.state, "exported")
 
@@ -164,7 +201,8 @@ class TestIncomeTaxBase(AccountTestInvoicingCommon):
         BEFORE rendering."""
         from unittest.mock import patch
         self._post_pl(revenue=2000.0, expense=800.0)
-        self.company.l10n_sk_dic = "2020317068"
+        if not self._set_dic("2020317068"):
+            self.company.vat = "SK2020317068"   # no l10n_sk_base on this install
         ret = self._make_return()
         Model = type(self.env["cssk.income.tax.return"])
 
@@ -196,3 +234,63 @@ class TestIncomeTaxBase(AccountTestInvoicingCommon):
                 ret2.action_export_xml()
         self.assertFalse(ret2.xml_attachment_id)
         self.assertNotEqual(ret2.state, "exported")
+
+    def test_an_aggregate_may_read_rows_displayed_after_it(self):
+        """Aggregates resolve by dependency, not by display order (1.6.0).
+
+        r130 here sums a supporting table printed BELOW it; before 1.6.0 the
+        formula ran first and failed on a name not yet computed.
+        """
+        Def = self.env["cssk.income.tax.line.def"]
+        self.version.line_def_ids.filtered(lambda d: d.code == "r130").write(
+            {"kind": "aggregate", "aggregate_formula": "t03"})
+        for code, seq, kind, agg in (("t01", 900, "manual", None),
+                                     ("t02", 910, "manual", None),
+                                     ("t03", 920, "aggregate", "t01 + t02")):
+            Def.create({"version_id": self.version.id, "code": code,
+                        "name": code, "sequence": seq, "kind": kind,
+                        "aggregate_formula": agg})
+        self._post_pl(revenue=2000.0, expense=800.0)
+        ret = self._make_return()
+        for code, value in (("t01", 100.0), ("t02", 50.0)):
+            ret.line_ids.filtered(lambda l, c=code: l.code == c).write(
+                {"is_overridden": True, "manual_value": value})
+        ret.action_compute_lines()
+        self.assertAlmostEqual(self._val(ret, "t03"), 150.0, 2)
+        self.assertAlmostEqual(self._val(ret, "r130"), 150.0, 2)
+        self.assertAlmostEqual(self._val(ret, "r400"), 1200.0 - 150.0, 2)
+        # display order is untouched
+        self.assertEqual(ret.line_ids.sorted("sequence").mapped("code")[-3:],
+                         ["t01", "t02", "t03"])
+
+    def test_an_aggregate_naming_an_unknown_row_still_fails_loudly(self):
+        self.version.line_def_ids.filtered(lambda d: d.code == "r130").write(
+            {"kind": "aggregate", "aggregate_formula": "nosuchrow + 1"})
+        with self.assertRaises(Exception):
+            self._make_return()
+
+@tagged("post_install", "-at_install")
+class TestProvisionWording(AccountTestInvoicingCommon):
+    """The 591/341 entry is the splatná daň, not a rezerva."""
+
+    def test_the_override_accounts_the_error_names_are_on_the_form(self):
+        from lxml import etree
+        arch = self.env["cssk.income.tax.return"].get_views(
+            [(False, "form")])["views"]["form"]["arch"]
+        root = etree.fromstring(arch)
+        for name in ("provision_expense_account_id",
+                     "provision_payable_account_id"):
+            self.assertTrue(root.xpath("//field[@name='%s']" % name), name)
+
+    def test_the_catalogues_do_not_call_it_a_rezerva(self):
+        """A rezerva (účty 451/459) is a different thing; 591/341 is the
+        splatná daň."""
+        from odoo.tools.misc import file_path
+        for lang in ("sk", "cs"):
+            path = file_path("l10n_cssk_income_tax_base/i18n/%s.po" % lang)
+            with open(path, encoding="utf-8") as handle:
+                msgstrs = [line for line in handle
+                           if line.startswith("msgstr")]
+            self.assertFalse(
+                [m for m in msgstrs if "rezerv" in m.lower()], lang)
+

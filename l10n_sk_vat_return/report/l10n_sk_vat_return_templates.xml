@@ -45,7 +45,7 @@
                     <cislo t-out="company.street2 or ''"/>
                     <psc t-out="company.zip or ''"/>
                     <obec t-out="company.city or ''"/>
-                    <telefon t-out="company.phone or ''"/>
+                    <telefon t-out="company._cssk_form_phone(company.phone)"/>
                     <email t-out="company.email or ''"/>
                 </adresa>
                 <opravnenaOsoba>

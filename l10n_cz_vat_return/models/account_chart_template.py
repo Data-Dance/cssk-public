@@ -32,4 +32,6 @@ class AccountChartTemplate(models.AbstractModel):
             # not exist when super() generated them. Idempotent: it adopts
             # what the first pass made rather than duplicating it.
             companies._cssk_create_historic_vat_taxes()
+            # After the twins, so the position maps them too.
+            companies._cz_ensure_intra_community_position()
         return result

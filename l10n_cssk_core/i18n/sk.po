@@ -44,6 +44,12 @@ msgid "Account Receivable"
 msgstr "Účet pohľadávok"
 
 #. module: l10n_cssk_core
+#: model:ir.model.fields.selection,name:l10n_cssk_core.selection__res_company__cssk_vat_claim_period_basis__accounting_date
+#: model:ir.model.fields.selection,name:l10n_cssk_core.selection__res_config_settings__cssk_vat_claim_period_basis__accounting_date
+msgid "Accounting date"
+msgstr "Dátum účtovania"
+
+#. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_tax_authority__message_needaction
 msgid "Action Needed"
 msgstr "Vyžaduje akciu"
@@ -104,14 +110,19 @@ msgstr "Záznam v adresári obsahujúci názov a adresu tohto úradu."
 msgid ""
 "Adds the accounting menus & report shortcuts that Enterprise ships (general "
 "ledger, journals, aged balances, closing entries). Recommended on Community."
-msgstr "Pridá účtovné menu a skratky výkazov, ktoré poskytuje Enterprise (hlavná kniha, denníky, saldokonto podľa veku, uzávierkové zápisy). Odporúčané na Community."
+msgstr ""
+"Pridá účtovné menu a skratky výkazov, ktoré poskytuje Enterprise (hlavná "
+"kniha, denníky, saldokonto podľa veku, uzávierkové zápisy). Odporúčané na "
+"Community."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_tax_authority__lang
 msgid ""
-"All the emails and documents sent to this contact will be translated in this "
-"language."
-msgstr "Všetky e-maily a dokumenty zaslané tomuto kontaktu budú preložené do tohto jazyka."
+"All the emails and documents sent to this contact will be translated in this"
+" language."
+msgstr ""
+"Všetky e-maily a dokumenty zaslané tomuto kontaktu budú preložené do tohto "
+"jazyka."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_tax_authority__message_attachment_count
@@ -126,7 +137,8 @@ msgstr "Automaticky zaúčtovať prijaté faktúry"
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_tax_authority__autopost_bills
 msgid "Automatically post bills for this trusted partner"
-msgstr "Automaticky zaúčtovať prijaté faktúry pre tohto dôveryhodného partnera"
+msgstr ""
+"Automaticky zaúčtovať prijaté faktúry pre tohto dôveryhodného partnera"
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_tax_authority__available_invoice_template_pdf_report_ids
@@ -198,7 +210,9 @@ msgstr "Odmietnuté"
 msgid ""
 "CZ / SK code derived from the office's country (country_id). Drives the "
 "statutory routing and the per-country record rule."
-msgstr "Kód CZ / SK odvodený z krajiny úradu (country_id). Riadi zákonné smerovanie a pravidlo záznamu podľa krajiny."
+msgstr ""
+"Kód CZ / SK odvodený z krajiny úradu (country_id). Riadi zákonné smerovanie "
+"a pravidlo záznamu podľa krajiny."
 
 #. module: l10n_cssk_core
 #: model:ir.ui.menu,name:l10n_cssk_core.menu_cssk_root
@@ -246,17 +260,19 @@ msgstr "Kód"
 msgid ""
 "Code emitted in the statutory XML submission (FS SR / Finanční správa EPO "
 "identifier of the office)."
-msgstr "Kód uvádzaný v zákonnom XML podaní (identifikátor úradu pre FS SR / EPO Finančnej správy)."
-"Kód vystavený v štatutárnom XML podaní (identifikátor úradu FS SR / Finanční "
-"správa EPO)."
+msgstr ""
+"Kód uvádzaný v zákonnom XML podaní (identifikátor úradu pre FS SR / EPO "
+"Finančnej správy).Kód vystavený v štatutárnom XML podaní (identifikátor "
+"úradu FS SR / Finanční správa EPO)."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_tax_authority__peppol_eas
 msgid ""
 "Code used to identify the Endpoint for BIS Billing 3.0 and its derivatives.\n"
-"             List available at https://docs.peppol.eu/poacc/billing/3.0/"
-"codelist/eas/"
-msgstr "Kód používaný na identifikáciu koncového bodu pre BIS Billing 3.0 a jeho deriváty.\n             Zoznam dostupný na https://docs.peppol.eu/poacc/billing/3.0/codelist/eas/"
+"             List available at https://docs.peppol.eu/poacc/billing/3.0/codelist/eas/"
+msgstr ""
+"Kód používaný na identifikáciu koncového bodu pre BIS Billing 3.0 a jeho deriváty.\n"
+"             Zoznam dostupný na https://docs.peppol.eu/poacc/billing/3.0/codelist/eas/"
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_tax_authority__color
@@ -493,7 +509,10 @@ msgid ""
 "Either customer (not a user), either shared user. Indicated the current "
 "partner is a customer without access or with a limited access created for "
 "sharing data."
-msgstr "Buď zákazník (nie používateľ), alebo zdieľaný používateľ. Označuje, že aktuálny partner je zákazník bez prístupu alebo s obmedzeným prístupom vytvoreným na zdieľanie dát."
+msgstr ""
+"Buď zákazník (nie používateľ), alebo zdieľaný používateľ. Označuje, že "
+"aktuálny partner je zákazník bez prístupu alebo s obmedzeným prístupom "
+"vytvoreným na zdieľanie dát."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_tax_authority__email
@@ -535,12 +554,19 @@ msgstr "Rozšírené účtovné menu (Community)"
 msgid ""
 "Field used to store sanitized phone number. Helps speeding up searches and "
 "comparisons."
-msgstr "Pole na uloženie normalizovaného telefónneho čísla. Pomáha zrýchliť vyhľadávanie a porovnávanie."
+msgstr ""
+"Pole na uloženie normalizovaného telefónneho čísla. Pomáha zrýchliť "
+"vyhľadávanie a porovnávanie."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_statutory_submission_mixin__submitted_attachment_id
 msgid "Filed XML"
 msgstr "Podané XML"
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_res_company__l10n_cssk_fiscal_country_code
+msgid "Fiscal Country Code"
+msgstr "Kód fiškálnej krajiny"
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_tax_authority__fiscal_country_codes
@@ -577,7 +603,9 @@ msgstr "Ikona Font Awesome, napr. fa-tasks"
 msgid ""
 "For a territorial workplace (územní pracoviště), the regional finanční úřad "
 "it belongs to. Empty for the regional offices themselves."
-msgstr "Pre územné pracovisko regionálny daňový úrad, pod ktorý spadá. Pri regionálnych pracoviskách prázdne."
+msgstr ""
+"Pre územné pracovisko regionálny daňový úrad, pod ktorý spadá. Pri "
+"regionálnych pracoviskách prázdne."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_tax_authority__email_formatted
@@ -659,14 +687,18 @@ msgstr "Ak je zaškrtnuté, niektoré správy majú chybu doručenia."
 msgid ""
 "If the email address is on the blacklist, the contact won't receive mass "
 "mailing anymore, from any list"
-msgstr "Ak je e-mailová adresa na čiernej listine, kontakt už nebude dostávať hromadné e-maily zo žiadneho zoznamu"
+msgstr ""
+"Ak je e-mailová adresa na čiernej listine, kontakt už nebude dostávať "
+"hromadné e-maily zo žiadneho zoznamu"
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_tax_authority__phone_sanitized_blacklisted
 msgid ""
-"If the sanitized phone number is on the blacklist, the contact won't receive "
-"mass mailing sms anymore, from any list"
-msgstr "Ak je normalizované telefónne číslo na čiernej listine, kontakt už nebude dostávať hromadné SMS zo žiadneho zoznamu"
+"If the sanitized phone number is on the blacklist, the contact won't receive"
+" mass mailing sms anymore, from any list"
+msgstr ""
+"Ak je normalizované telefónne číslo na čiernej listine, kontakt už nebude "
+"dostávať hromadné SMS zo žiadneho zoznamu"
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_tax_authority__ignore_abnormal_invoice_amount
@@ -709,7 +741,10 @@ msgid ""
 "Indicates if a blacklisted sanitized phone number is a phone number. Helps "
 "distinguish which number is blacklisted             when there is both a "
 "mobile and phone field in a model."
-msgstr "Označuje, či je normalizované telefónne číslo na čiernej listine telefónne číslo. Pomáha rozlíšiť, ktoré číslo je na čiernej listine,             ak má model pole pre mobil aj telefón."
+msgstr ""
+"Označuje, či je normalizované telefónne číslo na čiernej listine telefónne "
+"číslo. Pomáha rozlíšiť, ktoré číslo je na čiernej listine,             ak má"
+" model pole pre mobil aj telefón."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_tax_authority__industry_id
@@ -725,9 +760,12 @@ msgstr "Úplná adresa na jednom riadku"
 #: model:ir.model.fields,help:l10n_cssk_core.field_res_config_settings__module_account_usability
 msgid ""
 "Install OCA account_usability — adds the accounting menus and report "
-"shortcuts Odoo Enterprise provides (general ledger, journals, aged balances, "
-"closing entries…). Recommended on Community editions."
-msgstr "Nainštalujte OCA account_usability — pridá účtovné menu a skratky výkazov, ktoré poskytuje Odoo Enterprise (hlavná kniha, denníky, saldokonto podľa veku, uzávierkové zápisy…). Odporúčané na edíciách Community."
+"shortcuts Odoo Enterprise provides (general ledger, journals, aged balances,"
+" closing entries…). Recommended on Community editions."
+msgstr ""
+"Nainštalujte OCA account_usability — pridá účtovné menu a skratky výkazov, "
+"ktoré poskytuje Odoo Enterprise (hlavná kniha, denníky, saldokonto podľa "
+"veku, uzávierkové zápisy…). Odporúčané na edíciách Community."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_tax_authority__vies_valid
@@ -828,11 +866,12 @@ msgstr "Naposledy upravené dňa"
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_res_company__l10n_cssk_person_type_id
 msgid ""
-"Legal form of the company (legal entity / natural person), used by statutory "
-"reports."
-msgstr "Právna forma spoločnosti (právnická osoba / fyzická osoba), používaná zákonnými výkazmi."
-"Právna forma spoločnosti (právnická osoba / fyzická osoba), používaná v "
-"štatutárnych výkazoch."
+"Legal form of the company (legal entity / natural person), used by statutory"
+" reports."
+msgstr ""
+"Právna forma spoločnosti (právnická osoba / fyzická osoba), používaná "
+"zákonnými výkazmi.Právna forma spoločnosti (právnická osoba / fyzická "
+"osoba), používaná v štatutárnych výkazoch."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_statutory_footprint_line__code
@@ -1023,9 +1062,10 @@ msgstr "Typy osôb / subjektov"
 msgid ""
 "Person / entity type of the partner. Drives statutory classification (e.g. "
 "control-statement section selection)."
-msgstr "Typ osoby / subjektu partnera. Riadi zákonnú klasifikáciu (napr. výber sekcie kontrolného výkazu)."
-"Typ osoby / subjektu partnera. Riadi štatutárnu klasifikáciu (napr. výber "
-"sekcie kontrolného výkazu)."
+msgstr ""
+"Typ osoby / subjektu partnera. Riadi zákonnú klasifikáciu (napr. výber "
+"sekcie kontrolného výkazu).Typ osoby / subjektu partnera. Riadi štatutárnu "
+"klasifikáciu (napr. výber sekcie kontrolného výkazu)."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_tax_authority__phone
@@ -1143,7 +1183,8 @@ msgstr "Poradie"
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_tax_authority__use_partner_credit_limit
 msgid "Set a value greater than 0.0 to activate a credit limit check"
-msgstr "Nastavte hodnotu väčšiu ako 0,0 na aktiváciu kontroly úverového limitu"
+msgstr ""
+"Nastavte hodnotu väčšiu ako 0,0 na aktiváciu kontroly úverového limitu"
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_tax_authority__partner_share
@@ -1182,9 +1223,11 @@ msgstr "Špecifický symbol"
 msgid ""
 "Stable technical code, e.g. SK-BA-1 / CZ-1. Referenced by country data and "
 "statements; do not change after a statement references it."
-msgstr "Stabilný technický kód, napr. SK-BA-1 / CZ-1. Odkazujú naň dáta krajín a výkazy; po prvom odkaze z výkazu ho nemeňte."
-"Stabilný technický kód, napr. SK-BA-1 / CZ-1. Odkazovaný údajmi krajín a "
-"výkazmi; po odkázaní výkazom nemeňte."
+msgstr ""
+"Stabilný technický kód, napr. SK-BA-1 / CZ-1. Odkazujú naň dáta krajín a "
+"výkazy; po prvom odkaze z výkazu ho nemeňte.Stabilný technický kód, napr. "
+"SK-BA-1 / CZ-1. Odkazovaný údajmi krajín a výkazmi; po odkázaní výkazom "
+"nemeňte."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_person_type__code
@@ -1208,7 +1251,11 @@ msgid ""
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
-msgstr "Stav podľa aktivít\nPo termíne: Termín už uplynul\nDnes: Dátum aktivity je dnes\nNaplánované: Budúce aktivity."
+msgstr ""
+"Stav podľa aktivít\n"
+"Po termíne: Termín už uplynul\n"
+"Dnes: Dátum aktivity je dnes\n"
+"Naplánované: Budúce aktivity."
 
 #. module: l10n_cssk_core
 #: model:ir.model,name:l10n_cssk_core.model_cssk_statutory_footprint_line
@@ -1316,14 +1363,35 @@ msgstr "Označenie DIČ"
 msgid ""
 "Tax office this company files its statutory returns to. Used as the "
 "addressee in DPH / KV·KH / FS XML exports."
-msgstr "Daňový úrad, ktorému táto spoločnosť podáva svoje zákonné priznania. Použije sa ako adresát v XML exportoch DPH / KV·KH / FS."
-"Daňový úrad, ktorému táto spoločnosť podáva svoje štatutárne priznania. "
-"Použije sa ako adresát v exportoch DPH / KV·KH / FS XML."
+msgstr ""
+"Daňový úrad, ktorému táto spoločnosť podáva svoje zákonné priznania. Použije"
+" sa ako adresát v XML exportoch DPH / KV·KH / FS.Daňový úrad, ktorému táto "
+"spoločnosť podáva svoje štatutárne priznania. Použije sa ako adresát v "
+"exportoch DPH / KV·KH / FS XML."
 
 #. module: l10n_cssk_core
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_core.res_config_settings_view_form_cssk
 msgid "Tax office used by default on statutory filings for this company."
-msgstr "Daňový úrad používaný ako predvolený pre zákonné podania tejto spoločnosti."
+msgstr ""
+"Daňový úrad používaný ako predvolený pre zákonné podania tejto spoločnosti."
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields.selection,name:l10n_cssk_core.selection__res_company__cssk_vat_claim_period_basis__tax_point
+#: model:ir.model.fields.selection,name:l10n_cssk_core.selection__res_config_settings__cssk_vat_claim_period_basis__tax_point
+msgid "Taxable supply date"
+msgstr "Dátum zdaniteľného plnenia"
+
+#. module: l10n_cssk_core
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_core.res_config_settings_view_form_cssk
+msgid ""
+"The date that puts a vendor bill into a VAT period on the VAT return and the"
+" control statement. Taxable supply date: for books locked early, where a "
+"bill booked in the open period still belongs to the closed one."
+msgstr ""
+"Dátum, podľa ktorého sa dodávateľská faktúra zaradí do obdobia DPH v daňovom"
+" priznaní a kontrolnom výkaze. Dátum zdaniteľného plnenia: pre skoro "
+"zamykané účtovníctvo, kde faktúra zaúčtovaná do otvoreného obdobia ešte "
+"patrí do zamknutého."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_tax_authority__vat
@@ -1331,7 +1399,9 @@ msgid ""
 "The Tax Identification Number. Values here will be validated based on the "
 "country format. You can use '/' to indicate that the partner is not subject "
 "to tax."
-msgstr "Daňové identifikačné číslo. Hodnoty tu budú overené podľa formátu krajiny. Pomocou „/“ môžete označiť, že partner nie je platiteľom dane."
+msgstr ""
+"Daňové identifikačné číslo. Hodnoty tu budú overené podľa formátu krajiny. "
+"Pomocou „/“ môžete označiť, že partner nie je platiteľom dane."
 
 #. module: l10n_cssk_core
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_core.view_account_invoice_filter_cssk
@@ -1364,19 +1434,23 @@ msgstr "Kód typu osoby musí byť v rámci krajiny jedinečný."
 msgid ""
 "The registry number of the company. Use it if it is different from the Tax "
 "ID. It must be unique across all partners of a same country"
-msgstr "Identifikačné číslo spoločnosti (IČO). Použite, ak sa líši od DIČ. Musí byť jedinečné medzi všetkými partnermi rovnakej krajiny"
+msgstr ""
+"Identifikačné číslo spoločnosti (IČO). Použite, ak sa líši od DIČ. Musí byť "
+"jedinečné medzi všetkými partnermi rovnakej krajiny"
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_tax_authority__property_stock_customer
 msgid ""
 "The stock location used as destination when sending goods to this contact."
-msgstr "Skladové umiestnenie použité ako cieľ pri odosielaní tovaru tomuto kontaktu."
+msgstr ""
+"Skladové umiestnenie použité ako cieľ pri odosielaní tovaru tomuto kontaktu."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_tax_authority__property_stock_supplier
 msgid ""
 "The stock location used as source when receiving goods from this contact."
-msgstr "Skladové umiestnenie použité ako zdroj pri príjme tovaru od tohto kontaktu."
+msgstr ""
+"Skladové umiestnenie použité ako zdroj pri príjme tovaru od tohto kontaktu."
 
 #. module: l10n_cssk_core
 #: model:ir.model.constraint,message:l10n_cssk_core.constraint_cssk_tax_authority_uniq_code_per_country
@@ -1388,7 +1462,9 @@ msgstr "Kód daňového úradu musí byť v rámci krajiny jedinečný."
 msgid ""
 "There can be several users related to the same partner. When a single user "
 "is needed, this field attempts to find the most appropriate one."
-msgstr "K tomu istému partnerovi môže byť priradených viac používateľov. Ak je potrebný jeden používateľ, toto pole sa pokúsi nájsť najvhodnejšieho."
+msgstr ""
+"K tomu istému partnerovi môže byť priradených viac používateľov. Ak je "
+"potrebný jeden používateľ, toto pole sa pokúsi nájsť najvhodnejšieho."
 
 #. module: l10n_cssk_core
 #. odoo-python
@@ -1399,9 +1475,11 @@ msgstr "Neexistuje exportované XML na odoslanie."
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_tax_authority__email_normalized
 msgid ""
-"This field is used to search on email address as the primary email field can "
-"contain more than strictly an email address."
-msgstr "Toto pole slúži na vyhľadávanie podľa e-mailovej adresy, pretože hlavné pole e-mailu môže obsahovať viac než len e-mailovú adresu."
+"This field is used to search on email address as the primary email field can"
+" contain more than strictly an email address."
+msgstr ""
+"Toto pole slúži na vyhľadávanie podľa e-mailovej adresy, pretože hlavné pole"
+" e-mailu môže obsahovať viac než len e-mailovú adresu."
 
 #. module: l10n_cssk_core
 #. odoo-python
@@ -1415,7 +1493,10 @@ msgstr "Toto podanie nepodporuje opravné podania."
 msgid ""
 "This filing was marked submitted on %s and is locked. Reset it to draft if "
 "you really need to re-export or recompute (the filed copy is preserved)."
-msgstr "Toto podanie bolo označené ako odoslané dňa %s a je uzamknuté. Ak naozaj potrebujete znovu exportovať alebo prepočítať, vráťte ho do konceptu (podaná kópia zostane zachovaná)."
+msgstr ""
+"Toto podanie bolo označené ako odoslané dňa %s a je uzamknuté. Ak naozaj "
+"potrebujete znovu exportovať alebo prepočítať, vráťte ho do konceptu (podaná"
+" kópia zostane zachovaná)."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_tax_authority__tz
@@ -1467,7 +1548,9 @@ msgstr "Typ výnimky aktivity v zázname."
 msgid ""
 "Unique identifier used by the BIS Billing 3.0 and its derivatives, also "
 "known as 'Endpoint ID'."
-msgstr "Jedinečný identifikátor používaný BIS Billing 3.0 a jeho derivátmi, známy aj ako „Endpoint ID“."
+msgstr ""
+"Jedinečný identifikátor používaný BIS Billing 3.0 a jeho derivátmi, známy aj"
+" ako „Endpoint ID“."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_tax_authority__barcode
@@ -1496,9 +1579,17 @@ msgstr "Variabilný symbol"
 msgid ""
 "Variable symbol — pairs the payment with the invoice (usually the invoice "
 "number, digits only)."
-msgstr "Variabilný symbol — páruje platbu s faktúrou (zvyčajne číslo faktúry, len číslice)."
-"Variabilný symbol — páruje platbu s faktúrou (obvykle číslo faktúry, len "
-"číslice)."
+msgstr ""
+"Variabilný symbol — páruje platbu s faktúrou (zvyčajne číslo faktúry, len "
+"číslice).Variabilný symbol — páruje platbu s faktúrou (obvykle číslo "
+"faktúry, len číslice)."
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_res_company__cssk_vat_claim_period_basis
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_res_config_settings__cssk_vat_claim_period_basis
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_core.res_config_settings_view_form_cssk
+msgid "VAT period of received documents"
+msgstr "Obdobie DPH prijatých dokladov"
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_tax_authority__property_stock_supplier
@@ -1534,12 +1625,33 @@ msgstr "História komunikácie z webu"
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_tax_authority__tz
 msgid ""
-"When printing documents and exporting/importing data, time values are "
-"computed according to this timezone.\n"
+"When printing documents and exporting/importing data, time values are computed according to this timezone.\n"
 "If the timezone is not set, UTC (Coordinated Universal Time) is used.\n"
-"Anywhere else, time values are computed according to the time offset of your "
-"web client."
-msgstr "Pri tlači dokumentov a exporte/importe dát sa časové hodnoty počítajú podľa tohto časového pásma.\nAk časové pásmo nie je nastavené, použije sa UTC (koordinovaný svetový čas).\nVšade inde sa časové hodnoty počítajú podľa časového posunu vášho webového klienta."
+"Anywhere else, time values are computed according to the time offset of your web client."
+msgstr ""
+"Pri tlači dokumentov a exporte/importe dát sa časové hodnoty počítajú podľa tohto časového pásma.\n"
+"Ak časové pásmo nie je nastavené, použije sa UTC (koordinovaný svetový čas).\n"
+"Všade inde sa časové hodnoty počítajú podľa časového posunu vášho webového klienta."
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,help:l10n_cssk_core.field_res_company__cssk_vat_claim_period_basis
+#: model:ir.model.fields,help:l10n_cssk_core.field_res_config_settings__cssk_vat_claim_period_basis
+msgid ""
+"Which date puts a vendor bill, refund or receipt into a VAT period on the VAT return and the control statement.\n"
+"\n"
+"Accounting date: the deduction is reported in the period the document is booked.\n"
+"\n"
+"Taxable supply date: the document's Taxable Supply Date names the period, whatever its accounting date. For books that are locked early, where a bill arriving after the lock is booked in the open period and its VAT still belongs to the closed one. The Delivery Date, where filled in, is then the date of supply printed on the control statement and the date that decides the VAT rate.\n"
+"\n"
+"A 'VAT period declared' date on the document wins over both. Customer invoices always follow their taxable supply date."
+msgstr ""
+"Dátum, podľa ktorého sa dodávateľská faktúra, dobropis alebo príjmový doklad zaradí do obdobia DPH v daňovom priznaní a kontrolnom výkaze.\n"
+"\n"
+"Dátum účtovania: odpočítanie dane sa vykáže v období, v ktorom je doklad zaúčtovaný.\n"
+"\n"
+"Dátum zdaniteľného plnenia: obdobie určuje dátum zdaniteľného plnenia dokladu bez ohľadu na dátum účtovania. Pre účtovníctvo, ktoré sa zamyká skoro: faktúra doručená po zamknutí sa zaúčtuje do otvoreného obdobia, ale jej DPH patrí do zamknutého. Dátum dodania, ak je vyplnený, je potom dátum dodania uvedený v kontrolnom výkaze a dátum, podľa ktorého sa určí sadzba dane.\n"
+"\n"
+"Pole „Deklarované obdobie DPH“ na doklade má prednosť pred oboma. Odberateľské faktúry sa vždy riadia dátumom zdaniteľného plnenia."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_statutory_footprint_line__wizard_id
@@ -1563,15 +1675,14 @@ msgstr "PSČ"
 msgid ""
 "[(Total Receivable/Total Revenue) * number of days since the first invoice] "
 "for this customer"
-msgstr "[(Celkové pohľadávky / celkové tržby) * počet dní od prvej faktúry] pre tohto zákazníka"
+msgstr ""
+"[(Celkové pohľadávky / celkové tržby) * počet dní od prvej faktúry] pre "
+"tohto zákazníka"
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_tax_authority__invoice_edi_format
 msgid "eInvoice format"
 msgstr "Formát eFaktúry"
-
-#~ msgid "Tax Authority (daňový úrad / finanční úřad)"
-#~ msgstr "Daňový úrad"
 
 #. module: l10n_cssk_core
 #. odoo-python
@@ -1743,9 +1854,9 @@ msgid ""
 "                produces for the same period land here, so they can be put to\n"
 "                the accountant who filed them and the answer kept."
 msgstr ""
-"Rozdiely medzi migrovaným podaním a tým, čo pre rovnaké obdobie\n "
-"produkuje účtovníctvo, sa objavia tu, aby ich bolo možné\n položiť "
-"účtovníkovi, ktorý ich podal, a odpoveď uchovať."
+"Rozdiely medzi migrovaným podaním a tým, čo pre rovnaké obdobie\n"
+" produkuje účtovníctvo, sa objavia tu, aby ich bolo možné\n"
+" položiť účtovníkovi, ktorý ich podal, a odpoveď uchovať."
 
 #. module: l10n_cssk_core
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_core.view_cssk_filing_discrepancy_search
@@ -1759,10 +1870,9 @@ msgid ""
 " latest one; after a reset → recompute → resubmit cycle the previously-filed"
 " copies stay reachable here."
 msgstr ""
-"Každé XML, ktoré bolo pre toto podanie kedy označené ako podané. "
-"„Podané XML“ je to najnovšie; po cykle vrátenie → prepočet → "
-"opätovné podanie tu zostávajú dostupné aj predchádzajúce podané "
-"kópie."
+"Každé XML, ktoré bolo pre toto podanie kedy označené ako podané. „Podané "
+"XML“ je to najnovšie; po cykle vrátenie → prepočet → opätovné podanie tu "
+"zostávajú dostupné aj predchádzajúce podané kópie."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_filing_discrepancy__filed
@@ -1830,9 +1940,8 @@ msgid ""
 "Identifier of the import batch or source document this filing was "
 "materialised from, so a figure can be traced back to what produced it."
 msgstr ""
-"Identifikátor importnej dávky alebo zdrojového dokladu, z ktorého "
-"bolo podanie zhmotnené, aby sa číslo dalo vystopovať k tomu, čo ho "
-"vytvorilo."
+"Identifikátor importnej dávky alebo zdrojového dokladu, z ktorého bolo "
+"podanie zhmotnené, aby sa číslo dalo vystopovať k tomu, čo ho vytvorilo."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_res_config_settings__module_account_financial_report
@@ -1887,9 +1996,8 @@ msgid ""
 "compare against. This is not a difference of zero — the period was never "
 "imported."
 msgstr ""
-"Pre %(df)s – %(dt)s neexistujú žiadne účtovné dáta, takže nie je s "
-"čím porovnávať. Nejde o nulový rozdiel — obdobie nebolo nikdy "
-"importované."
+"Pre %(df)s – %(dt)s neexistujú žiadne účtovné dáta, takže nie je s čím "
+"porovnávať. Nejde o nulový rozdiel — obdobie nebolo nikdy importované."
 
 #. module: l10n_cssk_core
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_core.view_cssk_filing_discrepancy_form
@@ -1913,8 +2021,8 @@ msgid ""
 "Only Accounting administrators (group 'Accounting / Administrator') may "
 "reset a statutory filing to draft."
 msgstr ""
-"Vrátiť zákonné podanie do stavu návrh môžu len správcovia "
-"účtovníctva (skupina „Účtovníctvo / Správca“)."
+"Vrátiť zákonné podanie do stavu návrh môžu len správcovia účtovníctva "
+"(skupina „Účtovníctvo / Správca“)."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields.selection,name:l10n_cssk_core.selection__cssk_filing_discrepancy__kind__only_filed
@@ -1992,8 +2100,8 @@ msgid ""
 "Set where one record stands for many rows — it says how many and why they "
 "are one fact rather than several."
 msgstr ""
-"Nastavené tam, kde jeden záznam zastupuje viac riadkov — hovorí, "
-"koľko ich je a prečo sú jedným faktom, nie viacerými."
+"Nastavené tam, kde jeden záznam zastupuje viac riadkov — hovorí, koľko ich "
+"je a prečo sú jedným faktom, nie viacerými."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_statutory_submission_mixin__legacy_reference
@@ -2032,7 +2140,9 @@ msgstr "Stále sa líši"
 msgid ""
 "The %(form)s XML failed schema validation:\n"
 "%(err)s"
-msgstr "XML %(form)s neprešlo validáciou voči schéme:\n%(err)s"
+msgstr ""
+"XML %(form)s neprešlo validáciou voči schéme:\n"
+"%(err)s"
 
 #. module: l10n_cssk_core
 #. odoo-python
@@ -2040,7 +2150,9 @@ msgstr "XML %(form)s neprešlo validáciou voči schéme:\n%(err)s"
 msgid ""
 "The %(form)s failed kontrolné pravidlá:\n"
 "%(details)s"
-msgstr "%(form)s neprešiel kontrolnými pravidlami:\n%(details)s"
+msgstr ""
+"%(form)s neprešiel kontrolnými pravidlami:\n"
+"%(details)s"
 
 #. module: l10n_cssk_core
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_core.view_cssk_filing_discrepancy_form
@@ -2059,8 +2171,8 @@ msgid ""
 "The other half of a classification disagreement: the row that carries the "
 "same amount on the other side."
 msgstr ""
-"Druhá polovica nezhody v zatriedení: riadok, ktorý nesie rovnakú "
-"sumu na druhej strane."
+"Druhá polovica nezhody v zatriedení: riadok, ktorý nesie rovnakú sumu na "
+"druhej strane."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_filing_discrepancy__stale
@@ -2069,9 +2181,9 @@ msgid ""
 "deleted: a deleted item that somebody resolved looks exactly like one nobody"
 " ever saw."
 msgstr ""
-"Riadok sa už nelíši alebo sa už vôbec nevyskytuje. Ponechaný "
-"namiesto zmazania: zmazaná položka, ktorú niekto vyriešil, vyzerá "
-"presne ako tá, ktorú nikto nikdy nevidel."
+"Riadok sa už nelíši alebo sa už vôbec nevyskytuje. Ponechaný namiesto "
+"zmazania: zmazaná položka, ktorú niekto vyriešil, vyzerá presne ako tá, "
+"ktorú nikto nikdy nevidel."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_filing_discrepancy__code
@@ -2079,8 +2191,8 @@ msgid ""
 "The row: a line code on a coded form, or the section and identity of a row "
 "on a document-based one."
 msgstr ""
-"Riadok: kód riadku na kódovanom formulári, alebo oddiel a identita "
-"riadku na dokladovom."
+"Riadok: kód riadku na kódovanom formulári, alebo oddiel a identita riadku na"
+" dokladovom."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_filing_discrepancy__legacy_source
@@ -2146,8 +2258,7 @@ msgid ""
 "What the accountant said, and anything else worth keeping. Survives a "
 "recompute."
 msgstr ""
-"Čo povedal účtovník a čokoľvek iné, čo stojí za uchovanie. Prežije "
-"prepočet."
+"Čo povedal účtovník a čokoľvek iné, čo stojí za uchovanie. Prežije prepočet."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_filing_discrepancy__filed
@@ -2165,8 +2276,8 @@ msgid ""
 "Where the filing came from, e.g. 'PREMIER', 'Money S4', 'i6', 'MRP' — or how"
 " it was captured if by hand."
 msgstr ""
-"Odkiaľ podanie pochádza, napr. „PREMIER“, „Money S4“, „i6“, „MRP“ — "
-"alebo ako bolo zachytené, ak ručne."
+"Odkiaľ podanie pochádza, napr. „PREMIER“, „Money S4“, „i6“, „MRP“ — alebo "
+"ako bolo zachytené, ak ručne."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_res_company__l10n_cssk_closing_journal_ids
@@ -2248,9 +2359,9 @@ msgid ""
 "agreement nor error: a KV is a proper subset of the priznanie, and the VAT "
 "base legitimately diverges from účtovná trieda 60. Reported, never flagged."
 msgstr ""
-"„Rozdiel je očakávaný“ a „Informatívne“ nie sú ani zhoda, ani chyba: "
-"KV je vlastnou podmnožinou priznania a základ dane sa oprávnene líši "
-"od účtovnej triedy 60. Vykazuje sa, nikdy sa neoznačuje."
+"„Rozdiel je očakávaný“ a „Informatívne“ nie sú ani zhoda, ani chyba: KV je "
+"vlastnou podmnožinou priznania a základ dane sa oprávnene líši od účtovnej "
+"triedy 60. Vykazuje sa, nikdy sa neoznačuje."
 
 #. module: l10n_cssk_core
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_core.view_cssk_filing_discrepancy_form
@@ -2260,9 +2371,9 @@ msgid ""
 "                        opposite direction is impossible, and only that is\n"
 "                        flagged."
 msgstr ""
-"Medzera v tomto smere je štrukturálna, nie chybová: KV je\n vlastnou "
-"podmnožinou priznania. Nemožný je len opačný\n smer a označuje sa "
-"len ten."
+"Medzera v tomto smere je štrukturálna, nie chybová: KV je\n"
+" vlastnou podmnožinou priznania. Nemožný je len opačný\n"
+" smer a označuje sa len ten."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields.selection,name:l10n_cssk_core.selection__cssk_filing_discrepancy__kind__ok
@@ -2325,9 +2436,10 @@ msgid ""
 "                        without výnos, accruals the reverse — so a difference\n"
 "                        here is not by itself a finding."
 msgstr ""
-"Vykazuje sa, nikdy sa neoznačuje. Obe strany sa oprávnene\n líšia — "
-"prijaté preddavky vytvárajú daňovú povinnosť\n bez výnosu, časové "
-"rozlíšenie naopak — takže rozdiel\n tu sám osebe nie je nálezom."
+"Vykazuje sa, nikdy sa neoznačuje. Obe strany sa oprávnene\n"
+" líšia — prijaté preddavky vytvárajú daňovú povinnosť\n"
+" bez výnosu, časové rozlíšenie naopak — takže rozdiel\n"
+" tu sám osebe nie je nálezom."
 
 #. module: l10n_cssk_core
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_core.view_cssk_filing_discrepancy_search
@@ -2430,7 +2542,6 @@ msgstr "Riadok porovnania podané vs vypočítané"
 msgid "statement"
 msgstr "výkaz"
 
-
 #. module: l10n_cssk_core
 #: model:ir.model,name:l10n_cssk_core.model_cssk_filing_comparison
 msgid "Filed vs Computed Comparison"
@@ -2439,11 +2550,11 @@ msgstr "Porovnanie podané vs vypočítané"
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_filing_comparison__basis
 msgid ""
-"What the right-hand side of every row holds. The same filing is "
-"compared against more than one, and they are separate comparisons."
+"What the right-hand side of every row holds. The same filing is compared "
+"against more than one, and they are separate comparisons."
 msgstr ""
-"Čo obsahuje pravá strana každého riadku. To isté podanie sa "
-"porovnáva s viacerými stranami a sú to samostatné porovnania."
+"Čo obsahuje pravá strana každého riadku. To isté podanie sa porovnáva s "
+"viacerými stranami a sú to samostatné porovnania."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_filing_comparison__line_ids
@@ -2465,13 +2576,12 @@ msgstr "Zistenia"
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_filing_comparison__finding_count
 msgid ""
-"Rows that really disagree. A structural gap ('Difference is "
-"expected') and an informational row are not counted — they are "
-"neither agreement nor error."
+"Rows that really disagree. A structural gap ('Difference is expected') and "
+"an informational row are not counted — they are neither agreement nor error."
 msgstr ""
 "Riadky, ktoré sa naozaj nezhodujú. Štrukturálna medzera („Rozdiel je "
-"očakávaný“) ani informatívny riadok sa nepočítajú — nie sú ani "
-"zhodou, ani chybou."
+"očakávaný“) ani informatívny riadok sa nepočítajú — nie sú ani zhodou, ani "
+"chybou."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_filing_comparison__open_count
@@ -2491,13 +2601,13 @@ msgstr "Zodpovedané"
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_filing_comparison__state
 msgid ""
-"Derived from the rows and never set by hand: a summary somebody "
-"could type would drift from what it summarises. Whether a human has "
-"ACCEPTED the comparison is the separate sign-off."
+"Derived from the rows and never set by hand: a summary somebody could type "
+"would drift from what it summarises. Whether a human has ACCEPTED the "
+"comparison is the separate sign-off."
 msgstr ""
-"Odvodené z riadkov a nikdy nenastavované ručne: súhrn, ktorý by "
-"niekto napísal, by sa odchýlil od toho, čo zhŕňa. Či človek "
-"porovnanie PRIJAL, hovorí samostatné schválenie."
+"Odvodené z riadkov a nikdy nenastavované ručne: súhrn, ktorý by niekto "
+"napísal, by sa odchýlil od toho, čo zhŕňa. Či človek porovnanie PRIJAL, "
+"hovorí samostatné schválenie."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields.selection,name:l10n_cssk_core.selection__cssk_filing_comparison__state__clean
@@ -2555,11 +2665,11 @@ msgstr "Výsledok"
 #. module: l10n_cssk_core
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_core.view_cssk_filing_comparison_form
 msgid ""
-"The status above is computed from the rows. It says nobody still has "
-"to answer anything — not that anybody has looked."
+"The status above is computed from the rows. It says nobody still has to "
+"answer anything — not that anybody has looked."
 msgstr ""
-"Stav vyššie je vypočítaný z riadkov. Hovorí, že už nikto nemusí na "
-"nič odpovedať — nie že sa naň niekto pozrel."
+"Stav vyššie je vypočítaný z riadkov. Hovorí, že už nikto nemusí na nič "
+"odpovedať — nie že sa naň niekto pozrel."
 
 #. module: l10n_cssk_core
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_core.view_cssk_filing_comparison_search
@@ -2585,17 +2695,43 @@ msgstr "Zatiaľ nebolo spustené žiadne porovnanie."
 #. module: l10n_cssk_core
 #: model:ir.actions.act_window,help:l10n_cssk_core.action_cssk_filing_comparison
 msgid ""
-"One entry per migrated filing put beside what the ledger produces "
-"for the same period. The status is computed from the rows, so this "
-"answers \"how much of the migration landed\" without opening any of "
-"them."
+"One entry per migrated filing put beside what the ledger produces for the "
+"same period. The status is computed from the rows, so this answers \"how "
+"much of the migration landed\" without opening any of them."
 msgstr ""
-"Jeden záznam na každé migrované podanie postavené vedľa toho, čo pre "
-"rovnaké obdobie produkuje účtovníctvo. Stav sa počíta z riadkov, "
-"takže odpovedá na otázku „koľko z migrácie sa podarilo“ bez toho, "
-"aby ste ktorýkoľvek z nich otvorili."
+"Jeden záznam na každé migrované podanie postavené vedľa toho, čo pre rovnaké"
+" obdobie produkuje účtovníctvo. Stav sa počíta z riadkov, takže odpovedá na "
+"otázku „koľko z migrácie sa podarilo“ bez toho, aby ste ktorýkoľvek z nich "
+"otvorili."
 
 #. module: l10n_cssk_core
 #: model:ir.ui.menu,name:l10n_cssk_core.menu_cssk_filing_discrepancy
 msgid "Rows to review"
 msgstr "Riadky na posúdenie"
+
+#. module: l10n_cssk_core
+#: model:cssk.person.type,name:l10n_cssk_core.cz_person_type_po
+#: model:cssk.person.type,name:l10n_cssk_core.sk_person_type_po
+msgid "Legal entity"
+msgstr "Právnická osoba"
+
+#. module: l10n_cssk_core
+#: model:cssk.person.type,name:l10n_cssk_core.cz_person_type_fo
+#: model:cssk.person.type,name:l10n_cssk_core.sk_person_type_fo
+msgid "Natural person"
+msgstr "Fyzická osoba"
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,help:l10n_cssk_core.field_cssk_tax_authority__l10n_cssk_registry_by_country_view
+#: model:ir.model.fields,help:l10n_cssk_core.field_res_partner__l10n_cssk_registry_by_country_view
+#: model:ir.model.fields,help:l10n_cssk_core.field_res_users__l10n_cssk_registry_by_country_view
+msgid ""
+"Technical: the country module of this partner's country (l10n_cz, l10n_sk) "
+"is installed and already shows the IČO next to the VAT number, so this "
+"module does not show it there a second time."
+msgstr ""
+"Technické: modul krajiny partnera (l10n_cz, l10n_sk) je nainštalovaný a IČO "
+"už zobrazuje vedľa IČ DPH, preto ho tento modul nezobrazuje druhýkrát."
+
+#~ msgid "Tax Authority (daňový úrad / finanční úřad)"
+#~ msgstr "Daňový úrad"

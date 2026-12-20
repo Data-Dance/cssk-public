@@ -276,9 +276,18 @@ class HrPayrollCzAnnualTaxRecon(models.Model):
         bonus_paid = sums["CHILDBONUS"] + self.l10n_cz_prev_bonus_paid
 
         # -- §15 non-taxable parts (union dues / education repealed from 2024) --
-        pension_life = min(
-            self.l10n_cz_pension_contrib + self.l10n_cz_life_insurance,
-            self._l10n_cz_rule_parameter("l10n_cz_pension_max_year"))
+        pension_cap = self._l10n_cz_rule_parameter("l10n_cz_pension_max_year")
+        if self.year < 2024:
+            # § 15 odst. 5 and 6 ZDP as worded to 2023: penzijní spoření and
+            # životní pojištění each had their own cap, which the 2023 value
+            # of the parameter holds
+            pension_life = (min(self.l10n_cz_pension_contrib, pension_cap)
+                            + min(self.l10n_cz_life_insurance, pension_cap))
+        else:
+            # § 15a ZDP from 2024: one cap for the products together
+            pension_life = min(
+                self.l10n_cz_pension_contrib + self.l10n_cz_life_insurance,
+                pension_cap)
         mortgage = min(
             self.l10n_cz_mortgage_interest,
             self._l10n_cz_rule_parameter("l10n_cz_mortgage_max_year"))

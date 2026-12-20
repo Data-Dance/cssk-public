@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_l10n_cz_selected_car_user,l10n.cz.selected.car user,model_l10n_cz_selected_car,account.group_account_invoice,1,1,1,0
+access_l10n_cz_selected_car_manager,l10n.cz.selected.car manager,model_l10n_cz_selected_car,account.group_account_manager,1,1,1,1
+access_l10n_cz_selected_car_readonly,l10n.cz.selected.car readonly,model_l10n_cz_selected_car,account.group_account_readonly,1,0,0,0

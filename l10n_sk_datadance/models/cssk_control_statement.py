@@ -1,7 +1,7 @@
 # Copyright 2026 Data Dance s.r.o.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 """KV statement → reconcile-with-priznanie action (umbrella: both modules present)."""
-from odoo import _, models
+from odoo import _, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.misc import format_amount
 
@@ -10,6 +10,20 @@ _ICON = {"ok": "✅", "subset": "ℹ️", "over": "⚠️"}
 
 class CSSKControlStatement(models.Model):
     _inherit = "cssk.control.statement"
+
+    # For the buttons: the forms are shared with the Czech suite. The related
+    # of the 19.0 base modules is not on this series.
+    l10n_sk_country_code = fields.Char(related="country_id.code")
+
+    def _l10n_sk_check_slovak_filing(self):
+        """The comparison reads Slovak rows; on another country's filing it
+        would compare figures that mean something else."""
+        if self.country_id.code != "SK":
+            raise UserError(_(
+                "This comparison is for Slovak filings. %(name)s belongs to "
+                "a company filing in %(country)s.",
+                name=self.display_name,
+                country=self.country_id.name or "?"))
 
     def _find_vat_return(self):
         """The computed DPH return covering this KV period (exact match first)."""
@@ -28,6 +42,7 @@ class CSSKControlStatement(models.Model):
     def action_reconcile_dph(self):
         """Porovnanie KV ↔ DPH priznanie — posts the result to the chatter."""
         self.ensure_one()
+        self._l10n_sk_check_slovak_filing()
         vat_return = self._find_vat_return()
         if not vat_return:
             raise UserError(_(

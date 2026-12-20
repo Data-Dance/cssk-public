@@ -25,3 +25,23 @@ class ResConfigSettings(models.TransientModel):
     module_l10n_cz_sale_order_advance_invoice = fields.Boolean(
         string="Advance invoices (zálohové faktury)"
     )
+
+    # Published modules a company may or may not want. Toggles, not
+    # dependencies: each brings its own engine that not every company
+    # should get with the statutory core. Of the switches 19.0 has, the ones
+    # whose module exists on this series.
+    module_l10n_cz_fiscal_year_closing = fields.Boolean(
+        string="Účetní závěrka (701/702/710)"
+    )
+    module_account_invoice_ai_extract = fields.Boolean(
+        string="Vytěžování přijatých faktur (AI)"
+    )
+    module_l10n_cz_vehicle_expense = fields.Boolean(
+        string="Vybraný osobní automobil (§ 72 odst. 3 ZDPH, § 30e ZDP)"
+    )
+    module_l10n_cz_vehicle_logbook = fields.Boolean(
+        string="Kniha jízd a cestovní příkazy"
+    )
+    module_l10n_cz_withholding = fields.Boolean(
+        string="Daň vybíraná srážkou (DPSVD2, DPSHL1, DPSZD1)"
+    )

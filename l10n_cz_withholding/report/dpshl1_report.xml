@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+      CZ DPSHL1: Oznámení o příjmech plynoucích do zahraničí (§ 38da ZDP),
+      EPO Pisemnost / DPSHL1. The věty in the order of dpshl1_epo2.xsd:
+      VetaD (header), VetaP (the payer), VetaH (the payee and the income,
+      exactly one), VetaU (payments of the tax to the tax office). VetaR,
+      the free text attachment, is not used.
+      verzePis is pinned in data/SCHEMA_VERSION.
+    -->
+    <template id="dpshl1">
+        <Pisemnost nazevSW="Odoo / Data Dance">
+            <DPSHL1 t-att-verzePis="verze_pis">
+                <VetaD t-att="veta_d"/>
+                <VetaP t-att="veta_p"/>
+                <VetaH t-att="veta_h"/>
+                <t t-foreach="veta_u" t-as="row"><VetaU t-att="row"/></t>
+            </DPSHL1>
+        </Pisemnost>
+    </template>
+
+    <!--
+      CZ DPSZD1: Hlášení plátce daně o provedení srážky zajištění daně
+      (§ 38e odst. 6 ZDP), EPO Pisemnost / DPSZD1: VetaD carries the payee
+      and the securing, VetaP the payer.
+    -->
+    <template id="dpszd1">
+        <Pisemnost nazevSW="Odoo / Data Dance">
+            <DPSZD1 t-att-verzePis="verze_pis">
+                <VetaD t-att="veta_d"/>
+                <VetaP t-att="veta_p"/>
+            </DPSZD1>
+        </Pisemnost>
+    </template>
+</odoo>

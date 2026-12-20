@@ -57,6 +57,15 @@ class TestCzAssetAcquisition(AccountTestInvoicingCommon):
             tax.invoice_repartition_line_ids.filtered(
                 lambda r: r.repartition_type == "base"))}
 
+    def _drop_twin(self, source_xmlid):
+        """Delete a twin. The Intra-Community position maps the twins, and a
+        tax a position names cannot be deleted, so its rows go first."""
+        twin = self._twin(source_xmlid)
+        self.env["account.fiscal.position.tax"].search([
+            "|", ("tax_src_id", "=", twin.id), ("tax_dest_id", "=", twin.id),
+        ]).unlink()
+        twin.unlink()
+
     def _twin(self, source_xmlid):
         """The Majetek twin of one chart tax, resolved by the chart's xmlid.
 
@@ -126,7 +135,11 @@ class TestCzAssetAcquisition(AccountTestInvoicingCommon):
             lambda t: t.type_tax_use == "purchase"
             and not t.cssk_historic_valid_from
             and not t.cz_asset_source_tax_id
-            and (self._base_tags(t) & CZ_ASSET_SOURCE_TAGS))
+            and (self._base_tags(t) & CZ_ASSET_SOURCE_TAGS)
+            # ...and does not report on ř. 47 by itself already, as a tax
+            # another module copied from a twin does (the car taxes of
+            # l10n_cz_vehicle_expense).
+            and "VAT 47 Base" not in self._base_tags(t))
         self.assertTrue(sources, "no deductible purchase tax was examined")
         twinned = self.company._cz_asset_acquisition_taxes().mapped(
             "cz_asset_source_tax_id")
@@ -396,7 +409,7 @@ class TestCzAssetAcquisition(AccountTestInvoicingCommon):
         two apart on the one form where it matters.
         """
         source = self._czech_source()
-        self._twin("l10n_cz_21_receipt_domestic_supplies").unlink()
+        self._drop_twin("l10n_cz_21_receipt_domestic_supplies")
         self.company._cz_create_asset_acquisition_taxes()
         twin = self._twin("l10n_cz_21_receipt_domestic_supplies")
         for lang in ("en_US", "cs_CZ"):
@@ -468,7 +481,7 @@ class TestCzAssetAcquisition(AccountTestInvoicingCommon):
         wanted, scope = goods.name, goods.tax_scope
         # Free the name, then let the OTHER source's twin take it, matching on
         # everything `_constrains_name` keys on.
-        goods.unlink()
+        self._drop_twin("l10n_cz_21_receipt_domestic_supplies")
         other.write({"name": wanted, "tax_scope": scope})
         with self.assertLogs(
                 "odoo.addons.l10n_cz_vat_return.models.res_company",

@@ -64,6 +64,12 @@ msgid "Account Receivable"
 msgstr ""
 
 #. module: l10n_cssk_core
+#: model:ir.model.fields.selection,name:l10n_cssk_core.selection__res_company__cssk_vat_claim_period_basis__accounting_date
+#: model:ir.model.fields.selection,name:l10n_cssk_core.selection__res_config_settings__cssk_vat_claim_period_basis__accounting_date
+msgid "Accounting date"
+msgstr ""
+
+#. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_tax_authority__message_needaction
 msgid "Action Needed"
 msgstr ""
@@ -615,6 +621,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_res_config_settings__module_account_financial_report
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_core.res_config_settings_view_form_cssk
 msgid "Financial reports (Community)"
+msgstr ""
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_res_company__l10n_cssk_fiscal_country_code
+msgid "Fiscal Country Code"
 msgstr ""
 
 #. module: l10n_cssk_core
@@ -1499,6 +1510,12 @@ msgid "Tax office used by default on statutory filings for this company."
 msgstr ""
 
 #. module: l10n_cssk_core
+#: model:ir.model.fields.selection,name:l10n_cssk_core.selection__res_company__cssk_vat_claim_period_basis__tax_point
+#: model:ir.model.fields.selection,name:l10n_cssk_core.selection__res_config_settings__cssk_vat_claim_period_basis__tax_point
+msgid "Taxable supply date"
+msgstr ""
+
+#. module: l10n_cssk_core
 #. odoo-python
 #: code:addons/l10n_cssk_core/models/cssk_statutory_submission.py:0
 msgid ""
@@ -1517,6 +1534,14 @@ msgstr ""
 #. module: l10n_cssk_core
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_core.view_account_invoice_filter_cssk
 msgid "Taxable Supply Date"
+msgstr ""
+
+#. module: l10n_cssk_core
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_core.res_config_settings_view_form_cssk
+msgid ""
+"The date that puts a vendor bill into a VAT period on the VAT return and the"
+" control statement. Taxable supply date: for books locked early, where a "
+"bill booked in the open period still belongs to the closed one."
 msgstr ""
 
 #. module: l10n_cssk_core
@@ -1677,6 +1702,13 @@ msgid "VAT period declared"
 msgstr ""
 
 #. module: l10n_cssk_core
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_res_company__cssk_vat_claim_period_basis
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_res_config_settings__cssk_vat_claim_period_basis
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_core.res_config_settings_view_form_cssk
+msgid "VAT period of received documents"
+msgstr ""
+
+#. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_tax_authority__property_stock_supplier
 msgid "Vendor Location"
 msgstr ""
@@ -1713,6 +1745,19 @@ msgid ""
 "When printing documents and exporting/importing data, time values are computed according to this timezone.\n"
 "If the timezone is not set, UTC (Coordinated Universal Time) is used.\n"
 "Anywhere else, time values are computed according to the time offset of your web client."
+msgstr ""
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,help:l10n_cssk_core.field_res_company__cssk_vat_claim_period_basis
+#: model:ir.model.fields,help:l10n_cssk_core.field_res_config_settings__cssk_vat_claim_period_basis
+msgid ""
+"Which date puts a vendor bill, refund or receipt into a VAT period on the VAT return and the control statement.\n"
+"\n"
+"Accounting date: the deduction is reported in the period the document is booked.\n"
+"\n"
+"Taxable supply date: the document's Taxable Supply Date names the period, whatever its accounting date. For books that are locked early, where a bill arriving after the lock is booked in the open period and its VAT still belongs to the closed one. The Delivery Date, where filled in, is then the date of supply printed on the control statement and the date that decides the VAT rate.\n"
+"\n"
+"A 'VAT period declared' date on the document wins over both. Customer invoices always follow their taxable supply date."
 msgstr ""
 
 #. module: l10n_cssk_core
@@ -2430,7 +2475,6 @@ msgstr ""
 msgid "statement"
 msgstr ""
 
-
 #. module: l10n_cssk_core
 #: model:ir.model,name:l10n_cssk_core.model_cssk_filing_comparison
 msgid "Filed vs Computed Comparison"
@@ -2439,8 +2483,8 @@ msgstr ""
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_filing_comparison__basis
 msgid ""
-"What the right-hand side of every row holds. The same filing is "
-"compared against more than one, and they are separate comparisons."
+"What the right-hand side of every row holds. The same filing is compared "
+"against more than one, and they are separate comparisons."
 msgstr ""
 
 #. module: l10n_cssk_core
@@ -2463,9 +2507,8 @@ msgstr ""
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_filing_comparison__finding_count
 msgid ""
-"Rows that really disagree. A structural gap ('Difference is "
-"expected') and an informational row are not counted — they are "
-"neither agreement nor error."
+"Rows that really disagree. A structural gap ('Difference is expected') and "
+"an informational row are not counted — they are neither agreement nor error."
 msgstr ""
 
 #. module: l10n_cssk_core
@@ -2486,9 +2529,9 @@ msgstr ""
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_filing_comparison__state
 msgid ""
-"Derived from the rows and never set by hand: a summary somebody "
-"could type would drift from what it summarises. Whether a human has "
-"ACCEPTED the comparison is the separate sign-off."
+"Derived from the rows and never set by hand: a summary somebody could type "
+"would drift from what it summarises. Whether a human has ACCEPTED the "
+"comparison is the separate sign-off."
 msgstr ""
 
 #. module: l10n_cssk_core
@@ -2547,8 +2590,8 @@ msgstr ""
 #. module: l10n_cssk_core
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_core.view_cssk_filing_comparison_form
 msgid ""
-"The status above is computed from the rows. It says nobody still has "
-"to answer anything — not that anybody has looked."
+"The status above is computed from the rows. It says nobody still has to "
+"answer anything — not that anybody has looked."
 msgstr ""
 
 #. module: l10n_cssk_core
@@ -2575,13 +2618,34 @@ msgstr ""
 #. module: l10n_cssk_core
 #: model:ir.actions.act_window,help:l10n_cssk_core.action_cssk_filing_comparison
 msgid ""
-"One entry per migrated filing put beside what the ledger produces "
-"for the same period. The status is computed from the rows, so this "
-"answers \"how much of the migration landed\" without opening any of "
-"them."
+"One entry per migrated filing put beside what the ledger produces for the "
+"same period. The status is computed from the rows, so this answers \"how "
+"much of the migration landed\" without opening any of them."
 msgstr ""
 
 #. module: l10n_cssk_core
 #: model:ir.ui.menu,name:l10n_cssk_core.menu_cssk_filing_discrepancy
 msgid "Rows to review"
+msgstr ""
+
+#. module: l10n_cssk_core
+#: model:cssk.person.type,name:l10n_cssk_core.cz_person_type_po
+#: model:cssk.person.type,name:l10n_cssk_core.sk_person_type_po
+msgid "Legal entity"
+msgstr ""
+
+#. module: l10n_cssk_core
+#: model:cssk.person.type,name:l10n_cssk_core.cz_person_type_fo
+#: model:cssk.person.type,name:l10n_cssk_core.sk_person_type_fo
+msgid "Natural person"
+msgstr ""
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,help:l10n_cssk_core.field_cssk_tax_authority__l10n_cssk_registry_by_country_view
+#: model:ir.model.fields,help:l10n_cssk_core.field_res_partner__l10n_cssk_registry_by_country_view
+#: model:ir.model.fields,help:l10n_cssk_core.field_res_users__l10n_cssk_registry_by_country_view
+msgid ""
+"Technical: the country module of this partner's country (l10n_cz, l10n_sk) "
+"is installed and already shows the IČO next to the VAT number, so this "
+"module does not show it there a second time."
 msgstr ""

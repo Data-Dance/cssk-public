@@ -8,6 +8,25 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[18.0.1.1.0] — 2026-11-26
+-------------------------
+
+Added
+~~~~~
+
+- The register's legal form. A result carries ``legal_form`` (as the register
+  states it) and ``natural_person``: a sole trader holds an IČO and verifies
+  like a company, and until now nothing told the two apart. Stored on the
+  partner as *Legal form in the register* and *Natural person in the
+  register*, together with *VAT payer in the register*, which records that
+  the register itself showed a live VAT registration.
+
+Changed
+~~~~~~~
+
+- Upgrading forgets the cached ``verified`` answers, which predate the legal
+  form; the next question asks the register again.
+
 [19.0.1.0.0] — 2026-09-07
 -------------------------
 

@@ -2,6 +2,14 @@
 Changelog
 =========
 
+[18.0.1.3.0] — 2026-12-19
+-------------------------
+
+Added
+~~~~~
+
+- The 2023 and 2024 minimum wage, 17 300 Kč / 103.80 Kč an hour (NV č. 465/2022 Sb.) and 18 900 Kč / 112.50 Kč (NV č. 396/2023 Sb.), and the surcharge rates from 2023, so that a payslip of those years finds them; the zaručená mzda of those years is not modelled. Port of 19.0.1.3.0.
+
 18.0.1.2.0 (2026-11-09)
 =======================
 

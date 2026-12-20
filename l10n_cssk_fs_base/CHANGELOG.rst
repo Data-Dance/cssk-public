@@ -11,6 +11,34 @@ releases, and the entries are what the port brought over.
 [Unreleased]
 ------------
 
+[18.0.1.10.3] — 2026-12-08
+--------------------------
+
+Changed
+~~~~~~~
+
+- The company's DIČ is read from ``income_tax_id``, the field Odoo's
+  ``l10n_sk_peppol`` (odoo/odoo#275798) makes the company's view of the
+  partner's DIČ, instead of ``l10n_sk_base``'s ``l10n_sk_dic`` alias, which is
+  gone. Read by feature detection, as before: it comes with ``l10n_sk``, which
+  a Czech-only deployment does not install.
+
+[18.0.1.10.2] — 2026-11-26
+--------------------------
+
+Fixed
+~~~~~
+
+- **Export accepts the DIČ**, **class 7 is not an unmapped account** and the
+  **Corrective statement** button on a submitted statement, from
+  19.0.1.10.2; ``l10n_cz_fs`` 18.0.1.4.0 needs them.
+
+Not ported
+~~~~~~~~~~
+
+- The banner of the last export's warnings (19.0.1.10.3): the 18.0 core
+  mixin has no ``cssk_export_warnings``.
+
 [18.0.1.10.1] — 2026-10-24
 --------------------------
 

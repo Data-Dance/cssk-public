@@ -11,6 +11,39 @@ those releases, and the entries are what the port brought over.
 [Unreleased]
 ------------
 
+[18.0.2.4.0] — 2026-11-26
+-------------------------
+
+Added
+~~~~~
+
+- **A hook for a tax a control statement files as deducted rather than as
+  charged** (``account.tax._cssk_statement_reads_deducted_tax``), from 19.0
+  2.5.0. The row of such a tax reads its deduction legs alone. Used by
+  ``l10n_cz_vehicle_expense`` for the car limit of § 72 odst. 3 ZDPH; no
+  other tax uses it.
+
+[18.0.2.3.0] — 2026-11-26
+-------------------------
+
+Fixed
+~~~~~
+
+- **The tax of a row is the tax the document posted, also where its lines
+  have mixed signs.** A document carrying a discount line, a returned item or
+  a deposit given back was computed line by line instead of read, so a VAT
+  pinned to the supplier's printed figure, or rounded once for the document,
+  was filed a cent off the ledger and off the VAT return of the same period.
+  Each line now keeps the tax of its own base and the cents left over go to
+  the largest line, so the lines of a document add up to its tax lines.
+- **A self-assessed tax is read from its posted output leg** (reverse
+  charge, intra-EU acquisition). It was the rate times the summed base: an
+  acquisition of 8.50 + 3.24 at 23 % posts 1.96 + 0.75 = 2.71 and was reported
+  as 2.70. Without a posted leg the figure is still derived.
+- **The deducted VAT shown per journal item is the part the document posted
+  on the VAT account**, so the odd cent of a 50 % deduction is on the side
+  the ledger put it. Both countries' statements use this module's amounts.
+
 [18.0.2.2.1] — 2026-10-19
 -------------------------
 

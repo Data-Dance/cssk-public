@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- A cost of a travel order is submitted and cleared with the order's
+         settlement, so its own Create Report is hidden. (The advance option
+         19.0 hides as well is not on the Odoo 18 expense form.) -->
+    <record id="hr_expense_view_form_travel_order" model="ir.ui.view">
+        <field name="name">hr.expense.form.l10n_cz_travel_order</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="after">
+                <field name="l10n_cz_travel_order_id" invisible="not l10n_cz_travel_order_id"
+                       readonly="1"/>
+                <field name="l10n_cz_travel_allowance" invisible="1"/>
+            </xpath>
+            <xpath expr="(//header/button[@name='action_submit_expenses'])[1]" position="attributes">
+                <attribute name="invisible">nb_attachment &lt;= 0 or sheet_id or l10n_cz_travel_order_id</attribute>
+            </xpath>
+            <xpath expr="(//header/button[@name='action_submit_expenses'])[2]" position="attributes">
+                <attribute name="invisible">nb_attachment &gt;= 1 or sheet_id or l10n_cz_travel_order_id</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -11,6 +11,88 @@ releases, and the entries are what the port brought over.
 [Unreleased]
 ------------
 
+Added
+~~~~~
+
+- **An Intra-Community fiscal position for Czech companies** (18.0.1.19.0,
+  18.0 only). 18.0's ``l10n_cz`` has a domestic position and one for private
+  (B2C) trade with the EU, and none for a VAT-registered business in another
+  member state: a sale to one was charged Czech VAT instead of being exempt
+  (§ 64) or taxed where the customer is (§ 9 odst. 1), and a bill from one
+  kept the supplier's domestic VAT instead of being self-assessed. The
+  position takes 19.0 core's xmlid, ``fiscal_position_intra_community``
+  ("Intra-Community" / "Vnitrokomunitární", sequence 2, automatic, VAT
+  required, Europe), so an upgrade to 19.0 finds it. It maps the domestic
+  21 % / 12 % sales to ``0% EU G`` or ``0% EU S`` and the domestic purchases
+  to ``21% EU G`` / ``12% EU G`` or ``21% EU S`` / ``12% EU S``, and the
+  ř. 47 ``Majetek`` twins onto theirs.
+
+  18.0's chart has one domestic tax per rate for goods and services, so each
+  maps to both, and ``map_tax`` keeps the one of the supply's kind: the
+  product's type, or for a line without a product its account (518 / 602
+  services; 501, 504, 601, 604, 02x goods). Where nothing says, goods.
+  Core sale and purchase ORDER lines give no hint: the auto-installed
+  bridges ``l10n_cz_vat_return_sale``, ``l10n_cz_vat_return_purchase`` and
+  ``l10n_cz_vat_return_sale_purchase`` pass the product's type, so an order
+  for a service to or from an EU business gets the services tax. Without
+  the choice a line carried both taxes.
+
+  Created on install, on Czech chart load and by the migration, once; then
+  left alone. A company that already has such a position made by hand
+  (active, automatic, VAT required, Europe; no country, foreign VAT number,
+  state or ZIP range) keeps it, and the xmlid is attached to it. A company
+  whose chart lacks one of the taxes gets none rather than a half-mapped one.
+  Nothing posted, no partner and no open document is changed. Uninstalling
+  the module leaves the position in place, as it may sit on posted entries.
+
+- **Print → … (PDF)** (18.0.1.18.0, from 19.0.1.25.0): a readable copy of
+  the filing read from the filed XML, with the file's SHA-256 (layout in
+  ``l10n_cz_statutory``).
+
+- **§ 46 odst. 1: the creditor's ground, and the small receivable checked**
+  (18.0.1.17.0, from 19.0.1.24.0). A customer credit note flagged as the creditor's correction
+  takes the ground of § 46 odst. 1 it relies on. Under ground i) it is
+  checked on posting against the invoice it reverses: the amount, the time
+  past due, the yearly cap per debtor, the two written demands and, to
+  2026, the last tax period of the year (odst. 9). From 1. 1. 2027
+  zákon č. 180/2026 Sb. (část třetí, body 3 až 7) raises the amount to
+  20 000 Kč, shortens the time to three months, caps the year at 100 000 Kč
+  per debtor and repeals odst. 9, for a supply made from 1. 1. 2025 (§ 33
+  odst. 2 of the act).
+
+Changed
+~~~~~~~
+
+- **§ 74b: three months for a supply made from 1. 1. 2027** (18.0.1.16.0,
+  from 19.0.1.23.0).
+  Zákon č. 180/2026 Sb., část třetí, bod 10 shortens the debtor's time limit
+  of § 74b odst. 3 from six to three calendar months after the month the bill
+  fell due, and the quarterly payer's limit with it. The wizard and the
+  bill's deadline use three months for a bill whose taxable supply was made
+  from 1. 1. 2027 and keep six for an earlier supply, also when it falls due
+  in 2027. The act's transitional provision (§ 33 odst. 1) does not name
+  § 74b; reading it by the day of the supply is our interpretation and sits
+  in one method (``_l10n_cz_par74b_months``) to change if the tax
+  administration reads it otherwise.
+
+
+Fixed
+~~~~~
+
+- **The main activity is written as EPO's code list has it** (18.0.1.15.2): a number
+  of six digits, 621010 for CZ-NACE 62.10.1
+  (``res.company._l10n_cz_epo_nace()`` in ``l10n_cz_statutory``). The tax
+  portal refuses a file with the five-digit code as a whole (chyba 126,
+  kritická). As on 19.0, 2026-11-26.
+
+Fixed
+~~~~~
+
+- **ř. 53 is left out where it is empty** (18.0.1.15.1, as 19.0.1.21.2).
+  The export wrote the vypořádací koeficient and the změna odpočtu as 0 in
+  every period, and the tax portal's check reports that outside the last
+  period of the year (chyba 35, a warning).
+
 Carried over
 ~~~~~~~~~~~~
 
@@ -24,6 +106,21 @@ Carried over
   entered by hand or imported from a legacy register, ``tax_tag_ids`` is
   lock-date protected, and re-tagging a filed period adds reporting to a
   return that was already filed.
+
+[18.0.1.15.0] — 2026-11-25
+--------------------------
+
+Added
+~~~~~
+
+- **§ 74b ZDPH, the debtor's deduction on an unpaid bill**, ported from
+  19.0.1.19.0 to 19.0.1.21.0 in one step: the wizard for bills six months
+  overdue (odst. 3) and the return of the deduction on payment (odst. 4),
+  each instalment of a bill payable in instalments as a debt of its own,
+  and the wizard for the creditor's correction of an unrecoverable
+  receivable (odst. 1 and 2). The model, the views and the tests are the
+  19.0 ones unchanged; the rows of the return (ř. 34) and of the kontrolní
+  hlášení (B.2 with ``zdph_44``) were already on this branch.
 
 [18.0.1.14.0] — 2026-11-10
 --------------------------
@@ -170,7 +267,9 @@ Fixed
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
 
-- **The intra-Community purchase mapping is NOT applied on 18.0, and an EU
+- **Closed in 18.0.1.19.0** by a fiscal position of our own; see Added at
+  the top. Kept for the record:
+  **The intra-Community purchase mapping is NOT applied on 18.0, and an EU
   vendor bill therefore keeps the domestic 21 %.** This is the live bug that
   19.0's 1.7.0 fixed; on this branch it stands.
 

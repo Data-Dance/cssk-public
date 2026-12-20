@@ -39,6 +39,12 @@
                         help="Move VAT declared in a later period than it is booked to this account until then, so 343 agrees with each VAT return. Empty: off.">
                         <field name="cssk_vat_deferral_account_id"/>
                     </setting>
+                    <setting
+                        id="cssk_vat_claim_period_basis"
+                        string="VAT period of received documents"
+                        help="The date that puts a vendor bill into a VAT period on the VAT return and the control statement. Taxable supply date: for books locked early, where a bill booked in the open period still belongs to the closed one.">
+                        <field name="cssk_vat_claim_period_basis"/>
+                    </setting>
                 </block>
             </xpath>
         </field>

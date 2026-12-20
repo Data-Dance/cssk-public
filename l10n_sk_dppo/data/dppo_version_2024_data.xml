@@ -18,6 +18,38 @@
     against dppo2024.xsd with the computed spine wired in
     (test_dppo_2024_export_validates_against_official_xsd) — filing-grade.
   -->
+    <!--
+      ROW LABELS. Only the load-bearing rows carry one, and every label below
+      is SOURCED rather than inferred:
+
+        * the computation spine and its comments in
+          ``models/cssk_income_tax.py`` (``_compute_tax_spine``), which cite
+          the DPPOv24/v25 eForm routines and the DPPOv25 poučenie by row;
+        * ``cssk.income.tax.version.provision_line_code``'s help;
+        * the module CHANGELOG for r100.
+
+      Rows with NO label are not an omission anybody forgot — they are rows
+      this repository has no source for, and inventing a statutory row name
+      that reads as authoritative is worse than a blank. Label one when the
+      poučenie for its vzor says what it is, not before.
+
+      THE 800/900 BLOCK IS DIFFERENT, and it caught us out once already. There
+      the form REUSED row numbers between the daňová licencia era (to 2017)
+      and the minimálna daň era (from 2024) — r820 is the kladný rozdiel on
+      the licencia vzory, r900 moves from "Daňová licencia na úhradu" to
+      "Suma na účely určenia výšky preddavkov". So r800/r810/r820/r830/r900
+      are labelled ONLY where a source covers that vzor:
+
+        * 2017-2019 from Finančná správa SR, "Usmernenie k započítaniu
+          daňovej licencie v súlade s § 46b ods. 5 a § 52zk", 20. 12. 2018,
+          which prints the vzor's own captions;
+        * 2024-2025 from the spine's DPPOv25 poučenie citations.
+
+      2013-2015 and 2020-2022 are bare in that block on purpose. The first
+      version of this file extrapolated the v24/v25 spine backwards and got
+      r820 and r900 wrong; the usmernenie disagreed. Do not infer a row in
+      this block from another vzor.
+    -->
   <record id="dppo_version_2024" model="cssk.income.tax.version">
     <field name="name">DPPO 2024</field>
     <field name="country_id" ref="base.sk"/>
@@ -49,7 +81,7 @@
     <field name="fa_xml_value">D</field></record>
   <record id="dppo_ld_r100_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r100</field>
-    <field name="name">r100</field><field name="sequence">10</field>
+    <field name="name">Výsledok hospodárenia pred zdanením</field><field name="sequence">10</field>
     <!-- VH pred zdanením = výnosy (6) − náklady (5), excluding daň z príjmov
          (591 splatná, 592 odložená, 595 dodatočné) and prevod podielov na VH
          spoločníkom (596) — i.e. = VZS r56. § 17 ods. 1 zák. 595/2003 + DPPOv25
@@ -62,7 +94,7 @@
   <record id="dppo_ld_r130_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r130</field>
     <field name="name">r130</field><field name="sequence">30</field>
-    <field name="kind">manual</field></record>
+    <field name="kind">aggregate</field><field name="aggregate_formula">a17</field></record>
   <record id="dppo_ld_r140_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r140</field>
     <field name="name">r140</field><field name="sequence">40</field>
@@ -70,9 +102,7 @@
   <record id="dppo_ld_r150_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r150</field>
     <field name="name">r150</field><field name="sequence">50</field>
-    <!-- Účtovné odpisy > daňové → pripočítateľná položka (auto-fed from the
-         asset tax board). Tabuľka B. -->
-    <field name="kind">asset_diff</field><field name="account_formula">addback</field></record>
+    <field name="kind">aggregate</field><field name="aggregate_formula">max(0.0, b01 - b06)</field></record>
   <record id="dppo_ld_r170_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r170</field>
     <field name="name">r170</field><field name="sequence">60</field>
@@ -83,7 +113,7 @@
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r200_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r200</field>
-    <field name="name">r200</field><field name="sequence">80</field>
+    <field name="name">Pripočítateľné položky</field><field name="sequence">80</field>
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r210_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r210</field>
@@ -104,9 +134,7 @@
   <record id="dppo_ld_r250_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r250</field>
     <field name="name">r250</field><field name="sequence">130</field>
-    <!-- Daňové odpisy > účtovné → odpočítateľná položka (auto-fed from the asset
-         tax board). -->
-    <field name="kind">asset_diff</field><field name="account_formula">deduction</field></record>
+    <field name="kind">aggregate</field><field name="aggregate_formula">max(0.0, b06 - b01)</field></record>
   <record id="dppo_ld_r260_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r260</field>
     <field name="name">r260</field><field name="sequence">140</field>
@@ -125,11 +153,11 @@
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r300_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r300</field>
-    <field name="name">r300</field><field name="sequence">180</field>
+    <field name="name">Odpočítateľné položky</field><field name="sequence">180</field>
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r301_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r301</field>
-    <field name="name">r301</field><field name="sequence">190</field>
+    <field name="name">Všeobecný základ dane</field><field name="sequence">190</field>
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r302_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r302</field>
@@ -161,7 +189,7 @@
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r310_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r310</field>
-    <field name="name">r310</field><field name="sequence">270</field>
+    <field name="name">Základ dane</field><field name="sequence">270</field>
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r320_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r320</field>
@@ -173,7 +201,7 @@
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r400_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r400</field>
-    <field name="name">r400</field><field name="sequence">300</field>
+    <field name="name">Základ dane po úpravách</field><field name="sequence">300</field>
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r410_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r410</field>
@@ -197,11 +225,13 @@
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r550_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r550</field>
-    <field name="name">r550</field><field name="sequence">370</field>
+    <field name="name">Sadzba dane (%)</field><field name="sequence">370</field>
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r560_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r560</field>
-    <field name="name">r560</field><field name="sequence">380</field>
+    <field name="name">Zdaniteľné príjmy (výnosy)</field><field name="sequence">380</field>
+    <!-- Úhrn zdaniteľných príjmov (výnosov) = trieda 6; drives § 15 sadzba a § 46b
+         minimálna daň. Auto-computed (overridable to exclude nezdaniteľné výnosy). -->
     <field name="kind">account</field><field name="account_formula">6</field></record>
   <record id="dppo_ld_r600_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r600</field>
@@ -225,7 +255,7 @@
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r810_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r810</field>
-    <field name="name">r810</field><field name="sequence">440</field>
+    <field name="name">Minimálna daň (§ 46b)</field><field name="sequence">440</field>
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r820_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r820</field>
@@ -233,7 +263,7 @@
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r830_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r830</field>
-    <field name="name">r830</field><field name="sequence">460</field>
+    <field name="name">Kladný rozdiel medzi minimálnou daňou a daňou (§ 46b ods. 5)</field><field name="sequence">460</field>
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r840_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r840</field>
@@ -241,7 +271,7 @@
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r900_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r900</field>
-    <field name="name">r900</field><field name="sequence">480</field>
+    <field name="name">Suma na účely určenia výšky preddavkov</field><field name="sequence">480</field>
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r910_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r910</field>
@@ -269,11 +299,11 @@
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r1040_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r1040</field>
-    <field name="name">r1040</field><field name="sequence">550</field>
+    <field name="name">Preddavky na daň</field><field name="sequence">550</field>
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r1050_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r1050</field>
-    <field name="name">r1050</field><field name="sequence">560</field>
+    <field name="name">Daň pred úpravou o preddavky na daň</field><field name="sequence">560</field>
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r1060_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r1060</field>
@@ -293,7 +323,7 @@
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r1080_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r1080</field>
-    <field name="name">r1080</field><field name="sequence">620</field>
+    <field name="name">Celková daň</field><field name="sequence">620</field>
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r1090_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r1090</field>
@@ -301,11 +331,11 @@
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r1100_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r1100</field>
-    <field name="name">r1100</field><field name="sequence">640</field>
+    <field name="name">Daň na úhradu, nedoplatok (+)</field><field name="sequence">640</field>
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r1101_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r1101</field>
-    <field name="name">r1101</field><field name="sequence">650</field>
+    <field name="name">Daňový preplatok (−)</field><field name="sequence">650</field>
     <field name="kind">manual</field></record>
   <record id="dppo_ld_r1110_2024" model="cssk.income.tax.line.def">
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r1110</field>
@@ -343,5 +373,99 @@
     <field name="version_id" ref="dppo_version_2024"/><field name="code">r1190</field>
     <field name="name">r1190</field><field name="sequence">740</field>
     <field name="kind">manual</field></record>
+  <!-- III. časť, tabuľky A and B (rows 17 and 6): see TABLE_LAYOUTS in
+       tools/gen_dppo_version.py for the layout and its sources. -->
+  <record id="dppo_ld_a01_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">a01</field>
+    <field name="name">Tabuľka A, r. 1</field><field name="sequence">10010</field>
+    <field name="kind">manual</field></record>
+  <record id="dppo_ld_a02_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">a02</field>
+    <field name="name">Tabuľka A, r. 2</field><field name="sequence">10020</field>
+    <field name="kind">manual</field></record>
+  <record id="dppo_ld_a03_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">a03</field>
+    <field name="name">Tabuľka A, r. 3</field><field name="sequence">10030</field>
+    <field name="kind">manual</field></record>
+  <record id="dppo_ld_a04_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">a04</field>
+    <field name="name">Tabuľka A, r. 4</field><field name="sequence">10040</field>
+    <field name="kind">manual</field></record>
+  <record id="dppo_ld_a05_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">a05</field>
+    <field name="name">Tabuľka A, r. 5</field><field name="sequence">10050</field>
+    <field name="kind">manual</field></record>
+  <record id="dppo_ld_a06_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">a06</field>
+    <field name="name">Tabuľka A, r. 6</field><field name="sequence">10060</field>
+    <field name="kind">manual</field></record>
+  <record id="dppo_ld_a07_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">a07</field>
+    <field name="name">Tabuľka A, r. 7</field><field name="sequence">10070</field>
+    <field name="kind">manual</field></record>
+  <record id="dppo_ld_a08_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">a08</field>
+    <field name="name">Tabuľka A, r. 8</field><field name="sequence">10080</field>
+    <field name="kind">manual</field></record>
+  <record id="dppo_ld_a09_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">a09</field>
+    <field name="name">Tabuľka A, r. 9</field><field name="sequence">10090</field>
+    <field name="kind">manual</field></record>
+  <record id="dppo_ld_a10_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">a10</field>
+    <field name="name">Tabuľka A, r. 10</field><field name="sequence">10100</field>
+    <field name="kind">manual</field></record>
+  <record id="dppo_ld_a11_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">a11</field>
+    <field name="name">Tabuľka A, r. 11</field><field name="sequence">10110</field>
+    <field name="kind">manual</field></record>
+  <record id="dppo_ld_a12_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">a12</field>
+    <field name="name">Tabuľka A, r. 12</field><field name="sequence">10120</field>
+    <field name="kind">manual</field></record>
+  <record id="dppo_ld_a13_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">a13</field>
+    <field name="name">Tabuľka A, r. 13</field><field name="sequence">10130</field>
+    <field name="kind">manual</field></record>
+  <record id="dppo_ld_a14_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">a14</field>
+    <field name="name">Tabuľka A, r. 14</field><field name="sequence">10140</field>
+    <field name="kind">manual</field></record>
+  <record id="dppo_ld_a15_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">a15</field>
+    <field name="name">Tabuľka A, r. 15</field><field name="sequence">10150</field>
+    <field name="kind">manual</field></record>
+  <record id="dppo_ld_a16_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">a16</field>
+    <field name="name">Tabuľka A, r. 16</field><field name="sequence">10160</field>
+    <field name="kind">manual</field></record>
+  <record id="dppo_ld_a17_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">a17</field>
+    <field name="name">Tabuľka A, r. 17</field><field name="sequence">10170</field>
+    <field name="kind">aggregate</field><field name="aggregate_formula">a01 + a02 + a03 + a04 + a05 + a06 + a07 + a08 + a09 + a10 + a11 + a12 + a13 + a14 + a15 + a16</field></record>
+  <record id="dppo_ld_b01_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">b01</field>
+    <field name="name">Tabuľka B, r. 1</field><field name="sequence">10180</field>
+    <field name="kind">asset_diff</field><field name="account_formula">b_book</field></record>
+  <record id="dppo_ld_b02_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">b02</field>
+    <field name="name">Tabuľka B, r. 2</field><field name="sequence">10190</field>
+    <field name="kind">asset_diff</field><field name="account_formula">b_tax_gross</field></record>
+  <record id="dppo_ld_b03_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">b03</field>
+    <field name="name">Tabuľka B, r. 3</field><field name="sequence">10200</field>
+    <field name="kind">manual</field></record>
+  <record id="dppo_ld_b04_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">b04</field>
+    <field name="name">Tabuľka B, r. 4</field><field name="sequence">10210</field>
+    <field name="kind">asset_diff</field><field name="account_formula">b_suspended</field></record>
+  <record id="dppo_ld_b05_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">b05</field>
+    <field name="name">Tabuľka B, r. 5</field><field name="sequence">10220</field>
+    <field name="kind">asset_diff</field><field name="account_formula">b_sale</field></record>
+  <record id="dppo_ld_b06_2024" model="cssk.income.tax.line.def">
+    <field name="version_id" ref="dppo_version_2024"/><field name="code">b06</field>
+    <field name="name">Tabuľka B, r. 6</field><field name="sequence">10230</field>
+    <field name="kind">aggregate</field><field name="aggregate_formula">max(0.0, b02 - b03 - b04 + b05)</field></record>
 </data>
 </odoo>

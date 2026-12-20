@@ -69,7 +69,7 @@ class ResConfigSettings(models.TransientModel):
         """
         partner_fields = self.env["res.partner"]._fields
         owners = {
-            "l10n_sk_base": "l10n_sk_dic",
+            "l10n_sk_peppol": "l10n_sk_dic",
             "l10n_sk_trade_registry": "l10n_sk_register_name",
             "l10n_sk_vat_registration": "l10n_sk_vat_registration_category",
         }

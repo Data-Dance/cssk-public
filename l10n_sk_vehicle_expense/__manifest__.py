@@ -57,7 +57,7 @@ Honesty flags
 """,
     "author": "Data Dance s.r.o.",
     "website": "https://www.datadance.eu",
-    "version": "18.0.1.1.0",
+    "version": "18.0.1.1.1",
     "category": "Accounting/Localizations",
     "license": "AGPL-3",
     "depends": ["l10n_sk_tax_report_backport"],

@@ -365,3 +365,13 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:l10n_sk_datadance.res_config_settings_view_form_sk_dd
 msgid "Časové rozlíšenie (deferrals)"
 msgstr ""
+
+#. module: l10n_sk_datadance
+#. odoo-python
+#: code:addons/l10n_sk_datadance/models/cssk_control_statement.py:0
+#: code:addons/l10n_sk_datadance/models/cssk_ec_summary_statement.py:0
+#: code:addons/l10n_sk_datadance/models/cssk_vat_return.py:0
+msgid ""
+"This comparison is for Slovak filings. %(name)s belongs to a company filing "
+"in %(country)s."
+msgstr ""

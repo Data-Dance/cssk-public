@@ -262,7 +262,9 @@ class L10nSkUzpod(models.Model):
         oor = etree.SubElement(sid, "oznObchodReg")
         self._txt(oor, "riadok", getattr(company, "trade_registry", "") or "")
         self._txt(oor, "riadok", "")
-        self._txt(sid, "telefon", partner.phone or "")
+        # Without spaces: Finančná správa's form limits it to 13.
+        self._txt(sid, "telefon",
+                  self.env["res.company"]._cssk_form_phone(partner.phone))
         self._txt(sid, "fax", "")
         self._txt(sid, "email", partner.email or "")
         self._txt(h, "datZostavenia", fields.Date.context_today(self).strftime("%Y-%m-%d"))

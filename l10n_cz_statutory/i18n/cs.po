@@ -10,11 +10,11 @@ msgstr ""
 "PO-Revision-Date: 2026-06-30 06:14+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
+"Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"Language: cs\n"
 
 #. module: l10n_cz_statutory
 #. odoo-python
@@ -23,17 +23,49 @@ msgid "Finanční úřad %s"
 msgstr "Finanční úřad %s"
 
 #. module: l10n_cz_statutory
-#: model:cssk.person.type,name:l10n_cz_statutory.cz_person_type_fo
-msgid "Fyzická osoba"
-msgstr "Fyzická osoba"
-
-#. module: l10n_cz_statutory
-#: model:cssk.person.type,name:l10n_cz_statutory.cz_person_type_po
-msgid "Právnická osoba"
-msgstr "Právnická osoba"
-
-#. module: l10n_cz_statutory
 #. odoo-python
 #: code:addons/l10n_cz_statutory/hooks.py:0
 msgid "Územní pracoviště %s"
 msgstr "Územní pracoviště %s"
+
+#. module: l10n_cz_statutory
+#. odoo-python
+#: code:addons/l10n_cz_statutory/models/l10n_cz_epo_print.py:0
+msgid "%s has no exported XML to print. Export it first."
+msgstr "%s nemá žádné exportované XML k tisku. Nejprve ho exportujte."
+
+#. module: l10n_cz_statutory
+#: model_terms:ir.ui.view,arch_db:l10n_cz_statutory.report_l10n_cz_epo_print
+msgid ", DIČ"
+msgstr ""
+
+#. module: l10n_cz_statutory
+#: model_terms:ir.ui.view,arch_db:l10n_cz_statutory.report_l10n_cz_epo_print
+msgid "<b>Neodesláno.</b> Tisk posledního exportovaného XML, nikoli podaného."
+msgstr ""
+
+#. module: l10n_cz_statutory
+#: model_terms:ir.ui.view,arch_db:l10n_cz_statutory.report_l10n_cz_epo_print
+msgid "Označeno jako podané"
+msgstr ""
+
+#. module: l10n_cz_statutory
+#: model_terms:ir.ui.view,arch_db:l10n_cz_statutory.report_l10n_cz_epo_print
+msgid "SHA-256"
+msgstr ""
+
+#. module: l10n_cz_statutory
+#: model_terms:ir.ui.view,arch_db:l10n_cz_statutory.report_l10n_cz_epo_print
+msgid "Soubor"
+msgstr ""
+
+#. module: l10n_cz_statutory
+#. odoo-python
+#: code:addons/l10n_cz_statutory/models/l10n_cz_epo_print.py:0
+msgid "The XML %(name)s cannot be read: %(error)s"
+msgstr "XML %(name)s nelze přečíst: %(error)s"
+
+#. module: l10n_cz_statutory
+#: model_terms:ir.ui.view,arch_db:l10n_cz_statutory.report_l10n_cz_epo_print
+msgid "Číslo podání"
+msgstr ""

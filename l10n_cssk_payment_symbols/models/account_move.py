@@ -14,6 +14,19 @@ SYMBOL_SPECS = (
 )
 
 
+def _bill_symbol(value, size=10):
+    """``value`` as a supplier's variable symbol, or ``False``.
+
+    Only a value that already IS a symbol qualifies — digits, at most
+    ``size`` of them, spaces tolerated. Anything else is refused rather
+    than mined for digits: ``4700001579_NAK1064`` is two numbers glued
+    together, ``ODV262652`` is an order number, ``NEPLATIT 2026117724``
+    is a note to the accountant, and no digit extraction turns any of them
+    into the number the supplier will match a payment against."""
+    text = re.sub(r"\s", "", value or "")
+    return text if re.fullmatch(r"\d{1,%d}" % size, text) else False
+
+
 def _symbol_digits(value, size=10):
     """Digits of ``value``, keeping the LAST ``size`` — bank systems cap the
     variable symbol at 10 digits and the trailing digits are the significant
@@ -50,6 +63,7 @@ class AccountMove(models.Model):
     @api.depends(
         "name",
         "ref",
+        "payment_reference",
         "move_type",
         "reversed_entry_id.l10n_cssk_variable_symbol",
         "company_id.l10n_cssk_refund_vs_policy",
@@ -73,8 +87,19 @@ class AccountMove(models.Model):
                     origin.name
                 )
             return _symbol_digits(self.name)
-        if self.move_type in ("in_invoice", "in_refund", "in_receipt") and self.ref:
-            return _symbol_digits(self.ref)
+        if self.move_type in ("in_invoice", "in_refund", "in_receipt"):
+            # payment_reference is where the supplier's VS is typed (core
+            # cs_CZ labels it "Variabilní symbol"), and whatever is typed
+            # there decides alone: a non-symbol in it means "no VS", not
+            # "look elsewhere". ref — the supplier's document number — is
+            # only a fallback, and only when it is itself a symbol. The
+            # bill's own number counts as empty: something filled it in
+            # because the field was blank (automations doing exactly that
+            # are common), and our sequence is never the supplier's symbol.
+            reference = self.payment_reference
+            if reference and reference != self.name:
+                return _bill_symbol(reference)
+            return _bill_symbol(self.ref)
         return False
 
     @api.depends("move_type", "company_id.l10n_cssk_default_constant_symbol")

@@ -473,6 +473,74 @@ class TestUzfoV14(AccountTestInvoicingCommon):
         self.assertEqual(len(root.findall("telo/ucFo2/*")), 21)
 
 
+    def test_the_header_comes_from_the_company_not_from_constants(self):
+        """DIČ, SK NACE, druh závierky, ulica/číslo and zostavené dňa.
+
+        The header used to file NACE 00.00.0, always a riadna závierka,
+        the balance-sheet date as the day it was compiled, the IČ DPH as the
+        DIČ and street2 as the house number.
+        """
+        import base64
+        from lxml import etree
+        partner = self.company.partner_id
+        if "income_tax_id" in self.company._fields:
+            self.company.income_tax_id = "1020304050"
+        partner.write({"street": "Hlavná 1141/11", "street2": "3. poschodie",
+                       "zip": "811 01", "city": "Bratislava"})
+        statement = self._statement()
+        statement.cssk_uzfo_nature = "mimoriadna"
+        statement.action_export_xml()
+        root = etree.fromstring(
+            base64.b64decode(statement.xml_attachment_id.datas))
+        head = root.find("hlavicka")
+        if "income_tax_id" in self.company._fields:
+            self.assertEqual(head.findtext("dic"), "1020304050")
+        self.assertEqual(head.findtext("uctovnaZavierka/riadna"), "")
+        self.assertEqual(head.findtext("uctovnaZavierka/mimoriadna"), "1")
+        self.assertEqual(head.findtext("miestoPodnikania/ulica"), "Hlavná")
+        self.assertEqual(head.findtext("miestoPodnikania/cislo"), "1141/11")
+        self.assertEqual(head.findtext("miestoPodnikania/psc"), "81101")
+        self.assertEqual(
+            head.findtext("zostaveneDna"),
+            fields.Date.context_today(statement).strftime("%d.%m.%Y"))
+        if not ("nace_code" in partner._fields and partner.nace_code):
+            self.assertIsNone(head.find("skNace"),
+                              "no NACE code is no element, not 00.00.0")
+        self.assertNotIn(b"<k1>00</k1><k2>00</k2>",
+                         base64.b64decode(statement.xml_attachment_id.datas))
+
+    def test_the_sk_nace_reaches_the_header(self):
+        """UZFOv14 (pfseform …/UV/form.300.html), 2026-11-28: "Polozka 'SK
+        NACE' musi byť vyplnená". The XSD has skNace minOccurs=0, the form
+        does not; partner_nace is a dependency so the code can be entered."""
+        import base64
+        from lxml import etree
+        self.assertIn("nace_code", self.company.partner_id._fields)
+        self.company.partner_id.nace_code = "62.01.0"
+        statement = self._statement()
+        statement.action_export_xml()
+        root = etree.fromstring(
+            base64.b64decode(statement.xml_attachment_id.datas))
+        nace = root.find("hlavicka/skNace")
+        self.assertIsNotNone(nace)
+        self.assertEqual(
+            (nace.findtext("k1"), nace.findtext("k2"), nace.findtext("k3")),
+            ("62", "01", "0"))
+
+    def test_a_street2_that_is_only_a_number_is_still_the_cislo(self):
+        """The header reads the seat through l10n_cssk_core's one helper."""
+        partner = self.company.partner_id
+        statement = self._statement()
+        partner.write({"street": "Hlavná", "street2": "12"})
+        head = statement._cssk_uzfo_header()
+        self.assertEqual((head["ulica"], head["cislo"]), ("Hlavná", "12"))
+        partner.write({"street": "Hlavná", "street2": "budova B"})
+        head = statement._cssk_uzfo_header()
+        self.assertEqual((head["ulica"], head["cislo"]), ("Hlavná", ""))
+        partner.write({"street": "č. p. 45", "street2": ""})
+        head = statement._cssk_uzfo_header()
+        self.assertEqual((head["ulica"], head["cislo"]), ("", "45"))
+
 @tagged("post_install", "-at_install")
 class TestUzfoV14Partition(AccountTestInvoicingCommon):
     """Does every account reach exactly one row of Úč FO 2-01?

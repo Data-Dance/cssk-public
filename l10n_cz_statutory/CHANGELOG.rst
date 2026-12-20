@@ -11,6 +11,36 @@ releases, and the entries are what the port brought over.
 [Unreleased]
 ------------
 
+Added
+~~~~~
+
+- **The printout of a filing** (18.0.1.4.0, from 19.0.1.5.0):
+  ``_l10n_cz_epo_print_data()`` on the statutory submission mixin reads
+  the filed XML (else the last export) section by section, and the
+  report layout ``report_l10n_cz_epo_print`` prints it with the file's
+  SHA-256. The form modules caption their sections and attach the Print
+  action.
+
+Fixed
+~~~~~
+
+- **The main activity is written as EPO's code list has it** (18.0.1.3.3): a number
+  of six digits, 621010 for CZ-NACE 62.10.1
+  (``res.company._l10n_cz_epo_nace()`` in ``l10n_cz_statutory``). The tax
+  portal refuses a file with the five-digit code as a whole (chyba 126,
+  kritická). As on 19.0, 2026-11-26.
+
+[18.0.1.3.2] — 2026-11-26
+-------------------------
+
+Changed
+~~~~~~~
+
+- The Czech person types (CZ-FO, CZ-PO) moved to
+  ``l10n_cssk_core`` (18.0.1.19.0), which re-homes the existing records.
+  ``l10n_cz_statutory.cz_person_type_fo`` / ``_po`` are now
+  ``l10n_cssk_core.cz_person_type_fo`` / ``_po``.
+
 [18.0.1.3.1] — 2026-11-09
 -------------------------
 

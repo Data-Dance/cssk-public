@@ -2,6 +2,30 @@
 Changelog
 =========
 
+[18.0.1.21.0] — 2026-12-20
+--------------------------
+
+Added
+~~~~~
+
+- **A one-off taxable bonus (odměna, prémie).** The new payslip input *Bonus* (code ``BONUS``) becomes a payslip line of its own, rule ``BONUS``, inside gross pay: both insurances, the tax, the child tax bonus and net pay follow it. Absences do not reduce it. It counts in the average earnings of the next quarter (§ 353 odst. 1 zákoníku práce) and in the wage compared with the minimum wage (§ 111 odst. 1). It is posted with the gross wage. A database where a rule or an input with the code ``BONUS`` was made by hand must drop its own, or the bonus is paid twice. Not handled: a bonus for a period longer than a quarter (§ 358) counts whole in the quarter it is paid in. Port of 19.0.1.26.0.
+
+[18.0.1.20.0] — 2026-12-19
+--------------------------
+
+Added
+~~~~~
+
+- **A health minimum-base top-up paid through another employer.** An employee with more than one employer pays the top-up through the employer they choose (§ 3 odst. 10 zákona č. 592/1992 Sb.). The new field *Health minimum base topped up at another employer* (``l10n_cz_health_min_base_elsewhere``) on the contract says the employee chose another one; the payslip then adds no top-up. It skips the whole top-up, including one this employer would owe for an obstacle on its own side. Port of 19.0.1.25.0.
+
+[18.0.1.19.0] — 2026-12-19
+--------------------------
+
+Added
+~~~~~
+
+- **2023 and 2024 payslips compute.** Every Czech rule parameter has a value dated 1. 1. 2023 and 1. 1. 2024 (the social discount also 1. 2. 2023), each with its source in a comment and in ``docs/cz_payroll_legal.md`` section 11; the garnishment parameters also get their 2025 values. The input-driven garnishment rounds the protected amount to six places before rounding it up to the crown, and the annual reconciliation caps penzijní spoření and životní pojištění at 24 000 Kč each for a year before 2024 (§ 15 odst. 5 and 6 ZDP as worded then). Not modelled for those years: the student relief of 2023 and the školkovné. Port of 19.0.1.24.0.
+
 [18.0.1.18.1] — 2026-11-16
 --------------------------
 

@@ -23,7 +23,7 @@ msgstr "%s — splatná daň z príjmov"
 #. odoo-python
 #: code:addons/l10n_cssk_income_tax_base/models/cssk_income_tax.py:0
 msgid "A provision entry already exists (%s). Reverse it first."
-msgstr "Zápis rezervy už existuje (%s). Najprv ho stornujte."
+msgstr "Zápis splatnej dane už existuje (%s). Najprv ho stornujte."
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_line_def__account_formula
@@ -171,13 +171,13 @@ msgstr "Pred exportom priznanie vypočítajte."
 #. odoo-python
 #: code:addons/l10n_cssk_income_tax_base/models/cssk_income_tax.py:0
 msgid "Compute the return before posting the provision."
-msgstr "Pred zaúčtovaním rezervy priznanie vypočítajte."
+msgstr "Pred zaúčtovaním splatnej dane priznanie vypočítajte."
 
 #. module: l10n_cssk_income_tax_base
 #. odoo-python
 #: code:addons/l10n_cssk_income_tax_base/models/cssk_income_tax.py:0
 msgid "Computed income tax (line %(c)s) is %(a)s — nothing to provision."
-msgstr "Vypočítaná daň z príjmov (riadok %(c)s) je %(a)s — nie je čo zaúčtovať do rezervy."
+msgstr "Vypočítaná daň z príjmov (riadok %(c)s) je %(a)s — nie je čo zaúčtovať."
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,help:l10n_cssk_income_tax_base.field_cssk_income_tax_version__provision_line_code
@@ -185,10 +185,7 @@ msgid ""
 "Computed line whose value is the bookable current income tax posted as the "
 "year-end provision — e.g. 'r1050' (SK DPPO daňová povinnosť) / 'r340' (CZ "
 "DPPDP9 celková daňová povinnost)."
-msgstr ""
-"Vypočítaný riadok, ktorého hodnotou je zaúčtovateľná splatná daň z príjmov "
-"zaúčtovaná ako rezerva ku koncu roka — napr. 'r1050' (SK DPPO daňová "
-"povinnosť) / 'r340' (CZ DPPDP9 celková daňová povinnost)."
+msgstr "Vypočítaný riadok, ktorého hodnotou je splatná daň z príjmov zaúčtovaná ku koncu roka (MD 591 / D 341) — napr. 'r1050' (SK DPPO daňová povinnosť) / 'r340' (CZ DPPDP9 celková daňová povinnost)."
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_version__country_id
@@ -202,7 +199,7 @@ msgstr "Krajina"
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_type__create_uid
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_version__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Vytvoril"
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_line_def__create_date
@@ -211,22 +208,20 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_type__create_date
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_version__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Vytvorené dňa"
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__currency_id
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return_line__company_currency_id
 msgid "Currency"
-msgstr ""
+msgstr "Mena"
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,help:l10n_cssk_income_tax_base.field_cssk_income_tax_return__provision_amount
 msgid ""
 "Current income tax to provision = value of the version's provision_line_code "
 "(e.g. r1050 / r340)."
-msgstr ""
-"Splatná daň z príjmov na zaúčtovanie do rezervy = hodnota poľa "
-"provision_line_code danej verzie (napr. r1050 / r340)."
+msgstr "Splatná daň z príjmov na zaúčtovanie = hodnota poľa provision_line_code danej verzie (napr. r1050 / r340)."
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__date_from
@@ -263,7 +258,7 @@ msgstr "Popis"
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_type__display_name
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_version__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Zobrazovaný názov"
 
 #. module: l10n_cssk_income_tax_base
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_income_tax_base.view_move_line_dppo_audit
@@ -353,7 +348,7 @@ msgstr "Má zdroj"
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_type__id
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_version__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__activity_exception_icon
@@ -426,7 +421,7 @@ msgstr "Daňové priznanie k DPPO"
 #. module: l10n_cssk_income_tax_base
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_income_tax_base.cssk_income_tax_return_view_form
 msgid "Income-tax provision (591/341)"
-msgstr "Rezerva na daň z príjmov (591/341)"
+msgstr "Splatná daň z príjmov (591/341)"
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__message_is_follower
@@ -448,9 +443,7 @@ msgstr "Položka denníka"
 msgid ""
 "Journal for the year-end income-tax provision entry. Defaults to the "
 "company's first general journal."
-msgstr ""
-"Denník pre zaúčtovanie rezervy na daň z príjmov ku koncu roka. Predvolený je "
-"prvý všeobecný denník spoločnosti."
+msgstr "Denník pre zaúčtovanie splatnej dane z príjmov ku koncu roka. Predvolený je prvý všeobecný denník spoločnosti."
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_line_def__kind
@@ -465,7 +458,7 @@ msgstr "Druh"
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_type__write_uid
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_version__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Naposledy upravil"
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_line_def__write_date
@@ -474,7 +467,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_type__write_date
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_version__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Naposledy upravené dňa"
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__line_ids
@@ -558,13 +551,13 @@ msgstr "Pre %(co)s sa nenašiel účet %(label)s (predčíslie kódu %(p)s) — 
 #. odoo-python
 #: code:addons/l10n_cssk_income_tax_base/models/cssk_income_tax.py:0
 msgid "No general journal found for the provision entry."
-msgstr "Pre zaúčtovanie rezervy sa nenašiel žiadny všeobecný denník."
+msgstr "Pre zaúčtovanie splatnej dane sa nenašiel žiadny všeobecný denník."
 
 #. module: l10n_cssk_income_tax_base
 #. odoo-python
 #: code:addons/l10n_cssk_income_tax_base/models/cssk_income_tax.py:0
 msgid "No provision entry to reverse."
-msgstr "Žiadna rezerva na stornovanie."
+msgstr "Žiadny zápis splatnej dane na stornovanie."
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__message_needaction_counter
@@ -610,20 +603,19 @@ msgstr "Prepísanie; predvolene predpona kódu 591 danej verzie."
 #. module: l10n_cssk_income_tax_base
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_income_tax_base.cssk_income_tax_return_view_form
 msgid "Post tax provision"
-msgstr "Zaúčtovať daňovú rezervu"
+msgstr "Zaúčtovať splatnú daň"
 
 #. module: l10n_cssk_income_tax_base
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_income_tax_base.cssk_income_tax_return_view_form
 msgid ""
 "Post the year-end income-tax provision (MD 591 / D 341) for the computed tax?"
-msgstr ""
-"Zaúčtovať ročnú rezervu na daň z príjmov (MD 591 / D 341) na vypočítanú daň?"
+msgstr "Zaúčtovať splatnú daň z príjmov za rok (MD 591 / D 341) vo výške vypočítanej dane?"
 
 #. module: l10n_cssk_income_tax_base
 #. odoo-python
 #: code:addons/l10n_cssk_income_tax_base/models/cssk_income_tax.py:0
 msgid "Posted income-tax provision %(amt)s: %(exp)s / %(pay)s (%(mv)s)."
-msgstr "Zaúčtovaná rezerva na daň z príjmov %(amt)s: %(exp)s / %(pay)s (%(mv)s)."
+msgstr "Zaúčtovaná splatná daň z príjmov %(amt)s: %(exp)s / %(pay)s (%(mv)s)."
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields.selection,name:l10n_cssk_income_tax_base.selection__cssk_income_tax_return__state__preview
@@ -633,37 +625,37 @@ msgstr "Náhľad"
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__provision_amount
 msgid "Provision Amount"
-msgstr "Výška rezervy"
+msgstr "Výška splatnej dane"
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_version__provision_expense_code
 msgid "Provision Expense Code"
-msgstr "Kód nákladového účtu rezervy"
+msgstr "Kód nákladového účtu splatnej dane"
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__provision_journal_id
 msgid "Provision Journal"
-msgstr "Denník rezervy"
+msgstr "Denník splatnej dane"
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_version__provision_line_code
 msgid "Provision Line Code"
-msgstr "Kód riadku rezervy"
+msgstr "Kód riadku splatnej dane"
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_version__provision_payable_code
 msgid "Provision Payable Code"
-msgstr "Kód záväzkového účtu rezervy"
+msgstr "Kód záväzkového účtu splatnej dane"
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__provision_move_id
 msgid "Provision entry"
-msgstr "Zaúčtovanie rezervy"
+msgstr "Zápis splatnej dane"
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__provision_posted
 msgid "Provision posted"
-msgstr "Rezerva zaúčtovaná"
+msgstr "Splatná daň zaúčtovaná"
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,help:l10n_cssk_income_tax_base.field_cssk_income_tax_version__xml_template_ref_id
@@ -706,12 +698,12 @@ msgstr "Storno %s"
 #. module: l10n_cssk_income_tax_base
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_income_tax_base.cssk_income_tax_return_view_form
 msgid "Reverse provision"
-msgstr "Stornovať rezervu"
+msgstr "Stornovať splatnú daň"
 
 #. module: l10n_cssk_income_tax_base
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_income_tax_base.cssk_income_tax_return_view_form
 msgid "Reverse the posted income-tax provision entry?"
-msgstr "Stornovať zaúčtovaný zápis rezervy na daň z príjmov?"
+msgstr "Stornovať zaúčtovaný zápis splatnej dane z príjmov?"
 
 #. module: l10n_cssk_income_tax_base
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_income_tax_base.cssk_income_tax_return_view_form
@@ -736,7 +728,7 @@ msgstr "Poradie"
 msgid ""
 "Set 'provision_line_code' on the version (e.g. r1050 / r340) to post the "
 "income-tax provision."
-msgstr "Pre zaúčtovanie rezervy na daň z príjmov nastavte na verzii 'provision_line_code' (napr. r1050 / r340)."
+msgstr "Pre zaúčtovanie splatnej dane z príjmov nastavte na verzii 'provision_line_code' (napr. r1050 / r340)."
 
 #. module: l10n_cssk_income_tax_base
 #: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return_line__source_domain
@@ -987,3 +979,206 @@ msgstr "ručný vstup"
 
 #~ msgid "Xml Template Ref"
 #~ msgstr "Odkaz na XML šablónu"
+
+#. module: l10n_cssk_income_tax_base
+#: model:ir.model.fields.selection,name:l10n_cssk_income_tax_base.selection__cssk_income_tax_line_def__kind__asset_diff
+#: model:ir.model.fields.selection,name:l10n_cssk_income_tax_base.selection__cssk_income_tax_return_line__kind__asset_diff
+msgid "Asset book-vs-tax depreciation difference"
+msgstr "Rozdiel účtovných a daňových odpisov majetku"
+
+#. module: l10n_cssk_income_tax_base
+#: model:ir.module.module,shortdesc:base.module_l10n_cssk_income_tax_base
+msgid "CZ/SK Income Tax Return — framework"
+msgstr "CZ/SK priznanie k dani z príjmov — rámec"
+
+#. module: l10n_cssk_income_tax_base
+#. odoo-python
+#: code:addons/l10n_cssk_income_tax_base/models/cssk_income_tax.py:0
+msgid ""
+"Company '%(company)s' has neither a Tax ID (DIČ) nor a VAT number set, but "
+"the income-tax return XML must carry the filer's tax identification. Set "
+"'Tax ID (DIČ)' or 'Tax ID' (VAT) on the company (Settings → Users & "
+"Companies → Companies → %(company)s) and export again."
+msgstr ""
+
+#. module: l10n_cssk_income_tax_base
+#: model:ir.module.module,summary:base.module_l10n_cssk_income_tax_base
+msgid ""
+"Country-neutral framework for the corporate income-tax return (DPPO): "
+"versioned line definitions, accounting-result + aggregate evaluator, manual-"
+"override UI and XSD-validated XML export. Country layers supply the line set"
+" + schema."
+msgstr ""
+"Krajinovo neutrálny rámec pre daňové priznanie k dani z príjmov právnickej "
+"osoby (DPPO): verzované definície riadkov, vyhodnocovanie výsledku "
+"hospodárenia a súhrnov, rozhranie na ručné úpravy a export XML overený voči "
+"XSD. Krajinové moduly dodávajú sadu riadkov a schému."
+
+#. module: l10n_cssk_income_tax_base
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_income_tax_base.cssk_income_tax_return_view_form
+msgid "File it"
+msgstr "Podať"
+
+#. module: l10n_cssk_income_tax_base
+#: model:ir.model.fields.selection,name:l10n_cssk_income_tax_base.selection__cssk_income_tax_return__state__legacy
+#: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__legacy
+msgid "Historical filing"
+msgstr "Historické podanie"
+
+#. module: l10n_cssk_income_tax_base
+#: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_version__min_tax_bands
+msgid "Minimum-tax bands"
+msgstr "Pásma minimálnej dane"
+
+#. module: l10n_cssk_income_tax_base
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_income_tax_base.cssk_income_tax_return_view_form
+msgid ""
+"Open a delivery for this filing. With only the"
+"                                   manual channel installed this records who"
+" filed                                   it on the portal and holds the "
+"receipts."
+msgstr ""
+"Otvorí doručenie tohto podania. Ak je nainštalovaný len manuálny kanál, "
+"zaznamená, kto podanie podal na portáli, a uchová potvrdenia."
+
+#. module: l10n_cssk_income_tax_base
+#: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_version__rate_bands
+msgid "Rate bands"
+msgstr "Pásma sadzieb"
+
+#. module: l10n_cssk_income_tax_base
+#: model:ir.model.fields,help:l10n_cssk_income_tax_base.field_cssk_income_tax_version__rate_bands
+msgid ""
+"Statutory income-tax rate schedule keyed on the revenue line (SK: § 15 by "
+"r560): ordered [upper_bound, rate_percent] pairs, upper_bound inclusive, "
+"null = top band (must be last). Example (SK 2025): [[100000.0, 10.0], "
+"[5000000.0, 21.0], [null, 24.0]]."
+msgstr ""
+"Zákonná sadzba dane z príjmov podľa riadku výnosov (SK: § 15 podľa r560): "
+"usporiadané dvojice [upper_bound, rate_percent], upper_bound vrátane, null ="
+" najvyššie pásmo (musí byť posledné). Príklad (SK 2025): [[100000.0, 10.0], "
+"[5000000.0, 21.0], [null, 24.0]]."
+
+#. module: l10n_cssk_income_tax_base
+#: model:ir.model.fields,help:l10n_cssk_income_tax_base.field_cssk_income_tax_version__min_tax_bands
+msgid ""
+"Statutory minimum tax (SK: § 46b minimálna daň / daňová licencia) keyed on the same revenue line: ordered [upper_bound, amount] pairs, upper_bound inclusive, null = top band (must be last).\n"
+"\n"
+"A band may carry a third element naming a condition that turnover cannot express — the SK daňová licencia puts 480 € and 960 € at the SAME bound and tells them apart by whether the taxpayer was a platiteľ DPH on the last day of the period: [[500000.0, 480.0, 'not_vat_payer'], [500000.0, 960.0, 'vat_payer'], [null, 2880.0]]. Bands are tried in order and one whose condition does not hold is skipped.\n"
+"\n"
+"Leave empty for forms without a minimum tax."
+msgstr ""
+
+#. module: l10n_cssk_income_tax_base
+#. odoo-python
+#: code:addons/l10n_cssk_income_tax_base/models/cssk_income_tax.py:0
+msgid "recomputed"
+msgstr "prepočítané"
+
+#. module: l10n_cssk_income_tax_base
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_income_tax_base.cssk_income_tax_return_view_form
+msgid "✓"
+msgstr ""
+
+#. module: l10n_cssk_income_tax_base
+#: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__filed_history_ids
+msgid "Filed history"
+msgstr "História podaní"
+
+#. module: l10n_cssk_income_tax_base
+#: model:ir.model.fields,help:l10n_cssk_income_tax_base.field_cssk_income_tax_return__filed_history_ids
+msgid ""
+"Every XML that was ever marked submitted for this filing. 'Filed XML' is the"
+" latest one; after a reset → recompute → resubmit cycle the previously-filed"
+" copies stay reachable here."
+msgstr ""
+"Všetky XML, ktoré boli kedy pre toto podanie označené ako podané. „Podané "
+"XML“ je posledné z nich; po cykle obnovenie → prepočet → opätovné podanie tu"
+" zostávajú dostupné aj predtým podané kópie."
+
+#. module: l10n_cssk_income_tax_base
+#: model:ir.model.fields,help:l10n_cssk_income_tax_base.field_cssk_income_tax_return__legacy
+msgid ""
+"This filing was not produced here — it records what was actually "
+"submitted for a period that predates this system, loaded from a "
+"migration. It is a historical fact, so it can never be exported, "
+"submitted or recomputed, and it is invisible to anything that looks "
+"for 'the return of the previous period'. It CAN be amended: a "
+"dodatočné filed later against a historical period is an ordinary "
+"submittable return.\n\nSetting this puts the record in state "
+"'Historical filing', which is terminal — the two are written "
+"together and cannot come apart."
+msgstr ""
+
+#. module: l10n_cssk_income_tax_base
+#: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__legacy_source
+msgid "Source system"
+msgstr "Zdrojový systém"
+
+#. module: l10n_cssk_income_tax_base
+#: model:ir.model.fields,help:l10n_cssk_income_tax_base.field_cssk_income_tax_return__legacy_source
+msgid ""
+"Where the filing came from, e.g. 'PREMIER', 'Money S4', 'i6', 'MRP' — or how"
+" it was captured if by hand."
+msgstr ""
+"Odkiaľ podanie pochádza, napr. „PREMIER“, „Money S4“, „i6“, „MRP“ – alebo "
+"ako bolo zachytené, ak ručne."
+
+#. module: l10n_cssk_income_tax_base
+#: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__legacy_reference
+msgid "Source reference"
+msgstr "Zdrojová referencia"
+
+#. module: l10n_cssk_income_tax_base
+#: model:ir.model.fields,help:l10n_cssk_income_tax_base.field_cssk_income_tax_return__legacy_reference
+msgid ""
+"Identifier of the import batch or source document this filing was "
+"materialised from, so a figure can be traced back to what produced it."
+msgstr ""
+"Identifikátor importnej dávky alebo zdrojového dokladu, z ktorého bolo toto "
+"podanie vytvorené, aby sa údaj dal dohľadať k jeho pôvodu."
+
+#. module: l10n_cssk_income_tax_base
+#. odoo-python
+#: code:addons/l10n_cssk_income_tax_base/models/cssk_income_tax.py:0
+msgid "income-tax return"
+msgstr "priznanie k dani z príjmov"
+
+#. module: l10n_cssk_income_tax_base
+#. odoo-python
+#: code:addons/l10n_cssk_income_tax_base/models/cssk_income_tax.py:0
+msgid "No form version for this period"
+msgstr "Pre toto obdobie nie je verzia tlačiva"
+
+#. module: l10n_cssk_income_tax_base
+#. odoo-python
+#: code:addons/l10n_cssk_income_tax_base/models/cssk_income_tax.py:0
+msgid ""
+"No installed version of the income-tax return form covers the period "
+"%(date_from)s – %(date_to)s for %(country)s. Either the tax authority has "
+"not published a form for this period yet, or the form exists but the "
+"installed modules do not support it. The return cannot be created until a "
+"version for the period is installed; it is not guessed from another year's "
+"form."
+msgstr ""
+"Obdobie %(date_from)s – %(date_to)s pre krajinu %(country)s nepokrýva žiadna"
+" nainštalovaná verzia tlačiva daňového priznania k dani z príjmov. Správca "
+"dane buď vzor pre toto obdobie ešte nezverejnil, alebo vzor existuje, ale "
+"nainštalované moduly ho nepodporujú. Priznanie nemožno vytvoriť, kým nebude "
+"nainštalovaná verzia pre toto obdobie; z tlačiva iného roka sa neodvodzuje."
+
+#. module: l10n_cssk_income_tax_base
+#: model:ir.model.fields,field_description:l10n_cssk_income_tax_base.field_cssk_income_tax_return__cssk_export_warnings
+msgid "Export warnings"
+msgstr "Upozornenia exportu"
+
+#. module: l10n_cssk_income_tax_base
+#: model:ir.model.fields,help:l10n_cssk_income_tax_base.field_cssk_income_tax_return__cssk_export_warnings
+msgid ""
+"Content checks that did not block the last export but need a look before "
+"filing, one per line. Refreshed on every export; empty when the last export "
+"raised none."
+msgstr ""
+"Kontroly obsahu, ktoré posledný export nezablokovali, ale pred podaním si "
+"ich treba pozrieť, každá na samostatnom riadku. Obnovujú sa pri každom "
+"exporte; prázdne, ak posledný export žiadne nenašiel."

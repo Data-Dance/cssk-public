@@ -1,39 +1,40 @@
 # Copyright 2026 Data Dance s.r.o.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
-"""Carry the DIČ over from the three places it used to live.
+"""Carry a DIČ kept in an older column over to Odoo's own field.
 
-``res.partner.l10n_sk_dic`` is now the only storage. Three columns fed it
-before, and a database can carry any combination of them:
+``res.partner.l10n_sk_dic`` belongs to Odoo's ``l10n_sk_peppol`` (odoo/odoo
+#275798), with ``res.company.income_tax_id`` as a stored related on it. That
+module carries ``l10n_sk``'s old company column over itself, and fills every
+empty DIČ from the IČ DPH minus its ``SK`` prefix, both in its post-init hook
+and in the field's compute.
+
+Two older columns are ours, and upstream cannot know them:
 
 ``res_partner.l10n_cssk_dic``
     The field's first home, in the shared CZ/SK base, on the premise that both
     countries needed it. Czech usage does not — there *DIČ* is the VAT number.
 
 ``res_company.l10n_sk_dic``
-    A **plain stored Char** declared independently by
-    ``l10n_sk_hr_payroll_monthly_tax_overview`` and ``l10n_sk_hr_payroll_annual_tax_report``, each to
-    be self-contained. Install one of those without this module and an
-    accountant fills a real column; install this module afterwards and the
-    merged field definition acquires ``related=``, the ORM stops reading that
-    column, and the value goes invisible with nothing having moved it. That is
-    the bug this hook exists for.
+    A **plain stored Char** that older ``l10n_sk_hr_payroll_monthly_tax_overview``
+    and ``l10n_sk_hr_payroll_annual_tax_report`` declared themselves, each to be
+    self-contained. Nothing reads that column any more, so a value left in it is
+    invisible.
 
-``res_company.income_tax_id``
-    ``l10n_sk``'s own stored Char, which this module repoints at the partner.
+Which value wins
+----------------
 
-Why a pre_init as well as a post_init
--------------------------------------
+``l10n_sk_peppol`` is a dependency, so it is installed — and has run its
+post-init hook — before these hooks run. By then a partner whose legacy DIČ
+was typed by hand may already hold upstream's guess from its IČ DPH. A
+carry-over that only fills *empty* values would lose the hand-typed number to
+the guess. So a legacy value also replaces a DIČ that is **exactly** what
+upstream derives from the VAT number; that replaces nothing anyone entered.
+Any other value is left alone: it was entered after the old column was
+abandoned, and the newer value wins.
 
-``income_tax_id`` becomes a **stored related** field. Whether Odoo blanks such a
-column when a field changes from plain to computed during install is a detail
-that has moved between versions, and a migration that depends on it is a
-migration that silently loses the value on the version where it goes the other
-way. So the values are copied into a scratch table *before* the new definitions
-are in the registry, and applied afterwards. Belt and braces, deliberately:
-this runs once per database and the thing it protects is a statutory identifier.
-
-Removing a field never drops its column, so the old values are still sitting
-there when we arrive.
+The company column is stashed in ``pre_init_hook``, before the registry
+carries this module, and applied in ``post_init_hook``. Removing a field never
+drops its column, so the old values are still there when we arrive.
 """
 
 import logging
@@ -41,6 +42,20 @@ import logging
 _logger = logging.getLogger(__name__)
 
 BACKUP_TABLE = "l10n_sk_base_dic_migration"
+
+# A DIČ that upstream derived from the VAT number, and that a legacy value may
+# therefore replace. `p` is the res_partner row being written. Upstream derives
+# it two ways: the post-init hook takes ``SUBSTRING(vat FROM 3)`` as stored, the
+# compute ``vat.upper().removeprefix('SK')``; both are matched, and the
+# space-free form too, so neither spelling of a VAT shields its guess.
+_REPLACEABLE = """(
+    COALESCE(p.l10n_sk_dic, '') = ''
+    OR (p.vat ILIKE 'SK%'
+        AND p.l10n_sk_dic IN (
+            SUBSTRING(p.vat FROM 3),
+            UPPER(SUBSTRING(p.vat FROM 3)),
+            UPPER(SUBSTRING(REPLACE(p.vat, ' ', '') FROM 3))))
+)"""
 
 
 def _column_exists(cr, table, column):
@@ -55,55 +70,38 @@ def _column_exists(cr, table, column):
 
 
 def pre_init_hook(env):
-    """Stash every legacy DIČ before the new field definitions load.
+    """Stash the company-side legacy DIČ, resolved to the company's partner.
 
     Takes ``env``, not ``cr``: Odoo 19 calls this as
-    ``getattr(py_module, pre_init)(env)`` (``odoo/modules/loading.py:185``).
-    Older majors passed the cursor, and the same hook written for one signature
-    fails on the other with an ``AttributeError`` at install time.
+    ``getattr(py_module, pre_init)(env)``.
     """
     cr = env.cr
     # DROP first, never IF NOT EXISTS: an install that aborted between the two
     # hooks can leave this table behind, and reusing its rows would restore a
-    # DIČ that has since been corrected. The stash is only ever valid for the
-    # install that wrote it.
+    # DIČ that has since been corrected.
     cr.execute(f"DROP TABLE IF EXISTS {BACKUP_TABLE}")
+    if not _column_exists(cr, "res_company", "l10n_sk_dic"):
+        return
     cr.execute(
         f"""
-        CREATE TABLE {BACKUP_TABLE} (
-            partner_id integer PRIMARY KEY,
-            dic        varchar
-        )
+        CREATE TABLE {BACKUP_TABLE} AS
+             SELECT c.partner_id, MIN(c.l10n_sk_dic) AS dic
+               FROM res_company c
+              WHERE COALESCE(c.l10n_sk_dic, '') != ''
+                AND c.partner_id IS NOT NULL
+           GROUP BY c.partner_id
         """
     )
-    # Company-side columns, resolved to the company's partner. Priority is
-    # explicit rather than incidental: l10n_sk's own field first, the payroll
-    # modules' column second. They are the same number whenever both are set,
-    # and ON CONFLICT DO NOTHING keeps the first non-empty one either way.
-    for column in ("income_tax_id", "l10n_sk_dic"):
-        if not _column_exists(cr, "res_company", column):
-            continue
-        cr.execute(
-            f"""
-            INSERT INTO {BACKUP_TABLE} (partner_id, dic)
-                 SELECT c.partner_id, c.{column}
-                   FROM res_company c
-                  WHERE COALESCE(c.{column}, '') != ''
-                    AND c.partner_id IS NOT NULL
-            ON CONFLICT (partner_id) DO NOTHING
-            """
-        )
-        _logger.info(
-            "l10n_sk_base: stashed %s DIČ value(s) from res_company.%s.",
-            cr.rowcount, column,
-        )
+    _logger.info(
+        "l10n_sk_base: stashed %s DIČ value(s) from res_company.l10n_sk_dic.",
+        cr.rowcount,
+    )
 
 
 def post_init_hook(env):
-    """Apply the stashed values, then the partner-side legacy column."""
+    """Apply the stashed company values, then the partner-side legacy column."""
     cr = env.cr
 
-    # 1. The company-side values saved by pre_init_hook.
     cr.execute("SELECT to_regclass(%s)", (BACKUP_TABLE,))
     if cr.fetchone()[0]:
         cr.execute(
@@ -112,7 +110,8 @@ def post_init_hook(env):
                SET l10n_sk_dic = b.dic
               FROM {BACKUP_TABLE} b
              WHERE p.id = b.partner_id
-               AND COALESCE(p.l10n_sk_dic, '') = ''
+               AND p.l10n_sk_dic IS DISTINCT FROM b.dic
+               AND {_REPLACEABLE}
             """
         )
         _logger.info(
@@ -121,15 +120,14 @@ def post_init_hook(env):
         )
         cr.execute(f"DROP TABLE {BACKUP_TABLE}")
 
-    # 2. The partner-side legacy column. Only where the new field is still
-    #    empty: a value entered after the upgrade must win over a legacy one.
     if _column_exists(cr, "res_partner", "l10n_cssk_dic"):
         cr.execute(
-            """
-            UPDATE res_partner
-               SET l10n_sk_dic = l10n_cssk_dic
-             WHERE COALESCE(l10n_cssk_dic, '') != ''
-               AND COALESCE(l10n_sk_dic, '') = ''
+            f"""
+            UPDATE res_partner p
+               SET l10n_sk_dic = p.l10n_cssk_dic
+             WHERE COALESCE(p.l10n_cssk_dic, '') != ''
+               AND p.l10n_sk_dic IS DISTINCT FROM p.l10n_cssk_dic
+               AND {_REPLACEABLE}
             """
         )
         _logger.info(
@@ -137,18 +135,12 @@ def post_init_hook(env):
             cr.rowcount,
         )
 
-    # 3. Reconcile the stored related with the rows we wrote behind the ORM.
-    #
-    #    Raw SQL bypasses both the cache and the dependency graph, so neither
-    #    knows res_partner.l10n_sk_dic moved. invalidate_all() drops the stale
-    #    cache; add_to_compute() then forces income_tax_id to be recomputed for
-    #    every company, which is what actually refills its column.
-    #
-    #    Not `companies.modified(["income_tax_id"])`: modified() marks the
-    #    fields that DEPEND ON the ones named, so naming income_tax_id there
-    #    schedules its dependents and leaves income_tax_id itself untouched —
-    #    the column would keep whatever it held and silently disagree with the
-    #    partner.
+    # Raw SQL bypasses both the cache and the dependency graph, so neither
+    # knows res_partner.l10n_sk_dic moved. invalidate_all() drops the stale
+    # cache; add_to_compute() forces the stored related income_tax_id to be
+    # recomputed for every company, which is what refills its column.
+    # Not `companies.modified(["income_tax_id"])`: that schedules the fields
+    # that depend ON income_tax_id and leaves income_tax_id itself untouched.
     env.invalidate_all()
     companies = env["res.company"].sudo().search([])
     if companies:

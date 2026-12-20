@@ -17,6 +17,10 @@ class ResConfigSettings(models.TransientModel):
     cssk_vat_deferral_account_id = fields.Many2one(
         related="company_id.cssk_vat_deferral_account_id", readonly=False)
 
+    cssk_vat_claim_period_basis = fields.Selection(
+        related="company_id.cssk_vat_claim_period_basis", readonly=False,
+        required=True)
+
     # True on Enterprise (account_accountant / account_reports installed). Used
     # to hide Community-only options (e.g. account_usability) that are redundant
     # or duplicate Enterprise's own menus.

@@ -16,6 +16,21 @@ class TestSlovakPeppolEas(TransactionCase):
         return self.env['res.partner'].create(
             {'name': "SK Subjekt s.r.o.", 'country_id': self.sk.id, **vals})
 
+    def _stuck_on_9950(self):
+        """A partner as databases hold them from before odoo/odoo#275798:
+        core's old mapping put 9950 first, so a VAT payer was stored on
+        9950 + IČ DPH, and no DIČ was recorded. Core's compute never revisits
+        a valid code, so it stays there after the upgrade."""
+        partner = self._partner(vat="SK2020317068")
+        self.env.flush_all()
+        self.env.cr.execute(
+            """UPDATE res_partner
+                  SET l10n_sk_dic = NULL, peppol_eas = '9950',
+                      peppol_endpoint = 'SK2020317068'
+                WHERE id = %s""", (partner.id,))
+        partner.invalidate_recordset()
+        return partner
+
     def test_the_default_scheme_is_0245_not_9950(self):
         """Core lists 9950 first for SK, so a VAT payer was identified by its
         IČ DPH. An access point rejects that as an unknown participant."""
@@ -40,23 +55,14 @@ class TestSlovakPeppolEas(TransactionCase):
         self.assertEqual(partner.peppol_eas, '0245')
         self.assertEqual(partner.peppol_endpoint, "2020317068")
 
-    def test_the_dic_is_never_derived_from_the_vat_number(self):
-        """The inverse of what this module first did.
-
-        Deriving the DIČ as the VAT number minus its SK prefix assumed the two
-        always agree. The ePošťák sandbox firms disprove it — a synthetic IČ DPH
-        stands in for a DIČ that fails base_vat's checksum, so deriving gives
-        4536197523 where the participant is 4536197514 — and whether real
-        subjects diverge (VAT groups, § 5 registrations) is an open question.
-        A wrong participant identifier is worse than none, so there is no
-        fallback: no stored DIČ, no 0245 endpoint.
-        """
+    def test_odoo_fills_an_empty_dic_from_the_vat_number(self):
+        """Upstream's call since odoo/odoo#275798, not ours: l10n_sk_peppol's
+        compute fills an EMPTY DIČ from the IČ DPH minus its SK. Pinned so a
+        change upstream shows up here."""
         partner = self._partner(vat="SK2020317068")
-        self.assertFalse(partner.l10n_sk_dic)
-        self.assertEqual(partner._l10n_sk_get_dic(), "")
-        self.assertNotEqual(
-            partner.peppol_endpoint, "2020317068",
-            "the DIČ must not be invented from the VAT number")
+        self.assertEqual(partner.l10n_sk_dic, "2020317068")
+        self.assertEqual(
+            (partner.peppol_eas, partner.peppol_endpoint), ('0245', "2020317068"))
 
     def test_the_sandbox_case_that_withdrew_the_derivation(self):
         """The concrete number that made this a defect rather than a theory:
@@ -83,26 +89,35 @@ class TestSlovakPeppolEas(TransactionCase):
         partner.l10n_sk_dic = "1111111111"
         self.assertEqual(partner.peppol_eas, '9950')
 
-    def test_the_core_mapping_is_left_alone(self):
-        """EAS_MAPPING is a module-global, imported once per PROCESS. Editing
-        it would reach every database the worker serves, including ones without
-        this module — whose registries carry none of these overrides. The fix
-        is registry-scoped, so the shared dict must be untouched, and 9950 must
-        still map to 'vat' for the import side that scans for that entry to
-        recover a supplier's VAT from an inbound PartyIdentification."""
+    def test_core_maps_0245_to_the_dic(self):
+        """What this module used to override, and core has done itself since
+        odoo/odoo#275798: 0245 first, read from the DIČ. 9950 must still map
+        to 'vat' for the import side that scans for that entry to recover a
+        supplier's VAT from an inbound PartyIdentification. If this changes
+        upstream, the removed overrides may be needed again."""
         from odoo.addons.account_edi_ubl_cii.models.account_edi_common import (
             EAS_MAPPING,
         )
-        self.assertEqual(EAS_MAPPING['SK'], {'9950': 'vat', '0245': 'company_registry'})
+        self.assertEqual(EAS_MAPPING['SK'], {'0245': 'l10n_sk_dic', '9950': 'vat'})
 
-    def test_a_malformed_vat_derives_nothing(self):
-        """'SK123' must not become the participant id '123'. A wrong
-        identifier registers the company as somebody who is not them.
+    def _constraints_for(self, partner):
+        invoice = self.env['account.move'].new({
+            'move_type': 'out_invoice',
+            'partner_id': partner.id,
+            'company_id': self.env.company.id,
+        })
+        return self.env['account.edi.xml.ubl_sk']._l10n_sk_peppol_constraints(invoice, {})
 
-        ``no_vat_validation`` because base_vat refuses to store a malformed VAT
-        (base_vat/models/res_partner.py:146), and the case worth covering is
-        precisely a database that already holds one -- imported, or entered
-        before the constraint existed.
+    def test_a_malformed_vat_is_refused_at_export(self):
+        """'SK123' must not go out as the participant id '123'. A wrong
+        identifier names somebody who is not the party.
+
+        Odoo's compute now turns that VAT into the DIČ '123' itself, so the
+        guard is the export: a Slovak DIČ is ten digits.
+
+        ``no_vat_validation`` because base_vat refuses to store a malformed VAT,
+        and the case worth covering is precisely a database that already holds
+        one -- imported, or entered before the constraint existed.
         """
         partner = self.env['res.partner'].with_context(
             no_vat_validation=True,
@@ -110,8 +125,9 @@ class TestSlovakPeppolEas(TransactionCase):
             'name': "Zlý VAT s.r.o.", 'country_id': self.sk.id, 'vat': "SK123",
         })
         self.assertEqual(partner.vat, "SK123")
-        self.assertEqual(partner._l10n_sk_get_dic(), "")
-        self.assertNotEqual(partner.peppol_endpoint, "123")
+        constraints = self._constraints_for(partner)
+        self.assertIn('l10n_sk_ubl_bis3_customer_dic_invalid', constraints)
+        self.assertNotIn('l10n_sk_ubl_bis3_customer_dic_required', constraints)
 
     def test_the_scheme_does_not_flip_without_a_number(self):
         """_compute_peppol_endpoint keeps the previous endpoint when the new
@@ -122,8 +138,8 @@ class TestSlovakPeppolEas(TransactionCase):
         self.assertNotEqual(partner.peppol_endpoint, "31333532")
 
     def test_the_sk_builder_outranks_the_generic_one(self):
-        """Once SK joins PEPPOL_DEFAULT_COUNTRIES (PR #275798) both formats
-        offer SK, and min() by sequence decides. Equal sequences would fall
+        """Since SK joined PEPPOL_DEFAULT_COUNTRIES (odoo/odoo#275798) both
+        formats offer SK, and min() by sequence decides. Equal sequences would fall
         back to dict order and drop the VS -> BT-83 mapping."""
         info = self.env['res.partner']._get_ubl_cii_formats_info()
         self.assertLess(
@@ -138,8 +154,8 @@ class TestSlovakPeppolEas(TransactionCase):
         1076 of 1204 DIČ-less Slovak partners: they would have exported under
         the IČ DPH, wrong but well-formed, with nothing complaining.
         """
-        partner = self._partner(vat="SK2020317068")
-        self.assertEqual(partner.peppol_eas, '9950', "core's default for SK")
+        partner = self._stuck_on_9950()
+        self.assertEqual(partner.peppol_eas, '9950')
         self.assertFalse(partner._l10n_sk_get_dic())
         builder = self.env['account.edi.xml.ubl_sk']
         invoice = self.env['account.move'].new({
@@ -188,13 +204,40 @@ class TestSlovakPeppolEas(TransactionCase):
         """The gap the i6 run exposed: a partner given its DIČ *after* the
         upgrade keeps 9950, because that is a valid SK code and the compute
         treats it as chosen. 1003 of 1105 backfilled partners sat like that."""
-        partner = self._partner(vat="SK2020317068")
-        self.assertEqual(partner.peppol_eas, '9950')
-        partner.l10n_sk_dic = "2020317068"          # as a backfill would
-        self.assertEqual(partner.peppol_eas, '9950', "compute leaves it alone")
+        partner = self._stuck_on_9950()
+        # As a migration or an SQL backfill would: past write(), which now
+        # moves the partner itself.
+        self.env.cr.execute(
+            "UPDATE res_partner SET l10n_sk_dic = %s WHERE id = %s",
+            ("2020317068", partner.id))
+        partner.invalidate_recordset(['l10n_sk_dic'])
+        self.assertEqual(partner.peppol_eas, '9950', "nothing moved it yet")
         partner.action_l10n_sk_adopt_dic_participant()
         self.assertEqual(partner.peppol_eas, '0245')
         self.assertEqual(partner.peppol_endpoint, "2020317068")
+
+    def test_installing_moves_partners_whose_dic_odoo_filled_in(self):
+        """The module auto-installs with account_peppol into databases that
+        already hold partners; l10n_sk_peppol has filled their DIČ in SQL and
+        left them on 9950. The install hook moves them, as the migration does
+        on upgrade; a hand-set endpoint stays."""
+        from odoo.addons.l10n_sk_ubl_bis3 import post_init_hook
+        stuck = self._stuck_on_9950()
+        hand_set = self._partner(vat="SK2022749619")
+        self.env.flush_all()
+        self.env.cr.execute(
+            """UPDATE res_partner SET l10n_sk_dic = %s, peppol_eas = '9950',
+                      peppol_endpoint = '0123456789' WHERE id = %s""",
+            ("2022749619", hand_set.id))
+        self.env.cr.execute(
+            "UPDATE res_partner SET l10n_sk_dic = %s WHERE id = %s",
+            ("2020317068", stuck.id))
+        self.env.invalidate_all()
+        post_init_hook(self.env)
+        self.assertEqual(
+            (stuck.peppol_eas, stuck.peppol_endpoint), ('0245', "2020317068"))
+        self.assertEqual(
+            (hand_set.peppol_eas, hand_set.peppol_endpoint), ('9950', "0123456789"))
 
     def test_adopting_leaves_a_hand_set_endpoint_alone(self):
         """A typed endpoint is a deliberate registration. Only an empty one, or
@@ -206,7 +249,7 @@ class TestSlovakPeppolEas(TransactionCase):
         self.assertEqual(partner.peppol_endpoint, "0123456789")
 
     def test_adopting_skips_a_partner_with_no_dic(self):
-        partner = self._partner(vat="SK2020317068")
+        partner = self._stuck_on_9950()
         partner.action_l10n_sk_adopt_dic_participant()
         self.assertEqual(partner.peppol_eas, '9950')
         self.assertNotEqual(partner.peppol_endpoint, "2020317068")
@@ -220,18 +263,20 @@ class TestSlovakPeppolEas(TransactionCase):
         self.assertEqual(
             (partner.peppol_eas, partner.peppol_endpoint), ('0245', "2020317068"))
 
-    def test_company_created_with_vat_and_dic(self):
-        company = self.env['res.company'].create({
+    def test_company_created_with_a_dic_unlike_its_vat(self):
+        """The sandbox case on a company: the partner gets the DIČ derived
+        from the IČ DPH first, then the real one written through."""
+        company = self.env['res.company'].with_context(no_vat_validation=True).create({
             'name': "SK Firma s.r.o.", 'country_id': self.sk.id,
-            'vat': "SK2020317068", 'l10n_sk_dic': "2020317068"})
+            'vat': "SK4536197523", 'income_tax_id': "4536197514"})
         partner = company.partner_id
         self.assertEqual(
-            (partner.peppol_eas, partner.peppol_endpoint), ('0245', "2020317068"))
+            (partner.peppol_eas, partner.peppol_endpoint), ('0245', "4536197514"))
 
     def test_company_without_vat_gets_an_endpoint(self):
         company = self.env['res.company'].create({
             'name': "SK Neplatitel s.r.o.", 'country_id': self.sk.id,
-            'l10n_sk_dic': "2120000016"})
+            'income_tax_id': "2120000016"})
         partner = company.partner_id
         self.assertEqual(
             (partner.peppol_eas, partner.peppol_endpoint), ('0245', "2120000016"))
@@ -248,10 +293,11 @@ class TestSlovakPeppolEas(TransactionCase):
     def test_company_on_an_existing_partner_keeps_its_scheme(self):
         """An existing contact's 9950 may be a decision; only partners core
         creates for the company are moved."""
-        partner = self._partner(vat="SK2020317068")
-        # read before the DIČ lands, or the pending compute sees both at once
+        # 9950 chosen with the DIČ already on file: a DIČ filled in later now
+        # moves a partner itself (test_a_dic_filled_in_later_moves_...).
+        partner = self._partner(vat="SK2020317068", l10n_sk_dic="2020317068")
+        partner.peppol_eas = '9950'
         self.assertEqual(partner.peppol_eas, '9950')
-        partner.l10n_sk_dic = "2020317068"
         self.env['res.company'].create({
             'name': "SK Firma s.r.o.", 'partner_id': partner.id})
         self.assertEqual(partner.peppol_eas, '9950')
@@ -259,9 +305,12 @@ class TestSlovakPeppolEas(TransactionCase):
     def test_adopting_is_reachable_from_the_contacts(self):
         action = self.env.ref('l10n_sk_ubl_bis3.action_server_adopt_dic_participant')
         self.assertEqual(action.binding_model_id.model, 'res.partner')
-        partner = self._partner(vat="SK2020317068")
+        partner = self._stuck_on_9950()
+        self.env.cr.execute(
+            "UPDATE res_partner SET l10n_sk_dic = %s WHERE id = %s",
+            ("2020317068", partner.id))
+        partner.invalidate_recordset(['l10n_sk_dic'])
         self.assertEqual(partner.peppol_eas, '9950')
-        partner.l10n_sk_dic = "2020317068"
         action.with_context(
             active_model='res.partner', active_ids=partner.ids).run()
         self.assertEqual(

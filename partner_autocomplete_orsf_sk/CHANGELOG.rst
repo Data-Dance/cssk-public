@@ -8,6 +8,17 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[18.0.1.1.1] — 2026-12-08
+-------------------------
+
+Changed
+~~~~~~~
+
+- The DIČ is Odoo's own field now, ``res.partner.l10n_sk_dic`` from
+  ``l10n_sk_peppol`` (odoo/odoo#275798); the settings name that module, not
+  ``l10n_sk_base``, as the one that supplies it. The register value lands in
+  the same field as before.
+
 [19.0.1.1.0] — 2026-09-14
 -------------------------
 

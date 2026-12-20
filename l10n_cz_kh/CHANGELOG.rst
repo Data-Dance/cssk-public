@@ -11,6 +11,68 @@ those releases, and the entries are what the port brought over.
 [Unreleased]
 ------------
 
+Added
+~~~~~
+
+- **Print → … (PDF)** (18.0.1.11.0, from 19.0.1.15.0): a readable copy of the filing
+  read from the filed XML, with the file's SHA-256 (layout in
+  ``l10n_cz_statutory``).
+
+Changed
+~~~~~~~
+
+- **The date of supply of a received document is its delivery date** where the
+  company keeps the VAT period of its bills in the taxable supply date
+  (``l10n_cssk_core`` 18.0.1.18.0, *VAT period of received documents*).
+  Without that setting, and on every issued document, nothing changes.
+
+[18.0.1.10.1] — 2026-11-26
+--------------------------
+
+Fixed
+~~~~~
+
+- **An import is not reported.** A bill with the chart's import tax (ř. 7,
+  8) or with *0% EX G.Custom* (ř. 42, an import the customs office
+  assessed) was given a section; the kontrolní hlášení does not carry
+  imports, and B.2 and B.3 are the deduction of ř. 40 and 41. The rows are
+  read off the line's VAT-return tags, as on 19.0.
+
+[18.0.1.10.0] — 2026-11-26
+--------------------------
+
+Added
+~~~~~
+
+- **``VetaB2/pomer`` follows the bill.** It was always written N. A purchase
+  tax can be ticked *Poměrný odpočet (§ 75)*, and a B.2 row whose bill
+  carries such a tax is filed with ``pomer="A"``. The flag is shown on the
+  row and a value set on an overridden row survives a recompute. Ported
+  from 19.0.
+
+[18.0.1.9.2] — 2026-11-26
+-------------------------
+
+Fixed
+~~~~~
+
+- **The tax of a row is the tax the bill or invoice posted**, also on a
+  document with a discount line and on self-assessed acquisitions (A.2,
+  B.1), through ``l10n_cssk_kv_kh_base`` 18.0.2.3.0. They were computed line
+  by line and could differ from the ledger, and from the DPH return, by a
+  haléř. Ported from 19.0.
+
+[18.0.1.9.1] — 2026-11-25
+-------------------------
+
+Fixed
+~~~~~
+
+- **The module could not be installed with Czech loaded.** One entry of the
+  catalogue had lost its ``#. module:`` comment, which the 18.0 loader reads
+  without a guard, so the install stopped on the translations. Found by
+  installing on a database with ``cs_CZ``.
+
 [18.0.1.9.0] — 2026-11-09
 -------------------------
 

@@ -26,10 +26,11 @@ accounting result and the formulaic spine, and takes the rest as manual entry.
 """,
     "author": "Data Dance s.r.o.",
     "website": "https://www.datadance.eu",
-    "version": "18.0.1.2.4",
+    "version": "18.0.1.6.2",
     "category": "Accounting/Localizations",
     "license": "AGPL-3",
-    "depends": ["account", "mail", "l10n_cssk_core"],
+    "depends": ["account", "mail", "l10n_cssk_core",
+        "l10n_cssk_submission_base"],
     "data": [
         "security/ir.model.access.csv",
         "security/record_rules.xml",

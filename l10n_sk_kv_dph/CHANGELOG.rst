@@ -11,6 +11,36 @@ those releases, and the entries are what the port brought over.
 [Unreleased]
 ------------
 
+[18.0.2.10.1] — 2026-11-26
+--------------------------
+
+Fixed
+~~~~~
+
+- **D and O of a row equal the posted tax lines of the document**, so the
+  statement adds up to the DP DPH of the same period. Three cases filed a
+  cent off (``l10n_cssk_kv_kh_base`` 18.0.2.3.0): a bill with discount or
+  deposit lines whose VAT was pinned to the supplier's printed figure (B.2,
+  B.3), a self-assessed acquisition rounded per line (B.1), and their
+  credit notes (C.2).
+- **O of a partial deduction is the tax line on the VAT account**, not D
+  times the share of the tax. On a VAT of 32.91 deducted at 50 % the ledger
+  holds 16.46 or 16.45 depending on the bill, and O now files that figure;
+  B.3.1 / B.3.2 and the § 78a ods. 6 limit of 3 000 € count it the same way.
+
+[18.0.2.10.0] — 2026-11-24
+--------------------------
+
+Changed
+~~~~~~~
+
+- **Dátum dodania of a received document is its delivery date** where the
+  company keeps the VAT period of its bills in the taxable supply date
+  (``l10n_cssk_core`` 18.0.1.18.0, *VAT period of received documents*). The
+  taxable supply date then names the period B.1 / B.2 report the document
+  in, and may not be the day of the supply. Without that setting, and on
+  every issued document, nothing changes. Port of 19.0.2.12.0.
+
 [18.0.2.9.0] — 2026-11-17
 -------------------------
 

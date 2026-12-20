@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The printout of the filed XML; the layout is l10n_cz_statutory's. -->
+    <record id="action_report_l10n_cz_epo_print_dphshv" model="ir.actions.report">
+        <field name="name">Souhrnné hlášení (PDF)</field>
+        <field name="model">cssk.ec.summary.statement</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_cz_statutory.report_l10n_cz_epo_print</field>
+        <field name="report_file">l10n_cz_statutory.report_l10n_cz_epo_print</field>
+        <field name="paperformat_id" ref="l10n_cz_statutory.paperformat_l10n_cz_epo_print"/>
+        <field name="binding_model_id" ref="l10n_cssk_ec_summary_base.model_cssk_ec_summary_statement"/>
+        <field name="binding_type">report</field>
+        <field name="domain">[('company_id.account_fiscal_country_id.code', '=', 'CZ')]</field>
+        <field name="print_report_name">'dphshv_%s' % (object.display_name or object.id)</field>
+    </record>
+</odoo>

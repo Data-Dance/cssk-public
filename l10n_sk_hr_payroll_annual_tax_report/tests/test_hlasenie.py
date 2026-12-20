@@ -13,6 +13,9 @@ from datetime import date
 from lxml import etree
 
 from odoo.exceptions import UserError
+from odoo.addons.l10n_cssk_payroll_declaration_base.tests.common import (
+    confirm_payslips,
+)
 from odoo.tests import TransactionCase, tagged
 from odoo.tools import file_path
 
@@ -27,8 +30,8 @@ class TestHlasenie(TransactionCase):
         cls.company = cls.env["res.company"].create({
             "name": "SK Hlasenie Co s.r.o.",
             "country_id": cls.env.ref("base.sk").id,
-            "company_registry": "12345678",
-            "l10n_sk_dic": "1234567890",
+            "company_registry": "12345679",
+            "income_tax_id": "1234567890",
             "street": "Hlavna 1",
             "city": "Bratislava",
             "zip": "81101",
@@ -78,6 +81,7 @@ class TestHlasenie(TransactionCase):
                 "date_to": date(YEAR, month, last),
             })
             slip.compute_sheet()
+            confirm_payslips(slip)
             for line in slip.line_ids:
                 totals[line.code] = totals.get(line.code, 0.0) + line.total
         return totals
@@ -172,7 +176,7 @@ class TestHlasenie(TransactionCase):
     def test_missing_dic_raises(self):
         emp = self._create_employee("No Dic", "7705054567", 1600.0)
         self._year_of_payslips(emp)
-        self.company.l10n_sk_dic = False
+        self.company.income_tax_id = False
         decl = self.env["l10n.sk.hlasenie"].with_company(self.company).create({
             "company_id": self.company.id, "year": str(YEAR)})
         with self.assertRaises(UserError):
@@ -237,3 +241,32 @@ class TestHlasenie(TransactionCase):
         decl = self._hlasenie(correction_type="corrective")
         with self.assertRaises(UserError):
             decl.action_generate()
+
+    def test_what_the_fs_eform_refused(self):
+        """HLASENIEv23 (pfseform …/INE/form.574.html), 2026-11-28: the
+        form's own check refused a phone over 13 characters, an empty r. 8
+        ("Riadok 8 = … Súčet riadkov 4 až 7"), an empty datumVyhlasenia and a
+        payment method ticked with no žiadosť."""
+        self._seed_year()
+        self.company.phone = "+421 2 1234 5678"
+        decl = self._hlasenie()
+        decl.action_generate()
+        root = etree.fromstring(base64.b64decode(decl.xml_attachment_id.datas))
+        self.assertEqual(root.findtext("hlavicka/tel"), "+421212345678")
+        self.assertEqual(root.findtext("hlavicka/vypracoval/tel"),
+                         "+421212345678")
+        self.assertTrue(root.findtext("hlavicka/datumVyhlasenia"))
+        self.assertEqual(root.findtext("hlavicka/datumVyhlasenia"),
+                         root.findtext("hlavicka/vypracoval/dna"))
+        rows = {tag: float(root.findtext("telo/cast1/" + tag) or 0)
+                for tag in ("r04", "r05", "r06", "r07", "r08")}
+        self.assertGreater(rows["r08"], 0.0)
+        self.assertAlmostEqual(
+            rows["r08"], rows["r04"] + rows["r05"] + rows["r06"] + rows["r07"],
+            2)
+        self.assertEqual(
+            root.findtext("telo/ziadostVrateniePreplatku/ziadam"), "0")
+        self.assertEqual(
+            root.findtext("telo/ziadostVrateniePreplatku/ucet"), "0")
+        self.assertEqual(
+            root.findtext("telo/ziadostVrateniePreplatku/poukazka"), "0")

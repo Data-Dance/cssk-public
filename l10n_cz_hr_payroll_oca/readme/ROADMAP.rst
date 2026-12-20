@@ -36,8 +36,9 @@ before production use):
   first missed shift) are not enforced by the engine — model the sickness leave
   to cover only the compensable shifts.
 * Average earnings (průměrný hodinový výdělek, §351–362): the "counted gross" is
-  approximated by the BASIC worked-time wage (excludes náhrady, per §356, but
-  also excludes taxable bonuses/příplatky that should count); the "21 worked
+  approximated by the BASIC worked-time wage and the BONUS (excludes náhrady,
+  which are no wage, but also the příplatky, which should count; a bonus for a
+  period longer than a quarter, §358, counts whole in the quarter it is paid); the "21 worked
   days" test is approximated by "any worked hours in the previous quarter"; the
   probable earnings (§355) are derived from the current wage and scheduled hours
   rather than the quarter-to-date earnings. The PHV is recomputed per payslip

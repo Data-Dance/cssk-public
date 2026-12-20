@@ -59,6 +59,19 @@ class HrPayslip(models.Model):
         self.ensure_one()
         return self.env["hr.rule.parameter"]._get_parameter_value(code, self.date_to)
 
+    # -- Typed inputs -------------------------------------------------------
+
+    def l10n_cz_input_amount(self, code):
+        """Sum of every input line with ``code``.
+
+        The engine hands the rules one input line per code, so a rule that
+        reads ``inputs.CODE.amount`` sees only one of several lines.
+        """
+        self.ensure_one()
+        return sum(
+            line.amount for line in self.input_line_ids if line.code == code
+        )
+
     # -- Absence -> worked-day lines --------------------------------------
 
     def _compute_leave_days(self, contract, day_from, day_to):
@@ -195,9 +208,10 @@ class HrPayslip(models.Model):
         (§ 9 odst. 2 zák. 48/1997), at least from the minimum base prorated by
         calendar days (§ 3 odst. 9 zák. 592/1992). The minimum base applies to
         standard employment only, and not to a state-insured person or a
-        ZTP/P holder (§ 3 odst. 8 písm. a) and d)). When an employer-side
-        obstacle (§§ 207-209 ZP) is on the payslip the employer pays the
-        top-up (§ 3 odst. 10, last sentence).
+        ZTP/P holder (§ 3 odst. 8 písm. a) and d)), nor to an employee who
+        pays the top-up through another of their employers (§ 3 odst. 10).
+        When an employer-side obstacle (§§ 207-209 ZP) is on the payslip the
+        employer pays the top-up (§ 3 odst. 10, last sentence).
         """
         self.ensure_one()
         version = self._l10n_cz_version()
@@ -205,6 +219,7 @@ class HrPayslip(models.Model):
         if (
             version.l10n_cz_agreement_type == "standard"
             and not version.l10n_cz_is_state_insured
+            and not version.l10n_cz_health_min_base_elsewhere
             and not version.l10n_cz_claim_ztpp
         ):
             min_base = self.rule_parameter(
@@ -392,14 +407,17 @@ class HrPayslip(models.Model):
         earnings in that quarter / hours worked in that quarter. The manual
         ``l10n_cz_avg_hourly_earnings`` field, if set, is used as an override.
         Otherwise the PHV is computed from the employee's prior-quarter payslips
-        (counted gross = the BASIC worked-time wage, which per §356 excludes
-        náhrady mzdy; worked hours = WORK100 minus absences). When there is no
-        usable prior quarter, pravděpodobný výdělek is used (§355). The result is
-        floored at the minimum-wage hourly rate (§357).
+        (counted gross = the BASIC worked-time wage and the BONUS, without the
+        náhrady mzdy, which are no wage; worked hours = WORK100 minus
+        absences). When there is no usable prior quarter, pravděpodobný
+        výdělek is used (§355). The result is floored at the minimum-wage
+        hourly rate (§357).
 
         Sources: §351-362 zákona 262/2006 Sb.; MPSV metodika XXI (příručka).
-        Simplifications: counted gross approximated by BASIC; the "21 worked
-        days" test approximated by "any worked hours in the quarter".
+        Simplifications: the wage surcharges are not counted, and a bonus for
+        a period longer than a quarter (§358) counts whole in its quarter;
+        the "21 worked days" test approximated by "any worked hours in the
+        quarter".
         """
         self.ensure_one()
         contract = self._l10n_cz_version()
@@ -414,7 +432,10 @@ class HrPayslip(models.Model):
             ("date_from", ">=", q_start),
             ("date_to", "<=", q_end),
         ])
-        counted = sum(p.get_salary_line_total("BASIC") for p in prior)
+        counted = sum(
+            p.get_salary_line_total("BASIC") + p.get_salary_line_total("BONUS")
+            for p in prior
+        )
         hours = 0.0
         for p in prior:
             work = sum(

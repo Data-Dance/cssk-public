@@ -59,6 +59,28 @@ CZ_INTRA_COMMUNITY_PURCHASE_MAP = {
 }
 
 
+#: 18.0 ONLY: the rows of the Intra-Community fiscal position this module
+#: creates, as ``(domestic source, goods destination, service destination)``.
+#: 18.0's ``l10n_cz`` has no such position (19.0's core chart ships
+#: ``fiscal_position_intra_community``) and one domestic tax per rate for goods
+#: and services alike, so each source gets both destinations and
+#: ``account.fiscal.position.map_tax`` picks one by the kind of supply.
+CZ_INTRA_COMMUNITY_POSITION_TAXES = (
+    ("l10n_cz_21_domestic_supplies",
+     "l10n_cz_supply_goods_eu", "l10n_cz_supply_service_eu"),
+    ("l10n_cz_12_domestic_supplies",
+     "l10n_cz_supply_goods_eu", "l10n_cz_supply_service_eu"),
+    ("l10n_cz_21_receipt_domestic_supplies",
+     "l10n_cz_21_acquisition_goods_eu", "l10n_cz_21_receipt_service_person_eu"),
+    ("l10n_cz_12_receipt_domestic_supplies",
+     "l10n_cz_12_purchase_goods_eu", "l10n_cz_12_receipt_service_person_eu"),
+)
+
+#: The position's xmlid, the one 19.0's core ``l10n_cz`` gives it, so that an
+#: upgrade to 19.0 finds this record instead of creating a second one.
+CZ_INTRA_COMMUNITY_POSITION = "fiscal_position_intra_community"
+
+
 class ResCompany(models.Model):
     _inherit = "res.company"
 
@@ -80,36 +102,11 @@ class ResCompany(models.Model):
         alone: nothing picks them on a new document.
         """
         if "original_tax_ids" not in self.env["account.tax"]._fields:
-            # 18.0 ONLY, AND A DELIBERATE NO-OP. This mapping is written
-            # against 19.0's tax-alternatives rework: a destination tax names
-            # the domestic taxes it replaces (``account.tax.original_tax_ids``,
-            # with ``fiscal_position_ids``, ``replacing_tax_ids`` and
-            # ``is_domestic`` beside it), and 19.0 core ``l10n_cz`` ships a
-            # ``fiscal_position_intra_community`` for it to act on.
-            #
-            # 18.0 has none of that. Its ``account.tax`` carries no such field;
-            # a position maps taxes through ``account.fiscal.position.tax``
-            # rows (``tax_src_id`` -> ``tax_dest_id``); and 18.0 core
-            # ``l10n_cz`` has no intra-Community position at all — only
-            # ``fiscal_position_domestic_cz`` and
-            # ``fiscal_position_eu_private_cz``, the latter being private (B2C)
-            # trade, not a B2B acquisition.
-            #
-            # So the fix cannot be ported: on this series it would mean
-            # CREATING a fiscal position and its mapping rows, which is a
-            # client-visible design decision and not a translation of the 19.0
-            # code. Left undone on purpose, recorded in CHANGELOG.rst under
-            # "Carry-over to 18.0", and logged rather than passed over in
-            # silence — a Czech vendor bill from an EU supplier keeps its
-            # domestic 21 % on this branch, which is the bug 1.7.0 fixed on
-            # 19.0 and which is still live here.
-            _logger.warning(
-                "l10n_cz_vat_return: the intra-Community purchase tax mapping "
-                "is not applied on Odoo 18.0 — this series has neither "
-                "account.tax.original_tax_ids nor a core intra-Community "
-                "fiscal position. An EU vendor bill will keep the domestic "
-                "rate and must be self-assessed by hand. See "
-                "l10n_cz_vat_return/CHANGELOG.rst.")
+            # 18.0: 19.0 maps through ``account.tax.original_tax_ids`` and core
+            # ``l10n_cz``'s ``fiscal_position_intra_community``; this series
+            # has neither. Here the mapping is a fiscal position of our own
+            # with ``account.fiscal.position.tax`` rows instead — see
+            # ``_cz_ensure_intra_community_position``.
             return 0
         ChartTemplate = self.env["account.chart.template"]
         touched = 0
@@ -943,3 +940,110 @@ class ResCompanyCzAssetAcquisition(models.Model):
             ("company_id", "in", self.ids),
             ("cz_asset_source_tax_id", "!=", False),
         ])
+
+    def _cz_ensure_intra_community_position(self):
+        """Give each Czech company an Intra-Community fiscal position. 18.0.
+
+        18.0's ``l10n_cz`` has a domestic position and one for private (B2C)
+        trade with the EU, and none for a VAT-registered business in another
+        member state. A sale to one was charged Czech VAT instead of being
+        exempt (goods, § 64) or taxed where the customer is (services, § 9
+        odst. 1), and a bill from one kept the supplier's domestic VAT instead
+        of being self-assessed: 30.00 of goods from a Slovak supplier billed
+        at 36.30. 19.0's core chart closes this with
+        ``fiscal_position_intra_community``; this is that position for 18.0,
+        under the same xmlid, so an upgrade to 19.0 finds it.
+
+        Applied automatically to a partner in the EU with a valid VAT number:
+        18.0 ranks ``vat_required`` first, so it wins over the private-trade
+        position for a business and never applies to a consumer, and the
+        domestic position still wins for a Czech partner by its country.
+
+        Created once and then left alone: names, sequence and rows edited by
+        the accountant survive every upgrade and chart load. A company that
+        already has such a position made by hand (active, automatic, VAT
+        required, the Europe country group, and no country, foreign VAT
+        number, state or ZIP range) keeps it: the xmlid is attached to that
+        record and its rows are not touched. A company whose chart lacks one
+        of the taxes gets no position, rather than a half-mapped one that
+        nothing would complete. Returns how many positions
+        were created.
+        """
+        ChartTemplate = self.env["account.chart.template"]
+        Position = self.env["account.fiscal.position"]
+        europe = self.env.ref("base.europe")
+        created = 0
+        for company in self.filtered(lambda c: c.chart_template == "cz"):
+            ref = ChartTemplate.with_company(company).ref
+            if ref(CZ_INTRA_COMMUNITY_POSITION, raise_if_not_found=False):
+                continue
+            xmlid_name = "%s_%s" % (company.id, CZ_INTRA_COMMUNITY_POSITION)
+            existing = Position.search([
+                ("company_id", "=", company.id), ("auto_apply", "=", True),
+                ("vat_required", "=", True),
+                ("country_group_id", "=", europe.id),
+                ("country_id", "=", False), ("foreign_vat", "=", False),
+                ("state_ids", "=", False), ("zip_from", "=", False),
+                ("zip_to", "=", False),
+            ], order="sequence, id", limit=1)
+            if existing:
+                self.env["ir.model.data"].create({
+                    "module": "account", "name": xmlid_name,
+                    "model": existing._name, "res_id": existing.id,
+                    "noupdate": True,
+                })
+                _logger.info(
+                    "l10n_cz_vat_return: %s already has an intra-Community "
+                    "fiscal position, %s; adopted as it is",
+                    company.display_name, existing.display_name)
+                continue
+            rows = []
+            missing = []
+            for src_xmlid, goods_xmlid, service_xmlid in (
+                    CZ_INTRA_COMMUNITY_POSITION_TAXES):
+                src = ref(src_xmlid, raise_if_not_found=False)
+                for dest_xmlid in (goods_xmlid, service_xmlid):
+                    dest = ref(dest_xmlid, raise_if_not_found=False)
+                    if not src or not dest:
+                        missing.append(src_xmlid if not src else dest_xmlid)
+                        continue
+                    rows.append((src, dest))
+            if missing:
+                # A half-mapped position, once created, would never be
+                # completed (it is created once and then left alone), so
+                # none is created and a later run can try again.
+                _logger.warning(
+                    "l10n_cz_vat_return: %s lacks %s; no Intra-Community "
+                    "fiscal position created", company.display_name,
+                    ", ".join(sorted(set(missing))))
+                continue
+            # The ř. 47 twins: a bill booked with "21% Majetek" maps onto
+            # "21% EU G Majetek" where both exist. ``copy()`` does not copy
+            # position rows, so without these a twin passes through unmapped.
+            twins = company._cz_asset_acquisition_taxes().filtered("active")
+            twin_of = {t.cz_asset_source_tax_id: t for t in twins}
+            rows += [(twin_of[src], twin_of[dest]) for src, dest in rows
+                     if src in twin_of and dest in twin_of]
+            position = Position.create({
+                "name": "Intra-Community",
+                "company_id": company.id,
+                "sequence": 2,
+                "auto_apply": True,
+                "vat_required": True,
+                "country_group_id": europe.id,
+                "tax_ids": [(0, 0, {"tax_src_id": src.id,
+                                    "tax_dest_id": dest.id})
+                            for src, dest in rows],
+            })
+            if self.env["res.lang"]._lang_get("cs_CZ"):
+                position.with_context(lang="cs_CZ").name = "Vnitrokomunitární"
+            self.env["ir.model.data"].create({
+                "module": "account", "name": xmlid_name,
+                "model": position._name, "res_id": position.id,
+                "noupdate": True,
+            })
+            created += 1
+            _logger.info(
+                "l10n_cz_vat_return: Intra-Community fiscal position created "
+                "on %s with %s tax row(s)", company.display_name, len(rows))
+        return created

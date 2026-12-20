@@ -91,10 +91,15 @@ class TestCzFiscalYearClosing(AccountTestInvoicingCommon):
         claim work, since the count is what a log line reports.
         """
         from odoo.addons.l10n_cz_fiscal_year_closing.hooks import retype
+        # As the hook runs it: as superuser, over every Czech company. Under
+        # the test's accountant it raised an access error on a database that
+        # already holds another Czech company, whose accounts that user
+        # cannot read.
+        env = self.env(su=True)
         self.assertEqual(
-            retype(self.env), 0,
+            retype(env), 0,
             "nothing should be left off_balance after installation",
         )
         self._account("710000").account_type = "off_balance"
-        self.assertEqual(retype(self.env), 1, "a reverted account was not fixed")
+        self.assertEqual(retype(env), 1, "a reverted account was not fixed")
         self.assertEqual(self._account("710000").account_type, "equity")

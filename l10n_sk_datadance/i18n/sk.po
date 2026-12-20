@@ -166,8 +166,8 @@ msgstr ""
 #: code:addons/l10n_sk_datadance/models/cssk_control_statement.py:0
 #: code:addons/l10n_sk_datadance/models/cssk_ec_summary_statement.py:0
 msgid ""
-"No computed DPH priznanie found for this period — compute the VAT return for "
-"%(df)s – %(dt)s first."
+"No computed DPH priznanie found for this period — compute the VAT return for"
+" %(df)s – %(dt)s first."
 msgstr ""
 "Pre toto obdobie sa nenašlo vypočítané daňové priznanie DPH — najprv "
 "vypočítajte daňové priznanie DPH za %(df)s – %(dt)s."
@@ -325,7 +325,8 @@ msgstr "VZS a DPPO sa zhodujú."
 msgid ""
 "Verify the supplier's tax reliability + registered bank account before "
 "paying."
-msgstr "Pred platbou overte spoľahlivosť dodávateľa a zverejnený bankový účet."
+msgstr ""
+"Pred platbou overte spoľahlivosť dodávateľa a zverejnený bankový účet."
 
 #. module: l10n_sk_datadance
 #. odoo-python
@@ -367,6 +368,18 @@ msgstr "samozdanenie"
 #: model_terms:ir.ui.view,arch_db:l10n_sk_datadance.res_config_settings_view_form_sk_dd
 msgid "Časové rozlíšenie (deferrals)"
 msgstr "Časové rozlíšenie"
+
+#. module: l10n_sk_datadance
+#. odoo-python
+#: code:addons/l10n_sk_datadance/models/cssk_control_statement.py:0
+#: code:addons/l10n_sk_datadance/models/cssk_ec_summary_statement.py:0
+#: code:addons/l10n_sk_datadance/models/cssk_vat_return.py:0
+msgid ""
+"This comparison is for Slovak filings. %(name)s belongs to a company filing "
+"in %(country)s."
+msgstr ""
+"Toto porovnanie je určené pre slovenské podania. %(name)s patrí spoločnosti,"
+" ktorá podáva v krajine %(country)s."
 
 #~ msgid "Slovak localization (Data Dance)"
 #~ msgstr "Slovenská lokalizácia (Data Dance)"

@@ -1,7 +1,19 @@
 # Copyright 2026 Data Dance s.r.o.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+import re
+
 from odoo import models
+
+# DPHDP3 row a base line reports, read off its VAT-return tag ("+VAT 7 Base").
+_DP_ROW_RE = re.compile(r"^[+-]?VAT (\d+)(?: Base)?$")
+# Import of goods is not part of the kontrolní hlášení: Metodická informace
+# k vyplnění KH (1. 1. 2024), bod 1.2, "Do kontrolního hlášení se neuvádí
+# údaje týkající se dovozu zboží (§ 23), řádek daňového přiznání: 7, 8". An
+# import the customs office assessed (ř. 42, § 73 odst. 1 písm. d)) is the
+# same import seen from its deduction: B.2 and B.3 are the deduction of
+# ř. 40 and 41 only.
+_DP_ROWS_IMPORT = frozenset({7, 8, 42})
 
 
 class AccountMoveLine(models.Model):
@@ -53,11 +65,22 @@ class AccountMoveLine(models.Model):
                 return False  # intra-EU supply -> EC sales list, not KH
             return "A4"       # domestic taxable supply (split A4/A5 by amount)
         # inbound
+        if self._cz_kh_return_rows() & _DP_ROWS_IMPORT:
+            return False      # import of goods (§ 23) is not reported in KH
         if is_eu:
             return "A2"       # acquisition from another member state
         if is_rc:
             return "B1"       # domestic reverse-charge received
         return "B2"           # domestic received supply (split B2/B3)
+
+    def _cz_kh_return_rows(self):
+        """DPHDP3 rows this base line reports, from its VAT-return tags."""
+        rows = set()
+        for tag in self.tax_tag_ids.with_context(lang="en_US"):
+            match = _DP_ROW_RE.match((tag.name or "").strip())
+            if match:
+                rows.add(int(match.group(1)))
+        return rows
 
     def _cz_kh_is_investment_gold(self, taxes):
         """Whether the line carries the chart's investment gold tax."""

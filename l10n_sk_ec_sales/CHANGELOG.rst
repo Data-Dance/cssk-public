@@ -8,6 +8,14 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Fixed
+~~~~~
+
+- **Finančná správa's own form refused the súhrnný výkaz** (18.0.1.1.1, as
+  19.0.1.5.2): the file had no ``konatelTel`` and ``konatelEmail``, which the
+  schema allows and the form reads without asking. Both are written always;
+  the phone is written without spaces.
+
 [18.0.1.1.0] — 2026-07-04
 -------------------------
 

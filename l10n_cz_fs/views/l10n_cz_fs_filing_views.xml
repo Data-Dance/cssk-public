@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="l10n_cz_fs_filing_view_form" model="ir.ui.view">
+        <field name="name">l10n.cz.fs.filing.form</field>
+        <field name="model">l10n.cz.fs.filing</field>
+        <field name="arch" type="xml">
+            <form string="Účetní závěrka">
+                <header>
+                    <button name="action_print_pdf" type="object"
+                            string="Vytvořit PDF" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Účetní období">
+                            <field name="company_id"
+                                   groups="base.group_multi_company"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="category"/>
+                            <field name="units"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Části účetní závěrky">
+                            <field name="balance_sheet_id"/>
+                            <field name="profit_loss_id"/>
+                            <field name="cash_flow_id"/>
+                            <field name="equity_changes_id"/>
+                            <field name="pdf_attachment_id"
+                                   invisible="not pdf_attachment_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Údaje podle § 18 odst. 3" name="heading">
+                            <group>
+                                <group>
+                                    <field name="register_entry"/>
+                                    <field name="legal_form"/>
+                                    <field name="in_liquidation"/>
+                                    <field name="compiled_on"/>
+                                </group>
+                                <group>
+                                    <field name="signatory"/>
+                                    <field name="signatory_position"/>
+                                    <field name="average_employees"/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="business"/>
+                            </group>
+                        </page>
+                        <page string="Příloha: účetní zásady a metody" name="methods">
+                            <group>
+                                <field name="note_policies"/>
+                                <field name="note_valuation"/>
+                                <field name="note_depreciation"/>
+                                <field name="note_currency"/>
+                                <field name="note_fair_value"/>
+                            </group>
+                        </page>
+                        <page string="Příloha: doplňující informace" name="notes">
+                            <group>
+                                <field name="note_long_term"/>
+                                <field name="note_secured"/>
+                                <field name="note_officers"/>
+                                <field name="note_extraordinary"/>
+                                <field name="note_off_balance"/>
+                                <field name="note_own_shares"/>
+                                <field name="note_subsequent"/>
+                                <field name="note_other"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="l10n_cz_fs_filing_view_list" model="ir.ui.view">
+        <field name="name">l10n.cz.fs.filing.list</field>
+        <field name="model">l10n.cz.fs.filing</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="category"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="l10n_cz_fs_filing_action" model="ir.actions.act_window">
+        <field name="name">Účetní závěrka (PDF)</field>
+        <field name="res_model">l10n.cz.fs.filing</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_l10n_cz_fs_filing" name="Účetní závěrka (PDF)"
+              parent="l10n_cssk_core.menu_cssk_reports_root"
+              action="l10n_cz_fs_filing_action" sequence="78"/>
+</odoo>

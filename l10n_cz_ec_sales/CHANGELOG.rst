@@ -8,6 +8,13 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Added
+~~~~~
+
+- **Print → … (PDF)** (18.0.1.1.0, from 19.0.1.8.0): a readable copy of the filing
+  read from the filed XML, with the file's SHA-256 (layout in
+  ``l10n_cz_statutory``).
+
 [19.0.1.0.1] — 2026-07-04
 -------------------------
 

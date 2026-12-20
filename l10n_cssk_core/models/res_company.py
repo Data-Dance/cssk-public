@@ -1,4 +1,6 @@
-from odoo import fields, models
+import re
+
+from odoo import api, fields, models
 
 
 class ResCompany(models.Model):
@@ -14,17 +16,43 @@ class ResCompany(models.Model):
         "date, so the VAT accounts (343) agree with the return of every "
         "period. Leave empty to keep the tax where it was booked.",
     )
+    cssk_vat_claim_period_basis = fields.Selection(
+        [("accounting_date", "Accounting date"),
+         ("tax_point", "Taxable supply date")],
+        string="VAT period of received documents",
+        default="accounting_date", required=True,
+        help="Which date puts a vendor bill, refund or receipt into a VAT "
+        "period on the VAT return and the control statement.\n\n"
+        "Accounting date: the deduction is reported in the period the "
+        "document is booked.\n\n"
+        "Taxable supply date: the document's Taxable Supply Date names the "
+        "period, whatever its accounting date. For books that are locked "
+        "early, where a bill arriving after the lock is booked in the open "
+        "period and its VAT still belongs to the closed one. The Delivery "
+        "Date, where filled in, is then the date of supply printed on the "
+        "control statement and the date that decides the VAT rate.\n\n"
+        "A 'VAT period declared' date on the document wins over both. "
+        "Customer invoices always follow their taxable supply date.",
+    )
+    # The code of the fiscal country as a plain value, for the two domains
+    # below. A domain string is evaluated in the browser, where a many2one is
+    # only its id: ``account_fiscal_country_id.code`` evaluates to nothing
+    # there and the picker raises "Invalid domain representation" when opened.
+    l10n_cssk_fiscal_country_code = fields.Char(
+        related="account_fiscal_country_id.code",
+        string="Fiscal Country Code",
+    )
     l10n_cssk_tax_authority_id = fields.Many2one(
         "cssk.tax.authority",
         string="Tax Authority",
-        domain="[('country_code', '=', account_fiscal_country_id.code)]",
+        domain="[('country_code', '=', l10n_cssk_fiscal_country_code)]",
         help="Tax office this company files its statutory returns to. Used as "
         "the addressee in DPH / KV·KH / FS XML exports.",
     )
     l10n_cssk_person_type_id = fields.Many2one(
         "cssk.person.type",
         string="Entity Type",
-        domain="[('country_code', '=', account_fiscal_country_id.code)]",
+        domain="[('country_code', '=', l10n_cssk_fiscal_country_code)]",
         help="Legal form of the company (legal entity / natural person), used "
         "by statutory reports.",
     )
@@ -82,3 +110,18 @@ class ResCompany(models.Model):
         "close/reopen mechanics. Leave empty if the year is never closed in "
         "this database.",
     )
+
+    @api.model
+    def _cssk_form_phone(self, value, size=13):
+        """A phone number as a statutory form takes it: the digits and a
+        leading plus, nothing between them, cut to the field's length.
+
+        Finančná správa's own DPH form refuses "+421 2 1234 5678" ("Maximálna
+        dĺžka položky 'Telefónne číslo' musí byť: 13") where the schema says
+        only ``xsd:string``; without the spaces the same number fits.
+        """
+        value = (value or "").strip()
+        digits = re.sub(r"\D", "", value)
+        if not digits:
+            return ""
+        return (("+" if value.startswith("+") else "") + digits)[:size]

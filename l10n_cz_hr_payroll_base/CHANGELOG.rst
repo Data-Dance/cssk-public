@@ -2,6 +2,14 @@
 Changelog
 =========
 
+[18.0.1.4.0] — 2026-12-19
+-------------------------
+
+Added
+~~~~~
+
+- **A health minimum-base top-up paid through another employer.** An employee with more than one employer pays the top-up through the employer they choose (§ 3 odst. 10 zákona č. 592/1992 Sb.). The new field *Health minimum base topped up at another employer* (``l10n_cz_health_min_base_elsewhere``) on the contract says the employee chose another one; the payslip then adds no top-up. It skips the whole top-up, including one this employer would owe for an obstacle on its own side. Port of 19.0.1.7.0.
+
 [18.0.1.3.0] — 2026-11-10
 -------------------------
 

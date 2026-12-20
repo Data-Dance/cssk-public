@@ -34,6 +34,12 @@ EXPECTED_TOGGLES = {
     "l10n_sk_stock_account_method_a",
     "l10n_sk_sale_order_advance_invoice",
 }
+#: Switches whose module is delivered outside this repository: inert where
+#: the module is not on the addons path, so its absence there is not an
+#: error. Method A left for Data-Dance/stock_method_a on 2026-09-06.
+DELIVERED_SEPARATELY = {
+    "l10n_sk_stock_account_method_a",
+}
 
 
 @tagged("post_install", "-at_install")
@@ -78,39 +84,47 @@ class TestSuiteCoverage(TransactionCase):
         """A typo in a module_* field name fails silently — the tick does nothing."""
         for name in EXPECTED_TOGGLES:
             manifest = self._manifest(name)
+            if manifest is None and name in DELIVERED_SEPARATELY:
+                continue
             self.assertIsNotNone(manifest, f"{name} is not on the addons path")
             self.assertTrue(
                 manifest.get("installable", True), f"{name} is not installable"
             )
 
-    def test_no_agpl_module_is_a_hard_dependency(self):
-        """The licensing firewall this bundle is built on.
+    def test_only_modules_of_another_repository_may_be_absent(self):
+        """The allowance above must not grow into a way of hiding a typo:
+        everything it names is a real switch, and nothing in this
+        repository is on it."""
+        self.assertLessEqual(DELIVERED_SEPARATELY, EXPECTED_TOGGLES)
+        import os
 
-        AGPL is viral over network use, so hard-depending on an AGPL module
-        would relicense the whole proprietary bundle. AGPL pieces are reached
-        through settings toggles instead: ticking one installs it into the
-        customer's database without this module depending on it. Asserted rather
-        than trusted, because `depends` is the easiest place to get it wrong.
+        root = os.path.dirname(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__))))
+        here = {name for name in DELIVERED_SEPARATELY
+                if os.path.isdir(os.path.join(root, name))}
+        self.assertFalse(
+            here, f"in this repository, so never absent: {here}")
+
+    def test_the_bundle_hard_depends_only_on_publishable_modules(self):
+        """The licensing rule, restated for an AGPL bundle.
+
+        The umbrella was ``Other proprietary`` once and the rule ran the other
+        way: an AGPL dependency would have relicensed it. The bundle is AGPL-3
+        itself now and its dependencies are AGPL-3 or LGPL-3 with it. What must
+        not happen is a hard dependency on a module we may not publish, which
+        would make the published bundle uninstallable from the public
+        repository.
         """
         offenders = {}
         for name in self.module.dependencies_id.mapped("name"):
             manifest = self._manifest(name)
-            if manifest and "AGPL" in (manifest.get("license") or ""):
-                offenders[name] = manifest["license"]
-        self.assertFalse(
-            offenders,
-            "AGPL modules must be toggles, not dependencies of a proprietary "
-            f"bundle: {offenders}",
-        )
-
-    def test_hard_dependencies_are_all_proprietary(self):
-        """The same rule stated positively, so a new licence type is noticed."""
-        for name in self.module.dependencies_id.mapped("name"):
-            manifest = self._manifest(name)
             if manifest is None:
                 continue  # not on this addons path at all
-            self.assertEqual(
-                manifest.get("license"),
-                "Other proprietary",
-                f"{name} is a hard dependency but is not proprietary",
-            )
+            licence = manifest.get("license") or ""
+            if "AGPL" not in licence and not licence.startswith("LGPL"):
+                offenders[name] = licence or "(no license)"
+        self.assertFalse(
+            offenders,
+            "hard dependencies of the published bundle must be publishable: "
+            f"{offenders}",
+        )

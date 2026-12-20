@@ -6,7 +6,7 @@
     "license": "AGPL-3",
     "author": "Data Dance s.r.o.",
     "website": "https://www.datadance.eu",
-    "version": "18.0.1.1.0",
+    "version": "18.0.1.1.1",
     "summary": """
 Completes Partner information from the Slovak state registers via https://orsf.sk
     """,

@@ -1,6 +1,6 @@
 {
     "name": "Slovakia — Financial Statements (Súvaha / VZS)",
-    "version": "18.0.1.0.4",
+    "version": "18.0.1.0.5",
     "summary": "Slovak balance sheet (Súvaha) on the shared "
                "l10n_cssk_fs_base framework — account-code line mapping + "
                "comparison period + XML export.",

@@ -38,6 +38,7 @@ CZ_VERSION_FIELDS = (
     "l10n_cz_children_t3",
     "l10n_cz_children_ztpp",
     "l10n_cz_is_state_insured",
+    "l10n_cz_health_min_base_elsewhere",
     "l10n_cz_agreement_type",
     "l10n_cz_meal_allowance",
     "l10n_cz_garnishment_dependents",
@@ -113,6 +114,14 @@ class HrContract(models.Model):
         groups=CZ_PAYROLL_GROUP, tracking=True,
         help="Pensioner / student / parental leave / jobseeker / disabled: "
              "the health-insurance minimum-base top-up does not apply.")
+    l10n_cz_health_min_base_elsewhere = fields.Boolean(
+        "Health minimum base topped up at another employer",
+        groups=CZ_PAYROLL_GROUP, tracking=True,
+        help="An employee with more than one employer pays the health-"
+             "insurance minimum-base top-up through the employer they "
+             "choose (§ 3 odst. 10 zákona č. 592/1992 Sb.). Tick it when "
+             "the employee chose another employer: the payslip then adds no "
+             "top-up. Leave it unticked at the employer they chose.")
 
     # --- Agreement type (DPP/DPČ) ------------------------------------------
     l10n_cz_agreement_type = fields.Selection(

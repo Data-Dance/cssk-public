@@ -31,7 +31,7 @@ daňový bonus na zaplatené úroky) are emitted empty.
 .. rubric:: Module facts
 
 - **Technical name:** ``l10n_sk_hr_payroll_annual_tax_report``
-- **Version:** 18.0.1.1.0
+- **Version:** 18.0.1.1.1
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cssk_payroll_declaration_base``
 

@@ -2,6 +2,13 @@
 Changelog
 =========
 
+18.0.1.2.5 (2026-12-20)
+=======================
+
+Scenarios for the ``BONUS`` input: a plain month, two bonuses, a bonus with a
+child tax bonus, beside a sickness, in the minimum wage comparison, and in the
+average earnings of the next quarter. Port of 19.0.1.2.7.
+
 18.0.1.2.4 (2026-11-09)
 =======================
 

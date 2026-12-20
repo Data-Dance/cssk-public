@@ -41,11 +41,18 @@
                     <cislo t-out="company.street2 or ''"/>
                     <psc t-out="company.zip or ''"/>
                     <obec t-out="company.city or ''"/>
-                    <tel t-out="company.phone or ''"/>
+                    <tel t-out="company._cssk_form_phone(company.phone)"/>
                     <email t-out="company.email or ''"/>
                 </adresa>
                 <celkovaHodnota t-out="'%d' % sum(statement._sv_whole(a) for a in lines.mapped('total_amount'))"/>
                 <konatel/>
+                <!-- Optional in svdph20.xsd and written always: Finančná
+                     správa's own form reads both without asking whether
+                     they are there, and refuses a file without them as
+                     "Formát vstupného XML súboru nezodpovedá vybranému typu
+                     dokumentu". -->
+                <konatelTel/>
+                <konatelEmail/>
                 <datumVyhlasenia>
                     <den/>
                     <mesiac/>

@@ -1,0 +1,16 @@
+
+
+#. module: l10n_cz_ec_sales
+#: model:ir.actions.report,print_report_name:l10n_cz_ec_sales.action_report_l10n_cz_epo_print_dphshv
+msgid "'dphshv_%s' % (object.display_name or object.id)"
+msgstr ""
+
+#. module: l10n_cz_ec_sales
+#: model:ir.model,name:l10n_cz_ec_sales.model_account_chart_template
+msgid "Account Chart Template"
+msgstr ""
+
+#. module: l10n_cz_ec_sales
+#: model:ir.actions.report,name:l10n_cz_ec_sales.action_report_l10n_cz_epo_print_dphshv
+msgid "Souhrnné hlášení (PDF)"
+msgstr ""

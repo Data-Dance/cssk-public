@@ -20,7 +20,8 @@ class L10nSkTravelRate(models.Model):
     source = fields.Char(help="The published notice these amounts come from.")
 
     _sql_constraints = [
-        ("date_from_uniq", "UNIQUE (date_from)", "One set of rates per start date."),
+        ("date_from_uniq", "UNIQUE (date_from)",
+         "One set of rates per start date."),
     ]
 
     def _for_date(self, day):

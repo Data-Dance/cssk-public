@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "Slovakia — Monthly income-tax overview",
-    "version": "18.0.1.1.0",
+    "version": "18.0.1.1.2",
     "category": "Human Resources/Payroll",
     "countries": ["sk"],
     "summary": "Monthly Slovak income-tax overview for the Finančná správa — "
@@ -13,7 +13,7 @@
     "website": "https://github.com/Data-Dance/l10n_cssk",
     "license": "AGPL-3",
     "depends": [
-        "l10n_cssk_payroll_declaration_base",
+        "l10n_cssk_payroll_declaration_base", "l10n_sk_base",
     ],
     "data": [
         "security/ir.model.access.csv",
