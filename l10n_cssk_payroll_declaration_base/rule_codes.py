@@ -44,6 +44,8 @@ RULE_CODES = {
         # --- identical on both engines --------------------------------
         "GROSS": {ENGINE_OCA: ("GROSS",), ENGINE_EE: ("GROSS",)},
         "BASIC": {ENGINE_OCA: ("BASIC",), ENGINE_EE: ("BASIC",)},
+        # A one-off bonus (odmena), not the daňový bonus CHILD_BONUS.
+        "BONUS": {ENGINE_OCA: ("BONUS",), ENGINE_EE: ("BONUS",)},
         "NET": {ENGINE_OCA: ("NET",), ENGINE_EE: ("NET",)},
         "TAXBASE": {ENGINE_OCA: ("TAXBASE",), ENGINE_EE: ("TAXBASE",)},
         "HEALTH_EE": {ENGINE_OCA: ("HEALTH",), ENGINE_EE: ("HEALTH",)},

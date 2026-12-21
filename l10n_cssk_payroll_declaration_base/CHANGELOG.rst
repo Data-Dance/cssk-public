@@ -2,6 +2,11 @@
 Changelog
 =========
 
+18.0.1.5.2 (2026-12-20)
+=======================
+
+* ``RULE_CODES`` names the Slovak ``BONUS`` concept, the one-off bonus (odmena), apart from the child tax bonus. Port of 19.0.1.8.1 (19.0 ``1aacbb7e1``).
+
 18.0.1.5.1 (2026-11-09)
 =======================
 

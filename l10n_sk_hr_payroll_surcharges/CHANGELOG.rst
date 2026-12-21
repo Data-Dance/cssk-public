@@ -5,6 +5,11 @@ Changelog
 Unreleased
 ==========
 
+Added
+~~~~~
+
+- **18.0.1.3.0 (2026-12-20):** ``_l10n_sk_min_wage_bonus()``, the payslip's *Bonus* inputs as each engine pays them. § 120 ods. 2 Zákonníka práce keeps overtime and the surcharges out of the wage compared with the minimum claim, not a bonus, so the minimum wage top-up compares the basic wage and the bonus: 800 and a bonus of 100 are topped up by 15 to the 915 of 2026. Port of 19.0.1.4.0 (19.0 ``1aacbb7e1``).
+
 Changed
 ~~~~~~~
 

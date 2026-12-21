@@ -2,6 +2,11 @@
 Changelog
 =========
 
+18.0.1.1.0 (2026-12-20)
+=======================
+
+* **Added:** the *Bonus* rule (``BONUS``) of l10n_sk_hr_payroll_oca is debited to 521, like the basic wage. A database set up before the rule existed gets this mapping from a migration, for that rule only and only where the company has no usable account on it. Port of 19.0.1.1.0 (19.0 ``1aacbb7e1``).
+
 18.0.1.0.2 (2026-11-16)
 =======================
 

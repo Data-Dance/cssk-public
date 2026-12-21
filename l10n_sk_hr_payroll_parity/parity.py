@@ -174,6 +174,47 @@ SCENARIOS = [
         },
     },
     {
+        "key": "bonus",
+        "doc": "A one-off bonus (odmena) is wage: on top of the basic wage, in "
+        "GROSS, and from there in the insurance, the tax and the net pay. "
+        "Social 9.4 % and health 5 % of 2500 = 360; tax 19 % x (2140 - "
+        "497.23) = 312.13.",
+        "requires": [],
+        "wage": 2000.0,
+        "period": ((2026, 6, 1), (2026, 6, 30)),
+        "version": {"l10n_sk_tax_declaration_signed": True},
+        "inputs": {"BONUS": 500.0},
+        "expected": {
+            "BASIC": 2000.00,
+            "BONUS": 500.00,
+            "GROSS": 2500.00,
+            "SOCIAL_EE_TOTAL": -360.00,
+            "HEALTH_EE": -125.00,
+            "HEALTH_ER": 275.00,
+            "TAXBASE": 2140.00,
+            "INCOME_TAX": -312.13,
+            "NET": 1827.87,
+        },
+    },
+    {
+        "key": "bonus_above_the_maximum_base",
+        "doc": "§ 138 ods. 9 zákona 461/2003: the bonus is insured only up to "
+        "the month's maximum base, 16 764 in 2026, so 16 000 and a bonus of "
+        "2 000 pay the social insurance of 16 764: 9.4 %, each fund rounded "
+        "down to the cent, 234.69 + 670.56 + 502.92 + 167.64 = 1575.81. "
+        "Health insurance has no maximum: 5 % of 18 000.",
+        "requires": [],
+        "wage": 16000.0,
+        "period": ((2026, 6, 1), (2026, 6, 30)),
+        "version": {"l10n_sk_tax_declaration_signed": True},
+        "inputs": {"BONUS": 2000.0},
+        "expected": {
+            "GROSS": 18000.00,
+            "HEALTH_EE": -900.00,
+            "SOCIAL_EE_TOTAL": -2475.81,
+        },
+    },
+    {
         "key": "meal_financial_contribution",
         "doc": "Finančný príspevok na stravovanie instead of vouchers. The "
         "employer's cash contribution is exempt from GROSS but IS paid with "
@@ -307,6 +348,18 @@ SCENARIOS = [
         "version": {"l10n_sk_tax_declaration_signed": True},
         "inputs": {},
         "expected": {"MIN_WAGE_TOPUP": 115.00, "GROSS": 915.00},
+    },
+    {
+        "key": "bonus_in_min_wage_comparison",
+        "doc": "§ 120 ods. 2 ZP keeps overtime and the surcharges out of the "
+        "wage compared with the minimum claim, not a bonus: 800 and a bonus "
+        "of 100 are topped up by 15 to the 915 of 2026.",
+        "requires": ["l10n_sk_hr_payroll_surcharges"],
+        "wage": 800.0,
+        "period": ((2026, 6, 1), (2026, 6, 30)),
+        "version": {"l10n_sk_tax_declaration_signed": True},
+        "inputs": {"BONUS": 100.0},
+        "expected": {"BONUS": 100.00, "MIN_WAGE_TOPUP": 15.00, "GROSS": 915.00},
     },
     {
         "key": "minimum_wage_exactly",

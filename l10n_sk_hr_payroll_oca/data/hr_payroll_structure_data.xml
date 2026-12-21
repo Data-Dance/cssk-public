@@ -12,6 +12,7 @@
         <field name="company_id" eval="False"/>
         <field name="rule_ids" eval="[(6, 0, [
             ref('l10n_sk_hr_payroll_structure_sk_employee_salary_basic_salary_rule'),
+            ref('l10n_sk_bonus'),
             ref('l10n_sk_holiday_allowance'),
             ref('l10n_sk_obstacle_allowance'),
             ref('l10n_sk_employer_obstacle_allowance'),

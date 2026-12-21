@@ -2,6 +2,11 @@
 Changelog
 =========
 
+18.0.2.11.0 (2026-12-20)
+========================
+
+* **Added: a one-off bonus (odmena, prémia).** The payslip input *Bonus* (code ``BONUS``) becomes the payslip line *Bonus*, inside GROSS: the insurance up to the month's maximum base (§ 138 ods. 9 zákona 461/2003 Z. z.), the tax advance and net pay follow it. Absences do not reduce it. It counts in the priemerný zárobok of the next quarter (§ 134 ods. 1 Zákonníka práce), and, with the wage surcharges installed, in the wage compared with the minimum claim (§ 120 ods. 2). The payslip offers an empty *Bonus* input; several are paid as one line, named after the descriptions typed on them. The amount is rounded to the cent, as the other 18.0 wage components. A database where a rule or input with the code ``BONUS`` was made by hand must drop its own, or the bonus is paid twice. Not handled yet: a bonus for a period longer than a quarter counts whole in its quarter, where § 134 ods. 6 spreads it. Port of 19.0.1.30.0 (19.0 ``1aacbb7e1``).
+
 18.0.2.10.1 (2026-11-16)
 ========================
 

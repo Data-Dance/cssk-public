@@ -5,6 +5,8 @@ Changelog
 Unreleased
 ----------
 
+- **18.0.1.1.0 (2026-12-20):** the bonus counts in the minimum wage comparison. *Minimum Wage Top-up* compares the basic wage and the *Bonus* inputs with the minimum claim (§ 120 ods. 2 Zákonníka práce). Port of 19.0.1.1.0 (19.0 ``1aacbb7e1``).
+
 - **Renamed from ``l10n_sk_hr_payroll_priplatky_oca``**, as on 19.0
   (2026-09-30). The technical name is now English, like most of the
   repository. No migration is shipped, because the module was not yet

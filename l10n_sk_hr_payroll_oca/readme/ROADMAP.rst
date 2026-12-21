@@ -35,4 +35,8 @@ production use:
   the ≥21-days alternative), and drives the PN náhrada from the leave's WORKING
   days as a proxy for the statutory CALENDAR-day count of the first 10/14 days.
 
+* A bonus (``BONUS``) for a period longer than a calendar quarter counts whole
+  in the average earnings of its quarter; § 134 ods. 6 Zákonníka práce counts
+  only a quarter's share in each reference period, weighed by the time worked.
+
 Verify the statutory figures against current law before production use.

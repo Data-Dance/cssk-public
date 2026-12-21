@@ -216,6 +216,34 @@ class TestSkPayrollAccount(TransactionCase):
         self.assertFalse(other_rule.account_credit)
         self.assertEqual(rule.account_debit, chosen)
 
+    def test_bonus_rule_mapped_alone_on_upgrade(self):
+        """The 18.0.1.1.0 migration gives the BONUS rule, added after the
+        chart was loaded, the wage account, and touches no other rule of
+        the payroll module."""
+        import importlib.util
+
+        from odoo.tools.misc import file_path
+
+        company = self.company
+        bonus = self.env.ref("l10n_sk_hr_payroll_oca.l10n_sk_bonus").with_company(company)
+        holiday = self.env.ref(
+            "l10n_sk_hr_payroll_oca.l10n_sk_holiday_allowance"
+        ).with_company(company)
+        other = self._account("527000")
+        holiday.account_debit = other  # a user's own choice since the install
+        bonus.write({"account_debit": False, "account_credit": False})
+        path = file_path("l10n_sk_hr_payroll_account_oca/migrations/18.0.1.1.0/post-migrate.py")
+        spec = importlib.util.spec_from_file_location("sk_bonus_migration", path)
+        migration = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(migration)
+        migration.migrate(self.env.cr, "18.0.1.0.2")
+        self.assertEqual(bonus.account_debit.code, "521000")
+        self.assertEqual(holiday.account_debit, other)
+        # A second run leaves a configured rule alone.
+        bonus.account_debit = other
+        migration.migrate(self.env.cr, "18.0.1.0.2")
+        self.assertEqual(bonus.account_debit, other)
+
     def test_posted_payslip_is_balanced(self):
         payslip = (
             self.env["hr.payslip"]

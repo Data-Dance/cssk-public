@@ -2,6 +2,11 @@
 Changelog
 =========
 
+18.0.1.9.0 (2026-12-20)
+=======================
+
+* Added scenarios *bonus*, *bonus_above_the_maximum_base* and *bonus_in_min_wage_comparison*, with the same figures as on 19.0. The 19.0 scenario *phz_counts_the_bonus_of_the_prior_quarter* is not ported: the 18.0 harness cannot confirm payslips of earlier months. Port of 19.0.1.10.0 (19.0 ``1aacbb7e1``).
+
 18.0.1.8.1 (2026-11-16)
 =======================
 

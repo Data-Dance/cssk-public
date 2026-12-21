@@ -50,6 +50,7 @@ SK_PAYROLL_ACCOUNT_MAPPING = {
         "debit": ACC_WAGE,
     },
     "l10n_sk_holiday_allowance": {"debit": ACC_WAGE},
+    "l10n_sk_bonus": {"debit": ACC_WAGE},
     "l10n_sk_obstacle_allowance": {"debit": ACC_WAGE},
     "l10n_sk_hr_payroll_structure_sk_employee_salary_reimbursement_salary_rule": {
         "debit": ACC_WAGE,
