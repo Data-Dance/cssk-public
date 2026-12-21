@@ -277,8 +277,8 @@ this repository. Add them to the addons path as well:
 | Module | Version | What it does |
 |---|---|---|
 | `currency_rate_sk_base` | 19.0.1.0.2 | Shared VÚB / Tatra banka exchange-rate fetch + parse for the Slovak providers of OCA currency_rate_update. |
-| `currency_rate_update_cz` | 19.0.1.3.3 | Czech National Bank (ČNB) daily exchange-rate provider for the OCA currency_rate_update framework. |
-| `currency_rate_update_sk` | 19.0.1.1.3 | Slovak FX-rate providers for OCA currency_rate_update: ECB reference rate (NBS statutory) with previous-day fill, plus VÚB and Tatra banka commercial rate… |
+| `currency_rate_update_cz` | 19.0.1.3.4 | Czech National Bank (ČNB) daily exchange-rate provider for the OCA currency_rate_update framework. |
+| `currency_rate_update_sk` | 19.0.1.1.4 | Slovak FX-rate providers for OCA currency_rate_update: ECB reference rate (NBS statutory) with previous-day fill, plus VÚB and Tatra banka commercial rate… |
 
 ### Point of sale (1)
 

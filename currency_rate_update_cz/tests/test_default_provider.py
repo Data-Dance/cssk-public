@@ -10,6 +10,7 @@ the list, which fetches nothing and looks configured.
 
 from unittest.mock import patch
 
+from odoo.service.model import call_kw
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
@@ -142,3 +143,19 @@ class TestCZDefaultProvider(TransactionCase):
         ])
         if not other_installed:
             self.assertIn('name="action_cz_ensure_default_provider"', arch)
+
+    def test_the_button_can_be_clicked(self):
+        """Through ``call_kw``, as the web client calls it: a button sends the
+        selected ids first, an empty list on an empty provider list. Calling
+        the method directly cannot see a signature that refuses them."""
+        company = self._company(self.cz)
+        action = call_kw(
+            self.Provider, "action_cz_ensure_default_provider", [[]], {})
+        self.assertEqual(action["tag"], "display_notification")
+        provider = self.Provider.search([("company_id", "=", company.id)])
+        self.assertEqual(len(provider), 1)
+        # and with a row selected
+        call_kw(self.Provider, "action_cz_ensure_default_provider",
+                [provider.ids], {})
+        self.assertEqual(self.Provider.search_count(
+            [("company_id", "=", company.id)]), 1)

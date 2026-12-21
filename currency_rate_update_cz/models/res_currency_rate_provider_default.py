@@ -161,9 +161,13 @@ class ResCurrencyRateProvider(models.Model):
                 "with %d currenc(ies).", company.display_name, len(currencies))
         return created
 
-    @api.model
     def action_cz_ensure_default_provider(self):
-        """The re-run, from the provider list's action menu.
+        """The re-run, from the provider list's button and action menu.
+
+        NOT ``@api.model``: a button always sends the selected ids as the first
+        argument, an empty list included, and ``call_kw`` strips them only for
+        a method that is not ``@api.model``. With the decorator every click
+        failed with "takes 1 positional argument but 2 were given".
 
         The rights check is here and not on the action because Odoo 19 has no
         ``groups_id`` on ``ir.actions`` — it was removed, and writing one into
@@ -197,10 +201,12 @@ class ResCurrencyRateProvider(models.Model):
             "params": {
                 "message": message,
                 "type": "success" if created else "info",
-                # Reload, not close: the caller is LOOKING at the provider
+                # Refresh, not close: the caller is LOOKING at the provider
                 # list and the whole point of the action is that it now has
                 # rows in it. A toast saying "created 1" over an unchanged
-                # empty list reads as a failure.
-                "next": {"type": "ir.actions.client", "tag": "reload"},
+                # empty list reads as a failure. ``soft_reload`` and not
+                # ``reload``: the latter reloads the page and takes the toast
+                # with it.
+                "next": {"type": "ir.actions.client", "tag": "soft_reload"},
             },
         }

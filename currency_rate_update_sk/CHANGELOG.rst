@@ -8,6 +8,16 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.1.4] — 2026-12-21
+-------------------------
+
+Fixed
+~~~~~
+
+- The button Create the Slovak default provider works: every click failed with
+  a TypeError ("takes 1 positional argument but 2 were given").
+- Its confirmation message stays on screen; the page reload used to remove it.
+
 [19.0.1.1.3] — 2026-11-05
 -------------------------
 

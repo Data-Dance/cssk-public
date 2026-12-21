@@ -99,7 +99,7 @@ Module facts
 ============
 
 - **Technical name:** ``currency_rate_update_cz``
-- **Version:** 19.0.1.3.3
+- **Version:** 19.0.1.3.4
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``currency_rate_update``

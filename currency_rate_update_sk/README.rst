@@ -143,7 +143,7 @@ Module facts
 ============
 
 - **Technical name:** ``currency_rate_update_sk``
-- **Version:** 19.0.1.1.3
+- **Version:** 19.0.1.1.4
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``currency_rate_update``, ``currency_rate_sk_base``
