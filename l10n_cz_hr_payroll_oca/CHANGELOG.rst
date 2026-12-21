@@ -2,6 +2,22 @@
 Changelog
 =========
 
+[18.0.1.22.0] — 2026-12-21
+--------------------------
+
+Added
+~~~~~
+
+- A bonus for a period longer than a calendar quarter counts by its shares in
+  the average earnings (§ 358 zákoníku práce). The *Bonus* input has *Quarters
+  Covered* (``l10n_cz_bonus_quarters``, 1 by default): each quarter from the
+  one of payment counts one share, weighed by the hours worked out of the
+  working-time fund, at most whole. It used to count whole in the quarter of
+  payment. Payslips already confirmed keep 1. A refund takes its shares back.
+  Pay and deductions do not change. Update the base modules of both countries
+  together with this one (``-u
+  l10n_sk_hr_payroll_base,l10n_cz_hr_payroll_base``). Port of 19.0.1.27.0.
+
 [18.0.1.21.0] — 2026-12-20
 --------------------------
 

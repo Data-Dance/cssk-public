@@ -12,7 +12,7 @@ payroll databases, and both runs must be green. One green run proves half of
 the property and is not evidence of parity.
 """
 
-from datetime import date
+from datetime import date, timedelta
 
 from odoo.addons.l10n_sk_hr_payroll_parity.parity import (
     AVG_EARNINGS_SCENARIOS,
@@ -150,6 +150,8 @@ class TestPayrollEngineParity(TransactionCase):
                 (0, 0, {"input_type_id": self._input_type(code).id, "amount": qty})
                 for code, qty in scenario["inputs"].items()
             ]
+        if scenario.get("history"):
+            self._confirm_history(employee, scenario["history"])
         for name, d_from, d_to in scenario.get("leaves", ()):
             self._book_leave(employee, name, date(*d_from), date(*d_to))
         slip = self.env["hr.payslip"].with_company(self.company).create(slip_vals)
@@ -168,6 +170,57 @@ class TestPayrollEngineParity(TransactionCase):
             slip = slip.with_context(salary_simulation=True)
         slip.compute_sheet()
         return slip
+
+    def _confirm_history(self, employee, history):
+        """Confirm a payslip for each earlier month.
+
+        ``months`` lists ``(year, month)``, ``bonuses`` maps one to
+        ``(amount, quarters covered)`` of its bonuses, and ``refunded`` lists
+        the months refunded afterwards.
+        """
+        contract = employee.contract_id
+        for year, month in history["months"]:
+            first = date(year, month, 1)
+            last = date(year + month // 12, month % 12 + 1, 1) - timedelta(days=1)
+            slip = self.env["hr.payslip"].with_company(self.company).create({
+                "name": "Parity history %s-%02d" % (year, month),
+                "employee_id": employee.id,
+                "struct_id": self.structure.id,
+                "company_id": self.company.id,
+                "date_from": first,
+                "date_to": last,
+                "contract_id": contract.id,
+            })
+            self.env.flush_all()
+            for amount, quarters in history.get("bonuses", {}).get((year, month), []):
+                vals = {
+                    "payslip_id": slip.id, "name": "Bonus", "amount": amount,
+                    "l10n_sk_bonus_quarters": quarters,
+                }
+                if self.engine == ENGINE_OCA:
+                    vals.update(code="BONUS", contract_id=contract.id)
+                else:
+                    vals["input_type_id"] = self._input_type("BONUS").id
+                self.env["hr.payslip.input"].create(vals)
+            if self.engine == ENGINE_OCA:
+                worked = slip.get_worked_day_lines(contract, first, last)
+                slip.worked_days_line_ids = [(0, 0, line) for line in worked]
+            slip.compute_sheet()
+            slip.action_payslip_done()
+            if (year, month) in history.get("refunded", ()):
+                self._refund(slip)
+
+    def _refund(self, slip):
+        """Refund a confirmed payslip and confirm the refund."""
+        known = self.env["hr.payslip"].search([("employee_id", "=", slip.employee_id.id)])
+        slip.refund_sheet()
+        refund = self.env["hr.payslip"].search([
+            ("employee_id", "=", slip.employee_id.id), ("id", "not in", known.ids)
+        ])
+        self.assertEqual(len(refund), 1)
+        if refund.state != "done":
+            refund.action_payslip_done()
+        return refund
 
     def _scenario_calendar(self, scenario):
         """The shared 40 h/week calendar, unless the scenario asks for its own.

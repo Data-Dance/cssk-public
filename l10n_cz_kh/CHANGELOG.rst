@@ -14,6 +14,16 @@ those releases, and the entries are what the port brought over.
 Added
 ~~~~~
 
+- **The new kinds of correction in A.4 and B.2** (18.0.1.12.0, from
+  19.0.1.16.0, vyhláška č. 254/2026 Sb.). For periods from 1. 1. 2027
+  ``zdph_44`` states S (small or overdue receivable), F (§ 46fa, A.4 only) and
+  L (§ 42a / § 74a) apart from P. The period decides, not the day of filing: a
+  statement for an earlier period keeps N, P and A. All of them are reported
+  whatever the amount, except a former payer's correction for a customer
+  without a Czech DIČ, which stays in A.5. The bundled ``dphkh1_epo2.xsd`` is
+  the published structure 03.01.17 of 20. 11. 2026 (03.01.14 before; the
+  differences are documentation) and ``verzePis`` states it.
+
 - **Print → … (PDF)** (18.0.1.11.0, from 19.0.1.15.0): a readable copy of the filing
   read from the filed XML, with the file's SHA-256 (layout in
   ``l10n_cz_statutory``).

@@ -1,4 +1,4 @@
-DPHKH1  03.01.14  ze dne 9. 3. 2026
+DPHKH1  03.01.17  ze dne 20. 11. 2026
 
 Structure version of the bundled dphkh1_epo2.xsd, pinned by hand.
 
@@ -30,3 +30,12 @@ file.
 
 The same applies to dphdp3_epo2.xsd and dphshv_epo2.xsd, both also verified
 byte-identical on the same date.
+
+REFRESHED 2026-12-21 from 03.01.14 to 03.01.17 (ze dne 20. 11. 2026; md5
+49266f499acaa36cd1445d6285ada5dd): documentation only. 03.01.15 (11. 8. 2026)
+reworded the "kmenová část DIČ" on five elements. The later change is the text
+of `zdph_44` in VetaA4 and VetaB2, but it carries a rule. For periods from
+1. 1. 2027 the attribute takes S, F (A.4 only) and L next to N, P and A; for
+an earlier period, whenever filed, N, P and A only. It is a one-character
+string, so the XSD accepts a wrong value: the rule lives in
+`account.move._l10n_cz_zdph_44()` (l10n_cz_statutory).

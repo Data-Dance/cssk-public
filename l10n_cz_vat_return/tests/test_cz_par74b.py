@@ -664,6 +664,24 @@ class TestCzPar74bCreditor(TestCzPar74b):
         with self.assertRaisesRegex(UserError, "claimed no deduction"):
             self._creditor(bill, 10.0).action_generate()
 
+    def test_overdue_is_s_from_2027_and_the_creditors_stays_p(self):
+        """B.2 from 1. 1. 2027: S for § 74b odst. 3 and 4, P for odst. 1 and
+        2; before that P for all."""
+        jan, dec = date(2027, 1, 1), date(2026, 12, 1)
+        bill = self._bill()
+        overdue = self._correct()
+        self.assertEqual(overdue._l10n_cz_zdph_44(jan), "S")
+        self.assertEqual(overdue._l10n_cz_zdph_44(dec), "P")
+        overdue.action_post()
+        self._pay(bill, 1210.0, "2027-01-20")
+        action = bill.action_l10n_cz_par74b_reclaim()
+        back = self.env["account.move"].browse(action["res_id"])
+        self.assertTrue(back.l10n_cz_par74b_is_reclaim)
+        self.assertEqual(back._l10n_cz_zdph_44(jan), "S")
+        followed = self._made(self._creditor(
+            self._bill(ref="FV-2025-002"), 210.0, on="2027-01-20"))
+        self.assertEqual(followed._l10n_cz_zdph_44(jan), "P")
+
 
 @tagged("post_install", "-at_install")
 class TestCzPar74bControlStatement(TestCzPar74b):

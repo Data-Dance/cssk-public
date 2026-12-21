@@ -656,3 +656,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_base.field_hr_contract__l10n_cz_health_min_base_elsewhere
 msgid "Health minimum base topped up at another employer"
 msgstr "Doplatek do minimálního základu ZP u jiného zaměstnavatele"
+
+#. module: l10n_cz_hr_payroll_base
+#: model:ir.model,name:l10n_cz_hr_payroll_base.model_l10n_cz_payslip_bonus_mixin
+msgid "Czech payslip: a bonus for more than one quarter"
+msgstr "Česká výplatní páska: odměna za více než jedno čtvrtletí"

@@ -2,6 +2,13 @@
 Changelog
 =========
 
+18.0.1.2.0 (2026-12-21)
+-----------------------
+
+* The calculation that spreads a bonus over the quarters it is for (§ 134 ods.
+  6), shared by both engines (``l10n.sk.payslip.bonus.mixin``). Port of
+  19.0.1.8.0.
+
 18.0.1.1.3 (2026-11-16)
 -----------------------
 

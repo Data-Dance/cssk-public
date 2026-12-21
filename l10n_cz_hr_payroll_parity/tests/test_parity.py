@@ -12,7 +12,7 @@ payroll databases and both runs must be green. One green run proves half of the
 property and is not evidence of parity.
 """
 
-from datetime import date
+from datetime import date, timedelta
 
 from odoo.addons.l10n_cz_hr_payroll_parity.parity_cz import (
     AVG_EARNINGS_SCENARIOS,
@@ -202,6 +202,40 @@ class TestCzPayrollEngineParity(TransactionCase):
         seed.write({"state": "done"})
         return seed
 
+    def _confirm_history(self, employee, history):
+        """Confirm a payslip for each earlier month.
+
+        ``months`` lists ``(year, month)``, ``bonuses`` maps one to
+        ``(amount, quarters covered)`` of its bonuses, and ``refunded`` lists
+        the months refunded afterwards.
+        """
+        for year, month in history["months"]:
+            first = date(year, month, 1)
+            last = date(year + month // 12, month % 12 + 1, 1) - timedelta(days=1)
+            bonuses = history.get("bonuses", {}).get((year, month), [])
+            slip = self._compute(
+                employee, first, last, "CZ Parity history",
+                inputs=[("BONUS", amount) for amount, _quarters in bonuses],
+            )
+            typed = slip.input_line_ids.filtered(lambda line: line.code == "BONUS")
+            for line, (_amount, quarters) in zip(typed, bonuses, strict=True):
+                line.l10n_cz_bonus_quarters = quarters
+            slip.action_payslip_done()
+            if (year, month) in history.get("refunded", ()):
+                self._refund(slip)
+
+    def _refund(self, slip):
+        """Refund a confirmed payslip and confirm the refund."""
+        known = self.env["hr.payslip"].search([("employee_id", "=", slip.employee_id.id)])
+        slip.refund_sheet()
+        refund = self.env["hr.payslip"].search([
+            ("employee_id", "=", slip.employee_id.id), ("id", "not in", known.ids)
+        ])
+        self.assertEqual(len(refund), 1)
+        if refund.state != "done":
+            refund.action_payslip_done()
+        return refund
+
     def _book_leave(self, employee, record_name, d_from, d_to):
         """Resolve a leave type by RECORD NAME against whichever localisation is
         installed, so one scenario drives both engines."""
@@ -236,6 +270,8 @@ class TestCzPayrollEngineParity(TransactionCase):
         if scenario.get("seed", True):
             self._seed_prior_quarter(
                 employee, inputs=scenario.get("seed_inputs", ()))
+        if scenario.get("history"):
+            self._confirm_history(employee, scenario["history"])
         for name, d_from, d_to in scenario.get("leaves", ()):
             self._book_leave(employee, name, date(*d_from), date(*d_to))
         (y1, m1, d1), (y2, m2, d2) = scenario["period"]

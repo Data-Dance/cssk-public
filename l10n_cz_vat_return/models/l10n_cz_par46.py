@@ -80,12 +80,31 @@ class AccountMove(models.Model):
              "písm. i)).")
 
     # ------------------------------------------------------------------
+    def _l10n_cz_correction_kind(self):
+        """S for the small receivable of § 46 odst. 1 písm. i), and in B.2
+        for the overdue bill of § 74b odst. 3 and 4. What followed the
+        creditor's correction (odst. 1 and 2) stays P, whatever ground the
+        creditor relied on."""
+        kind = super()._l10n_cz_correction_kind()
+        if kind == "P" and (
+                (self.move_type == "out_refund"
+                 and self.l10n_cz_par46_ground == "i")
+                or (self.l10n_cz_par74b_origin_id
+                    and not self.l10n_cz_par74b_creditor)):
+            return "S"
+        return kind
+
+    def _l10n_cz_par46_is_small(self):
+        """Písm. i), said by the ground or by the flag itself."""
+        self.ensure_one()
+        return self.l10n_cz_bad_debt == "S" or self.l10n_cz_par46_ground == "i"
+
     def _l10n_cz_par46_is_correction(self):
         """A creditor's correction this file speaks for: a Czech customer
         credit note flagged as a bad-debt correction."""
         self.ensure_one()
         return (self.move_type == "out_refund"
-                and self.l10n_cz_bad_debt == "P"
+                and self.l10n_cz_bad_debt in ("P", "S")
                 and self.country_code == "CZ")
 
     def _l10n_cz_par46_receivable(self):
@@ -132,7 +151,8 @@ class AccountMove(models.Model):
             ("company_id", "=", self.company_id.id),
             ("move_type", "=", "out_refund"),
             ("state", "=", "posted"),
-            ("l10n_cz_bad_debt", "=", "P"),
+            "|", ("l10n_cz_bad_debt", "=", "S"),
+            "&", ("l10n_cz_bad_debt", "=", "P"),
             ("l10n_cz_par46_ground", "=", "i"),
             ("commercial_partner_id", "=", partner.id),
             ("date", ">=", date_cls(year, 1, 1)),
@@ -147,7 +167,7 @@ class AccountMove(models.Model):
         credit notes posted before this one in the same call, which are not
         yet posted and so not found by the search."""
         self.ensure_one()
-        if self.l10n_cz_par46_ground != "i":
+        if not self._l10n_cz_par46_is_small():
             return []
         invoice = self._l10n_cz_par46_receivable()
         if not invoice:
@@ -231,7 +251,7 @@ class AccountMove(models.Model):
             year_seen = seen.setdefault(move.date.year, move.browse())
             problems = move._l10n_cz_par46_problems(
                 batch_invoices=year_seen)
-            if move.l10n_cz_par46_ground == "i":
+            if move._l10n_cz_par46_is_small():
                 seen[move.date.year] |= move.reversed_entry_id
             if problems:
                 raise UserError(_(

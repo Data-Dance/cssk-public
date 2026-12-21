@@ -16,6 +16,10 @@ Features
   from the aggregates (A5/B3, up to).
 * Reverse-charge supplies and acquisitions (§92a) are routed to A1/B1; EU
   acquisitions (pořízení zboží z jiného členského státu) to A2.
+* Corrections flagged on the document are reported on their own A4/B2 row
+  whatever the amount. For periods from 1. 1. 2027 the row tells S (small or
+  overdue receivable), F (§ 46fa, A4 only) and L (§ 42a / § 74a) apart from P;
+  a statement for an earlier period takes N, P and A.
 * Exports the EPO Pisemnost / DPHKH1 XML: VetaD/VetaP, the per-document
   VetaA1/A2/A4/B1/B2 rows, the VetaA5/B3 aggregates, and the VetaC control
   totals computed from the sections.

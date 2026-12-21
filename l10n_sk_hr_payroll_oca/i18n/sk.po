@@ -1334,3 +1334,33 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_employee__l10n_sk_ztp
 msgid "ZŤP / Disabled"
 msgstr "ZŤP / zdravotne postihnutý"
+
+#. module: l10n_sk_hr_payroll_oca
+#: model:ir.model.constraint,message:l10n_sk_hr_payroll_oca.constraint_hr_payslip_input_l10n_sk_bonus_quarters_positive
+msgid "A bonus covers at least one quarter."
+msgstr "Odmena sa poskytuje aspoň za jeden štvrťrok."
+
+#. module: l10n_sk_hr_payroll_oca
+#: model:ir.model.fields,help:l10n_sk_hr_payroll_oca.field_hr_payslip_input__l10n_sk_bonus_quarters
+msgid ""
+"How many calendar quarters this bonus is for: 2 for a half-year bonus, 4 "
+"for an annual one or for an anniversary. The average earnings count one "
+"quarter's share of it, by the time worked, in each of that many quarters, "
+"starting with the one it is paid in (§ 134 ods. 6 Zákonníka práce). Pay "
+"and deductions do not depend on it."
+msgstr ""
+"Za koľko kalendárnych štvrťrokov sa odmena poskytuje: 2 pri polročnej, 4 "
+"pri ročnej odmene alebo pri výročí. Do priemerného zárobku sa v toľkých "
+"štvrťrokoch, počnúc štvrťrokom vyplatenia, započíta vždy jej podiel na "
+"jeden štvrťrok podľa odpracovaného času (§ 134 ods. 6 Zákonníka práce). "
+"Výplata ani zrážky od toho nezávisia."
+
+#. module: l10n_sk_hr_payroll_oca
+#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_payslip_input__l10n_sk_bonus_quarters
+msgid "Quarters Covered"
+msgstr "Počet štvrťrokov"
+
+#. module: l10n_sk_hr_payroll_oca
+#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_payslip__company_country_code
+msgid "Company Country Code"
+msgstr "Kód krajiny spoločnosti"

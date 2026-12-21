@@ -17,7 +17,8 @@
       The schema is forked by PERIOD-CONDITIONAL FIELDS instead, which is why
       it can serve every period at once: zakl_dane3/dan3 exist only for DPPD
       up to 31. 12. 2023 (the abolished second reduced rate), and zdph_44="A"
-      still expresses an opravа under § 44 in the wording valid to 31. 3. 2019.
+      still expresses an opravа under § 44 in the wording valid to 31. 3. 2019,
+      and zdph_44 S / F / L exist only for periods from 1. 1. 2027.
       Those gates belong in the code, not in the file set.
 
       valid_from is the form's own hard floor, stated by the schema itself:

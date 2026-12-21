@@ -81,6 +81,83 @@ AVG_EARNINGS_SCENARIOS = [
         "inputs": {},
         "expected_hourly": 11.3636,
     },
+    {
+        "key": "phz_annual_bonus_counts_a_quarter",
+        "doc": "§ 134 ods. 6: of a bonus for four quarters paid in March, one quarter's "
+        "share counts: (3 x 2000 + 1200 / 4) / 512 hours.",
+        "requires": [],
+        "wage": 2000.0,
+        "history": {
+            "months": [(2026, 1), (2026, 2), (2026, 3)],
+            "bonuses": {(2026, 3): [(1200.0, 4)]},
+        },
+        "period": ((2026, 5, 1), (2026, 5, 31)),
+        "version": {},
+        "inputs": {},
+        "expected_hourly": 12.3047,
+    },
+    {
+        "key": "phz_annual_bonus_runs_into_the_next_quarter",
+        "doc": "§ 134 ods. 6: the bonus of January counts its second share in the "
+        "average of the second quarter: (3 x 2000 + 1200 / 4) / 520 hours.",
+        "requires": [],
+        "wage": 2000.0,
+        "history": {
+            "months": [(2026, 1), (2026, 4), (2026, 5), (2026, 6)],
+            "bonuses": {(2026, 1): [(1200.0, 4)]},
+        },
+        "period": ((2026, 7, 1), (2026, 7, 31)),
+        "version": {},
+        "inputs": {},
+        "expected_hourly": 12.1154,
+    },
+    {
+        "key": "phz_half_year_bonus_ends_after_two_quarters",
+        "doc": "§ 134 ods. 6: a bonus for two quarters paid in January counts in the "
+        "first and the second quarter and no longer in the third: "
+        "3 x 2000 / 528 hours.",
+        "requires": [],
+        "wage": 2000.0,
+        "history": {
+            "months": [(2026, 1), (2026, 7), (2026, 8), (2026, 9)],
+            "bonuses": {(2026, 1): [(1200.0, 2)]},
+        },
+        "period": ((2026, 10, 1), (2026, 10, 31)),
+        "version": {},
+        "inputs": {},
+        "expected_hourly": 11.3636,
+    },
+    {
+        "key": "phz_bonus_share_follows_the_time_worked",
+        "doc": "§ 134 ods. 6: 336 hours worked out of a fund of 512 take 336 / 512 of "
+        "the quarter's share: (2 x 2000 + 1200 / 4 x 336 / 512) / 336.",
+        "requires": [],
+        "wage": 2000.0,
+        "history": {
+            "months": [(2026, 1), (2026, 2)],
+            "bonuses": {(2026, 2): [(1200.0, 4)]},
+        },
+        "period": ((2026, 5, 1), (2026, 5, 31)),
+        "version": {},
+        "inputs": {},
+        "expected_hourly": 12.4907,
+    },
+    {
+        "key": "phz_refunded_annual_bonus_leaves_no_share",
+        "doc": "§ 134 ods. 6: the payslip with the bonus was refunded, so nothing of "
+        "it counts in the next quarter: 3 x 2000 / 520 hours.",
+        "requires": [],
+        "wage": 2000.0,
+        "history": {
+            "months": [(2026, 1), (2026, 4), (2026, 5), (2026, 6)],
+            "bonuses": {(2026, 1): [(1200.0, 4)]},
+            "refunded": [(2026, 1)],
+        },
+        "period": ((2026, 7, 1), (2026, 7, 31)),
+        "version": {},
+        "inputs": {},
+        "expected_hourly": 11.5385,
+    },
 ]
 
 

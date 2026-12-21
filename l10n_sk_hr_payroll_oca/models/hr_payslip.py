@@ -134,6 +134,21 @@ class HrPayslip(models.Model):
         q_end = date(year, end_month, _calendar.monthrange(year, end_month)[1])
         return q_start, q_end
 
+    def _l10n_sk_confirmed_payslips(self, date_from, date_to):
+        """The employee's confirmed payslips between two days."""
+        self.ensure_one()
+        return self.search([
+            ("employee_id", "=", self.employee_id.id),
+            # Only a CONFIRMED payslip counts. §134 keys on the wage
+            # "zúčtovaná" in the determining period, and a payslip in the
+            # engine's "verify" (Waiting) state has been computed but not
+            # confirmed. There is no "paid" state on this engine.
+            ("state", "=", "done"),
+            ("date_from", ">=", date_from),
+            ("date_to", "<=", date_to),
+            ("id", "!=", self.id),
+        ])
+
     def l10n_sk_average_hourly_earnings(self):
         """Priemerný hodinový zárobok per §134 Zákonníka práce (č. 311/2001).
 
@@ -157,20 +172,7 @@ class HrPayslip(models.Model):
         """
         self.ensure_one()
         min_hourly = self.rule_parameter("l10n_sk_min_hourly_wage")
-        q_start, q_end = self._l10n_sk_previous_quarter()
-        slips = self.env["hr.payslip"].search(
-            [
-                ("employee_id", "=", self.employee_id.id),
-                ("date_from", ">=", q_start),
-                ("date_to", "<=", q_end),
-                # Only a CONFIRMED payslip counts. §134 keys on the wage
-                # "zúčtovaná" in the determining period, and a payslip in the
-                # engine's "verify" (Waiting) state has been computed but not
-                # confirmed. There is no "paid" state on this engine.
-                ("state", "=", "done"),
-                ("id", "!=", self.id),
-            ]
-        )
+        slips = self._l10n_sk_confirmed_payslips(*self._l10n_sk_previous_quarter())
         gross = 0.0
         hours = 0.0
         for slip in slips:
@@ -184,6 +186,8 @@ class HrPayslip(models.Model):
             for wd in slip.worked_days_line_ids:
                 if wd.code == "WORK100":
                     hours += wd.number_of_hours
+        # § 134 ods. 6: a bonus for several quarters counts by its shares.
+        gross += self._l10n_sk_average_bonus_adjustment(slips, hours)
         if hours >= 168.0 and gross > 0.0:
             phz = round(gross / hours, 4)
         else:

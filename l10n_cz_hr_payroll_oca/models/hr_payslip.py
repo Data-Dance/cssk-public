@@ -400,6 +400,16 @@ class HrPayslip(models.Model):
         )[contract.employee_id.id]["hours"]
         return contract.wage / scheduled if scheduled else 0.0
 
+    def _l10n_cz_confirmed_payslips(self, date_from, date_to):
+        """The employee's confirmed payslips between two days."""
+        self.ensure_one()
+        return self.search([
+            ("employee_id", "=", self.employee_id.id),
+            ("state", "=", "done"),
+            ("date_from", ">=", date_from),
+            ("date_to", "<=", date_to),
+        ])
+
     def l10n_cz_average_hourly_earnings(self):
         """Průměrný hodinový výdělek (PHV), §351-362 zákoníku práce.
 
@@ -414,8 +424,9 @@ class HrPayslip(models.Model):
         hourly rate (§357).
 
         Sources: §351-362 zákona 262/2006 Sb.; MPSV metodika XXI (příručka).
-        Simplifications: the wage surcharges are not counted, and a bonus for
-        a period longer than a quarter (§358) counts whole in its quarter;
+        A bonus for a period longer than a quarter counts by its quarterly
+        shares (§358, ``l10n.cz.payslip.bonus.mixin``).
+        Simplifications: the wage surcharges are not counted;
         the "21 worked days" test approximated by "any worked hours in the
         quarter".
         """
@@ -425,13 +436,7 @@ class HrPayslip(models.Model):
         manual = contract.l10n_cz_avg_hourly_earnings
         if manual:
             return max(manual, min_hourly)
-        q_start, q_end = self._l10n_cz_previous_quarter()
-        prior = self.search([
-            ("employee_id", "=", self.employee_id.id),
-            ("state", "=", "done"),
-            ("date_from", ">=", q_start),
-            ("date_to", "<=", q_end),
-        ])
+        prior = self._l10n_cz_confirmed_payslips(*self._l10n_cz_previous_quarter())
         counted = sum(
             p.get_salary_line_total("BASIC") + p.get_salary_line_total("BONUS")
             for p in prior
@@ -444,6 +449,8 @@ class HrPayslip(models.Model):
                 ).mapped("number_of_hours")
             )
             hours += max(work - p.l10n_cz_leave_hours(CZ_ABSENCE_CODES), 0.0)
+        # § 358: a bonus for several quarters counts by its shares.
+        counted += self._l10n_cz_average_bonus_adjustment(prior, hours)
         if hours >= 1.0 and counted > 0:
             phv = counted / hours
         else:

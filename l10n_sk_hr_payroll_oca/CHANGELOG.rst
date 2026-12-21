@@ -2,6 +2,18 @@
 Changelog
 =========
 
+18.0.2.12.0 (2026-12-21)
+========================
+
+* A bonus for a period longer than a calendar quarter counts by its shares in
+  the priemerný zárobok (§ 134 ods. 6 Zákonníka práce). The *Bonus* input has
+  *Quarters Covered* (``l10n_sk_bonus_quarters``, 1 by default): each quarter
+  from the one of payment counts one share, weighed by the hours worked out of
+  the working-time fund, at most whole. It used to count whole in the quarter
+  of payment. Payslips already confirmed keep 1. A refund takes its shares
+  back. Pay and deductions do not change. On this engine WORK100 holds the
+  scheduled hours, so an absence does not cut the share. Port of 19.0.1.31.0.
+
 18.0.2.11.0 (2026-12-20)
 ========================
 

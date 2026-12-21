@@ -14,6 +14,18 @@ releases, and the entries are what the port brought over.
 Added
 ~~~~~
 
+- **The small and the overdue receivable are told apart by themselves**
+  (18.0.1.20.0, from 19.0.1.26.0). In the kontrolní hlášení for periods from
+  1. 1. 2027 a credit note under § 46 odst. 1 písm. i) and a document of
+  § 74b odst. 3 or 4 are S; what follows the creditor's correction (§ 74b
+  odst. 1 and 2) stays P. No document needs to be changed. A credit note
+  flagged S by hand is checked like ground i). A former payer's correction (L)
+  is no bad debt and stays off ř. 33 / ř. 34.
+- **The ground of a creditor's correction shows on the credit note**
+  (18.0.1.20.0). ``views/l10n_cz_par46_views.xml`` was in the module but not
+  in its manifest, so the ground (§ 46 odst. 1) and the dates of the two
+  demands could not be entered on the form.
+
 - **An Intra-Community fiscal position for Czech companies** (18.0.1.19.0,
   18.0 only). 18.0's ``l10n_cz`` has a domestic position and one for private
   (B2C) trade with the EU, and none for a VAT-registered business in another

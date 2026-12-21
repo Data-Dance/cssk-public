@@ -13,10 +13,10 @@
                        required="country_code == 'CZ' and move_type == 'out_refund' and l10n_cz_bad_debt == 'P'"
                        readonly="state != 'draft'"/>
                 <field name="l10n_cz_par46_demand1_date"
-                       invisible="l10n_cz_par46_ground != 'i' or move_type != 'out_refund'"
+                       invisible="move_type != 'out_refund' or (l10n_cz_bad_debt != 'S' and (l10n_cz_bad_debt != 'P' or l10n_cz_par46_ground != 'i'))"
                        readonly="state != 'draft'"/>
                 <field name="l10n_cz_par46_demand2_date"
-                       invisible="l10n_cz_par46_ground != 'i' or move_type != 'out_refund'"
+                       invisible="move_type != 'out_refund' or (l10n_cz_bad_debt != 'S' and (l10n_cz_bad_debt != 'P' or l10n_cz_par46_ground != 'i'))"
                        readonly="state != 'draft'"/>
             </field>
         </field>

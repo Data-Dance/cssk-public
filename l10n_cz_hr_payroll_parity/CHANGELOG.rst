@@ -2,6 +2,13 @@
 Changelog
 =========
 
+18.0.1.2.6 (2026-12-21)
+=======================
+
+Scenarios for a bonus for several quarters in the average earnings: an annual
+bonus in its quarter and in the next one, the end of a half-year bonus, a
+share cut by an absence, and a refunded bonus. Port of 19.0.1.2.8.
+
 18.0.1.2.5 (2026-12-20)
 =======================
 

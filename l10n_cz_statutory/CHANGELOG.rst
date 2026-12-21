@@ -14,6 +14,12 @@ releases, and the entries are what the port brought over.
 Added
 ~~~~~
 
+- **S, F and L in the correction flag of a document** (18.0.1.5.0, from
+  19.0.1.6.0): a small or overdue receivable, the correction of a creditor who
+  is no longer a payer (§ 46fa), and the ordinary correction of a former payer
+  (§ 42a / § 74a). ``_l10n_cz_zdph_44()`` gives the value the kontrolní
+  hlášení takes for a period.
+
 - **The printout of a filing** (18.0.1.4.0, from 19.0.1.5.0):
   ``_l10n_cz_epo_print_data()`` on the statutory submission mixin reads
   the filed XML (else the last export) section by section, and the

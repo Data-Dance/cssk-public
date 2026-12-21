@@ -7,14 +7,16 @@ the official DPHKH1 XSD, so a wrong attribute fails the test by itself.
 """
 
 import base64
+import hashlib
 
 from lxml import etree
 
 from odoo import Command, fields
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged
 from odoo.tools import date_utils
+from odoo.tools.misc import file_open
 
 
 @tagged("post_install", "-at_install")
@@ -280,3 +282,99 @@ class TestCzKhFiler(AccountTestInvoicingCommon):
         rows = self._export(st).findall(".//VetaA4")
         flags = {r.get("c_evid_dd"): r.get("zdph_44") for r in rows}
         self.assertEqual(flags.get(refund.name), "P")
+
+    # ------------------------------------------------------------------
+    # zdph_44 S / F / L, vyhláška č. 254/2026 Sb.: periods from 1. 1. 2027
+    # ------------------------------------------------------------------
+    def _flagged(self, kind, day, move_type="out_refund", partner=None,
+                 tax=None):
+        move = self.env["account.move"].create({
+            "move_type": move_type,
+            "partner_id": (partner or self.partner).id,
+            "ref": "OPR-%s" % kind,
+            "invoice_date": day, "date": day, "taxable_supply_date": day,
+            "l10n_cz_bad_debt": kind,
+            "invoice_line_ids": [Command.create({
+                "name": "x", "quantity": 1, "price_unit": 3000.0,
+                "tax_ids": [Command.set((tax or self.tax21).ids)]})],
+        })
+        # The flag alone is under test, not the conditions of § 46 that
+        # l10n_cz_vat_return checks when it is installed.
+        if "l10n_cz_par46_ground" in move._fields and kind == "S" \
+                and move_type == "out_refund":
+            origin = self.env["account.move"].create({
+                "move_type": "out_invoice", "partner_id": move.partner_id.id,
+                "invoice_date": "2025-02-01", "date": "2025-02-01",
+                "taxable_supply_date": "2025-02-01",
+                "invoice_date_due": "2025-02-15",
+                "invoice_line_ids": [Command.create({
+                    "name": "x", "quantity": 1, "price_unit": 3000.0,
+                    "tax_ids": [Command.set(self.tax21.ids)]})],
+            })
+            origin.action_post()
+            move.write({"reversed_entry_id": origin.id,
+                        "l10n_cz_par46_demand1_date": "2025-06-01",
+                        "l10n_cz_par46_demand2_date": "2025-08-01"})
+        move.action_post()
+        return move
+
+    def _flags(self, tag, date_from, date_to, **vals):
+        st = self._statement(date_from=date_from, date_to=date_to, **vals)
+        return {r.get("c_evid_dd"): r.get("zdph_44")
+                for r in self._export(st).findall(".//" + tag)}
+
+    def test_a4_tells_the_corrections_apart_from_2027(self):
+        moves = {k: self._flagged(k, "2027-01-20") for k in "PSFL"}
+        flags = self._flags("VetaA4", "2027-01-01", "2027-01-31")
+        self.assertEqual(flags, {m.name: k for k, m in moves.items()})
+
+    def test_a4_of_an_earlier_period_keeps_n_p_a(self):
+        """The period decides, not the day of filing: a následné hlášení for
+        December 2026 filed in 2027 as well. A small § 42a correction was no
+        selected one then and belongs in A.5."""
+        moves = {k: self._flagged(k, "2026-12-20") for k in "PSFL"}
+        flags = self._flags(
+            "VetaA4", "2026-12-01", "2026-12-31",
+            type_xmlid="l10n_cz_kh.cz_kh_type_N",
+            cz_kh_discovery_date="2027-02-01")
+        self.assertEqual(flags, {moves[k].name: "P" for k in "PSF"})
+
+    def test_b2_tells_the_corrections_apart_from_2027(self):
+        tax = self.env["account.chart.template"].ref(
+            "l10n_cz_21_receipt_domestic_supplies")
+        for day in ("2026-12-20", "2027-01-20"):
+            for kind in "PSL":
+                self._flagged(kind, day, "in_refund", tax=tax)
+        self.assertEqual(
+            self._flags("VetaB2", "2027-01-01", "2027-01-31"),
+            {"OPR-P": "P", "OPR-S": "S", "OPR-L": "L"})
+        self.assertEqual(
+            self._flags("VetaB2", "2026-12-01", "2026-12-31"),
+            {"OPR-P": "P", "OPR-S": "P"})
+
+    def test_f_is_refused_on_a_received_document(self):
+        """B.2 has no F: § 46fa speaks of the creditor."""
+        with self.assertRaisesRegex(ValidationError, "46fa"):
+            self._flagged("F", "2027-01-20", "in_refund")
+
+    def test_a_former_payers_correction_without_a_dic_goes_to_a5(self):
+        partner = self.env["res.partner"].create({
+            "name": "Soukromá osoba", "country_id": self.env.ref("base.cz").id})
+        self._flagged("L", "2027-01-20", partner=partner)
+        st = self._statement(date_from="2027-01-01", date_to="2027-01-31")
+        self.assertFalse(st.cz_a4_ids)
+        self.assertAlmostEqual(st.cz_a5_ids.base_std, -3000.0)
+
+    def test_the_bundled_schema_is_the_pinned_one(self):
+        """The XSD, the version file and verzePis are three places."""
+        with file_open("l10n_cz_kh/data/dphkh1_epo2.xsd", "rb") as schema:
+            data = schema.read()
+        with file_open("l10n_cz_kh/data/SCHEMA_VERSION") as pin:
+            text = pin.read()
+        digest = hashlib.md5(data, usedforsecurity=False).hexdigest()
+        self.assertIn(digest, text)
+        self.assertEqual(base64.b64decode(self.version.xml_schema_data), data)
+        self._sale(15000.0)
+        self.assertEqual(
+            self._export(self._statement()).find("DPHKH1").get("verzePis"),
+            text.split()[1])

@@ -54,7 +54,7 @@ rate created by hand rather than duplicating it.
 """,
     "author": "Data Dance s.r.o.",
     "website": "https://www.datadance.eu",
-    "version": "18.0.1.19.0",
+    "version": "18.0.1.20.0",
     "category": "Accounting/Localizations",
     "license": "AGPL-3",
     "depends": ["l10n_cssk_vat_return_base", "l10n_cz", "l10n_cz_statutory"],
@@ -66,6 +66,7 @@ rate created by hand rather than duplicating it.
         "data/dphdp3_version_data.xml",
         "views/cssk_vat_return_views.xml",
         "views/l10n_cz_par74b_views.xml",
+        "views/l10n_cz_par46_views.xml",
     ],
     "installable": True,
 }

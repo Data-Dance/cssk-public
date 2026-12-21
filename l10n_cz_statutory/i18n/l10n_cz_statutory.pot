@@ -68,3 +68,9 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:l10n_cz_statutory.report_l10n_cz_epo_print
 msgid "Číslo podání"
 msgstr ""
+
+#. module: l10n_cz_statutory
+#. odoo-python
+#: code:addons/l10n_cz_statutory/models/account_move.py:0
+msgid "%s: § 46fa is the creditor's correction and has no place on a received document. A debtor who is no longer a payer corrects under § 74a (L)."
+msgstr ""

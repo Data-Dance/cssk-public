@@ -1640,3 +1640,33 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_contract__l10n_cz_health_min_base_elsewhere
 msgid "Health minimum base topped up at another employer"
 msgstr "Doplatek do minimálního základu ZP u jiného zaměstnavatele"
+
+#. module: l10n_cz_hr_payroll_oca
+#: model:ir.model.constraint,message:l10n_cz_hr_payroll_oca.constraint_hr_payslip_input_l10n_cz_bonus_quarters_positive
+msgid "A bonus covers at least one quarter."
+msgstr "Odměna se poskytuje alespoň za jedno čtvrtletí."
+
+#. module: l10n_cz_hr_payroll_oca
+#: model:ir.model.fields,help:l10n_cz_hr_payroll_oca.field_hr_payslip_input__l10n_cz_bonus_quarters
+msgid ""
+"How many calendar quarters this bonus is for: 2 for a half-year bonus, 4 "
+"for an annual one. The average earnings count one quarter's share of it, "
+"by the time worked, in each of that many quarters, starting with the one "
+"it is paid in (§ 358 zákoníku práce). Pay and deductions do not depend on "
+"it."
+msgstr ""
+"Za kolik kalendářních čtvrtletí se odměna poskytuje: 2 u pololetní, 4 u "
+"roční odměny. Do průměrného výdělku se v tolika čtvrtletích, počínaje "
+"čtvrtletím vyplacení, započte vždy její podíl na jedno čtvrtletí podle "
+"odpracované doby (§ 358 zákoníku práce). Výplata ani srážky na tom "
+"nezávisí."
+
+#. module: l10n_cz_hr_payroll_oca
+#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payslip_input__l10n_cz_bonus_quarters
+msgid "Quarters Covered"
+msgstr "Počet čtvrtletí"
+
+#. module: l10n_cz_hr_payroll_oca
+#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payslip__company_country_code
+msgid "Company Country Code"
+msgstr "Kód země společnosti"
