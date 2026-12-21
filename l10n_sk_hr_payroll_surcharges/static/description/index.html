@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_sk_hr_payroll_surcharges/static/description/index_sk.html">Slovenčina</a></nav>
 <h1>SK Wage Surcharges and Minimum Wage Claims</h1>
 <p class="cssk-summary">Statutory Slovak wage surcharges for night, Saturday, Sunday, public-holiday, overtime, difficult-conditions and standby work, and the top-up to the minimum wage claim of the job&#x27;s stupeň náročnosti, on either payroll engine.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.3.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>hr</code>, <a href="/l10n_sk_hr_payroll_base/static/description/index.html"><code>l10n_sk_hr_payroll_base</code></a></td></tr><tr><th>Extended by</th><td><code>l10n_sk_hr_payroll_surcharges_ee</code>, <code>l10n_sk_hr_payroll_surcharges_oca</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.4.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>hr</code>, <a href="/l10n_sk_hr_payroll_base/static/description/index.html"><code>l10n_sk_hr_payroll_base</code></a></td></tr><tr><th>Extended by</th><td><code>l10n_sk_hr_payroll_surcharges_ee</code>, <code>l10n_sk_hr_payroll_surcharges_oca</code></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>The Zákonník práce entitles an employee to a <em>mzdové zvýhodnenie</em> for work at
@@ -252,8 +252,10 @@ alongside ordinary work, or use the inputs.</p>
     average earnings of the quarter before;</li>
 <li>for an hourly wage, the exact hourly rate times the overtime hours:
     8 × 7.333 = 58.67 €.</li>
-<li><strong>Minimum Wage Top-up.</strong> Compares the <strong>basic wage</strong> — without surcharges,
-  overtime and wage replacements — with the claim for the contract's level:</li>
+<li><strong>Minimum Wage Top-up.</strong> Compares the <strong>basic wage and any bonus</strong> (the
+  <em>Bonus</em> input of the payroll module) — without surcharges, overtime and
+  wage replacements — with the claim for the contract's level: 800 € and a
+  bonus of 100 € are topped up by 15 € to the 915 € of 2026;</li>
 <li>for a monthly wage, against the monthly claim reduced by the ordinary
     hours worked (absences excluded) over the hours a full-time contract on
     the company's working calendar would work in the period;</li>
@@ -405,7 +407,7 @@ arithmetic and the same data from this module.</p>
   and its percentage fields cannot express a surcharge set as a fixed amount.</li>
 </ul>
 <p>From 1 January 2027, all six dated monthly and hourly claims follow <a href="https://static.slov-lex.sk/static/SK/ZZ/2026/233/20260923.print.html">233/2026 Z. z.</a>. The level-1 hourly surcharge base changes from EUR 5.259 to EUR 5.586; earlier payslips retain their dated values.</p>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/">Zákon č. 311/2001 Z. z. Zákonník práce</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2007/663/">Zákon č. 663/2007 Z. z. o minimálnej mzde</a></li></ul><p>Text checked against module version: 19.0.1.3.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/">Zákon č. 311/2001 Z. z. Zákonník práce</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2007/663/">Zákon č. 663/2007 Z. z. o minimálnej mzde</a></li></ul><p>Text checked against module version: 19.0.1.4.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

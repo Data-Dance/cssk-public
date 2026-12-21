@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/l10n_sk_hr_payroll_surcharges/static/description/index.html">English</a> · <b>Slovenčina</b></nav>
 <h1>SK mzdové zvýhodnenia a minimálne mzdové nároky</h1>
 <p class="cssk-summary">Zákonné mzdové zvýhodnenia za nočnú prácu, prácu v sobotu, v nedeľu a vo sviatok, za prácu nadčas, mzdová kompenzácia za sťažený výkon práce a náhrada za pracovnú pohotovosť, ako aj doplatok do minimálneho mzdového nároku podľa stupňa náročnosti, v oboch mzdových enginoch.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.3.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>hr</code>, <a href="/l10n_sk_hr_payroll_base/static/description/index_sk.html"><code>l10n_sk_hr_payroll_base</code></a></td></tr><tr><th>Rozširujú ho</th><td><code>l10n_sk_hr_payroll_surcharges_ee</code>, <code>l10n_sk_hr_payroll_surcharges_oca</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.4.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>hr</code>, <a href="/l10n_sk_hr_payroll_base/static/description/index_sk.html"><code>l10n_sk_hr_payroll_base</code></a></td></tr><tr><th>Rozširujú ho</th><td><code>l10n_sk_hr_payroll_surcharges_ee</code>, <code>l10n_sk_hr_payroll_surcharges_oca</code></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Zákonník práce priznáva zamestnancovi mzdové zvýhodnenie za prácu v určitom
@@ -257,8 +257,10 @@ evidujte popri bežnej práci alebo použite vstupy.</p>
     priemerný zárobok z predchádzajúceho štvrťroka;</li>
 <li>pri hodinovej mzde presná hodinová sadzba krát hodiny nadčas:
     8 × 7,333 = 58,67 €.</li>
-<li><strong>Minimum Wage Top-up</strong> (doplatok). Porovnáva <strong>základnú mzdu</strong> — bez
-  zvýhodnení, práce nadčas a náhrad mzdy — s nárokom pre stupeň zmluvy:</li>
+<li><strong>Minimum Wage Top-up</strong> (doplatok). Porovnáva <strong>základnú mzdu a odmenu</strong>
+  (vstup <em>Odmena</em> mzdového modulu) — bez zvýhodnení, práce nadčas a náhrad
+  mzdy — s nárokom pre stupeň zmluvy: 800 € a odmena 100 € sa doplatia
+  o 15 € na 915 € roku 2026;</li>
 <li>pri mesačnej mzde s mesačným nárokom zníženým v pomere bežne
     odpracovaných hodín (bez neprítomnosti) k hodinám, ktoré by v období
     odpracovala zmluva na plný úväzok podľa pracovného kalendára spoločnosti;</li>
@@ -408,7 +410,7 @@ výpočet a tie isté údaje z tohto modulu.</p>
   percentuálne polia nevedia vyjadriť zvýhodnenie určené pevnou sumou.</li>
 </ul>
 <p>Od 1. januára 2027 sú doplnené mesačné aj hodinové nároky všetkých šiestich stupňov podľa <a href="https://static.slov-lex.sk/static/SK/ZZ/2026/233/20260923.print.html">233/2026 Z. z.</a>. Hodinový základ prvého stupňa pre príplatky sa mení z 5,259 EUR na 5,586 EUR; staršie pásky používajú hodnoty svojho obdobia.</p>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/">Zákon č. 311/2001 Z. z. Zákonník práce</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2007/663/">Zákon č. 663/2007 Z. z. o minimálnej mzde</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.3.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/">Zákon č. 311/2001 Z. z. Zákonník práce</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2007/663/">Zákon č. 663/2007 Z. z. o minimálnej mzde</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.4.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

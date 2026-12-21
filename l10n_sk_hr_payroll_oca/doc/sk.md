@@ -1,7 +1,7 @@
 ---
 title: Slovenské mzdy (OCA)
 summary: Slovenská mesačná výplatná páska pre aplikáciu OCA payroll v Odoo Community — úplná mzdová štruktúra pre pracovný pomer a tri dohody.
-verified: 19.0.1.29.1
+verified: 19.0.1.30.0
 family: l10n_sk_hr_payroll_base#engines
 ---
 
@@ -29,6 +29,14 @@ Hodinová sadzba má štyri desatinné miesta, keďže minimálna hodinová mzda
 V ročnom zúčtovaní dane sa daňový nedoplatok 5 € alebo nižší nezráža: započíta sa s daňovým bonusom na dieťa, ktorý sa má ešte vyplatiť, a zvyšok sa zrazí len vtedy, keď je zaškrtnuté *Poukazuje podiel zaplatenej dane* ([§ 38 ods. 7](law:sk/2003/595#paragraf-38)). Daňový bonus na dieťa priznaný počas roka 2024 alebo skôr zamestnancovi zostáva, aj keď ročné zúčtovanie vypočíta menej; od zdaňovacieho obdobia 2025 sa rozdiel vyberie späť ([§ 33](law:sk/2003/595#paragraf-33)).
 
 Za január 2023 až december 2024 patrí na vyživované dieťa od 18 rokov daňový bonus 50 € mesačne a dieťa sa počíta do percentuálneho limitu ([§ 52zzp ods. 4](law:sk/2003/595#paragraf-52zzp)); takéto deti zadajte do poľa *Deti od 18 rokov (daňový bonus do roku 2024)*. Od januára 2025 sa tento počet neberie do úvahy.
+
+## Jednorazová odmena {#bonus}
+
+Odmenu alebo prémiu zadajte ako vstup výplatnej pásky *Odmena* (kód `BONUS`) so sumou a podľa potreby s popisom, napríklad *Vianočná odmena*. Na páske je z nej riadok *Odmena* v hrubej mzde: je to mzda ([§ 118 ods. 1](law:sk/2001/311#paragraf-118.odsek-1)), preto z nej ide sociálne poistenie do maximálneho vymeriavacieho základu mesiaca ([§ 138 ods. 9](law:sk/2003/461#paragraf-138.odsek-9)), zdravotné poistenie aj preddavok na daň, zvyšuje čistú mzdu a účtuje sa spolu so mzdou (521). Neprítomnosť ju neznižuje. Páska ponúka prázdny vstup *Odmena*; prázdny nevytvorí riadok. Viac vstupov *Odmena* sa vyplatí jedným riadkom s popismi, ktoré sú na nich zadané.
+
+Odmena sa započíta do priemerného zárobku nasledujúceho štvrťroka, ktorý vychádza z hrubej mzdy štvrťroka bez náhrad ([§ 134 ods. 1](law:sk/2001/311#paragraf-134.odsek-1)): 2 000 mesačne a odmena 600 v marci 2026 dávajú na druhý štvrťrok priemer (6 000 + 600) / 512 hodín = 12,8906. S nainštalovanými mzdovými zvýhodneniami sa započíta aj do mzdy porovnávanej s minimálnym mzdovým nárokom ([§ 120 ods. 2](law:sk/2001/311#paragraf-120.odsek-2)).
+
+Zatiaľ nie je vyriešená odmena za obdobie dlhšie ako štvrťrok, napríklad ročná: započíta sa celá do štvrťroka, v ktorom sa vyplatí. [§ 134 ods. 6](law:sk/2001/311#paragraf-134.odsek-6) započítava do každého rozhodujúceho obdobia len jej pomernú časť na štvrťrok; kým to nebude hotové, upravte priemer ručne.
 
 ## Podklady ročného zúčtovania
 

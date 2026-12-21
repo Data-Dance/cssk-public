@@ -386,6 +386,22 @@ class SkSurchargePayslipMixin(models.AbstractModel):
             return False
         return bool(version.l10n_sk_hourly_wage)
 
+    def _l10n_sk_min_wage_bonus(self):
+        """The BONUS inputs, exactly as the BONUS rule pays them.
+
+        § 120 ods. 2 Zákonníka práce keeps overtime and the surcharges out of
+        the wage compared with the minimum claim, not a bonus (odmena), so the
+        rule adds it to the basic wage. Enterprise pays each BONUS input as a
+        line of its own, rounded up to the cent; the OCA engine pays their sum
+        rounded up. The two differ for an input typed with more than two
+        decimals, so each engine is followed.
+        """
+        self.ensure_one()
+        lines = self.input_line_ids.filtered(lambda line: line.code == "BONUS")
+        if "input_type_id" in lines._fields:  # Enterprise: a line per input
+            return sum(round_wage_component(line.amount) for line in lines)
+        return round_wage_component(sum(lines.mapped("amount")))
+
     def _l10n_sk_min_wage_topup(self, qualifying_wage):
         """Doplatok bringing *qualifying_wage* up to the statutory claim.
 

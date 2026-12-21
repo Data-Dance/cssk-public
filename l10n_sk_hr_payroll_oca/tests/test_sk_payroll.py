@@ -693,6 +693,52 @@ class TestSkPayroll(TransactionCase):
         p.compute_sheet()
         return p
 
+    # ---- Feature: a one-off bonus (odmena) ---------------------------------
+    def test_bonus_is_wage_in_gross(self):
+        """Two BONUS inputs make one line of their sum, named after the
+        description typed on them; it is wage, so GROSS and the insurance
+        follow it. Social 9.4 % and health 5 % of 1250 = 180.00."""
+        contract, employee = self._make_plain_worker(1000.0)
+        p = self._payslip_with_inputs(
+            contract, employee, date(2026, 6, 1), date(2026, 6, 30),
+            [("BONUS", 200.0), ("BONUS", 50.0)],
+        )
+        line = p.get_salary_line_total
+        bonus = p.line_ids.filtered(lambda l: l.code == "BONUS")
+        self.assertEqual(len(bonus), 1)
+        self.assertAlmostEqual(bonus.total, 250.0, places=2)
+        self.assertAlmostEqual(line("GROSS"), 1250.0, places=2)
+        self.assertAlmostEqual(line("TAXBASE"), 1070.0, places=2)
+
+    def test_bonus_input_is_offered_and_names_the_line(self):
+        """The payslip offers an empty BONUS input. Left empty it makes no
+        line; filled, the line takes the description typed on it, or the
+        name of the rule."""
+        contract, employee = self._make_plain_worker(1000.0)
+        offered = [
+            i for i in self.env["hr.payslip"].new({
+                "employee_id": employee.id, "struct_id": self.structure.id,
+                "contract_id": contract.id,
+            }).get_inputs(contract, date(2026, 6, 1), date(2026, 6, 30))
+            if i["code"] == "BONUS"
+        ]
+        self.assertEqual([i["name"] for i in offered], ["Bonus"])
+        empty = self._payslip_with_inputs(
+            contract, employee, date(2026, 6, 1), date(2026, 6, 30),
+            [("BONUS", 0.0)],
+        )
+        self.assertFalse(empty.line_ids.filtered(lambda l: l.code == "BONUS"))
+        p = self._payslip_with_inputs(
+            contract, employee, date(2026, 6, 1), date(2026, 6, 30), [])
+        self.env["hr.payslip.input"].create({
+            "payslip_id": p.id, "contract_id": contract.id,
+            "name": "Vianočná odmena", "code": "BONUS", "amount": 300.0,
+        })
+        p.compute_sheet()
+        self.assertEqual(
+            p.line_ids.filtered(lambda l: l.code == "BONUS").name,
+            "Vianočná odmena")
+
     def test_garnishment_ordinary(self):
         """Neprednostná exekúcia: 1/3 of the rounded net-wage remainder.
 

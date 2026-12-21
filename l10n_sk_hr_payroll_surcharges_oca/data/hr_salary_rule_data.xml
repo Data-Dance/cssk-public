@@ -174,10 +174,10 @@ result = payslip._l10n_sk_surcharge_amount('POHOTOVOST')
         <field name="code">MIN_WAGE_TOPUP</field>
         <field name="sequence">75</field>
         <field name="condition_select">python</field>
-        <field name="condition_python">result = payslip._l10n_sk_min_wage_topup(categories.BASIC) &gt; 0</field>
+        <field name="condition_python">result = payslip._l10n_sk_min_wage_topup(categories.BASIC + payslip._l10n_sk_min_wage_bonus()) &gt; 0</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">
-result = payslip._l10n_sk_min_wage_topup(categories.BASIC)
+result = payslip._l10n_sk_min_wage_topup(categories.BASIC + payslip._l10n_sk_min_wage_bonus())
         </field>
         <field name="appears_on_payslip" eval="True"/>
     </record>

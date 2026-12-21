@@ -128,7 +128,7 @@ this repository. Add them to the addons path as well:
 | `l10n_sk_ekasa_receipt` | 19.0.1.1.2 | Read the QR code on a Slovak fiscal receipt and fetch the registered receipt — items, quantities and the VAT recap — from Finančná správa's… |
 | `l10n_sk_fiscal_year_closing` | 19.0.1.3.0 | Slovak year-end closing template: costs and revenues to 710, balance-sheet accounts to 702, reopened through 701. |
 | `l10n_sk_fs` | 19.0.1.10.1 | Slovak balance sheet (Súvaha) on the shared l10n_cssk_fs_base framework — account-code line mapping + comparison period + XML export. |
-| `l10n_sk_hr_payroll_account_oca` | 19.0.1.0.5 | Post Slovak payslips to the general ledger |
+| `l10n_sk_hr_payroll_account_oca` | 19.0.1.1.0 | Post Slovak payslips to the general ledger |
 | `l10n_sk_hr_payroll_annual_tax_report` | 19.0.2.2.2 | Annual Slovak employer income-tax report (Hlásenie o vyúčtovaní dane a o úhrne príjmov zo závislej činnosti, § 39 ods. 9) for the Finančná správa — aggregate… |
 | `l10n_sk_hr_payroll_base` | 19.0.1.7.1 | Engine-neutral base for the Slovak payroll: the employment forms (pracovný pomer, DoVP, DoPČ, DoBPŠ) and one table saying which contributions and entitlements… |
 | `l10n_sk_hr_payroll_bundle` | 19.0.1.0.0 | Installs the whole Slovak payroll on the Community engine in one step: salary rules, wage surcharges, garnishment and every monthly and annual filing. |
@@ -139,11 +139,11 @@ this repository. Add them to the addons path as well:
 | `l10n_sk_hr_payroll_kiosk_oca` | 19.0.1.0.0 | Offers the medical-examination and accompanying time off types of the Slovak payroll (OCA payroll) as reasons for leaving at the attendance kiosk. |
 | `l10n_sk_hr_payroll_monthly_tax_overview` | 19.0.2.3.2 | Monthly Slovak income-tax overview (Prehľad o zrazených a odvedených preddavkoch na daň) for the Finančná správa — withheld tax advances + daňový bonus recap… |
 | `l10n_sk_hr_payroll_mvp` | 19.0.1.1.4 | Monthly Slovak social-insurance statement (MVP/MVPP) for the Sociálna poisťovňa — aggregate summary + per-employee annex, XML validated against MVPP-v2026.xsd… |
-| `l10n_sk_hr_payroll_oca` | 19.0.1.29.1 | Slovak payroll rules for the payroll engine |
-| `l10n_sk_hr_payroll_parity` | 19.0.1.9.0 | Cross-engine parity harness: drives one shared set of payroll scenarios through both the OCA payroll and the Enterprise hr_payroll Slovak implementations and… |
+| `l10n_sk_hr_payroll_oca` | 19.0.1.30.0 | Slovak payroll rules for the payroll engine |
+| `l10n_sk_hr_payroll_parity` | 19.0.1.10.0 | Cross-engine parity harness: drives one shared set of payroll scenarios through both the OCA payroll and the Enterprise hr_payroll Slovak implementations and… |
 | `l10n_sk_hr_payroll_rlfo` | 19.0.1.4.1 | Slovak social-insurance registration of employees (RLFO / RLZEC) filed to the Sociálna poisťovňa — prihláška / odhláška events and the agreement OOP notice… |
-| `l10n_sk_hr_payroll_surcharges` | 19.0.1.3.0 | Engine-neutral statutory wage surcharges for night, Saturday, Sunday, public-holiday, overtime, difficult-conditions and standby work (§§ 121–124 and § 96… |
-| `l10n_sk_hr_payroll_surcharges_oca` | 19.0.1.0.8 | Statutory Slovak wage surcharges and the minimum-wage top-up as salary rules for the OCA payroll engine. |
+| `l10n_sk_hr_payroll_surcharges` | 19.0.1.4.0 | Engine-neutral statutory wage surcharges for night, Saturday, Sunday, public-holiday, overtime, difficult-conditions and standby work (§§ 121–124 and § 96… |
+| `l10n_sk_hr_payroll_surcharges_oca` | 19.0.1.1.0 | Statutory Slovak wage surcharges and the minimum-wage top-up as salary rules for the OCA payroll engine. |
 | `l10n_sk_hr_payroll_vpp` | 19.0.1.3.0 | Slovak social-insurance statement for dohody / irregular income (VPP/VPP2026) filed to the Sociálna poisťovňa — aggregate summary + per-employee annex, XML… |
 | `l10n_sk_intrastat` | 19.0.1.1.2 | INTRASTAT-SK INSTAT XML on the OCA intrastat_product engine (CE-clean). EE variant: l10n_sk_intrastat_ee. |
 | `l10n_sk_inventory_verification` | 19.0.1.2.0 | Statutory Slovak inventory verification: inventúrne súpisy (§ 30 ods. 2) and the inventarizačný zápis (§ 30 ods. 3). |
@@ -209,7 +209,7 @@ this repository. Add them to the addons path as well:
 | `l10n_cssk_payment_symbols_oca` | 19.0.1.0.0 | Exact variable-symbol pass in OCA's bank auto-reconciliation. |
 | `l10n_cssk_payment_symbols_payment_order` | 19.0.1.0.1 | Copy invoice VS/KS/SS onto OCA payment order lines. |
 | `l10n_cssk_payment_symbols_sepa_oca` | 19.0.1.0.0 | Writes VS, KS and SS into the SEPA credit transfer file of OCA payment orders, in the form Slovak and Czech banks read. |
-| `l10n_cssk_payroll_declaration_base` | 19.0.1.8.0 | Engine-neutral base for Czech/Slovak payroll authority e-submissions: XSD-validated XML export, a submission state machine and an hr.payslip adapter that works… |
+| `l10n_cssk_payroll_declaration_base` | 19.0.1.8.1 | Engine-neutral base for Czech/Slovak payroll authority e-submissions: XSD-validated XML export, a submission state machine and an hr.payslip adapter that works… |
 | `l10n_cssk_public_holidays` | 19.0.1.1.0 | Generates the Slovak and Czech days of rest into the OCA public holiday calendar, year by year, with the statutory exceptions, and keeps the Slovak ones as… |
 | `l10n_cssk_receipt_capture` | 19.0.1.1.1 | Country-neutral framework for capturing cash-register receipts (bločky / účtenky) into Odoo: a provider registry, the captured receipt with its lines and… |
 | `l10n_cssk_receipt_capture_expense` | 19.0.1.2.1 | Turn a captured fiscal receipt into employee expenses, and capture receipts from the expense attachment upload. |

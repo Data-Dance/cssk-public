@@ -23,7 +23,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_hr_payroll_account_oca``
-- **Version:** 19.0.1.0.5
+- **Version:** 19.0.1.1.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``payroll_account``, ``l10n_sk``, ``l10n_sk_hr_payroll_oca``

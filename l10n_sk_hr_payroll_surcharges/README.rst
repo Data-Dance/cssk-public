@@ -140,7 +140,7 @@ What the payslip shows
 
 - for an hourly wage, the exact hourly rate times the overtime hours: 8 × 7.333 = 58.67 €.
 
-- **Minimum Wage Top-up.** Compares the **basic wage** — without surcharges, overtime and wage replacements — with the claim for the contract's level:
+- **Minimum Wage Top-up.** Compares the **basic wage and any bonus** (the *Bonus* input of the payroll module) — without surcharges, overtime and wage replacements — with the claim for the contract's level: 800 € and a bonus of 100 € are topped up by 15 € to the 915 € of 2026;
 
 - for a monthly wage, against the monthly claim reduced by the ordinary hours worked (absences excluded) over the hours a full-time contract on the company's working calendar would work in the period;
 
@@ -258,7 +258,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_hr_payroll_surcharges``
-- **Version:** 19.0.1.3.0
+- **Version:** 19.0.1.4.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``hr``, ``l10n_sk_hr_payroll_base``

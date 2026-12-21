@@ -5,6 +5,11 @@ Changelog
 Unreleased
 ----------
 
+- **19.0.1.1.0 (2026-12-20): the bonus counts in the minimum wage comparison.**
+  *Minimum Wage Top-up* compares the basic wage and the *Bonus* inputs with
+  the minimum claim (§ 120 ods. 2 Zákonníka práce). See
+  ``l10n_sk_hr_payroll_surcharges`` 19.0.1.4.0.
+
 - **19.0.1.0.8 (2026-11-21): overtime hours are paid at the wage achieved.**
   *Overtime Pay* is the monthly salary over the hours of the month, or the
   exact hourly rate, times the overtime hours (§ 121 ods. 1 Zákonníka

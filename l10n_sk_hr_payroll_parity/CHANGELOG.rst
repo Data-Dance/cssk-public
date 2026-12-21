@@ -5,6 +5,14 @@ Changelog
 Unreleased
 ==========
 
+* **19.0.1.10.0 (2026-12-20):** scenarios for the *Bonus* input, with the same
+  figures on both engines: *bonus* (2 000 and 500 in June 2026: social and
+  health 360.00, tax 312.13, NET 1 827.87), *bonus_above_the_maximum_base*
+  (16 000 and 2 000: social insurance on the maximum base of 16 764, health
+  on 18 000), *bonus_in_min_wage_comparison* (800 and 100, topped up by 15)
+  and *phz_counts_the_bonus_of_the_prior_quarter* ((3 × 2 000 + 600) / 512
+  = 12.8906). ``history`` takes ``inputs`` by month. On 18.0 as 18.0.1.9.0 (18.0 ``c122534fc``); the average-earnings scenario is not, the 18.0 harness cannot confirm earlier months.
+
 * **19.0.1.8.8 (2026-11-21):** ``OVERTIME_SCENARIOS``: the overtime hours at
   the wage achieved and the premium on average earnings (§ 121 ods. 1
   Zákonníka práce), with the same figures on both engines:

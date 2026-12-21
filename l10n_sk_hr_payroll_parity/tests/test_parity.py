@@ -231,7 +231,9 @@ class TestPayrollEngineParity(TransactionCase):
         """Confirm a payslip for each earlier month at the earlier wage.
 
         ``months`` lists ``(year, month)``; ``wage`` or ``hourly_rate`` is
-        what the contract paid then. The contract is put back afterwards.
+        what the contract paid then. ``inputs`` maps a ``(year, month)`` to
+        the input codes and amounts of that month's payslip. The contract is
+        put back afterwards.
         """
         version = employee.version_id
         earlier = {}
@@ -260,6 +262,13 @@ class TestPayrollEngineParity(TransactionCase):
                     }
                 )
             )
+            for code, amount in history.get("inputs", {}).get((year, month), {}).items():
+                vals = {"payslip_id": slip.id, "name": code, "amount": amount}
+                if self.engine == ENGINE_OCA:
+                    vals.update(code=code, contract_id=version.id)
+                else:
+                    vals["input_type_id"] = self._input_type(code).id
+                self.env["hr.payslip.input"].create(vals)
             if self.engine == ENGINE_OCA:
                 worked = slip.get_worked_day_lines(version, first, last)
                 slip.worked_days_line_ids = [(0, 0, line) for line in worked]

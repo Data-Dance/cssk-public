@@ -50,6 +50,7 @@ SK_PAYROLL_ACCOUNT_MAPPING = {
         "debit": ACC_WAGE,
     },
     "l10n_sk_holiday_allowance": {"debit": ACC_WAGE},
+    "l10n_sk_bonus": {"debit": ACC_WAGE},
     "l10n_sk_obstacle_allowance": {"debit": ACC_WAGE},
     "l10n_sk_hr_payroll_structure_sk_employee_salary_reimbursement_salary_rule": {
         "debit": ACC_WAGE,
@@ -158,14 +159,15 @@ SK_OPTIONAL_ACCOUNT_MAPPING = {
 
 
 def _sk_full_mapping(module=None):
-    """``{full xmlid: sides}``, optionally restricted to one module."""
+    """``{full xmlid: sides}``, optionally restricted to one module, or to
+    one rule when *module* is the rule's full xmlid."""
     mapping = {_M + xmlid: sides for xmlid, sides in SK_PAYROLL_ACCOUNT_MAPPING.items()}
     mapping.update(SK_OPTIONAL_ACCOUNT_MAPPING)
     if module:
         mapping = {
             xmlid: sides
             for xmlid, sides in mapping.items()
-            if xmlid.split(".", 1)[0] == module
+            if xmlid == module or xmlid.split(".", 1)[0] == module
         }
     return mapping
 

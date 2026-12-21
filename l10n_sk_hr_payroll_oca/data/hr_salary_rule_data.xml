@@ -86,6 +86,44 @@ result = payslip.l10n_sk_round_wage_component(hours * payslip.l10n_sk_average_ho
         <field name="appears_on_payslip" eval="True"/>
     </record>
 
+    <!-- ================================================================ BONUS -->
+    <!-- Odmena, prémia: a one-off bonus entered as the BONUS input. It is
+         wage (§ 118 ods. 1 Zákonníka práce), so it goes into GROSS through
+         ALW: insured up to the month's maximum base, taxed, and counted in
+         the priemerný zárobok of the next quarter (§ 134 ods. 1, which counts
+         GROSS less the náhrady). Absences do not reduce it. Before the
+         minimum wage top-up (75), because § 120 ods. 2 does not exclude a
+         bonus from the wage compared with the minimum claim. Not handled
+         yet: a bonus for a period longer than a quarter counts whole in its
+         quarter, where § 134 ods. 6 spreads it. -->
+    <record id="l10n_sk_bonus" model="hr.salary.rule">
+        <field name="company_id" eval="False"/>
+        <field name="category_id" ref="ALW"/>
+        <field name="name">Bonus</field>
+        <field name="code">BONUS</field>
+        <field name="sequence">70</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = payslip.l10n_sk_round_wage_component(payslip.l10n_sk_input_amount('BONUS')) != 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+result = payslip.l10n_sk_round_wage_component(payslip.l10n_sk_input_amount('BONUS'))
+# The descriptions typed on the inputs. An input left with the name it is
+# offered under (l10n_sk_bonus_input) says nothing: the line then takes the
+# name of the rule, which is translated.
+names = [line.name for line in payslip.input_line_ids
+         if line.code == 'BONUS' and line.amount and line.name and line.name != 'Bonus']
+result_name = ', '.join(dict.fromkeys(names))
+        </field>
+        <field name="appears_on_payslip" eval="True"/>
+    </record>
+    <!-- A record of its own, not a (0, 0, ...) on the rule: that adds one more
+         input at every upgrade. -->
+    <record id="l10n_sk_bonus_input" model="hr.rule.input">
+        <field name="name">Bonus</field>
+        <field name="code">BONUS</field>
+        <field name="input_id" ref="l10n_sk_bonus"/>
+    </record>
+
     <!-- ============================================= PAID-OBSTACLE NÁHRADA -->
     <!-- Náhrada mzdy pri prekážke v práci (paid work obstacle, e.g. doctor's
          visit / doprovod): paid at priemerný zárobok, insurable + taxable, same

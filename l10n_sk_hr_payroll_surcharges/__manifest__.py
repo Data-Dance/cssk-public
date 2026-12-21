@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "Slovakia — Wage Surcharges (príplatky) — Base",
-    "version": "19.0.1.3.0",
+    "version": "19.0.1.4.0",
     "category": "Human Resources/Payroll",
     "summary": "Engine-neutral statutory wage surcharges for night, Saturday, "
     "Sunday, public-holiday, overtime, difficult-conditions and standby work "

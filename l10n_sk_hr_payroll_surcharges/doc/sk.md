@@ -1,7 +1,7 @@
 ---
 title: SK mzdové zvýhodnenia a minimálne mzdové nároky
 summary: Zákonné mzdové zvýhodnenia za nočnú prácu, prácu v sobotu, v nedeľu a vo sviatok, za prácu nadčas, mzdová kompenzácia za sťažený výkon práce a náhrada za pracovnú pohotovosť, ako aj doplatok do minimálneho mzdového nároku podľa stupňa náročnosti, v oboch mzdových enginoch.
-verified: 19.0.1.3.0
+verified: 19.0.1.4.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -143,8 +143,10 @@ evidujte popri bežnej práci alebo použite vstupy.
     priemerný zárobok z predchádzajúceho štvrťroka;
   - pri hodinovej mzde presná hodinová sadzba krát hodiny nadčas:
     8 × 7,333 = 58,67 €.
-- **Minimum Wage Top-up** (doplatok). Porovnáva **základnú mzdu** — bez
-  zvýhodnení, práce nadčas a náhrad mzdy — s nárokom pre stupeň zmluvy:
+- **Minimum Wage Top-up** (doplatok). Porovnáva **základnú mzdu a odmenu**
+  (vstup *Odmena* mzdového modulu) — bez zvýhodnení, práce nadčas a náhrad
+  mzdy — s nárokom pre stupeň zmluvy: 800 € a odmena 100 € sa doplatia
+  o 15 € na 915 € roku 2026;
   - pri mesačnej mzde s mesačným nárokom zníženým v pomere bežne
     odpracovaných hodín (bez neprítomnosti) k hodinám, ktoré by v období
     odpracovala zmluva na plný úväzok podľa pracovného kalendára spoločnosti;

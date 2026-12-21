@@ -233,6 +233,12 @@ msgid "Blood Donation (darovanie krvi, § 138)"
 msgstr "Darovanie krvi (§ 138)"
 
 #. module: l10n_sk_hr_payroll_oca
+#: model:hr.rule.input,name:l10n_sk_hr_payroll_oca.l10n_sk_bonus_input
+#: model:hr.salary.rule,name:l10n_sk_hr_payroll_oca.l10n_sk_bonus
+msgid "Bonus"
+msgstr "Odmena"
+
+#. module: l10n_sk_hr_payroll_oca
 #: model:hr.salary.rule,name:l10n_sk_hr_payroll_oca.l10n_sk_hr_payroll_structure_sk_employee_salary_child_support
 msgid "Child Support"
 msgstr "Výživné na dieťa"

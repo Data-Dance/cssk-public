@@ -5,6 +5,19 @@ Changelog
 Unreleased
 ==========
 
+- **19.0.1.30.0 (2026-12-20):** a one-off bonus (odmena, prémia). The new payslip
+  input *Bonus* (code ``BONUS``) becomes a payslip line of its own, rule
+  ``BONUS``, inside GROSS: the insurance (up to the month's maximum base,
+  § 138 ods. 9 zákona 461/2003 Z. z.), the tax advance and net pay follow
+  it. Absences do not reduce it. It counts in the priemerný zárobok of the
+  next quarter (§ 134 ods. 1 Zákonníka práce), which already counted GROSS
+  less the náhrady, and, with the wage surcharges installed, in the wage
+  compared with the minimum claim (§ 120 ods. 2). The payslip offers an empty *Bonus* input; several are paid as one line named after the descriptions typed on them. A database where a
+  rule or an input with the code ``BONUS`` was made by hand must drop its
+  own, or the bonus is paid twice. Not handled yet: a bonus for a period
+  longer than a quarter counts whole in its quarter, where § 134 ods. 6
+  spreads it. On 18.0 as 18.0.2.11.0 (18.0 ``c122534fc``).
+
 - **19.0.1.29.1 (2026-11-22):** the employee form offers the salary structures shipped here. OCA
   payroll limits the *Salary Structure* field to the structures of the
   employee's own company, and the shipped ones belong to no company, so

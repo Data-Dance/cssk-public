@@ -5,6 +5,9 @@ Changelog
 Unreleased
 ==========
 
+- **19.0.1.8.1 (2026-12-20):** ``RULE_CODES`` names the Slovak ``BONUS`` concept,
+  the one-off bonus (odmena), apart from the child tax bonus.
+
 - **19.0.1.6.2 (2026-11-22):** a sheet created for another period than today's shows the form version
   of that period from the start, unless the caller named one. Until now a
   batch for January 2027 created through the API showed the 2026 form until

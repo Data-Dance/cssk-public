@@ -1,7 +1,7 @@
 ---
 title: SK Wage Surcharges and Minimum Wage Claims
 summary: Statutory Slovak wage surcharges for night, Saturday, Sunday, public-holiday, overtime, difficult-conditions and standby work, and the top-up to the minimum wage claim of the job's stupeň náročnosti, on either payroll engine.
-verified: 19.0.1.3.0
+verified: 19.0.1.4.0
 ---
 
 ## What it is for {#purpose}
@@ -138,8 +138,10 @@ alongside ordinary work, or use the inputs.
     average earnings of the quarter before;
   - for an hourly wage, the exact hourly rate times the overtime hours:
     8 × 7.333 = 58.67 €.
-- **Minimum Wage Top-up.** Compares the **basic wage** — without surcharges,
-  overtime and wage replacements — with the claim for the contract's level:
+- **Minimum Wage Top-up.** Compares the **basic wage and any bonus** (the
+  *Bonus* input of the payroll module) — without surcharges, overtime and
+  wage replacements — with the claim for the contract's level: 800 € and a
+  bonus of 100 € are topped up by 15 € to the 915 € of 2026;
   - for a monthly wage, against the monthly claim reduced by the ordinary
     hours worked (absences excluded) over the hours a full-time contract on
     the company's working calendar would work in the period;

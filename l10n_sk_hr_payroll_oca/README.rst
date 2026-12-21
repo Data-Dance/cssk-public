@@ -32,6 +32,15 @@ In the annual tax reconciliation an underpayment of tax of 5 € or less is not 
 
 For January 2023 to December 2024 a dependent child of 18 or over has a child tax bonus of 50 € a month and counts for the percentage limit (`§ 52zzp ods. 4 <https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/#paragraf-52zzp>`__); enter such children as *Children 18y+ (tax bonus to 2024)*. From January 2025 the number is ignored.
 
+A one-off bonus
+=================
+
+Enter a bonus (odmena, prémia) as the payslip input *Bonus* (code ``BONUS``), with the amount and, if you like, a description such as *Christmas bonus*. It becomes the payslip line *Bonus*, inside gross pay: it is wage (`§ 118 ods. 1 <https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/#paragraf-118.odsek-1>`__), so the social insurance up to the month's maximum base (`§ 138 ods. 9 <https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/461/#paragraf-138.odsek-9>`__), the health insurance, the tax advance and net pay all follow it, and it is posted with the wage (521). Absences do not reduce it. The payslip offers an empty *Bonus* input; left empty it makes no line. Several *Bonus* inputs are paid as one line, named after the descriptions typed on them.
+
+The bonus counts in the average earnings of the next quarter, which take the gross wage of the quarter less the náhrady (`§ 134 ods. 1 <https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/#paragraf-134.odsek-1>`__): 2 000 a month and a bonus of 600 in March 2026 give an average of (6 000 + 600) / 512 hours = 12.8906 for the second quarter. With the wage surcharges installed it also counts in the wage compared with the minimum claim (`§ 120 ods. 2 <https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/#paragraf-120.odsek-2>`__).
+
+Not handled yet: a bonus for a period longer than a quarter, such as an annual bonus, counts whole in the quarter it is paid in. `§ 134 ods. 6 <https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2001/311/#paragraf-134.odsek-6>`__ counts only a quarter's share of it in each reference period; adjust the average by hand until this is built.
+
 Annual reconciliation sources
 ===============================
 
@@ -130,7 +139,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_hr_payroll_oca``
-- **Version:** 19.0.1.29.1
+- **Version:** 19.0.1.30.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``payroll``, ``l10n_sk_hr_payroll_base``
