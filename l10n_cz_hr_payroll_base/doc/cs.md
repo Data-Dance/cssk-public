@@ -1,7 +1,7 @@
 ---
 title: Česká mzdová agenda
 summary: Česká mzdová agenda na jednom místě — měsíční výplatní páska pro pracovní poměr, DPP a DPČ v aplikaci OCA payroll nebo v Odoo Enterprise Payroll, s datovanými zákonnými sazbami, nepřítomnostmi, ročním zúčtováním daně a zaúčtováním do hlavní knihy.
-verified: 19.0.1.7.1
+verified: 19.0.1.8.0
 ---
 
 ## Na co slouží {#purpose}
@@ -436,6 +436,14 @@ modul této skupiny nevytváří. ONZ je od 1. dubna 2026 nahrazeno; PVPOJ a
 ELDP se podávají už jen za období, která jim ponechávají přechodná
 ustanovení. Stránka každého hlášení uvádí za která.
 
+## Odměna za více čtvrtletí {#long-bonus}
+
+Odměna za období delší než čtvrtletí, například roční, se nezapočte celá do jednoho průměru: každé čtvrtletí započte jen svůj podíl ([§ 358](law:cz/2006/262)). Na vstupu *Odměna* zadejte *Počet čtvrtletí*, za která se odměna poskytuje: 2 u pololetní, 4 u roční odměny; 1 je odměna nejvýše za čtvrtletí. První podíl započte čtvrtletí, ve kterém se odměna vyplatí, ostatní následující čtvrtletí. Mzda, pojištění ani daň na počtu nezávisí.
+
+Každý podíl se krátí na odpracovanou část fondu pracovní doby čtvrtletí; co se zkrátí kvůli nepřítomnosti, se dál nepřenáší, a přesčas ho nezvyšuje. Zákon žádá podíl *odpovídající odpracované době* a neříká, vůči čemu se měří; fond čtvrtletí je jeden z používaných postupů. Uveďte ho ve vnitřním předpisu; stanoví-li předpis jiný, zadejte průměrný výdělek na smlouvě ručně.
+
+Roční odměna 24 000 vyplacená v březnu 2026 při mzdě 50 000 měsíčně: na druhé čtvrtletí (150 000 + 6 000) / 512 hodin = 304,69 a dalších 6 000 v každém ze tří následujících průměrů. Počet na potvrzené pásce opravíte jejím dobropisem a novou páskou.
+
 ## Omezení {#limitations}
 
 - **Více DPP nebo DPČ.** Příjmy z více dohod téhož druhu u téhož
@@ -476,11 +484,10 @@ ustanovení. Stránka každého hlášení uvádí za která.
   dnem) a snížená či nepřiznaná náhrada (§ 192 odst. 4 a 5) vyžadují ruční
   opravu. Hodiny zadané vstupem *Hodiny nemoci* se proplatí, jak jsou.
 - **Průměrný výdělek** zahrnuje základní mzdu a vstupy *Odměna* předchozího
-  čtvrtletí, ne příplatky. Odměna za delší období než čtvrtletí se
-  nerozpočítává do dalších čtvrtletí ([§ 358](law:cz/2006/262)), započte se
-  celá do čtvrtletí, kdy byla vyplacena; v takovém případě zadejte průměr
-  ručně. Místo 21 odpracovaných dnů se testuje „alespoň nějaké
-  odpracované hodiny“.
+  čtvrtletí, ne příplatky. Místo 21 odpracovaných dnů se testuje „alespoň
+  nějaké odpracované hodiny“. Podíly [odměny za více čtvrtletí](#long-bonus)
+  nevstupují do pravděpodobného výdělku a odměna vyplacená před vedením mezd
+  v Odoo není známa.
 - **Daňové zvýhodnění.** Pořadí dítěte a ZTP/P platí po celou dobu
   uplatňování; když se změní, ukončete záznam a přidejte nový. Bez záznamů
   dětí se použijí počty na smlouvě a dítě se ZTP/P se pak zdvojnásobí částkou

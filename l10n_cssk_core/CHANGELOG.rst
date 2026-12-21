@@ -15,6 +15,10 @@ Carry-over to 18.0
   do not port this: nothing to fix on 18.0, whose base already ships
   ``sk_SK`` as ``%d.%m.%Y``. The ``%d/%m/%Y`` is a 19.0 regression in
   ``base/data/res.lang.csv``.
+- **19.0.1.32.0 (2026-12-21), not yet on 18.0:** the accounting date of Slovak
+  sales from the taxable supply date. 18.0 core has the same
+  ``_get_accounting_date_source`` hook, but ``taxable_supply_date`` comes from
+  the country modules there, so guard on the field.
 - The private workflow-write seam still needs an 18.0 port together with
   generated-field guard and common export/filing/reset regression tests.
 - **19.0.1.27.0 (2026-12-01), not yet on 18.0:** ``public_holidays`` and
@@ -27,6 +31,27 @@ Carry-over to 18.0
 - **19.0.1.20.2 (2026-11-18), not yet on 18.0:**
   ``_cssk_filer_needs_company_vat()``. Nothing on 18.0 would call it until the
   Slovak DPH return's *Postavenie osoby* is ported; port the two together.
+
+[19.0.1.32.0] — 2026-12-21
+--------------------------
+
+Added
+~~~~~
+
+- **A Slovak customer invoice or credit note issued after the supply is booked
+  on its taxable supply date**, not on the invoice date, so a November supply
+  invoiced in December is November revenue in every ledger report. Core does
+  this for CZ, DE, PL, BG and SI, but not for SK. § 2 ods. 1 of opatrenie
+  740/2002 and § 3 ods. 1 of Act 431/2002. The document number follows the
+  accounting date; a locked period still moves the entry to the open one.
+  Vendor bills, receipts, other countries, documents with no taxable supply
+  date and supplies made after the invoice date are booked as before.
+- Settings: *Accounting date from the taxable supply date*, with *For supplies
+  made since*. On for a new company; the upgrade and a first installation
+  leave it **off for a company that already has posted customer invoices**,
+  which switches over itself, best from the first day of a financial year.
+- The draft shows the accounting date where the supply date decides it, and
+  the customer invoice list can be filtered by accounting date.
 
 [19.0.1.31.0] — 2026-12-19
 --------------------------

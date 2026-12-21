@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/l10n_cssk_guardrails/static/description/index.html">English</a> · <b>Slovenčina</b> · <a href="/l10n_cssk_guardrails/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ/SK zákonné kontroly</h1>
 <p class="cssk-summary">Nájde doklady, partnerov a nastavenia, kvôli ktorým by slovenské alebo české podanie k DPH alebo účtovníctvo vyšlo nesprávne, skôr než to ukáže samotné podanie, a povie, ktorý záznam a prečo.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.6.1</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <code>mail</code></td></tr><tr><th>Rozširujú ho</th><td><code>l10n_cssk_guardrails_ec_summary</code>, <code>l10n_cssk_guardrails_kv_kh</code>, <a href="/l10n_cssk_guardrails_purchase/static/description/index_sk.html"><code>l10n_cssk_guardrails_purchase</code></a>, <code>l10n_cssk_guardrails_vat_return</code>, <code>l10n_cz_reports_guardrails</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.7.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <code>mail</code></td></tr><tr><th>Rozširujú ho</th><td><code>l10n_cssk_guardrails_ec_summary</code>, <code>l10n_cssk_guardrails_kv_kh</code>, <a href="/l10n_cssk_guardrails_purchase/static/description/index_sk.html"><code>l10n_cssk_guardrails_purchase</code></a>, <code>l10n_cssk_guardrails_vat_return</code>, <code>l10n_cz_reports_guardrails</code></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Chyba v kmeňových údajoch alebo v doklade sa zvyčajne prejaví, až keď podanie
@@ -108,7 +108,8 @@ vám niektoré robí šum, stiahnite ho cez <strong>Na upozornení</strong>):</p
   objednávky.</li>
 </ul>
 <p>Od 19. 12. 2026 je tam, tiež z rozhodnutia majiteľa a bez merania, aj pravidlo
-Dátum zdaniteľného plnenia nesedí s ostatnými dátumami.</p>
+Dátum zdaniteľného plnenia nesedí s ostatnými dátumami. Od 21. 12. 2026 za
+rovnakých podmienok aj Faktúra zaúčtovaná v neskoršom mesiaci než jej plnenie.</p>
 <p>Ostatné pravidlá zostávajú v kontrole obdobia. Doklad sa znova posúdi pri
 každom uložení, zaúčtovaní či vrátení do konceptu, a to len tento doklad a
 jeho partner. V tej istej chvíli sa aktualizuje aj zoznam zistení.</p>
@@ -271,8 +272,8 @@ ak nie je zadaný, platí dátum vystavenia.</p>
 </tbody>
 </table>
 <p>Dátum dodania sa neporovnáva pri dobropisoch a pri daňových dokladoch k
-prijatým zálohám, ktorých dátumom je deň platby. Dodávateľské faktúry a
-doklady s vyplneným poľom <strong>Deklarované obdobie DPH</strong> sa nekontrolujú. Objednávka dodaná po častiach má na každej faktúre dátum prvej
+prijatým zálohám, ktorých dátumom je deň platby. Dodávateľské faktúry (majú <a href="#bill-supply-other-month">vlastnú kontrolu mesiaca</a>) a
+doklady s vyplneným poľom <strong>Deklarované obdobie DPH</strong> sa tu nekontrolujú. Objednávka dodaná po častiach má na každej faktúre dátum prvej
 dodávky, nález na nej preto nemusí byť správny: zamietnite ho s
 odôvodnením. Pravidlo funguje pri kontrole obdobia a na paneloch pripravenosti
 priznania k DPH a kontrolného výkazu a zobrazuje sa aj na faktúre.</p>
@@ -367,6 +368,27 @@ v Odoo 19 to robí, keď platba nepríde v 100 % výške. Spárovať faktúru
 vedľa nej je chyba. Taký riadok bez partnera sa hlási vždy; platba, ku ktorej
 nie je čo spárovať (záloha), nie. Funguje s párovaním Odoo aj OCA. Len v
 kontrole obdobia.</p>
+<h3 id="bill-supply-other-month">Faktúra zaúčtovaná v neskoršom mesiaci než jej plnenie</h3>
+<p>Dodávateľská faktúra alebo dobropis, ktorých účtovný dátum je v neskoršom
+mesiaci než dátum zdaniteľného plnenia. Ak dátum plnenia nie je zadaný, platí
+dátum faktúry. Hlavná kniha aj výkaz ziskov a strát sa riadia účtovným dátumom,
+takže novembrová služba fakturovaná 5. decembra je v nich
+decembrovým nákladom. Na konci roka je náklad v nesprávnom roku.</p>
+<p>Kontrola dátum sama nemení, lebo ten určuje aj obdobie odpočítania DPH, ak
+spoločnosť nemá nastavené, že sa riadi dátumom zdaniteľného plnenia. Ďalší
+postup závisí od toho, kedy faktúra prišla:</p>
+<ul>
+<li><strong>Včas na odpočítanie DPH v mesiaci plnenia:</strong> nastavte účtovný dátum do
+  tohto mesiaca. Náklad aj odpočítanie sú potom v ňom.</li>
+<li><strong>Neskôr:</strong> nastavte účtovný dátum do mesiaca plnenia a do poľa
+  <strong>Deklarované obdobie DPH</strong> zadajte neskoršie obdobie. Naše priznanie k DPH
+  a kontrolný výkaz sa týmto poľom riadia, daňové výkazy samotného Odoo nie.</li>
+<li><strong>Také sumy časovo nerozlišujete:</strong> zamietnite zistenie s dôvodom.</li>
+</ul>
+<p>Keď je mesiac plnenia zamknutý, faktúra sa doň zaúčtovať nedá. Zistenie je
+potom len informáciou: uvedie ho kontrola obdobia a na faktúre sa upozornenie
+nezobrazí. Vynechávajú sa faktúry, na ktorých má každý riadok obdobie služby,
+lebo náklad sa rozloží podľa neho, a daňové doklady k zaplateným zálohám.</p>
 <h3 id="purchase">Prijaté faktúry voči nákupnej objednávke</h3>
 <p><a href="/l10n_cssk_guardrails_purchase/static/description/index_sk.html"><code>l10n_cssk_guardrails_purchase</code></a>
 sa nainštaluje sám s modulmi Nákup a Sklad a pridá dve kontroly faktúr
@@ -464,7 +486,7 @@ doklady, ktoré vyzerajú, že do podania patria, ale nie sú v ňom, aj s dôvo
 <li><code>l10n_cssk_guardrails_kv_kh</code> pre kontrolný výkaz (KV DPH / KH);</li>
 <li><code>l10n_cssk_guardrails_ec_summary</code> pre súhrnný výkaz, ktorý tam uvádza aj svoje dve pravidlá.</li>
 </ul>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.6.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.7.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

@@ -3,6 +3,8 @@
 """§ 46 odst. 1 písm. i): the creditor's correction of a small receivable,
 before and after zákon č. 180/2026 Sb."""
 
+from datetime import date
+
 from odoo import Command
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 from odoo.exceptions import UserError
@@ -195,3 +197,34 @@ class TestCzPar46(AccountTestInvoicingCommon):
             "taxable_supply_date": "2025-05-15"}])
         plain.action_post()
         self.assertEqual(plain.state, "posted")
+
+    # ------------------------------------------------------------------
+    # zdph_44 of the kontrolní hlášení, from 1. 1. 2027
+    # ------------------------------------------------------------------
+    def test_the_small_receivable_is_s_from_2027(self):
+        invoice = self._invoice(6000.0, "2025-03-10", "2025-03-24")
+        small = self._correction(invoice, "2027-01-15")
+        other = self._correction(invoice, "2027-01-15", ground="c")
+        self.assertEqual(small._l10n_cz_zdph_44(date(2027, 1, 1)), "S")
+        self.assertEqual(small._l10n_cz_zdph_44(date(2026, 12, 1)), "P")
+        self.assertEqual(other._l10n_cz_zdph_44(date(2027, 1, 1)), "P")
+
+    def test_the_flag_s_is_checked_like_ground_i(self):
+        invoice = self._invoice(10000.0, "2025-03-10", "2025-03-24")  # 12 100
+        refund = self._correction(invoice, "2025-12-15", ground=False)
+        refund.l10n_cz_bad_debt = "S"
+        with self.assertRaisesRegex(UserError, "bod 1"):
+            refund.action_post()
+
+    def test_the_cap_counts_both_ways_of_saying_it(self):
+        for n, flag in enumerate("SP"):                      # 2 x 7 260
+            refund = self._correction(
+                self._invoice(6000.0, "2025-03-%02d" % (10 + n),
+                              "2025-03-24"),
+                "2025-12-15", ground="i" if flag == "P" else False)
+            refund.l10n_cz_bad_debt = flag
+            refund.action_post()
+        third = self._correction(
+            self._invoice(6000.0, "2025-03-15", "2025-03-24"), "2025-12-15")
+        with self.assertRaisesRegex(UserError, "21780"):
+            third.action_post()

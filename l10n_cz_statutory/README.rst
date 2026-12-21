@@ -116,10 +116,16 @@ On a customer or vendor invoice or credit note of a Czech company, tab *Další 
      - Use
    * - Oprava u nedobytné pohledávky (§ 46 / § 74b)
      - the creditor's correction (§ 46 and following) or the debtor's (§ 74b)
+   * - Drobná pohledávka (§ 46 odst. 1 písm. i)) / pohledávka po splatnosti (§ 74b odst. 3 a 4)
+     - the small receivable, or the debtor's overdue bill. With ``l10n_cz_vat_return`` you need not choose it: it is found from the ground of the credit note and from the § 74b document
+   * - Oprava věřitele, který přestal být plátcem (§ 46fa)
+     - the creditor's correction after the registration ended; customer documents only
+   * - Oprava osoby, která přestala být plátcem (§ 42a / § 74a)
+     - an ordinary correction of the tax base or the deduction after the registration ended. It is no bad debt: it is not shown on row 33 / 34
    * - Oprava podle § 44 ve znění do 31. 3. 2019
      - the old § 44 procedure, only for supplies made up to 31 March 2019
 
-Use the ordinary taxes on the document; the flag is what moves it to the right rows. With ``l10n_cz_vat_return`` the document stays on its ordinary rows of the VAT return and its tax is also shown on row 33 (creditor) or row 34 (debtor), and with ``l10n_cz_kh`` the document is reported in section A.4 or B.2 of the control statement whatever its amount.
+Use the ordinary taxes on the document; the flag is what moves it to the right rows. With ``l10n_cz_vat_return`` the document stays on its ordinary rows of the VAT return and its tax is also shown on row 33 (creditor) or row 34 (debtor), and with ``l10n_cz_kh`` the document is reported in section A.4 or B.2 of the control statement whatever its amount. The control statement tells the kinds apart for periods from January 2027 only (details).
 
 The field can be changed only while the document is a draft, and changes are logged in the chatter. Odoo refuses the old § 44 value when the corrected invoice (the one the credit note reverses) is dated after 31 March 2019, and refuses the flag altogether on a company that does not file Czech VAT.
 
@@ -147,7 +153,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_statutory``
-- **Version:** 19.0.1.5.0
+- **Version:** 19.0.1.6.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cz``, ``l10n_cssk_core``, ``partner_nace``

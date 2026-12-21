@@ -1,7 +1,7 @@
 ---
 title: CZ VAT Control Statement (Kontrolní hlášení)
 summary: The Czech kontrolní hlášení (DPHKH1) — sections A.1 to B.3 computed from the books with the 10 000 CZK split, checked against the form's requirements and exported as the EPO XML in the current structure for any period.
-verified: 19.0.1.15.0
+verified: 19.0.1.16.0
 ---
 
 ## What it is for {#purpose}
@@ -84,9 +84,9 @@ The module therefore ships a single, open-ended version, **Kontrolní hlášení
 
 | | |
 |---|---|
-| Structure | DPHKH1, version 03.01.15 of 11. 8. 2026 (written as `verzePis`) |
+| Structure | DPHKH1, version 03.01.17 of 20. 11. 2026 (written as `verzePis`) |
 | XML | EPO `Pisemnost` envelope with `DPHKH1` inside |
-| Schema | `dphkh1_epo2.xsd`, checked byte for byte against the published copy on 27 October 2026 |
+| Schema | `dphkh1_epo2.xsd`, checked byte for byte against the published copy on 21 December 2026 |
 | Earliest period | 1. 1. 2016 — documents with an earlier tax point belong on a different EPO form (*Výpis z evidence*), which this module does not produce |
 
 The structure version is not part of the schema, and a new schema still
@@ -134,10 +134,10 @@ written in whole crowns.
 |---|---|
 | A.1 | Issued invoices with a reverse-charge sales tax (§ 92a): customer's DIČ, document number, date of the taxable supply, base (one, whatever the rate), kód předmětu plnění. |
 | A.2 | Received supplies on which you declare the tax (§ 108 odst. 2 a 3): acquisitions and services from another member state, and services or other supplies from a supplier outside the EU. Country (as the VAT number gives it: `EL` for Greece, `XI` for Northern Ireland; empty for a supplier outside the EU), VAT number, the supplier's document number, base and tax. |
-| A.4 | Issued invoices with VAT whose document total including VAT exceeds 10 000 CZK (by absolute value, so a large credit note too) **and** whose customer has a Czech DIČ. A correction for an uncollectible receivable is always reported here, whatever its amount. |
+| A.4 | Issued invoices with VAT whose document total including VAT exceeds 10 000 CZK (by absolute value, so a large credit note too) **and** whose customer has a Czech DIČ. Selected corrections (see [below](#corrections)) are always reported here, whatever their amount. |
 | A.5 | One total of all other issued invoices with VAT — up to 10 000 CZK, or to a customer without a Czech DIČ. |
 | B.1 | Received invoices with a § 92a reverse-charge purchase tax: supplier's DIČ, document number, base, kód předmětu plnění. |
-| B.2 | Received invoices with VAT whose document total including VAT exceeds 10 000 CZK, under the **supplier's** number (*Reference faktury*). Corrections for uncollectible receivables always. |
+| B.2 | Received invoices with VAT whose document total including VAT exceeds 10 000 CZK, under the **supplier's** number (*Reference faktury*). Selected corrections ([below](#corrections)) always. |
 | B.3 | One total of all other received invoices with VAT. |
 
 A supplier from another member state registered for Czech VAT and invoicing
@@ -158,9 +158,32 @@ The date reported is the document's *DUZP*, else its invoice date. Where
 the company keeps the VAT period of its bills in the taxable supply date
 (*VAT period of received documents* in [module:l10n_cssk_core](module:l10n_cssk_core)),
 the date of a received document is its delivery date. The
-uncollectible-receivable flag (`zdph_44`) is taken from the document's field
-*Oprava u nedobytné pohledávky* (`P`, or `A` for the § 44 wording valid to
-31. 3. 2019).
+column *Opravy* (`zdph_44`) is described [below](#corrections).
+
+### Selected corrections: the column *Opravy* {#corrections}
+
+The value comes from the document's field *Oprava u nedobytné pohledávky*
+and from the **period of the statement**. From January 2027 the form tells
+more kinds apart; a statement for an earlier period, a následné hlášení filed
+in 2027 included, still takes only N, P and A.
+
+| Correction | A.4 | B.2 | Period to 12/2026 |
+|---|---|---|---|
+| Unrecoverable receivable (§ 46 and following, § 74b odst. 1 and 2) | P | P | P |
+| Small receivable (§ 46 odst. 1 písm. i)) | S | – | P |
+| Overdue bill (§ 74b odst. 3 and 4) | – | S | P |
+| Creditor no longer a payer (§ 46fa) | F | – | P |
+| Correction by a former payer (§ 42a, § 74a) | L | L | N |
+| The old § 44 | A | A | A |
+
+With [module:l10n_cz_vat_return](module:l10n_cz_vat_return) the value S is
+found without any choice, from the ground of the credit note or from the
+§ 74b document. Without it, choose S on the document yourself.
+
+A former payer reports the correction in the statement for the **last period
+of the registration**, so L and F appear only when that period is in 2027 or
+later. A correction L for a customer without a Czech DIČ stays in A.5, which
+has no such column.
 
 The control totals (*VetaC*) are computed from the sections as the form
 defines them: A.1 in `pln_rez_pren`, B.1 in `rez_pren23` / `rez_pren5`, all of

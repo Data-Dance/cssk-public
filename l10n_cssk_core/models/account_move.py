@@ -46,6 +46,50 @@ class AccountMove(models.Model):
                     and move.move_type in self.CSSK_SUPPLY_DATE_FILL_TYPES):
                 move.taxable_supply_date_placeholder = _("Invoice Date")
 
+    # ------------------------------------------------------------------
+    # Slovak sales: booked on the day of supply
+    # ------------------------------------------------------------------
+    def _get_accounting_date_source(self):
+        """Book a Slovak customer invoice on its taxable supply date.
+
+        An accounting case happens on the day the supply is fulfilled (§ 2
+        ods. 1 of the opatrenie 23054/2002-92) and belongs to the period it
+        relates to (§ 3 ods. 1 of Act 431/2002). Core does this for CZ, DE,
+        PL, BG and SI; its ``l10n_sk`` only shows the field, so a November
+        supply invoiced in December was December revenue.
+
+        Core calls this both while drafting and when a lock date moves the
+        document on posting, so a locked period still wins.
+        """
+        self.ensure_one()
+        if self._cssk_books_on_supply_date():
+            return self.taxable_supply_date
+        return super()._get_accounting_date_source()
+
+    def _cssk_books_on_supply_date(self):
+        """Whether the taxable supply date decides the accounting date.
+
+        Not on vendor bills: there it may name the period of the deduction
+        (``res.company.cssk_vat_claim_period_basis``).
+
+        Not where the supply comes AFTER the invoice, unlike in core's other
+        countries: with an accounting date ahead of today, *Confirm* only
+        schedules the document, and an invoice issued on the 5th for a supply
+        on the 31st would stay a draft without a number until then.
+        """
+        self.ensure_one()
+        supplied = self.taxable_supply_date
+        company = self.company_id
+        since = company.cssk_accounting_date_from_supply_since
+        return bool(
+            supplied
+            and self.country_code == "SK"
+            and self.move_type in self.CSSK_SUPPLY_DATE_FILL_TYPES
+            and company.cssk_accounting_date_from_supply
+            and (not since or supplied >= since)
+            and supplied <= (self.invoice_date
+                             or fields.Date.context_today(self)))
+
     def _cssk_fill_supply_date(self, soft=True):
         """Give Slovak customer invoices and credit notes about to be posted
         the invoice date as their taxable supply date, where none was entered.

@@ -1,7 +1,7 @@
 ---
 title: CZ statutární číselníky a údaje podávajícího
 summary: Finanční úřady a údaje o podávajícím, které potřebuje každé české elektronické podání (EPO), a příznak opravy u nedobytné pohledávky na fakturách.
-verified: 19.0.1.5.0
+verified: 19.0.1.6.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -124,13 +124,18 @@ nedobytné pohledávky:
 | Hodnota | Použití |
 |---|---|
 | Oprava u nedobytné pohledávky (§ 46 / § 74b) | oprava věřitele (§ 46 a násl.) nebo dlužníka (§ 74b) |
+| Drobná pohledávka (§ 46 odst. 1 písm. i)) / pohledávka po splatnosti (§ 74b odst. 3 a 4) | drobná pohledávka, nebo neuhrazená faktura po splatnosti u dlužníka. S modulem [module:l10n_cz_vat_return](module:l10n_cz_vat_return) ji volit nemusíte: určí se z důvodu opravy na dobropisu a z dokladu podle § 74b |
+| Oprava věřitele, který přestal být plátcem (§ 46fa) | oprava věřitele po zrušení registrace; jen na vydaných dokladech |
+| Oprava osoby, která přestala být plátcem (§ 42a / § 74a) | běžná oprava základu daně nebo odpočtu po zrušení registrace. Nejde o nedobytnou pohledávku: na ř. 33 / 34 se neuvádí |
 | Oprava podle § 44 ve znění do 31. 3. 2019 | postup podle dřívějšího § 44, jen pro plnění uskutečněná do 31. 3. 2019 |
 
 Na dokladu ponechte běžné daně; na správné řádky ho přesune právě tento
 příznak. S modulem [module:l10n_cz_vat_return](module:l10n_cz_vat_return)
 zůstane doklad na svých běžných řádcích přiznání k DPH a jeho daň se uvede
 také na ř. 33 (věřitel) nebo ř. 34 (dlužník) a s modulem [module:l10n_cz_kh](module:l10n_cz_kh) se doklad uvede v
-oddílu A.4 nebo B.2 kontrolního hlášení bez ohledu na částku.
+oddílu A.4 nebo B.2 kontrolního hlášení bez ohledu na částku. Jednotlivé
+druhy kontrolní hlášení rozlišuje jen za období od ledna 2027
+([podrobnosti](module:l10n_cz_kh#corrections)).
 
 Pole lze měnit jen u dokladu ve stavu návrh a změny se zapisují do
 chatteru. Hodnotu podle dřívějšího § 44 Odoo odmítne, pokud je opravovaný

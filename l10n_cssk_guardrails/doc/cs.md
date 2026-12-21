@@ -1,7 +1,7 @@
 ---
 title: CZ/SK zákonné kontroly
 summary: Najde doklady, partnery a nastavení, kvůli kterým by slovenské nebo české podání k DPH nebo účetnictví vyšlo chybně, dřív než to ukáže samotné podání, a řekne, který záznam a proč.
-verified: 19.0.1.6.1
+verified: 19.0.1.7.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -82,7 +82,8 @@ vám některé dělá šum, stáhněte ho přes **Na upozornění**):
   objednávky.
 
 Od 19. 12. 2026 je tam, také z rozhodnutí majitele a bez měření, i pravidlo
-DUZP nesedí s ostatními daty.
+DUZP nesedí s ostatními daty. Od 21. 12. 2026 za stejných podmínek i Faktura
+zaúčtovaná v pozdějším měsíci než její plnění.
 
 Ostatní pravidla zůstávají v kontrole období. Doklad se znovu posoudí při
 každém uložení, zaúčtování či vrácení do konceptu, a to jen tento doklad
@@ -244,8 +245,8 @@ faktury.
 | Dodání v jiný den téhož měsíce: období DPH je správné, uvedené datum ne. | Informace |
 
 Datum dodání se neporovnává u opravných daňových dokladů a u daňových dokladů
-k přijatým zálohám, jejichž datem je den platby. Přijaté faktury a
-doklady s vyplněným polem **Deklarované období DPH** se nekontrolují. Objednávka dodaná po částech má na každé faktuře datum první
+k přijatým zálohám, jejichž datem je den platby. Přijaté faktury (mají [vlastní kontrolu měsíce](#bill-supply-other-month)) a
+doklady s vyplněným polem **Deklarované období DPH** se zde nekontrolují. Objednávka dodaná po částech má na každé faktuře datum první
 dodávky, nález na ní proto nemusí být správný: zamítněte ho s
 odůvodněním. Pravidlo funguje při kontrole období a na panelech připravenosti
 přiznání k DPH a kontrolního hlášení a zobrazuje se i na faktuře.
@@ -359,6 +360,30 @@ v Odoo 19 to dělá, když platba nepřijde ve 100% výši. Spárovat fakturu
 ní je chyba. Takový řádek bez partnera se hlásí vždy; platba, ke které není
 co spárovat (záloha), ne. Funguje s párováním Odoo i OCA. Jen v kontrole
 období.
+
+### Faktura zaúčtovaná v pozdějším měsíci než její plnění {#bill-supply-other-month}
+
+Přijatá faktura nebo dobropis, jejichž datum zaúčtování je v pozdějším měsíci
+než DUZP. Není-li DUZP zadáno, platí datum faktury. Hlavní kniha i výkaz zisku
+a ztráty se řídí datem zaúčtování, takže listopadová služba fakturovaná
+5. prosince je v nich prosincovým nákladem. Na konci roku je náklad ve
+špatném roce.
+
+Kontrola datum sama nemění, protože určuje i období odpočtu DPH, pokud
+společnost nemá nastaveno, že se řídí DUZP. Další postup závisí na tom, kdy
+faktura přišla:
+
+- **Včas pro odpočet DPH v měsíci plnění:** nastavte datum zaúčtování do
+  tohoto měsíce. Náklad i odpočet jsou pak v něm.
+- **Později:** nastavte datum zaúčtování do měsíce plnění a do pole
+  **Deklarované období DPH** zadejte pozdější období. Naše přiznání k DPH a
+  kontrolní hlášení se tímto polem řídí, daňové výkazy samotného Odoo ne.
+- **Takové částky časově nerozlišujete:** zamítněte zjištění s důvodem.
+
+Je-li měsíc plnění zamčený, faktura se do něj zaúčtovat nedá. Zjištění je pak
+jen informací: uvede ho kontrola období a na faktuře se upozornění nezobrazí.
+Vynechávají se faktury, na nichž má každý řádek období služby, protože náklad
+se rozloží podle něj, a daňové doklady k zaplaceným zálohám.
 
 ### Přijaté faktury proti nákupní objednávce {#purchase}
 

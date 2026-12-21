@@ -6,6 +6,8 @@ from decimal import ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, Decimal
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.l10n_cz_statutory.models.account_move import BAD_DEBT_KINDS
+
 #: line_filter keys of DPHDP3 ř. 33 / ř. 34 -> the side of the document
 #: whose bad-debt corrections they collect.
 BAD_DEBT_FILTERS = {
@@ -134,7 +136,8 @@ class CsskVatReturn(models.Model):
     # and reach those rows by themselves; ř. 33 / ř. 34 add their tax.
     def _cz_bad_debt_moves(self, move_ids):
         return self.env["account.move"].search([
-            ("id", "in", list(move_ids)), ("l10n_cz_bad_debt", "!=", False)])
+            ("id", "in", list(move_ids)),
+            ("l10n_cz_bad_debt", "in", BAD_DEBT_KINDS)])
 
     def _cz_bad_debt_tax_lines(self, side):
         """Tax lines of this period's flagged documents on ``side``."""
@@ -156,7 +159,7 @@ class CsskVatReturn(models.Model):
         # A flagged document is added below, so a tag on it must not count too.
         total = super()._eval_tags(
             formula,
-            move_lines.filtered(lambda l: not l.move_id.l10n_cz_bad_debt),
+            move_lines.filtered(lambda l: l.move_id.l10n_cz_bad_debt not in BAD_DEBT_KINDS),
             None)
         balance = sum(self._cz_bad_debt_tax_lines(side).mapped("balance"))
         # Both rows are positive for the correction the section describes:

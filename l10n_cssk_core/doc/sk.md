@@ -1,7 +1,7 @@
 ---
 title: CZ/SK lokalizácia — spoločné jadro
 summary: Spoločný základ českých a slovenských štatutárnych modulov — nastavenia, daňové úrady, kontrola IČO, obdobie DPH dokladu, životný cyklus podania a porovnanie podaného s vypočítaným.
-verified: 19.0.1.31.0
+verified: 19.0.1.32.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -43,6 +43,7 @@ lokalizácia**:
 | Predvolený správca dane | Daňový úrad, ktorému sú podania adresované. Ponúkajú sa len úrady krajiny daňovej príslušnosti spoločnosti. |
 | DPH priznaná v neskoršom období | Účet na preúčtovanie DPH — pozri [Preúčtovanie DPH](#vat-deferral). Prázdne = vypnuté. |
 | Obdobie DPH prijatých dokladov | Dátum, podľa ktorého sa dodávateľská faktúra, dobropis alebo príjmový doklad zaradí do obdobia DPH: *dátum účtovania* (predvolené) alebo *dátum zdaniteľného plnenia* — pozri [Deklarované obdobie DPH](#vat-period-declared). |
+| Účtovný dátum podľa dátumu zdaniteľného plnenia | Len pre slovenské spoločnosti: odberateľskú faktúru vystavenú po dodaní zaúčtuje do obdobia dodania — pozri [Účtovný dátum](#accounting-date). |
 | Pripravenosť na podanie | Len na čítanie: čo spoločnosti ešte chýba pre každé nainštalované štatutárne tlačivo — pozri [Pripravenosť na podanie](#readiness). |
 | Denníky koncoročnej uzávierky | Denníky so zápismi uzavretia a otvorenia účtovného roka (napr. *UZAVIERKA*, *OTVORENIE*). Ich doklady sa nezapočítavajú do účtovnej závierky, daňového priznania k dani z príjmov ani do finančných výkazov, aby uzavretie roka nevynulovalo súvahu a výsledovku. Prázdne, ak sa rok v tejto databáze neuzatvára. |
 
@@ -148,6 +149,36 @@ ktorého dátum účtovania je v inom mesiaci než dátum vystavenia (napríklad
 obdobia. Českých dokladov sa to netýka: tam Odoo pri vytvorení doplní dnešný
 dátum.
 
+### Účtovný dátum pri predaji na Slovensku {#accounting-date}
+
+Hlavná kniha, výsledovka a ostatné účtovné zostavy sa riadia **účtovným
+dátumom**, ktorý Odoo preberá z dátumu vystavenia faktúry. Faktúra vystavená
+5. decembra za dodanie z 30. novembra by tak bola výnosom decembra. V
+slovenskej spoločnosti sa **odberateľská faktúra alebo dobropis**, ktorých
+*Dátum zdaniteľného plnenia* je skorší než dátum vystavenia, zaúčtuje k dátumu
+zdaniteľného plnenia, takže výnos, pohľadávka aj DPH patria do toho istého
+obdobia. Návrh dokladu ukáže výsledný *Účtovný dátum* ešte pred potvrdením; ak
+ho chcete zmeniť, zmeňte dátum zdaniteľného plnenia. Splatnosť sa naďalej
+počíta od dátumu vystavenia.
+
+- **Číslo sa riadi účtovným dátumom.** Faktúra vystavená v januári za december
+  dostane číslo starého roka.
+- **Uzamknuté obdobie má prednosť.** Doklad sa vtedy zaúčtuje do prvého
+  otvoreného obdobia, priznanie k DPH ho však vykáže podľa dátumu
+  zdaniteľného plnenia.
+- **Dodanie po dátume vystavenia** nič nemení: doklad sa zaúčtuje k dátumu
+  vystavenia. Výnosy neskoršieho obdobia rieši časové rozlíšenie.
+- **Pravidlo sleduje dátum, nie obsah.** Ak dátum zdaniteľného plnenia nie je
+  obdobím, do ktorého služba patrí, napríklad pri ročnom predplatnom, použite
+  časové rozlíšenie ako doteraz.
+
+Prepínač **Účtovný dátum podľa dátumu zdaniteľného plnenia** je pre novú
+spoločnosť zapnutý a pre spoločnosť, ktorá pri zavedení funkcie už mala
+zaúčtované odberateľské faktúry, vypnutý. Pri prechode už vedeného účtovníctva
+ho zapnite a do poľa **Pre plnenia uskutočnené od** zadajte prvý deň účtovného
+obdobia. Zaúčtované doklady si svoj účtovný dátum ponechajú. Návrh vytvorený
+pred zmenou prevezme nové pravidlo, keď sa zmení jeden z jeho dvoch dátumov.
+
 ### Deklarované obdobie DPH {#vat-period-declared}
 
 Na faktúrach, dobropisoch a dodávateľských faktúrach je za dátumom splatnosti
@@ -216,6 +247,12 @@ uplatniť neskôr ako dodanie:
   podmienky (najmä daňový doklad), a najneskôr do konca druhého kalendárneho
   roka po roku, v ktorom vznikol —
   [§ 73 odst. 2 a 3 zákona č. 235/2004 Sb.](law:cz/2004/235).
+
+*Účtovný dátum* pri predaji sa riadi dňom dodania preto, lebo dňom
+uskutočnenia účtovného prípadu je deň splnenia dodávky
+([§ 2 ods. 1 opatrenia 740/2002 Z. z.](law:sk/2002/740)) a účtovné prípady sa
+účtujú v období, s ktorým časovo a vecne súvisia
+([§ 3 ods. 1 zákona o účtovníctve](law:sk/2002/431#paragraf-3.odsek-1)).
 
 Modul zaznamená obdobie, ktoré zvolíte. Či dodržíte tieto lehoty, nekontroluje.
 

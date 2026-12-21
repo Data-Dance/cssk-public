@@ -227,9 +227,20 @@ msgid "Account Receivable"
 msgstr "Účet pohľadávok"
 
 #. module: l10n_cssk_core
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_core.view_move_form_cssk_accounting_date
+msgid "Accounting Date"
+msgstr "Účtovný dátum"
+
+#. module: l10n_cssk_core
 #: model:ir.model.fields.selection,name:l10n_cssk_core.selection__res_company__cssk_vat_claim_period_basis__accounting_date
 msgid "Accounting date"
 msgstr "Dátum účtovania"
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_res_company__cssk_accounting_date_from_supply
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_res_config_settings__cssk_accounting_date_from_supply
+msgid "Accounting date from the taxable supply date"
+msgstr "Účtovný dátum podľa dátumu zdaniteľného plnenia"
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_filing_comparison__message_needaction
@@ -314,6 +325,11 @@ msgstr "Zhodujú sa"
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_core.view_cssk_filing_discrepancy_form
 msgid "Agrees"
 msgstr "Zhoduje sa"
+
+#. module: l10n_cssk_core
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_core.res_config_settings_view_form_cssk
+msgid "All documents"
+msgstr "Všetky doklady"
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_tax_authority__lang
@@ -817,6 +833,17 @@ msgstr "Hodnotenie zákazníka"
 
 #. module: l10n_cssk_core
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_core.res_config_settings_view_form_cssk
+msgid ""
+"Customer invoices and credit notes issued after the supply are booked in the"
+" period of the supply. The document number follows the accounting date, so "
+"an invoice issued in January for December gets a number of the old year."
+msgstr ""
+"Odberateľské faktúry a dobropisy vystavené po dodaní sa zaúčtujú do obdobia "
+"dodania. Číslo dokladu sa riadi účtovným dátumom, takže faktúra vystavená v "
+"januári za december dostane číslo starého roka."
+
+#. module: l10n_cssk_core
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_core.res_config_settings_view_form_cssk
 msgid "Czech / Slovak Localization"
 msgstr "Česká / slovenská lokalizácia"
 
@@ -950,6 +977,18 @@ msgstr "Zobraziť šablónu PDF reportu faktúry"
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_res_partner__display_name
 msgid "Display Name"
 msgstr "Zobrazovaný názov"
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,help:l10n_cssk_core.field_res_company__cssk_accounting_date_from_supply_since
+#: model:ir.model.fields,help:l10n_cssk_core.field_res_config_settings__cssk_accounting_date_from_supply_since
+msgid ""
+"Documents with an earlier taxable supply date keep the invoice date as their"
+" accounting date. Set it to the first day of a financial year when switching"
+" over existing books. Empty: all documents."
+msgstr ""
+"Doklady so skorším dátumom zdaniteľného plnenia si ako účtovný dátum "
+"ponechajú dátum vystavenia. Pri prechode už vedeného účtovníctva zadajte "
+"prvý deň účtovného obdobia. Prázdne: všetky doklady."
 
 #. module: l10n_cssk_core
 #. odoo-python
@@ -1229,6 +1268,12 @@ msgid ""
 msgstr ""
 "Pre územné pracovisko regionálny daňový úrad, pod ktorý spadá. Pri "
 "regionálnych pracoviskách prázdne."
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_res_company__cssk_accounting_date_from_supply_since
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_res_config_settings__cssk_accounting_date_from_supply_since
+msgid "For supplies made since"
+msgstr "Pre plnenia uskutočnené od"
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_filing_comparison__res_model
@@ -2308,6 +2353,20 @@ msgstr "Schválil"
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_tax_authority__signup_type
 msgid "Signup Token Type"
 msgstr "Typ registračného tokenu"
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,help:l10n_cssk_core.field_res_company__cssk_accounting_date_from_supply
+#: model:ir.model.fields,help:l10n_cssk_core.field_res_config_settings__cssk_accounting_date_from_supply
+msgid ""
+"Slovak customer invoices and credit notes issued after the supply are booked"
+" on their taxable supply date instead of the invoice date, so revenue and "
+"receivable fall in the period of the supply. The document number follows the"
+" accounting date."
+msgstr ""
+"Slovenské odberateľské faktúry a dobropisy vystavené po dodaní sa zaúčtujú k"
+" dátumu zdaniteľného plnenia namiesto dátumu vystavenia, takže výnos aj "
+"pohľadávka patria do obdobia dodania. Číslo dokladu sa riadi účtovným "
+"dátumom."
 
 #. module: l10n_cssk_core
 #: model:ir.model.fields,help:l10n_cssk_core.field_cssk_tax_authority__l10n_sk_dic

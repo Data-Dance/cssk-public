@@ -232,8 +232,9 @@ class TestPayrollEngineParity(TransactionCase):
 
         ``months`` lists ``(year, month)``; ``wage`` or ``hourly_rate`` is
         what the contract paid then. ``inputs`` maps a ``(year, month)`` to
-        the input codes and amounts of that month's payslip. The contract is
-        put back afterwards.
+        the input codes and amounts of that month's payslip, ``bonuses`` to
+        ``(amount, quarters covered)`` of its bonuses, and ``refunded`` lists
+        the months refunded afterwards. The contract is put back afterwards.
         """
         version = employee.version_id
         earlier = {}
@@ -269,12 +270,36 @@ class TestPayrollEngineParity(TransactionCase):
                 else:
                     vals["input_type_id"] = self._input_type(code).id
                 self.env["hr.payslip.input"].create(vals)
+            for amount, quarters in history.get("bonuses", {}).get((year, month), []):
+                vals = {
+                    "payslip_id": slip.id, "name": "Bonus", "amount": amount,
+                    "l10n_sk_bonus_quarters": quarters,
+                }
+                if self.engine == ENGINE_OCA:
+                    vals.update(code="BONUS", contract_id=version.id)
+                else:
+                    vals["input_type_id"] = self._input_type("BONUS").id
+                self.env["hr.payslip.input"].create(vals)
             if self.engine == ENGINE_OCA:
                 worked = slip.get_worked_day_lines(version, first, last)
                 slip.worked_days_line_ids = [(0, 0, line) for line in worked]
             slip.compute_sheet()
             slip.action_payslip_done()
+            if (year, month) in history.get("refunded", ()):
+                self._refund(slip)
         version.write(current)
+
+    def _refund(self, slip):
+        """Refund a confirmed payslip and confirm the refund."""
+        known = self.env["hr.payslip"].search([("employee_id", "=", slip.employee_id.id)])
+        slip.refund_sheet()
+        refund = self.env["hr.payslip"].search([
+            ("employee_id", "=", slip.employee_id.id), ("id", "not in", known.ids)
+        ])
+        self.assertEqual(len(refund), 1)
+        if refund.state != "done":
+            refund.action_payslip_done()
+        return refund
 
     def _scenario_calendar(self, scenario):
         """The shared 40 h/week calendar, unless the scenario asks for its own.

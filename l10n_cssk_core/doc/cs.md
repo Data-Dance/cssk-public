@@ -1,7 +1,7 @@
 ---
 title: CZ/SK lokalizace — společné jádro
 summary: Společný základ českých a slovenských zákonných modulů — nastavení, finanční úřady, kontrola IČO, období DPH dokladu, životní cyklus podání a porovnání podaného s vypočteným.
-verified: 19.0.1.31.0
+verified: 19.0.1.32.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -43,6 +43,7 @@ lokalizace**:
 | Výchozí správce daně | Finanční úřad, kterému jsou podání adresována. Nabízejí se jen úřady země daňové příslušnosti společnosti. |
 | DPH přiznaná v pozdějším období | Účet pro přeúčtování DPH — viz [Přeúčtování DPH](#vat-deferral). Prázdné = vypnuto. |
 | Období DPH přijatých dokladů | Datum, podle kterého se přijatá faktura, opravný doklad nebo příjmový doklad zařadí do období DPH: *datum zaúčtování* (výchozí) nebo *DUZP* — viz [Deklarované období DPH](#vat-period-declared). |
+| Datum zaúčtování podle DUZP | Jen pro slovenské společnosti: vydanou fakturu vystavenou po dodání zaúčtuje do období dodání — viz [Datum zaúčtování](#accounting-date). |
 | Připravenost k podání | Jen pro čtení: co společnosti ještě chybí pro každý nainstalovaný zákonný formulář — viz [Připravenost k podání](#readiness). |
 | Deníky závěrky roku | Deníky se zápisy uzavření a otevření účetního roku. Jejich doklady se nezapočítávají do účetní závěrky, daňového přiznání k dani z příjmů ani do finančních výkazů, aby uzavření roku nevynulovalo rozvahu a výsledovku. Prázdné, pokud se rok v této databázi neuzavírá. |
 
@@ -145,6 +146,33 @@ uzamčen), aby potvrzení nikdy nepřesunulo DPH do uzavřeného období. Česk�
 dokladů se to netýká: tam Odoo při vytvoření doplní dnešní datum, které na
 faktuře zadané zpětně opravte.
 
+### Datum zaúčtování u slovenského prodeje {#accounting-date}
+
+Hlavní kniha, výsledovka a ostatní účetní sestavy se řídí **datem
+zaúčtování**, které Odoo přebírá z data vystavení faktury. Ve slovenské
+společnosti se **vydaná faktura nebo dobropis**, jejichž *DUZP* je dřívější než
+datum vystavení, zaúčtuje k DUZP, takže výnos, pohledávka i DPH patří do
+stejného období. Koncept ukáže výsledné *Datum zaúčtování* ještě před
+potvrzením; chcete-li ho změnit, změňte DUZP. Splatnost se nadále počítá od
+data vystavení. U českých společností to Odoo dělá samo, bez tohoto nastavení.
+
+- **Číslo se řídí datem zaúčtování.** Faktura vystavená v lednu za prosinec
+  dostane číslo starého roku.
+- **Uzamčené období má přednost.** Doklad se pak zaúčtuje do prvního otevřeného
+  období, přiznání k DPH ho však vykáže podle DUZP.
+- **Dodání po datu vystavení** nic nemění: doklad se zaúčtuje k datu vystavení.
+  Výnosy pozdějšího období řeší časové rozlišení.
+- **Pravidlo sleduje datum, ne obsah.** Není-li DUZP obdobím, do kterého služba
+  patří, například u ročního předplatného, použijte časové rozlišení jako
+  dosud.
+
+Přepínač **Datum zaúčtování podle DUZP** je pro novou společnost zapnutý a pro
+společnost, která při zavedení funkce už měla zaúčtované vydané faktury,
+vypnutý. Při přechodu již vedeného účetnictví ho zapněte a do pole **Pro plnění
+uskutečněná od** zadejte první den účetního období. Zaúčtované doklady si své
+datum zaúčtování ponechají. Koncept vytvořený před změnou převezme nové
+pravidlo, když se změní jedno z jeho dvou dat.
+
 ### Deklarované období DPH {#vat-period-declared}
 
 Na fakturách, opravných daňových dokladech a přijatých fakturách je za datem
@@ -211,6 +239,12 @@ než plnění:
   nejpozději v posledním období téhož kalendářního roku, má-li plátce fakturu
   do lhůty pro podání přiznání; jinak v období, kdy fakturu obdrží —
   [§ 51 ods. 2 slovenského zákona o DPH](law:sk/2004/222#paragraf-51.odsek-2).
+
+*Datum zaúčtování* slovenského prodeje se řídí dnem dodání proto, že dnem
+uskutečnění účetního případu je podle slovenských předpisů den splnění dodávky
+([§ 2 ods. 1 opatření 740/2002 Z. z.](law:sk/2002/740)) a účetní případy se
+účtují v období, s nímž časově a věcně souvisejí
+([§ 3 ods. 1 slovenského zákona o účetnictví](law:sk/2002/431#paragraf-3.odsek-1)).
 
 Modul zaznamená období, které zvolíte. Zda dodržíte tyto lhůty, nekontroluje.
 

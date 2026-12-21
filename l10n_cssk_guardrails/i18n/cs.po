@@ -2254,3 +2254,48 @@ msgstr ""
 "Upozornit na vydanou fakturu vystavenou v tomto počtu prvních dnů měsíce, "
 "pokud z DUZP ani z data dodání nevyplývá, kdy se plnění uskutečnilo (0: "
 "nikdy)."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_bill_month.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails.rule_bill_supply_other_month
+msgid "Bill booked in a later month than its supply"
+msgstr "Faktura zaúčtovaná v pozdějším měsíci než její plnění"
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_bill_supply_other_month
+msgid "A vendor bill or refund whose accounting date is in a later month than its taxable supply date. The ledger reports go by the accounting date, so they show the cost in the later month. With no supply date entered, the bill date stands for it. A bill whose month of supply is locked is listed only as information. Not reported: bills on which every line has a service period, whose cost is spread by it, and tax documents for advances paid."
+msgstr "Přijatá faktura nebo dobropis, jejichž datum zaúčtování je v pozdějším měsíci než DUZP. Účetní výkazy se řídí datem zaúčtování, takže náklad uvedou v pozdějším měsíci. Není-li DUZP zadáno, platí datum faktury. Faktura, jejíž měsíc plnění je zamčený, se uvádí jen jako informace. Nehlásí se faktury, na nichž má každý řádek období služby, podle kterého se náklad rozloží, a daňové doklady k zaplaceným zálohám."
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails.rule_bill_supply_other_month
+msgid ""
+"When was the service provided or the goods received? The cost belongs to that month, whatever the day of the bill or the day it was entered.\n"
+"The month is still open: reset the bill to draft if it is confirmed, set the Accounting Date to that month and confirm.\n"
+"Before you do, check the VAT: unless your company is set otherwise, the deduction moves with the accounting date. If the bill came too late to deduct the VAT in that month, fill in VAT period declared with the later period (our VAT return and control statement follow it), or keep the accounting date and ask your accountant to accrue the cost.\n"
+"The taxable supply date is wrong: correct it from the supplier's document.\n"
+"The bill is booked in the right month, for instance because you do not accrue small amounts: dismiss the finding with a reason."
+msgstr ""
+"Kdy byla služba poskytnuta nebo zboží přijato? Náklad patří do tohoto měsíce bez ohledu na datum faktury a na den, kdy byla zadána.\n"
+"Měsíc je ještě otevřený: potvrzenou fakturu vraťte do konceptu, datum zaúčtování nastavte do tohoto měsíce a fakturu potvrďte.\n"
+"Předtím zkontrolujte DPH: nemá-li společnost nastaveno jinak, odpočet se přesune spolu s datem zaúčtování. Pokud faktura přišla příliš pozdě pro odpočet DPH v daném měsíci, vyplňte Deklarované období DPH pozdějším obdobím (řídí se jím naše přiznání k DPH a kontrolní hlášení), nebo datum zaúčtování ponechte a požádejte účetní o časové rozlišení nákladu.\n"
+"DUZP je chybné: opravte ho podle dokladu dodavatele.\n"
+"Faktura je zaúčtována ve správném měsíci, například proto, že malé částky časově nerozlišujete: zamítněte zjištění s důvodem."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_bill_month.py:0
+msgid "The supply was made on %(supply)s, but the accounting date is %(date)s, so the ledger shows the cost in a later month."
+msgstr "Plnění se uskutečnilo %(supply)s, ale datum zaúčtování je %(date)s, takže účetnictví vykazuje náklad v pozdějším měsíci."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_bill_month.py:0
+msgid "No taxable supply date is entered, so the bill date %(supply)s stands for it, but the accounting date is %(date)s, so the ledger shows the cost in a later month."
+msgstr "DUZP není zadáno, platí proto datum faktury %(supply)s, ale datum zaúčtování je %(date)s, takže účetnictví vykazuje náklad v pozdějším měsíci."
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_bill_month.py:0
+msgid "The month of the supply is locked, so the bill cannot be booked there. If the amount matters for the result of that period, agree with your accountant how to accrue it."
+msgstr "Měsíc plnění je zamčený, fakturu do něj proto nelze zaúčtovat. Je-li částka pro výsledek tohoto období významná, dohodněte se s účetní na jejím časovém rozlišení."

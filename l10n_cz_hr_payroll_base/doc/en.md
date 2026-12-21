@@ -1,7 +1,7 @@
 ---
 title: Czech Payroll
 summary: The Czech payroll family in one place — the monthly payslip for a pracovní poměr, DPP and DPČ on either the OCA payroll app or Odoo Enterprise Payroll, with dated statutory rates, time off, the annual tax reconciliation and posting to the general ledger.
-verified: 19.0.1.7.1
+verified: 19.0.1.8.0
 ---
 
 ## What it is for {#purpose}
@@ -430,6 +430,14 @@ this family produces. ONZ is superseded from 1 April 2026; PVPOJ and ELDP are
 still filed only for the periods the transitional provisions leave to them.
 Each report's page says which.
 
+## A bonus for several quarters {#long-bonus}
+
+A bonus for a period longer than a quarter, such as an annual bonus, does not count whole in one average: each quarter counts only its share ([§ 358](law:cz/2006/262)). Enter in *Quarters Covered* on the *Bonus* input how many quarters the bonus is for: 2 for a half-year bonus, 4 for an annual one; 1 is a bonus for up to a quarter. The quarter the bonus is paid in counts the first share and the following quarters the rest. Pay, insurance and tax do not depend on the number.
+
+Each share is reduced to the part of the quarter's working-time fund that was worked; what an absence cuts off is not carried further, and overtime does not raise it. The law asks for a share *by the time worked* and does not say against what it is measured; the fund of the quarter is one of the methods in use. State it in your internal rules; where they set another one, enter the average earnings on the contract by hand.
+
+An annual bonus of 24 000 paid in March 2026 with 50 000 a month: (150 000 + 6 000) / 512 hours = 304.69 for the second quarter, and another 6 000 in each of the next three averages. Correct the number on a confirmed payslip by refunding it and making a new one.
+
 ## Limitations {#limitations}
 
 - **Several DPPs or DPČs.** The income from several agreements of one kind
@@ -471,10 +479,10 @@ Each report's page says which.
   compensation (§ 192 odst. 4 and 5) need a manual correction. Hours entered
   through the *Sick Hours* input are paid as entered.
 - **Average earnings** count the basic wage and the *Bonus* inputs of the
-  previous quarter, not surcharges. A bonus for a longer period than a quarter
-  is not spread over the following quarters ([§ 358](law:cz/2006/262)): it
-  counts whole in the quarter it is paid in; enter the average by hand then.
-  They test "any hours worked" instead of 21 days.
+  previous quarter, not surcharges. They test "any hours worked" instead of
+  21 days. The shares of a [bonus for several quarters](#long-bonus) do not
+  enter the probable earnings, and a bonus paid before the payroll was kept in
+  Odoo is not known.
 - **Child tax benefit.** A child's order and ZTP/P hold for its whole claim;
   when they change, end the record and add another. Without child records
   the contract's counts are used, and a ZTP/P child is then doubled at the

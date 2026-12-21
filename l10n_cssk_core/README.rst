@@ -54,6 +54,8 @@ Settings
      - An account for VAT deferral entries — see `VAT deferral <#vat-deferral>`__. Empty: off.
    * - VAT period of received documents
      - The date that puts a vendor bill, refund or receipt into a VAT period: its *accounting date* (the default) or its *taxable supply date* — see `VAT period declared <#vat-period-declared>`__.
+   * - Accounting date from the taxable supply date
+     - Slovak companies only: books a customer invoice issued after the supply in the period of the supply — see `Accounting date <#accounting-date>`__.
    * - Filing readiness
      - Read-only: what the company still lacks for each installed statutory form — see `Filing readiness <#readiness>`__.
    * - Year-end closing journals
@@ -117,6 +119,21 @@ The customer invoice and bill lists get a **Taxable Supply Date** column (option
 
 On a **Slovak customer invoice or credit note**, the date may be left empty when the supply was made on the invoice date; the law asks for it only when the two differ. The empty field says *Invoice Date* in grey, and confirming the document fills that date in. A date you entered is never changed. If you delivered on another day, enter that day before confirming: Odoo cannot know it. The field stays empty on vendor bills, and on a document whose accounting date is in another month than its invoice date (for example because the month is locked), so that confirming never moves its VAT to a closed period. Czech documents are not affected: Odoo fills in today's date when they are created.
 
+Accounting date of Slovak sales
+---------------------------------
+
+The general ledger, the profit and loss and the other ledger reports go by the **accounting date**, which Odoo takes from the invoice date. An invoice issued on 5 December for a supply of 30 November would therefore be December revenue. In a Slovak company, a **customer invoice or credit note** whose *Taxable Supply Date* is earlier than its invoice date is booked on the taxable supply date instead, so revenue, receivable and VAT fall in the same period. The draft shows the resulting *Accounting Date* before you confirm; to change it, change the taxable supply date. The due date still runs from the invoice date.
+
+- **The number follows the accounting date.** An invoice issued in January for December gets a number of the old year.
+
+- **A locked period wins.** The document is then booked in the first open period, while the VAT return still reports it by the taxable supply date.
+
+- **A supply after the invoice date** changes nothing: the document is booked on the invoice date. Revenue of a later period is a matter of deferrals.
+
+- **The rule follows the date, not the content.** Where the taxable supply date is not the period the service belongs to, as with a yearly subscription, use deferrals as before.
+
+The switch **Accounting date from the taxable supply date** is on for a new company and off for one that already had posted customer invoices when the feature arrived. To switch over existing books, turn it on and set **For supplies made since** to the first day of a financial year. Posted documents keep their accounting date. A draft made before the change takes the new rule when one of its two dates is changed.
+
 VAT period declared
 ---------------------
 
@@ -167,6 +184,8 @@ The *VAT period declared* exists because the deduction may be claimed later than
 - **Czech Republic** — the deduction may be claimed at the earliest for the period in which its conditions (above all, holding the tax document) are met, and no later than the end of the second calendar year after the year the right arose: `§ 73 odst. 2 and 3 of the VAT Act No. 235/2004 Sb. <https://e-sbirka.gov.cz/sb/2004/235>`__.
 
 - **Slovakia** — the deduction is made at the earliest in the period the right arose and at the latest in the last period of that calendar year, provided the payer holds the invoice by the deadline for that return; otherwise in the period the invoice arrives: `§ 51 ods. 2 of the VAT Act No. 222/2004 Z. z. <https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/#paragraf-51.odsek-2>`__.
+
+The *accounting date* of a Slovak sale follows the day of supply because that is the day the accounting case takes place (`§ 2 ods. 1 of opatrenie 740/2002 Z. z. <https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/740/>`__) and because items are booked in the period they relate to in time and substance (`§ 3 ods. 1 of the Accounting Act <https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/431/#paragraf-3.odsek-1>`__).
 
 The module records the period you choose. It does not check that the choice respects these limits.
 
@@ -319,7 +338,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_core``
-- **Version:** 19.0.1.31.0
+- **Version:** 19.0.1.32.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``account``, ``mail``

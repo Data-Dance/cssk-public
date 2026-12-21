@@ -1,7 +1,7 @@
 ---
 title: CZ/SK zákonné kontroly
 summary: Nájde doklady, partnerov a nastavenia, kvôli ktorým by slovenské alebo české podanie k DPH alebo účtovníctvo vyšlo nesprávne, skôr než to ukáže samotné podanie, a povie, ktorý záznam a prečo.
-verified: 19.0.1.6.1
+verified: 19.0.1.7.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -82,7 +82,8 @@ vám niektoré robí šum, stiahnite ho cez **Na upozornení**):
   objednávky.
 
 Od 19. 12. 2026 je tam, tiež z rozhodnutia majiteľa a bez merania, aj pravidlo
-Dátum zdaniteľného plnenia nesedí s ostatnými dátumami.
+Dátum zdaniteľného plnenia nesedí s ostatnými dátumami. Od 21. 12. 2026 za
+rovnakých podmienok aj Faktúra zaúčtovaná v neskoršom mesiaci než jej plnenie.
 
 Ostatné pravidlá zostávajú v kontrole obdobia. Doklad sa znova posúdi pri
 každom uložení, zaúčtovaní či vrátení do konceptu, a to len tento doklad a
@@ -246,8 +247,8 @@ ak nie je zadaný, platí dátum vystavenia.
 | Dodanie v iný deň toho istého mesiaca: obdobie DPH je správne, uvedený dátum nie. | Informácia |
 
 Dátum dodania sa neporovnáva pri dobropisoch a pri daňových dokladoch k
-prijatým zálohám, ktorých dátumom je deň platby. Dodávateľské faktúry a
-doklady s vyplneným poľom **Deklarované obdobie DPH** sa nekontrolujú. Objednávka dodaná po častiach má na každej faktúre dátum prvej
+prijatým zálohám, ktorých dátumom je deň platby. Dodávateľské faktúry (majú [vlastnú kontrolu mesiaca](#bill-supply-other-month)) a
+doklady s vyplneným poľom **Deklarované obdobie DPH** sa tu nekontrolujú. Objednávka dodaná po častiach má na každej faktúre dátum prvej
 dodávky, nález na nej preto nemusí byť správny: zamietnite ho s
 odôvodnením. Pravidlo funguje pri kontrole obdobia a na paneloch pripravenosti
 priznania k DPH a kontrolného výkazu a zobrazuje sa aj na faktúre.
@@ -361,6 +362,30 @@ v Odoo 19 to robí, keď platba nepríde v 100 % výške. Spárovať faktúru
 vedľa nej je chyba. Taký riadok bez partnera sa hlási vždy; platba, ku ktorej
 nie je čo spárovať (záloha), nie. Funguje s párovaním Odoo aj OCA. Len v
 kontrole obdobia.
+
+### Faktúra zaúčtovaná v neskoršom mesiaci než jej plnenie {#bill-supply-other-month}
+
+Dodávateľská faktúra alebo dobropis, ktorých účtovný dátum je v neskoršom
+mesiaci než dátum zdaniteľného plnenia. Ak dátum plnenia nie je zadaný, platí
+dátum faktúry. Hlavná kniha aj výkaz ziskov a strát sa riadia účtovným dátumom,
+takže novembrová služba fakturovaná 5. decembra je v nich
+decembrovým nákladom. Na konci roka je náklad v nesprávnom roku.
+
+Kontrola dátum sama nemení, lebo ten určuje aj obdobie odpočítania DPH, ak
+spoločnosť nemá nastavené, že sa riadi dátumom zdaniteľného plnenia. Ďalší
+postup závisí od toho, kedy faktúra prišla:
+
+- **Včas na odpočítanie DPH v mesiaci plnenia:** nastavte účtovný dátum do
+  tohto mesiaca. Náklad aj odpočítanie sú potom v ňom.
+- **Neskôr:** nastavte účtovný dátum do mesiaca plnenia a do poľa
+  **Deklarované obdobie DPH** zadajte neskoršie obdobie. Naše priznanie k DPH
+  a kontrolný výkaz sa týmto poľom riadia, daňové výkazy samotného Odoo nie.
+- **Také sumy časovo nerozlišujete:** zamietnite zistenie s dôvodom.
+
+Keď je mesiac plnenia zamknutý, faktúra sa doň zaúčtovať nedá. Zistenie je
+potom len informáciou: uvedie ho kontrola obdobia a na faktúre sa upozornenie
+nezobrazí. Vynechávajú sa faktúry, na ktorých má každý riadok obdobie služby,
+lebo náklad sa rozloží podľa neho, a daňové doklady k zaplateným zálohám.
 
 ### Prijaté faktúry voči nákupnej objednávke {#purchase}
 

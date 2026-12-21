@@ -34,6 +34,21 @@ class ResCompany(models.Model):
         "A 'VAT period declared' date on the document wins over both. "
         "Customer invoices always follow their taxable supply date.",
     )
+    cssk_accounting_date_from_supply = fields.Boolean(
+        string="Accounting date from the taxable supply date",
+        default=True,
+        help="Slovak customer invoices and credit notes issued after the "
+        "supply are booked on their taxable supply date instead of the "
+        "invoice date, so revenue and receivable fall in the period of the "
+        "supply. The document number follows the accounting date.",
+    )
+    cssk_accounting_date_from_supply_since = fields.Date(
+        string="For supplies made since",
+        help="Documents with an earlier taxable supply date keep the invoice "
+        "date as their accounting date. Set it to the first day of a "
+        "financial year when switching over existing books. Empty: all "
+        "documents.",
+    )
     # The code of the fiscal country as a plain value, for the two domains
     # below. A domain string is evaluated in the browser, where a many2one is
     # only its id: ``account_fiscal_country_id.code`` evaluates to nothing
@@ -131,6 +146,17 @@ class ResCompany(models.Model):
         if not digits:
             return ""
         return (("+" if value.startswith("+") else "") + digits)[:size]
+
+    def _cssk_keep_accounting_date_of_existing_books(self):
+        """Switch ``cssk_accounting_date_from_supply`` off for the companies
+        that already have posted customer invoices. Returns them."""
+        with_books = self.env["account.move"].sudo()._read_group(
+            [("company_id", "in", self.ids), ("state", "=", "posted"),
+             ("move_type", "in", ("out_invoice", "out_refund"))],
+            groupby=["company_id"])
+        companies = self.browse([company.id for company, in with_books])
+        companies.cssk_accounting_date_from_supply = False
+        return companies
 
     def _cssk_retire_registration_info(self):
         """Copy the retired register text into ``trade_registry``.

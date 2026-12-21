@@ -917,6 +917,88 @@ AVG_EARNINGS_SCENARIOS = [
         "inputs": [("BONUS", 5000.0)],
         "expected_hourly": round(58800.0 / 176.0, 4),
     },
+    {
+        "key": "phv_annual_bonus_counts_a_quarter",
+        "doc": "§ 358: of a bonus for four quarters paid in March, one quarter's "
+        "share counts: (3 x 50000 + 24000 / 4) / 512 hours.",
+        "requires": [],
+        "wage": WAGE,
+        "history": {
+            "months": [(2026, 1), (2026, 2), (2026, 3)],
+            "bonuses": {(2026, 3): [(24000.0, 4)]},
+        },
+        "period": ((2026, 5, 1), (2026, 5, 31)),
+        "version": {"l10n_cz_tax_declaration": True},
+        "leaves": [],
+        "seed": False,
+        "expected_hourly": 304.6875,
+    },
+    {
+        "key": "phv_annual_bonus_runs_into_the_next_quarter",
+        "doc": "§ 358: the bonus of January counts its second share in the "
+        "average of the second quarter: (3 x 50000 + 24000 / 4) / 520 hours.",
+        "requires": [],
+        "wage": WAGE,
+        "history": {
+            "months": [(2026, 1), (2026, 4), (2026, 5), (2026, 6)],
+            "bonuses": {(2026, 1): [(24000.0, 4)]},
+        },
+        "period": ((2026, 7, 1), (2026, 7, 31)),
+        "version": {"l10n_cz_tax_declaration": True},
+        "leaves": [],
+        "seed": False,
+        "expected_hourly": 300.0000,
+    },
+    {
+        "key": "phv_half_year_bonus_ends_after_two_quarters",
+        "doc": "§ 358: a bonus for two quarters paid in January counts in the "
+        "first and the second quarter and no longer in the third: "
+        "3 x 50000 / 528 hours.",
+        "requires": [],
+        "wage": WAGE,
+        "history": {
+            "months": [(2026, 1), (2026, 7), (2026, 8), (2026, 9)],
+            "bonuses": {(2026, 1): [(24000.0, 2)]},
+        },
+        "period": ((2026, 10, 1), (2026, 10, 31)),
+        "version": {"l10n_cz_tax_declaration": True},
+        "leaves": [],
+        "seed": False,
+        "expected_hourly": 284.0909,
+    },
+    {
+        "key": "phv_bonus_share_follows_the_time_worked",
+        "doc": "§ 358: 336 hours worked out of a fund of 512 take 336 / 512 of "
+        "the quarter's share: (2 x 50000 + 24000 / 4 x 336 / 512) / 336.",
+        "requires": [],
+        "wage": WAGE,
+        "history": {
+            "months": [(2026, 1), (2026, 2)],
+            "bonuses": {(2026, 2): [(24000.0, 4)]},
+        },
+        "period": ((2026, 5, 1), (2026, 5, 31)),
+        "version": {"l10n_cz_tax_declaration": True},
+        "leaves": [],
+        "seed": False,
+        "expected_hourly": 309.3378,
+    },
+    {
+        "key": "phv_refunded_annual_bonus_leaves_no_share",
+        "doc": "§ 358: the payslip with the bonus was refunded, so nothing of "
+        "it counts in the next quarter: 3 x 50000 / 520 hours.",
+        "requires": [],
+        "wage": WAGE,
+        "history": {
+            "months": [(2026, 1), (2026, 4), (2026, 5), (2026, 6)],
+            "bonuses": {(2026, 1): [(24000.0, 4)]},
+            "refunded": [(2026, 1)],
+        },
+        "period": ((2026, 7, 1), (2026, 7, 31)),
+        "version": {"l10n_cz_tax_declaration": True},
+        "leaves": [],
+        "seed": False,
+        "expected_hourly": 288.4615,
+    },
 ]
 
 # ---------------------------------------------------------------------------

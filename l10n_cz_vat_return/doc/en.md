@@ -1,7 +1,7 @@
 ---
 title: CZ VAT Return (DPHDP3)
 summary: The Czech VAT return computed from the tax tags of Odoo's Czech chart and exported as the EPO DPHDP3 XML, validated against the current official XSD for every period.
-verified: 19.0.1.25.0
+verified: 19.0.1.26.0
 ---
 
 ## What it is for {#purpose}
@@ -206,7 +206,9 @@ information of 4 December 2019 requires. It stays on its ordinary row, ř. 1/2
 for the creditor and ř. 40/41 for the debtor, where it lowers the tax due. Its
 tax is also shown on **ř. 33** when it is a sales document or **ř. 34** when it
 is a purchase document, in addition to any entry tagged *VAT 33* / *VAT 34* by
-hand. ř. 62 and ř. 63 do not add ř. 33 and ř. 34.
+hand. ř. 62 and ř. 63 do not add ř. 33 and ř. 34. The one exception is the
+correction by a former payer (§ 42a / § 74a): it is not one of an
+unrecoverable receivable and stays on its ordinary row only.
 
 ### The creditor's ground and the small receivable {#par46}
 

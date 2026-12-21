@@ -9,7 +9,7 @@
     -->
     <template id="dphkh1_2025">
         <Pisemnost nazevSW="Odoo / Data Dance">
-            <DPHKH1 verzePis="03.01.15">
+            <DPHKH1 verzePis="03.01.17">
                 <VetaD
                     dokument="KH1"
                     t-att-rok="statement.date_from.strftime('%Y')"
@@ -63,7 +63,7 @@
                             t-att-zakl_dane2="None if r.move_id.l10n_cz_bad_debt == 'A' else '%.0f' % r.base_red" t-att-dan2="'%.0f' % r.tax_red"
                             t-att-zakl_dane3="('%.0f' % r.base_red3) if r.base_red3 and r.move_id.l10n_cz_bad_debt != 'A' else None" t-att-dan3="('%.0f' % r.tax_red3) if r.tax_red3 else None"
                             kod_rezim_pl="0"
-                            t-att-zdph_44="r.move_id.l10n_cz_bad_debt or 'N'"/>
+                            t-att-zdph_44="r.move_id._l10n_cz_zdph_44(statement.date_from)"/>
                 </t>
                 <t t-foreach="sections_by_code['A5']" t-as="r">
                     <VetaA5 t-att-zakl_dane1="'%.0f' % r.base_std" t-att-dan1="'%.0f' % r.tax_std"
@@ -87,7 +87,7 @@
                             t-att-zakl_dane2="None if r.move_id.l10n_cz_bad_debt == 'A' else '%.0f' % r.base_red" t-att-dan2="'%.0f' % r.tax_red"
                             t-att-zakl_dane3="('%.0f' % r.base_red3) if r.base_red3 and r.move_id.l10n_cz_bad_debt != 'A' else None" t-att-dan3="('%.0f' % r.tax_red3) if r.tax_red3 else None"
                             t-att-pomer="'A' if r.proportional else 'N'"
-                            t-att-zdph_44="r.move_id.l10n_cz_bad_debt or 'N'"/>
+                            t-att-zdph_44="r.move_id._l10n_cz_zdph_44(statement.date_from)"/>
                 </t>
                 <t t-foreach="sections_by_code['B3']" t-as="r">
                     <VetaB3 t-att-zakl_dane1="'%.0f' % r.base_std" t-att-dan1="'%.0f' % r.tax_std"

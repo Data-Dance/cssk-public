@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "CZ/SK Statutory Guardrails",
-    "version": "19.0.1.6.1",
+    "version": "19.0.1.7.0",
     "summary": "Finds the documents, partners and settings that would make "
                "a Slovak or Czech VAT filing, or the books, come out wrong — "
                "before the filing does — and says which record and why.",
@@ -46,7 +46,7 @@ Accounting checks, from the accountant's list of her most common errors: a
 receivable or payable account of the wrong type on a contact; an invoice
 paid as soon as it is posted; an invoice line without a tax; a tax that
 differs from the one Odoo proposes; a payment left on 311 / 321 beside the
-invoice it pays. Vendor bills against their purchase order are checked by
+invoice it pays; and a bill booked in a later month than its supply. Vendor bills against their purchase order are checked by
 ``l10n_cssk_guardrails_purchase``.
 
 Phase 1 rules: domestic VAT to an EU business; intra-EU 0 % goods without a

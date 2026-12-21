@@ -5,6 +5,17 @@ Changelog
 [Unreleased]
 ------------
 
+- **19.0.1.27.0 (2026-12-21):** a bonus for a period longer than a calendar
+  quarter counts by its shares in the average earnings (§ 358 zákoníku práce).
+  The *Bonus* input has *Quarters Covered* (``l10n_cz_bonus_quarters``, 1 by
+  default): each quarter from the one of payment counts one share, weighed by
+  the hours worked out of the working-time fund, at most whole. It used to
+  count whole in the quarter of payment. Payslips already confirmed keep 1. A
+  refund takes its shares back. Pay and deductions do not change. Update the
+  base modules of both countries together with this one (``-u
+  l10n_sk_hr_payroll_base,l10n_cz_hr_payroll_base``). On 18.0 as 18.0.1.22.0
+  (18.0 ``a23fe316d``).
+
 - **19.0.1.26.0 (2026-12-20):** a one-off taxable bonus (odměna, prémie). The new payslip input
   *Bonus* (code ``BONUS``) becomes a payslip line of its own, rule ``BONUS``, inside gross pay: both
   insurances, the tax, the child tax bonus and net pay follow it. Absences do not reduce it. It

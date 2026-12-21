@@ -8,6 +8,21 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.7.0] — 2026-12-21
+-------------------------
+
+Added
+~~~~~
+
+- Rule ``BILL_SUPPLY_OTHER_MONTH``: a vendor bill or refund whose accounting
+  date is in a later month than its taxable supply date (or than the bill
+  date, when none is entered), so that the ledger shows the cost in the wrong
+  month. Nothing is changed on the bill: the accounting date also decides the
+  period of the VAT deduction unless the company is set otherwise. Once the
+  month of the supply is locked, the finding is information only. On the
+  document banner (by the owner's decision; its false positives have not been
+  measured) and in the period sweep.
+
 [19.0.1.6.1] — 2026-12-20
 -------------------------
 

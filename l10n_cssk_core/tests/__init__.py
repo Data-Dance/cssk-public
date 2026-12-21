@@ -3,6 +3,7 @@
 
 from . import test_tools
 from . import test_shared_evaluator
+from . import test_accounting_date_from_supply
 from . import test_company_registry
 from . import test_sk_dic_in_vat
 from . import test_invoice_views

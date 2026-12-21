@@ -1,7 +1,7 @@
 ---
 title: CZ Přiznání k DPH (DPHDP3)
 summary: České přiznání k DPH vypočtené z daňových štítků české účtové osnovy Odoo a exportované jako XML DPHDP3 pro EPO, pro každé období ověřené proti aktuálnímu úřednímu XSD.
-verified: 19.0.1.25.0
+verified: 19.0.1.26.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -205,7 +205,9 @@ Doklad označený polem **Oprava u nedobytné pohledávky** (přidává ho
 u dlužníka, kde snižuje daňovou povinnost. Jeho daň se navíc uvede na **ř. 33**,
 je-li to prodejní doklad, nebo na **ř. 34**, je-li to nákupní doklad, vedle
 případných záznamů ručně označených štítkem *VAT 33* / *VAT 34*. Řádky 62 a 63
-ř. 33 a ř. 34 nesčítají.
+ř. 33 a ř. 34 nesčítají. Jedinou výjimkou je oprava osoby, která přestala být
+plátcem (§ 42a / § 74a): netýká se nedobytné pohledávky a zůstává jen na svém
+běžném řádku.
 
 ### Důvod opravy věřitele a malá pohledávka {#par46}
 

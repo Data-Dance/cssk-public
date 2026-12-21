@@ -1,7 +1,7 @@
 ---
 title: Kontrolní hlášení DPH (DPHKH1)
 summary: České kontrolní hlášení (DPHKH1) — oddíly A.1 až B.3 vypočtené z účetnictví s hranicí 10 000 Kč, zkontrolované podle požadavků formuláře a exportované jako XML pro EPO v aktuální struktuře pro jakékoli období.
-verified: 19.0.1.15.0
+verified: 19.0.1.16.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -79,7 +79,7 @@ Modul proto obsahuje jedinou verzi bez konce platnosti, **Kontrolní hlášení
 
 | | |
 |---|---|
-| Struktura | DPHKH1, verze 03.01.15 ze dne 11. 8. 2026 (zapisuje se jako `verzePis`) |
+| Struktura | DPHKH1, verze 03.01.17 ze dne 20. 11. 2026 (zapisuje se jako `verzePis`) |
 | XML | obálka EPO `Pisemnost` s vnořeným `DPHKH1` |
 | Schéma | `dphkh1_epo2.xsd`, 27. 10. 2026 porovnané bajt po bajtu se zveřejněnou kopií |
 | Nejstarší období | 1. 1. 2016 — doklady s dřívějším DUZP patří na jiný formulář EPO (*Výpis z evidence*), který modul nevytváří |
@@ -127,10 +127,10 @@ pozdější opravy takových plnění) a zapisují se v celých korunách.
 |---|---|
 | A.1 | Vydané doklady s prodejní daní v režimu přenesení (§ 92a): DIČ odběratele, evidenční číslo dokladu, DUZP, základ daně (jeden, bez rozlišení sazby), kód předmětu plnění. |
 | A.2 | Přijatá plnění, u kterých daň přiznáváte vy (§ 108 odst. 2 a 3): pořízení zboží a služby z jiného členského státu a služby či jiná plnění od dodavatele mimo EU. Stát (podle DIČ: `EL` pro Řecko, `XI` pro Severní Irsko; u dodavatele mimo EU prázdný), DIČ, evidenční číslo dokladu dodavatele, základ a daň. |
-| A.4 | Vydané doklady s DPH, jejichž celková částka včetně daně přesahuje 10 000 Kč (v absolutní hodnotě, tedy i velký opravný doklad), **a** jejichž odběratel má české DIČ. Oprava u nedobytné pohledávky se uvádí vždy zde bez ohledu na částku. |
+| A.4 | Vydané doklady s DPH, jejichž celková částka včetně daně přesahuje 10 000 Kč (v absolutní hodnotě, tedy i velký opravný doklad), **a** jejichž odběratel má české DIČ. Vybrané druhy oprav (viz [níže](#corrections)) se uvádějí vždy zde bez ohledu na částku. |
 | A.5 | Jeden souhrn všech ostatních vydaných dokladů s DPH — do 10 000 Kč nebo odběrateli bez českého DIČ. |
 | B.1 | Přijaté doklady s nákupní daní v režimu přenesení podle § 92a: DIČ dodavatele, evidenční číslo, základ daně, kód předmětu plnění. |
-| B.2 | Přijaté doklady s DPH, jejichž celková částka včetně daně přesahuje 10 000 Kč, s evidenčním číslem **dodavatele** (*Reference faktury*). Opravy u nedobytných pohledávek vždy. |
+| B.2 | Přijaté doklady s DPH, jejichž celková částka včetně daně přesahuje 10 000 Kč, s evidenčním číslem **dodavatele** (*Reference faktury*). Vybrané druhy oprav ([níže](#corrections)) vždy. |
 | B.3 | Jeden souhrn všech ostatních přijatých dokladů s DPH. |
 
 Dodavatel z jiného členského státu registrovaný k české DPH, který fakturuje
@@ -149,9 +149,33 @@ B.2/B.3 nikdy neuvede.
 Uvádí se *DUZP* dokladu, jinak datum faktury. Vede-li společnost období DPH
 přijatých dokladů podle data uskutečnění plnění (*Období DPH přijatých
 dokladů* v modulu [module:l10n_cssk_core](module:l10n_cssk_core)), je datem
-přijatého dokladu datum jeho dodání. Příznak opravy u nedobytné
-pohledávky (`zdph_44`) se bere z pole dokladu *Oprava u nedobytné
-pohledávky* (`P`, nebo `A` pro § 44 ve znění do 31. 3. 2019).
+přijatého dokladu datum jeho dodání. Sloupec *Opravy*
+(`zdph_44`) popisuje část [níže](#corrections).
+
+### Vybrané druhy oprav: sloupec *Opravy* {#corrections}
+
+Hodnota vychází z pole dokladu *Oprava u nedobytné pohledávky* a z **období
+kontrolního hlášení**. Od ledna 2027 formulář rozlišuje více druhů oprav;
+hlášení za dřívější období, včetně následného hlášení podaného v roce 2027,
+má nadále jen N, P a A.
+
+| Oprava | A.4 | B.2 | Období do 12/2026 |
+|---|---|---|---|
+| Nedobytná pohledávka (§ 46 a násl., § 74b odst. 1 a 2) | P | P | P |
+| Drobná pohledávka (§ 46 odst. 1 písm. i)) | S | – | P |
+| Pohledávka po splatnosti (§ 74b odst. 3 a 4) | – | S | P |
+| Věřitel přestal být plátcem (§ 46fa) | F | – | P |
+| Oprava osoby, která přestala být plátcem (§ 42a, § 74a) | L | L | N |
+| Dřívější § 44 | A | A | A |
+
+S modulem [module:l10n_cz_vat_return](module:l10n_cz_vat_return) se hodnota S
+určí sama, z důvodu opravy na dobropisu nebo z dokladu podle § 74b. Bez něj
+ji na dokladu zvolte sami.
+
+Kdo přestal být plátcem, uvádí opravu v kontrolním hlášení za **poslední
+období registrace**, takže se L a F objeví jen tehdy, je-li toto období v roce
+2027 nebo později. Oprava L u odběratele bez českého DIČ zůstává v A.5, kde
+takový sloupec není.
 
 Kontrolní součty (*VetaC*) se počítají z oddílů tak, jak je formulář
 definuje: A.1 v `pln_rez_pren`, B.1 v `rez_pren23` / `rez_pren5`, celý oddíl

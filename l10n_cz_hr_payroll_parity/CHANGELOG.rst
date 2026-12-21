@@ -13,6 +13,14 @@ Unreleased
   Enterprise, which OEEL forbids from carrying it. What differs between modules
   is now whether they are published, not how they are licensed.
 
+[19.0.1.2.8] — 2026-12-21
+=========================
+
+Scenarios for a bonus for several quarters in the average earnings: an annual
+bonus in its quarter and in the next one, the end of a half-year bonus, a
+share cut by an absence, and a refunded bonus. On 18.0 as 18.0.1.2.6 (18.0
+``a23fe316d``).
+
 [19.0.1.2.7] — 2026-12-20
 =========================
 

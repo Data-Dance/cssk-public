@@ -17,6 +17,16 @@ children's counts on ``hr.contract``; the month helpers go on the contract,
 and the reconciliation reads the contract in force on each month's first day
 instead of ``_get_version``.
 
+[19.0.1.8.0] — 2026-12-21
+-------------------------
+
+Added
+~~~~~
+
+- The calculation that spreads a bonus over the quarters it is for (§ 358),
+  shared by both engines (``l10n.cz.payslip.bonus.mixin``). On 18.0 as
+  18.0.1.5.0 (18.0 ``a23fe316d``).
+
 [19.0.1.7.1] — 2026-12-20
 -------------------------
 

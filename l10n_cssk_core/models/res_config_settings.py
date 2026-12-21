@@ -21,6 +21,12 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.cssk_vat_claim_period_basis", readonly=False,
         required=True)
 
+    cssk_accounting_date_from_supply = fields.Boolean(
+        related="company_id.cssk_accounting_date_from_supply", readonly=False)
+    cssk_accounting_date_from_supply_since = fields.Date(
+        related="company_id.cssk_accounting_date_from_supply_since",
+        readonly=False)
+
     # Read by every statutory statement, the income-tax return and the OCA
     # financial reports, and reachable from no screen until it was put here.
     # Domain repeated for the same reason as above; the company field's

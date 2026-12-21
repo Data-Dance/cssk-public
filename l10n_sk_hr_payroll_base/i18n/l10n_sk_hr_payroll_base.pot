@@ -240,3 +240,8 @@ msgid ""
 "tax. Compute the payslip of this record first. Leave empty to tax this "
 "record on its own."
 msgstr ""
+
+#. module: l10n_sk_hr_payroll_base
+#: model:ir.model,name:l10n_sk_hr_payroll_base.model_l10n_sk_payslip_bonus_mixin
+msgid "Slovak payslip: a bonus for more than one quarter"
+msgstr ""

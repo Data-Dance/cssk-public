@@ -1,7 +1,7 @@
 ---
 title: Slovenské mzdy (OCA)
 summary: Slovenská mesačná výplatná páska pre aplikáciu OCA payroll v Odoo Community — úplná mzdová štruktúra pre pracovný pomer a tri dohody.
-verified: 19.0.1.30.0
+verified: 19.0.1.31.0
 family: l10n_sk_hr_payroll_base#engines
 ---
 
@@ -36,7 +36,9 @@ Odmenu alebo prémiu zadajte ako vstup výplatnej pásky *Odmena* (kód `BONUS`)
 
 Odmena sa započíta do priemerného zárobku nasledujúceho štvrťroka, ktorý vychádza z hrubej mzdy štvrťroka bez náhrad ([§ 134 ods. 1](law:sk/2001/311#paragraf-134.odsek-1)): 2 000 mesačne a odmena 600 v marci 2026 dávajú na druhý štvrťrok priemer (6 000 + 600) / 512 hodín = 12,8906. S nainštalovanými mzdovými zvýhodneniami sa započíta aj do mzdy porovnávanej s minimálnym mzdovým nárokom ([§ 120 ods. 2](law:sk/2001/311#paragraf-120.odsek-2)).
 
-Zatiaľ nie je vyriešená odmena za obdobie dlhšie ako štvrťrok, napríklad ročná: započíta sa celá do štvrťroka, v ktorom sa vyplatí. [§ 134 ods. 6](law:sk/2001/311#paragraf-134.odsek-6) započítava do každého rozhodujúceho obdobia len jej pomernú časť na štvrťrok; kým to nebude hotové, upravte priemer ručne.
+Odmena za obdobie dlhšie ako štvrťrok, napríklad ročná, sa nezapočíta celá do jedného priemeru: každý štvrťrok započíta len svoj podiel ([§ 134 ods. 6](law:sk/2001/311#paragraf-134.odsek-6)). Na vstupe zadajte *Počet štvrťrokov*, za ktoré sa odmena poskytuje: 2 pri polročnej, 4 pri ročnej odmene a pri odmene k pracovnému alebo životnému výročiu; 1 je odmena najviac za štvrťrok. Prvý podiel započíta štvrťrok, v ktorom sa odmena vyplatí, ostatné nasledujúce štvrťroky. Každý podiel sa kráti na odpracovanú časť fondu pracovného času štvrťroka; čo sa skráti pre neprítomnosť, sa ďalej neprenáša, a nadčas ho nezvyšuje. Ročná odmena 1 200 vyplatená v marci 2026 pri mzde 2 000 mesačne: na druhý štvrťrok (6 000 + 300) / 512 = 12,3047 a ďalších 300 v každom z troch nasledujúcich priemerov. Mzda, poistenie ani daň od počtu nezávisia.
+
+Počet na potvrdenej páske opravíte jej dobropisom a novou páskou. Odmena vyplatená pred vedením miezd v Odoo tu nie je známa. Ak sa namiesto priemerného použije pravdepodobný zárobok, podiely doň nevstupujú.
 
 ## Podklady ročného zúčtovania
 

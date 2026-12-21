@@ -1,7 +1,7 @@
 ---
 title: CZ/SK Statutory Guardrails
 summary: Finds the documents, partners and settings that would make a Slovak or Czech VAT filing, or the books, come out wrong, before the filing does, and says which record and why.
-verified: 19.0.1.6.1
+verified: 19.0.1.7.0
 ---
 
 ## What it is for {#purpose}
@@ -82,7 +82,8 @@ off with **On the banner** if it is noisy for you):
   order.
 
 Since 2026-12-19, also by the owner's decision and not measured: Taxable supply
-date does not fit the other dates.
+date does not fit the other dates. Since 2026-12-21, on the same terms: Bill
+booked in a later month than its supply.
 
 The other rules stay in the period sweep. The document is checked again each
 time it is saved, posted or reset to draft, for that document and its partner
@@ -249,7 +250,7 @@ credit notes; with no date entered, the invoice date stands for it.
 
 The delivery date is not compared on credit notes and on tax documents for
 advances received, whose date is the day of the payment. Vendor bills are not
-checked, nor are documents with **VAT period declared** filled in. An order delivered in several parts carries the date of its first
+checked here (see [the check of their month](#bill-supply-other-month)), nor are documents with **VAT period declared** filled in. An order delivered in several parts carries the date of its first
 delivery on every invoice, so a finding there may be wrong: dismiss it
 with a reason. The rule works in the period sweep and on the readiness panels
 of the VAT return and the control statement, and on the document banner.
@@ -364,6 +365,31 @@ part of an invoice is right, and the rest stays open on the invoice; leaving
 the payment beside it is the error. Such a line without a partner is always
 reported; a payment with nothing open to match (an advance) is not. Works
 with Odoo's reconciliation and with OCA's. Period sweep only.
+
+### Bill booked in a later month than its supply {#bill-supply-other-month}
+
+A vendor bill or refund whose accounting date is in a later month than its
+taxable supply date. With no supply date entered, the bill date stands for it.
+The general ledger and the profit and loss go by the accounting date, so a
+November service billed on 5 December shows as a December cost. At the end of
+the year it is in the wrong year.
+
+The check does not change the date, because it also decides the period of the
+VAT deduction, unless the company is set to go by the taxable supply date.
+What to do depends on when the bill came:
+
+- **In time to deduct the VAT in the month of the supply:** set the accounting
+  date to that month. The cost and the deduction are then both there.
+- **Later:** set the accounting date to the month of the supply and fill in
+  **VAT period declared** with the later period. Our VAT return and control
+  statement follow that field; the tax reports of Odoo itself do not.
+- **You do not accrue such amounts:** dismiss the finding with a reason.
+
+Once the month of the supply is locked, the bill cannot be booked there. The
+finding is then information only: the period sweep lists it and the bill shows
+no warning. Bills on which every line has a service period are left alone,
+because the cost is spread by that period, and so are tax documents for
+advances paid.
 
 ### Vendor bills against the purchase order {#purchase}
 

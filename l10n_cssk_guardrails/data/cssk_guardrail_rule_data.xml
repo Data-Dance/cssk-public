@@ -54,6 +54,8 @@
     SUPPLY_DATE_MISMATCH (2026-12-19) is on the banner by the owner's
     decision, NOT by the measurement above: its false positives have not been
     measured on real data.
+    BILL_SUPPLY_OTHER_MONTH (2026-12-21) likewise: the owner asked for a
+    warning on the bill.
 
     banner is the module's verdict and a module update rewrites it; a company
     takes a qualified rule off its own banner with banner_enabled, which an
@@ -76,11 +78,12 @@
     LINE_NO_TAX                        yes          yes               -
     LINE_TAX_OVERRIDDEN                yes          yes               -
     SUPPLY_DATE_MISMATCH               yes          yes               -
-    PARTNER_ACCOUNT_TYPE, INVOICE_NO_RECEIVABLE, PAYMENT_UNMATCHED: none
+    PARTNER_ACCOUNT_TYPE, INVOICE_NO_RECEIVABLE, PAYMENT_UNMATCHED,
+    BILL_SUPPLY_OTHER_MONTH: none
 
     A line with no tax, or with a tax other than the product's mapped one,
     is missing from both forms or lands on the wrong row. The EC sales list
-    has its own check for a line it leaves out (EC_NOT_IN_STATEMENT). The three
+    has its own check for a line it leaves out (EC_NOT_IN_STATEMENT). The four
     accounting rules make the books wrong, not a filing.
 
     Domestic VAT charged to an EU business lands on the control statement's
@@ -393,5 +396,25 @@ Czech companies: Odoo fills in today's date when the document is created. On an 
 Document not yet sent: Reset to Draft, correct the Taxable Supply Date, confirm.
 Document already sent, or its period already filed: agree the correction with your accountant before changing anything.</field>
         <field name="guide_anchor">supply-date-mismatch</field>
+    </record>
+
+    <record id="rule_bill_supply_other_month" model="cssk.guardrail.rule">
+        <field name="code">BILL_SUPPLY_OTHER_MONTH</field>
+        <field name="banner" eval="True"/>
+        <field name="module">l10n_cssk_guardrails</field>
+        <field name="sequence">160</field>
+        <field name="name">Bill booked in a later month than its supply</field>
+        <field name="description">A vendor bill or refund whose accounting date is in a later month than its taxable supply date. The ledger reports go by the accounting date, so they show the cost in the later month. With no supply date entered, the bill date stands for it. A bill whose month of supply is locked is listed only as information. Not reported: bills on which every line has a service period, whose cost is spread by it, and tax documents for advances paid.</field>
+        <field name="category">accounting</field>
+        <field name="scope">document</field>
+        <field name="level">warn</field>
+        <field name="country_codes">SK,CZ</field>
+        <field name="statute_ref">SK § 3 ods. 1 zákona 431/2002 Z. z.; CZ § 3 odst. 1 zákona 563/1991 Sb.</field>
+        <field name="fix_hint">When was the service provided or the goods received? The cost belongs to that month, whatever the day of the bill or the day it was entered.
+The month is still open: reset the bill to draft if it is confirmed, set the Accounting Date to that month and confirm.
+Before you do, check the VAT: unless your company is set otherwise, the deduction moves with the accounting date. If the bill came too late to deduct the VAT in that month, fill in VAT period declared with the later period (our VAT return and control statement follow it), or keep the accounting date and ask your accountant to accrue the cost.
+The taxable supply date is wrong: correct it from the supplier's document.
+The bill is booked in the right month, for instance because you do not accrue small amounts: dismiss the finding with a reason.</field>
+        <field name="guide_anchor">bill-supply-other-month</field>
     </record>
 </odoo>

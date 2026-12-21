@@ -11,6 +11,12 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 Added
 ~~~~~
 
+- **S, F and L in the correction flag of a document** (19.0.1.6.0): a small
+  or overdue receivable, the correction of a creditor who is no longer a
+  payer (§ 46fa), and the ordinary correction of a former payer (§ 42a /
+  § 74a). ``_l10n_cz_zdph_44()`` gives the value the kontrolní hlášení takes
+  for a period. Ported to 18.0 as 18.0.1.5.0 on 2026-12-21.
+
 - **The printout of a filing** (19.0.1.5.0): ``_l10n_cz_epo_print_data()`` on
   the statutory submission mixin reads the filed XML (else the last export)
   section by section, and the report layout

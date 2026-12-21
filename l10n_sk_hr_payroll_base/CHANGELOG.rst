@@ -5,6 +5,11 @@ Changelog
 Unreleased
 ----------
 
+* **19.0.1.8.0 (2026-12-21):** the calculation that spreads a bonus over the
+  quarters it is for (§ 134 ods. 6), shared by both engines
+  (``l10n.sk.payslip.bonus.mixin``). On 18.0 as 18.0.1.2.0 (18.0
+  ``a23fe316d``).
+
 * **19.0.1.7.1 (2026-12-03):** Slovak payroll requires the public holidays
   of the working calendars: the module depends on
   ``l10n_cssk_public_holidays``, so both engines have it. A holiday that is

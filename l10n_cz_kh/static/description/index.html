@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_cz_kh/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ VAT Control Statement (Kontrolní hlášení)</h1>
 <p class="cssk-summary">The Czech kontrolní hlášení (DPHKH1) — sections A.1 to B.3 computed from the books with the 10 000 CZK split, checked against the form&#x27;s requirements and exported as the EPO XML in the current structure for any period.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.15.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/l10n_cssk_kv_kh_base/static/description/index.html"><code>l10n_cssk_kv_kh_base</code></a>, <code>l10n_cz</code>, <a href="/l10n_cz_statutory/static/description/index.html"><code>l10n_cz_statutory</code></a></td></tr><tr><th>Extended by</th><td><a href="/account_edi_isdoc_kh/static/description/index.html"><code>account_edi_isdoc_kh</code></a>, <a href="/l10n_cz_datadance/static/description/index.html"><code>l10n_cz_datadance</code></a>, <a href="/l10n_cz_vat_status/static/description/index.html"><code>l10n_cz_vat_status</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.16.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/l10n_cssk_kv_kh_base/static/description/index.html"><code>l10n_cssk_kv_kh_base</code></a>, <code>l10n_cz</code>, <a href="/l10n_cz_statutory/static/description/index.html"><code>l10n_cz_statutory</code></a></td></tr><tr><th>Extended by</th><td><a href="/account_edi_isdoc_kh/static/description/index.html"><code>account_edi_isdoc_kh</code></a>, <a href="/l10n_cz_datadance/static/description/index.html"><code>l10n_cz_datadance</code></a>, <a href="/l10n_cz_vat_status/static/description/index.html"><code>l10n_cz_vat_status</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>A Czech VAT payer files a <strong>kontrolní hlášení</strong> (VAT control statement)
@@ -114,7 +114,7 @@ only to some periods, not by older forms.</p>
 <tbody>
 <tr>
 <td>Structure</td>
-<td>DPHKH1, version 03.01.15 of 11. 8. 2026 (written as <code>verzePis</code>)</td>
+<td>DPHKH1, version 03.01.17 of 20. 11. 2026 (written as <code>verzePis</code>)</td>
 </tr>
 <tr>
 <td>XML</td>
@@ -122,7 +122,7 @@ only to some periods, not by older forms.</p>
 </tr>
 <tr>
 <td>Schema</td>
-<td><code>dphkh1_epo2.xsd</code>, checked byte for byte against the published copy on 27 October 2026</td>
+<td><code>dphkh1_epo2.xsd</code>, checked byte for byte against the published copy on 21 December 2026</td>
 </tr>
 <tr>
 <td>Earliest period</td>
@@ -185,7 +185,7 @@ written in whole crowns.</p>
 </tr>
 <tr>
 <td>A.4</td>
-<td>Issued invoices with VAT whose document total including VAT exceeds 10 000 CZK (by absolute value, so a large credit note too) <strong>and</strong> whose customer has a Czech DIČ. A correction for an uncollectible receivable is always reported here, whatever its amount.</td>
+<td>Issued invoices with VAT whose document total including VAT exceeds 10 000 CZK (by absolute value, so a large credit note too) <strong>and</strong> whose customer has a Czech DIČ. Selected corrections (see <a href="#corrections">below</a>) are always reported here, whatever their amount.</td>
 </tr>
 <tr>
 <td>A.5</td>
@@ -197,7 +197,7 @@ written in whole crowns.</p>
 </tr>
 <tr>
 <td>B.2</td>
-<td>Received invoices with VAT whose document total including VAT exceeds 10 000 CZK, under the <strong>supplier's</strong> number (<em>Reference faktury</em>). Corrections for uncollectible receivables always.</td>
+<td>Received invoices with VAT whose document total including VAT exceeds 10 000 CZK, under the <strong>supplier's</strong> number (<em>Reference faktury</em>). Selected corrections (<a href="#corrections">below</a>) always.</td>
 </tr>
 <tr>
 <td>B.3</td>
@@ -221,9 +221,67 @@ VAT is never reported in A.4/A.5 or B.2/B.3.</p>
 the company keeps the VAT period of its bills in the taxable supply date
 (<em>VAT period of received documents</em> in <a href="/l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>),
 the date of a received document is its delivery date. The
-uncollectible-receivable flag (<code>zdph_44</code>) is taken from the document's field
-<em>Oprava u nedobytné pohledávky</em> (<code>P</code>, or <code>A</code> for the § 44 wording valid to
-31. 3. 2019).</p>
+column <em>Opravy</em> (<code>zdph_44</code>) is described <a href="#corrections">below</a>.</p>
+<h3 id="corrections">Selected corrections: the column <em>Opravy</em></h3>
+<p>The value comes from the document's field <em>Oprava u nedobytné pohledávky</em>
+and from the <strong>period of the statement</strong>. From January 2027 the form tells
+more kinds apart; a statement for an earlier period, a následné hlášení filed
+in 2027 included, still takes only N, P and A.</p>
+<table>
+<thead>
+<tr>
+<th>Correction</th>
+<th>A.4</th>
+<th>B.2</th>
+<th>Period to 12/2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unrecoverable receivable (§ 46 and following, § 74b odst. 1 and 2)</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>Small receivable (§ 46 odst. 1 písm. i))</td>
+<td>S</td>
+<td>–</td>
+<td>P</td>
+</tr>
+<tr>
+<td>Overdue bill (§ 74b odst. 3 and 4)</td>
+<td>–</td>
+<td>S</td>
+<td>P</td>
+</tr>
+<tr>
+<td>Creditor no longer a payer (§ 46fa)</td>
+<td>F</td>
+<td>–</td>
+<td>P</td>
+</tr>
+<tr>
+<td>Correction by a former payer (§ 42a, § 74a)</td>
+<td>L</td>
+<td>L</td>
+<td>N</td>
+</tr>
+<tr>
+<td>The old § 44</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+</tr>
+</tbody>
+</table>
+<p>With <a href="/l10n_cz_vat_return/static/description/index.html"><code>l10n_cz_vat_return</code></a> the value S is
+found without any choice, from the ground of the credit note or from the
+§ 74b document. Without it, choose S on the document yourself.</p>
+<p>A former payer reports the correction in the statement for the <strong>last period
+of the registration</strong>, so L and F appear only when that period is in 2027 or
+later. A correction L for a customer without a Czech DIČ stays in A.5, which
+has no such column.</p>
 <p>The control totals (<em>VetaC</em>) are computed from the sections as the form
 defines them: A.1 in <code>pln_rez_pren</code>, B.1 in <code>rez_pren23</code> / <code>rez_pren5</code>, all of
 A.2 in <code>celk_zd_a2</code>, and the reduced-rate totals including the second reduced
@@ -290,7 +348,7 @@ last exported XML under the banner <em>Neodesláno</em>. See
   uncollectible-receivable corrections in particular still need confirmation
   by a Czech accountant. Review each statement before filing.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text checked against module version: 19.0.1.15.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text checked against module version: 19.0.1.16.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

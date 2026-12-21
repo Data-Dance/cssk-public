@@ -210,7 +210,24 @@ msgstr ""
 msgid ""
 "Marks a correction of tax on an unrecoverable receivable. The creditor's correction is § 46 and following, the debtor's § 74b (§ 74a before 1. 1. 2025); 'A' is the old § 44 and only for supplies made up to 31. 3. 2019.\n"
 "\n"
-"It stays on its ordinary DPHDP3 row and its tax is also shown on ř. 33 (creditor) or ř. 34 (debtor), and the kontrolní hlášení reports it in A.4 / B.2 with zdph_44 set, whatever the amount."
+"It stays on its ordinary DPHDP3 row and its tax is also shown on ř. 33 (creditor) or ř. 34 (debtor), and the kontrolní hlášení reports it in A.4 / B.2 with zdph_44 set, whatever the amount. The correction of a former payer (§ 42a / § 74a) is no bad debt and is not shown on ř. 33 / ř. 34.\n"
+"\n"
+"The kontrolní hlášení tells S, F and L apart for periods from 1. 1. 2027 only."
+msgstr ""
+
+#. module: l10n_cz_statutory
+#: model:ir.model.fields.selection,name:l10n_cz_statutory.selection__account_move__l10n_cz_bad_debt__s
+msgid "Drobná pohledávka (§ 46 odst. 1 písm. i)) / pohledávka po splatnosti (§ 74b odst. 3 a 4)"
+msgstr ""
+
+#. module: l10n_cz_statutory
+#: model:ir.model.fields.selection,name:l10n_cz_statutory.selection__account_move__l10n_cz_bad_debt__f
+msgid "Oprava věřitele, který přestal být plátcem (§ 46fa)"
+msgstr ""
+
+#. module: l10n_cz_statutory
+#: model:ir.model.fields.selection,name:l10n_cz_statutory.selection__account_move__l10n_cz_bad_debt__l
+msgid "Oprava osoby, která přestala být plátcem (§ 42a / § 74a)"
 msgstr ""
 
 #. module: l10n_cz_statutory
@@ -437,4 +454,10 @@ msgstr ""
 #. module: l10n_cz_statutory
 #: model_terms:ir.ui.view,arch_db:l10n_cz_statutory.report_l10n_cz_epo_print
 msgid "Číslo podání"
+msgstr ""
+
+#. module: l10n_cz_statutory
+#. odoo-python
+#: code:addons/l10n_cz_statutory/models/account_move.py:0
+msgid "%s: § 46fa is the creditor's correction and has no place on a received document. A debtor who is no longer a payer corrects under § 74a (L)."
 msgstr ""

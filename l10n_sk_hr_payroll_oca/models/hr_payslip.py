@@ -587,11 +587,18 @@ class HrPayslip(models.Model):
         Extensions that retain superseded financial originals can filter the
         recordset here without duplicating the statutory average calculation.
         """
+        return self._l10n_sk_confirmed_payslips(*self._l10n_sk_previous_quarter())
+
+    def _l10n_sk_confirmed_payslips(self, date_from, date_to):
+        """Confirmed payslips of this company and employment between two days.
+
+        Also those of earlier quarters whose long bonus still counts
+        (§ 134 ods. 6): filter superseded originals here to cover both.
+        """
         self.ensure_one()
-        q_start, q_end = self._l10n_sk_previous_quarter()
         slips = self.search([('employee_id', '=', self.employee_id.id),
-            ('company_id', '=', self.company_id.id), ('date_from', '>=', q_start),
-            ('date_to', '<=', q_end), ('state', '=', 'done'), ('id', 'not in', self._origin.ids)])
+            ('company_id', '=', self.company_id.id), ('date_from', '>=', date_from),
+            ('date_to', '<=', date_to), ('state', '=', 'done'), ('id', 'not in', self._origin.ids)])
         version = self._l10n_sk_version()
         if version.contract_date_start:
             # A wage/version change within one employment keeps its start;
@@ -648,12 +655,15 @@ class HrPayslip(models.Model):
         self.ensure_one()
         min_hourly = self.rule_parameter("l10n_sk_min_hourly_wage")
         gross = days = hours = 0.0
-        for slip in self._l10n_sk_average_payslips():
+        slips = self._l10n_sk_average_payslips()
+        for slip in slips:
             sign = -1 if slip.credit_note else 1
             gross += sign * slip._l10n_sk_average_counted_wage()
             worked_days, worked_hours = slip._l10n_sk_average_worked_time()
             days += sign * worked_days
             hours += sign * worked_hours
+        # § 134 ods. 6: a bonus for several quarters counts by its shares.
+        gross += self._l10n_sk_average_bonus_adjustment(slips, hours)
         min_hours = self.rule_parameter("l10n_sk_avg_earnings_min_hours")
         if (days >= 21 or hours >= min_hours) and hours > 0.0 and gross > 0.0:
             phz = round(gross / hours, 4)

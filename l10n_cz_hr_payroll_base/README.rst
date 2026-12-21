@@ -392,6 +392,15 @@ The filings are separate modules built on ``l10n_cssk_payroll_declaration_base``
 
 Since 1 January 2026 the social-security data go through the *jednotné měsíční hlášení zaměstnavatele* (JMHZ, Act 323/2025 Sb.), which no module of this family produces. ONZ is superseded from 1 April 2026; PVPOJ and ELDP are still filed only for the periods the transitional provisions leave to them. Each report's page says which.
 
+A bonus for several quarters
+==============================
+
+A bonus for a period longer than a quarter, such as an annual bonus, does not count whole in one average: each quarter counts only its share (`§ 358 <https://e-sbirka.gov.cz/sb/2006/262>`__). Enter in *Quarters Covered* on the *Bonus* input how many quarters the bonus is for: 2 for a half-year bonus, 4 for an annual one; 1 is a bonus for up to a quarter. The quarter the bonus is paid in counts the first share and the following quarters the rest. Pay, insurance and tax do not depend on the number.
+
+Each share is reduced to the part of the quarter's working-time fund that was worked; what an absence cuts off is not carried further, and overtime does not raise it. The law asks for a share *by the time worked* and does not say against what it is measured; the fund of the quarter is one of the methods in use. State it in your internal rules; where they set another one, enter the average earnings on the contract by hand.
+
+An annual bonus of 24 000 paid in March 2026 with 50 000 a month: (150 000 + 6 000) / 512 hours = 304.69 for the second quarter, and another 6 000 in each of the next three averages. Correct the number on a confirmed payslip by refunding it and making a new one.
+
 Limitations
 =============
 
@@ -411,7 +420,7 @@ Limitations
 
 - **Sickness compensation.** The 14 days are counted from the first day of the sick leave; an incapacity that began after a shift already worked (when the 14 days start the next day) and a reduced or forfeited compensation (§ 192 odst. 4 and 5) need a manual correction. Hours entered through the *Sick Hours* input are paid as entered.
 
-- **Average earnings** count the basic wage and the *Bonus* inputs of the previous quarter, not surcharges. A bonus for a longer period than a quarter is not spread over the following quarters (`§ 358 <https://e-sbirka.gov.cz/sb/2006/262>`__): it counts whole in the quarter it is paid in; enter the average by hand then. They test "any hours worked" instead of 21 days.
+- **Average earnings** count the basic wage and the *Bonus* inputs of the previous quarter, not surcharges. They test "any hours worked" instead of 21 days. The shares of a `bonus for several quarters <#long-bonus>`__ do not enter the probable earnings, and a bonus paid before the payroll was kept in Odoo is not known.
 
 - **Child tax benefit.** A child's order and ZTP/P hold for its whole claim; when they change, end the record and add another. Without child records the contract's counts are used, and a ZTP/P child is then doubled at the first child's amount; the reconciliation applies the counts of the version in force on each month's first day, and the first version's counts to the months before it. Whether another person in the household claims the same child (`§ 35c odst. 9 <https://e-sbirka.gov.cz/sb/1992/586>`__) is not checked.
 
@@ -433,7 +442,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_hr_payroll_base``
-- **Version:** 19.0.1.7.1
+- **Version:** 19.0.1.8.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``hr``, ``hr_holidays``

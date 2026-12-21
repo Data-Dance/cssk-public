@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_cssk_guardrails/static/description/index_sk.html">Slovenčina</a> · <a href="/l10n_cssk_guardrails/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ/SK Statutory Guardrails</h1>
 <p class="cssk-summary">Finds the documents, partners and settings that would make a Slovak or Czech VAT filing, or the books, come out wrong, before the filing does, and says which record and why.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.6.1</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code></td></tr><tr><th>Extended by</th><td><code>l10n_cssk_guardrails_ec_summary</code>, <code>l10n_cssk_guardrails_kv_kh</code>, <a href="/l10n_cssk_guardrails_purchase/static/description/index.html"><code>l10n_cssk_guardrails_purchase</code></a>, <code>l10n_cssk_guardrails_vat_return</code>, <code>l10n_cz_reports_guardrails</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.7.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code></td></tr><tr><th>Extended by</th><td><code>l10n_cssk_guardrails_ec_summary</code>, <code>l10n_cssk_guardrails_kv_kh</code>, <a href="/l10n_cssk_guardrails_purchase/static/description/index.html"><code>l10n_cssk_guardrails_purchase</code></a>, <code>l10n_cssk_guardrails_vat_return</code>, <code>l10n_cz_reports_guardrails</code></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>A fault in master data or in a document usually shows up only when a filing
@@ -108,7 +108,8 @@ off with <strong>On the banner</strong> if it is noisy for you):</p>
   order.</li>
 </ul>
 <p>Since 2026-12-19, also by the owner's decision and not measured: Taxable supply
-date does not fit the other dates.</p>
+date does not fit the other dates. Since 2026-12-21, on the same terms: Bill
+booked in a later month than its supply.</p>
 <p>The other rules stay in the period sweep. The document is checked again each
 time it is saved, posted or reset to draft, for that document and its partner
 only. The findings list is updated at the same moment.</p>
@@ -274,7 +275,7 @@ credit notes; with no date entered, the invoice date stands for it.</p>
 </table>
 <p>The delivery date is not compared on credit notes and on tax documents for
 advances received, whose date is the day of the payment. Vendor bills are not
-checked, nor are documents with <strong>VAT period declared</strong> filled in. An order delivered in several parts carries the date of its first
+checked here (see <a href="#bill-supply-other-month">the check of their month</a>), nor are documents with <strong>VAT period declared</strong> filled in. An order delivered in several parts carries the date of its first
 delivery on every invoice, so a finding there may be wrong: dismiss it
 with a reason. The rule works in the period sweep and on the readiness panels
 of the VAT return and the control statement, and on the document banner.</p>
@@ -370,6 +371,28 @@ part of an invoice is right, and the rest stays open on the invoice; leaving
 the payment beside it is the error. Such a line without a partner is always
 reported; a payment with nothing open to match (an advance) is not. Works
 with Odoo's reconciliation and with OCA's. Period sweep only.</p>
+<h3 id="bill-supply-other-month">Bill booked in a later month than its supply</h3>
+<p>A vendor bill or refund whose accounting date is in a later month than its
+taxable supply date. With no supply date entered, the bill date stands for it.
+The general ledger and the profit and loss go by the accounting date, so a
+November service billed on 5 December shows as a December cost. At the end of
+the year it is in the wrong year.</p>
+<p>The check does not change the date, because it also decides the period of the
+VAT deduction, unless the company is set to go by the taxable supply date.
+What to do depends on when the bill came:</p>
+<ul>
+<li><strong>In time to deduct the VAT in the month of the supply:</strong> set the accounting
+  date to that month. The cost and the deduction are then both there.</li>
+<li><strong>Later:</strong> set the accounting date to the month of the supply and fill in
+  <strong>VAT period declared</strong> with the later period. Our VAT return and control
+  statement follow that field; the tax reports of Odoo itself do not.</li>
+<li><strong>You do not accrue such amounts:</strong> dismiss the finding with a reason.</li>
+</ul>
+<p>Once the month of the supply is locked, the bill cannot be booked there. The
+finding is then information only: the period sweep lists it and the bill shows
+no warning. Bills on which every line has a service period are left alone,
+because the cost is spread by that period, and so are tax documents for
+advances paid.</p>
 <h3 id="purchase">Vendor bills against the purchase order</h3>
 <p><a href="/l10n_cssk_guardrails_purchase/static/description/index.html"><code>l10n_cssk_guardrails_purchase</code></a>
 installs itself with Purchase and Inventory and adds two checks on bills
@@ -468,7 +491,7 @@ lists the documents that look in scope but are not included, with the reason:</p
 <li><code>l10n_cssk_guardrails_kv_kh</code>, for the control statement (KV DPH / KH);</li>
 <li><code>l10n_cssk_guardrails_ec_summary</code>, for the EC sales list, which also lists its two rules there.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text checked against module version: 19.0.1.6.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text checked against module version: 19.0.1.7.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

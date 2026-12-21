@@ -121,3 +121,17 @@ class TestCzBadDebt(AccountTestInvoicingCommon):
         refund = origin._reverse_moves()
         refund.l10n_cz_bad_debt = "A"
         self.assertEqual(refund.l10n_cz_bad_debt, "A")
+
+    def test_s_and_f_are_on_r33_and_a_former_payers_correction_is_not(self):
+        """§ 46fa is a correction "podle § 46 a násl."; § 42a is not one of an
+        unrecoverable receivable, so it moves ř. 1 only."""
+        self._doc("out_invoice", self.sale21, 1000.0)
+        self._doc("out_refund", self.sale21, 100.0, flag="F")
+        self._doc("out_refund", self.sale21, 200.0, flag="L")
+        self._doc("in_refund", self.purchase21, 300.0, flag="S")
+        self._doc("in_refund", self.purchase21, 400.0, flag="L")
+        ret = self._return()
+        self.assertAlmostEqual(self._line(ret, "obrat23").value, 700.0)
+        self.assertAlmostEqual(self._line(ret, "opr_verit").value, 21.0)
+        self.assertAlmostEqual(self._line(ret, "pln23").value, -700.0)
+        self.assertAlmostEqual(self._line(ret, "opr_dluz").value, 63.0)

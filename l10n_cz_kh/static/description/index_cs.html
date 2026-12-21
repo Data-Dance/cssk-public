@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/l10n_cz_kh/static/description/index.html">English</a> · <b>Čeština</b></nav>
 <h1>Kontrolní hlášení DPH (DPHKH1)</h1>
 <p class="cssk-summary">České kontrolní hlášení (DPHKH1) — oddíly A.1 až B.3 vypočtené z účetnictví s hranicí 10 000 Kč, zkontrolované podle požadavků formuláře a exportované jako XML pro EPO v aktuální struktuře pro jakékoli období.</p>
-<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.15.0</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cssk_kv_kh_base/static/description/index_cs.html"><code>l10n_cssk_kv_kh_base</code></a>, <code>l10n_cz</code>, <a href="/l10n_cz_statutory/static/description/index_cs.html"><code>l10n_cz_statutory</code></a></td></tr><tr><th>Rozšiřují jej</th><td><a href="/account_edi_isdoc_kh/static/description/index_cs.html"><code>account_edi_isdoc_kh</code></a>, <a href="/l10n_cz_datadance/static/description/index_cs.html"><code>l10n_cz_datadance</code></a>, <a href="/l10n_cz_vat_status/static/description/index_cs.html"><code>l10n_cz_vat_status</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.16.0</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/l10n_cssk_kv_kh_base/static/description/index_cs.html"><code>l10n_cssk_kv_kh_base</code></a>, <code>l10n_cz</code>, <a href="/l10n_cz_statutory/static/description/index_cs.html"><code>l10n_cz_statutory</code></a></td></tr><tr><th>Rozšiřují jej</th><td><a href="/account_edi_isdoc_kh/static/description/index_cs.html"><code>account_edi_isdoc_kh</code></a>, <a href="/l10n_cz_datadance/static/description/index_cs.html"><code>l10n_cz_datadance</code></a>, <a href="/l10n_cz_vat_status/static/description/index_cs.html"><code>l10n_cz_vat_status</code></a></td></tr></table>
 
 <h2 id="purpose">K čemu slouží</h2>
 <p>Plátce DPH podává vedle přiznání k DPH <strong>kontrolní hlášení</strong>. Uvádí v něm
@@ -109,7 +109,7 @@ platí jen pro některá období, ne starší formuláře.</p>
 <tbody>
 <tr>
 <td>Struktura</td>
-<td>DPHKH1, verze 03.01.15 ze dne 11. 8. 2026 (zapisuje se jako <code>verzePis</code>)</td>
+<td>DPHKH1, verze 03.01.17 ze dne 20. 11. 2026 (zapisuje se jako <code>verzePis</code>)</td>
 </tr>
 <tr>
 <td>XML</td>
@@ -178,7 +178,7 @@ pozdější opravy takových plnění) a zapisují se v celých korunách.</p>
 </tr>
 <tr>
 <td>A.4</td>
-<td>Vydané doklady s DPH, jejichž celková částka včetně daně přesahuje 10 000 Kč (v absolutní hodnotě, tedy i velký opravný doklad), <strong>a</strong> jejichž odběratel má české DIČ. Oprava u nedobytné pohledávky se uvádí vždy zde bez ohledu na částku.</td>
+<td>Vydané doklady s DPH, jejichž celková částka včetně daně přesahuje 10 000 Kč (v absolutní hodnotě, tedy i velký opravný doklad), <strong>a</strong> jejichž odběratel má české DIČ. Vybrané druhy oprav (viz <a href="#corrections">níže</a>) se uvádějí vždy zde bez ohledu na částku.</td>
 </tr>
 <tr>
 <td>A.5</td>
@@ -190,7 +190,7 @@ pozdější opravy takových plnění) a zapisují se v celých korunách.</p>
 </tr>
 <tr>
 <td>B.2</td>
-<td>Přijaté doklady s DPH, jejichž celková částka včetně daně přesahuje 10 000 Kč, s evidenčním číslem <strong>dodavatele</strong> (<em>Reference faktury</em>). Opravy u nedobytných pohledávek vždy.</td>
+<td>Přijaté doklady s DPH, jejichž celková částka včetně daně přesahuje 10 000 Kč, s evidenčním číslem <strong>dodavatele</strong> (<em>Reference faktury</em>). Vybrané druhy oprav (<a href="#corrections">níže</a>) vždy.</td>
 </tr>
 <tr>
 <td>B.3</td>
@@ -212,9 +212,68 @@ B.2/B.3 nikdy neuvede.</p>
 <p>Uvádí se <em>DUZP</em> dokladu, jinak datum faktury. Vede-li společnost období DPH
 přijatých dokladů podle data uskutečnění plnění (<em>Období DPH přijatých
 dokladů</em> v modulu <a href="/l10n_cssk_core/static/description/index_cs.html"><code>l10n_cssk_core</code></a>), je datem
-přijatého dokladu datum jeho dodání. Příznak opravy u nedobytné
-pohledávky (<code>zdph_44</code>) se bere z pole dokladu <em>Oprava u nedobytné
-pohledávky</em> (<code>P</code>, nebo <code>A</code> pro § 44 ve znění do 31. 3. 2019).</p>
+přijatého dokladu datum jeho dodání. Sloupec <em>Opravy</em>
+(<code>zdph_44</code>) popisuje část <a href="#corrections">níže</a>.</p>
+<h3 id="corrections">Vybrané druhy oprav: sloupec <em>Opravy</em></h3>
+<p>Hodnota vychází z pole dokladu <em>Oprava u nedobytné pohledávky</em> a z <strong>období
+kontrolního hlášení</strong>. Od ledna 2027 formulář rozlišuje více druhů oprav;
+hlášení za dřívější období, včetně následného hlášení podaného v roce 2027,
+má nadále jen N, P a A.</p>
+<table>
+<thead>
+<tr>
+<th>Oprava</th>
+<th>A.4</th>
+<th>B.2</th>
+<th>Období do 12/2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nedobytná pohledávka (§ 46 a násl., § 74b odst. 1 a 2)</td>
+<td>P</td>
+<td>P</td>
+<td>P</td>
+</tr>
+<tr>
+<td>Drobná pohledávka (§ 46 odst. 1 písm. i))</td>
+<td>S</td>
+<td>–</td>
+<td>P</td>
+</tr>
+<tr>
+<td>Pohledávka po splatnosti (§ 74b odst. 3 a 4)</td>
+<td>–</td>
+<td>S</td>
+<td>P</td>
+</tr>
+<tr>
+<td>Věřitel přestal být plátcem (§ 46fa)</td>
+<td>F</td>
+<td>–</td>
+<td>P</td>
+</tr>
+<tr>
+<td>Oprava osoby, která přestala být plátcem (§ 42a, § 74a)</td>
+<td>L</td>
+<td>L</td>
+<td>N</td>
+</tr>
+<tr>
+<td>Dřívější § 44</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+</tr>
+</tbody>
+</table>
+<p>S modulem <a href="/l10n_cz_vat_return/static/description/index_cs.html"><code>l10n_cz_vat_return</code></a> se hodnota S
+určí sama, z důvodu opravy na dobropisu nebo z dokladu podle § 74b. Bez něj
+ji na dokladu zvolte sami.</p>
+<p>Kdo přestal být plátcem, uvádí opravu v kontrolním hlášení za <strong>poslední
+období registrace</strong>, takže se L a F objeví jen tehdy, je-li toto období v roce
+2027 nebo později. Oprava L u odběratele bez českého DIČ zůstává v A.5, kde
+takový sloupec není.</p>
 <p>Kontrolní součty (<em>VetaC</em>) se počítají z oddílů tak, jak je formulář
 definuje: A.1 v <code>pln_rez_pren</code>, B.1 v <code>rez_pren23</code> / <code>rez_pren5</code>, celý oddíl
 A.2 v <code>celk_zd_a2</code> a součty snížené sazby včetně druhé snížené sazby.</p>
@@ -277,7 +336,7 @@ exportovaného XML s pruhem <em>Neodesláno</em>. Viz
   podle § 92a a opravy u nedobytných pohledávek ještě musí potvrdit český
   účetní. Každé hlášení před podáním zkontrolujte.</li>
 </ul>
-<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.15.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.16.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

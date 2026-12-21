@@ -93,9 +93,9 @@ result = payslip.l10n_sk_round_wage_component(hours * payslip.l10n_sk_average_ho
          the priemerný zárobok of the next quarter (§ 134 ods. 1, which counts
          GROSS less the náhrady). Absences do not reduce it. Before the
          minimum wage top-up (75), because § 120 ods. 2 does not exclude a
-         bonus from the wage compared with the minimum claim. Not handled
-         yet: a bonus for a period longer than a quarter counts whole in its
-         quarter, where § 134 ods. 6 spreads it. -->
+         bonus from the wage compared with the minimum claim. A bonus for
+         several quarters counts there by its shares (§ 134 ods. 6, see
+         models/hr_payslip_bonus.py). -->
     <record id="l10n_sk_bonus" model="hr.salary.rule">
         <field name="company_id" eval="False"/>
         <field name="category_id" ref="ALW"/>

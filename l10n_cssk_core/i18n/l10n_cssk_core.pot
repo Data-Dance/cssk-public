@@ -191,8 +191,19 @@ msgid "Account Receivable"
 msgstr ""
 
 #. module: l10n_cssk_core
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_core.view_move_form_cssk_accounting_date
+msgid "Accounting Date"
+msgstr ""
+
+#. module: l10n_cssk_core
 #: model:ir.model.fields.selection,name:l10n_cssk_core.selection__res_company__cssk_vat_claim_period_basis__accounting_date
 msgid "Accounting date"
+msgstr ""
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_res_company__cssk_accounting_date_from_supply
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_res_config_settings__cssk_accounting_date_from_supply
+msgid "Accounting date from the taxable supply date"
 msgstr ""
 
 #. module: l10n_cssk_core
@@ -274,6 +285,11 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_cssk_core.selection__cssk_filing_discrepancy__state__agrees
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_core.view_cssk_filing_discrepancy_form
 msgid "Agrees"
+msgstr ""
+
+#. module: l10n_cssk_core
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_core.res_config_settings_view_form_cssk
+msgid "All documents"
 msgstr ""
 
 #. module: l10n_cssk_core
@@ -750,6 +766,14 @@ msgstr ""
 
 #. module: l10n_cssk_core
 #: model_terms:ir.ui.view,arch_db:l10n_cssk_core.res_config_settings_view_form_cssk
+msgid ""
+"Customer invoices and credit notes issued after the supply are booked in the"
+" period of the supply. The document number follows the accounting date, so "
+"an invoice issued in January for December gets a number of the old year."
+msgstr ""
+
+#. module: l10n_cssk_core
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_core.res_config_settings_view_form_cssk
 msgid "Czech / Slovak Localization"
 msgstr ""
 
@@ -879,6 +903,15 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_res_partner__display_name
 msgid "Display Name"
+msgstr ""
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,help:l10n_cssk_core.field_res_company__cssk_accounting_date_from_supply_since
+#: model:ir.model.fields,help:l10n_cssk_core.field_res_config_settings__cssk_accounting_date_from_supply_since
+msgid ""
+"Documents with an earlier taxable supply date keep the invoice date as their"
+" accounting date. Set it to the first day of a financial year when switching"
+" over existing books. Empty: all documents."
 msgstr ""
 
 #. module: l10n_cssk_core
@@ -1141,6 +1174,12 @@ msgstr ""
 msgid ""
 "For a territorial workplace (územní pracoviště), the regional finanční úřad "
 "it belongs to. Empty for the regional offices themselves."
+msgstr ""
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_res_company__cssk_accounting_date_from_supply_since
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_res_config_settings__cssk_accounting_date_from_supply_since
+msgid "For supplies made since"
 msgstr ""
 
 #. module: l10n_cssk_core
@@ -2147,6 +2186,16 @@ msgstr ""
 #. module: l10n_cssk_core
 #: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_tax_authority__signup_type
 msgid "Signup Token Type"
+msgstr ""
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,help:l10n_cssk_core.field_res_company__cssk_accounting_date_from_supply
+#: model:ir.model.fields,help:l10n_cssk_core.field_res_config_settings__cssk_accounting_date_from_supply
+msgid ""
+"Slovak customer invoices and credit notes issued after the supply are booked"
+" on their taxable supply date instead of the invoice date, so revenue and "
+"receivable fall in the period of the supply. The document number follows the"
+" accounting date."
 msgstr ""
 
 #. module: l10n_cssk_core

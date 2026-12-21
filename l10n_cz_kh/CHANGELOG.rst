@@ -11,6 +11,16 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 Added
 ~~~~~
 
+- **The new kinds of correction in A.4 and B.2** (19.0.1.16.0, vyhláška
+  č. 254/2026 Sb.). For periods from 1. 1. 2027 ``zdph_44`` states S (small or
+  overdue receivable), F (§ 46fa, A.4 only) and L (§ 42a / § 74a) apart from
+  P. The period decides, not the day of filing: a statement for an earlier
+  period keeps N, P and A. All of them are reported whatever the amount,
+  except a former payer's correction for a customer without a Czech DIČ,
+  which stays in A.5. The bundled ``dphkh1_epo2.xsd`` is the published
+  structure 03.01.17 of 20. 11. 2026 and ``verzePis`` states it.
+  Ported to 18.0 as 18.0.1.12.0 on 2026-12-21.
+
 - **Print → … (PDF)** (19.0.1.15.0): a readable copy of the filing read from the
   filed XML, with the file's SHA-256 (layout in ``l10n_cz_statutory``).
   Ported to 18.0 as 18.0.1.11.0 on 2026-12-09.

@@ -304,3 +304,8 @@ msgstr ""
 "ods. 1 zákona č. 595/2003 Z. z.) a výplatná páska tejto karty ukáže svoj "
 "základ dane a žiadnu daň. Výplatnú pásku tejto karty vypočítajte ako prvú. "
 "Ak má byť karta zdaňovaná samostatne, pole nechajte prázdne."
+
+#. module: l10n_sk_hr_payroll_base
+#: model:ir.model,name:l10n_sk_hr_payroll_base.model_l10n_sk_payslip_bonus_mixin
+msgid "Slovak payslip: a bonus for more than one quarter"
+msgstr "Slovenská výplatná páska: odmena za viac ako jeden štvrťrok"

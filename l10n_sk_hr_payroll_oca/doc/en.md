@@ -1,7 +1,7 @@
 ---
 title: Slovak Payroll (OCA)
 summary: The Slovak monthly payslip for the OCA payroll app on Odoo Community — a complete salary structure for a pracovný pomer and the three dohody.
-verified: 19.0.1.30.0
+verified: 19.0.1.31.0
 family: l10n_sk_hr_payroll_base#engines
 ---
 
@@ -36,7 +36,9 @@ Enter a bonus (odmena, prémia) as the payslip input *Bonus* (code `BONUS`), wit
 
 The bonus counts in the average earnings of the next quarter, which take the gross wage of the quarter less the náhrady ([§ 134 ods. 1](law:sk/2001/311#paragraf-134.odsek-1)): 2 000 a month and a bonus of 600 in March 2026 give an average of (6 000 + 600) / 512 hours = 12.8906 for the second quarter. With the wage surcharges installed it also counts in the wage compared with the minimum claim ([§ 120 ods. 2](law:sk/2001/311#paragraf-120.odsek-2)).
 
-Not handled yet: a bonus for a period longer than a quarter, such as an annual bonus, counts whole in the quarter it is paid in. [§ 134 ods. 6](law:sk/2001/311#paragraf-134.odsek-6) counts only a quarter's share of it in each reference period; adjust the average by hand until this is built.
+A bonus for a period longer than a quarter, such as an annual bonus, does not count whole in one average: each quarter counts only its share ([§ 134 ods. 6](law:sk/2001/311#paragraf-134.odsek-6)). Enter in *Quarters Covered* on the input how many quarters the bonus is for: 2 for a half-year bonus, 4 for an annual one and for a bonus on a work or life anniversary; 1 is a bonus for up to a quarter. The quarter the bonus is paid in counts the first share and the following quarters the rest. Each share is reduced to the part of the quarter's working-time fund that was worked; what an absence cuts off is not carried further, and overtime does not raise it. An annual bonus of 1 200 paid in March 2026 with 2 000 a month: (6 000 + 300) / 512 = 12.3047 for the second quarter, and another 300 in each of the next three averages. Pay, insurance and tax do not depend on the number.
+
+Correct the number on a confirmed payslip by refunding it and making a new one. A bonus paid before the payroll was kept in Odoo is not known here. Where the probable earnings are used instead of the average, the shares do not enter them.
 
 ## Annual reconciliation sources
 

@@ -30,12 +30,13 @@ class CSSKControlStatement(models.Model):
                       "příjemce (§ 108 odst. 1 písm. b) a c))",
             "VetaA3": "A.3. Investiční zlato",
             "VetaA4": "A.4. Uskutečněná plnění a přijaté úplaty nad 10 000 Kč "
-                      "včetně daně a opravy (§ 44, § 46)",
+                      "včetně daně a vybrané druhy oprav bez ohledu na limit",
             "VetaA5": "A.5. Ostatní uskutečněná plnění a přijaté úplaty",
             "VetaB1": "B.1. Přijatá plnění v režimu přenesení daňové "
                       "povinnosti (§ 92a)",
             "VetaB2": "B.2. Přijatá plnění a poskytnuté úplaty nad 10 000 Kč "
-                      "včetně daně",
+                      "včetně daně a vybrané druhy oprav odpočtu daně bez "
+                      "ohledu na limit",
             "VetaB3": "B.3. Ostatní přijatá plnění a poskytnuté úplaty",
             "VetaC": "C. Kontrolní řádky na daňové přiznání",
         })
@@ -60,7 +61,7 @@ class CSSKControlStatement(models.Model):
             "osv_plneni": "Kód osvobození",
             "kod_pred_pl": "Kód předmětu plnění",
             "kod_rezim_pl": "Kód režimu plnění",
-            "zdph_44": "Oprava (§ 44 / § 46)",
+            "zdph_44": "Opravy",
             "pomer": "Poměrný odpočet",
         }
         common.update(_CZ_RATE_LABELS)

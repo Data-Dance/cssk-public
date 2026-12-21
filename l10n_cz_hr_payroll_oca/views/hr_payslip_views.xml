@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- § 358 zákoníku práce: how many quarters a bonus is for. -->
+    <record id="hr_payslip_view_form_l10n_cz_bonus" model="ir.ui.view">
+        <field name="name">hr.payslip.form.l10n_cz.bonus</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='input_line_ids']" position="before">
+                <field name="company_country_code" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='input_line_ids']/list/field[@name='amount']" position="after">
+                <field name="l10n_cz_bonus_quarters"
+                       column_invisible="parent.company_country_code != 'CZ'"
+                       invisible="code != 'BONUS'" width="140px"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

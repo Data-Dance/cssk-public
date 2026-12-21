@@ -5,6 +5,11 @@ Changelog
 Unreleased
 ==========
 
+* **19.0.1.11.0 (2026-12-21):** scenarios for a bonus for several quarters in
+  the average earnings: an annual bonus in its quarter and in the next one,
+  the end of a half-year bonus, a share cut by an absence, and a refunded
+  bonus. On 18.0 as 18.0.1.10.0 (18.0 ``a23fe316d``).
+
 * **19.0.1.10.0 (2026-12-20):** scenarios for the *Bonus* input, with the same
   figures on both engines: *bonus* (2 000 and 500 in June 2026: social and
   health 360.00, tax 312.13, NET 1 827.87), *bonus_above_the_maximum_base*

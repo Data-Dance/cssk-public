@@ -126,6 +126,8 @@ class L10nCzKhRowMixin(models.AbstractModel):
                     "base_std": 0.0, "tax_std": 0.0, "base_red": 0.0,
                     "tax_red": 0.0, "base_red3": 0.0, "tax_red3": 0.0,
                     "line": line, "lines": self.env["account.move.line"],
+                    "zdph_44": line.move_id._l10n_cz_zdph_44(
+                        statement.date_from),
                 }
             b["lines"] |= line
             if code in ("A1", "A3") or rate >= 20:
@@ -174,11 +176,12 @@ class L10nCzKhRowMixin(models.AbstractModel):
         aggregate.
         """
         line = bucket.get("line")
-        # A bad-debt correction (§ 46 / § 74b, old § 44) is reported on its
-        # own row with zdph_44 set, whatever it is worth: an aggregate row has
-        # no zdph_44 to carry the flag. The DIČ condition still holds, A.4
-        # cannot identify a customer who has none.
-        if not (line and line.move_id.l10n_cz_bad_debt):
+        # A selected correction (§ 46, § 74b, old § 44, and § 42a / § 74a from
+        # 2027) is reported on its own row with zdph_44 set, "bez ohledu na
+        # limit": an aggregate row has no zdph_44 to carry the flag. The DIČ
+        # condition still holds, A.4 cannot identify a customer who has none.
+        flag = bucket.get("zdph_44") or "N"
+        if flag == "N":
             if abs(self._cz_doc_total(bucket)) <= threshold:
                 return False
         if self._cz_code != "A4":
@@ -186,7 +189,9 @@ class L10nCzKhRowMixin(models.AbstractModel):
         # A Czech DIČ, not merely some VAT number: a customer known only by
         # another member state's number cannot be identified in A.4 either.
         has_dic = bool(line and line._cz_kh_has_cz_dic())
-        if line and line.move_id.l10n_cz_bad_debt and not has_dic:
+        # A former payer's correction (L) of a sale to a private person is an
+        # ordinary case and belongs in A.5, as the sale itself did.
+        if flag not in ("N", "L") and not has_dic:
             raise UserError(_(
                 "A bad-debt correction is reported on its own A.4 row, which "
                 "needs the customer's Czech VAT number. Document: %(document)s",

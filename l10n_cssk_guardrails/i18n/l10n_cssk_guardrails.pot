@@ -1950,3 +1950,43 @@ msgid ""
 "unless its taxable supply date or delivery date shows when the supply was "
 "made (0: never)."
 msgstr ""
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_bill_month.py:0
+#: model:cssk.guardrail.rule,name:l10n_cssk_guardrails.rule_bill_supply_other_month
+msgid "Bill booked in a later month than its supply"
+msgstr ""
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,description:l10n_cssk_guardrails.rule_bill_supply_other_month
+msgid "A vendor bill or refund whose accounting date is in a later month than its taxable supply date. The ledger reports go by the accounting date, so they show the cost in the later month. With no supply date entered, the bill date stands for it. A bill whose month of supply is locked is listed only as information. Not reported: bills on which every line has a service period, whose cost is spread by it, and tax documents for advances paid."
+msgstr ""
+
+#. module: l10n_cssk_guardrails
+#: model:cssk.guardrail.rule,fix_hint:l10n_cssk_guardrails.rule_bill_supply_other_month
+msgid ""
+"When was the service provided or the goods received? The cost belongs to that month, whatever the day of the bill or the day it was entered.\n"
+"The month is still open: reset the bill to draft if it is confirmed, set the Accounting Date to that month and confirm.\n"
+"Before you do, check the VAT: unless your company is set otherwise, the deduction moves with the accounting date. If the bill came too late to deduct the VAT in that month, fill in VAT period declared with the later period (our VAT return and control statement follow it), or keep the accounting date and ask your accountant to accrue the cost.\n"
+"The taxable supply date is wrong: correct it from the supplier's document.\n"
+"The bill is booked in the right month, for instance because you do not accrue small amounts: dismiss the finding with a reason."
+msgstr ""
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_bill_month.py:0
+msgid "The supply was made on %(supply)s, but the accounting date is %(date)s, so the ledger shows the cost in a later month."
+msgstr ""
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_bill_month.py:0
+msgid "No taxable supply date is entered, so the bill date %(supply)s stands for it, but the accounting date is %(date)s, so the ledger shows the cost in a later month."
+msgstr ""
+
+#. module: l10n_cssk_guardrails
+#. odoo-python
+#: code:addons/l10n_cssk_guardrails/models/cssk_guardrail_rules_bill_month.py:0
+msgid "The month of the supply is locked, so the bill cannot be booked there. If the amount matters for the result of that period, agree with your accountant how to accrue it."
+msgstr ""

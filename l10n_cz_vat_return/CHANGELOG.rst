@@ -11,6 +11,14 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 Added
 ~~~~~
 
+- **The small and the overdue receivable are told apart by themselves**
+  (19.0.1.26.0). In the kontrolní hlášení for periods from 1. 1. 2027 a
+  credit note under § 46 odst. 1 písm. i) and a document of § 74b odst. 3 or
+  4 are S; what follows the creditor's correction (§ 74b odst. 1 and 2) stays
+  P. No document needs to be changed. A credit note flagged S by hand is
+  checked like ground i). A former payer's correction (L) is no bad debt and
+  stays off ř. 33 / ř. 34. Ported to 18.0 as 18.0.1.20.0 on 2026-12-21.
+
 - **Print → … (PDF)** (19.0.1.25.0): a readable copy of the filing read from the
   filed XML, with the file's SHA-256 (layout in ``l10n_cz_statutory``).
   Ported to 18.0 as 18.0.1.18.0 on 2026-12-09.
