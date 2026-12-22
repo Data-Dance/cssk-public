@@ -141,10 +141,10 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_hr_payroll_oca``
-- **Version:** 19.0.1.31.0
+- **Version:** 19.0.1.32.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
-- **Requires:** ``payroll``, ``l10n_sk_hr_payroll_base``
+- **Requires:** ``payroll``, ``l10n_cssk_hr_rule_parameter_oca``, ``l10n_sk_hr_payroll_base``
 
 Documentation
 =============

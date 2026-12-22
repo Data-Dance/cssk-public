@@ -45,7 +45,7 @@ this repository. Add them to the addons path as well:
 
 ## Modules
 
-225 module(s), grouped by the country or domain they serve. Every one of them is licensed `AGPL-3`.
+226 module(s), grouped by the country or domain they serve. Every one of them is licensed `AGPL-3`.
 
 ### Czech Republic (52)
 
@@ -76,7 +76,7 @@ this repository. Add them to the addons path as well:
 | `l10n_cz_hr_payroll_eldp` | 19.0.1.0.6 | Annual Czech pension-insurance record (ELDP) for the ČSSZ — per-employee assessment base and days aggregated over the calendar year, XML validated against the… |
 | `l10n_cz_hr_payroll_health` | 19.0.1.2.0 | Czech health-insurance employer e-filings — monthly premium overview (PPPZ, payslip-aggregate) and bulk employee enrol/terminate notification (HOZ, employee… |
 | `l10n_cz_hr_payroll_kiosk_oca` | 19.0.1.0.0 | Offers the doctor's-visit time off type of the Czech payroll (OCA payroll) as reasons for leaving at the attendance kiosk. |
-| `l10n_cz_hr_payroll_oca` | 19.0.1.27.0 | Czech payroll rules for the payroll engine |
+| `l10n_cz_hr_payroll_oca` | 19.0.1.28.0 | Czech payroll rules for the payroll engine |
 | `l10n_cz_hr_payroll_onz` | 19.0.1.0.5 | Czech employment registration (ONZ) for the ČSSZ — per-employee start/end events built from the employee and hr.version lifecycle, XML validated against the… |
 | `l10n_cz_hr_payroll_parity` | 19.0.1.2.8 | Cross-engine parity harness: drives one shared set of payroll scenarios through both the OCA payroll and the Enterprise hr_payroll Czech implementations and… |
 | `l10n_cz_hr_payroll_pvpoj` | 19.0.1.2.0 | Monthly Czech social-insurance overview (PVPOJ) for the ČSSZ — employer-aggregate XML export validated against the official PVPOJ25.xsd. Engine-neutral… |
@@ -139,7 +139,7 @@ this repository. Add them to the addons path as well:
 | `l10n_sk_hr_payroll_kiosk_oca` | 19.0.1.0.0 | Offers the medical-examination and accompanying time off types of the Slovak payroll (OCA payroll) as reasons for leaving at the attendance kiosk. |
 | `l10n_sk_hr_payroll_monthly_tax_overview` | 19.0.2.3.2 | Monthly Slovak income-tax overview (Prehľad o zrazených a odvedených preddavkoch na daň) for the Finančná správa — withheld tax advances + daňový bonus recap… |
 | `l10n_sk_hr_payroll_mvp` | 19.0.1.1.4 | Monthly Slovak social-insurance statement (MVP/MVPP) for the Sociálna poisťovňa — aggregate summary + per-employee annex, XML validated against MVPP-v2026.xsd… |
-| `l10n_sk_hr_payroll_oca` | 19.0.1.31.0 | Slovak payroll rules for the payroll engine |
+| `l10n_sk_hr_payroll_oca` | 19.0.1.32.0 | Slovak payroll rules for the payroll engine |
 | `l10n_sk_hr_payroll_parity` | 19.0.1.11.0 | Cross-engine parity harness: drives one shared set of payroll scenarios through both the OCA payroll and the Enterprise hr_payroll Slovak implementations and… |
 | `l10n_sk_hr_payroll_rlfo` | 19.0.1.4.1 | Slovak social-insurance registration of employees (RLFO / RLZEC) filed to the Sociálna poisťovňa — prihláška / odhláška events and the agreement OOP notice… |
 | `l10n_sk_hr_payroll_surcharges` | 19.0.1.4.0 | Engine-neutral statutory wage surcharges for night, Saturday, Sunday, public-holiday, overtime, difficult-conditions and standby work (§§ 121–124 and § 96… |
@@ -172,7 +172,7 @@ this repository. Add them to the addons path as well:
 | `l10n_sk_vrp2_base` | 19.0.2.4.1 | Connection layer for the Slovak Virtual Cash Register (VRP 2) |
 | `l10n_sk_withholding` | 19.0.1.3.2 | Native-ledger dividend and author withholding notices with Annex A |
 
-### Czech Republic and Slovakia (46)
+### Czech Republic and Slovakia (47)
 
 | Module | Version | What it does |
 |---|---|---|
@@ -194,6 +194,7 @@ this repository. Add them to the addons path as well:
 | `l10n_cssk_hr_payroll_garnishment_account` | 19.0.1.1.2 | Turn each wage-garnishment deduction into a payable to the bailiff, stamped with the case number as variable symbol, ready for the payment order and the bank… |
 | `l10n_cssk_hr_payroll_garnishment_base` | 19.0.1.3.2 | Engine-neutral register of Czech and Slovak wage-garnishment orders (exekuční / exekučný príkaz) with the statutory multi-claim waterfall and the employer's… |
 | `l10n_cssk_hr_payroll_garnishment_oca` | 19.0.1.0.2 | Apply the Czech/Slovak wage-garnishment waterfall on payslips computed by the OCA payroll engine. |
+| `l10n_cssk_hr_rule_parameter_oca` | 19.0.1.0.0 | Dated statutory values (rates, ceilings, limits) that the Czech and Slovak salary rules read on the OCA payroll engine. |
 | `l10n_cssk_income_tax_base` | 19.0.1.8.1 | Country-neutral framework for the corporate income-tax return (DPPO): versioned line definitions, accounting-result + aggregate evaluator, manual-override UI… |
 | `l10n_cssk_internal_document` | 19.0.1.0.1 | Print a journal entry as the interní / interný doklad the law requires |
 | `l10n_cssk_intrastat_base` | 19.0.1.1.1 | Edition-neutral INTRASTAT-SK INSTAT (instat62) XML renderer shared by the CE (OCA) and EE (account_intrastat) adapters. |

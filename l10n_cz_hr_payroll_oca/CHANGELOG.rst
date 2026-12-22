@@ -5,6 +5,16 @@ Changelog
 [Unreleased]
 ------------
 
+- **19.0.1.28.0 (2026-12-22):** the dated rule parameters
+  (``hr.rule.parameter``) come from the new module
+  ``l10n_cssk_hr_rule_parameter_oca``, which this one now depends on and
+  extends. With the Slovak OCA payroll installed beside this one, the module
+  loaded last replaced the other's definition of the model whole, so the Czech
+  refusal of last year's annual figures from 2027 was lost. The views, the
+  menu and the access rules move there too; an update installs the new module
+  and keeps the parameters, their values and the columns. The Czech guard is
+  now ``_check_parameter_value``. Not yet on 18.0.
+
 - **19.0.1.27.0 (2026-12-21):** a bonus for a period longer than a calendar
   quarter counts by its shares in the average earnings (§ 358 zákoníku práce).
   The *Bonus* input has *Quarters Covered* (``l10n_cz_bonus_quarters``, 1 by

@@ -34,12 +34,6 @@ msgid ""
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,help:l10n_sk_hr_payroll_oca.field_hr_rule_parameter_value__parameter_value
-msgid ""
-"A python literal (evaluated with safe_eval), e.g. a number, tuple or dict."
-msgstr ""
-
-#. module: l10n_sk_hr_payroll_oca
 #. odoo-python
 #: code:addons/l10n_sk_hr_payroll_oca/models/hr_version.py:0
 msgid ""
@@ -291,18 +285,6 @@ msgid ""
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__code
-msgid "Code"
-msgstr ""
-
-#. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,help:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__code
-msgid ""
-"Code used to reference this parameter from a salary rule, via "
-"payslip.rule_parameter('code')."
-msgstr ""
-
-#. module: l10n_sk_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_payroll_structure__company_id
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_l10n_sk_tax_reconciliation__company_id
 msgid "Company"
@@ -329,16 +311,7 @@ msgid "Computed reconciliation"
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_oca
-#. odoo-python
-#: code:addons/l10n_sk_hr_payroll_oca/models/hr_rule_parameter.py:0
-msgid ""
-"Conflicting salary rule parameter values for '%(code)s' on %(date)s. Keep "
-"one definition or matching values for that effective date."
-msgstr ""
-
-#. module: l10n_sk_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_payroll_structure__country_id
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__country_id
 msgid "Country"
 msgstr ""
 
@@ -351,15 +324,11 @@ msgid ""
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__create_uid
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter_value__create_uid
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_l10n_sk_tax_reconciliation__create_uid
 msgid "Created by"
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__create_date
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter_value__create_date
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_l10n_sk_tax_reconciliation__create_date
 msgid "Created on"
 msgstr ""
@@ -381,11 +350,6 @@ msgid "Deferred / Stub"
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__description
-msgid "Description"
-msgstr ""
-
-#. module: l10n_sk_hr_payroll_oca
 #: model:hr.salary.rule,name:l10n_sk_hr_payroll_oca.l10n_sk_disability_insurance_employee
 msgid "Disability Insurance"
 msgstr ""
@@ -401,8 +365,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_leave_type__display_name
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_payroll_structure__display_name
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_payslip__display_name
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__display_name
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter_value__display_name
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_version__display_name
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_l10n_sk_tax_reconciliation__display_name
 msgid "Display Name"
@@ -554,11 +516,6 @@ msgid ""
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter_value__date_from
-msgid "From"
-msgstr ""
-
-#. module: l10n_sk_hr_payroll_oca
 #: model_terms:ir.ui.view,arch_db:l10n_sk_hr_payroll_oca.hr_employee_view_form_l10n_sk
 #: model_terms:ir.ui.view,arch_db:l10n_sk_hr_payroll_oca.hr_version_view_form_l10n_sk
 msgid "Garnishment (Slovakia)"
@@ -650,8 +607,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_leave_type__id
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_payroll_structure__id
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_payslip__id
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__id
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter_value__id
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_version__id
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_l10n_sk_tax_reconciliation__id
 msgid "ID"
@@ -715,15 +670,11 @@ msgid "Invalidný výsluhový dôchodok (service disability)"
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__write_uid
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter_value__write_uid
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_l10n_sk_tax_reconciliation__write_uid
 msgid "Last Updated by"
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__write_date
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter_value__write_date
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_l10n_sk_tax_reconciliation__write_date
 msgid "Last Updated on"
 msgstr ""
@@ -837,7 +788,6 @@ msgstr ""
 
 #. module: l10n_sk_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_leave_accrual_plan__name
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__name
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_l10n_sk_tax_reconciliation__name
 msgid "Name"
 msgstr ""
@@ -850,18 +800,6 @@ msgstr ""
 #. module: l10n_sk_hr_payroll_oca
 #: model:hr.salary.rule,name:l10n_sk_hr_payroll_oca.l10n_sk_hr_payroll_structure_sk_employee_salary_net_salary
 msgid "Net Salary"
-msgstr ""
-
-#. module: l10n_sk_hr_payroll_oca
-#. odoo-python
-#: code:addons/l10n_sk_hr_payroll_oca/models/hr_rule_parameter.py:0
-msgid "No salary rule parameter found for code '%s'."
-msgstr ""
-
-#. module: l10n_sk_hr_payroll_oca
-#. odoo-python
-#: code:addons/l10n_sk_hr_payroll_oca/models/hr_rule_parameter.py:0
-msgid "No value defined for rule parameter '%(code)s' at date %(date)s."
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_oca
@@ -1123,29 +1061,8 @@ msgid ""
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter_value__rule_parameter_id
-msgid "Rule Parameter"
-msgstr ""
-
-#. module: l10n_sk_hr_payroll_oca
-#: model:ir.actions.act_window,name:l10n_sk_hr_payroll_oca.hr_rule_parameter_action
-#: model:ir.ui.menu,name:l10n_sk_hr_payroll_oca.hr_rule_parameter_menu
-msgid "Rule Parameters"
-msgstr ""
-
-#. module: l10n_sk_hr_payroll_oca
 #: model:ir.ui.menu,name:l10n_sk_hr_payroll_oca.l10n_sk_tax_reconciliation_menu
 msgid "SK Annual Tax Reconciliation"
-msgstr ""
-
-#. module: l10n_sk_hr_payroll_oca
-#: model:ir.model,name:l10n_sk_hr_payroll_oca.model_hr_rule_parameter
-msgid "Salary Rule Parameter"
-msgstr ""
-
-#. module: l10n_sk_hr_payroll_oca
-#: model:ir.model,name:l10n_sk_hr_payroll_oca.model_hr_rule_parameter_value
-msgid "Salary Rule Parameter Value"
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_oca
@@ -1601,11 +1518,6 @@ msgid "Statutory annual leave — 4 weeks (20 days)"
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_oca
-#: model_terms:ir.ui.view,arch_db:l10n_sk_hr_payroll_oca.hr_rule_parameter_view_form
-msgid "Statutory source, how the value is derived..."
-msgstr ""
-
-#. module: l10n_sk_hr_payroll_oca
 #: model:hr.leave.type,name:l10n_sk_hr_payroll_oca.l10n_sk_leave_type_vzdelavanie
 msgid "Study Leave, paid (vzdelávanie, § 140)"
 msgstr ""
@@ -1859,11 +1771,6 @@ msgid "Total Non-taxable Part (NČZD)"
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.constraint,message:l10n_sk_hr_payroll_oca.constraint_hr_rule_parameter_code_uniq
-msgid "Two rule parameters cannot share the same code."
-msgstr ""
-
-#. module: l10n_sk_hr_payroll_oca
 #: model:ir.model.fields.selection,name:l10n_sk_hr_payroll_oca.selection__l10n_sk_tax_reconciliation__result_type__nedoplatok
 msgid "Underpayment"
 msgstr ""
@@ -1894,16 +1801,6 @@ msgstr ""
 msgid ""
 "Use the employee and company contract version for the monthly pension tax "
 "profile."
-msgstr ""
-
-#. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter_value__parameter_value
-msgid "Value"
-msgstr ""
-
-#. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__parameter_value_ids
-msgid "Values"
 msgstr ""
 
 #. module: l10n_sk_hr_payroll_oca

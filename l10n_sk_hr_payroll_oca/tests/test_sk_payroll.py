@@ -2058,7 +2058,7 @@ class TestSkPayroll(TransactionCase):
             self.assertIn('name="%s"' % name, arch)
 
     def test_rule_parameters_have_a_menu(self):
-        menu = self.env.ref("l10n_sk_hr_payroll_oca.hr_rule_parameter_menu")
+        menu = self.env.ref("l10n_cssk_hr_rule_parameter_oca.hr_rule_parameter_menu")
         self.assertEqual(menu.action.res_model, "hr.rule.parameter")
         arch = self.env["hr.rule.parameter"].get_views([(False, "form")])["views"]["form"]["arch"]
         self.assertIn('name="parameter_value_ids"', arch)

@@ -16,12 +16,6 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: l10n_cz_hr_payroll_oca
-#: model:ir.model.fields,help:l10n_cz_hr_payroll_oca.field_hr_rule_parameter_value__parameter_value
-msgid ""
-"A python literal (evaluated with safe_eval), e.g. a number, tuple or dict."
-msgstr ""
-
-#. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__l10n_cz_advances_withheld
 msgid "Advances Withheld (net of monthly credits)"
 msgstr ""
@@ -222,18 +216,6 @@ msgid "Choose the draft payslip the settlement is paid with."
 msgstr ""
 
 #. module: l10n_cz_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__code
-msgid "Code"
-msgstr ""
-
-#. module: l10n_cz_hr_payroll_oca
-#: model:ir.model.fields,help:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__code
-msgid ""
-"Code used to reference this parameter from a salary rule, via "
-"payslip.rule_parameter('code')."
-msgstr ""
-
-#. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__company_id
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_structure__company_id
 msgid "Company"
@@ -275,7 +257,6 @@ msgstr ""
 
 #. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_structure__country_id
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__country_id
 msgid "Country"
 msgstr ""
 
@@ -289,15 +270,11 @@ msgstr ""
 
 #. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__create_uid
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__create_uid
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter_value__create_uid
 msgid "Created by"
 msgstr ""
 
 #. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__create_date
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__create_date
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter_value__create_date
 msgid "Created on"
 msgstr ""
 
@@ -603,12 +580,6 @@ msgid "Deduction"
 msgstr ""
 
 #. module: l10n_cz_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__description
-#: model_terms:ir.ui.view,arch_db:l10n_cz_hr_payroll_oca.hr_rule_parameter_view_form
-msgid "Description"
-msgstr ""
-
-#. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,help:l10n_cz_hr_payroll_oca.field_hr_employee__l10n_cz_disability
 #: model:ir.model.fields,help:l10n_cz_hr_payroll_oca.field_hr_version__l10n_cz_disability
 msgid "Determines the disability tax credit (basic / extended)."
@@ -620,8 +591,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__display_name
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_structure__display_name
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payslip__display_name
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__display_name
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter_value__display_name
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_version__display_name
 msgid "Display Name"
 msgstr ""
@@ -743,11 +712,6 @@ msgid "Final Annual Tax"
 msgstr ""
 
 #. module: l10n_cz_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter_value__date_from
-msgid "From"
-msgstr ""
-
-#. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__l10n_cz_education
 msgid "Further-education exams"
 msgstr ""
@@ -834,8 +798,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__id
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_structure__id
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payslip__id
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__id
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter_value__id
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_version__id
 msgid "ID"
 msgstr ""
@@ -883,15 +845,11 @@ msgstr ""
 
 #. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__write_uid
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__write_uid
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter_value__write_uid
 msgid "Last Updated by"
 msgstr ""
 
 #. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__write_date
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__write_date
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter_value__write_date
 msgid "Last Updated on"
 msgstr ""
 
@@ -978,7 +936,6 @@ msgstr ""
 
 #. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__name
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__name
 msgid "Name"
 msgstr ""
 
@@ -990,18 +947,6 @@ msgstr ""
 #. module: l10n_cz_hr_payroll_oca
 #: model:hr.salary.rule,name:l10n_cz_hr_payroll_oca.cz_net_salary_rule
 msgid "Net Salary"
-msgstr ""
-
-#. module: l10n_cz_hr_payroll_oca
-#. odoo-python
-#: code:addons/l10n_cz_hr_payroll_oca/models/hr_rule_parameter.py:0
-msgid "No salary rule parameter found for code '%s'."
-msgstr ""
-
-#. module: l10n_cz_hr_payroll_oca
-#. odoo-python
-#: code:addons/l10n_cz_hr_payroll_oca/models/hr_rule_parameter.py:0
-msgid "No value defined for rule parameter '%(code)s' at date %(date)s."
 msgstr ""
 
 #. module: l10n_cz_hr_payroll_oca
@@ -1168,27 +1113,6 @@ msgstr ""
 msgid ""
 "Repealed by the 2024 consolidation package - recorded for documentation "
 "only, NOT deducted for years >= 2024."
-msgstr ""
-
-#. module: l10n_cz_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter_value__rule_parameter_id
-msgid "Rule Parameter"
-msgstr ""
-
-#. module: l10n_cz_hr_payroll_oca
-#: model:ir.actions.act_window,name:l10n_cz_hr_payroll_oca.hr_rule_parameter_action
-#: model:ir.ui.menu,name:l10n_cz_hr_payroll_oca.hr_rule_parameter_menu
-msgid "Rule Parameters"
-msgstr ""
-
-#. module: l10n_cz_hr_payroll_oca
-#: model:ir.model,name:l10n_cz_hr_payroll_oca.model_hr_rule_parameter
-msgid "Salary Rule Parameter"
-msgstr ""
-
-#. module: l10n_cz_hr_payroll_oca
-#: model:ir.model,name:l10n_cz_hr_payroll_oca.model_hr_rule_parameter_value
-msgid "Salary Rule Parameter Value"
 msgstr ""
 
 #. module: l10n_cz_hr_payroll_oca
@@ -1435,11 +1359,6 @@ msgid "Transport of a Disabled Child to a Facility — 6 days/year (paid)"
 msgstr ""
 
 #. module: l10n_cz_hr_payroll_oca
-#: model:ir.model.constraint,message:l10n_cz_hr_payroll_oca.constraint_hr_rule_parameter_code_uniq
-msgid "Two rule parameters cannot share the same code."
-msgstr ""
-
-#. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__l10n_cz_union_dues
 msgid "Union dues"
 msgstr ""
@@ -1463,20 +1382,10 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cz_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter_value__parameter_value
-msgid "Value"
-msgstr ""
-
-#. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,help:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__l10n_cz_gifts
 msgid ""
 "Value of donations; deductible from 1 000 CZK / 2 % of the base up to 30 % "
 "of the base."
-msgstr ""
-
-#. module: l10n_cz_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__parameter_value_ids
-msgid "Values"
 msgstr ""
 
 #. module: l10n_cz_hr_payroll_oca

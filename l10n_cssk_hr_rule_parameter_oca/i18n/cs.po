@@ -1,0 +1,160 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cssk_hr_rule_parameter_oca
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 07:42+0000\n"
+"PO-Revision-Date: 2026-12-22 07:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: cs_CZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,help:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter_value__parameter_value
+msgid ""
+"A python literal (evaluated with safe_eval), e.g. a number, tuple or dict."
+msgstr ""
+"Python literál (vyhodnocený pomocí safe_eval), např. číslo, n-tice nebo "
+"slovník."
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__code
+msgid "Code"
+msgstr "Kód"
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,help:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__code
+msgid ""
+"Code used to reference this parameter from a salary rule, via "
+"payslip.rule_parameter('code')."
+msgstr ""
+"Kód pro odkazování na tento parametr z mzdového pravidla přes "
+"payslip.rule_parameter('code')."
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#. odoo-python
+#: code:addons/l10n_cssk_hr_rule_parameter_oca/models/hr_rule_parameter.py:0
+msgid ""
+"Conflicting salary rule parameter values for '%(code)s' on %(date)s. Keep "
+"one definition or matching values for that effective date."
+msgstr ""
+"Rozporné hodnoty parametru mzdového pravidla '%(code)s' k datu %(date)s. "
+"Ponechte jednu definici nebo shodné hodnoty pro toto datum účinnosti."
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__country_id
+msgid "Country"
+msgstr "Země"
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__create_uid
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter_value__create_uid
+msgid "Created by"
+msgstr "Vytvořeno uživatelem"
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__create_date
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter_value__create_date
+msgid "Created on"
+msgstr "Vytvořeno dne"
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__description
+msgid "Description"
+msgstr "Popis"
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter_value__display_name
+msgid "Display Name"
+msgstr "Zobrazovaný název"
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter_value__date_from
+msgid "From"
+msgstr "Od"
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__id
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter_value__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__write_uid
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter_value__write_uid
+msgid "Last Updated by"
+msgstr "Naposledy upraveno uživatelem"
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__write_date
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter_value__write_date
+msgid "Last Updated on"
+msgstr "Naposledy upraveno dne"
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__name
+msgid "Name"
+msgstr "Název"
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#. odoo-python
+#: code:addons/l10n_cssk_hr_rule_parameter_oca/models/hr_rule_parameter.py:0
+msgid "No salary rule parameter found for code '%s'."
+msgstr "Nebyl nalezen žádný parametr mzdového pravidla pro kód '%s'."
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#. odoo-python
+#: code:addons/l10n_cssk_hr_rule_parameter_oca/models/hr_rule_parameter.py:0
+msgid "No value defined for rule parameter '%(code)s' at date %(date)s."
+msgstr ""
+"Pro parametr pravidla '%(code)s' není k datu %(date)s definována žádná "
+"hodnota."
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter_value__rule_parameter_id
+msgid "Rule Parameter"
+msgstr "Parametr pravidla"
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.actions.act_window,name:l10n_cssk_hr_rule_parameter_oca.hr_rule_parameter_action
+#: model:ir.ui.menu,name:l10n_cssk_hr_rule_parameter_oca.hr_rule_parameter_menu
+msgid "Rule Parameters"
+msgstr "Parametry pravidel"
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model,name:l10n_cssk_hr_rule_parameter_oca.model_hr_rule_parameter
+msgid "Salary Rule Parameter"
+msgstr "Parametr mzdového pravidla"
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model,name:l10n_cssk_hr_rule_parameter_oca.model_hr_rule_parameter_value
+msgid "Salary Rule Parameter Value"
+msgstr "Hodnota parametru mzdového pravidla"
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_hr_rule_parameter_oca.hr_rule_parameter_view_form
+msgid "Statutory source, how the value is derived..."
+msgstr "Zákonný zdroj, jak se hodnota odvozuje..."
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.constraint,message:l10n_cssk_hr_rule_parameter_oca.constraint_hr_rule_parameter_code_uniq
+msgid "Two rule parameters cannot share the same code."
+msgstr "Dva parametry pravidel nemohou mít stejný kód."
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter_value__parameter_value
+msgid "Value"
+msgstr "Hodnota"
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__parameter_value_ids
+msgid "Values"
+msgstr "Hodnoty"

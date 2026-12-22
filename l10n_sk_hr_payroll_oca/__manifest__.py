@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "Slovakia - Payroll",
-    "version": "19.0.1.31.0",
+    "version": "19.0.1.32.0",
     "category": "Human Resources/Payroll",
     "summary": "Slovak payroll rules for the payroll engine",
     "countries": ["sk"],
@@ -11,6 +11,7 @@
     "license": "AGPL-3",
     "depends": [
         "payroll",
+        "l10n_cssk_hr_rule_parameter_oca",
         "l10n_sk_hr_payroll_base",
     ],
     "data": [
@@ -27,7 +28,6 @@
         "views/hr_contract_views.xml",
         "views/hr_employee_struct_views.xml",
         "views/hr_payslip_views.xml",
-        "views/hr_rule_parameter_views.xml",
         "views/l10n_sk_tax_reconciliation_views.xml",
     ],
     "demo": [

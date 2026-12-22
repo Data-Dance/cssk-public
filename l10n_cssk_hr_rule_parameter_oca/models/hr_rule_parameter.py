@@ -1,8 +1,15 @@
 # Copyright 2026 Data Dance s.r.o.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
-# A lightweight dated rule-parameter mechanism so the Slovak salary rules can
-# reference dated statutory values (assessment-base ceiling, income-tax
-# thresholds, insurance rates, ...) that change from year to year.
+# A lightweight dated rule-parameter mechanism so the Czech and Slovak salary
+# rules can reference dated statutory values (insurance ceilings, tax
+# thresholds, rates, limits, ...) that change from year to year.
+#
+# Odoo Enterprise's hr_payroll ships this model itself; the OCA payroll engine
+# does not. Both country modules used to declare it with ``_name``, and Odoo
+# builds a fresh class for a redefinition, so with both installed the module
+# loaded last replaced the other's lookup whole: the Czech guard against last
+# year's annual values, or the Slovak refusal of conflicting rows, was lost.
+# The model lives here once; each country extends it with ``_inherit``.
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
@@ -91,6 +98,7 @@ class HrRuleParameter(models.Model):
             )
         result = safe_eval(value.parameter_value)
         if len(candidates) < 2 or candidates[1].date_from != value.date_from:
+            self._check_parameter_value(code, date, value)
             return result
         # Multiple modules or a native copy can define the same effective date.
         # Preserve equivalent legacy rows, but never let SQL tie order decide
@@ -106,6 +114,7 @@ class HrRuleParameter(models.Model):
             - value
         )
         if not peers:
+            self._check_parameter_value(code, date, value)
             return result
         expected = _parameter_value_key(result)
         if any(
@@ -120,7 +129,21 @@ class HrRuleParameter(models.Model):
                 )
                 % {"code": code, "date": value.date_from}
             )
+        # Only now, so that two conflicting rows are reported as such and the
+        # check sees a value that every row of its date agrees on.
+        self._check_parameter_value(code, date, value)
         return result
+
+    @api.model
+    def _check_parameter_value(self, code, date, value):
+        """Refuse ``value`` (an ``hr.rule.parameter.value``) for ``date``.
+
+        Called with the row the lookup picked, once any other row of the same
+        date has been found to agree with it, and before it is used. Raise to
+        refuse it; return nothing to accept it. A country extends this with
+        ``super()``: the Czech payroll refuses last year's value of a figure
+        published for each year.
+        """
 
 
 class HrRuleParameterValue(models.Model):

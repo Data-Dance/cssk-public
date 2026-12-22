@@ -15,14 +15,6 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: l10n_cz_hr_payroll_oca
-#: model:ir.model.fields,help:l10n_cz_hr_payroll_oca.field_hr_rule_parameter_value__parameter_value
-msgid ""
-"A python literal (evaluated with safe_eval), e.g. a number, tuple or dict."
-msgstr ""
-"Python literál (vyhodnotený cez safe_eval), napr. číslo, n-tica alebo "
-"slovník."
-
-#. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__l10n_cz_advances_withheld
 msgid "Advances Withheld (net of monthly credits)"
 msgstr "Zrazené preddavky (po odpočítaní mesačných zliav)"
@@ -231,20 +223,6 @@ msgid "Choose the draft payslip the settlement is paid with."
 msgstr "Vyberte návrh výplatnej pásky, s ktorou sa vyúčtovanie vyplatí."
 
 #. module: l10n_cz_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__code
-msgid "Code"
-msgstr "Kód"
-
-#. module: l10n_cz_hr_payroll_oca
-#: model:ir.model.fields,help:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__code
-msgid ""
-"Code used to reference this parameter from a salary rule, via "
-"payslip.rule_parameter('code')."
-msgstr ""
-"Kód na odkazovanie tohto parametra z mzdového pravidla cez "
-"payslip.rule_parameter('code')."
-
-#. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__company_id
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_structure__company_id
 msgid "Company"
@@ -289,7 +267,6 @@ msgstr ""
 
 #. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_structure__country_id
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__country_id
 msgid "Country"
 msgstr "Krajina"
 
@@ -306,15 +283,11 @@ msgstr ""
 
 #. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__create_uid
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__create_uid
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter_value__create_uid
 msgid "Created by"
 msgstr "Vytvoril"
 
 #. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__create_date
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__create_date
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter_value__create_date
 msgid "Created on"
 msgstr "Vytvorené"
 
@@ -634,12 +607,6 @@ msgid "Deduction"
 msgstr "Zrážka"
 
 #. module: l10n_cz_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__description
-#: model_terms:ir.ui.view,arch_db:l10n_cz_hr_payroll_oca.hr_rule_parameter_view_form
-msgid "Description"
-msgstr "Popis"
-
-#. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,help:l10n_cz_hr_payroll_oca.field_hr_employee__l10n_cz_disability
 #: model:ir.model.fields,help:l10n_cz_hr_payroll_oca.field_hr_version__l10n_cz_disability
 msgid "Determines the disability tax credit (basic / extended)."
@@ -651,8 +618,6 @@ msgstr "Určuje zľavu na dani pre invalidné osoby (základná / rozšírená).
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__display_name
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_structure__display_name
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payslip__display_name
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__display_name
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter_value__display_name
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_version__display_name
 msgid "Display Name"
 msgstr "Zobrazovaný názov"
@@ -782,11 +747,6 @@ msgid "Final Annual Tax"
 msgstr "Konečná ročná daň"
 
 #. module: l10n_cz_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter_value__date_from
-msgid "From"
-msgstr "Od"
-
-#. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__l10n_cz_education
 msgid "Further-education exams"
 msgstr "Skúšky ďalšieho vzdelávania"
@@ -873,8 +833,6 @@ msgstr "Náhrada mzdy za dovolenku"
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__id
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_structure__id
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payslip__id
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__id
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter_value__id
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_version__id
 msgid "ID"
 msgstr ""
@@ -926,15 +884,11 @@ msgstr "Stupeň invalidity"
 
 #. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__write_uid
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__write_uid
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter_value__write_uid
 msgid "Last Updated by"
 msgstr "Naposledy upravoval"
 
 #. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__write_date
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__write_date
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter_value__write_date
 msgid "Last Updated on"
 msgstr "Naposledy upravované"
 
@@ -1026,7 +980,6 @@ msgstr "Úroky z hypotéky"
 
 #. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__name
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__name
 msgid "Name"
 msgstr "Názov"
 
@@ -1039,20 +992,6 @@ msgstr "Netto"
 #: model:hr.salary.rule,name:l10n_cz_hr_payroll_oca.cz_net_salary_rule
 msgid "Net Salary"
 msgstr "Čistá mzda"
-
-#. module: l10n_cz_hr_payroll_oca
-#. odoo-python
-#: code:addons/l10n_cz_hr_payroll_oca/models/hr_rule_parameter.py:0
-msgid "No salary rule parameter found for code '%s'."
-msgstr "Pre kód '%s' sa nenašiel žiadny parameter mzdového pravidla."
-
-#. module: l10n_cz_hr_payroll_oca
-#. odoo-python
-#: code:addons/l10n_cz_hr_payroll_oca/models/hr_rule_parameter.py:0
-msgid "No value defined for rule parameter '%(code)s' at date %(date)s."
-msgstr ""
-"Pre parameter pravidla '%(code)s' nie je definovaná hodnota k dátumu "
-"%(date)s."
 
 #. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__l10n_cz_nontaxable_total
@@ -1235,27 +1174,6 @@ msgid ""
 msgstr ""
 "Zrušené konsolidačným balíčkom 2024 - eviduje sa len na dokumentačné účely, "
 "pre roky >= 2024 sa NEODPOČÍTAVA."
-
-#. module: l10n_cz_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter_value__rule_parameter_id
-msgid "Rule Parameter"
-msgstr "Parameter pravidla"
-
-#. module: l10n_cz_hr_payroll_oca
-#: model:ir.actions.act_window,name:l10n_cz_hr_payroll_oca.hr_rule_parameter_action
-#: model:ir.ui.menu,name:l10n_cz_hr_payroll_oca.hr_rule_parameter_menu
-msgid "Rule Parameters"
-msgstr "Parametre pravidiel"
-
-#. module: l10n_cz_hr_payroll_oca
-#: model:ir.model,name:l10n_cz_hr_payroll_oca.model_hr_rule_parameter
-msgid "Salary Rule Parameter"
-msgstr "Parameter mzdového pravidla"
-
-#. module: l10n_cz_hr_payroll_oca
-#: model:ir.model,name:l10n_cz_hr_payroll_oca.model_hr_rule_parameter_value
-msgid "Salary Rule Parameter Value"
-msgstr "Hodnota parametra mzdového pravidla"
 
 #. module: l10n_cz_hr_payroll_oca
 #: model:ir.model,name:l10n_cz_hr_payroll_oca.model_hr_payroll_structure
@@ -1515,11 +1433,6 @@ msgstr ""
 "(platené)"
 
 #. module: l10n_cz_hr_payroll_oca
-#: model:ir.model.constraint,message:l10n_cz_hr_payroll_oca.constraint_hr_rule_parameter_code_uniq
-msgid "Two rule parameters cannot share the same code."
-msgstr "Dva parametre pravidiel nemôžu mať rovnaký kód."
-
-#. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__l10n_cz_union_dues
 msgid "Union dues"
 msgstr "Odborové príspevky"
@@ -1545,22 +1458,12 @@ msgstr ""
 "žiadne dieťa; so záznamami výplatná páska počíta ich, mesiac po mesiaci."
 
 #. module: l10n_cz_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter_value__parameter_value
-msgid "Value"
-msgstr "Hodnota"
-
-#. module: l10n_cz_hr_payroll_oca
 #: model:ir.model.fields,help:l10n_cz_hr_payroll_oca.field_hr_payroll_cz_annual_tax_recon__l10n_cz_gifts
 msgid ""
 "Value of donations; deductible from 1 000 CZK / 2 % of the base up to 30 % "
 "of the base."
 msgstr ""
 "Hodnota darov; odpočítateľné od 1 000 CZK / 2 % základu až do 30 % základu."
-
-#. module: l10n_cz_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_cz_hr_payroll_oca.field_hr_rule_parameter__parameter_value_ids
-msgid "Values"
-msgstr "Hodnoty"
 
 #. module: l10n_cz_hr_payroll_oca
 #: model:hr.salary.rule,name:l10n_cz_hr_payroll_oca.cz_garnishment_rule

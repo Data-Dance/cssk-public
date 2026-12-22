@@ -1,4 +1,3 @@
-from . import hr_rule_parameter
 from . import hr_payroll_structure_form
 from . import hr_version
 from . import hr_payroll_structure

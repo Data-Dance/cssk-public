@@ -21,10 +21,10 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_hr_payroll_oca``
-- **Version:** 19.0.1.27.0
+- **Version:** 19.0.1.28.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
-- **Requires:** ``l10n_cz_hr_payroll_base``, ``payroll``
+- **Requires:** ``l10n_cz_hr_payroll_base``, ``payroll``, ``l10n_cssk_hr_rule_parameter_oca``
 
 Documentation
 =============
