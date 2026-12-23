@@ -14,6 +14,25 @@ Carry-over to 18.0
 - TaxPointDate export/import (2026-09-28). On 18.0 ``taxable_supply_date``
   comes from the country modules, not core — check it exists before porting.
 
+[19.0.1.4.5] — 2026-12-23
+-------------------------
+
+Fixed
+~~~~~
+
+- **A document that leaves the supplier's country code empty was imported with
+  the reverse-charge tax.** Some Slovak programs give only the country's name.
+  The new partner then had no country, so no domestic fiscal position, and the
+  line took whichever tax of its rate came first: a bill of 861 came to 700.
+  The country is now taken from the CZ or SK VAT number, also for a partner
+  that already exists without one.
+
+Added
+~~~~~
+
+- The import says so in the chatter when the bill's total differs from the
+  amount due in the document.
+
 [19.0.1.4.4] — 2026-12-04
 -------------------------
 

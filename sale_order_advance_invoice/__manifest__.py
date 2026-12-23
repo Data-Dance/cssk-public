@@ -1,6 +1,6 @@
 {
     "name": "Sale Order Advance Invoice",
-    "version": "19.0.2.9.0",
+    "version": "19.0.2.10.0",
     "summary": "Advance invoices (proforma) with tax documents on received payments",
     "description": """
 Advance Invoices

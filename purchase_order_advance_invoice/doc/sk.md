@@ -1,7 +1,7 @@
 ---
 title: Prijaté zálohové faktúry (nákup)
 summary: Zálohová faktúra od dodávateľa ako nákupný doklad, jej úhrada, faktúra dodávateľa k prijatej platbe a odpočet preddavku na konečnej faktúre.
-verified: 19.0.1.3.0
+verified: 19.0.1.4.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -148,6 +148,13 @@ Odpočet je:
 
 Odpočíta sa len to, čo ešte ostáva. Faktúra po skoršom odpočte berie najprv
 pokrytú časť a riadky faktúr k platbe kopíruje len v ich zostávajúcej výške.
+
+**Stav odpočítania** na preddavku a v zozname prijatých zálohových faktúr
+ukazuje, koľko zo zaplateného preddavku odpočítali konečné faktúry:
+*Neodpočítané*, *Čiastočne odpočítané* alebo *Plne odpočítané*. Počítajú sa
+len zaúčtované faktúry. Faktúra v koncepte ešte nič neodpočítala a zrušením
+faktúry alebo jej vrátením do konceptu sa odpočet vráti. Zoznam sa dá podľa
+stavu filtrovať aj zoskupiť.
 
 ## Urgovanie dodávateľa {#chasing}
 

@@ -1,7 +1,7 @@
 ---
 title: Přijaté zálohové faktury (nákup)
 summary: Zálohová faktura od dodavatele jako nákupní doklad, její úhrada, daňový doklad dodavatele k přijaté platbě a odečtení zálohy na konečné faktuře.
-verified: 19.0.1.3.0
+verified: 19.0.1.4.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -142,6 +142,12 @@ Odpočet je:
 
 Odečte se jen to, co ještě zbývá. Faktura po dřívějším odpočtu bere nejprve
 pokrytou část a řádky daňových dokladů kopíruje jen v jejich zbývající výši.
+
+**Stav odečtení** na záloze a v seznamu přijatých zálohových faktur ukazuje,
+kolik ze zaplacené zálohy odečetly konečné faktury: *Neodečteno*, *Částečně
+odečteno* nebo *Plně odečteno*. Počítají se jen zaúčtované faktury. Faktura
+v konceptu zatím nic neodečetla a zrušením faktury nebo jejím vrácením do
+konceptu se odpočet vrátí. Seznam lze podle stavu filtrovat i seskupit.
 
 ## Urgování dodavatele {#chasing}
 

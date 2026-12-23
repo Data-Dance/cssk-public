@@ -143,6 +143,8 @@ The deduction is:
 
 Only what is still left is deducted. A bill that comes after an earlier deduction takes the documented part first and copies the tax documents' lines only for what of them is left.
 
+**Deduction Status** on the advance and in the list of received advance invoices shows how much of the paid advance final bills have deducted: *Not Deducted*, *Partly Deducted* or *Fully Deducted*. Only posted bills count. A bill in draft has deducted nothing yet, and cancelling the bill or resetting it to draft gives the deduction back. The list can be filtered and grouped by it.
+
 Chasing the supplier
 ======================
 
@@ -165,7 +167,7 @@ Module facts
 ============
 
 - **Technical name:** ``purchase_order_advance_invoice``
-- **Version:** 19.0.1.3.0
+- **Version:** 19.0.1.4.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``purchase``, ``account``, ``l10n_cssk_core``

@@ -84,6 +84,24 @@ class PurchaseOrder(models.Model):
         compute="_compute_advance_deducted_amount",
         help="Amount already deducted on final vendor bills.",
     )
+    advance_deduction_line_ids = fields.One2many(
+        "account.move.line",
+        "advance_deduction_order_id",
+        string="Deduction Lines",
+        help="Lines of final vendor bills that deduct this advance.",
+    )
+    advance_invoice_deduction_status = fields.Selection(
+        selection=[
+            ("none", "Not Deducted"),
+            ("partially", "Partly Deducted"),
+            ("fully", "Fully Deducted"),
+        ],
+        string="Deduction Status",
+        compute="_compute_advance_invoice_deduction_status",
+        store=True,
+        help="How much of the paid advance posted final vendor bills have "
+        "deducted. A draft bill has deducted nothing yet.",
+    )
     advance_invoice_long_term = fields.Boolean(
         string="Long-term Advance",
         help="Books the net advance on the long-term account when the "
@@ -227,6 +245,66 @@ class PurchaseOrder(models.Model):
                 order.advance_invoice_accounting_status = "waiting"
             else:
                 order.advance_invoice_accounting_status = "accounted"
+
+    @api.depends(
+        "is_advance_invoice",
+        "state",
+        "amount_paid",
+        "advance_tax_doc_ids.state",
+        "advance_deduction_line_ids.parent_state",
+        "advance_deduction_line_ids.price_total",
+    )
+    def _compute_advance_invoice_deduction_status(self):
+        """Whether posted final bills have deducted the advance that was paid.
+
+        Unlike ``_advance_deducted_amount_now``, which also counts draft bills
+        so that nothing is deducted twice, this reads booked bills only: an
+        advance is deducted once the bill deducting it is posted.
+        """
+        for order in self:
+            if not order.is_advance_invoice or order.state == "cancel":
+                order.advance_invoice_deduction_status = False
+                continue
+            lines = order._advance_posted_deduction_lines()
+            order.advance_invoice_deduction_status = (
+                order._advance_deduction_status_for(
+                    -sum(lines.mapped("price_total")),
+                    order.amount_paid,
+                    len(lines) + len(order._advance_posted_tax_doc_lines()),
+                )
+            )
+
+    def _advance_posted_deduction_lines(self):
+        self.ensure_one()
+        return self.advance_deduction_line_ids.filtered(
+            lambda line: line.parent_state == "posted"
+            and line.display_type == "product"
+            and line.move_id.move_type == "in_invoice"
+        )
+
+    def _advance_posted_tax_doc_lines(self):
+        self.ensure_one()
+        return self.advance_tax_doc_ids.filtered(
+            lambda doc: doc.state == "posted"
+        ).invoice_line_ids.filtered(
+            lambda line: line.display_type == "product"
+        )
+
+    def _advance_deduction_status_for(self, deducted, paid, line_count):
+        """``none`` / ``partially`` / ``fully`` for a deducted and a paid gross.
+
+        A deduction repeats the tax documents' net at their taxes, line by
+        line, so its gross can miss theirs by half a rounding unit per line
+        involved: that much is not a part left to deduct.
+        """
+        self.ensure_one()
+        currency = self.currency_id
+        if currency.compare_amounts(deducted, 0.0) <= 0:
+            return "none"
+        tolerance = currency.rounding / 2.0 * line_count
+        if currency.compare_amounts(paid - deducted, tolerance) <= 0:
+            return "fully"
+        return "partially"
 
     @api.depends("advance_invoice_paid_date", "company_id")
     def _compute_advance_invoice_expected_doc_date(self):

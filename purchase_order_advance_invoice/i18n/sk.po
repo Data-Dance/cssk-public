@@ -280,10 +280,21 @@ msgid "Deducted Amount"
 msgstr "Odpočítaná suma"
 
 #. module: purchase_order_advance_invoice
+#: model:ir.model.fields,field_description:purchase_order_advance_invoice.field_purchase_order__advance_deduction_line_ids
+msgid "Deduction Lines"
+msgstr "Riadky odpočtu"
+
+#. module: purchase_order_advance_invoice
 #. odoo-python
 #: code:addons/purchase_order_advance_invoice/models/purchase_order.py:0
 msgid "Deduction of advance %(name)s"
 msgstr "Odpočet preddavku %(name)s"
+
+#. module: purchase_order_advance_invoice
+#: model:ir.model.fields,field_description:purchase_order_advance_invoice.field_purchase_order__advance_invoice_deduction_status
+#: model_terms:ir.ui.view,arch_db:purchase_order_advance_invoice.purchase_order_advance_search
+msgid "Deduction Status"
+msgstr "Stav odpočítania"
 
 #. module: purchase_order_advance_invoice
 #: model:ir.model.fields,field_description:purchase_order_advance_invoice.field_account_move__display_name
@@ -304,9 +315,24 @@ msgid "Document Date"
 msgstr "Dátum dokladu"
 
 #. module: purchase_order_advance_invoice
+#: model:ir.model.fields.selection,name:purchase_order_advance_invoice.selection__purchase_order__advance_invoice_deduction_status__fully
+#: model_terms:ir.ui.view,arch_db:purchase_order_advance_invoice.purchase_order_advance_search
+msgid "Fully Deducted"
+msgstr "Plne odpočítané"
+
+#. module: purchase_order_advance_invoice
 #: model:ir.model.fields.selection,name:purchase_order_advance_invoice.selection__purchase_order__advance_invoice_payment_status__paid_fully
 msgid "Fully Paid"
 msgstr "Plne uhradené"
+
+#. module: purchase_order_advance_invoice
+#: model:ir.model.fields,help:purchase_order_advance_invoice.field_purchase_order__advance_invoice_deduction_status
+msgid ""
+"How much of the paid advance posted final vendor bills have deducted. A "
+"draft bill has deducted nothing yet."
+msgstr ""
+"Koľko zo zaplateného preddavku odpočítali zaúčtované konečné prijaté "
+"faktúry. Faktúra v stave návrh ešte nič neodpočítala."
 
 #. module: purchase_order_advance_invoice
 #: model:ir.model.fields,field_description:purchase_order_advance_invoice.field_account_move__id
@@ -359,6 +385,12 @@ msgid "Last Updated on"
 msgstr "Naposledy upravené dňa"
 
 #. module: purchase_order_advance_invoice
+#: model:ir.model.fields,help:purchase_order_advance_invoice.field_purchase_order__advance_deduction_line_ids
+msgid "Lines of final vendor bills that deduct this advance."
+msgstr ""
+"Riadky konečných prijatých faktúr, ktoré odpočítavajú tento preddavok."
+
+#. module: purchase_order_advance_invoice
 #: model_terms:ir.ui.view,arch_db:purchase_order_advance_invoice.view_purchase_advance_payment_link_wizard_form
 msgid "Link"
 msgstr "Prepojiť"
@@ -401,6 +433,12 @@ msgstr "Čisté poskytnuté preddavky (napr. 314000); voliteľný dlhodobý vari
 #: code:addons/purchase_order_advance_invoice/models/purchase_order.py:0
 msgid "New"
 msgstr "Nové"
+
+#. module: purchase_order_advance_invoice
+#: model:ir.model.fields.selection,name:purchase_order_advance_invoice.selection__purchase_order__advance_invoice_deduction_status__none
+#: model_terms:ir.ui.view,arch_db:purchase_order_advance_invoice.purchase_order_advance_search
+msgid "Not Deducted"
+msgstr "Neodpočítané"
 
 #. module: purchase_order_advance_invoice
 #: model:ir.model.fields.selection,name:purchase_order_advance_invoice.selection__purchase_order__advance_invoice_payment_status__none
@@ -474,6 +512,12 @@ msgstr "Nadradená objednávka"
 #: model:ir.model.fields.selection,name:purchase_order_advance_invoice.selection__purchase_order__advance_invoice_payment_status__paid_partially
 msgid "Partially Paid"
 msgstr "Čiastočne uhradené"
+
+#. module: purchase_order_advance_invoice
+#: model:ir.model.fields.selection,name:purchase_order_advance_invoice.selection__purchase_order__advance_invoice_deduction_status__partially
+#: model_terms:ir.ui.view,arch_db:purchase_order_advance_invoice.purchase_order_advance_search
+msgid "Partly Deducted"
+msgstr "Čiastočne odpočítané"
 
 #. module: purchase_order_advance_invoice
 #. odoo-python

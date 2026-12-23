@@ -563,8 +563,13 @@ class AccountEdiXmlISDOC(models.AbstractModel):
         party_node = tree.find(f'{q(party_tag)}/{q("Party")}')
         partner_logs = []
         if party_node is not None:
-            partner, partner_logs = self._import_isdoc_partner(
-                invoice.company_id, self._import_isdoc_party_vals(party_node))
+            party_vals = self._import_isdoc_party_vals(party_node)
+            partner, partner_logs = self._import_isdoc_partner(invoice.company_id, party_vals)
+            country_code = party_vals['postal_address']['country_code']
+            if partner and not partner.country_id and country_code:
+                # Core fills it only where the whole address is empty.
+                partner.country_id = self.env['res.country'].search(
+                    [('code', '=', country_code.upper())], limit=1)
             invoice.partner_id = partner.id  # set before lines/bank so they resolve correctly
 
         # ==== Currency, dates ====
@@ -619,15 +624,39 @@ class AccountEdiXmlISDOC(models.AbstractModel):
         # flips to the company, resolving to empty).
         self._import_isdoc_bank(invoice, tree)
 
-        return logs + partner_logs + currency_logs + line_logs
+        return logs + partner_logs + currency_logs + line_logs + self._import_isdoc_check_total(invoice, tree)
+
+    def _import_isdoc_check_total(self, invoice, tree):
+        """ A log line when the bill does not come to what the document says.
+        A cent or two is rounding; more is usually a wrong tax. """
+        q = self._q
+        payable = tree.findtext(f'{q("LegalMonetaryTotal")}/{q("PayableAmount")}')
+        if not payable:
+            return []
+        currency = invoice.currency_id
+        # Not amount_total: the tax lines are made only when the import ends.
+        total = (invoice.tax_totals or {}).get('total_amount_currency', 0.0)
+        if abs(total - float(payable)) < 3 * currency.rounding:
+            return []
+        return [_(
+            "The total here is %(total)s, but the document says %(payable)s. Check the taxes.",
+            total=currency.format(total), payable=currency.format(float(payable)))]
 
     def _import_isdoc_party_vals(self, party_node):
         q = self._q
         street = (party_node.findtext(f'{q("PostalAddress")}/{q("StreetName")}') or '').strip()
         building = (party_node.findtext(f'{q("PostalAddress")}/{q("BuildingNumber")}') or '').strip()
+        vat = party_node.findtext(f'{q("PartyTaxScheme")}/{q("CompanyID")}')
+        country_code = (party_node.findtext(
+            f'{q("PostalAddress")}/{q("Country")}/{q("IdentificationCode")}') or '').strip()
+        if not country_code and re.match(r'(CZ|SK)\d', vat or ''):
+            # Some issuers leave the code empty and give only the country's
+            # name. A partner without a country gets no domestic fiscal
+            # position, and the line then takes any tax of its rate.
+            country_code = vat[:2]
         return {
             'name': party_node.findtext(f'{q("PartyName")}/{q("Name")}'),
-            'vat': party_node.findtext(f'{q("PartyTaxScheme")}/{q("CompanyID")}'),
+            'vat': vat,
             # IČO: PartyIdentification/ID is the identifikační číslo, with
             # CatalogFirmIdentification as the alternative carrier.
             'company_registry': (
@@ -637,8 +666,7 @@ class AccountEdiXmlISDOC(models.AbstractModel):
             'phone': party_node.findtext(f'{q("Contact")}/{q("Telephone")}'),
             'email': party_node.findtext(f'{q("Contact")}/{q("ElectronicMail")}'),
             'postal_address': {
-                'country_code': party_node.findtext(
-                    f'{q("PostalAddress")}/{q("Country")}/{q("IdentificationCode")}'),
+                'country_code': country_code,
                 'street': (street + ' ' + building).strip(),
                 'city': party_node.findtext(f'{q("PostalAddress")}/{q("CityName")}'),
                 'zip': party_node.findtext(f'{q("PostalAddress")}/{q("PostalZone")}'),

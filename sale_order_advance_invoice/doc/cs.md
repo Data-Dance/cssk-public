@@ -1,7 +1,7 @@
 ---
 title: Zálohové faktury (prodej)
 summary: Zálohová faktura jako samostatný doklad, daňový doklad ke každé přijaté platbě a odečtení zálohy na vyúčtovací faktuře.
-verified: 19.0.2.9.0
+verified: 19.0.2.10.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -224,6 +224,13 @@ například proto, že nic nebylo dodáno, Odoo oznámí, že není co fakturova
 doklady, a stejně tak část plnění, kterou záloha uhradila. Jen zbytek plnění
 se přepočte kurzem vyúčtovací faktury. Plně předplacené plnění tak vyjde
 s nulovou DPH a na pohledávce nic nezůstane, jak vyžaduje § 37a.
+
+**Stav odečtení.** Seznam záloh i samotná záloha ukazují, zda vyúčtovací
+faktury odečetly to, co bylo přijato: *Neodečteno*, *Částečně odečteno* nebo
+*Plně odečteno*. Počítají se jen zaúčtované faktury. Faktura v konceptu
+zatím nic neodečetla a zrušením vyúčtovací faktury, jejím vrácením do
+konceptu nebo dobropisem se odpočet vrátí. Seznam lze podle stavu filtrovat
+i seskupit.
 
 ## Zálohy bez objednávky {#standalone}
 

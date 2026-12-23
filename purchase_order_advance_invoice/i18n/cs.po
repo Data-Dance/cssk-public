@@ -282,10 +282,21 @@ msgid "Deducted Amount"
 msgstr "Odečtená částka"
 
 #. module: purchase_order_advance_invoice
+#: model:ir.model.fields,field_description:purchase_order_advance_invoice.field_purchase_order__advance_deduction_line_ids
+msgid "Deduction Lines"
+msgstr "Řádky odpočtu"
+
+#. module: purchase_order_advance_invoice
 #. odoo-python
 #: code:addons/purchase_order_advance_invoice/models/purchase_order.py:0
 msgid "Deduction of advance %(name)s"
 msgstr "Odpočet zálohy %(name)s"
+
+#. module: purchase_order_advance_invoice
+#: model:ir.model.fields,field_description:purchase_order_advance_invoice.field_purchase_order__advance_invoice_deduction_status
+#: model_terms:ir.ui.view,arch_db:purchase_order_advance_invoice.purchase_order_advance_search
+msgid "Deduction Status"
+msgstr "Stav odečtení"
 
 #. module: purchase_order_advance_invoice
 #: model:ir.model.fields,field_description:purchase_order_advance_invoice.field_account_move__display_name
@@ -306,9 +317,24 @@ msgid "Document Date"
 msgstr "Datum dokladu"
 
 #. module: purchase_order_advance_invoice
+#: model:ir.model.fields.selection,name:purchase_order_advance_invoice.selection__purchase_order__advance_invoice_deduction_status__fully
+#: model_terms:ir.ui.view,arch_db:purchase_order_advance_invoice.purchase_order_advance_search
+msgid "Fully Deducted"
+msgstr "Plně odečteno"
+
+#. module: purchase_order_advance_invoice
 #: model:ir.model.fields.selection,name:purchase_order_advance_invoice.selection__purchase_order__advance_invoice_payment_status__paid_fully
 msgid "Fully Paid"
 msgstr "Plně uhrazeno"
+
+#. module: purchase_order_advance_invoice
+#: model:ir.model.fields,help:purchase_order_advance_invoice.field_purchase_order__advance_invoice_deduction_status
+msgid ""
+"How much of the paid advance posted final vendor bills have deducted. A "
+"draft bill has deducted nothing yet."
+msgstr ""
+"Kolik ze zaplacené zálohy odečetly zaúčtované konečné přijaté faktury. "
+"Faktura ve stavu návrh zatím nic neodečetla."
 
 #. module: purchase_order_advance_invoice
 #: model:ir.model.fields,field_description:purchase_order_advance_invoice.field_account_move__id
@@ -361,6 +387,11 @@ msgid "Last Updated on"
 msgstr "Naposledy upraveno dne"
 
 #. module: purchase_order_advance_invoice
+#: model:ir.model.fields,help:purchase_order_advance_invoice.field_purchase_order__advance_deduction_line_ids
+msgid "Lines of final vendor bills that deduct this advance."
+msgstr "Řádky konečných přijatých faktur, které odečítají tuto zálohu."
+
+#. module: purchase_order_advance_invoice
 #: model_terms:ir.ui.view,arch_db:purchase_order_advance_invoice.view_purchase_advance_payment_link_wizard_form
 msgid "Link"
 msgstr "Propojit"
@@ -403,6 +434,12 @@ msgstr "Čisté poskytnuté zálohy (např. 314000); volitelná dlouhodobá vari
 #: code:addons/purchase_order_advance_invoice/models/purchase_order.py:0
 msgid "New"
 msgstr "Nový"
+
+#. module: purchase_order_advance_invoice
+#: model:ir.model.fields.selection,name:purchase_order_advance_invoice.selection__purchase_order__advance_invoice_deduction_status__none
+#: model_terms:ir.ui.view,arch_db:purchase_order_advance_invoice.purchase_order_advance_search
+msgid "Not Deducted"
+msgstr "Neodečteno"
 
 #. module: purchase_order_advance_invoice
 #: model:ir.model.fields.selection,name:purchase_order_advance_invoice.selection__purchase_order__advance_invoice_payment_status__none
@@ -476,6 +513,12 @@ msgstr "Nadřazená objednávka"
 #: model:ir.model.fields.selection,name:purchase_order_advance_invoice.selection__purchase_order__advance_invoice_payment_status__paid_partially
 msgid "Partially Paid"
 msgstr "Částečně uhrazeno"
+
+#. module: purchase_order_advance_invoice
+#: model:ir.model.fields.selection,name:purchase_order_advance_invoice.selection__purchase_order__advance_invoice_deduction_status__partially
+#: model_terms:ir.ui.view,arch_db:purchase_order_advance_invoice.purchase_order_advance_search
+msgid "Partly Deducted"
+msgstr "Částečně odečteno"
 
 #. module: purchase_order_advance_invoice
 #. odoo-python

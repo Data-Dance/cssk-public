@@ -1,7 +1,7 @@
 ---
 title: Advance Invoices (Sales)
 summary: Advance (proforma) invoices as their own documents, a tax document for every payment received on them, and the deduction of the advance on the final invoice.
-verified: 19.0.2.9.0
+verified: 19.0.2.10.0
 ---
 
 ## What it is for {#purpose}
@@ -229,6 +229,13 @@ were declared at, and so is the part of the supply the advance paid for. Only
 the rest of the supply is converted at the final invoice's rate. A fully
 prepaid supply therefore nets to zero VAT and leaves nothing on the
 receivable, as § 37a requires for the Czech Republic.
+
+**Deduction Status.** The advance list and the advance itself show whether
+final invoices have deducted what was received: *Not Deducted*, *Partly
+Deducted* or *Fully Deducted*. Only posted invoices count. An invoice in
+draft has deducted nothing yet, and cancelling the final invoice, resetting
+it to draft or crediting it gives the deduction back. The list can be
+filtered and grouped by it.
 
 ## Advances without an order {#standalone}
 

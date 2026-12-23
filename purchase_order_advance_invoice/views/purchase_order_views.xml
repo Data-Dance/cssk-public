@@ -66,6 +66,10 @@
                     invisible="not is_advance_invoice"
                 />
                 <field
+                    name="advance_invoice_deduction_status"
+                    invisible="not is_advance_invoice"
+                />
+                <field
                     name="amount_paid"
                     invisible="not is_advance_invoice"
                 />
@@ -111,6 +115,14 @@
                     decoration-success="advance_invoice_accounting_status == 'accounted'"
                     decoration-warning="advance_invoice_accounting_status == 'waiting'"
                 />
+                <field
+                    name="advance_invoice_deduction_status"
+                    widget="badge"
+                    optional="show"
+                    decoration-muted="advance_invoice_deduction_status == 'none'"
+                    decoration-warning="advance_invoice_deduction_status == 'partially'"
+                    decoration-success="advance_invoice_deduction_status == 'fully'"
+                />
                 <field name="advance_invoice_expected_doc_date" optional="show" />
                 <field name="currency_id" column_invisible="1" />
             </list>
@@ -140,6 +152,22 @@
                     name="unpaid"
                     domain="[('advance_invoice_payment_status', 'in', ('none', 'paid_partially'))]"
                 />
+                <separator />
+                <filter
+                    string="Not Deducted"
+                    name="not_deducted"
+                    domain="[('advance_invoice_deduction_status', '=', 'none')]"
+                />
+                <filter
+                    string="Partly Deducted"
+                    name="partly_deducted"
+                    domain="[('advance_invoice_deduction_status', '=', 'partially')]"
+                />
+                <filter
+                    string="Fully Deducted"
+                    name="fully_deducted"
+                    domain="[('advance_invoice_deduction_status', '=', 'fully')]"
+                />
                 <group>
                     <filter
                         string="Supplier"
@@ -150,6 +178,11 @@
                         string="Payment Status"
                         name="groupby_payment_status"
                         context="{'group_by': 'advance_invoice_payment_status'}"
+                    />
+                    <filter
+                        string="Deduction Status"
+                        name="groupby_deduction_status"
+                        context="{'group_by': 'advance_invoice_deduction_status'}"
                     />
                 </group>
             </search>

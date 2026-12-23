@@ -11,10 +11,28 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
 
+- the stored *Deduction Status* (``advance_invoice_deduction_status``, its
+  compute, the list column, filters and tests) — 19.0.1.4.0.
 - journal names per language in ``_apply_purchase_advance_setup`` —
   19.0.1.2.2.
 - the per-language ``name`` in ``create_accounts`` (helpers in ``tools.py``,
   used by ``_apply_purchase_advance_setup``) — 19.0.1.2.1.
+
+[19.0.1.4.0] — 2026-12-23
+-------------------------
+
+Added
+~~~~~
+
+- **Deduction Status on a received advance**
+  (``advance_invoice_deduction_status``: *Not Deducted* / *Partly Deducted* /
+  *Fully Deducted*), stored, next to the payment and accounting status in the
+  list and on the form, with filters and a grouping. It compares what posted
+  final bills deducted with what was paid; a draft or cancelled bill deducts
+  nothing. Empty on a cancelled advance. *Deducted Amount* is unchanged and
+  still counts draft bills, so that nothing is deducted twice.
+- ``_compute_advance_invoice_deduction_status`` can be extended with
+  ``super()``, as ``_compute_advance_invoice_payment_status`` can.
 
 [19.0.1.3.0] — 2026-12-03
 -------------------------

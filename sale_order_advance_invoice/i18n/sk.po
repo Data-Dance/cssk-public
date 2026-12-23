@@ -243,6 +243,7 @@ msgstr "Dátum splatnosti zaúčtovania"
 
 #. module: sale_order_advance_invoice
 #: model:ir.model.fields,field_description:sale_order_advance_invoice.field_sale_order__advance_invoice_accounting_status
+#: model_terms:ir.ui.view,arch_db:sale_order_advance_invoice.view_advance_invoice_search
 msgid "Accounting Status"
 msgstr "Stav zaúčtovania"
 
@@ -507,6 +508,12 @@ msgid "Date Paid"
 msgstr "Dátum úhrady"
 
 #. module: sale_order_advance_invoice
+#: model:ir.model.fields,field_description:sale_order_advance_invoice.field_sale_order__advance_invoice_deduction_status
+#: model_terms:ir.ui.view,arch_db:sale_order_advance_invoice.view_advance_invoice_search
+msgid "Deduction Status"
+msgstr "Stav odpočítania"
+
+#. module: sale_order_advance_invoice
 #: model:ir.model.fields,field_description:sale_order_advance_invoice.field_account_move__display_name
 #: model:ir.model.fields,field_description:sale_order_advance_invoice.field_account_move_line__display_name
 #: model:ir.model.fields,field_description:sale_order_advance_invoice.field_account_move_link_advance_invoice_wizard__display_name
@@ -562,6 +569,12 @@ msgid "Full amount"
 msgstr "Celá suma"
 
 #. module: sale_order_advance_invoice
+#: model:ir.model.fields.selection,name:sale_order_advance_invoice.selection__sale_order__advance_invoice_deduction_status__fully
+#: model_terms:ir.ui.view,arch_db:sale_order_advance_invoice.view_advance_invoice_search
+msgid "Fully Deducted"
+msgstr "Plne odpočítané"
+
+#. module: sale_order_advance_invoice
 #: model:ir.model.fields.selection,name:sale_order_advance_invoice.selection__sale_order__advance_invoice_payment_status__paid_fully
 msgid "Fully Paid"
 msgstr "Plne uhradené"
@@ -570,6 +583,15 @@ msgstr "Plne uhradené"
 #: model:ir.model.fields,field_description:sale_order_advance_invoice.field_sale_advance_invoice_wizard__has_advance_invoices
 msgid "Has Advance Invoices"
 msgstr "Má zálohové faktúry"
+
+#. module: sale_order_advance_invoice
+#: model:ir.model.fields,help:sale_order_advance_invoice.field_sale_order__advance_invoice_deduction_status
+msgid ""
+"How much of the advance received posted final invoices have deducted. A "
+"draft invoice has deducted nothing yet."
+msgstr ""
+"Koľko z prijatého preddavku odpočítali zaúčtované konečné faktúry. Faktúra v"
+" stave návrh ešte nič neodpočítala."
 
 #. module: sale_order_advance_invoice
 #: model:ir.model.fields,field_description:sale_order_advance_invoice.field_account_move__id
@@ -652,6 +674,14 @@ msgstr "Naposledy upravil"
 #: model:ir.model.fields,field_description:sale_order_advance_invoice.field_sale_order_manual_transfer_link_wizard__write_date
 msgid "Last Updated on"
 msgstr "Naposledy upravené dňa"
+
+#. module: sale_order_advance_invoice
+#: model:ir.model.fields,help:sale_order_advance_invoice.field_sale_order__advance_tracking_line_ids
+msgid ""
+"Lines on the advanced order through which final invoices deduct this "
+"advance."
+msgstr ""
+"Riadky objednávky, cez ktoré konečné faktúry odpočítavajú tento preddavok."
 
 #. module: sale_order_advance_invoice
 #: model_terms:ir.ui.view,arch_db:sale_order_advance_invoice.view_account_move_link_advance_invoice_wizard_form
@@ -750,6 +780,12 @@ msgid "No unpaid amount remains to be invoiced."
 msgstr "Nezostáva žiadna neuhradená suma na fakturáciu."
 
 #. module: sale_order_advance_invoice
+#: model:ir.model.fields.selection,name:sale_order_advance_invoice.selection__sale_order__advance_invoice_deduction_status__none
+#: model_terms:ir.ui.view,arch_db:sale_order_advance_invoice.view_advance_invoice_search
+msgid "Not Deducted"
+msgstr "Neodpočítané"
+
+#. module: sale_order_advance_invoice
 #: model:ir.model.fields.selection,name:sale_order_advance_invoice.selection__sale_order__advance_invoice_payment_status__none
 msgid "Not Paid"
 msgstr "Neuhradené"
@@ -800,6 +836,12 @@ msgid "Partially Paid"
 msgstr "Čiastočne uhradené"
 
 #. module: sale_order_advance_invoice
+#: model:ir.model.fields.selection,name:sale_order_advance_invoice.selection__sale_order__advance_invoice_deduction_status__partially
+#: model_terms:ir.ui.view,arch_db:sale_order_advance_invoice.view_advance_invoice_search
+msgid "Partly Deducted"
+msgstr "Čiastočne odpočítané"
+
+#. module: sale_order_advance_invoice
 #: model:ir.model.fields,field_description:sale_order_advance_invoice.field_account_move_link_advance_invoice_wizard__partner_id
 msgid "Partner"
 msgstr "Partner"
@@ -845,6 +887,7 @@ msgstr "QR kód platby"
 
 #. module: sale_order_advance_invoice
 #: model:ir.model.fields,field_description:sale_order_advance_invoice.field_sale_order__advance_invoice_payment_status
+#: model_terms:ir.ui.view,arch_db:sale_order_advance_invoice.view_advance_invoice_search
 msgid "Payment Status"
 msgstr "Stav úhrady"
 
@@ -1148,6 +1191,11 @@ msgstr "Táto platba je už prepojená s objednávkou."
 #: model_terms:ir.ui.view,arch_db:sale_order_advance_invoice.view_advance_invoice_list
 msgid "Total"
 msgstr "Celkom"
+
+#. module: sale_order_advance_invoice
+#: model:ir.model.fields,field_description:sale_order_advance_invoice.field_sale_order__advance_tracking_line_ids
+msgid "Tracking Lines"
+msgstr "Sledovacie riadky"
 
 #. module: sale_order_advance_invoice
 #: model:ir.model.fields,help:sale_order_advance_invoice.field_sale_order__advance_invoice_qr_code_method

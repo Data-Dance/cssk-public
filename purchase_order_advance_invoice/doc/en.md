@@ -1,7 +1,7 @@
 ---
 title: Received Advance Invoices (Purchase)
 summary: Suppliers' advance (proforma) invoices as purchase documents, the payment to them, the supplier's tax document on that payment and the deduction on the final bill.
-verified: 19.0.1.3.0
+verified: 19.0.1.4.0
 ---
 
 ## What it is for {#purpose}
@@ -148,6 +148,13 @@ The deduction is:
 Only what is still left is deducted. A bill that comes after an earlier
 deduction takes the documented part first and copies the tax documents' lines
 only for what of them is left.
+
+**Deduction Status** on the advance and in the list of received advance
+invoices shows how much of the paid advance final bills have deducted: *Not
+Deducted*, *Partly Deducted* or *Fully Deducted*. Only posted bills count. A
+bill in draft has deducted nothing yet, and cancelling the bill or resetting
+it to draft gives the deduction back. The list can be filtered and grouped
+by it.
 
 ## Chasing the supplier {#chasing}
 

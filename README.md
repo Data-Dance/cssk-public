@@ -306,7 +306,7 @@ this repository. Add them to the addons path as well:
 | `account_asset_tax_oca` | 19.0.1.7.0 | Attach the CZ/SK tax-depreciation board to OCA account_asset_management (Community) |
 | `account_cz_bankfile_base` | 19.0.1.3.2 | Shared ABO and MultiCash payment-file builders. The CE (account_payment_order) and EE (account_batch_payment) variants of account_abo / account_multicash both… |
 | `account_debit_note_dd` | 19.0.1.0.2 | Names Odoo's core debit note as the Czech vrubopis (opravný daňový doklad zvyšující základ) on screen and on the printed document — a UI and report layer that… |
-| `account_edi_isdoc` | 19.0.1.4.4 | Import and export ISDOC 6.0.2 electronic invoices (Czech national e-invoicing standard) |
+| `account_edi_isdoc` | 19.0.1.4.5 | Import and export ISDOC 6.0.2 electronic invoices (Czech national e-invoicing standard) |
 | `account_edi_isdoc_kh` | 19.0.1.0.0 | ISDOC export of a Czech domestic reverse-charge invoice (§ 92a ZDPH) with LocalReverseCharge and the KH commodity code. |
 | `account_edi_isdoc_purchase_advance` | 19.0.1.0.1 | Route imported ISDOC advance documents (DocumentType 4/5/6) into the received-advances flow. |
 | `account_edi_isdoc_sale` | 19.0.1.1.0 | Export a sale order as an ISDOC proforma (zálohová faktura, DocumentType 4) |
@@ -322,8 +322,8 @@ this repository. Add them to the addons path as well:
 | `mis_builder_annotation_icon` | 19.0.1.0.0 | Annotate a MIS Builder cell from a note icon instead of a dropdown caret that looks like the line could be expanded. |
 | `mis_builder_column_breakdown` | 19.0.1.1.1 | Split a MIS Builder column into one column per journal, partner, company, product or any other field, with a total. |
 | `mis_builder_kpi_details` | 19.0.1.0.1 | Unfold a MIS Builder KPI by partner, product, journal, month or any other field of the journal items, not only by account. |
-| `purchase_order_advance_invoice` | 19.0.1.3.0 | Received advance invoices (vendor proformas) with tax documents on sent payments |
+| `purchase_order_advance_invoice` | 19.0.1.4.0 | Received advance invoices (vendor proformas) with tax documents on sent payments |
 | `purchase_order_advance_invoice_stock` | 19.0.1.0.0 | A received advance invoice never creates a receipt; the goods are received on the purchase order they belong to. |
-| `sale_order_advance_invoice` | 19.0.2.9.0 | Advance invoices (proforma) with tax documents on received payments |
+| `sale_order_advance_invoice` | 19.0.2.10.0 | Advance invoices (proforma) with tax documents on received payments |
 | `sale_order_advance_invoice_payment_match` | 19.0.1.2.0 | Match incoming bank statement lines to advance invoices by variable symbol and register the payment automatically. |
 | `sale_order_advance_invoice_payment_match_oca` | 19.0.1.0.1 | Runs the advance-invoice matching inside the OCA reconciliation widget's auto-reconcile. |

@@ -56,6 +56,14 @@
                     decoration-success="advance_invoice_payment_status == 'paid_fully'"
                     decoration-danger="advance_invoice_payment_status == 'overpaid'"/>
                 <field
+                    name="advance_invoice_deduction_status"
+                    widget="badge"
+                    readonly="1"
+                    invisible="not is_advance_invoice"
+                    decoration-muted="advance_invoice_deduction_status == 'none'"
+                    decoration-warning="advance_invoice_deduction_status == 'partially'"
+                    decoration-success="advance_invoice_deduction_status == 'fully'"/>
+                <field
                     name="advance_invoice_partner_bank_id"
                     domain="[('partner_id.ref_company_ids', 'parent_of', company_id)]"
                     invisible="not is_advance_invoice"/>

@@ -270,9 +270,20 @@ msgid "Deducted Amount"
 msgstr ""
 
 #. module: purchase_order_advance_invoice
+#: model:ir.model.fields,field_description:purchase_order_advance_invoice.field_purchase_order__advance_deduction_line_ids
+msgid "Deduction Lines"
+msgstr ""
+
+#. module: purchase_order_advance_invoice
 #. odoo-python
 #: code:addons/purchase_order_advance_invoice/models/purchase_order.py:0
 msgid "Deduction of advance %(name)s"
+msgstr ""
+
+#. module: purchase_order_advance_invoice
+#: model:ir.model.fields,field_description:purchase_order_advance_invoice.field_purchase_order__advance_invoice_deduction_status
+#: model_terms:ir.ui.view,arch_db:purchase_order_advance_invoice.purchase_order_advance_search
+msgid "Deduction Status"
 msgstr ""
 
 #. module: purchase_order_advance_invoice
@@ -294,8 +305,21 @@ msgid "Document Date"
 msgstr ""
 
 #. module: purchase_order_advance_invoice
+#: model:ir.model.fields.selection,name:purchase_order_advance_invoice.selection__purchase_order__advance_invoice_deduction_status__fully
+#: model_terms:ir.ui.view,arch_db:purchase_order_advance_invoice.purchase_order_advance_search
+msgid "Fully Deducted"
+msgstr ""
+
+#. module: purchase_order_advance_invoice
 #: model:ir.model.fields.selection,name:purchase_order_advance_invoice.selection__purchase_order__advance_invoice_payment_status__paid_fully
 msgid "Fully Paid"
+msgstr ""
+
+#. module: purchase_order_advance_invoice
+#: model:ir.model.fields,help:purchase_order_advance_invoice.field_purchase_order__advance_invoice_deduction_status
+msgid ""
+"How much of the paid advance posted final vendor bills have deducted. A "
+"draft bill has deducted nothing yet."
 msgstr ""
 
 #. module: purchase_order_advance_invoice
@@ -349,6 +373,11 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: purchase_order_advance_invoice
+#: model:ir.model.fields,help:purchase_order_advance_invoice.field_purchase_order__advance_deduction_line_ids
+msgid "Lines of final vendor bills that deduct this advance."
+msgstr ""
+
+#. module: purchase_order_advance_invoice
 #: model_terms:ir.ui.view,arch_db:purchase_order_advance_invoice.view_purchase_advance_payment_link_wizard_form
 msgid "Link"
 msgstr ""
@@ -390,6 +419,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/purchase_order_advance_invoice/models/purchase_order.py:0
 msgid "New"
+msgstr ""
+
+#. module: purchase_order_advance_invoice
+#: model:ir.model.fields.selection,name:purchase_order_advance_invoice.selection__purchase_order__advance_invoice_deduction_status__none
+#: model_terms:ir.ui.view,arch_db:purchase_order_advance_invoice.purchase_order_advance_search
+msgid "Not Deducted"
 msgstr ""
 
 #. module: purchase_order_advance_invoice
@@ -461,6 +496,12 @@ msgstr ""
 #. module: purchase_order_advance_invoice
 #: model:ir.model.fields.selection,name:purchase_order_advance_invoice.selection__purchase_order__advance_invoice_payment_status__paid_partially
 msgid "Partially Paid"
+msgstr ""
+
+#. module: purchase_order_advance_invoice
+#: model:ir.model.fields.selection,name:purchase_order_advance_invoice.selection__purchase_order__advance_invoice_deduction_status__partially
+#: model_terms:ir.ui.view,arch_db:purchase_order_advance_invoice.purchase_order_advance_search
+msgid "Partly Deducted"
 msgstr ""
 
 #. module: purchase_order_advance_invoice

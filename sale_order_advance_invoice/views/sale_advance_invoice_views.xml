@@ -43,6 +43,12 @@
                        decoration-warning="advance_invoice_accounting_status == 'waiting' and advance_invoice_accounting_date_due &gt; context_today().strftime('%Y-%m-%d')"
                        decoration-success="advance_invoice_accounting_status == 'accounted'"
                        decoration-danger="advance_invoice_accounting_status == 'waiting' and advance_invoice_accounting_date_due &lt;= context_today().strftime('%Y-%m-%d')"/>
+                <field name="advance_invoice_deduction_status"
+                       widget="badge"
+                       optional="show"
+                       decoration-muted="advance_invoice_deduction_status == 'none'"
+                       decoration-warning="advance_invoice_deduction_status == 'partially'"
+                       decoration-success="advance_invoice_deduction_status == 'fully'"/>
                   <field name="advance_invoice_paid_date" optional="show"/>
                 <field
                     name="advance_invoice_accounting_date_due"
@@ -52,10 +58,45 @@
         </field>
     </record>
 
+    <!-- The sale order search, with what only an advance invoice has. -->
+    <record id="view_advance_invoice_search" model="ir.ui.view">
+        <field name="name">sale.order.search (advance invoices)</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <filter name="my_sale_orders_filter" position="after">
+                <separator/>
+                <filter name="advance_not_deducted"
+                        string="Not Deducted"
+                        domain="[('advance_invoice_deduction_status', '=', 'none')]"/>
+                <filter name="advance_partly_deducted"
+                        string="Partly Deducted"
+                        domain="[('advance_invoice_deduction_status', '=', 'partially')]"/>
+                <filter name="advance_fully_deducted"
+                        string="Fully Deducted"
+                        domain="[('advance_invoice_deduction_status', '=', 'fully')]"/>
+            </filter>
+            <filter name="customer" position="after">
+                <filter name="groupby_advance_payment_status"
+                        string="Payment Status"
+                        context="{'group_by': 'advance_invoice_payment_status'}"/>
+                <filter name="groupby_advance_accounting_status"
+                        string="Accounting Status"
+                        context="{'group_by': 'advance_invoice_accounting_status'}"/>
+                <filter name="groupby_advance_deduction_status"
+                        string="Deduction Status"
+                        context="{'group_by': 'advance_invoice_deduction_status'}"/>
+            </filter>
+        </field>
+    </record>
+
     <record id="action_advance_invoices" model="ir.actions.act_window">
         <field name="name">Advance Invoices</field>
         <field name="res_model">sale.order</field>
         <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_advance_invoice_search"/>
         <field name="domain">[('is_advance_invoice', '=', True)]</field>
         <field name="context">{'default_is_advance_invoice': True, 'default_require_payment': True}</field>
     </record>

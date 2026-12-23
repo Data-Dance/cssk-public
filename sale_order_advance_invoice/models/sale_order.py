@@ -125,6 +125,25 @@ class SaleOrder(models.Model):
         compute="_compute_advance_invoice_payment_status",
         store=True,
     )
+    advance_tracking_line_ids = fields.One2many(
+        "sale.order.line",
+        "advance_source_order_id",
+        string="Tracking Lines",
+        help="Lines on the advanced order through which final invoices "
+        "deduct this advance.",
+    )
+    advance_invoice_deduction_status = fields.Selection(
+        selection=[
+            ("none", "Not Deducted"),
+            ("partially", "Partly Deducted"),
+            ("fully", "Fully Deducted"),
+        ],
+        string="Deduction Status",
+        compute="_compute_advance_invoice_deduction_status",
+        store=True,
+        help="How much of the advance received posted final invoices have "
+        "deducted. A draft invoice has deducted nothing yet.",
+    )
     advance_invoice_date_due = fields.Date(
         string="Due Date",
         compute="_compute_advance_invoice_date_due",
@@ -689,6 +708,84 @@ class SaleOrder(models.Model):
                 order.advance_invoice_payment_status = "paid_fully"
             else:
                 order.advance_invoice_payment_status = "overpaid"
+
+    @api.depends(
+        "is_advance_invoice",
+        "state",
+        "transaction_ids.state",
+        "transaction_ids.amount",
+        "order_line.invoice_lines.parent_state",
+        "order_line.invoice_lines.price_total",
+        "order_line.invoice_lines.quantity",
+        "advance_tracking_line_ids.invoice_lines.parent_state",
+        "advance_tracking_line_ids.invoice_lines.price_total",
+    )
+    def _compute_advance_invoice_deduction_status(self):
+        """Whether posted final invoices have deducted what was received.
+
+        Booked invoices only: an advance is deducted once the invoice
+        deducting it is posted, and is no longer when that invoice is
+        cancelled, reset to draft or credited.
+        """
+        for order in self:
+            if not order.is_advance_invoice or order.state == "cancel":
+                order.advance_invoice_deduction_status = False
+                continue
+            lines = order._advance_posted_deduction_lines()
+            deducted = -sum(
+                line.price_total
+                * (-1.0 if line.move_id.move_type == "out_refund" else 1.0)
+                for line in lines
+            )
+            documents = order.order_line.invoice_lines.filtered(
+                lambda line: line.parent_state == "posted"
+                and line.display_type == "product"
+            ) - lines
+            order.advance_invoice_deduction_status = (
+                order._advance_deduction_status_for(
+                    deducted,
+                    order._advance_received_amount(),
+                    len(lines) + len(documents),
+                )
+            )
+
+    def _advance_posted_deduction_lines(self):
+        """The posted invoice lines that deduct this advance.
+
+        On the advanced order's final invoices they hang on its tracking
+        line for this advance; a standalone advance linked to an invoice is
+        deducted through its own lines, at a negative quantity (a positive
+        one is its tax document). A credit note keeps both shapes, so it
+        gives the deduction back.
+        """
+        self.ensure_one()
+        tracked = self.advance_tracking_line_ids.filtered(
+            "is_advance_tracking"
+        ).invoice_lines
+        own = self.order_line.invoice_lines.filtered(
+            lambda line: line.quantity < 0
+        )
+        return (tracked | own).filtered(
+            lambda line: line.parent_state == "posted"
+            and line.display_type == "product"
+            and line.move_id.move_type in ("out_invoice", "out_refund")
+        )
+
+    def _advance_deduction_status_for(self, deducted, received, line_count):
+        """``none`` / ``partially`` / ``fully`` for a deducted and a received gross.
+
+        A deduction repeats the tax documents' net at their taxes, one line
+        per tax, so its gross can miss theirs by half a rounding unit per
+        line involved: that much is not a part left to deduct.
+        """
+        self.ensure_one()
+        currency = self.currency_id
+        if currency.compare_amounts(deducted, 0.0) <= 0:
+            return "none"
+        tolerance = currency.rounding / 2.0 * line_count
+        if currency.compare_amounts(received - deducted, tolerance) <= 0:
+            return "fully"
+        return "partially"
 
     @api.depends(
         "is_advance_invoice", "date_order", "payment_term_id",

@@ -1,7 +1,7 @@
 ---
 title: Zálohové faktúry (predaj)
 summary: Zálohová (preddavková) faktúra ako samostatný doklad, faktúra ku každej prijatej platbe a odpočet preddavku na vyúčtovacej faktúre.
-verified: 19.0.2.9.0
+verified: 19.0.2.10.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -226,6 +226,13 @@ faktúry k platbe, a rovnako aj časť plnenia, ktorú preddavok uhradil. Len
 zvyšok plnenia sa prepočíta kurzom vyúčtovacej faktúry. Plne predplatené
 plnenie tak vyjde s nulovou DPH a na pohľadávke nič neostane, ako to pre
 Česko vyžaduje § 37a.
+
+**Stav odpočítania.** Zoznam preddavkov aj samotný preddavok ukazujú, či
+vyúčtovacie faktúry odpočítali to, čo bolo prijaté: *Neodpočítané*,
+*Čiastočne odpočítané* alebo *Plne odpočítané*. Počítajú sa len zaúčtované
+faktúry. Faktúra v koncepte ešte nič neodpočítala a zrušením vyúčtovacej
+faktúry, jej vrátením do konceptu alebo dobropisom sa odpočet vráti. Zoznam
+sa dá podľa stavu filtrovať aj zoskupiť.
 
 ## Preddavky bez objednávky {#standalone}
 

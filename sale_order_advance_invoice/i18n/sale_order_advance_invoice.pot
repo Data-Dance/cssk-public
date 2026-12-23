@@ -177,6 +177,7 @@ msgstr ""
 
 #. module: sale_order_advance_invoice
 #: model:ir.model.fields,field_description:sale_order_advance_invoice.field_sale_order__advance_invoice_accounting_status
+#: model_terms:ir.ui.view,arch_db:sale_order_advance_invoice.view_advance_invoice_search
 msgid "Accounting Status"
 msgstr ""
 
@@ -438,6 +439,12 @@ msgid "Date Paid"
 msgstr ""
 
 #. module: sale_order_advance_invoice
+#: model:ir.model.fields,field_description:sale_order_advance_invoice.field_sale_order__advance_invoice_deduction_status
+#: model_terms:ir.ui.view,arch_db:sale_order_advance_invoice.view_advance_invoice_search
+msgid "Deduction Status"
+msgstr ""
+
+#. module: sale_order_advance_invoice
 #: model:ir.model.fields,field_description:sale_order_advance_invoice.field_account_move__display_name
 #: model:ir.model.fields,field_description:sale_order_advance_invoice.field_account_move_line__display_name
 #: model:ir.model.fields,field_description:sale_order_advance_invoice.field_account_move_link_advance_invoice_wizard__display_name
@@ -493,6 +500,12 @@ msgid "Full amount"
 msgstr ""
 
 #. module: sale_order_advance_invoice
+#: model:ir.model.fields.selection,name:sale_order_advance_invoice.selection__sale_order__advance_invoice_deduction_status__fully
+#: model_terms:ir.ui.view,arch_db:sale_order_advance_invoice.view_advance_invoice_search
+msgid "Fully Deducted"
+msgstr ""
+
+#. module: sale_order_advance_invoice
 #: model:ir.model.fields.selection,name:sale_order_advance_invoice.selection__sale_order__advance_invoice_payment_status__paid_fully
 msgid "Fully Paid"
 msgstr ""
@@ -500,6 +513,13 @@ msgstr ""
 #. module: sale_order_advance_invoice
 #: model:ir.model.fields,field_description:sale_order_advance_invoice.field_sale_advance_invoice_wizard__has_advance_invoices
 msgid "Has Advance Invoices"
+msgstr ""
+
+#. module: sale_order_advance_invoice
+#: model:ir.model.fields,help:sale_order_advance_invoice.field_sale_order__advance_invoice_deduction_status
+msgid ""
+"How much of the advance received posted final invoices have deducted. A "
+"draft invoice has deducted nothing yet."
 msgstr ""
 
 #. module: sale_order_advance_invoice
@@ -580,6 +600,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_order_advance_invoice.field_sale_order_manual_payment_wizard__write_date
 #: model:ir.model.fields,field_description:sale_order_advance_invoice.field_sale_order_manual_transfer_link_wizard__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: sale_order_advance_invoice
+#: model:ir.model.fields,help:sale_order_advance_invoice.field_sale_order__advance_tracking_line_ids
+msgid ""
+"Lines on the advanced order through which final invoices deduct this "
+"advance."
 msgstr ""
 
 #. module: sale_order_advance_invoice
@@ -673,6 +700,12 @@ msgid "No unpaid amount remains to be invoiced."
 msgstr ""
 
 #. module: sale_order_advance_invoice
+#: model:ir.model.fields.selection,name:sale_order_advance_invoice.selection__sale_order__advance_invoice_deduction_status__none
+#: model_terms:ir.ui.view,arch_db:sale_order_advance_invoice.view_advance_invoice_search
+msgid "Not Deducted"
+msgstr ""
+
+#. module: sale_order_advance_invoice
 #: model:ir.model.fields.selection,name:sale_order_advance_invoice.selection__sale_order__advance_invoice_payment_status__none
 msgid "Not Paid"
 msgstr ""
@@ -723,6 +756,12 @@ msgid "Partially Paid"
 msgstr ""
 
 #. module: sale_order_advance_invoice
+#: model:ir.model.fields.selection,name:sale_order_advance_invoice.selection__sale_order__advance_invoice_deduction_status__partially
+#: model_terms:ir.ui.view,arch_db:sale_order_advance_invoice.view_advance_invoice_search
+msgid "Partly Deducted"
+msgstr ""
+
+#. module: sale_order_advance_invoice
 #: model:ir.model.fields,field_description:sale_order_advance_invoice.field_account_move_link_advance_invoice_wizard__partner_id
 msgid "Partner"
 msgstr ""
@@ -766,6 +805,7 @@ msgstr ""
 
 #. module: sale_order_advance_invoice
 #: model:ir.model.fields,field_description:sale_order_advance_invoice.field_sale_order__advance_invoice_payment_status
+#: model_terms:ir.ui.view,arch_db:sale_order_advance_invoice.view_advance_invoice_search
 msgid "Payment Status"
 msgstr ""
 
@@ -1057,6 +1097,11 @@ msgstr ""
 #. module: sale_order_advance_invoice
 #: model_terms:ir.ui.view,arch_db:sale_order_advance_invoice.view_advance_invoice_list
 msgid "Total"
+msgstr ""
+
+#. module: sale_order_advance_invoice
+#: model:ir.model.fields,field_description:sale_order_advance_invoice.field_sale_order__advance_tracking_line_ids
+msgid "Tracking Lines"
 msgstr ""
 
 #. module: sale_order_advance_invoice

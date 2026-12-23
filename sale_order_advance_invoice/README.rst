@@ -199,6 +199,8 @@ Only what was **received** is deducted: a partly paid advance is deducted for th
 
 **Foreign currency.** A deduction is converted at the rate its tax documents were declared at, and so is the part of the supply the advance paid for. Only the rest of the supply is converted at the final invoice's rate. A fully prepaid supply therefore nets to zero VAT and leaves nothing on the receivable, as § 37a requires for the Czech Republic.
 
+**Deduction Status.** The advance list and the advance itself show whether final invoices have deducted what was received: *Not Deducted*, *Partly Deducted* or *Fully Deducted*. Only posted invoices count. An invoice in draft has deducted nothing yet, and cancelling the final invoice, resetting it to draft or crediting it gives the deduction back. The list can be filtered and grouped by it.
+
 Advances without an order
 ===========================
 
@@ -221,7 +223,7 @@ Module facts
 ============
 
 - **Technical name:** ``sale_order_advance_invoice``
-- **Version:** 19.0.2.9.0
+- **Version:** 19.0.2.10.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``sale``, ``sale_management``, ``account_payment``, ``l10n_cssk_core``

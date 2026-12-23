@@ -359,3 +359,67 @@ class TestPurchaseAdvance(AccountTestInvoicingCommon):
         )
         self.assertEqual(len(deduction_lines), 1)
         self.assertEqual(deduction_lines.price_unit, -advance.amount_paid)
+
+    # ------------------------------------------------------------------
+    # deduction status
+    # ------------------------------------------------------------------
+    def test_deduction_status_follows_the_final_bill(self):
+        advance = self._advance(price=400.0)
+        self.assertEqual(advance.advance_invoice_deduction_status, "none")
+        self._pay(advance)
+        self._register_tax_doc(advance).action_post()
+        self.assertEqual(advance.advance_invoice_deduction_status, "none")
+
+        bill = self._bill()
+        self._link(bill, advance)
+        self.assertEqual(
+            advance.advance_invoice_deduction_status, "none",
+            "a draft bill has deducted nothing yet",
+        )
+        bill.action_post()
+        self.assertEqual(advance.advance_invoice_deduction_status, "fully")
+        self.env.flush_all()
+        self.assertIn(advance, self.env["purchase.order"].search([
+            ("advance_invoice_deduction_status", "=", "fully"),
+        ]))
+
+        bill.button_draft()
+        self.assertEqual(advance.advance_invoice_deduction_status, "none")
+        bill.action_post()
+        self.assertEqual(advance.advance_invoice_deduction_status, "fully")
+        bill.button_draft()
+        bill.button_cancel()
+        self.assertEqual(advance.advance_invoice_deduction_status, "none")
+
+    def test_deduction_status_partial_then_full(self):
+        advance = self._advance(price=400.0)
+        self._pay(advance)
+        self._register_tax_doc(advance).action_post()
+        first = self._bill()
+        lines = self._link(first, advance)
+        # the first bill deducts only half of it, by hand
+        lines.price_unit = lines.price_unit / 2
+        first.action_post()
+        self.assertEqual(advance.advance_invoice_deduction_status, "partially")
+
+        second = self._bill()
+        self._link(second, advance)
+        second.action_post()
+        self.assertEqual(advance.advance_invoice_deduction_status, "fully")
+
+    def test_deduction_status_without_a_tax_document(self):
+        advance = self._advance(price=200.0)
+        self._pay(advance)
+        bill = self._bill()
+        self._link(bill, advance)
+        bill.action_post()
+        self.assertEqual(advance.advance_invoice_deduction_status, "fully")
+
+    def test_deduction_status_of_other_orders(self):
+        order = self.env["purchase.order"].create({
+            "partner_id": self.partner_a.id,
+        })
+        self.assertFalse(order.advance_invoice_deduction_status)
+        advance = self._advance(price=200.0)
+        advance.button_cancel()
+        self.assertFalse(advance.advance_invoice_deduction_status)

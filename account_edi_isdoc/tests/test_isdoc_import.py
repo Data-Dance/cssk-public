@@ -131,6 +131,31 @@ class TestISDOCImport(AccountTestInvoicingCommon):
         with file_open(f'account_edi_isdoc/tests/test_files/import/{filename}', 'rb') as f:
             return self._import(etree.fromstring(f.read()))
 
+    def test_country_from_the_vat_number(self):
+        """Some issuers name the country and leave its code empty. Without a
+        country there is no domestic fiscal position, and a line then takes
+        any tax of its rate, a reverse-charge one included."""
+        source = INVOICE.replace(
+            "<IdentificationCode>CZ</IdentificationCode>", "<IdentificationCode/>")
+        self.assertNotIn("Code>CZ<", source)
+        invoice = self._import(source.encode())
+        self.assertEqual(invoice.partner_id.country_id, self.env.ref('base.cz'))
+
+        invoice.partner_id.country_id = False
+        again = self._import(source.encode())
+        self.assertEqual(again.partner_id, invoice.partner_id)
+        self.assertEqual(again.partner_id.country_id, self.env.ref('base.cz'))
+
+    def test_total_that_differs_is_reported(self):
+        def notes(source):
+            return ' '.join(self._import(source.encode()).message_ids.mapped('body'))
+
+        amount = "<PayableAmount>%s</PayableAmount>"
+        self.assertNotIn("560", notes(INVOICE))
+        wrong = notes(INVOICE.replace(amount % 560, amount % 777))
+        self.assertIn("560", wrong)
+        self.assertIn("777", wrong)
+
     def test_import_invoice(self):
         invoice = self._import(INVOICE.encode())
         self.assertEqual(invoice.move_type, 'in_invoice')
