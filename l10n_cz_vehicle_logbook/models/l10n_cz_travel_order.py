@@ -312,6 +312,15 @@ class L10nCzTravelOrder(models.Model):
         rate = self.env["l10n.cz.travel.rate"]._for_date(day)
         if not rate:
             raise UserError(_("No travel rates are valid on %(day)s.", day=day))
+        if rate.date_from.year != day.year:
+            # § 189 zákoníku práce: the Ministry sets the rates by decree
+            # for each year, and the decree of an earlier year is repealed.
+            raise UserError(_(
+                "The domestic travel rates for %(year)s are not entered; the "
+                "newest are valid from %(found)s. Add the rates of the "
+                "decree for %(year)s under Configuration, or update the "
+                "module.", year=day.year, found=rate.date_from,
+            ))
         return rate
 
     @api.depends(
@@ -511,6 +520,14 @@ class L10nCzTravelOrder(models.Model):
                 raise UserError(_(
                     "No foreign meal rate for %(country)s is valid on %(day)s.",
                     country=country.name, day=day,
+                ))
+            if rate.date_from.year != day.year:
+                raise UserError(_(
+                    "The foreign meal rates for %(year)s are not entered; "
+                    "the rate for %(country)s is valid from %(found)s. Add "
+                    "the rates of the Ministry of Finance decree for "
+                    "%(year)s, or update the module.",
+                    year=day.year, country=country.name, found=rate.date_from,
                 ))
             base = travel_rules.agreed_base(
                 rate.rate, self.foreign_base_percent or 100.0)

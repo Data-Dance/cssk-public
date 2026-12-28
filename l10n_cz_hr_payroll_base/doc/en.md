@@ -1,7 +1,7 @@
 ---
 title: Czech Payroll
 summary: The Czech payroll family in one place — the monthly payslip for a pracovní poměr, DPP and DPČ on either the OCA payroll app or Odoo Enterprise Payroll, with dated statutory rates, time off, the annual tax reconciliation and posting to the general ledger.
-verified: 19.0.1.8.0
+verified: 19.0.1.9.0
 ---
 
 ## What it is for {#purpose}
@@ -270,7 +270,8 @@ on its date. The values shipped:
 | Disability credit I/II, III (monthly) | 210 / 420 Kč | same | same |
 | Child tax benefit per month, 1st / 2nd / 3rd+ child | 1 267 / 1 860 / 2 320 Kč | same | same |
 | Monthly bonus income test (½ minimum wage) | 10 400 Kč | 11 200 Kč | 12 450 Kč |
-| Tax-exempt meal allowance per shift | 123.90 Kč | 129.50 Kč | not published yet |
+| Tax-exempt meal allowance per shift | 123.90 Kč | 129.50 Kč | 134.40 Kč |
+| Non-seizable amount (debtor alone) / full-seizure limit | — | 14 101.50 Kč / 31 521 Kč | 14 779 Kč / 32 840.64 Kč |
 | Sick pay reduction thresholds (hourly) | 271.60 / 407.40 / 814.80 Kč | 285.78 / 428.58 / 856.98 Kč | 301.53 / 452.20 / 904.23 Kč |
 | Social insurance discount | 5 %, base capped at 1.5× the average wage and 1.15 % of it per hour, 138 hours | same | same |
 
@@ -404,8 +405,15 @@ Non-priority* (`GARNISHMENT_NONPREF`), the amount being the outstanding
 claim. On Enterprise these are also available as salary adjustments. The
 rule then takes, from the net wage less the non-seizable amount, two thirds
 (priority) or one third (non-priority) of the remainder up to the limit, plus
-everything above the limit; one claim per payslip. Only the 2026 figures of
-the non-seizable amount are shipped for this route.
+everything above the limit; one claim per payslip. The remainder is first
+rounded down to a sum divisible by three (§ 279 odst. 1 o. s. ř.). The
+figures shipped for this route are those of 2026 and 2027 (nařízení vlády
+č. 297/2026 Sb.: 90 % of the sum instead of 85 %, the limit twice the sum
+instead of 1.9 times). They are taken as at 1 January of the year the wage
+is **paid** (§ 4 of nařízení vlády č. 595/2006 Sb.): on Enterprise the
+payslip's payment date decides, on the OCA engine, which records none, the
+wage counts as paid in the month after its period, so a December wage
+takes the next year's figures.
 
 *Attachment of Salary*, *Assignment of Salary* and *Child Support* are plain
 deductions of the amount entered.
@@ -515,8 +523,8 @@ An annual bonus of 24 000 paid in March 2026 with 50 000 a month: (150 000 + 6 0
   company that are each below the limit but not together are treated as
   below it; the monthly employer report applies the limit to the person's
   total.
-- The figures are shipped for 2025 to 2027. For 2027 the tax-exempt meal
-  allowance and the garnishment amounts (non-seizable amount) are still
-  missing: they were not published by November 2026, so the 2026 values
-  apply until they are added. Check the figures against the law before
-  using a later period.
+- The figures are shipped for 2025 to 2027. From 2027 a payslip that needs
+  the tax-exempt meal allowance or a garnishment amount of a year with no
+  value of its own is refused rather than computed on the previous year's;
+  the other figures carry the last value forward. Check the figures against the law before using a later
+  period.

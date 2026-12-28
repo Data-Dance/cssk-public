@@ -43,4 +43,19 @@
         <field name="fuel_electricity">7.20</field>
         <field name="source">Vyhláška č. 573/2025 Sb. ve znění vyhlášek č. 78/2026 Sb. a č. 175/2026 Sb.</field>
     </record>
+    <!-- Vyhláška č. 301/2026 Sb. (§ 1, § 2, § 4; účinnost 1. 1. 2027),
+         repealing 573/2025, 78/2026 and 175/2026 Sb. -->
+    <record id="travel_rate_2027_01" model="l10n.cz.travel.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="meal_5_12">162</field>
+        <field name="meal_12_18">245</field>
+        <field name="meal_18">385</field>
+        <field name="km_car">6.00</field>
+        <field name="km_two_wheel">1.60</field>
+        <field name="fuel_petrol_95">39.70</field>
+        <field name="fuel_petrol_98">43.30</field>
+        <field name="fuel_diesel">44.90</field>
+        <field name="fuel_electricity">6.50</field>
+        <field name="source">Vyhláška č. 301/2026 Sb.</field>
+    </record>
 </odoo>

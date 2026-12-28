@@ -1,7 +1,7 @@
 ---
 title: Srážky ze mzdy CZ/SK
 summary: Evidence českých a slovenských nařízení srážek ze mzdy, zákonné pořadí uspokojení všech nařízení zaměstnance na výplatní pásce, oznámení plátce mzdy soudu či exekutorovi a poukázání srážek příjemci.
-verified: 19.0.1.3.2
+verified: 19.0.1.4.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -68,8 +68,8 @@ exekutorem.
   přednostní (§ 279 odst. 2 — výživné, daně, pojistné a další) dvě.
   Přednostní pohledávky se uspokojují nejprve z druhé třetiny a teprve to,
   co nepokryje, se uspokojuje spolu s ostatními z první (§ 279 odst. 1).
-- Nad **1,9násobek** uvedeného součtu (§ 2 nařízení) se zbytek srazí bez
-  omezení; tato část se připočte k druhé třetině v rozsahu potřebném pro
+- Nad **1,9násobek** uvedeného součtu (od 1. 1. 2027 nad **dvojnásobek**,
+  nařízení vlády 297/2026 Sb.; § 2 nařízení) se zbytek srazí bez omezení; tato část se připočte k druhé třetině v rozsahu potřebném pro
   přednostní pohledávky, zbytek k první třetině (§ 279 odst. 3).
 - Jsou-li na mzdu současně nařízeny **nejméně čtyři výkony rozhodnutí**
   k vymožení peněžitých pohledávek, srážejí se dvě třetiny: přednostní
@@ -254,6 +254,7 @@ skutečně sráželo. Co pojistky uberou, zůstává zaměstnanci.
 | Země | Platí od | Částky |
 |---|---|---|
 | CZ | 1. 1. 2026 | životní minimum 4 860 Kč, normativní nájemné 9 430 Kč, energetický paušál 2 300 Kč (součet 16 590 Kč); 85 %; ¼ na osobu; bez omezení nad 31 521 Kč (1,9 × 16 590); měsíční částka insolvenčního správce (*Insolvency trustee monthly amount*) 1 089 Kč ((750 + 150) × 1,21, vyhl. 313/2007 Sb.) |
+| CZ | 1. 1. 2027 | životní minimum 5 500 Kč, normativní nájemné 8 620,32 Kč, energetický paušál 2 300 Kč (součet 16 420,32 Kč); 90 %; ¼ na osobu; bez omezení nad 32 840,64 Kč (2 × 16 420,32, nezaokrouhleno); měsíční částka insolvenčního správce (*Insolvency trustee monthly amount*) 1 089 Kč (vyhl. 313/2007 Sb. pro rok 2027 znovu neověřena) — nařízení vlády 297/2026 Sb., normativní nájemné = průměr částek pro jednu osobu ze sdělení 284/2026 Sb. |
 | SK | 1. 7. 2023 | životné minimum 268,88 € |
 | SK | 1. 7. 2024 | životné minimum 273,99 € |
 | SK | 1. 7. 2025 | životné minimum 284,13 € |

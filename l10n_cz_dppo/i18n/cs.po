@@ -810,3 +810,196 @@ msgid ""
 msgstr ""
 "Exportováno bez hlavní (převažující) činnosti: společnost nemá na svém "
 "kontaktu kód CZ-NACE. Daňový portál to hlásí jako závažnou chybu."
+
+#. module: l10n_cz_dppo
+#. odoo-python
+#: code:addons/l10n_cz_dppo/models/cssk_income_tax.py:0
+msgid " to %s"
+msgstr " do %s"
+
+#. module: l10n_cz_dppo
+#. odoo-python
+#: code:addons/l10n_cz_dppo/models/cssk_income_tax.py:0
+msgid ""
+"%(total)s is typed as %(typed).2f, but its rows add up to %(parts).2f. The "
+"file carries every row next to the subtotal; clear the override on %(total)s"
+" and enter the amounts on the rows."
+msgstr ""
+"%(total)s je zadán jako %(typed).2f, ale jeho řádky dávají %(parts).2f. "
+"Soubor nese každý řádek vedle mezisoučtu; zrušte přepis na %(total)s a "
+"zadejte částky na řádky."
+
+#. module: l10n_cz_dppo
+#. odoo-python
+#: code:addons/l10n_cz_dppo/models/cssk_income_tax.py:0
+msgid ""
+"%(version)s does not cover the period %(date_from)s – %(date_to)s: it is the"
+" structure for periods begun from %(valid_from)s%(valid_to)s. Choose the "
+"form version that covers the period, compute the return again and export."
+msgstr ""
+"%(version)s nepokrývá období %(date_from)s – %(date_to)s: je to struktura "
+"pro období započatá od %(valid_from)s%(valid_to)s. Zvolte verzi tiskopisu, "
+"která období pokrývá, přiznání znovu spočítejte a exportujte."
+
+#. module: l10n_cz_dppo
+#. odoo-python
+#: code:addons/l10n_cz_dppo/models/cssk_income_tax.py:0
+msgid ""
+"%(version)s files ř. 40 only inside ř. 70, so tabulka A cannot be filed with"
+" it. Remove the rows of tabulka A, or file the return on a version with ř. "
+"40."
+msgstr ""
+"%(version)s podává ř. 40 jen uvnitř ř. 70, takže s ní nelze podat tabulku A."
+" Odstraňte řádky tabulky A, nebo podejte přiznání ve verzi s ř. 40."
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,field_description:l10n_cz_dppo.field_l10n_cz_dppo_table_a_line__create_uid
+msgid "Created by"
+msgstr "Vytvořil"
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,field_description:l10n_cz_dppo.field_l10n_cz_dppo_table_a_line__create_date
+msgid "Created on"
+msgstr "Vytvořeno"
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,field_description:l10n_cz_dppo.field_l10n_cz_dppo_table_a_line__currency_id
+msgid "Currency"
+msgstr "Měna"
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,help:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_last_known_tax
+msgid ""
+"IV. oddíl ř. 2 (VetaD/kc_dppiv2): the tax last known for the period, as "
+"assessed. Proposed from the last exported return of the same period when the"
+" return is computed."
+msgstr ""
+"IV. oddíl ř. 2 (VetaD/kc_dppiv2): poslední známá daň za období, jak byla "
+"stanovena. Při výpočtu přiznání se navrhne z posledního exportovaného "
+"přiznání za stejné období."
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,help:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_last_known_loss
+msgid ""
+"IV. oddíl ř. 5 (VetaD/kc_dppiv5): the tax loss last known for the period, as"
+" a positive amount. Proposed from the last exported return of the same "
+"period when the return is computed."
+msgstr ""
+"IV. oddíl ř. 5 (VetaD/kc_dppiv5): poslední známá daňová ztráta za období "
+"jako kladná částka. Při výpočtu přiznání se navrhne z posledního "
+"exportovaného přiznání za stejné období."
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,field_description:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_last_known_proposed
+msgid "Last known values proposed"
+msgstr "Poslední známé hodnoty navrženy"
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,field_description:l10n_cz_dppo.field_l10n_cz_dppo_table_a_line__write_uid
+msgid "Last Updated by"
+msgstr "Naposledy upravil"
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,field_description:l10n_cz_dppo.field_l10n_cz_dppo_table_a_line__write_date
+msgid "Last Updated on"
+msgstr "Naposledy upraveno"
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,help:l10n_cz_dppo.field_l10n_cz_dppo_table_a_line__amount
+msgid ""
+"Non-deductible expenses booked in this účtová skupina, in whole crowns. "
+"Filed rounded half up (kc_1a)."
+msgstr ""
+"Daňově neuznatelné náklady zaúčtované v této účtové skupině, v celých "
+"korunách. Podávají se zaokrouhlené matematicky (kc_1a)."
+
+#. module: l10n_cz_dppo
+#. odoo-python
+#: code:addons/l10n_cz_dppo/models/dppo_table_a.py:0
+msgid ""
+"Příloha č. 1, tabulka A has %(max)s rows. Group the non-deductible expenses "
+"of %(ret)s into at most %(max)s účtové skupiny."
+msgstr ""
+"Příloha č. 1, tabulka A má %(max)s řádků. Seskupte daňově neuznatelné "
+"náklady přiznání %(ret)s do nejvýše %(max)s účtových skupin."
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,field_description:l10n_cz_dppo.field_l10n_cz_dppo_table_a_line__return_id
+msgid "Return"
+msgstr "Přiznání"
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,field_description:l10n_cz_dppo.field_l10n_cz_dppo_table_a_line__sequence
+msgid "Sequence"
+msgstr "Pořadí"
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,help:l10n_cz_dppo.field_l10n_cz_dppo_table_a_line__name
+msgid ""
+"The účtová skupina in words, as the form prints it, e.g. \"51 – Služby\". At"
+" most 60 characters (naz_uc_skup)."
+msgstr ""
+"Účtová skupina slovy, jak ji uvádí tiskopis, např. „51 – Služby“. Nejvýše 60"
+" znaků (naz_uc_skup)."
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,help:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_table_a_ids
+msgid "ř. 40 by účtová skupina; ř. 40 is their total."
+msgstr "ř. 40 podle účtových skupin; ř. 40 je jejich součtem."
+
+#. module: l10n_cz_dppo
+#. odoo-python
+#: code:addons/l10n_cz_dppo/models/cssk_income_tax.py:0
+msgid ""
+"ř. 40 is %(r40)s and tabulka A of Příloha č. 1 adds up to %(total)s. The "
+"form requires them to be equal: ř. 40 is the total of tabulka A by účtová "
+"skupina. Enter the non-deductible expenses in tabulka A and compute again."
+msgstr ""
+"ř. 40 je %(r40)s a tabulka A Přílohy č. 1 dává %(total)s. Tiskopis vyžaduje "
+"jejich shodu: ř. 40 je součtem tabulky A podle účtových skupin. Zadejte "
+"daňově neuznatelné náklady do tabulky A a přiznání znovu spočítejte."
+
+#. module: l10n_cz_dppo
+#: model:ir.model,name:l10n_cz_dppo.model_l10n_cz_dppo_table_a_line
+msgid "DPPO Příloha č. 1, tabulka A"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model_terms:ir.ui.view,arch_db:l10n_cz_dppo.cssk_income_tax_return_view_form_cz_vykazy
+msgid "IV. oddíl – dodatečné daňové přiznání"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,field_description:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_last_known_tax
+msgid "Poslední známá daň"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,field_description:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_last_known_loss
+msgid "Poslední známá daňová ztráta"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,field_description:l10n_cz_dppo.field_cssk_income_tax_return__l10n_cz_table_a_ids
+msgid "Příloha č. 1, tabulka A"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model_terms:ir.ui.view,arch_db:l10n_cz_dppo.cssk_income_tax_return_view_form_cz_vykazy
+msgid "Příloha č. 1, tabulka A (ř. 40)"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,field_description:l10n_cz_dppo.field_l10n_cz_dppo_table_a_line__name
+msgid "Účtová skupina"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model:ir.model.fields,field_description:l10n_cz_dppo.field_l10n_cz_dppo_table_a_line__amount
+msgid "Částka"
+msgstr ""
+
+#. module: l10n_cz_dppo
+#: model_terms:ir.ui.view,arch_db:l10n_cz_dppo.cssk_income_tax_return_view_form_cz_vykazy
+msgid "ř. 13"
+msgstr ""

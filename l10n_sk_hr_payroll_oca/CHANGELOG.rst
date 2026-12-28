@@ -5,6 +5,10 @@ Changelog
 Unreleased
 ==========
 
+- **19.0.1.34.1 (2026-12-28):** answers ``_cssk_payslip_line_direction`` for
+  ``l10n_cssk_payroll_declaration_base`` 19.0.1.9.0. A refund's copied lines
+  are positive, so the payroll declarations count them back. On 18.0 as 18.0.2.15.1 (18.0 ``79d38171f``).
+
 - **19.0.1.34.0 (2026-12-28):** the *Bonus* input's field is labelled *Quarters
   Covered (SK)*. With the Czech payroll installed beside this one, both
   fields were *Quarters Covered* and Odoo warned at every start that two

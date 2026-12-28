@@ -8,6 +8,36 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Added
+~~~~~
+
+- **DPPD10** (19.0.1.12.0): the structure "za zdaňovací období roku 2026 a
+  pro části zdaňovacího období roku 2027" (01.01.01 ze dne 23. 9. 2026),
+  pinned as ``data/dppd10_epo2.xsd``, with its own version. DPPDP9 now ends
+  at periods begun in 2025; the period's start decides, and the export
+  refuses a return on a structure that does not cover it, including a 2026
+  return created on DPPDP9 before the upgrade (the migration logs those).
+- **Single adjustment rows on DPPD10**: ř. 20 to 65 and ř. 100 to 165 each
+  have a row and are filed, instead of one typed lump per side that reached
+  the file only inside ř. 70 / ř. 170. A typed subtotal must equal its rows.
+- **Příloha č. 1, tabulka A**: ř. 40 by účtová skupina, at most twelve rows;
+  ř. 40 is their total on DPPD10, and the export refuses a ř. 40 that differs.
+- **IV. oddíl** of a dodatečné / dodatečné-opravné return: the newly found
+  and last known tax and tax loss and their differences. The last known ones
+  are proposed once from the last exported return of the period and stay
+  editable.
+
+Both DPPD10 files, an ordinary one and a dodatečné one, were loaded into the
+tax portal's form on 2026-12-28: no error in the rows, tabulka A or IV.
+oddíl; the portal warns that ř. 20, 62 and 110 want their zvláštní příloha.
+
+Changed
+~~~~~~~
+
+- ``data/dppdp9_epo2.xsd`` refreshed from the published file (changed in
+  place again; only annotations and the order of the Prilohy/@kod pattern
+  differ); an installed database gets it through the migration.
+
 Fixed
 ~~~~~
 
@@ -77,6 +107,10 @@ Changed
 
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
+
+- Port DPPD10, the single rows, tabulka A, IV. oddíl and the refreshed
+  DPPDP9 schema to 18.0 (18.0 is at 18.0.1.10.1 with DPPDP9 only, so a 2026
+  return there files on the 2021-2025 structure). Owed since 2026-12-28.
 
 - DISCHARGED 2026-11-26 on branch 18.0-todo-30-gaps (reaches 18.0 when that
   branch lands) — do not port this again. What stood here:

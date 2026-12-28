@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data noupdate="1">
+
+    <!--
+      CZ DPPD10: "Daň z příjmů právnických osob - za zdaňovací období roku
+      2026 a pro části zdaňovacího období roku 2027" (structure 01.01.01 ze
+      dne 23. 9. 2026, data/dppd10_epo2.xsd). DPPDP9 is titled "za zdaňovací
+      období roku 2021, 2022, 2023, 2024, 2025" since then, so the two are
+      versions of their own, gated on the period.
+
+      The spine is the DPPDP9 one with two differences. The adjustment rows
+      are single rows, each filed on its own attribute, instead of one typed
+      lump per side that reached the file only inside ř. 70 / ř. 170, where
+      the tax portal found a subtotal with no rows under it. And ř. 40 is the
+      total of Příloha č. 1 tabulka A (by účtová skupina), which the form
+      requires to equal it.
+    -->
+    <record id="cz_dppo_version_dppd10" model="cssk.income.tax.version">
+        <field name="name">DPPD10</field>
+        <field name="country_id" ref="base.cz"/>
+        <field name="valid_from">2026-01-01</field>
+        <field name="xml_template_ref_id" ref="l10n_cz_dppo.dppd10"/>
+        <field name="xml_root_element">Pisemnost</field>
+        <field name="xml_schema_filename">dppd10_epo2.xsd</field>
+        <field name="xml_schema_data" type="base64"
+               file="l10n_cz_dppo/data/dppd10_epo2.xsd"/>
+        <field name="provision_line_code">r340</field>
+        <field name="line_def_ids" eval="[
+            (0,0,{'code':'r10','name':'ř.10 Výsledek hospodaření před zdaněním',
+                  'kind':'account',
+                  'account_formula':'5,6,-591,-592,-593,-595,-596,-599','sequence':10}),
+            (0,0,{'code':'r50','name':'ř.50 Rozdíl, o který odpisy hmotného a nehmotného majetku uplatněné v účetnictví převyšují odpisy podle § 26 až 33',
+                  'kind':'asset_diff','account_formula':'addback','sequence':14}),
+            (0,0,{'code':'r20','name':'ř.20 Částky neoprávněně zkracující příjmy a hodnota nepeněžních příjmů (§ 23 odst. 3 písm. a) body 1 a 2)',
+                  'kind':'manual','sequence':11}),
+            (0,0,{'code':'r30','name':'ř.30 Částky, o které se podle § 23 odst. 3 písm. a) zákona, s výjimkou bodů 1 a 2, zvyšuje výsledek hospodaření',
+                  'kind':'manual','sequence':12}),
+            (0,0,{'code':'r40','name':'ř.40 Výdaje (náklady) neuznávané za daňové výdaje (§ 25 nebo 24) — součet tabulky A přílohy č. 1',
+                  'kind':'aggregate','aggregate_formula':'table_a_total','sequence':13}),
+            (0,0,{'code':'r61','name':'ř.61 Úprava základu daně podle § 23 odst. 8 při zrušení poplatníka s likvidací',
+                  'kind':'manual','sequence':16}),
+            (0,0,{'code':'r62','name':'ř.62 Jiné položky zvyšující výsledek hospodaření',
+                  'kind':'manual','sequence':16}),
+            (0,0,{'code':'r63','name':'ř.63 Částky, o které se podle § 23e, § 23g, § 23h a § 38fa zvyšuje výsledek hospodaření',
+                  'kind':'manual','sequence':16}),
+            (0,0,{'code':'r65','name':'ř.65 Kursové rozdíly, o které se podle § 23i zvyšuje výsledek hospodaření',
+                  'kind':'manual','sequence':16}),
+            (0,0,{'code':'r70','name':'ř.70 Mezisoučet — zvýšení VH (ř.20 + 30 + 40 + 50 + 61 + 62 + 63 + 65), připočitatelné položky',
+                  'kind':'aggregate','aggregate_formula':'r20 + r30 + r40 + r50 + r61 + r62 + r63 + r65','sequence':20}),
+            (0,0,{'code':'r150','name':'ř.150 Rozdíl, o který odpisy hmotného a nehmotného majetku podle § 26 až 33 převyšují odpisy uplatněné v účetnictví',
+                  'kind':'asset_diff','account_formula':'deduction','sequence':24}),
+            (0,0,{'code':'r100','name':'ř.100 Příjmy, které nejsou předmětem daně podle § 18 odst. 2 a § 38fa, zahrnuté ve výsledku hospodaření',
+                  'kind':'manual','sequence':22}),
+            (0,0,{'code':'r101','name':'ř.101 Příjmy veřejně prospěšných poplatníků, které nejsou předmětem daně podle § 18a odst. 1',
+                  'kind':'manual','sequence':22}),
+            (0,0,{'code':'r109','name':'ř.109 Příjmy osvobozené od daně podle § 19b',
+                  'kind':'manual','sequence':22}),
+            (0,0,{'code':'r110','name':'ř.110 Příjmy osvobozené od daně podle § 19',
+                  'kind':'manual','sequence':22}),
+            (0,0,{'code':'r111','name':'ř.111 Částky, o které se podle § 23 odst. 3 písm. b) snižuje výsledek hospodaření',
+                  'kind':'manual','sequence':22}),
+            (0,0,{'code':'r112','name':'ř.112 Částky, o které lze podle § 23 odst. 3 písm. c) snížit výsledek hospodaření',
+                  'kind':'manual','sequence':22}),
+            (0,0,{'code':'r120','name':'ř.120 Příjmy nezahrnované do základu daně podle § 23 odst. 4 písm. a)',
+                  'kind':'manual','sequence':22}),
+            (0,0,{'code':'r130','name':'ř.130 Příjmy nezahrnované do základu daně podle § 23 odst. 4 písm. b)',
+                  'kind':'manual','sequence':22}),
+            (0,0,{'code':'r140','name':'ř.140 Příjmy a částky podle § 23 odst. 4, s výjimkou písm. a) a b)',
+                  'kind':'manual','sequence':22}),
+            (0,0,{'code':'r160','name':'ř.160 Rozdíly, o které daňové výdaje převyšují účetní náklady (§ 24)',
+                  'kind':'manual','sequence':26}),
+            (0,0,{'code':'r161','name':'ř.161 Úprava základu daně podle § 23 odst. 8 při zrušení poplatníka s likvidací',
+                  'kind':'manual','sequence':26}),
+            (0,0,{'code':'r162','name':'ř.162 Jiné položky snižující výsledek hospodaření',
+                  'kind':'manual','sequence':26}),
+            (0,0,{'code':'r163','name':'ř.163 Částky, o které se podle § 23e, § 23g a § 38fa snižuje výsledek hospodaření',
+                  'kind':'manual','sequence':26}),
+            (0,0,{'code':'r165','name':'ř.165 Kursové rozdíly, o které se podle § 23i snižuje výsledek hospodaření',
+                  'kind':'manual','sequence':26}),
+            (0,0,{'code':'r170','name':'ř.170 Mezisoučet — snížení VH (ř.100 až 165), odčitatelné položky',
+                  'kind':'aggregate','aggregate_formula':'r100 + r101 + r109 + r110 + r111 + r112 + r120 + r130 + r140 + r150 + r160 + r161 + r162 + r163 + r165','sequence':30}),
+            (0,0,{'code':'r200','name':'ř.200 Základ daně',
+                  'kind':'aggregate','aggregate_formula':'r10 + r70 - r170','sequence':40}),
+            (0,0,{'code':'r220','name':'ř.220 Základ daně po úpravě o část připadající na komplementáře a o příjmy vyňaté ze zdanění (ř.200 − 201 − 210) nebo daňová ztráta',
+                  'kind':'aggregate','aggregate_formula':'r200','sequence':45}),
+            (0,0,{'code':'r230','name':'ř.230 Odečet daňové ztráty (§ 34 odst. 1)',
+                  'kind':'manual','sequence':50}),
+            (0,0,{'code':'r240','name':'ř.240 Odečet podle § 34 odst. 3 až 10 a 12 ve znění do 31. 12. 2004',
+                  'kind':'manual','sequence':60}),
+            (0,0,{'code':'r242','name':'ř.242 Odečet na podporu výzkumu a vývoje (§ 34 odst. 4, § 34a až 34e)',
+                  'kind':'manual','sequence':62}),
+            (0,0,{'code':'r243','name':'ř.243 Odečet na podporu odborného vzdělávání (§ 34 odst. 4, § 34f až 34h)',
+                  'kind':'manual','sequence':64}),
+            (0,0,{'code':'r250','name':'ř.250 Základ daně snížený o položky podle § 34',
+                  'kind':'aggregate','aggregate_formula':'max(r200 - r230 - r240 - r242 - r243, 0.0)','sequence':70}),
+            (0,0,{'code':'r260','name':'ř.260 Odečet bezúplatných plnění (§ 20 odst. 8)',
+                  'kind':'manual','sequence':75}),
+            (0,0,{'code':'r270','name':'ř.270 Základ daně snížený o položky podle § 34 a § 20 odst. 8, zaokrouhlený na celé tisíce Kč dolů',
+                  'kind':'aggregate','aggregate_formula':'int(max(r250 - r260, 0.0) / 1000) * 1000','sequence':80}),
+            (0,0,{'code':'r280','name':'ř.280 Sazba daně (%) podle § 21 odst. 1',
+                  'kind':'aggregate','aggregate_formula':'(21.0 if period_start_year >= 2024 else 19.0) if r270 > 0 else 0.0','sequence':90}),
+            (0,0,{'code':'r290','name':'ř.290 Daň',
+                  'kind':'aggregate','aggregate_formula':'round(r270 * r280 / 100)','sequence':100}),
+            (0,0,{'code':'r300','name':'ř.300 Slevy na dani (§ 35)',
+                  'kind':'manual','sequence':110}),
+            (0,0,{'code':'r310','name':'ř.310 Daň po slevách',
+                  'kind':'aggregate','aggregate_formula':'r290 - r300','sequence':120}),
+            (0,0,{'code':'r330','name':'ř.330 Daň po snížení na ř.319, 319a a po zápočtu na ř.320',
+                  'kind':'aggregate','aggregate_formula':'r310','sequence':125}),
+            (0,0,{'code':'r340','name':'ř.340 Celková daňová povinnost',
+                  'kind':'aggregate','aggregate_formula':'r310','sequence':130}),
+            (0,0,{'code':'b01','name':'Příloha č. 1, tab. B ř.1 Odpisy hmotného a nehmotného majetku zařazeného do odpisové skupiny 1',
+                  'kind':'asset_diff','account_formula':'tax_group_1','sequence':200}),
+            (0,0,{'code':'b03','name':'Příloha č. 1, tab. B ř.3 Odpisy hmotného a nehmotného majetku zařazeného do odpisové skupiny 2',
+                  'kind':'asset_diff','account_formula':'tax_group_2','sequence':210}),
+            (0,0,{'code':'b04','name':'Příloha č. 1, tab. B ř.4 Odpisy hmotného a nehmotného majetku zařazeného do odpisové skupiny 3',
+                  'kind':'asset_diff','account_formula':'tax_group_3','sequence':220}),
+            (0,0,{'code':'b05','name':'Příloha č. 1, tab. B ř.5 Odpisy hmotného majetku zařazeného do odpisové skupiny 4',
+                  'kind':'asset_diff','account_formula':'tax_group_4','sequence':230}),
+            (0,0,{'code':'b06','name':'Příloha č. 1, tab. B ř.6 Odpisy hmotného majetku zařazeného do odpisové skupiny 5',
+                  'kind':'asset_diff','account_formula':'tax_group_5','sequence':240}),
+            (0,0,{'code':'b07','name':'Příloha č. 1, tab. B ř.7 Odpisy hmotného majetku zařazeného do odpisové skupiny 6',
+                  'kind':'asset_diff','account_formula':'tax_group_6','sequence':250}),
+            (0,0,{'code':'b08','name':'Příloha č. 1, tab. B ř.8 Odpisy hmotného majetku podle § 30 odst. 4 zákona, ve znění účinném do 31. prosince 2007 (zadává se ručně)',
+                  'kind':'manual','sequence':260}),
+            (0,0,{'code':'b09','name':'Příloha č. 1, tab. B ř.9 Odpisy hmotného majetku podle § 30 odst. 4 až 6 a § 30b zákona (zadává se ručně)',
+                  'kind':'manual','sequence':270}),
+            (0,0,{'code':'b10','name':'Příloha č. 1, tab. B ř.10 Odpisy nehmotného majetku podle § 32a zákona, ve znění účinném do 31. prosince 2020 (zadává se ručně)',
+                  'kind':'manual','sequence':280}),
+            (0,0,{'code':'b11','name':'Příloha č. 1, tab. B ř.11 Daňové odpisy hmotného a nehmotného majetku celkem',
+                  'kind':'aggregate','aggregate_formula':'b01 + b03 + b04 + b05 + b06 + b07 + int(b08 + 0.5) + int(b09 + 0.5) + int(b10 + 0.5)','sequence':290}),
+            (0,0,{'code':'b12','name':'Příloha č. 1, tab. B ř.12 Účetní odpisy uplatněné podle § 24 odst. 2 písm. v) zákona (zadává se ručně)',
+                  'kind':'manual','sequence':300}),
+        ]"/>
+    </record>
+
+    <record id="cz_dppd10_type_B" model="cssk.income.tax.type">
+        <field name="version_id" ref="cz_dppo_version_dppd10"/>
+        <field name="code">B</field><field name="name">Řádné</field>
+        <field name="fa_xml_value">B</field>
+    </record>
+    <record id="cz_dppd10_type_O" model="cssk.income.tax.type">
+        <field name="version_id" ref="cz_dppo_version_dppd10"/>
+        <field name="code">O</field><field name="name">Opravné</field>
+        <field name="fa_xml_value">O</field>
+    </record>
+    <record id="cz_dppd10_type_D" model="cssk.income.tax.type">
+        <field name="version_id" ref="cz_dppo_version_dppd10"/>
+        <field name="code">D</field><field name="name">Dodatečné</field>
+        <field name="fa_xml_value">D</field>
+    </record>
+    <record id="cz_dppd10_type_E" model="cssk.income.tax.type">
+        <field name="version_id" ref="cz_dppo_version_dppd10"/>
+        <field name="code">E</field><field name="name">Dodatečné-opravné</field>
+        <field name="fa_xml_value">E</field>
+    </record>
+
+</data>
+</odoo>

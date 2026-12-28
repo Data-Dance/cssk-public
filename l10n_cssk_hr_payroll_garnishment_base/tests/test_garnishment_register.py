@@ -241,33 +241,35 @@ class TestGarnishmentRegister(TransactionCase):
         self.assertTrue(orders)
         self.assertEqual(result.protected, 14102.0)
 
-    def test_cz_wage_of_a_year_without_amounts_is_refused(self):
-        """No 2027 record: a December 2026 wage paid in January 2027 must
-        not be computed on the 2026 amounts (the subsistence minimum rose on
-        1 October 2026 and counts from 1 January 2027)."""
+    def test_cz_december_2026_wage_paid_in_january_uses_2027(self):
+        """A December 2026 wage paid in January 2027 is computed on the
+        shipped 2027 amounts (NV 297/2026 Sb.): 90 % of 5 500 + 8 620,32 +
+        2 300 = 14 778,29, rounded up 14 779. Paid within December it stays
+        on 2026: 14 102."""
         self._order(date_delivered="2026-10-10")
         Garnishment = self.env["hr.wage.garnishment"]
-        with self.assertRaises(UserError):
-            Garnishment._allocate(
-                self.employee, 39270.0, "2026-12-01", "2026-12-31",
-                self.company)
-        # paid within December, it is a 2026 wage
+        _orders, result = Garnishment._allocate(
+            self.employee, 39270.0, "2026-12-01", "2026-12-31", self.company)
+        self.assertEqual(result.protected, 14779.0)
         _orders, result = Garnishment._allocate(
             self.employee, 39270.0, "2026-12-01", "2026-12-31", self.company,
             payment_date="2026-12-20")
         self.assertEqual(result.protected, 14102.0)
-        # with the year's record it computes: 85 % of 5 500 + 9 430 + 2 300
-        self.env["hr.wage.garnishment.rate"].create({
-            "country_id": self.env.ref("base.cz").id,
-            "date_from": "2027-01-01",
-            "cz_subsistence": 5500.0, "cz_normative_rent": 9430.0,
-            "cz_energy": 2300.0, "cz_base_pct": 85.0,
-            "cz_dependent_fraction": 0.25, "cz_unlimited_limit": 32737.0,
-            "cz_trustee_monthly": 1089.0,
-        })
+
+    def test_cz_wage_of_a_year_without_amounts_is_refused(self):
+        """No 2028 record: a December 2027 wage paid in January 2028 must
+        not be computed on the 2027 amounts."""
+        self._order(date_delivered="2027-10-10")
+        Garnishment = self.env["hr.wage.garnishment"]
+        with self.assertRaises(UserError):
+            Garnishment._allocate(
+                self.employee, 39270.0, "2027-12-01", "2027-12-31",
+                self.company)
+        # paid within December, it is a 2027 wage
         _orders, result = Garnishment._allocate(
-            self.employee, 39270.0, "2026-12-01", "2026-12-31", self.company)
-        self.assertEqual(result.protected, 14646.0)  # 14 645,50 rounded up
+            self.employee, 39270.0, "2027-12-01", "2027-12-31", self.company,
+            payment_date="2027-12-20")
+        self.assertEqual(result.protected, 14779.0)
 
     # --- dependants recorded on the payroll contract -----------------------
     def test_register_dependants_win(self):

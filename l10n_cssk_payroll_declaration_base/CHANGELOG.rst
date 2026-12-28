@@ -5,6 +5,20 @@ Changelog
 Unreleased
 ==========
 
+- **19.0.1.9.0 (2026-12-28):** a refund counts back on the OCA payroll engine. That
+  engine refunds a payslip with a confirmed copy marked as a credit note,
+  carrying the same positive lines and worked days, so every filing summing
+  the period's payslips counted a refunded payslip twice (a March refund in
+  the Czech PVPOJ reported a base of 100 000 and premiums of 31 900 where
+  nothing was owed). ``_collect_payslip_totals`` now asks the engine bridge
+  which way a payslip's lines point (new hook
+  ``_cssk_payslip_line_direction``, -1 for an OCA credit note) and reads the
+  worked hours signed the same way. They were summed as magnitudes, so an
+  Enterprise refund, whose hours are negative, added them instead of taking
+  them back. ``_payslip_line_direction()`` and ``_payslip_worked_hours()``
+  are there for forms that read payslip lines themselves. The test helper
+  ``refund_payslips()`` refunds the way the installed engine does. On 18.0 as 18.0.1.6.0 (18.0 ``79d38171f``).
+
 - **19.0.1.8.1 (2026-12-20):** ``RULE_CODES`` names the Slovak ``BONUS`` concept,
   the one-off bonus (odmena), apart from the child tax bonus.
 

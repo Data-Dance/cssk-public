@@ -57,7 +57,7 @@ Checked against the consolidated texts in force in October 2026.
 
 - The rest (*zbytek čisté mzdy*), rounded down to a sum divisible by three in whole crowns, is divided into thirds. An ordinary claim may take one third, a priority claim (§ 279 odst. 2 — maintenance, taxes, insurance and others) two. Priority claims are paid first from the second third, and only what that does not cover competes with the others in the first (§ 279 odst. 1).
 
-- Above **1.9 times** that sum (§ 2 of the regulation) the rest is seized without limit; that part joins the second third as far as the priority claims need it and the first third otherwise (§ 279 odst. 3).
+- Above **1.9 times** that sum (**twice** it from 1 Jan 2027, nařízení vlády 297/2026 Sb.; § 2 of the regulation) the rest is seized without limit; that part joins the second third as far as the priority claims need it and the first third otherwise (§ 279 odst. 3).
 
 - When **at least four executions** for money claims are ordered against the same wage at once, two thirds are seized: the priority claims are still paid from the second third first, but what they leave joins the first third instead of staying with the employee (§ 279 odst. 4 and 6). This does not apply while the employee has proved an old-age pension, a disability pension of the second or third degree or an orphan's pension **and** one third stays below the monthly fee and expenses of an insolvency trustee (§ 279 odst. 5).
 
@@ -191,6 +191,9 @@ Statutory figures
    * - CZ
      - 1 Jan 2026
      - subsistence minimum 4 860 Kč, normative rent 9 430 Kč, energy allowance 2 300 Kč (sum 16 590 Kč); 85 %; ¼ per person; unlimited above 31 521 Kč (1.9 × 16 590); insolvency trustee monthly amount 1 089 Kč ((750 + 150) × 1.21, vyhl. 313/2007 Sb.)
+   * - CZ
+     - 1 Jan 2027
+     - subsistence minimum 5 500 Kč, normative rent 8 620,32 Kč, energy allowance 2 300 Kč (sum 16 420,32 Kč); 90 %; ¼ per person; unlimited above 32 840,64 Kč (2 × 16 420,32, not rounded); insolvency trustee monthly amount 1 089 Kč (vyhl. 313/2007 Sb. not re-read for 2027) — nařízení vlády 297/2026 Sb., normative rent = mean of the one-person amounts of sdělení 284/2026 Sb.
    * - SK
      - 1 Jul 2023
      - subsistence minimum 268.88 €
@@ -314,7 +317,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_hr_payroll_garnishment_base``
-- **Version:** 19.0.1.3.2
+- **Version:** 19.0.1.4.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``hr``, ``mail``

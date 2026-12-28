@@ -30,12 +30,21 @@
     <record id="cz_dppo_version_2025" model="cssk.income.tax.version">
         <field name="name">DPPDP9</field>
         <field name="country_id" ref="base.cz"/>
-        <!-- ONE open-ended version: the Finanční správa files every period in
-             the current structure (dppdp9_epo2.xsd accepts zdaňovací období
-             from 2021), so the version is not dated from a year. What the
-             law changed between periods is gated inside the formulas
-             (period_start_year), not by splitting the version. -->
+        <!-- Periods 2021 to 2025. Until September 2026 this was one
+             open-ended version, because the Finanční správa filed every
+             period in one structure; with DPPD10 (data/cz_dppo_dppd10_data.xml,
+             "za zdaňovací období roku 2026 a pro části zdaňovacího období
+             roku 2027") the DPPDP9 structure is titled "za zdaňovací období
+             roku 2021, 2022, 2023, 2024, 2025". The end date bounds the
+             period START: a hospodářský rok begun in 2025 is offered both
+             versions (the domain looks at overlap) and files on DPPDP9 —
+             the export refuses DPPD10 for it, reading "za zdaňovací období
+             roku 2026" as the period begun in 2026, as the earlier DPPDP9
+             title "2021-2025 and parts of 2026" did. What the law
+             changed between 2021 and 2025 is gated inside the formulas
+             (period_start_year). -->
         <field name="valid_from">2021-01-01</field>
+        <field name="valid_to">2025-12-31</field>
         <field name="xml_template_ref_id" ref="l10n_cz_dppo.dppdp9_2025"/>
         <field name="xml_root_element">Pisemnost</field>
         <field name="xml_schema_filename">dppdp9_epo2.xsd</field>

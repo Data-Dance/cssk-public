@@ -57,7 +57,8 @@ class HrWageGarnishmentRate(models.Model):
     cz_base_pct = fields.Float(
         "Base percentage", digits=(16, 2), default=85.0,
         help="Percentage of the sum of the three components that forms the "
-        "non-attachable amount for the debtor (85 % from 2026).",
+        "non-attachable amount for the debtor (85 % in 2026, 90 % from "
+        "2027).",
     )
     cz_dependent_fraction = fields.Float(
         "Per-dependent fraction", digits=(16, 4), default=0.25,
@@ -67,7 +68,9 @@ class HrWageGarnishmentRate(models.Model):
     cz_unlimited_limit = fields.Float(
         "Unlimited-seizure limit", digits=(16, 2),
         help="Amount of the remainder above which the wage is seized without "
-        "limitation — 1.9× the sum of the three components (NV 595/2006 § 2).",
+        "limitation — 1.9× the sum of the three components in 2026, 2× from "
+        "2027 (NV 595/2006 § 2). Enter it as the regulation gives it, with "
+        "haléře: it is not rounded.",
     )
     cz_trustee_monthly = fields.Float(
         "Insolvency trustee monthly amount", digits=(16, 2), default=1089.0,

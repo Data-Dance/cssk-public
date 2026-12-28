@@ -13,6 +13,9 @@ class TestBillFactoring(AccountTestInvoicingCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # The messages are matched in English; pin the language so the tests
+        # also pass in a database with Slovak or Czech loaded.
+        cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
         cls.factor = cls.env["res.partner"].create(
             {"name": "Factor", "is_company": True, "is_factoring_company": True}
         )

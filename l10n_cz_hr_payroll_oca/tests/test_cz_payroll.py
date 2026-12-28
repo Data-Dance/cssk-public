@@ -348,8 +348,10 @@ class TestCzPayroll(TransactionCase):
         průměrná mzda of NV č. 177/2026 Sb. (48 900 x 1,0565, rounded up) and
         its multiples, the minimum wage of sdělení č. 171/2026 Sb. and what
         follows from it, the DPP amount of sdělení č. 184/2026 Sb., and the
-        sick-pay thresholds of sdělení č. 185/2026 Sb. x 0.175. Hand-copied,
-        not read back from the data file."""
+        sick-pay thresholds of sdělení č. 185/2026 Sb. x 0.175, the meal
+        limit of vyhl. č. 301/2026 Sb. (192 x 0.7) and the garnishment
+        figures of NV č. 297/2026 Sb. with sdělení č. 284/2026 Sb.
+        Hand-copied, not read back from the data file."""
         on = date(2027, 1, 1)
         expected = {
             "l10n_cz_avg_wage": 51663.0,
@@ -366,6 +368,12 @@ class TestCzPayroll(TransactionCase):
             "l10n_cz_sick_rh1": 301.53,
             "l10n_cz_sick_rh2": 452.20,
             "l10n_cz_sick_rh3": 904.23,
+            "l10n_cz_meal_exempt": 134.40,
+            "l10n_cz_garnish_subsistence": 5500.0,
+            "l10n_cz_garnish_normative_rent": 8620.32,
+            "l10n_cz_garnish_energy": 2300.0,
+            "l10n_cz_garnish_base_pct": 90.0,
+            "l10n_cz_garnish_unlimited_limit": 32840.64,
         }
         for code, value in expected.items():
             self.assertAlmostEqual(
@@ -644,11 +652,68 @@ class TestCzPayroll(TransactionCase):
         slip2.credit_note = True
         slip2.action_payslip_done()
 
-    def test_a_2027_meal_allowance_needs_a_2027_limit(self):
+    def test_a_2028_meal_allowance_needs_a_2028_limit(self):
         emp, con = self._employee(
             "Stravenka", wage=40000.0, l10n_cz_meal_allowance=100.0)
         with self.assertRaisesRegex(UserError, "l10n_cz_meal_exempt"):
-            self._payslip(emp, con, date(2027, 1, 1), date(2027, 1, 31))
+            self._payslip(emp, con, date(2028, 1, 1), date(2028, 1, 31))
+
+    def test_a_2028_garnishment_needs_2028_amounts(self):
+        """A garnishment fallback for a wage paid in 2028 refuses to compute
+        on the 2027 amounts, the percentage included."""
+        emp, con = self._employee(
+            "Exekuce 2028", wage=50000.0, l10n_cz_tax_declaration=True)
+        with self.assertRaisesRegex(UserError, "l10n_cz_garnish_"):
+            self._payslip_with_inputs(
+                emp, con,
+                [{"code": "GARNISHMENT_NONPREF", "name": "Exekuce", "amount": 20000.0}],
+                date(2027, 12, 1), date(2027, 12, 31))
+
+    def test_garnishment_2027(self):
+        """2027 (NV č. 297/2026 Sb.): the debtor keeps 90 % of 16 420,32 =
+        14 778,29, rounded up 14 779. Net 39 270 leaves 24 491, down to
+        24 489; a third is 8 163, a priority claim takes two."""
+        emp, con = self._employee(
+            "Exekuce 2027", wage=50000.0, date_start=date(2027, 1, 1),
+            l10n_cz_tax_declaration=True)
+        for code, expected in (("GARNISHMENT_NONPREF", -8163.0),
+                               ("GARNISHMENT_PREF", -16326.0)):
+            p = self._payslip_with_inputs(
+                emp, con, [{"code": code, "name": "Exekuce", "amount": 90000.0}],
+                date(2027, 3, 1), date(2027, 3, 31))
+            self.assertEqual(self._t(p, "NET") - self._t(p, "GARNISHMENT"), 39270.0)
+            self.assertEqual(self._t(p, "GARNISHMENT"), expected, code)
+
+    def test_garnishment_2027_above_the_limit(self):
+        """Net 75 970 (100 000 - 7 100 - 4 500 - 12 430) leaves 61 191,
+        divisible by three. The limit 32 840,64 is used unrounded: 28 350,36
+        is seized in full, a third is 10 946,88. Non-priority 39 297,24,
+        priority 50 244,12, each floored to the crown."""
+        emp, con = self._employee(
+            "Exekuce 2027 nad", wage=100000.0, date_start=date(2027, 1, 1),
+            l10n_cz_tax_declaration=True)
+        for code, expected in (("GARNISHMENT_NONPREF", -39297.0),
+                               ("GARNISHMENT_PREF", -50244.0)):
+            p = self._payslip_with_inputs(
+                emp, con, [{"code": code, "name": "Exekuce", "amount": 90000.0}],
+                date(2027, 3, 1), date(2027, 3, 31))
+            self.assertEqual(self._t(p, "NET") - self._t(p, "GARNISHMENT"), 75970.0)
+            self.assertEqual(self._t(p, "GARNISHMENT"), expected, code)
+
+    def test_garnishment_december_wage_takes_the_payment_year(self):
+        """§ 4 NV č. 595/2006 Sb.: the amounts of 1 January of the year the
+        wage is paid in. This engine records no payday, so a December 2026
+        wage counts as paid in January 2027: 14 779 protected, third 8 163,
+        not the 8 389 of the 2026 amounts. November stays on 2026."""
+        emp, con = self._employee(
+            "Exekuce prosinec", wage=50000.0, l10n_cz_tax_declaration=True)
+        line = [{"code": "GARNISHMENT_NONPREF", "name": "Exekuce", "amount": 90000.0}]
+        dec = self._payslip_with_inputs(
+            emp, con, line, date(2026, 12, 1), date(2026, 12, 31))
+        self.assertEqual(self._t(dec, "GARNISHMENT"), -8163.0)
+        nov = self._payslip_with_inputs(
+            emp, con, line, date(2026, 11, 1), date(2026, 11, 30))
+        self.assertEqual(self._t(nov, "GARNISHMENT"), -8389.0)
 
     def test_dpp_at_threshold_insured(self):
         """DPP, wage exactly 12000 (2026), no declaration.

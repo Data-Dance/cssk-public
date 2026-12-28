@@ -5,8 +5,18 @@ Changelog
 [Unreleased]
 ------------
 
+- **19.0.1.9.0 (2026-12-28):** ``l10n_cz_garnish_base_pct`` joins the
+  annual-value guard, and ``garnishment_rate_date()`` gives the day whose
+  garnishment amounts apply: 1 January of the year the wage is paid in
+  (§ 4 nařízení vlády č. 595/2006 Sb.), the payment date where the engine
+  records one, otherwise the month after the period.
+
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
+
+- Port the guard entry and ``garnishment_rate_date()`` to 18.0 together
+  with the two engines' 2027 values (see their CHANGELOGs). Owed since
+  2026-12-28.
 
 DISCHARGED 2026-11-10 by 713e20d6 on 18.0 (merged as bdd84c1d) — do not
 port this again.

@@ -255,7 +255,11 @@ Every rate and amount is a dated value, so a payslip uses the figure in force on
    * - Tax-exempt meal allowance per shift
      - 123.90 Kč
      - 129.50 Kč
-     - not published yet
+     - 134.40 Kč
+   * - Non-seizable amount (debtor alone) / full-seizure limit
+     - —
+     - 14 101.50 Kč / 31 521 Kč
+     - 14 779 Kč / 32 840.64 Kč
    * - Sick pay reduction thresholds (hourly)
      - 271.60 / 407.40 / 814.80 Kč
      - 285.78 / 428.58 / 856.98 Kč
@@ -359,7 +363,7 @@ Garnishments
 
 With ``l10n_cssk_hr_payroll_garnishment_base`` installed and an order on file for the employee, the *Wage Garnishment* rule takes the amount from the order register, which applies the statutory order of claims across all of the employee's orders.
 
-Without an order in the register, enter the claim as a payslip input — *Wage Garnishment - Priority* (``GARNISHMENT_PREF``) or *Wage Garnishment - Non-priority* (``GARNISHMENT_NONPREF``), the amount being the outstanding claim. On Enterprise these are also available as salary adjustments. The rule then takes, from the net wage less the non-seizable amount, two thirds (priority) or one third (non-priority) of the remainder up to the limit, plus everything above the limit; one claim per payslip. Only the 2026 figures of the non-seizable amount are shipped for this route.
+Without an order in the register, enter the claim as a payslip input — *Wage Garnishment - Priority* (``GARNISHMENT_PREF``) or *Wage Garnishment - Non-priority* (``GARNISHMENT_NONPREF``), the amount being the outstanding claim. On Enterprise these are also available as salary adjustments. The rule then takes, from the net wage less the non-seizable amount, two thirds (priority) or one third (non-priority) of the remainder up to the limit, plus everything above the limit; one claim per payslip. The remainder is first rounded down to a sum divisible by three (§ 279 odst. 1 o. s. ř.). The figures shipped for this route are those of 2026 and 2027 (nařízení vlády č. 297/2026 Sb.: 90 % of the sum instead of 85 %, the limit twice the sum instead of 1.9 times). They are taken as at 1 January of the year the wage is **paid** (§ 4 of nařízení vlády č. 595/2006 Sb.): on Enterprise the payslip's payment date decides, on the OCA engine, which records none, the wage counts as paid in the month after its period, so a December wage takes the next year's figures.
 
 *Attachment of Salary*, *Assignment of Salary* and *Child Support* are plain deductions of the amount entered.
 
@@ -436,13 +440,13 @@ Limitations
 
 - The withholding-tax limits (up to 2026) and the separate base (from 2027) are tested per payslip. On the payslip two agreements with the company that are each below the limit but not together are treated as below it; the monthly employer report applies the limit to the person's total.
 
-- The figures are shipped for 2025 to 2027. For 2027 the tax-exempt meal allowance and the garnishment amounts (non-seizable amount) are still missing: they were not published by November 2026, so the 2026 values apply until they are added. Check the figures against the law before using a later period.
+- The figures are shipped for 2025 to 2027. From 2027 a payslip that needs the tax-exempt meal allowance or a garnishment amount of a year with no value of its own is refused rather than computed on the previous year's; the other figures carry the last value forward. Check the figures against the law before using a later period.
 
 Module facts
 ============
 
 - **Technical name:** ``l10n_cz_hr_payroll_base``
-- **Version:** 19.0.1.8.0
+- **Version:** 19.0.1.9.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``hr``, ``hr_holidays``

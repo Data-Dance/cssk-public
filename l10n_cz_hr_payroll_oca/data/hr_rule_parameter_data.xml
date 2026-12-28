@@ -661,7 +661,7 @@
         <field name="code">l10n_cz_meal_exempt</field>
         <field name="country_id" ref="base.cz"/>
     </record>
-    <!-- § 6 odst. 9 písm. b) ZDP: 70 % of the upper stravné limit for 5-12 h (§ 176 odst. 1 písm. a) ZP): 2023 vyhl. č. 467/2022 Sb. 153 Kč x 0.7; 2024 vyhl. č. 398/2023 Sb. 166 Kč x 0.7 -->
+    <!-- § 6 odst. 9 písm. b) ZDP: 70 % of the upper stravné limit for 5-12 h (§ 176 odst. 1 písm. a) ZP): 2023 vyhl. č. 467/2022 Sb. 153 Kč x 0.7; 2024 vyhl. č. 398/2023 Sb. 166 Kč x 0.7; 2027 vyhl. č. 301/2026 Sb. § 3 písm. a) 192 Kč x 0.7 = 134,40 -->
     <record id="rule_parameter_meal_exempt_2023" model="hr.rule.parameter.value">
         <field name="parameter_value">107.10</field>
         <field name="rule_parameter_id" ref="rule_parameter_meal_exempt"/>
@@ -681,6 +681,11 @@
         <field name="parameter_value">129.50</field>
         <field name="rule_parameter_id" ref="rule_parameter_meal_exempt"/>
         <field name="date_from" eval="datetime(2026, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_meal_exempt_2027" model="hr.rule.parameter.value">
+        <field name="parameter_value">134.40</field>
+        <field name="rule_parameter_id" ref="rule_parameter_meal_exempt"/>
+        <field name="date_from" eval="datetime(2027, 1, 1).date()"/>
     </record>
 
     <!-- Minimum wage / month -->
@@ -759,7 +764,8 @@
     <!-- was abolished; from 1 Jan 2026 the základní nezabavitelná částka  -->
     <!-- = 85 % of (životní minimum jednotlivce + normativní nájemné +     -->
     <!-- energetický paušál); per dependent = 1/4 of that base; the        -->
-    <!-- "srazit bez omezení" limit = 1.9x the same sum. These parameters  -->
+    <!-- "srazit bez omezení" limit = 1.9x the same sum (2x and 90 % from  -->
+    <!-- 2027, NV 297/2026 Sb.; the 2027 values are further below). These   -->
     <!-- encode the 2026 methodology (dated 2026-01-01). Sources:          -->
     <!-- https://www.mesec.cz/clanky/exekucni-srazky-2026-nezabavitelne-castky-budou-vyssi-uz-od-lednove-vyplaty/ -->
     <!-- https://www.finance.cz/clanky/553500-kolik-vam-musi-zustat-z-vyplaty-v-roce-2026-podivejte-se-na-novy-vypocet-nezabavitelne-castky/ -->
@@ -792,8 +798,16 @@
         <field name="rule_parameter_id" ref="rule_parameter_garnish_subsistence"/>
         <field name="date_from" eval="datetime(2026, 1, 1).date()"/>
     </record>
+    <record id="rule_parameter_garnish_subsistence_2027" model="hr.rule.parameter.value">
+        <field name="parameter_value">5500</field>
+        <field name="rule_parameter_id" ref="rule_parameter_garnish_subsistence"/>
+        <field name="date_from" eval="datetime(2027, 1, 1).date()"/>
+    </record>
 
-    <!-- Normativní nájemné (1-person household, obec >= 70k) / month -->
+    <!-- Normativní nájemné / month: to 2026 the one-person household in a
+         municipality of 70 000+; from 2027 (NV 297/2026 Sb., § 1 odst. 2
+         písm. a) the average of the one-person amounts of all districts in
+         the MPSV sdělení, 284/2026 Sb.: 663 765 / 77 = 8 620,32 -->
     <record id="rule_parameter_garnish_normative_rent" model="hr.rule.parameter">
         <field name="name">Czech Republic: Garnishment - normative rent</field>
         <field name="code">l10n_cz_garnish_normative_rent</field>
@@ -818,6 +832,11 @@
         <field name="parameter_value">9430</field>
         <field name="rule_parameter_id" ref="rule_parameter_garnish_normative_rent"/>
         <field name="date_from" eval="datetime(2026, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_garnish_normative_rent_2027" model="hr.rule.parameter.value">
+        <field name="parameter_value">8620.32</field>
+        <field name="rule_parameter_id" ref="rule_parameter_garnish_normative_rent"/>
+        <field name="date_from" eval="datetime(2027, 1, 1).date()"/>
     </record>
 
     <!-- Energetický paušál (1-person household) / month -->
@@ -846,8 +865,13 @@
         <field name="rule_parameter_id" ref="rule_parameter_garnish_energy"/>
         <field name="date_from" eval="datetime(2026, 1, 1).date()"/>
     </record>
+    <record id="rule_parameter_garnish_energy_2027" model="hr.rule.parameter.value">
+        <field name="parameter_value">2300</field>
+        <field name="rule_parameter_id" ref="rule_parameter_garnish_energy"/>
+        <field name="date_from" eval="datetime(2027, 1, 1).date()"/>
+    </record>
 
-    <!-- Base percentage of the sum (85 % from 2026) -->
+    <!-- Base percentage of the sum (85 % in 2026, 90 % from 2027) -->
     <record id="rule_parameter_garnish_base_pct" model="hr.rule.parameter">
         <field name="name">Czech Republic: Garnishment - base % of sum</field>
         <field name="code">l10n_cz_garnish_base_pct</field>
@@ -874,6 +898,11 @@
         <field name="rule_parameter_id" ref="rule_parameter_garnish_base_pct"/>
         <field name="date_from" eval="datetime(2026, 1, 1).date()"/>
     </record>
+    <record id="rule_parameter_garnish_base_pct_2027" model="hr.rule.parameter.value">
+        <field name="parameter_value">90</field>
+        <field name="rule_parameter_id" ref="rule_parameter_garnish_base_pct"/>
+        <field name="date_from" eval="datetime(2027, 1, 1).date()"/>
+    </record>
 
     <!-- Limit above which the remainder is seized without restriction
          (1.9 x sum = 1.9 x 16590 = 31521 for 2026) -->
@@ -882,7 +911,8 @@
         <field name="code">l10n_cz_garnish_unlimited_limit</field>
         <field name="country_id" ref="base.cz"/>
     </record>
-    <!-- 1.5 x 20 457 / 19 057 / 19 540; the regulation does not round it -->
+    <!-- 1.5 x 20 457 / 19 057 / 19 540; 1.9 x 16 590 in 2026; 2 x 16 420,32
+         in 2027 (NV 297/2026 Sb.). The regulation does not round it. -->
     <record id="rule_parameter_garnish_unlimited_limit_2023" model="hr.rule.parameter.value">
         <field name="parameter_value">30685.50</field>
         <field name="rule_parameter_id" ref="rule_parameter_garnish_unlimited_limit"/>
@@ -902,6 +932,11 @@
         <field name="parameter_value">31521</field>
         <field name="rule_parameter_id" ref="rule_parameter_garnish_unlimited_limit"/>
         <field name="date_from" eval="datetime(2026, 1, 1).date()"/>
+    </record>
+    <record id="rule_parameter_garnish_unlimited_limit_2027" model="hr.rule.parameter.value">
+        <field name="parameter_value">32840.64</field>
+        <field name="rule_parameter_id" ref="rule_parameter_garnish_unlimited_limit"/>
+        <field name="date_from" eval="datetime(2027, 1, 1).date()"/>
     </record>
 
     <!-- ================================================================ -->

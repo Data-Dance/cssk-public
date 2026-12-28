@@ -5,6 +5,21 @@ Changelog
 [Unreleased]
 ------------
 
+- **19.0.1.31.1 (2026-12-28):** answers ``_cssk_payslip_line_direction`` for
+  ``l10n_cssk_payroll_declaration_base`` 19.0.1.9.0. A refund's copied lines
+  are positive, so the payroll declarations count them back. On 18.0 as 18.0.1.25.1 (18.0 ``79d38171f``).
+
+- **19.0.1.31.0 (2026-12-28):** 2027 values of the tax-exempt meal
+  allowance (134,40 Kč = 70 % of the upper stravné bound 192 Kč, vyhláška
+  č. 301/2026 Sb.) and of the garnishment parameters (5 500 / 8 620,32 /
+  2 300 Kč, 90 %, limit 32 840,64 Kč, nařízení vlády č. 297/2026 Sb.). The
+  fallback garnishment rule (no order in the register) reads the amounts as
+  at 1 January of the year the wage is paid, the month after the period on
+  this engine, so a December 2026 wage takes the 2027 figures; it rounds the
+  remainder down to a sum divisible by three before comparing it with the
+  limit, and floors the seized amount to whole crowns. Hand-entered 2027
+  values of these six parameters are adopted by a pre-migration.
+
 - **19.0.1.30.0 (2026-12-28):** the *Bonus* input's field is labelled *Quarters
   Covered (CZ)*. With the Slovak payroll installed beside this one, both
   fields were *Quarters Covered* and Odoo warned at every start that two
@@ -80,6 +95,10 @@ Changelog
 
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
+
+- Port the 2027 values, ``l10n_cz_garnish_parameter()`` and the fallback
+  rule change to 18.0 (``hr.contract`` engine; the rule reads
+  ``payslip.rule_parameter`` there too). Owed since 2026-12-28.
 
 Owed to the 18.0 branch: 19.0.1.26.0 (2026-12-20: the ``BONUS`` input and rule, and
 the bonus in the average earnings).

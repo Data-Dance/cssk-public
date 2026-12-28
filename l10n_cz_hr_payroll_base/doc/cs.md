@@ -1,7 +1,7 @@
 ---
 title: Česká mzdová agenda
 summary: Česká mzdová agenda na jednom místě — měsíční výplatní páska pro pracovní poměr, DPP a DPČ v aplikaci OCA payroll nebo v Odoo Enterprise Payroll, s datovanými zákonnými sazbami, nepřítomnostmi, ročním zúčtováním daně a zaúčtováním do hlavní knihy.
-verified: 19.0.1.8.0
+verified: 19.0.1.9.0
 ---
 
 ## Na co slouží {#purpose}
@@ -276,7 +276,8 @@ k jejímu datu. Dodávané hodnoty:
 | Sleva na invaliditu I./II., III. stupně (měsíčně) | 210 / 420 Kč | beze změny | beze změny |
 | Daňové zvýhodnění měsíčně na 1. / 2. / 3. a další dítě | 1 267 / 1 860 / 2 320 Kč | beze změny | beze změny |
 | Podmínka příjmu pro měsíční bonus (½ minimální mzdy) | 10 400 Kč | 11 200 Kč | 12 450 Kč |
-| Osvobozený stravenkový paušál za směnu | 123,90 Kč | 129,50 Kč | zatím nevyhlášeno |
+| Osvobozený stravenkový paušál za směnu | 123,90 Kč | 129,50 Kč | 134,40 Kč |
+| Nezabavitelná částka (samotný povinný) / hranice srážky bez omezení | — | 14 101,50 Kč / 31 521 Kč | 14 779 Kč / 32 840,64 Kč |
 | Redukční hranice náhrady mzdy (hodinové) | 271,60 / 407,40 / 814,80 Kč | 285,78 / 428,58 / 856,98 Kč | 301,53 / 452,20 / 904,23 Kč |
 | Sleva na pojistném | 5 %, základ nejvýše 1,5× průměrné mzdy a 1,15 % průměrné mzdy na hodinu, 138 hodin | beze změny | beze změny |
 
@@ -410,8 +411,14 @@ srážky ze mzdy - nepřednostní* (`GARNISHMENT_NONPREF`), s dlužnou částkou
 Enterprise je lze zadat i jako úpravu mzdy. Pravidlo pak z čisté mzdy po
 odečtení nezabavitelné částky srazí dvě třetiny (přednostní) nebo jednu
 třetinu (nepřednostní) zbytku do hranice a vše nad ni; jednu pohledávku na
-pásku. Pro tento postup se dodávají jen hodnoty nezabavitelné částky pro rok
-2026.
+pásku. Zbytek se nejprve zaokrouhlí dolů na částku dělitelnou třemi (§ 279
+odst. 1 o. s. ř.). Pro tento postup se dodávají hodnoty let 2026 a 2027
+(nařízení vlády č. 297/2026 Sb.: 90 % součtu místo 85 %, hranice
+dvojnásobkem součtu místo 1,9násobku). Použijí se hodnoty k 1. lednu roku,
+ve kterém je mzda **vyplácena** (§ 4 nařízení vlády č. 595/2006 Sb.):
+v Enterprise rozhoduje datum výplaty na pásce, v enginu OCA, který ho
+neeviduje, se mzda považuje za vyplacenou v měsíci po svém období, takže
+prosincová mzda dostane hodnoty následujícího roku.
 
 *Srážka ze mzdy (výkon rozhodnutí)*, *Postoupení mzdy* a *Výživné* jsou
 prosté srážky zadané částky.
@@ -519,8 +526,9 @@ Roční odměna 24 000 vyplacená v březnu 2026 při mzdě 50 000 měsíčně: 
   se posuzují u každé výplatní pásky zvlášť. Dvě dohody se společností, z
   nichž každá je pod limitem, ale dohromady ne, se na pásce berou jako pod
   limitem; jednotné měsíční hlášení posoudí limit u souhrnu za osobu.
-- Hodnoty se dodávají pro roky 2025 až 2027. Pro rok 2027 zatím chybí
-  osvobozený stravenkový paušál a částky pro srážky ze mzdy (nezabavitelná
-  částka): k listopadu 2026 nebyly vyhlášeny, takže do jejich doplnění platí
-  hodnoty pro rok 2026. Před použitím pro pozdější období je ověřte podle
-  platných předpisů.
+- Hodnoty se dodávají pro roky 2025 až 2027. Od roku 2027 modul odmítne
+  výplatní pásku, která potřebuje osvobozený stravenkový paušál nebo částku
+  pro srážky ze mzdy roku bez vlastní hodnoty, místo aby ji spočítal podle
+  předchozího roku; ostatní hodnoty se přebírají z posledního zadaného
+  roku. Před použitím pro pozdější období je
+  ověřte podle platných předpisů.

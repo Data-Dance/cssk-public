@@ -206,13 +206,19 @@ class TestAccountingDateFromSupply(AccountTestInvoicingCommon):
         self.assertTrue(self.sk.cssk_accounting_date_from_supply)
 
     # -- the screens ---------------------------------------------------
-    def test_draft_form_shows_the_accounting_date(self):
+    def test_draft_form_moves_the_accounting_date(self):
+        # Only l10n_sk shows the taxable supply date on the form (core's
+        # show_taxable_supply_date is False everywhere else), so a database
+        # without it, such as a Czech one, has no field to type into.
+        if self.env["ir.module.module"]._get("l10n_sk").state != "installed":
+            self.skipTest("l10n_sk is not installed")
         form = Form(self.env["account.move"].with_company(self.sk)
                     .with_context(default_move_type="out_invoice"))
         form.invoice_date = ISSUED
         form.taxable_supply_date = SUPPLIED
         self.assertEqual(form.date, SUPPLIED)
 
+    def test_draft_form_shows_the_accounting_date(self):
         arch = etree.fromstring(self.env["account.move"].get_views(
             [(self.env.ref("account.view_move_form").id, "form")]
         )["views"]["form"]["arch"])

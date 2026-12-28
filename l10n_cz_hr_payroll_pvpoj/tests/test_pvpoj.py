@@ -11,6 +11,7 @@ from lxml import etree
 
 from odoo.addons.l10n_cssk_payroll_declaration_base.tests.common import (
     confirm_payslips,
+    refund_payslips,
 )
 from odoo.tests import TransactionCase, tagged
 from odoo.tools import file_path
@@ -373,3 +374,19 @@ class TestPvpoj(TransactionCase):
             int(root.find(".//p:pojistneZamestnance", ns).text), 5771)
         self.assertEqual(
             int(root.find(".//p:zakladZamestnavateleA", ns).text), 81264)
+
+    def test_refunded_payslip_leaves_the_return(self):
+        """A payslip refunded in the same month reports nothing: only the
+        other employee's 51 263 Kč base and 3 640 Kč premium remain. The OCA
+        engine keeps the refund's lines positive, so the refunded base used
+        to be reported twice."""
+        self._employee_payslip(wage=51263.0, name="Pavel Novak")
+        _emp, refunded = self._employee_payslip(
+            wage=30001.0, name="Petr Svoboda")
+        refund_payslips(refunded)
+        _decl, root = self._generate_root()
+        ns = {"p": "http://schemas.cssz.cz/POJ/PVPOJ2025"}
+        self.assertEqual(
+            int(root.find(".//p:zakladZamestnavateleA", ns).text), 51263)
+        self.assertEqual(
+            int(root.find(".//p:pojistneZamestnance", ns).text), 3640)

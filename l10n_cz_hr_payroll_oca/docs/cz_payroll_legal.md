@@ -187,6 +187,7 @@ Computed from **net wage**; the debtor keeps the **nezabavitelná částka** (no
 - **[2026 confirmed] nezabavitelná částka na dlužníka (individual) = 14 101,50 Kč** = 85 % of (životní minimum jednotlivce + normativní nájemné 1 osoba + energetický paušál). A further per-dependent amount (¼ of that) applies.
 - **Fully attachable remainder threshold** (above which the rest is taken without limit) = **1.9× the sum** = **31 521 Kč** [2026]. Between the non-attachable amount and this cap, the remainder is split into thirds (1st third — ordinary claims, 2nd third — preferential claims, 3rd third — always to debtor).
 - The 2026 amounts are **frozen for the whole year** at their 1.1.2026 values.
+- **[2027, NV 297/2026 Sb.]** 90 % (was 85 %) of (životní minimum 5 500 + normativní nájemné 8 620,32 + energetický paušál 2 300 = 16 420,32 Kč) = **14 779 Kč** after rounding up; the threshold is **2× the sum = 32 840,64 Kč** (was 1.9×). § 4 NV 595/2006: the amounts of 1 January of the year the wage is **paid** apply, so a December 2026 wage paid in January 2027 takes the 2027 figures.
 
 Sources: https://www.podnikatel.cz/clanky/exekucni-srazky-v-roce-2026-skutecna-nezabavitelna-castka-bude-vyssi/ ; https://exekuce.justice.cz/vypocet-srazek-ze-mzdy/
 
@@ -229,11 +230,11 @@ Sources: https://www.podnikatel.cz/clanky/exekucni-srazky-v-roce-2026-skutecna-n
 | 15a | Daňový bonus — annual income test (6× min wage) | 124 800 Kč | **134 400 Kč** | pruvodcepodnikanim |
 | 16 | DPP insurance threshold (25 % avg, rounded 500) | 11 500 Kč | **12 000 Kč** | cssz.gov.cz 2026; finance.cz |
 | 17 | DPP srážková daň (no prohlášení) | 15 % | 15 % | financnisprava |
-| 18 | Stravenkový paušál tax-exempt / shift | 123,90 Kč | **129,50 Kč** | accace.cz; businessinfo |
+| 18 | Stravenkový paušál tax-exempt / shift | 123,90 Kč | **129,50 Kč** (2027: 134,40 Kč) | accace.cz; businessinfo; vyhl. 301/2026 Sb. |
 | 19 | Sickness daily red. thresholds (1/2/3) | — | **1 633 / 2 449 / 4 897 Kč** | cssz.gov.cz 2026 |
 | 20 | Náhrada mzdy rate (days 1–14) | 60 % | 60 % | mesec.cz |
-| 21 | Nezabavitelná částka (individual) | (2025 method) | **14 101,50 Kč** | podnikatel.cz |
-| 22 | Fully-attachable threshold (1.9×) | — | **31 521 Kč** | podnikatel.cz |
+| 21 | Nezabavitelná částka (individual) | (2025 method) | **14 101,50 Kč** (2027: 14 779 Kč) | podnikatel.cz; NV 297/2026 Sb. |
+| 22 | Fully-attachable threshold (1.9×; 2× from 2027) | — | **31 521 Kč** (2027: 32 840,64 Kč) | podnikatel.cz; NV 297/2026 Sb. |
 | 23 | Minimum wage monthly / hourly | 20 800 / 124,40 Kč | **22 400 / 134,40 Kč** | mpsv.gov.cz |
 
 **Confidence:** rows marked **bold 2026** are confirmed against ČSSZ / MPSV / VZP / Finanční správa 2026 publications. 2025 columns are historical. Rounding was read in the consolidated statutes on 2026-11-21 (zakonyprolidi.cz): the social assessment base up to whole crowns (§ 5d zák. 589/1992 Sb.), the social premium up to whole crowns (§ 7 odst. 3), the health premium up to whole crowns (§ 2 odst. 2 zák. 592/1992 Sb., which has no rounding of an employee's base), the advance base up to whole 100 Kč or, up to 100 Kč, to whole crowns (§ 38h odst. 1 ZDP), the advance up to whole crowns (§ 38h odst. 3), the annual tax base down to whole 100 Kč (§ 16 odst. 2) and the tax up to whole crowns (§ 146 odst. 1 daňového řádu).

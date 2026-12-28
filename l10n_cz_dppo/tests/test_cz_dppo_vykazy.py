@@ -590,8 +590,11 @@ class TestCzDppoVykazy(AccountTestInvoicingCommon):
         with open(os.path.join(MODULE_DIR, "data", "SCHEMA_VERSION"),
                   encoding="utf-8") as fh:
             pin = fh.read()
-        verze = pin.split()[1]
-        for name in ("dppdp9_epo2.xsd", "uv_radky_500.csv"):
+        heads = dict(re.findall(
+            r"^(DPPDP9|DPPD10)\s+(\d\d\.\d\d\.\d\d)\s", pin, re.M))
+        self.assertEqual(set(heads), {"DPPDP9", "DPPD10"})
+        for name in ("dppdp9_epo2.xsd", "dppd10_epo2.xsd",
+                     "uv_radky_500.csv"):
             m = re.search(r"^%s\s+(\d+)\s+([0-9a-f]{32})$" % re.escape(name),
                           pin, re.M)
             self.assertTrue(m, "%s is not pinned" % name)
@@ -602,4 +605,6 @@ class TestCzDppoVykazy(AccountTestInvoicingCommon):
                              "%s changed without its pin" % name)
         with open(os.path.join(MODULE_DIR, "report", "dppo_report.xml"),
                   encoding="utf-8") as fh:
-            self.assertIn('verzePis="%s"' % verze, fh.read())
+            report = fh.read()
+        for root, verze in heads.items():
+            self.assertIn('<%s verzePis="%s">' % (root, verze), report)

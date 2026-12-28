@@ -35,6 +35,14 @@ CZ_RATES = {
     "unlimited_limit": 31521.0,
 }
 
+# 2027 figures, NV 595/2006 Sb. as amended by NV 297/2026 Sb.: 5 500 +
+# 8 620,32 (the district average of sdělení 284/2026 Sb.) + 2 300 =
+# 16 420,32 Kč; 90 %; limit 2 × the sum.
+CZ_RATES_2027 = dict(
+    CZ_RATES, subsistence=5500.0, normative_rent=8620.32, base_pct=90.0,
+    unlimited_limit=32840.64,
+)
+
 # ŽM 284.13 € valid 1.7.2025 – 30.6.2026, NV 268/2006 Z. z.
 SK_RATES = {
     "zivotne_minimum": 284.13,
@@ -91,19 +99,57 @@ class TestCzechAllocator(TransactionCase):
     def test_above_limit_ordinary_gets_the_fully_seizable_part(self):
         """With no priority claim in sight, the whole above-limit part joins
         the first third (official methodology, exekuce.justice.cz)."""
-        # zbytek 60 000 − 14 102 = 45 898; limit 31 521 → unlimited 14 377,
-        # third 10 507.
+        # zbytek 60 000 − 14 102 = 45 898, down to 45 897 (§ 279 odst. 1);
+        # limit 31 521 → unlimited 14 376 of that rounded remainder
+        # (odst. 3), third 10 507.
         result = compute_cz(
             60000.0, CZ_RATES, 0, [_claim(1, CLASS_ORDINARY, "2026-01-10", 90000.0)]
         )
-        self.assertEqual(result.unlimited, 14377.0)
-        self.assertEqual(result.allocations[1], 10507.0 + 14377.0)
+        self.assertEqual(result.unlimited, 14376.0)
+        self.assertEqual(result.allocations[1], 10507.0 + 14376.0)
 
     def test_above_limit_priority_gets_two_thirds_plus_unlimited(self):
         result = compute_cz(
             60000.0, CZ_RATES, 0, [_claim(1, CLASS_PRIORITY, "2026-01-10", 90000.0)]
         )
-        self.assertEqual(result.allocations[1], 2 * 10507.0 + 14377.0)
+        self.assertEqual(result.allocations[1], 2 * 10507.0 + 14376.0)
+
+    def test_2027_protected_amount(self):
+        """90 % of 16 420,32 = 14 778,288 and a quarter of it per dependant;
+        only the total is rounded up (NV 595/2006 § 1 and § 3)."""
+        self.assertEqual(cz_protected_amount(CZ_RATES_2027, 0), 14779)
+        self.assertEqual(cz_protected_amount(CZ_RATES_2027, 1), 18473)
+        self.assertEqual(cz_protected_amount(CZ_RATES_2027, 2), 22168)
+
+    def test_2027_limit_is_not_rounded(self):
+        """2027: net 60 000, protected 14 779, zbytek 45 221 → 45 219. The
+        limit 32 840,64 is used as published: unlimited 12 378,36, third
+        10 946,88. An ordinary claim gets the first third plus the unlimited
+        part, floored to the crown: 23 325. Flooring the limit to 32 838
+        would have taken 23 327."""
+        result = compute_cz(
+            60000.0, CZ_RATES_2027, 0,
+            [_claim(1, CLASS_ORDINARY, "2027-01-10", 90000.0)])
+        self.assertAlmostEqual(result.unlimited, 12378.36, 2)
+        self.assertAlmostEqual(result.third, 10946.88, 2)
+        self.assertEqual(result.allocations[1], 23325.0)
+
+    def test_2027_priority_above_limit(self):
+        """Priority claim: second third plus the unlimited part (23 325)
+        and the first third (10 946)."""
+        result = compute_cz(
+            60000.0, CZ_RATES_2027, 0,
+            [_claim(1, CLASS_PRIORITY, "2027-01-10", 90000.0)])
+        self.assertEqual(result.allocations[1], 23325.0 + 10946.0)
+
+    def test_2027_below_limit(self):
+        """Net 40 000: zbytek 25 221 → 25 221 (divisible by three), third
+        8 407; a priority claim takes 16 814."""
+        result = compute_cz(
+            40000.0, CZ_RATES_2027, 0,
+            [_claim(1, CLASS_PRIORITY, "2027-01-10", 90000.0)])
+        self.assertEqual(result.unlimited, 0.0)
+        self.assertEqual(result.allocations[1], 16814.0)
 
     def test_waterfall_across_three_claims(self):
         """§ 279(1) + § 280: maintenance first out of the second third, other

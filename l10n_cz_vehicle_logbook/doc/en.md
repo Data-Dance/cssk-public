@@ -1,7 +1,7 @@
 ---
 title: CZ Vehicle Logbook and Travel Orders
-summary: A trip log per vehicle and domestic and foreign travel orders, approved before the trip and settled after it, with the advance, stravné, kapesné, the per-kilometre rate and the fuel reimbursement of part seven of the Czech Labour Code and the decrees for 2026.
-verified: 19.0.1.0.0
+summary: A trip log per vehicle and domestic and foreign travel orders, approved before the trip and settled after it, with the advance, stravné, kapesné, the per-kilometre rate and the fuel reimbursement of part seven of the Czech Labour Code and the decrees for 2026 and 2027.
+verified: 19.0.1.1.0
 ---
 
 ## What it does {#purpose}
@@ -90,18 +90,21 @@ rounded **up to whole crowns** (§ 183 odst. 3 and 5).
 ## The rates {#rates}
 
 *Business Travel › Travel Rates* holds the domestic amounts with the day
-they apply from. The module ships the three sets of 2026:
+they apply from. The module ships the three sets of 2026 and the set of 2027:
 
 | From | Stravné | Per km | Fuel (95 / 98 / diesel / kWh) | Source |
 |---|---|---|---|---|
 | 1. 1. 2026 | 155 / 236 / 370 Kč | 5,90 / 1,60 Kč | 34,70 / 39,00 / 34,10 / 7,20 Kč | vyhláška č. 573/2025 Sb. |
 | 1. 6. 2026 | the same | the same | diesel 44,50 Kč | as amended by č. 78/2026 Sb. |
 | 1. 10. 2026 | the same | the same | petrol 95 at 41,80 Kč | as amended by č. 175/2026 Sb. |
+| 1. 1. 2027 | 162 / 245 / 385 Kč | 6,00 / 1,60 Kč | 39,70 / 43,30 / 44,90 / 6,50 Kč | vyhláška č. 301/2026 Sb. |
 
 Each day of a trip takes the stravné in force on that day; the fuel takes
 the price in force when the trip began. Add a row when a decree changes an
 amount. Earlier years are not shipped: enter their amounts before settling
-an earlier trip.
+an earlier trip. A day in a year with no rates of its own is refused rather
+than settled on the previous year's: the decree is issued for each year
+and repeals the one before.
 
 ## The advance {#advance}
 
@@ -153,6 +156,13 @@ three group rows (the island states of Australia and Oceania, the French
 overseas territories, the island states of the Caribbean) spread over the
 territories their footnotes name, and the row for states the annex does not
 list, which a country with no rate of its own falls back to.
+
+The rates of vyhláška č. 283/2026 Sb. for 2027 are shipped the same way.
+That decree lists dependent territories under their state (a footnote gives
+each the state's rate) and raises the row for states not listed to 40 EUR.
+Each year's decree replaces the previous one whole, so a territory the 2026
+decree listed and the 2027 one does not takes the 2027 "not listed" row, not
+its 2026 rate. A trip day in a year with no foreign rates is refused.
 
 **Exchange rate.** The allowance is converted at the Czech National Bank
 rate of the day the advance was paid out, or, with no advance, of the day

@@ -13,6 +13,7 @@ from lxml import etree
 
 from odoo.addons.l10n_cssk_payroll_declaration_base.tests.common import (
     confirm_payslips,
+    refund_payslips,
 )
 from odoo.tests import TransactionCase, tagged
 from odoo.tools import file_path
@@ -270,3 +271,24 @@ class TestVyuctovani(TransactionCase):
         for field in ("l10n_cz_fu_code", "l10n_cz_vyuctovani_typ_ds",
                       "l10n_cz_zuj_code", "l10n_cz_ossz_vs"):
             self.assertIn('name="%s"' % field, arch)
+
+    def test_refunded_payslip_leaves_the_statement(self):
+        """A payslip refunded in the same month takes its advance back, so
+        March shows the other employee's advance alone. The OCA engine
+        keeps the refund's lines positive, so the refunded advance used to
+        be counted twice."""
+        _emp, kept = self._employee_payslip(wage=50000.0, name="Pavel Novak")
+        _emp, refunded = self._employee_payslip(
+            wage=40000.0, name="Petr Svoboda")
+        refund_payslips(refunded)
+        tax = int(round(-self._total(kept, "INCOMETAX")
+                        - self._total(kept, "TAXCREDIT", "CHILDBEN")))
+        decl = self.env["l10n.cz.vyuctovani"].with_company(
+            self.company).create({"company_id": self.company.id,
+                                  "year": "2026"})
+        decl.action_generate()
+        root = etree.fromstring(base64.b64decode(decl.xml_attachment_id.datas))
+        self.assertEqual(int(root.find(".//VetaD").get("kc_dpzii01")), tax)
+        march = root.findall(".//VetaO")
+        self.assertEqual(len(march), 1)
+        self.assertEqual(int(march[0].get("kc_dpzi01")), tax)

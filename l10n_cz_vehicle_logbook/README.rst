@@ -9,7 +9,7 @@ CZ Vehicle Logbook and Travel Orders
 .. image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
    :alt: License: AGPL-3
 
-**A trip log per vehicle and domestic and foreign travel orders, approved before the trip and settled after it, with the advance, stravné, kapesné, the per-kilometre rate and the fuel reimbursement of part seven of the Czech Labour Code and the decrees for 2026.**
+**A trip log per vehicle and domestic and foreign travel orders, approved before the trip and settled after it, with the advance, stravné, kapesné, the per-kilometre rate and the fuel reimbursement of part seven of the Czech Labour Code and the decrees for 2026 and 2027.**
 
 What it does
 ==============
@@ -58,7 +58,7 @@ A trip that falls into **two calendar days** is taken as one duration where that
 The rates
 ===========
 
-*Business Travel › Travel Rates* holds the domestic amounts with the day they apply from. The module ships the three sets of 2026:
+*Business Travel › Travel Rates* holds the domestic amounts with the day they apply from. The module ships the three sets of 2026 and the set of 2027:
 
 .. list-table::
    :header-rows: 1
@@ -83,8 +83,13 @@ The rates
      - the same
      - petrol 95 at 41,80 Kč
      - as amended by č. 175/2026 Sb.
+   * - 1. 1. 2027
+     - 162 / 245 / 385 Kč
+     - 6,00 / 1,60 Kč
+     - 39,70 / 43,30 / 44,90 / 6,50 Kč
+     - vyhláška č. 301/2026 Sb.
 
-Each day of a trip takes the stravné in force on that day; the fuel takes the price in force when the trip began. Add a row when a decree changes an amount. Earlier years are not shipped: enter their amounts before settling an earlier trip.
+Each day of a trip takes the stravné in force on that day; the fuel takes the price in force when the trip began. Add a row when a decree changes an amount. Earlier years are not shipped: enter their amounts before settling an earlier trip. A day in a year with no rates of its own is refused rather than settled on the previous year's: the decree is issued for each year and repeals the one before.
 
 The advance
 =============
@@ -112,6 +117,8 @@ A foreign travel order adds the times the trip leaves and returns to the Czech R
 
 The base rates of vyhláška č. 489/2025 Sb. for 2026 are shipped under *Business Travel › Foreign Meal Rates*: the states the annex lists, its three group rows (the island states of Australia and Oceania, the French overseas territories, the island states of the Caribbean) spread over the territories their footnotes name, and the row for states the annex does not list, which a country with no rate of its own falls back to.
 
+The rates of vyhláška č. 283/2026 Sb. for 2027 are shipped the same way. That decree lists dependent territories under their state (a footnote gives each the state's rate) and raises the row for states not listed to 40 EUR. Each year's decree replaces the previous one whole, so a territory the 2026 decree listed and the 2027 one does not takes the 2027 "not listed" row, not its 2026 rate. A trip day in a year with no foreign rates is refused.
+
 **Exchange rate.** The allowance is converted at the Czech National Bank rate of the day the advance was paid out, or, with no advance, of the day the trip began (§ 183 odst. 2, § 184). The order uses the day of departure unless you enter *Exchange rate of*; it refuses to compute when no rate is known on that day rather than guessing one.
 
 With an own vehicle, the **Fuel** tab splits the fuel into lines, each with its kilometres, unit price and currency: the kilometres outside the Czech Republic at the price and in the currency of the foreign receipt (§ 167). The lines should add up to the trip's kilometres, and the form warns when they do not. Without lines the single price applies to every kilometre.
@@ -137,7 +144,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_vehicle_logbook``
-- **Version:** 19.0.1.0.0
+- **Version:** 19.0.1.1.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``fleet``, ``hr_expense``, ``hr_expense_advance_clearing``, ``l10n_cz``

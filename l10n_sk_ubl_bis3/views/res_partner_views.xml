@@ -13,10 +13,15 @@
             <xpath expr="//field[@name='peppol_eas']" position="before">
                 <field name="l10n_sk_peppol_endpoint_derived" invisible="1"/>
                 <label for="peppol_eas" string="Peppol Address"/>
-                <div class="o_row" name="l10n_sk_peppol_address">
-                    <xpath expr="//field[@name='peppol_eas']" position="move"/>
-                    <xpath expr="//field[@name='peppol_endpoint']" position="move"/>
-                </div>
+                <div class="o_row" name="l10n_sk_peppol_address"/>
+            </xpath>
+            <!-- A move is carried out only as a direct child of the xpath that
+                 places it; nested inside the new div it stayed in the view as
+                 an inert <xpath> node, leaving the row empty and the fields
+                 unlabelled below it. -->
+            <xpath expr="//div[@name='l10n_sk_peppol_address']" position="inside">
+                <xpath expr="//field[@name='peppol_eas']" position="move"/>
+                <xpath expr="//field[@name='peppol_endpoint']" position="move"/>
             </xpath>
             <xpath expr="//field[@name='peppol_endpoint']" position="attributes">
                 <attribute name="readonly">l10n_sk_peppol_endpoint_derived</attribute>

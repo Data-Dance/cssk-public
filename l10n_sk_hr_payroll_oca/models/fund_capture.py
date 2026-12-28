@@ -183,3 +183,8 @@ class FundCapturePayslip(models.Model):
         """OCA uses positive copied lines and a native credit-note direction."""
         self.ensure_one()
         return -1 if self.credit_note else 1
+
+    def _cssk_payslip_line_direction(self):
+        """A refund's copied lines are positive: they count back."""
+        self.ensure_one()
+        return -1 if self.credit_note else 1

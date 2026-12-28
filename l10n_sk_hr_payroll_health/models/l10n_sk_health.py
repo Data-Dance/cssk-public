@@ -332,7 +332,7 @@ class L10nSkHealth(models.Model):
         topup = sum_concept(totals, "HEALTH_TOPUP")
         income = abs(round(totals.get("GROSS", 0.0), 2))
         other_income = min(income, abs(round(sum(
-            slip_line.total
+            self._payslip_line_direction(slip) * slip_line.total
             for slip in payslips.filtered(self._is_agreement)
             for slip_line in slip.line_ids if slip_line.code == "GROSS"), 2)))
         base, item = income, 0.0

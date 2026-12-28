@@ -23,6 +23,9 @@ class TestReliability(AccountTestInvoicingCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # The messages are matched in English; pin the language so the tests
+        # also pass in a database with Slovak or Czech loaded.
+        cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
         cls.company = cls.company_data["company"]
         # The relevance gate keys on the fiscal country; no full SK chart needed.
         cls.company.account_fiscal_country_id = cls.env.ref("base.sk")

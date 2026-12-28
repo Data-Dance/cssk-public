@@ -9,6 +9,9 @@ from pytz import timezone, utc
 
 from odoo import _, api, models
 from odoo.tools import float_round
+from odoo.addons.l10n_cz_hr_payroll_base.models.annual_parameters import (
+    garnishment_rate_date,
+)
 from odoo.addons.l10n_cz_hr_payroll_base.models.health_calc import (
     health_premiums,
 )
@@ -71,6 +74,15 @@ class HrPayslip(models.Model):
         """
         self.ensure_one()
         return self.env["hr.rule.parameter"]._get_parameter_value(code, self.date_to)
+
+    def l10n_cz_garnish_parameter(self, code):
+        """A garnishment amount as at 1 January of the year the wage is
+        paid in (§ 4 NV 595/2006 Sb.), not at the period end: a December
+        wage paid in January takes the new year's amounts. This engine
+        records no payday, so the wage counts as paid in the next month."""
+        self.ensure_one()
+        return self.env["hr.rule.parameter"]._get_parameter_value(
+            code, garnishment_rate_date(self.date_to))
 
     # -- Typed inputs -------------------------------------------------------
 
@@ -556,6 +568,11 @@ class HrPayslip(models.Model):
         therefore count a refund negative, or the refunded month counts twice
         instead of not at all.
         """
+        self.ensure_one()
+        return -1 if self.credit_note else 1
+
+    def _cssk_payslip_line_direction(self):
+        """A refund's copied lines are positive: they count back."""
         self.ensure_one()
         return -1 if self.credit_note else 1
 

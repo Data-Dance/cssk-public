@@ -1,13 +1,13 @@
 ---
-title: CZ přiznání k dani z příjmů PO (DPPDP9)
+title: CZ přiznání k dani z příjmů PO (DPPDP9, DPPD10)
 summary: České přiznání k dani z příjmů právnických osob — ř. 10 z účetnictví, úpravy účetní, výpočet daně ve II. oddílu a soubor pro EPO ověřený proti schématu Finanční správy, včetně rozvahy a výkazu zisku a ztráty podaných uvnitř přiznání.
-verified: 19.0.1.11.0
+verified: 19.0.1.12.0
 ---
 
 ## K čemu slouží {#purpose}
 
 Česká obchodní korporace podává jednou ročně přiznání k dani z příjmů
-právnických osob (tiskopis DPPDP9). Tento modul dodává tiskopis na obrazovku
+právnických osob (struktura DPPDP9 za období započatá v letech 2021 až 2025, DPPD10 od roku 2026). Tento modul dodává tiskopis na obrazovku
 daňového přiznání z modulu
 [module:l10n_cssk_income_tax_base](module:l10n_cssk_income_tax_base), jehož
 návod popisuje společný postup — vytvoření přiznání, výpočet, přepis
@@ -65,9 +65,14 @@ protože z nich se vyplňuje záhlaví souboru:
 
 ## Přiznání {#usage}
 
-Při vytváření přiznání je jedinou **Verzí** *DPPDP9*, platná od 1. 1. 2021
-bez konce platnosti: finanční správa přijímá každé období v aktuální
-struktuře, která přijímá období od roku 2021. **Typ daňového přiznání** je *Řádné*, *Opravné*,
+**Verze** jsou dvě, jedna na každou strukturu finanční správy: *DPPDP9* pro
+období započatá od 1. 1. 2021 do 31. 12. 2025 a *DPPD10* („za zdaňovací
+období roku 2026 a pro části zdaňovacího období roku 2027“) pro období
+započatá od 1. 1. 2026. Rozhoduje začátek období: hospodářskému roku přes
+předěl se nabídnou obě a export odmítne tu, která jeho začátek nepokrývá.
+Přiznání za rok 2026 založené na DPPDP9 před aktualizací export také odmítne;
+zvolte u něj DPPD10, úpravy zadejte na jejich řádky a přiznání přepočítejte.
+**Typ daňového přiznání** je *Řádné*, *Opravné*,
 *Dodatečné* nebo *Dodatečné-opravné*.
 
 **Záhlaví** (blok *Druh přiznání*, upravitelný až do exportu):
@@ -106,8 +111,30 @@ struktuře, která přijímá období od roku 2021. **Typ daňového přiznání
 | ř. 310 Daň po slevách | výpočet | ř. 290 − ř. 300 |
 | ř. 340 Celková daňová povinnost | výpočet | ř. 310 |
 
-Kromě ř. 50 a ř. 150 zadáváte položky ř. 20 – 63 a ř. 100 – 162 vždy jednou
-částkou; jednotlivé položky za nimi na obrazovce nejsou a nepodávají se. Zaúčtování daně popsané v
+U **DPPDP9** zadáváte kromě ř. 50 a ř. 150 položky ř. 20 – 63 a ř. 100 – 162
+vždy jednou částkou; jednotlivé položky za nimi na obrazovce nejsou
+a nepodávají se.
+
+U **DPPD10** má každý řádek tiskopisu místo dvou souhrnů *ostatní položky*
+vlastní řádek a každý se podává: ř. 20, 30, 40, 61, 62, 63 a 65 dávají ř. 70
+(s ř. 50), ř. 100, 101, 109, 110, 111, 112, 120, 130, 140, 160, 161, 162,
+163 a 165 dávají ř. 170 (s ř. 150). **ř. 40** (daňově neuznatelné náklady) je
+součtem **Přílohy č. 1, tabulky A**: částky zadáte podle účtových skupin
+(nejvýše dvanáct řádků, název skupiny tak, jak ho uvádí tiskopis, například
+*51 – Služby*) v bloku toho jména a ř. 40 se dopočte. Export odmítne ř. 40,
+který se od tabulky liší.
+
+**Dodatečné přiznání (IV. oddíl).** U přiznání *Dodatečné* nebo
+*Dodatečné-opravné* obsahuje blok *IV. oddíl* **poslední známou daň**
+a **poslední známou daňovou ztrátu** za období. Obě se jednou navrhnou
+z posledního exportovaného přiznání za stejné období a zůstávají
+upravitelné: to, co správce daně naposledy znal, se může od podaného lišit
+(vyměření, daňová kontrola). Soubor pak nese ř. 1 daň z ř. 340, ř. 2
+poslední známou daň, ř. 3 jejich rozdíl, ř. 4 daňovou ztrátu z ř. 220, ř. 5
+poslední známou ztrátu a ř. 6 jejich rozdíl; přechází-li daň do ztráty,
+vyplní se oba rozdíly.
+
+Zaúčtování daně popsané v
 [návodu ke společnému modulu](module:l10n_cssk_income_tax_base#provision)
 účtuje ř. 340.
 
@@ -266,6 +293,13 @@ DPPDP9; stávající přiznání je zobrazí po dalším výpočtu.
 
 ## Omezení {#limitations}
 
+- **DPPD10 zkontrolováno daňovým portálem, nepodáno.** Řádné přiznání
+  s jednotlivými řádky a tabulkou A a dodatečné přiznání se IV. oddílem byla
+  28. prosince 2026 načtena do formuláře daňového portálu (aplikace 52.2.1).
+  Protokol nehlásí chybu v řádcích, tabulce A ani ve IV. oddílu. Upozorňuje,
+  že ř. 20, 62 a 110 chtějí zvláštní přílohu (rozpis řádku), kterou
+  připojíte k podání sami, a opakuje níže uvedená upozornění na tabulku K,
+  územní pracoviště a účetní závěrku.
 - **Zkontrolováno daňovým portálem, nepodáno.** Jednoduché přiznání
   a přiznání s výkazy, s žádostí o předání do sbírky listin a s tabulkou B
   byla 26. listopadu 2026 načtena do formuláře daňového portálu a přečten
@@ -291,13 +325,21 @@ DPPDP9; stávající přiznání je zobrazí po dalším výpočtu.
   podle § 30b, nehmotný majetek podle dřívějšího § 32a a účetní odpisy
   ř. 12 zadávají ručně. Skupina majetku se čte tak, jak je nastavena dnes.
   Stejně jako ř. 50 a ř. 150 se řádky počítají jen za období shodné
-  s kalendářním rokem. Tabulky A a C až K přílohy se nepodávají.
+  s kalendářním rokem. Tabulka A se podává u DPPD10 (viz [výše](#usage));
+  tabulky C až K přílohy se nepodávají, ani nová věta VetaJA (ovládající
+  osoba) struktury DPPD10.
 - **Počítá se jen majetek s daňovým plánem.** Účetní odpisy majetku bez
   daňového plánu (například odpisovaného jen účetně) v ř. 50 nejsou;
-  přidejte je na řádek *ostatní položky*, nebo ř. 50 přepište.
+  přidejte je na řádek *ostatní položky* (u DPPD10 do ř. 40 přes tabulku A),
+  nebo ř. 50 přepište.
 - Mezisoučet zadaný ručně na ř. 70 nebo ř. 170 se musí rovnat součtu svých
-  řádků (řádek *ostatní položky* plus ř. 50 nebo ř. 150); export jiný
-  mezisoučet odmítne, protože by soubor nesl řádky, které nedávají součet.
+  řádků (řádek *ostatní položky* plus ř. 50 nebo ř. 150; u DPPD10 všechny
+  řádky, které mezisoučet sčítá); export jiný mezisoučet odmítne, protože by
+  soubor nesl řádky, které nedávají součet.
+- **Odpočty na výzkum a odborné vzdělávání za více období.** ř. 242 a ř. 243
+  se zadávají jednou částkou. Příloha č. 1 tabulka F, která má u DPPD10
+  řádky 5 až 7 pro nároky převáděné z dřívějších období, se nepodává; tuto
+  evidenci veďte sami.
 - Rozdíl daňové a účetní zůstatkové ceny prodaného nebo vyřazeného majetku
   (ř. 40 / ř. 160) se nepočítá.
 

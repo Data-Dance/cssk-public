@@ -1,7 +1,7 @@
 ---
 title: CZ Kniha jízd a cestovní příkazy
-summary: Kniha jízd vozidla a tuzemské i zahraniční cestovní příkazy, schválené před cestou a vyúčtované po ní, se zálohou, stravným, kapesným, základní náhradou za kilometr a náhradou za pohonné hmoty podle části sedmé zákoníku práce a vyhlášek pro rok 2026.
-verified: 19.0.1.0.0
+summary: Kniha jízd vozidla a tuzemské i zahraniční cestovní příkazy, schválené před cestou a vyúčtované po ní, se zálohou, stravným, kapesným, základní náhradou za kilometr a náhradou za pohonné hmoty podle části sedmé zákoníku práce a vyhlášek pro roky 2026 a 2027.
+verified: 19.0.1.1.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -89,17 +89,20 @@ zaokrouhlí **na celé koruny nahoru** (§ 183 odst. 3 a 5).
 ## Sazby {#rates}
 
 *Pracovní cesty › Sazby cestovních náhrad* obsahují tuzemské částky se dnem,
-od kterého platí. Modul dodává tři sady roku 2026:
+od kterého platí. Modul dodává tři sady roku 2026 a sadu roku 2027:
 
 | Od | Stravné | Za km | Pohonné hmoty (95 / 98 / nafta / kWh) | Zdroj |
 |---|---|---|---|---|
 | 1. 1. 2026 | 155 / 236 / 370 Kč | 5,90 / 1,60 Kč | 34,70 / 39,00 / 34,10 / 7,20 Kč | vyhláška č. 573/2025 Sb. |
 | 1. 6. 2026 | stejné | stejné | nafta 44,50 Kč | ve znění vyhlášky č. 78/2026 Sb. |
 | 1. 10. 2026 | stejné | stejné | benzin 95 za 41,80 Kč | ve znění vyhlášky č. 175/2026 Sb. |
+| 1. 1. 2027 | 162 / 245 / 385 Kč | 6,00 / 1,60 Kč | 39,70 / 43,30 / 44,90 / 6,50 Kč | vyhláška č. 301/2026 Sb. |
 
 Každý den cesty má stravné platné v ten den; pohonné hmoty mají cenu platnou
 v den nástupu cesty. Při změně částky vyhláškou přidejte řádek. Dřívější
 roky se nedodávají: před vyúčtováním dřívější cesty zadejte jejich částky.
+Den v roce bez vlastních sazeb modul odmítne, místo aby ho vyúčtoval podle
+sazeb předchozího roku: vyhláška se vydává na každý rok a předchozí ruší.
 
 ## Záloha {#advance}
 
@@ -150,6 +153,14 @@ souhrnné řádky (ostrovní státy Austrálie a Oceánie, francouzská zámořs
 území, ostrovní státy Karibiku) rozepsané na území z poznámek pod čarou
 a řádek pro státy v příloze neuvedené, který se použije pro stát bez
 vlastní sazby.
+
+Sazby vyhlášky č. 283/2026 Sb. pro rok 2027 se dodávají stejně. Tato
+vyhláška uvádí závislá území pod jejich státem (poznámka pod čarou jim dává
+sazbu státu) a řádek pro státy neuvedené zvyšuje na 40 EUR. Vyhláška
+každého roku nahrazuje předchozí celá, takže území, které vyhláška pro rok
+2026 uváděla a vyhláška pro rok 2027 neuvádí, dostane řádek „neuvedené“
+roku 2027, ne svou sazbu z roku 2026. Den cesty v roce bez zahraničních
+sazeb modul odmítne.
 
 **Kurz.** Náhrada se přepočítá kurzem České národní banky platným v den
 vyplacení zálohy, nebo, nebyla-li záloha poskytnuta, v den nástupu cesty

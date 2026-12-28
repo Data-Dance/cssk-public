@@ -746,11 +746,12 @@ result_name = payslip.l10n_cz_input_name('CHILD_SUPPORT')
         </field>
     </record>
 
-    <!-- 180. WAGE GARNISHMENT (exekuční srážky ze mzdy) with the 2026
-         nezabavitelná částka. Computed on the statutory net wage: subtract the
-         protected amount (base = 85 % of (living minimum + normative rent +
+    <!-- 180. WAGE GARNISHMENT (exekuční srážky ze mzdy) with the
+         nezabavitelná částka of the year the wage is paid in (§ 4 NV 595/2006). Computed on the statutory net wage: subtract the
+         protected amount (base = 85 %, from 2027 90 %, of (living minimum + normative rent +
          energy flat); +1/4 per dependent; total rounded up to whole crowns).
-         The remainder (zbytek) up to the 1.9x limit is split into thirds;
+         The remainder (zbytek), rounded down to a sum divisible by three, up
+         to the limit (1.9x the sum in 2026, 2x from 2027) is split into thirds;
          anything above the limit is seized in full. Přednostní (priority)
          claims draw from 2 thirds + the unlimited part; nepřednostní from 1
          third + the unlimited part. Input-driven via GARNISHMENT_PREF /
@@ -792,26 +793,33 @@ if _has_register:
     result = -payslip.env['hr.wage.garnishment']._payslip_amount(payslip, net)
 elif 'GARNISHMENT_PREF' in inputs.dict or 'GARNISHMENT_NONPREF' in inputs.dict:
     # Legacy single-claim fallback (see the comment above the record).
-    base_sum = (payslip.rule_parameter('l10n_cz_garnish_subsistence')
-                + payslip.rule_parameter('l10n_cz_garnish_normative_rent')
-                + payslip.rule_parameter('l10n_cz_garnish_energy'))
-    base_neza = base_sum * payslip.rule_parameter('l10n_cz_garnish_base_pct') / 100.0
+    base_sum = (payslip.l10n_cz_garnish_parameter('l10n_cz_garnish_subsistence')
+                + payslip.l10n_cz_garnish_parameter('l10n_cz_garnish_normative_rent')
+                + payslip.l10n_cz_garnish_parameter('l10n_cz_garnish_energy'))
+    base_neza = base_sum * payslip.l10n_cz_garnish_parameter('l10n_cz_garnish_base_pct') / 100.0
     neza = base_neza + contract.l10n_cz_garnishment_dependents * (base_neza / 4.0)
     # total protected amount rounded up to whole crowns
     # (rounded to 6 places first: two thirds of the sum, before 2026, is
     # not exact in binary and must not tip a whole crown up)
     neza = int(-(-round(neza, 6) // 1))
-    limit = payslip.rule_parameter('l10n_cz_garnish_unlimited_limit')
+    limit = payslip.l10n_cz_garnish_parameter('l10n_cz_garnish_unlimited_limit')
     zbytek = net - neza
     if zbytek &lt;= 0:
         result = 0.0
     else:
+        # § 279 odst. 1 o. s. ř.: the remainder, rounded down to a sum
+        # divisible by three in whole crowns; odst. 3: its part above the
+        # limit is seized in full. The limit is used as the regulation
+        # states it, with haléře (32 840,64 in 2027), so a third may carry
+        # haléře and the pool is floored to the crown below.
+        # round() first: a float 300.0 held as 299.99999 must not lose 3 Kč.
+        zbytek = int(round(zbytek, 2) // 3) * 3
         if zbytek &gt;= limit:
             nadlimit = zbytek - limit
             thirds_base = limit
         else:
             nadlimit = 0.0
-            thirds_base = int(zbytek // 3) * 3
+            thirds_base = zbytek
         third = thirds_base / 3.0
         if 'GARNISHMENT_PREF' in inputs.dict:
             claim = inputs.GARNISHMENT_PREF.amount
@@ -821,7 +829,7 @@ elif 'GARNISHMENT_PREF' in inputs.dict or 'GARNISHMENT_NONPREF' in inputs.dict:
             claim = inputs.GARNISHMENT_NONPREF.amount
             result_name = inputs.GARNISHMENT_NONPREF.name
             pool = third + nadlimit
-        result = -min(claim, pool)
+        result = -min(claim, int(round(pool, 6) // 1))
 else:
     result = 0.0
         </field>

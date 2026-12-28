@@ -4,7 +4,7 @@
 06:00-19:00 UTC is 13 hours in Prague (236 Kč, vyhláška č. 573/2025 Sb.)."""
 from datetime import date, datetime
 
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 
 
@@ -170,3 +170,37 @@ class TestTravelOrder(TransactionCase):
             (34.70, 39.0, 34.10, 7.20))
         self.assertFalse(Rate._for_date(date(2025, 12, 31)),
                          "no amounts are shipped for a year not read")
+
+    def test_the_seeded_2027_rates_are_vyhlaska_301_2026(self):
+        rate = self.env["l10n.cz.travel.rate"]._for_date(date(2027, 1, 1))
+        self.assertEqual(rate.date_from, date(2027, 1, 1))
+        self.assertEqual(
+            (rate.meal_5_12, rate.meal_12_18, rate.meal_18,
+             rate.km_car, rate.km_two_wheel),
+            (162.0, 245.0, 385.0, 6.00, 1.60))
+        self.assertEqual(
+            (rate.fuel_petrol_95, rate.fuel_petrol_98,
+             rate.fuel_diesel, rate.fuel_electricity),
+            (39.70, 43.30, 44.90, 6.50))
+
+    def test_a_january_2027_trip_takes_the_2027_rates(self):
+        """13 hours: 245 Kč; 100 km at 6 Kč; 10 l of diesel at 44,90 Kč
+        with no receipt. Before the 2027 record it got 236, 590 and 445
+        without a word."""
+        order = self._order(
+            date_start=datetime(2027, 1, 12, 6), date_end=datetime(2027, 1, 12, 19),
+            vehicle_mode="own", kilometres=100.0, consumption=10.0,
+            fuel_type="diesel")
+        order.action_compute_days()
+        self.assertEqual(order.meal_amount, 245.0)
+        self.assertEqual(order.kilometre_amount, 600.0)
+        self.assertEqual(order.fuel_amount, 449.0)
+
+    def test_a_trip_in_a_year_without_rates_is_refused(self):
+        """The decree is yearly (§ 189 zákoníku práce): a 2028 trip is not
+        settled on the 2027 rates."""
+        with self.assertRaisesRegex(UserError, "2028"):
+            order = self._order(
+                date_start=datetime(2028, 1, 12, 6),
+                date_end=datetime(2028, 1, 12, 19))
+            order.action_compute_days()

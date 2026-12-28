@@ -71,9 +71,15 @@ class L10nCzTravelForeignRate(models.Model):
 
     def _for(self, country, day):
         """The rate of ``country`` on ``day``, or the decree's row for the
-        states it does not list."""
-        return self.search(
+        states it does not list. The decree is replaced whole every year:
+        a state's row of an earlier decree does not outlive a newer decree
+        that leaves it out, so the newer "not listed" row wins then."""
+        own = self.search(
             [("country_id", "=", country.id), ("date_from", "<=", day)], limit=1
-        ) or self.search(
+        )
+        other = self.search(
             [("country_id", "=", False), ("date_from", "<=", day)], limit=1
         )
+        if own and (not other or own.date_from >= other.date_from):
+            return own
+        return other

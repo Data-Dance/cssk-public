@@ -20,7 +20,7 @@ contributor licence agreement.
 
 ## Requirements
 
-These modules depend on 29 module(s) that are not in
+These modules depend on 30 module(s) that are not in
 this repository. Add them to the addons path as well:
 
 | Source | Modules |
@@ -36,6 +36,7 @@ this repository. Add them to the addons path as well:
 | [OCA/community-data-files](https://github.com/OCA/community-data-files) | `base_bank_from_iban`, `l10n_eu_nace` |
 | [OCA/currency](https://github.com/OCA/currency) | `currency_rate_update` |
 | [OCA/hr-expense](https://github.com/OCA/hr-expense) | `hr_expense_advance_clearing` |
+| [OCA/hr-holidays](https://github.com/OCA/hr-holidays) | `hr_holidays_public` |
 | [OCA/intrastat-extrastat](https://github.com/OCA/intrastat-extrastat) | `intrastat_product`, `intrastat_product_hscodes_import` |
 | [OCA/mis-builder](https://github.com/OCA/mis-builder) | `mis_builder` |
 | [OCA/partner-contact](https://github.com/OCA/partner-contact) | `base_location` |
@@ -45,7 +46,7 @@ this repository. Add them to the addons path as well:
 
 ## Modules
 
-227 module(s), grouped by the country or domain they serve. Every one of them is licensed `AGPL-3`.
+228 module(s), grouped by the country or domain they serve. Every one of them is licensed `AGPL-3`.
 
 ### Czech Republic (52)
 
@@ -62,7 +63,7 @@ this repository. Add them to the addons path as well:
 | `l10n_cz_cash_journal` | 19.0.1.1.0 | Czech cash journal for daňová evidence (§ 7b ZDP): the členění vendors settled on, the peněžní deník, and the figures for Příloha č. 1 including oddíl D. |
 | `l10n_cz_currency_revaluation` | 19.0.1.4.0 | Pre-fills the OCA multicurrency-revaluation accounts with the Czech 563/663 (kurzové rozdiely) accounts. |
 | `l10n_cz_datadance` | 19.0.1.5.0 | One-click Czech statutory localization: installs the core statutory reporting + invoice modules, with optional workflow pieces selectable in Settings. |
-| `l10n_cz_dppo` | 19.0.1.11.0 | Czech corporate income-tax return on the income-tax framework: ř.10 from the P&L, manual adjustments, the II. oddíl tax spine, and EPO Pisemnost/DPPDP9 XML… |
+| `l10n_cz_dppo` | 19.0.1.12.0 | Czech corporate income-tax return on the income-tax framework: ř.10 from the P&L, manual adjustments, the II. oddíl tax spine, and EPO Pisemnost/DPPDP9 XML… |
 | `l10n_cz_ec_sales` | 19.0.1.8.0 | Czech EC sales list / souhrnné hlášení (DPHSHV) on the shared EC-summary framework + the EPO Pisemnost/DPHSHV XML export. |
 | `l10n_cz_eet2` | 19.0.1.4.0 | Send registered-sale data messages to the Czech EET 2.0 system (data interface v4.1, SOAP + WS-Security). |
 | `l10n_cz_eet2_pos` | 19.0.1.4.0 | Register Point-of-Sale contact payments with the Czech EET 2.0 system and print the POK on the receipt. |
@@ -71,12 +72,12 @@ this repository. Add them to the addons path as well:
 | `l10n_cz_fiscal_year_closing` | 19.0.2.0.0 | Czech year-end closing template: costs and revenues to 710, balance-sheet accounts to 702, reopened through 701 with the result on 431. |
 | `l10n_cz_fs` | 19.0.1.4.0 | Czech balance sheet (Rozvaha), P&L (Výkaz zisku a ztráty), cash flow and changes in equity on the shared FS framework — account-code line mappings + XML. |
 | `l10n_cz_hr_payroll_account_oca` | 19.0.1.1.3 | Post Czech payslips to the general ledger |
-| `l10n_cz_hr_payroll_annual_tax_settlement` | 19.0.1.2.0 | Annual Czech income-tax reconciliation (annual tax settlement statement, DPZVD6) for the Finanční správa — advance income tax aggregated over the year, EPO XML… |
-| `l10n_cz_hr_payroll_base` | 19.0.1.8.0 | Engine-neutral base for the Czech payroll: the Czech employee data (agreement type, taxpayer declaration, children, insurance flags) and the statutory… |
-| `l10n_cz_hr_payroll_eldp` | 19.0.1.0.6 | Annual Czech pension-insurance record (ELDP) for the ČSSZ — per-employee assessment base and days aggregated over the calendar year, XML validated against the… |
+| `l10n_cz_hr_payroll_annual_tax_settlement` | 19.0.1.2.1 | Annual Czech income-tax reconciliation (annual tax settlement statement, DPZVD6) for the Finanční správa — advance income tax aggregated over the year, EPO XML… |
+| `l10n_cz_hr_payroll_base` | 19.0.1.9.0 | Engine-neutral base for the Czech payroll: the Czech employee data (agreement type, taxpayer declaration, children, insurance flags) and the statutory… |
+| `l10n_cz_hr_payroll_eldp` | 19.0.1.0.7 | Annual Czech pension-insurance record (ELDP) for the ČSSZ — per-employee assessment base and days aggregated over the calendar year, XML validated against the… |
 | `l10n_cz_hr_payroll_health` | 19.0.1.2.0 | Czech health-insurance employer e-filings — monthly premium overview (PPPZ, payslip-aggregate) and bulk employee enrol/terminate notification (HOZ, employee… |
 | `l10n_cz_hr_payroll_kiosk_oca` | 19.0.1.0.0 | Offers the doctor's-visit time off type of the Czech payroll (OCA payroll) as reasons for leaving at the attendance kiosk. |
-| `l10n_cz_hr_payroll_oca` | 19.0.1.30.0 | Czech payroll rules for the payroll engine |
+| `l10n_cz_hr_payroll_oca` | 19.0.1.31.1 | Czech payroll rules for the payroll engine |
 | `l10n_cz_hr_payroll_onz` | 19.0.1.0.5 | Czech employment registration (ONZ) for the ČSSZ — per-employee start/end events built from the employee and hr.version lifecycle, XML validated against the… |
 | `l10n_cz_hr_payroll_parity` | 19.0.1.2.8 | Cross-engine parity harness: drives one shared set of payroll scenarios through both the OCA payroll and the Enterprise hr_payroll Czech implementations and… |
 | `l10n_cz_hr_payroll_pvpoj` | 19.0.1.2.0 | Monthly Czech social-insurance overview (PVPOJ) for the ČSSZ — employer-aggregate XML export validated against the official PVPOJ25.xsd. Engine-neutral… |
@@ -101,7 +102,7 @@ this repository. Add them to the addons path as well:
 | `l10n_cz_vat_status_purchase` | 19.0.1.0.0 | Purchase order lines propose the taxes the company's VAT status allows on the order date (l10n_cz_vat_status). |
 | `l10n_cz_vat_status_sale` | 19.0.1.0.0 | Sales order lines propose the taxes the company's VAT status allows on the order date (l10n_cz_vat_status). |
 | `l10n_cz_vehicle_expense` | 19.0.1.3.0 | The 420 000 Kč cap on input VAT of a category M1 passenger car and its technical improvements, reported as the tax administration asks, and the 2 000 000 Kč… |
-| `l10n_cz_vehicle_logbook` | 19.0.1.0.0 | Trip log per vehicle and domestic and foreign travel orders: approval before the trip, advance, settlement after it with the statutory meal, pocket money… |
+| `l10n_cz_vehicle_logbook` | 19.0.1.1.0 | Trip log per vehicle and domestic and foreign travel orders: approval before the trip, advance, settlement after it with the statutory meal, pocket money… |
 | `l10n_cz_withholding` | 19.0.1.2.0 | The annual statement of tax withheld at the special rate (DPSVD2, § 38d odst. 9 ZDP) computed from the withholding account, the notice of income paid abroad… |
 
 ### Slovakia (63)
@@ -133,13 +134,13 @@ this repository. Add them to the addons path as well:
 | `l10n_sk_hr_payroll_base` | 19.0.1.8.0 | Engine-neutral base for the Slovak payroll: the employment forms (pracovný pomer, DoVP, DoPČ, DoBPŠ) and one table saying which contributions and entitlements… |
 | `l10n_sk_hr_payroll_bundle` | 19.0.1.0.0 | Installs the whole Slovak payroll on the Community engine in one step: salary rules, wage surcharges, garnishment and every monthly and annual filing. |
 | `l10n_sk_hr_payroll_eldp` | 19.0.1.1.5 | Historical Slovak pension record (ELDP), for periods before 2026, filed to the Sociálna poisťovňa — aggregates each year's pension assessment base and insured… |
-| `l10n_sk_hr_payroll_health` | 19.0.1.2.7 | Monthly Slovak health-insurance advances statement (Mesačný výkaz preddavkov na poistné, dávka 514) for VšZP / Dôvera / Union — employer header + per-employee… |
+| `l10n_sk_hr_payroll_health` | 19.0.1.2.8 | Monthly Slovak health-insurance advances statement (Mesačný výkaz preddavkov na poistné, dávka 514) for VšZP / Dôvera / Union — employer header + per-employee… |
 | `l10n_sk_hr_payroll_income_allocation` | 19.0.1.2.0 | Reviewed historical social bases and dated premiums for additional income |
 | `l10n_sk_hr_payroll_income_settlement` | 19.0.1.0.2 | Reviewed monthly additional-income tax and health calculation |
 | `l10n_sk_hr_payroll_kiosk_oca` | 19.0.1.0.0 | Offers the medical-examination and accompanying time off types of the Slovak payroll (OCA payroll) as reasons for leaving at the attendance kiosk. |
 | `l10n_sk_hr_payroll_monthly_tax_overview` | 19.0.2.3.2 | Monthly Slovak income-tax overview (Prehľad o zrazených a odvedených preddavkoch na daň) for the Finančná správa — withheld tax advances + daňový bonus recap… |
 | `l10n_sk_hr_payroll_mvp` | 19.0.1.1.4 | Monthly Slovak social-insurance statement (MVP/MVPP) for the Sociálna poisťovňa — aggregate summary + per-employee annex, XML validated against MVPP-v2026.xsd… |
-| `l10n_sk_hr_payroll_oca` | 19.0.1.34.0 | Slovak payroll rules for the payroll engine |
+| `l10n_sk_hr_payroll_oca` | 19.0.1.34.1 | Slovak payroll rules for the payroll engine |
 | `l10n_sk_hr_payroll_parity` | 19.0.1.11.0 | Cross-engine parity harness: drives one shared set of payroll scenarios through both the OCA payroll and the Enterprise hr_payroll Slovak implementations and… |
 | `l10n_sk_hr_payroll_rlfo` | 19.0.1.4.1 | Slovak social-insurance registration of employees (RLFO / RLZEC) filed to the Sociálna poisťovňa — prihláška / odhláška events and the agreement OOP notice… |
 | `l10n_sk_hr_payroll_surcharges` | 19.0.1.4.0 | Engine-neutral statutory wage surcharges for night, Saturday, Sunday, public-holiday, overtime, difficult-conditions and standby work (§§ 121–124 and § 96… |
@@ -162,7 +163,7 @@ this repository. Add them to the addons path as well:
 | `l10n_sk_statutory_payment` | 19.0.1.0.0 | Recognise Slovak tax, social and health insurance payments on bank statements: Finančná správa account prefixes, Sociálna poisťovňa, health insurers, financial… |
 | `l10n_sk_trade_registry` | 19.0.2.0.2 | Keep the register, court and oddiel/vložka as data and compose the § 3a Obchodného zákonníka sentence from them, instead of typing it once into the company… |
 | `l10n_sk_transaction_tax` | 19.0.1.2.1 | Reviewed native-ledger DFT sources and OZNDFTv26 |
-| `l10n_sk_ubl_bis3` | 19.0.3.9.0 | Slovak e-invoicing: Peppol BIS Billing 3.0 / UBL 2.1 export |
+| `l10n_sk_ubl_bis3` | 19.0.3.9.1 | Slovak e-invoicing: Peppol BIS Billing 3.0 / UBL 2.1 export |
 | `l10n_sk_vat_registration` | 19.0.1.1.1 | Record which paragraph of the SK VAT Act a partner's IČ DPH was issued under, and warn when a § 69/12 reverse charge is aimed at a § 7 / § 7a registrant, who… |
 | `l10n_sk_vat_return` | 19.0.1.23.0 | Slovak VAT return (DPHv25) — output/input lines wired to the l10n_sk tax tags, with FS SR DPH XML export. Built on the shared l10n_cssk_vat_return_base… |
 | `l10n_sk_vehicle_expense` | 19.0.1.2.1 | 50 % VAT deduction on mixed-use vehicles and the 80 % fuel tax-expense paušál — two independent Slovak regimes. |
@@ -172,7 +173,7 @@ this repository. Add them to the addons path as well:
 | `l10n_sk_vrp2_base` | 19.0.2.4.1 | Connection layer for the Slovak Virtual Cash Register (VRP 2) |
 | `l10n_sk_withholding` | 19.0.1.3.2 | Native-ledger dividend and author withholding notices with Annex A |
 
-### Czech Republic and Slovakia (47)
+### Czech Republic and Slovakia (48)
 
 | Module | Version | What it does |
 |---|---|---|
@@ -192,7 +193,7 @@ this repository. Add them to the addons path as well:
 | `l10n_cssk_guardrails_vat_return` | 19.0.1.0.1 | The VAT return's readiness panel lists what the statutory checks found in its period: wrong VAT on intra-EU sales, missing self-assessment, untagged taxes… |
 | `l10n_cssk_guide` | 19.0.1.2.0 | One page to start from: the first steps and the guide of every Czech and Slovak localization module on this server, by topic. |
 | `l10n_cssk_hr_payroll_garnishment_account` | 19.0.1.1.2 | Turn each wage-garnishment deduction into a payable to the bailiff, stamped with the case number as variable symbol, ready for the payment order and the bank… |
-| `l10n_cssk_hr_payroll_garnishment_base` | 19.0.1.3.2 | Engine-neutral register of Czech and Slovak wage-garnishment orders (exekuční / exekučný príkaz) with the statutory multi-claim waterfall and the employer's… |
+| `l10n_cssk_hr_payroll_garnishment_base` | 19.0.1.4.0 | Engine-neutral register of Czech and Slovak wage-garnishment orders (exekuční / exekučný príkaz) with the statutory multi-claim waterfall and the employer's… |
 | `l10n_cssk_hr_payroll_garnishment_oca` | 19.0.1.0.2 | Apply the Czech/Slovak wage-garnishment waterfall on payslips computed by the OCA payroll engine. |
 | `l10n_cssk_hr_rule_parameter_oca` | 19.0.1.0.0 | Dated statutory values (rates, ceilings, limits) that the Czech and Slovak salary rules read on the OCA payroll engine. |
 | `l10n_cssk_income_tax_base` | 19.0.1.8.1 | Country-neutral framework for the corporate income-tax return (DPPO): versioned line definitions, accounting-result + aggregate evaluator, manual-override UI… |
@@ -210,8 +211,9 @@ this repository. Add them to the addons path as well:
 | `l10n_cssk_payment_symbols_oca` | 19.0.1.0.0 | Exact variable-symbol pass in OCA's bank auto-reconciliation. |
 | `l10n_cssk_payment_symbols_payment_order` | 19.0.1.0.1 | Copy invoice VS/KS/SS onto OCA payment order lines. |
 | `l10n_cssk_payment_symbols_sepa_oca` | 19.0.1.0.0 | Writes VS, KS and SS into the SEPA credit transfer file of OCA payment orders, in the form Slovak and Czech banks read. |
-| `l10n_cssk_payroll_declaration_base` | 19.0.1.8.1 | Engine-neutral base for Czech/Slovak payroll authority e-submissions: XSD-validated XML export, a submission state machine and an hr.payslip adapter that works… |
+| `l10n_cssk_payroll_declaration_base` | 19.0.1.9.0 | Engine-neutral base for Czech/Slovak payroll authority e-submissions: XSD-validated XML export, a submission state machine and an hr.payslip adapter that works… |
 | `l10n_cssk_public_holidays` | 19.0.1.1.0 | Generates the Slovak and Czech days of rest into the OCA public holiday calendar, year by year, with the statutory exceptions, and keeps the Slovak ones as… |
+| `l10n_cssk_public_holidays_hr_holidays_public` | 19.0.1.0.0 | Lists a public holiday once in the Time Off calendar when it is both a line of the OCA public holiday calendar and a public holiday of the working calendars. |
 | `l10n_cssk_receipt_capture` | 19.0.1.1.1 | Country-neutral framework for capturing cash-register receipts (bločky / účtenky) into Odoo: a provider registry, the captured receipt with its lines and… |
 | `l10n_cssk_receipt_capture_expense` | 19.0.1.2.1 | Turn a captured fiscal receipt into employee expenses, and capture receipts from the expense attachment upload. |
 | `l10n_cssk_recycling_fee` | 19.0.1.0.1 | Dated CZ/SK recycling-fee rates on OCA ecotax classifications, the statutory per-line 'z toho recyklační příspěvek' on the invoice, and a per-category period… |

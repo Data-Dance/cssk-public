@@ -116,6 +116,49 @@ class TestForeignOrder(TransactionCase):
         with self.assertRaisesRegex(UserError, "USD"):
             self._order([(self.env.ref("base.us"), False)])
 
+    def test_the_seeded_2027_foreign_rates(self):
+        """Vyhláška č. 283/2026 Sb.: Slovensko 45 EUR (was 40), Německo
+        50 EUR, Velká Británie 50 GBP (was 45). From 2027 a dependent
+        territory shares its state's rate: Grónsko with Dánsko 70 EUR,
+        Gibraltar with Velká Británie 50 GBP (40 EUR in 2026). The row for
+        what the annex does not list is 40 EUR (was 35)."""
+        Rate = self.env["l10n.cz.travel.foreign.rate"]
+        day = date(2027, 3, 1)
+        def of(code):
+            rate = Rate._for(self.env.ref("base.%s" % code), day)
+            return rate.date_from, rate.currency_id.name, rate.rate
+        self.assertEqual(of("sk"), (date(2027, 1, 1), "EUR", 45.0))
+        self.assertEqual(of("de"), (date(2027, 1, 1), "EUR", 50.0))
+        self.assertEqual(of("uk"), (date(2027, 1, 1), "GBP", 50.0))
+        self.assertEqual(of("gl"), (date(2027, 1, 1), "EUR", 70.0))
+        self.assertEqual(of("gi"), (date(2027, 1, 1), "GBP", 50.0))
+        self.assertEqual(of("aq"), (date(2027, 1, 1), "EUR", 40.0))
+        self.assertEqual(
+            Rate.search_count([("date_from", "=", "2027-01-01")]), 247)
+
+    def test_a_state_left_out_of_a_newer_decree_takes_its_other_row(self):
+        """Each year's decree repeals the last: a state's row of 2026 does
+        not outlive a 2027 decree that does not list it."""
+        Rate = self.env["l10n.cz.travel.foreign.rate"]
+        aq = self.env.ref("base.aq")
+        old = Rate.create({
+            "date_from": "2026-01-01", "country_id": aq.id,
+            "currency_id": self.eur.id, "rate": 99.0})
+        self.assertEqual(Rate._for(aq, date(2026, 6, 1)), old)
+        self.assertEqual(Rate._for(aq, date(2027, 6, 1)).rate, 40.0)
+        self.assertFalse(Rate._for(aq, date(2027, 6, 1)).country_id)
+
+    def test_a_foreign_trip_in_a_year_without_rates_is_refused(self):
+        for day in ("2028-06-01", "2028-06-08", "2028-06-09"):
+            self.env["res.currency.rate"].create({
+                "currency_id": self.eur.id, "company_id": self.company.id,
+                "name": day, "inverse_company_rate": 25.0})
+        with self.assertRaisesRegex(UserError, "2028"):
+            self._order(
+                [(self.at, False)],
+                date_start=datetime(2028, 6, 8, 4), border_out=datetime(2028, 6, 8, 5),
+                border_in=datetime(2028, 6, 9, 16), date_end=datetime(2028, 6, 9, 17))
+
     def test_free_lunch_abroad_cuts_the_foreign_allowance(self):
         order = self._order([(self.at, False)])
         second = order.day_ids[1]
@@ -253,7 +296,8 @@ class TestForeignOrder(TransactionCase):
         self.assertEqual(rate("fj"), ("USD", 70.0), "Austrálie a Oceánie")
         self.assertEqual(rate("re"), ("EUR", 50.0), "Francouzská zámořská území")
         self.assertEqual(rate("jm"), ("USD", 60.0), "Karibik")
-        other = rates.search([("country_id", "=", False)])
+        other = rates.search([("country_id", "=", False),
+                              ("date_from", "=", "2026-01-01")])
         self.assertEqual((other.currency_id.name, other.rate), ("EUR", 35.0))
         self.assertEqual(rate("aq"), ("EUR", 35.0),
                          "a state the annex does not list takes that row")

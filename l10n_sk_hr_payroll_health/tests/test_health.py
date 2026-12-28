@@ -10,12 +10,14 @@ health advances match the payslip. It also asserts the shipped XSD compiles."""
 import base64
 import unittest
 from datetime import date
+from types import SimpleNamespace
 
 from lxml import etree
 
 from odoo.exceptions import UserError
 from odoo.addons.l10n_cssk_payroll_declaration_base.tests.common import (
     confirm_payslips,
+    refund_payslips,
 )
 from odoo.tests import TransactionCase, tagged
 from odoo.tools import file_path
@@ -439,6 +441,27 @@ class TestHealth514(TransactionCase):
 
     def _amounts(self, node, *names):
         return [node.findtext(name) for name in names]
+
+    def test_refunded_agreement_payslip_leaves_nothing(self):
+        """A dohoda payslip refunded in the same month leaves no income, no
+        other income and no hours. The OCA engine keeps the refund's lines
+        and worked days positive and the Enterprise engine negates them;
+        the hours were read as magnitudes on both, so the refund ADDED its
+        hours, and on OCA its income too."""
+        slip = self._figures_payslip("8501011201", 400.0, agreement="dopc")
+        refund = refund_payslips(slip)
+        declaration = self.env["l10n.sk.health"].with_company(
+            self.company).create({
+                "company_id": self.company.id, "year": "2026", "month": "3"})
+        data = declaration._collect_payslip_totals(slip | refund)
+        bucket = data["per_employee"][slip.employee_id]
+        self.assertEqual(bucket["hours"], 0.0)
+        line = SimpleNamespace(values_json=dict(bucket["totals"]),
+                               insured_days=31)
+        figures = declaration._person_figures(
+            line, bucket, data.get("recorded_funds") or {})
+        self.assertEqual(figures["income"], 0.0)
+        self.assertEqual(figures["other_income"], 0.0)
 
     def test_disabled_employee_is_reported_in_the_disabled_group(self):
         """§ 12 ods. 1 zákona 580/2004 Z. z.: 2.5 % and 5.5 % in 2026."""

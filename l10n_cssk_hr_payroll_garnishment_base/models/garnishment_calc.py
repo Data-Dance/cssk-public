@@ -17,8 +17,9 @@ Czech Republic
   částka* — 85 % of the sum of (životní minimum jednotlivce + normativní
   nájemné + energetický paušál), plus one quarter of that per dependent.
   NV 595/2006 ``§ 3``: the resulting **total** is rounded up to whole crowns.
-* NV 595/2006 ``§ 2``: everything above 1.9× that same sum is seized without
-  limitation (2026: 31 521 Kč).
+* NV 595/2006 ``§ 2``: everything above a multiple of that same sum is seized
+  without limitation (2026: 1.9×, 31 521 Kč; from 2027, NV 297/2026 Sb.: 2×,
+  32 840,64 Kč).
 * ``§ 279(1)``: the rest (*zbytek čisté mzdy*), rounded **down** to an amount
   divisible by three, splits into thirds. Ordinary claims reach one third,
   priority claims two. The third third always stays with the employee, as
@@ -388,14 +389,22 @@ def compute_cz(net, rates, dependents, claims, digits=0, two_thirds=False,
     if remainder <= _EPS or not claims:
         return _empty_result(protected, remainder, claims, detail)
 
-    limit = _round_down_divisible_by_three(rates["unlimited_limit"], digits)
-    if remainder >= limit:
+    # § 279 odst. 1 o. s. ř.: the remainder is rounded down to a sum
+    # divisible by three in whole crowns, and odst. 3 seizes without limit
+    # the part of THAT remainder above the limit. The limit itself is taken
+    # as NV 595/2006 § 2 states it, unrounded: 32 840,64 Kč in 2027 (2 ×
+    # 16 420,32); 1,5 × the sum in 2023 to 2025 had haléře as well. Its third
+    # may then carry haléře; the pools below are floored to whole crowns,
+    # so what is left over stays with the employee.
+    rounded = _round_down_divisible_by_three(remainder, digits)
+    limit = rates["unlimited_limit"]
+    if rounded >= limit:
         # NV 595/2006 § 2 — everything past the limit is seized in full.
-        unlimited = remainder - limit
+        unlimited = rounded - limit
         thirds_base = limit
     else:
         unlimited = 0.0
-        thirds_base = _round_down_divisible_by_three(remainder, digits)
+        thirds_base = rounded
     third = thirds_base / 3.0
 
     alloc = {c.key: 0.0 for c in claims}

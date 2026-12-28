@@ -1,7 +1,7 @@
 ---
 title: Zrážky zo mzdy CZ/SK
 summary: Evidencia českých a slovenských exekučných príkazov na zrážky zo mzdy, zákonné poradie uspokojovania všetkých príkazov zamestnanca na výplatnej páske, oznámenia platiteľa mzdy exekútorovi či súdu a poukázanie zrážok príjemcovi.
-verified: 19.0.1.3.2
+verified: 19.0.1.4.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -99,7 +99,7 @@ nezabavitelných částkách*). Rovnako postupuje *soudní exekutor*.
   (okrem prípadov podľa § 1 odst. 2). Zaokrúhľuje sa na celé koruny nahor a
   použijú sa sumy k **1. januáru roka, v ktorom sa mzda vypláca** (§ 3 a 4
   nariadenia).
-- Nad **1,9-násobok** tohto súčtu sa zvyšok čistej mzdy zráža bez obmedzenia
+- Nad **1,9-násobok** tohto súčtu (od 1. 1. 2027 nad **dvojnásobok**, nariadenie vlády 297/2026 Sb.) sa zvyšok čistej mzdy zráža bez obmedzenia
   (§ 2 nariadenia); táto časť sa pripočíta k druhej tretine v rozsahu
   potrebnom pre prednostné pohľadávky, zvyšok k prvej (§ 279 odst. 3).
 - Tretiny, prednostné pohľadávky a poradie fungujú ako na Slovensku, v celých
@@ -238,6 +238,7 @@ monthly amount* (§ 279 odst. 5).
 | SK | 1. 7. 2025 | životné minimum 284,13 € |
 | SK | 1. 7. 2026 | životné minimum 295,22 € |
 | CZ | 1. 1. 2026 | životné minimum 4 860 Kč, normatívne nájomné 9 430 Kč, energetický paušál 2 300 Kč (súčet 16 590 Kč); 85 %; ¼ na osobu; bez obmedzenia nad 31 521 Kč (1,9 × 16 590); mesačná suma insolvenčného správcu (*Insolvency trustee monthly amount*) 1 089 Kč ((750 + 150) × 1,21, vyhl. 313/2007 Sb.) |
+| CZ | 1. 1. 2027 | životné minimum 5 500 Kč, normatívne nájomné 8 620,32 Kč, energetický paušál 2 300 Kč (súčet 16 420,32 Kč); 90 %; ¼ na osobu; bez obmedzenia nad 32 840,64 Kč (2 × 16 420,32, nezaokrúhlené); mesačná suma insolvenčného správcu (*Insolvency trustee monthly amount*) 1 089 Kč (vyhl. 313/2007 Sb. pre rok 2027 znovu neoverená) — nariadenie vlády 297/2026 Sb., normatívne nájomné = priemer súm pre jednu osobu zo sdělení 284/2026 Sb. |
 
 Slovenské koeficienty sú vo všetkých záznamoch rovnaké: neprednostná 140 %,
 prednostná 100 %, výživné pre maloleté dieťa 70 % × 60 %, pokuta 50 %, 25 %

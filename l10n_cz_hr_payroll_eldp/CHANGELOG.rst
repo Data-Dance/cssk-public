@@ -5,6 +5,11 @@ Changelog
 Unreleased
 ----------
 
+- **19.0.1.0.7 (2026-12-28):** the assessment base takes a refunded payslip back. A refunded payslip on the OCA
+  payroll engine counted twice, since that engine keeps a refund's lines
+  positive; the lines are now signed through
+  ``l10n_cssk_payroll_declaration_base`` 19.0.1.9.0. On 18.0 as 18.0.1.0.7 (18.0 ``79d38171f``).
+
 * Relicensed to **AGPL-3**. Part of a repository-wide move to a single licence:
   everything Data Dance authors is AGPL-3 except the modules that depend on Odoo
   Enterprise, which OEEL forbids from carrying it. What differs between modules

@@ -5,6 +5,20 @@ Changelog
 Unreleased
 ----------
 
+* **19.0.1.4.0 (2026-12-28):** Czech amounts for 2027 (nařízení vlády
+  č. 297/2026 Sb.): ``rate_cz_2027`` with životní minimum 5 500 Kč,
+  normativní nájemné 8 620,32 Kč (the mean of the one-person amounts of
+  sdělení č. 284/2026 Sb.), energetický paušál 2 300 Kč, 90 % instead of
+  85 %, and the full-seizure limit at twice the sum, 32 840,64 Kč, entered
+  unrounded. The CZ kernel now rounds the remainder down to a sum divisible
+  by three FIRST and seizes in full the part of that rounded remainder above
+  the limit (§ 279 odst. 1 and 3 o. s. ř.); it used to round the limit down
+  to a multiple of three and compare the unrounded remainder, which differs
+  by up to about 2 Kč. A December 2026 wage paid in January 2027 takes the
+  2027 amounts; the former refusal of a 2027 payout became a 2028 one. A
+  CZ rate already entered by hand for 1. 1. 2027 is adopted by a
+  pre-migration and its figures replaced by the statutory ones (logged).
+
 * **19.0.1.3.2 (2026-11-21):** Slovak rate records and texts.
 
   * A rate record for the living minimum of 268.88 valid from 1 July 2023
@@ -44,6 +58,10 @@ Fixed
 
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
+
+- Port ``rate_cz_2027``, the § 279 rounding order in ``compute_cz`` and
+  the adoption pre-migration to 18.0 (18.0 has ``rate_cz_2026`` only, so
+  every Czech payout in 2027 is refused there). Owed since 2026-12-28.
 
 * **19.0.1.3.1 (2026-11-21), not yet on 18.0:** the refusal of a Czech wage
   paid in a year without its own rate record.

@@ -8,6 +8,18 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.3.9.1] — 2026-12-28
+-------------------------
+
+Fixed
+~~~~~
+
+- **The contact form's "Peppol Address" row was empty.** The two moves that
+  were to put the scheme and the endpoint into it sat inside the new row, and
+  Odoo carries out a ``position="move"`` only as a direct child of the xpath
+  that places it; the moves stayed in the view as inert nodes and the fields
+  were left unlabelled below. The row is now filled by a second xpath.
+
 [19.0.3.9.0] — 2026-12-08
 -------------------------
 

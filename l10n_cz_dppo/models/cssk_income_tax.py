@@ -30,12 +30,33 @@ from . import dppdp9_vykazy as vykazy
 _UV_CURRENCIES = ("CZK", "EUR", "USD", "GBP")
 
 
+def _whole_crowns(value):
+    """Whole crowns, half away from zero, as the form's integer fields."""
+    return int(Decimal(repr(round(value or 0.0, 2))).quantize(
+        Decimal(1), rounding=ROUND_HALF_UP))
+
+
 def _thousands(value):
     """Whole thousands, half away from zero — the výkazy are filed "v tis."
     (``VetaD/@uz_rad = T``). Decimal, because a float ``round`` of 2500.0 /
     1000 goes to the even neighbour and files 2 instead of 3."""
     return int((Decimal(repr(round(value or 0.0, 2))) / 1000).quantize(
         Decimal(1), rounding=ROUND_HALF_UP))
+
+
+#: The single adjustment rows of II. oddíl → their VetaO attribute (DPPDP9
+#: and DPPD10 name them alike). Filed where the version defines the row;
+#: DPPDP9 as shipped keeps one typed lump per side instead.
+_VETA_O_SINGLE_ROWS = {
+    "r20": "kc_ii30_20", "r30": "kc_ii40_30", "r40": "kc_ii50_40",
+    "r61": "kc_ii71_61", "r62": "kc_ii72_62", "r63": "kc_ii_63",
+    "r65": "kc_ii_65",
+    "r100": "kc_ii110_100", "r101": "kc_ii111_101", "r109": "kc_ii_109",
+    "r110": "kc_ii120_110", "r111": "kc_ii_111", "r112": "kc_ii_112",
+    "r120": "kc_ii130_120", "r130": "kc_ii140_130", "r140": "kc_ii150_140",
+    "r160": "kc_ii180_160", "r161": "kc_ii181_161", "r162": "kc_ii182_162",
+    "r163": "kc_ii_163", "r165": "kc_ii_165",
+}
 
 
 #: VetaD/typ_dapdpp — druh daňového přiznání, from the XSD's code list.
@@ -106,6 +127,34 @@ class CSSKIncomeTaxReturn(models.Model):
         string="Důvody zjištěny dne",
         help="VetaD/d_zjist — required for a dodatečné přiznání.")
     l10n_cz_filing_code = fields.Char(related="statement_type_id.fa_xml_value")
+
+    # IV. oddíl, filled on a dodatečné (and dodatečné-opravné) přiznání only.
+    # The newly found figures come from the return itself (ř. 340, and the
+    # loss on ř. 220); the "poslední známá" ones are what the tax office
+    # last knew for the period, which this database cannot know for sure —
+    # a vyměření or a kontrola can change it — so they are proposed from the
+    # last exported return of the same period and left editable.
+    l10n_cz_last_known_tax = fields.Monetary(
+        string="Poslední známá daň", currency_field="currency_id",
+        copy=False,
+        help="IV. oddíl ř. 2 (VetaD/kc_dppiv2): the tax last known for the "
+             "period, as assessed. Proposed from the last exported return "
+             "of the same period when the return is computed.")
+    l10n_cz_last_known_loss = fields.Monetary(
+        string="Poslední známá daňová ztráta", currency_field="currency_id",
+        copy=False,
+        help="IV. oddíl ř. 5 (VetaD/kc_dppiv5): the tax loss last known for "
+             "the period, as a positive amount. Proposed from the last "
+             "exported return of the same period when the return is "
+             "computed.")
+
+    l10n_cz_last_known_proposed = fields.Boolean(
+        string="Last known values proposed", copy=False)
+
+    l10n_cz_table_a_ids = fields.One2many(
+        "l10n.cz.dppo.table.a.line", "return_id",
+        string="Příloha č. 1, tabulka A", copy=True,
+        help="ř. 40 by účtová skupina; ř. 40 is their total.")
 
     @api.depends("date_from", "date_to")
     def _compute_l10n_cz_period_kind(self):
@@ -218,7 +267,16 @@ class CSSKIncomeTaxReturn(models.Model):
         """
         if self._l10n_cz_is_dppdp9() and self.date_from:
             computed = dict(computed, period_start_year=self.date_from.year)
+        if self._l10n_cz_is_dppdp9():
+            computed = dict(computed, table_a_total=self._l10n_cz_table_a_total())
         return super()._eval_aggregate(formula, computed)
+
+    def _l10n_cz_table_a_total(self):
+        """ř. 13 of tabulka A: the sum of the rows as they are filed, each
+        in whole crowns half up, so ř. 40 equals what the file adds up."""
+        self.ensure_one()
+        return float(sum(_whole_crowns(row.amount)
+                         for row in self.l10n_cz_table_a_ids))
 
     l10n_cz_table_b_missing = fields.Monetary(
         string="Daňové odpisy mimo tabulku B", readonly=True, copy=False,
@@ -271,8 +329,23 @@ class CSSKIncomeTaxReturn(models.Model):
         """
         self.ensure_one()
         values = {line.code: line for line in self.line_ids}
+        defs = {d.code: d for d in self.version_id.line_def_ids}
         for total, (other, register) in self._L10N_CZ_SUBTOTALS.items():
             line = values.get(total)
+            if line and line.is_overridden and other not in values \
+                    and total in defs and defs[total].aggregate_formula:
+                # A version with single rows (DPPD10): the subtotal must be
+                # the sum its own formula names, every row of it filed.
+                parts = safe_eval(defs[total].aggregate_formula, {
+                    code: ln.value for code, ln in values.items()})
+                if abs(line.value - parts) > 0.5:
+                    raise UserError(_(
+                        "%(total)s is typed as %(typed).2f, but its rows add "
+                        "up to %(parts).2f. The file carries every row next "
+                        "to the subtotal; clear the override on %(total)s and "
+                        "enter the amounts on the rows.",
+                        total=line.name, typed=line.value, parts=parts))
+                continue
             if not line or not line.is_overridden or other not in values \
                     or register not in values:
                 continue
@@ -305,6 +378,8 @@ class CSSKIncomeTaxReturn(models.Model):
                     "accounting and tax depreciation on one of the two rows "
                     "by override."))
             rec._l10n_cz_note_ungrouped_depreciation()
+            if rec._l10n_cz_is_dppdp9():
+                rec._l10n_cz_propose_last_known()
         return res
 
     def _l10n_cz_note_ungrouped_depreciation(self):
@@ -602,6 +677,8 @@ class CSSKIncomeTaxReturn(models.Model):
         res = super()._cssk_preflight_export()
         for rec in self:
             if rec._l10n_cz_is_dppdp9():
+                rec._l10n_cz_check_version_period()
+                rec._l10n_cz_check_table_a()
                 rec._l10n_cz_check_vykazy()
                 rec._l10n_cz_check_subtotals()
                 rec._l10n_cz_check_registry_request()
@@ -611,6 +688,112 @@ class CSSKIncomeTaxReturn(models.Model):
                         "A dodatečné přiznání needs the date its reasons were "
                         "found (Důvody zjištěny dne, d_zjist)."))
         return res
+
+    def _l10n_cz_check_version_period(self):
+        """Refuse a return filed on a structure that does not take its period.
+
+        The version's dropdown is scoped by period, but a return keeps the
+        version it was created with: one entered for 2026 before DPPD10 was
+        installed still points at DPPDP9, whose structure is titled "za
+        zdaňovací období roku 2021, 2022, 2023, 2024, 2025". DPPDP9's schema
+        does not check the year, so the file would validate and go to the
+        wrong form.
+        """
+        self.ensure_one()
+        ver = self.version_id
+        # The period's START decides, as DPPDP9's former title put it ("2021
+        # to 2025 and parts of 2026") and DPPD10's does ("roku 2026 a pro
+        # části zdaňovacího období roku 2027"). The dropdown offers both for
+        # a hospodářský rok across the change; only one of them files it.
+        if (ver.valid_to and self.date_from > ver.valid_to) or (
+                ver.valid_from and self.date_from < ver.valid_from):
+            raise UserError(_(
+                "%(version)s does not cover the period %(date_from)s – "
+                "%(date_to)s: it is the structure for periods begun from "
+                "%(valid_from)s%(valid_to)s. Choose the form version that "
+                "covers the period, compute the return again and export.",
+                version=ver.name, date_from=self.date_from,
+                date_to=self.date_to, valid_from=ver.valid_from,
+                valid_to=(_(" to %s", ver.valid_to)
+                          if ver.valid_to else "")))
+
+    def _l10n_cz_check_table_a(self):
+        """ř. 40 and tabulka A must agree, as the form requires."""
+        self.ensure_one()
+        has_r40 = "r40" in self.version_id.line_def_ids.mapped("code")
+        if not has_r40:
+            if self.l10n_cz_table_a_ids:
+                raise UserError(_(
+                    "%(version)s files ř. 40 only inside ř. 70, so tabulka A "
+                    "cannot be filed with it. Remove the rows of tabulka A, "
+                    "or file the return on a version with ř. 40.",
+                    version=self.version_id.name))
+            return
+        r40 = _whole_crowns(sum(self.line_ids.filtered(
+            lambda line: line.code == "r40").mapped("value")))
+        total = int(self._l10n_cz_table_a_total())
+        if r40 != total:
+            raise UserError(_(
+                "ř. 40 is %(r40)s and tabulka A of Příloha č. 1 adds up to "
+                "%(total)s. The form requires them to be equal: ř. 40 is the "
+                "total of tabulka A by účtová skupina. Enter the "
+                "non-deductible expenses in tabulka A and compute again.",
+                r40=r40, total=total))
+
+    def _l10n_cz_part_iv(self):
+        """IV. oddíl of a dodatečné přiznání, as VetaD attributes.
+
+        ř. 1 / 4 are the newly found tax (ř. 340) and tax loss (ř. 220, as a
+        positive amount); ř. 2 / 5 the last known ones; ř. 3 and ř. 6 the
+        differences, ř. 1 − ř. 2 and ř. 4 − ř. 5. Where a tax turns into a
+        loss or back, both differences are filled, which is what the
+        instructions to ř. 3 and ř. 6 ask for. Zero rows are left out like
+        every other row of the file.
+        """
+        self.ensure_one()
+        if self.l10n_cz_filing_code not in ("D", "E"):
+            return {}
+        values = {line.code: line.value for line in self.line_ids}
+        r220 = values.get("r220") or 0.0
+        new_tax = _whole_crowns(values.get("r340") or 0.0)
+        new_loss = _whole_crowns(-r220) if r220 < 0 else 0
+        last_tax = _whole_crowns(self.l10n_cz_last_known_tax)
+        last_loss = _whole_crowns(self.l10n_cz_last_known_loss)
+        rows = {
+            "kc_dppiv1": new_tax, "kc_dppiv2": last_tax,
+            "kc_dppiv3": new_tax - last_tax,
+            "kc_dppiv4": new_loss, "kc_dppiv5": last_loss,
+            "kc_dppiv6": new_loss - last_loss,
+        }
+        return {key: "%d" % value for key, value in rows.items() if value}
+
+    def _l10n_cz_propose_last_known(self):
+        """Propose IV. oddíl ř. 2 and ř. 5 from the last exported return of
+        the same period, where nothing has been entered yet."""
+        for rec in self:
+            # Once only: a zero the accountant leaves or types is an answer,
+            # and a later compute must not replace it.
+            if (rec.l10n_cz_filing_code not in ("D", "E")
+                    or rec.l10n_cz_last_known_proposed
+                    or rec.l10n_cz_last_known_tax
+                    or rec.l10n_cz_last_known_loss):
+                continue
+            rec.l10n_cz_last_known_proposed = True
+            last = self.search([
+                ("company_id", "=", rec.company_id.id),
+                ("id", "!=", rec.id),
+                ("date_from", "=", rec.date_from),
+                ("date_to", "=", rec.date_to),
+                ("state", "in", ("exported", "submitted", "legacy")),
+            ], order="id desc", limit=1)  # the latest filed, not edited
+            if not last:
+                continue
+            values = {line.code: line.value for line in last.line_ids}
+            r220 = values.get("r220") or 0.0
+            rec.write({
+                "l10n_cz_last_known_tax": values.get("r340") or 0.0,
+                "l10n_cz_last_known_loss": -r220 if r220 < 0 else 0.0,
+            })
 
     def _l10n_cz_check_vykazy(self):
         """Refuse a výkaz that would be filed wrong rather than file it.
@@ -805,6 +988,18 @@ class CSSKIncomeTaxReturn(models.Model):
             if self.l10n_cz_audit_duty:
                 ctx["vykazy_header"]["audit"] = self.l10n_cz_audit_duty
         ctx["veta_p"] = self._l10n_cz_dppdp9_veta_p()
+        is_cz = self._l10n_cz_is_dppdp9()
+        if is_cz:
+            ctx["vykazy_header"].update(self._l10n_cz_part_iv())
+        values = ctx.get("values") or {}
+        ctx["veta_o_rows"] = {
+            attr: "%d" % _whole_crowns(values[code])
+            for code, attr in _VETA_O_SINGLE_ROWS.items()
+            if values.get(code)} if is_cz else {}
+        ctx["table_a"] = [
+            {"naz_uc_skup": row.name[:60],
+             "kc_1a": "%d" % _whole_crowns(row.amount)}
+            for row in self.l10n_cz_table_a_ids] if is_cz else []
         return ctx
 
     #: VetaP of dppdp9_epo2.xsd. The company's block is the one the DPH

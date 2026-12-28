@@ -1,0 +1,1741 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Příloha k vyhlášce č. 283/2026 Sb., o stanovení výše základních sazeb
+         zahraničního stravného pro rok 2027 (účinnost 1. 1. 2027; repeals
+         489/2025 Sb.): 172 rows. From 2027 a state's rate covers its dependent
+         territories (note 1 of the annex; footnotes 1 to 9 name them); the
+         group rows are now "Austrálie a Oceánie" (note 2) and "Karibik -
+         ostrovní státy" (note 3), and the row for what the annex does not
+         list is "Ostatní území neuvedená v příloze". Generated from the
+         decree's text; territories with no country of their own in Odoo
+         (Velikonoční ostrov, ostrov Wake beside the Midwayské ostrovy,
+         Ascension a Tristan da Cunha beside Svatá Helena) have no record. -->
+    <record id="foreign_rate_2027_ad" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ad"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Andorra)</field>
+    </record>
+    <record id="foreign_rate_2027_ae" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ae"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Spojené arabské emiráty)</field>
+    </record>
+    <record id="foreign_rate_2027_af" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.af"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Afghánistán)</field>
+    </record>
+    <record id="foreign_rate_2027_ag" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ag"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Karibik - ostrovní státy, Antigua a Barbuda)</field>
+    </record>
+    <record id="foreign_rate_2027_ai" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ai"/>
+        <field name="currency_id" ref="base.GBP"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Velká Británie, Anguilla)</field>
+    </record>
+    <record id="foreign_rate_2027_al" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.al"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Albánie)</field>
+    </record>
+    <record id="foreign_rate_2027_am" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.am"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Arménie)</field>
+    </record>
+    <record id="foreign_rate_2027_ao" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ao"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Angola)</field>
+    </record>
+    <record id="foreign_rate_2027_ar" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ar"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Argentina)</field>
+    </record>
+    <record id="foreign_rate_2027_as" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.as"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Spojené státy americké, Americká Samoa)</field>
+    </record>
+    <record id="foreign_rate_2027_at" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.at"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Rakousko)</field>
+    </record>
+    <record id="foreign_rate_2027_au" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.au"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Austrálie a Oceánie, Austrálie)</field>
+    </record>
+    <record id="foreign_rate_2027_aw" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.aw"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Nizozemsko, Aruba)</field>
+    </record>
+    <record id="foreign_rate_2027_ax" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ax"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Finsko, Alandy)</field>
+    </record>
+    <record id="foreign_rate_2027_az" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.az"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Ázerbájdžán)</field>
+    </record>
+    <record id="foreign_rate_2027_ba" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ba"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Bosna a Hercegovina)</field>
+    </record>
+    <record id="foreign_rate_2027_bb" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.bb"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Karibik - ostrovní státy, Barbados)</field>
+    </record>
+    <record id="foreign_rate_2027_bd" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Bangladéš)</field>
+    </record>
+    <record id="foreign_rate_2027_be" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.be"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Belgie)</field>
+    </record>
+    <record id="foreign_rate_2027_bf" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.bf"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Burkina Faso)</field>
+    </record>
+    <record id="foreign_rate_2027_bg" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.bg"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Bulharsko)</field>
+    </record>
+    <record id="foreign_rate_2027_bh" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.bh"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Bahrajn)</field>
+    </record>
+    <record id="foreign_rate_2027_bi" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.bi"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Burundi)</field>
+    </record>
+    <record id="foreign_rate_2027_bj" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.bj"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Benin)</field>
+    </record>
+    <record id="foreign_rate_2027_bl" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.bl"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Francie, Svatý Bartoloměj)</field>
+    </record>
+    <record id="foreign_rate_2027_bm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.bm"/>
+        <field name="currency_id" ref="base.GBP"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Velká Británie, Bermudy)</field>
+    </record>
+    <record id="foreign_rate_2027_bn" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.bn"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Brunej)</field>
+    </record>
+    <record id="foreign_rate_2027_bo" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.bo"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Bolívie)</field>
+    </record>
+    <record id="foreign_rate_2027_bq" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.bq"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Nizozemsko, Karibské Nizozemsko (Bonaire, Svatý Eustach a Saba))</field>
+    </record>
+    <record id="foreign_rate_2027_br" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.br"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Brazílie)</field>
+    </record>
+    <record id="foreign_rate_2027_bs" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.bs"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Bahamy)</field>
+    </record>
+    <record id="foreign_rate_2027_bt" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.bt"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Bhútán)</field>
+    </record>
+    <record id="foreign_rate_2027_bv" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.bv"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Norsko, Bouvetův ostrov)</field>
+    </record>
+    <record id="foreign_rate_2027_bw" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.bw"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Botswana)</field>
+    </record>
+    <record id="foreign_rate_2027_by" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.by"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Bělorusko)</field>
+    </record>
+    <record id="foreign_rate_2027_bz" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.bz"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Belize)</field>
+    </record>
+    <record id="foreign_rate_2027_ca" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ca"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Kanada)</field>
+    </record>
+    <record id="foreign_rate_2027_cc" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.cc"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Austrálie a Oceánie, Kokosové ostrovy)</field>
+    </record>
+    <record id="foreign_rate_2027_cd" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.cd"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Konžská demokratická republika)</field>
+    </record>
+    <record id="foreign_rate_2027_cf" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.cf"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Středoafrická republika)</field>
+    </record>
+    <record id="foreign_rate_2027_cg" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.cg"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Konžská republika)</field>
+    </record>
+    <record id="foreign_rate_2027_ch" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ch"/>
+        <field name="currency_id" ref="base.CHF"/>
+        <field name="rate">75</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Švýcarsko)</field>
+    </record>
+    <record id="foreign_rate_2027_ci" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ci"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Pobřeží slonoviny)</field>
+    </record>
+    <record id="foreign_rate_2027_ck" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ck"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Nový Zéland, Cookovy ostrovy)</field>
+    </record>
+    <record id="foreign_rate_2027_cl" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.cl"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Chile)</field>
+    </record>
+    <record id="foreign_rate_2027_cm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.cm"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Kamerun)</field>
+    </record>
+    <record id="foreign_rate_2027_cn" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.cn"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Čína)</field>
+    </record>
+    <record id="foreign_rate_2027_co" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.co"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Kolumbie)</field>
+    </record>
+    <record id="foreign_rate_2027_cr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.cr"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Kostarika)</field>
+    </record>
+    <record id="foreign_rate_2027_cu" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.cu"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Kuba)</field>
+    </record>
+    <record id="foreign_rate_2027_cv" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.cv"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Kapverdy)</field>
+    </record>
+    <record id="foreign_rate_2027_cw" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.cw"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Nizozemsko, Curaçao)</field>
+    </record>
+    <record id="foreign_rate_2027_cx" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.cx"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Austrálie a Oceánie, Vánoční ostrov)</field>
+    </record>
+    <record id="foreign_rate_2027_cy" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.cy"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Kypr)</field>
+    </record>
+    <record id="foreign_rate_2027_de" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.de"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Německo)</field>
+    </record>
+    <record id="foreign_rate_2027_dj" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.dj"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Džibutsko)</field>
+    </record>
+    <record id="foreign_rate_2027_dk" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.dk"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Dánsko)</field>
+    </record>
+    <record id="foreign_rate_2027_dm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.dm"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Karibik - ostrovní státy, Dominika)</field>
+    </record>
+    <record id="foreign_rate_2027_do" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.do"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Karibik - ostrovní státy, Dominikánská republika)</field>
+    </record>
+    <record id="foreign_rate_2027_dz" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.dz"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Alžírsko)</field>
+    </record>
+    <record id="foreign_rate_2027_ec" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ec"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Ekvádor)</field>
+    </record>
+    <record id="foreign_rate_2027_ee" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ee"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Estonsko)</field>
+    </record>
+    <record id="foreign_rate_2027_eg" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.eg"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Egypt)</field>
+    </record>
+    <record id="foreign_rate_2027_er" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.er"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Eritrea)</field>
+    </record>
+    <record id="foreign_rate_2027_es" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.es"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Španělsko)</field>
+    </record>
+    <record id="foreign_rate_2027_et" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.et"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Etiopie)</field>
+    </record>
+    <record id="foreign_rate_2027_fi" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.fi"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Finsko)</field>
+    </record>
+    <record id="foreign_rate_2027_fj" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.fj"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Austrálie a Oceánie, Fidži)</field>
+    </record>
+    <record id="foreign_rate_2027_fk" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.fk"/>
+        <field name="currency_id" ref="base.GBP"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Velká Británie, Falklandy)</field>
+    </record>
+    <record id="foreign_rate_2027_fm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.fm"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Austrálie a Oceánie, Mikronésie)</field>
+    </record>
+    <record id="foreign_rate_2027_fo" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.fo"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Dánsko, Faerské ostrovy)</field>
+    </record>
+    <record id="foreign_rate_2027_fr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.fr"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Francie)</field>
+    </record>
+    <record id="foreign_rate_2027_ga" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ga"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Gabon)</field>
+    </record>
+    <record id="foreign_rate_2027_gb" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.uk"/>
+        <field name="currency_id" ref="base.GBP"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Velká Británie)</field>
+    </record>
+    <record id="foreign_rate_2027_gd" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.gd"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Karibik - ostrovní státy, Grenada)</field>
+    </record>
+    <record id="foreign_rate_2027_ge" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ge"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Gruzie)</field>
+    </record>
+    <record id="foreign_rate_2027_gf" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.gf"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Francie, Francouzská Guyana)</field>
+    </record>
+    <record id="foreign_rate_2027_gg" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.gg"/>
+        <field name="currency_id" ref="base.GBP"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Velká Británie, Guernsey)</field>
+    </record>
+    <record id="foreign_rate_2027_gh" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.gh"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Ghana)</field>
+    </record>
+    <record id="foreign_rate_2027_gi" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.gi"/>
+        <field name="currency_id" ref="base.GBP"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Velká Británie, Gibraltar)</field>
+    </record>
+    <record id="foreign_rate_2027_gl" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.gl"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Dánsko, Grónsko)</field>
+    </record>
+    <record id="foreign_rate_2027_gm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.gm"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Gambie)</field>
+    </record>
+    <record id="foreign_rate_2027_gn" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.gn"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Guinea)</field>
+    </record>
+    <record id="foreign_rate_2027_gp" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.gp"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Francie, Guadeloupe)</field>
+    </record>
+    <record id="foreign_rate_2027_gq" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.gq"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Rovníková Guinea)</field>
+    </record>
+    <record id="foreign_rate_2027_gr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.gr"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Řecko)</field>
+    </record>
+    <record id="foreign_rate_2027_gs" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.gs"/>
+        <field name="currency_id" ref="base.GBP"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Velká Británie, Jižní Georgie a Jižní Sandwichovy ostrovy)</field>
+    </record>
+    <record id="foreign_rate_2027_gt" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.gt"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Guatemala)</field>
+    </record>
+    <record id="foreign_rate_2027_gu" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.gu"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Spojené státy americké, Guam)</field>
+    </record>
+    <record id="foreign_rate_2027_gw" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.gw"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Guinea-Bissau)</field>
+    </record>
+    <record id="foreign_rate_2027_gy" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.gy"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Guyana)</field>
+    </record>
+    <record id="foreign_rate_2027_hk" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.hk"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Čína, Hongkong)</field>
+    </record>
+    <record id="foreign_rate_2027_hm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.hm"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Austrálie a Oceánie, Heardův ostrov a McDonaldovy ostrovy)</field>
+    </record>
+    <record id="foreign_rate_2027_hn" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.hn"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Honduras)</field>
+    </record>
+    <record id="foreign_rate_2027_hr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.hr"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Chorvatsko)</field>
+    </record>
+    <record id="foreign_rate_2027_ht" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ht"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Karibik - ostrovní státy, Haiti)</field>
+    </record>
+    <record id="foreign_rate_2027_hu" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.hu"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Maďarsko)</field>
+    </record>
+    <record id="foreign_rate_2027_id" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.id"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Indonésie)</field>
+    </record>
+    <record id="foreign_rate_2027_ie" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ie"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Irsko)</field>
+    </record>
+    <record id="foreign_rate_2027_il" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.il"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Izrael)</field>
+    </record>
+    <record id="foreign_rate_2027_im" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.im"/>
+        <field name="currency_id" ref="base.GBP"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Velká Británie, Ostrov Man)</field>
+    </record>
+    <record id="foreign_rate_2027_in" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.in"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Indie)</field>
+    </record>
+    <record id="foreign_rate_2027_io" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.io"/>
+        <field name="currency_id" ref="base.GBP"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Velká Británie, Britské indickooceánské území)</field>
+    </record>
+    <record id="foreign_rate_2027_iq" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.iq"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Irák)</field>
+    </record>
+    <record id="foreign_rate_2027_ir" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ir"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Írán)</field>
+    </record>
+    <record id="foreign_rate_2027_is" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.is"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Island)</field>
+    </record>
+    <record id="foreign_rate_2027_it" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.it"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Itálie)</field>
+    </record>
+    <record id="foreign_rate_2027_je" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.je"/>
+        <field name="currency_id" ref="base.GBP"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Velká Británie, Jersey)</field>
+    </record>
+    <record id="foreign_rate_2027_jm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.jm"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Karibik - ostrovní státy, Jamajka)</field>
+    </record>
+    <record id="foreign_rate_2027_jo" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.jo"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Jordánsko)</field>
+    </record>
+    <record id="foreign_rate_2027_jp" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.jp"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Japonsko)</field>
+    </record>
+    <record id="foreign_rate_2027_ke" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ke"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Keňa)</field>
+    </record>
+    <record id="foreign_rate_2027_kg" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.kg"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Kyrgyzstán)</field>
+    </record>
+    <record id="foreign_rate_2027_kh" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.kh"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Kambodža)</field>
+    </record>
+    <record id="foreign_rate_2027_ki" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ki"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Austrálie a Oceánie, Kiribati)</field>
+    </record>
+    <record id="foreign_rate_2027_km" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.km"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Komory)</field>
+    </record>
+    <record id="foreign_rate_2027_kn" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.kn"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Karibik - ostrovní státy, Svatý Kryštof a Nevis)</field>
+    </record>
+    <record id="foreign_rate_2027_kp" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.kp"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Korejská lidově demokratická republika)</field>
+    </record>
+    <record id="foreign_rate_2027_kr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.kr"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Korejská republika)</field>
+    </record>
+    <record id="foreign_rate_2027_kw" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.kw"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Kuvajt)</field>
+    </record>
+    <record id="foreign_rate_2027_ky" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ky"/>
+        <field name="currency_id" ref="base.GBP"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Velká Británie, Kajmanské ostrovy)</field>
+    </record>
+    <record id="foreign_rate_2027_kz" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.kz"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Kazachstán)</field>
+    </record>
+    <record id="foreign_rate_2027_la" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.la"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Laos)</field>
+    </record>
+    <record id="foreign_rate_2027_lb" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.lb"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Libanon)</field>
+    </record>
+    <record id="foreign_rate_2027_lc" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.lc"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Karibik - ostrovní státy, Svatá Lucie)</field>
+    </record>
+    <record id="foreign_rate_2027_li" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.li"/>
+        <field name="currency_id" ref="base.CHF"/>
+        <field name="rate">75</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Lichtenštejnsko)</field>
+    </record>
+    <record id="foreign_rate_2027_lk" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.lk"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Srí Lanka)</field>
+    </record>
+    <record id="foreign_rate_2027_lr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.lr"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Libérie)</field>
+    </record>
+    <record id="foreign_rate_2027_ls" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ls"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Lesotho)</field>
+    </record>
+    <record id="foreign_rate_2027_lt" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.lt"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Litva)</field>
+    </record>
+    <record id="foreign_rate_2027_lu" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.lu"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Lucembursko)</field>
+    </record>
+    <record id="foreign_rate_2027_lv" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.lv"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Lotyšsko)</field>
+    </record>
+    <record id="foreign_rate_2027_ly" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ly"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Libye)</field>
+    </record>
+    <record id="foreign_rate_2027_ma" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ma"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Maroko)</field>
+    </record>
+    <record id="foreign_rate_2027_mc" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.mc"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Monako)</field>
+    </record>
+    <record id="foreign_rate_2027_md" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.md"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Moldavsko)</field>
+    </record>
+    <record id="foreign_rate_2027_me" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.me"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Černá Hora)</field>
+    </record>
+    <record id="foreign_rate_2027_mf" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.mf"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Francie, Svatý Martin (francouzská část))</field>
+    </record>
+    <record id="foreign_rate_2027_mg" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.mg"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Madagaskar)</field>
+    </record>
+    <record id="foreign_rate_2027_mh" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.mh"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Austrálie a Oceánie, Marshallovy ostrovy)</field>
+    </record>
+    <record id="foreign_rate_2027_mk" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.mk"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Severní Makedonie)</field>
+    </record>
+    <record id="foreign_rate_2027_ml" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ml"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Mali)</field>
+    </record>
+    <record id="foreign_rate_2027_mm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.mm"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Myanmar)</field>
+    </record>
+    <record id="foreign_rate_2027_mn" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.mn"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Mongolsko)</field>
+    </record>
+    <record id="foreign_rate_2027_mo" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.mo"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Čína, Macao)</field>
+    </record>
+    <record id="foreign_rate_2027_mp" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.mp"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Spojené státy americké, Severní Mariany)</field>
+    </record>
+    <record id="foreign_rate_2027_mq" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.mq"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Francie, Martinik)</field>
+    </record>
+    <record id="foreign_rate_2027_mr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.mr"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Mauretánie)</field>
+    </record>
+    <record id="foreign_rate_2027_ms" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ms"/>
+        <field name="currency_id" ref="base.GBP"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Velká Británie, Montserrat)</field>
+    </record>
+    <record id="foreign_rate_2027_mt" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.mt"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Malta)</field>
+    </record>
+    <record id="foreign_rate_2027_mu" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.mu"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Mauricius)</field>
+    </record>
+    <record id="foreign_rate_2027_mv" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.mv"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Maledivy)</field>
+    </record>
+    <record id="foreign_rate_2027_mw" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.mw"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Malawi)</field>
+    </record>
+    <record id="foreign_rate_2027_mx" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.mx"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Mexiko)</field>
+    </record>
+    <record id="foreign_rate_2027_my" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.my"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Malajsie)</field>
+    </record>
+    <record id="foreign_rate_2027_mz" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.mz"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Mosambik)</field>
+    </record>
+    <record id="foreign_rate_2027_na" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.na"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Namibie)</field>
+    </record>
+    <record id="foreign_rate_2027_nc" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.nc"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Francie, Nová Kaledonie)</field>
+    </record>
+    <record id="foreign_rate_2027_ne" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ne"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Niger)</field>
+    </record>
+    <record id="foreign_rate_2027_nf" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.nf"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Austrálie a Oceánie, Norfolk)</field>
+    </record>
+    <record id="foreign_rate_2027_ng" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ng"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Nigérie)</field>
+    </record>
+    <record id="foreign_rate_2027_ni" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ni"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Nikaragua)</field>
+    </record>
+    <record id="foreign_rate_2027_nl" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.nl"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Nizozemsko)</field>
+    </record>
+    <record id="foreign_rate_2027_no" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.no"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Norsko)</field>
+    </record>
+    <record id="foreign_rate_2027_np" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.np"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Nepál)</field>
+    </record>
+    <record id="foreign_rate_2027_nr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.nr"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Austrálie a Oceánie, Nauru)</field>
+    </record>
+    <record id="foreign_rate_2027_nu" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.nu"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Nový Zéland, Niue)</field>
+    </record>
+    <record id="foreign_rate_2027_nz" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.nz"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Nový Zéland)</field>
+    </record>
+    <record id="foreign_rate_2027_om" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.om"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Omán)</field>
+    </record>
+    <record id="foreign_rate_2027_pa" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.pa"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Panama)</field>
+    </record>
+    <record id="foreign_rate_2027_pe" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.pe"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">52</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Peru)</field>
+    </record>
+    <record id="foreign_rate_2027_pf" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.pf"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Francie, Francouzská Polynésie)</field>
+    </record>
+    <record id="foreign_rate_2027_pg" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.pg"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Austrálie a Oceánie, Papua Nová Guinea)</field>
+    </record>
+    <record id="foreign_rate_2027_ph" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ph"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Filipíny)</field>
+    </record>
+    <record id="foreign_rate_2027_pk" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.pk"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Pákistán)</field>
+    </record>
+    <record id="foreign_rate_2027_pl" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.pl"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Polsko)</field>
+    </record>
+    <record id="foreign_rate_2027_pm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.pm"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Francie, Saint Pierre a Miquelon)</field>
+    </record>
+    <record id="foreign_rate_2027_pn" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.pn"/>
+        <field name="currency_id" ref="base.GBP"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Velká Británie, Pitcairnovy ostrovy)</field>
+    </record>
+    <record id="foreign_rate_2027_pr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.pr"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Spojené státy americké, Portoriko)</field>
+    </record>
+    <record id="foreign_rate_2027_pt" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.pt"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Portugalsko)</field>
+    </record>
+    <record id="foreign_rate_2027_pw" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.pw"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Austrálie a Oceánie, Palau)</field>
+    </record>
+    <record id="foreign_rate_2027_py" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.py"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Paraguay)</field>
+    </record>
+    <record id="foreign_rate_2027_qa" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.qa"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Katar)</field>
+    </record>
+    <record id="foreign_rate_2027_re" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.re"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Francie, Réunion)</field>
+    </record>
+    <record id="foreign_rate_2027_ro" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ro"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Rumunsko)</field>
+    </record>
+    <record id="foreign_rate_2027_rs" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.rs"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Srbsko)</field>
+    </record>
+    <record id="foreign_rate_2027_ru" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ru"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Rusko)</field>
+    </record>
+    <record id="foreign_rate_2027_rw" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.rw"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Rwanda)</field>
+    </record>
+    <record id="foreign_rate_2027_sa" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.sa"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Saúdská Arábie)</field>
+    </record>
+    <record id="foreign_rate_2027_sb" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.sb"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Austrálie a Oceánie, Šalamounovy ostrovy)</field>
+    </record>
+    <record id="foreign_rate_2027_sc" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.sc"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Seychely)</field>
+    </record>
+    <record id="foreign_rate_2027_sd" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.sd"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Súdán)</field>
+    </record>
+    <record id="foreign_rate_2027_se" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.se"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Švédsko)</field>
+    </record>
+    <record id="foreign_rate_2027_sg" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.sg"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Singapur)</field>
+    </record>
+    <record id="foreign_rate_2027_sh" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.sh"/>
+        <field name="currency_id" ref="base.GBP"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Velká Británie, Svatá Helena)</field>
+    </record>
+    <record id="foreign_rate_2027_si" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.si"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Slovinsko)</field>
+    </record>
+    <record id="foreign_rate_2027_sj" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.sj"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Norsko, Špicberky a Jan Mayen)</field>
+    </record>
+    <record id="foreign_rate_2027_sk" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.sk"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Slovensko)</field>
+    </record>
+    <record id="foreign_rate_2027_sl" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.sl"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Sierra Leone)</field>
+    </record>
+    <record id="foreign_rate_2027_sm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.sm"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (San Marino)</field>
+    </record>
+    <record id="foreign_rate_2027_sn" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.sn"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Senegal)</field>
+    </record>
+    <record id="foreign_rate_2027_so" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.so"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Somálsko)</field>
+    </record>
+    <record id="foreign_rate_2027_sr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.sr"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Surinam)</field>
+    </record>
+    <record id="foreign_rate_2027_ss" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ss"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Jižní Súdán)</field>
+    </record>
+    <record id="foreign_rate_2027_st" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.st"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Svatý Tomáš a Princův ostrov)</field>
+    </record>
+    <record id="foreign_rate_2027_sv" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.sv"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Salvador)</field>
+    </record>
+    <record id="foreign_rate_2027_sx" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.sx"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Nizozemsko, Svatý Martin (nizozemská část))</field>
+    </record>
+    <record id="foreign_rate_2027_sy" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.sy"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Sýrie)</field>
+    </record>
+    <record id="foreign_rate_2027_sz" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.sz"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Svazijsko)</field>
+    </record>
+    <record id="foreign_rate_2027_tc" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.tc"/>
+        <field name="currency_id" ref="base.GBP"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Velká Británie, Turks a Caicos)</field>
+    </record>
+    <record id="foreign_rate_2027_td" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.td"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Čad)</field>
+    </record>
+    <record id="foreign_rate_2027_tf" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.tf"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Francie, Francouzská jižní a antarktická území)</field>
+    </record>
+    <record id="foreign_rate_2027_tg" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.tg"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Togo)</field>
+    </record>
+    <record id="foreign_rate_2027_th" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.th"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Thajsko)</field>
+    </record>
+    <record id="foreign_rate_2027_tj" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.tj"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Tádžikistán)</field>
+    </record>
+    <record id="foreign_rate_2027_tk" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.tk"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Nový Zéland, Tokelau)</field>
+    </record>
+    <record id="foreign_rate_2027_tl" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.tl"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Austrálie a Oceánie, Východní Timor)</field>
+    </record>
+    <record id="foreign_rate_2027_tm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.tm"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Turkmenistán)</field>
+    </record>
+    <record id="foreign_rate_2027_tn" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.tn"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Tunisko)</field>
+    </record>
+    <record id="foreign_rate_2027_to" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.to"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Austrálie a Oceánie, Tonga)</field>
+    </record>
+    <record id="foreign_rate_2027_tr" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.tr"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Turecko)</field>
+    </record>
+    <record id="foreign_rate_2027_tt" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.tt"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Karibik - ostrovní státy, Trinidad a Tobago)</field>
+    </record>
+    <record id="foreign_rate_2027_tv" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.tv"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Austrálie a Oceánie, Tuvalu)</field>
+    </record>
+    <record id="foreign_rate_2027_tw" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.tw"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Tchaj-wan)</field>
+    </record>
+    <record id="foreign_rate_2027_tz" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.tz"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Tanzanie)</field>
+    </record>
+    <record id="foreign_rate_2027_ua" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ua"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">45</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Ukrajina)</field>
+    </record>
+    <record id="foreign_rate_2027_ug" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ug"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Uganda)</field>
+    </record>
+    <record id="foreign_rate_2027_um" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.um"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Spojené státy americké, Midwayské ostrovy)</field>
+    </record>
+    <record id="foreign_rate_2027_us" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.us"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Spojené státy americké)</field>
+    </record>
+    <record id="foreign_rate_2027_uy" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.uy"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Uruguay)</field>
+    </record>
+    <record id="foreign_rate_2027_uz" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.uz"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Uzbekistán)</field>
+    </record>
+    <record id="foreign_rate_2027_va" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.va"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Vatikán)</field>
+    </record>
+    <record id="foreign_rate_2027_vc" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.vc"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">60</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Karibik - ostrovní státy, Svatý Vincent a Grenadiny)</field>
+    </record>
+    <record id="foreign_rate_2027_ve" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ve"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">65</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Venezuela)</field>
+    </record>
+    <record id="foreign_rate_2027_vg" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.vg"/>
+        <field name="currency_id" ref="base.GBP"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Velká Británie, Britské Panenské ostrovy)</field>
+    </record>
+    <record id="foreign_rate_2027_vi" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.vi"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Spojené státy americké, Americké Panenské ostrovy)</field>
+    </record>
+    <record id="foreign_rate_2027_vn" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Vietnam)</field>
+    </record>
+    <record id="foreign_rate_2027_vu" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.vu"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Austrálie a Oceánie, Vanuatu)</field>
+    </record>
+    <record id="foreign_rate_2027_wf" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.wf"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Francie, Wallis a Futuna)</field>
+    </record>
+    <record id="foreign_rate_2027_ws" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ws"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">70</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Austrálie a Oceánie, Samoa)</field>
+    </record>
+    <record id="foreign_rate_2027_xk" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.xk"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Kosovo)</field>
+    </record>
+    <record id="foreign_rate_2027_ye" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.ye"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">35</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Jemen)</field>
+    </record>
+    <record id="foreign_rate_2027_yt" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.yt"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Francie, Mayotte)</field>
+    </record>
+    <record id="foreign_rate_2027_za" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.za"/>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Jihoafrická republika)</field>
+    </record>
+    <record id="foreign_rate_2027_zm" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.zm"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">55</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Zambie)</field>
+    </record>
+    <record id="foreign_rate_2027_zw" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="country_id" ref="base.zw"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="rate">50</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Zimbabwe)</field>
+    </record>
+    <record id="foreign_rate_2027_other" model="l10n.cz.travel.foreign.rate">
+        <field name="date_from">2027-01-01</field>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="rate">40</field>
+        <field name="source">Vyhláška č. 283/2026 Sb. (Ostatní území neuvedená v příloze)</field>
+    </record>
+</odoo>

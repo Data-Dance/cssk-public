@@ -5,6 +5,12 @@ Changelog
 Unreleased
 ~~~~~~~~~~
 
+- **19.0.1.2.8 (2026-12-28):** a refunded payslip is taken back from the income, the bases, the hours
+  and the income from agreements (dohody). A refunded payslip on the OCA
+  payroll engine counted twice, since that engine keeps a refund's lines
+  positive; the lines are now signed through
+  ``l10n_cssk_payroll_declaration_base`` 19.0.1.9.0. The shared totals are ported to 18.0 (``79d38171f``); the 18.0 report has no separate income from agreements.
+
 * **19.0.1.2.7 (2026-12-08):** reads the company's DIČ from ``income_tax_id``, the
   field of Odoo's ``l10n_sk_peppol`` (odoo/odoo#275798). ``l10n_sk_base``
   19.0.3.0.0 hands its DIČ fields to that module and drops the second company

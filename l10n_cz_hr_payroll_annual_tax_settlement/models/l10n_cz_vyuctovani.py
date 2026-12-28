@@ -215,11 +215,12 @@ class L10nCzVyuctovani(models.Model):
             last_day = date(year, month, _calendar.monthrange(year, month)[1])
             if self._employed_on(slip.employee_id, last_day):
                 bucket["emps"].add(slip.employee_id.id)
+            direction = self._payslip_line_direction(slip)
             for line in slip.line_ids:
                 if line.code in self._TAX_AFTER_CREDIT_CODES:
-                    bucket["tax"] += line.total
+                    bucket["tax"] += direction * line.total
                 elif line.code in self._CHILD_BONUS_CODES:
-                    bucket["bonus"] += line.total
+                    bucket["bonus"] += direction * line.total
         return monthly
 
     def _declaration_render_context(self, data):

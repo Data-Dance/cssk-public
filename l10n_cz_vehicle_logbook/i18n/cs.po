@@ -2161,3 +2161,27 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:l10n_cz_vehicle_logbook.report_travel_order_header
 msgid "Číslo příkazu"
 msgstr ""
+
+#. module: l10n_cz_vehicle_logbook
+#. odoo-python
+#: code:addons/l10n_cz_vehicle_logbook/models/l10n_cz_travel_order.py:0
+msgid ""
+"The domestic travel rates for %(year)s are not entered; the newest are valid"
+" from %(found)s. Add the rates of the decree for %(year)s under "
+"Configuration, or update the module."
+msgstr ""
+"Tuzemské sazby cestovních náhrad pro rok %(year)s nejsou zadány; nejnovější "
+"platí od %(found)s. Doplňte sazby vyhlášky pro rok %(year)s v Konfiguraci, "
+"nebo aktualizujte modul."
+
+#. module: l10n_cz_vehicle_logbook
+#. odoo-python
+#: code:addons/l10n_cz_vehicle_logbook/models/l10n_cz_travel_order.py:0
+msgid ""
+"The foreign meal rates for %(year)s are not entered; the rate for "
+"%(country)s is valid from %(found)s. Add the rates of the Ministry of "
+"Finance decree for %(year)s, or update the module."
+msgstr ""
+"Sazby zahraničního stravného pro rok %(year)s nejsou zadány; sazba pro "
+"%(country)s platí od %(found)s. Doplňte sazby vyhlášky Ministerstva financí "
+"pro rok %(year)s, nebo aktualizujte modul."

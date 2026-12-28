@@ -1,13 +1,13 @@
 ---
-title: CZ Corporate Income Tax Return (DPPDP9)
+title: CZ Corporate Income Tax Return (DPPDP9, DPPD10)
 summary: The Czech corporate income tax return — row 10 from the books, the accountant's adjustments, the tax computation of Part II, and an EPO file checked against the Financial Administration's schema, with the balance sheet and profit and loss statement filed inside it.
-verified: 19.0.1.11.0
+verified: 19.0.1.12.0
 ---
 
 ## What it is for {#purpose}
 
 A Czech company files the *přiznání k dani z příjmů právnických osob*
-(form DPPDP9) once a year. This module supplies that form to the income tax
+(form DPPDP9 for periods begun 2021 to 2025, DPPD10 from 2026) once a year. This module supplies that form to the income tax
 return screen of
 [module:l10n_cssk_income_tax_base](module:l10n_cssk_income_tax_base), whose
 guide describes the common workflow — creating a return, computing it,
@@ -70,9 +70,14 @@ because the header of the file is filled from it:
 
 ## The return {#usage}
 
-When you create a return, the only **Version** is *DPPDP9*, valid from
-1 January 2021 with no end date: the Finanční správa files every period in
-the current structure, which accepts periods from 2021. The **Typ daňového přiznání** is one of *Řádné*,
+There are two **Versions**, one per structure of the Finanční správa:
+*DPPDP9* for periods begun from 1 January 2021 to 31 December 2025, and
+*DPPD10* ("za zdaňovací období roku 2026 a pro části zdaňovacího období roku
+2027") for periods begun from 1 January 2026. The period's start decides: a
+hospodářský rok across the change is offered both, and the export refuses
+the one that does not cover its start. A 2026 return created on DPPDP9
+before the upgrade is refused at export as well; choose DPPD10 on it and
+compute again, re-entering the adjustments on their rows. The **Typ daňového přiznání** is one of *Řádné*,
 *Opravné*, *Dodatečné* or *Dodatečné-opravné*.
 
 **Header** (block *Druh přiznání*, editable until the return is exported):
@@ -111,9 +116,30 @@ the current structure, which accepts periods from 2021. The **Typ daňového př
 | ř. 310 Daň po slevách | computed | ř. 290 − ř. 300 |
 | ř. 340 Celková daňová povinnost | computed | ř. 310 |
 
-Apart from ř. 50 and ř. 150, you enter the items of rows 20–63 and 100–162
-as one figure each; the individual items behind them are not on the screen
-and are not filed. The tax entry
+On **DPPDP9**, apart from ř. 50 and ř. 150, you enter the items of rows
+20–63 and 100–162 as one figure each; the individual items behind them are
+not on the screen and are not filed.
+
+On **DPPD10** each row of the form has its own line instead of the two
+*ostatní položky* lumps, and each is filed: ř. 20, 30, 40, 61, 62, 63 and 65
+add up to ř. 70 (with ř. 50), ř. 100, 101, 109, 110, 111, 112, 120, 130,
+140, 160, 161, 162, 163 and 165 to ř. 170 (with ř. 150). **ř. 40** (expenses
+not deductible for tax) is the total of **Příloha č. 1, tabulka A**: enter
+the amounts by účtová skupina (at most twelve rows, the name of the group as
+the form prints it, for example *51 – Služby*) in the block of that name, and
+ř. 40 follows. The export refuses a ř. 40 that differs from the table.
+
+**Dodatečné přiznání (IV. oddíl).** On a *Dodatečné* or *Dodatečné-opravné*
+return the block *IV. oddíl* holds the **last known tax** and **last known
+tax loss** for the period. Both are proposed, once, from the last exported
+return of the same period, and stay editable: what the tax office last knew
+can differ from what was filed (an assessment or a tax audit). The file then
+carries ř. 1 the tax of ř. 340, ř. 2 the last known tax, ř. 3 their
+difference, ř. 4 the tax loss of ř. 220, ř. 5 the last known loss and ř. 6
+their difference; where a tax turns into a loss, both differences are
+filled.
+
+The tax entry
 described in the [framework guide](module:l10n_cssk_income_tax_base#provision)
 books ř. 340.
 
@@ -276,6 +302,13 @@ DPPDP9 version; existing returns show them after the next computation.
 
 ## Limitations {#limitations}
 
+- **DPPD10 checked by the tax portal, not filed.** An ordinary return with
+  single rows and tabulka A, and a dodatečné one with IV. oddíl, were loaded
+  into the tax portal's form on 28 December 2026 (application 52.2.1). The
+  protocol reports no error in the rows, tabulka A or IV. oddíl. It warns
+  that ř. 20, 62 and 110 want their *zvláštní příloha* (the breakdown of the
+  row), which you attach to the filing yourself, and repeats the warnings on
+  tabulka K, the územní pracoviště and the účetní závěrka below.
 - **Checked by the tax portal, not filed.** A simple return, and one with
   the statements, the register request and tabulka B, were loaded into the
   tax portal's form on 26 November 2026 and its *Protokol chyb* read. After
@@ -302,13 +335,21 @@ DPPDP9 version; existing returns show them after the next computation.
   plants under § 30b, intangibles under the old § 32a and the accounting
   depreciation of ř. 12 are entered. An asset's group is read as it is set
   today. Like ř. 50 and ř. 150, the rows are computed for calendar-year
-  periods only. Tables A and C to K of the příloha are not filed.
+  periods only. Tabulka A is filed on DPPD10 (see [above](#usage)); tables
+  C to K of the příloha are not filed, nor is the new VetaJA (the controlling
+  person) of DPPD10.
 - **Only assets with a tax plan count.** Accounting depreciation of an asset
   that has no tax plan (for example one depreciated in the books only) is
-  not in ř. 50; add it to the *ostatní položky* row or override ř. 50.
+  not in ř. 50; add it to the *ostatní položky* row (on DPPD10, to ř. 40
+  through tabulka A) or override ř. 50.
 - A subtotal typed on ř. 70 or ř. 170 must equal its rows (the *ostatní
-  položky* row plus ř. 50 or ř. 150); the export refuses one that does not,
-  because the file would carry rows that do not add up.
+  položky* row plus ř. 50 or ř. 150; on DPPD10 every row the subtotal adds);
+  the export refuses one that does not, because the file would carry rows
+  that do not add up.
+- **Research and vocational-training deductions over several periods.**
+  ř. 242 and ř. 243 are entered as one figure. Příloha č. 1 tabulka F, which
+  on DPPD10 has rows 5 to 7 for the claims carried from earlier periods, is
+  not filed; keep that record yourself.
 - The difference between the tax and the accounting residual value of an
   asset sold or scrapped (ř. 40 / ř. 160) is not computed.
 

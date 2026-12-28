@@ -3,12 +3,14 @@
     <!--
         Statutory figures driving the garnishment allocator.
 
-        Czech Republic — nařízení vlády 595/2006 Sb. Only the 2026 vintage is
-        shipped: the 1 Jan 2026 reform replaced the old "3/4 of (životní
+        Czech Republic — nařízení vlády 595/2006 Sb. The 2026 and 2027
+        vintages are shipped: the 1 Jan 2026 reform replaced the old "3/4 of (životní
         minimum + normativní náklady na bydlení)" formula with 85 % of a
         three-component sum (the normativní náklady na bydlení were abolished
         on 1 Oct 2025 and split into normativní nájemné + energetický paušál),
-        and the full-seizure limit went from 1.5× to 1.9×. Earlier vintages do
+        and the full-seizure limit went from 1.5× to 1.9×; on 1 Jan 2027
+        (nařízení vlády 297/2026 Sb.) 85 % became 90 % and 1.9× became 2×,
+        and the rent became the average of the districts. Earlier vintages do
         not fit these fields and are deliberately not back-filled — add a rate
         record if you need to recompute an older period.
 
@@ -39,6 +41,33 @@
         <!-- § 279 odst. 5 písm. b) o. s. ř.: (750 Kč odměna + 150 Kč
              hotové výdaje, vyhl. 313/2007 Sb. § 3 odst. 2 písm. a) and § 7
              odst. 4) x 1.21 DPH = 1 089 Kč. -->
+        <field name="cz_trustee_monthly">1089.00</field>
+    </record>
+
+    <!-- NV 595/2006 Sb. as amended by NV 297/2026 Sb. (účinnost 1. 1. 2027):
+         § 1 odst. 1 90 %; § 1 odst. 2 písm. a) normativní nájemné = the
+         average of the one-person amounts of all districts in the MPSV
+         sdělení for the year: sdělení 284/2026 Sb., 77 districts, 663 765 /
+         77 = 8 620,3247, written to the haléř as 8 620,32 (the Ministry of
+         Justice publishes the figure, § 4 odst. 2; not found on 2026-12-28);
+         § 1 odst. 2 písm. b) energetický paušál for one person, 2 300 Kč as
+         in 2026; § 2: 2 × the sum.
+         Sum = 5 500 + 8 620,32 + 2 300 = 16 420,32 Kč.
+         Nezabavitelná částka na povinného = 90 % = 14 778,288 Kč; with one
+         dependant 18 472,86 → 18 473 Kč (only the total is rounded up).
+         Hranice plné zabavitelnosti = 2 × 16 420,32 = 32 840,64 Kč, used
+         unrounded (§ 279 odst. 1 o. s. ř. rounds the remainder, not the
+         limit). The insolvency trustee amount is kept at 1 089 Kč
+         (vyhl. 313/2007 Sb. not re-read for 2027). -->
+    <record id="rate_cz_2027" model="hr.wage.garnishment.rate">
+        <field name="country_id" ref="base.cz"/>
+        <field name="date_from" eval="datetime(2027, 1, 1).date()"/>
+        <field name="cz_subsistence">5500.00</field>
+        <field name="cz_normative_rent">8620.32</field>
+        <field name="cz_energy">2300.00</field>
+        <field name="cz_base_pct">90.00</field>
+        <field name="cz_dependent_fraction">0.25</field>
+        <field name="cz_unlimited_limit">32840.64</field>
         <field name="cz_trustee_monthly">1089.00</field>
     </record>
 

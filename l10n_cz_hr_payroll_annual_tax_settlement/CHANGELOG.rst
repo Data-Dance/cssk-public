@@ -5,6 +5,11 @@ Changelog
 Unreleased
 ----------
 
+- **19.0.1.2.1 (2026-12-28):** the monthly advances and child tax bonuses take a refunded payslip back. A refunded payslip on the OCA
+  payroll engine counted twice, since that engine keeps a refund's lines
+  positive; the lines are now signed through
+  ``l10n_cssk_payroll_declaration_base`` 19.0.1.9.0. On 18.0 as 18.0.1.1.3 (18.0 ``79d38171f``).
+
 - **Renamed from ``l10n_cz_hr_payroll_vyuctovani``.** The technical name is
   now English, like most of the repository. No migration is shipped, because
   the module was not yet installed in production. A development database
