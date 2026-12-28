@@ -238,8 +238,12 @@ class HrPayrollCzAnnualTaxRecon(models.Model):
         ])
 
     def _l10n_cz_sum_lines(self, payslips, codes):
-        """Return {code: Σ line total} across the payslip recordset."""
-        return {c: sum(p.get_salary_line_total(c) for p in payslips)
+        """Return {code: Σ line total} across the payslip recordset.
+
+        A refund keeps the positive lines of the payslip it refunds, so it
+        counts negative: the two cancel out."""
+        return {c: sum(p._l10n_cz_refund_sign() * p.get_salary_line_total(c)
+                       for p in payslips)
                 for c in codes}
 
     # -- Reconciliation ----------------------------------------------------

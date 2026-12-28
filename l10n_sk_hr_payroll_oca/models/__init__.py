@@ -1,4 +1,3 @@
-from . import hr_rule_parameter
 from . import hr_contract
 from . import hr_payroll_structure
 from . import hr_employee

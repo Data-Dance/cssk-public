@@ -2,6 +2,38 @@
 Changelog
 =========
 
+18.0.2.15.0 (2026-12-28)
+========================
+
+* The *Bonus* input's field is labelled *Quarters Covered (SK)*.
+  With the Czech payroll installed beside this one, both fields were
+  *Quarters Covered* and Odoo warned at every start that two fields of
+  ``hr.payslip.input`` share a label. The Slovak and Czech translations are
+  unchanged. On 19.0 in the same round.
+
+18.0.2.14.0 (2026-12-28)
+========================
+
+* A refunded payslip is taken back by the priemerný zárobok and the annual
+  tax reconciliation (ročné zúčtovanie). The OCA engine refunds a payslip by
+  confirming a copy marked as a credit note, with the same positive lines and
+  worked days, and keeps the original confirmed; both sums added the copy, so
+  the refunded month counted twice. A refund now counts negative. On 19.0 the
+  average already did; the reconciliation is fixed there as 19.0.1.33.0.
+
+18.0.2.13.0 (2026-12-28)
+========================
+
+* The dated rule parameters (``hr.rule.parameter``) come from the new module
+  ``l10n_cssk_hr_rule_parameter_oca``, which this one now depends on. With
+  the Czech OCA payroll installed beside this one, the module loaded last
+  replaced the other's definition of the model whole. The lookup there is the
+  one of 19.0, so 18.0 now also refuses two conflicting values of one
+  parameter on one date instead of taking whichever the database returns
+  first. The access rules move there too; an update installs the new module
+  and keeps the parameters, their values and the columns. On 19.0 as
+  19.0.1.32.0.
+
 18.0.2.12.0 (2026-12-21)
 ========================
 

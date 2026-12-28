@@ -17,14 +17,6 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : (n==0) ? 2 : 3;\n"
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,help:l10n_sk_hr_payroll_oca.field_hr_rule_parameter_value__parameter_value
-msgid ""
-"A python literal (evaluated with safe_eval), e.g. a number, tuple or dict."
-msgstr ""
-"Python literál (vyhodnotený cez safe_eval), napr. číslo, n-tica alebo "
-"slovník."
-
-#. module: l10n_sk_hr_payroll_oca
 #: model:hr.salary.rule,name:l10n_sk_hr_payroll_oca.l10n_sk_accident_insurance_employer
 msgid "Accident Insurance (Employer)"
 msgstr "Úrazové poistenie (zamestnávateľ)"
@@ -235,20 +227,6 @@ msgstr ""
 "Mesačne ju môže uplatniť len jedna takáto dohoda."
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__code
-msgid "Code"
-msgstr "Kód"
-
-#. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,help:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__code
-msgid ""
-"Code used to reference this parameter from a salary rule, via "
-"payslip.rule_parameter('code')."
-msgstr ""
-"Kód na odkazovanie tohto parametra z mzdového pravidla cez "
-"payslip.rule_parameter('code')."
-
-#. module: l10n_sk_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_l10n_sk_tax_reconciliation__company_id
 msgid "Company"
 msgstr "Spoločnosť"
@@ -274,20 +252,11 @@ msgid "Computed reconciliation"
 msgstr "Vypočítané zúčtovanie"
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__country_id
-msgid "Country"
-msgstr "Krajina"
-
-#. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__create_uid
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter_value__create_uid
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_l10n_sk_tax_reconciliation__create_uid
 msgid "Created by"
 msgstr "Vytvoril"
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__create_date
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter_value__create_date
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_l10n_sk_tax_reconciliation__create_date
 msgid "Created on"
 msgstr "Vytvorené dňa"
@@ -309,11 +278,6 @@ msgid "Deferred / Stub"
 msgstr "Odložené / pomocné"
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__description
-msgid "Description"
-msgstr "Popis"
-
-#. module: l10n_sk_hr_payroll_oca
 #: model:hr.salary.rule,name:l10n_sk_hr_payroll_oca.l10n_sk_disability_insurance_employee
 msgid "Disability Insurance"
 msgstr "Invalidné poistenie"
@@ -324,8 +288,6 @@ msgid "Disability Insurance (Employer)"
 msgstr "Invalidné poistenie (zamestnávateľ)"
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__display_name
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter_value__display_name
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_l10n_sk_tax_reconciliation__display_name
 msgid "Display Name"
 msgstr "Zobrazovaný názov"
@@ -391,11 +353,6 @@ msgid "Financial contribution"
 msgstr "Finančný príspevok"
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter_value__date_from
-msgid "From"
-msgstr "Od"
-
-#. module: l10n_sk_hr_payroll_oca
 #: model_terms:ir.ui.view,arch_db:l10n_sk_hr_payroll_oca.hr_contract_view_form_l10n_sk
 msgid "Garnishment (Slovakia)"
 msgstr "Exekúcia (Slovensko)"
@@ -454,8 +411,6 @@ msgid "Holiday Pay"
 msgstr "Náhrada mzdy za dovolenku"
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__id
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter_value__id
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_l10n_sk_tax_reconciliation__id
 msgid "ID"
 msgstr "ID"
@@ -500,15 +455,11 @@ msgstr ""
 "Poistenie na financovanie podpory v čase skrátenej práce (zamestnávateľ)"
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__write_uid
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter_value__write_uid
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_l10n_sk_tax_reconciliation__write_uid
 msgid "Last Updated by"
 msgstr "Naposledy upravil"
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__write_date
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter_value__write_date
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_l10n_sk_tax_reconciliation__write_date
 msgid "Last Updated on"
 msgstr "Naposledy upravené dňa"
@@ -584,7 +535,6 @@ msgid "Meal voucher"
 msgstr "Stravný lístok"
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__name
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_l10n_sk_tax_reconciliation__name
 msgid "Name"
 msgstr "Názov"
@@ -598,20 +548,6 @@ msgstr "Čistá mzda"
 #: model:hr.salary.rule,name:l10n_sk_hr_payroll_oca.l10n_sk_hr_payroll_structure_sk_employee_salary_net_salary
 msgid "Net Salary"
 msgstr "Čistá mzda"
-
-#. module: l10n_sk_hr_payroll_oca
-#. odoo-python
-#: code:addons/l10n_sk_hr_payroll_oca/models/hr_rule_parameter.py:0
-msgid "No salary rule parameter found for code '%s'."
-msgstr "Pre kód '%s' sa nenašiel žiadny parameter mzdového pravidla."
-
-#. module: l10n_sk_hr_payroll_oca
-#. odoo-python
-#: code:addons/l10n_sk_hr_payroll_oca/models/hr_rule_parameter.py:0
-msgid "No value defined for rule parameter '%(code)s' at date %(date)s."
-msgstr ""
-"Pre parameter pravidla '%(code)s' nie je definovaná hodnota k dátumu "
-"%(date)s."
 
 #. module: l10n_sk_hr_payroll_oca
 #: model:ir.model.fields.selection,name:l10n_sk_hr_payroll_oca.selection__hr_contract__l10n_sk_meal_allowance_type__none
@@ -761,24 +697,9 @@ msgid "Result Type"
 msgstr "Typ výsledku"
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter_value__rule_parameter_id
-msgid "Rule Parameter"
-msgstr "Parameter pravidla"
-
-#. module: l10n_sk_hr_payroll_oca
 #: model:ir.ui.menu,name:l10n_sk_hr_payroll_oca.l10n_sk_tax_reconciliation_menu
 msgid "SK Annual Tax Reconciliation"
 msgstr "SK ročné zúčtovanie dane"
-
-#. module: l10n_sk_hr_payroll_oca
-#: model:ir.model,name:l10n_sk_hr_payroll_oca.model_hr_rule_parameter
-msgid "Salary Rule Parameter"
-msgstr "Parameter mzdového pravidla"
-
-#. module: l10n_sk_hr_payroll_oca
-#: model:ir.model,name:l10n_sk_hr_payroll_oca.model_hr_rule_parameter_value
-msgid "Salary Rule Parameter Value"
-msgstr "Hodnota parametra mzdového pravidla"
 
 #. module: l10n_sk_hr_payroll_oca
 #. odoo-python
@@ -1241,11 +1162,6 @@ msgid "Total Non-taxable Part (NČZD)"
 msgstr "NČZD spolu"
 
 #. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.constraint,message:l10n_sk_hr_payroll_oca.constraint_hr_rule_parameter_code_uniq
-msgid "Two rule parameters cannot share the same code."
-msgstr "Dva parametre pravidiel nemôžu mať rovnaký kód."
-
-#. module: l10n_sk_hr_payroll_oca
 #: model:ir.model.fields.selection,name:l10n_sk_hr_payroll_oca.selection__l10n_sk_tax_reconciliation__result_type__nedoplatok
 msgid "Underpayment"
 msgstr "Nedoplatok"
@@ -1269,16 +1185,6 @@ msgstr "Neplatené voľno"
 #: model:ir.model.fields.selection,name:l10n_sk_hr_payroll_oca.selection__hr_leave_type__l10n_sk_payroll_code__neplatene
 msgid "Unpaid leave"
 msgstr "Neplatené voľno"
-
-#. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter_value__parameter_value
-msgid "Value"
-msgstr "Hodnota"
-
-#. module: l10n_sk_hr_payroll_oca
-#: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_rule_parameter__parameter_value_ids
-msgid "Values"
-msgstr "Hodnoty"
 
 #. module: l10n_sk_hr_payroll_oca
 #: model:hr.salary.rule,name:l10n_sk_hr_payroll_oca.l10n_sk_wage_garnishment
@@ -1357,7 +1263,7 @@ msgstr ""
 
 #. module: l10n_sk_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_payslip_input__l10n_sk_bonus_quarters
-msgid "Quarters Covered"
+msgid "Quarters Covered (SK)"
 msgstr "Počet štvrťrokov"
 
 #. module: l10n_sk_hr_payroll_oca

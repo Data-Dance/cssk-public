@@ -1008,6 +1008,50 @@ class TestSkPayroll(TransactionCase):
         # NČZD total = 5 753,79 + 1000 spouse + 180 DDS = 6 933,79
         self.assertAlmostEqual(rz.nczd_total, 6933.79, places=2)
 
+    def test_rz_refunded_payslip_is_taken_back(self):
+        """A refund is a confirmed copy with the same positive lines: the
+        refunded month must leave the annual figures, not count twice."""
+        slips = self.env["hr.payslip"]
+        for month in range(1, 13):
+            last = 28 if month == 2 else 30
+            slips |= self._make_payslip(
+                self.contract, self.employee,
+                date(2026, month, 1), date(2026, month, last))
+        for slip in slips:
+            slip.action_payslip_done()
+        # The engine's copy takes the active company: refund from the
+        # payslip's own, as its user would.
+        slips[2].with_company(self.company).refund_sheet()
+        refund = slips[2].refunded_id
+        self.assertTrue(refund.credit_note)
+        self.assertEqual(refund.state, "done")
+        rz = self.env["l10n.sk.tax.reconciliation"].create({
+            "employee_id": self.employee.id,
+            "company_id": self.company.id,
+            "year": 2026,
+        })
+        rz.action_compute()
+        # 11 months: Σ TAXBASE = 11 × 1712 ; Σ child bonus = 11 × 200.
+        self.assertAlmostEqual(rz.annual_tax_base, 18832.0, places=2)
+        self.assertAlmostEqual(rz.annual_child_bonus_paid, 2200.0, places=2)
+
+    def test_average_refund_takes_its_payslip_back(self):
+        """A refund is a confirmed copy with the same positive lines and
+        worked days: refunding March leaves the average February's alone."""
+        february = self._worked_payslip(
+            self.contract, self.employee, date(2026, 2, 1), date(2026, 2, 28))
+        february.action_payslip_done()
+        target = self._make_payslip(
+            self.contract, self.employee, date(2026, 6, 1), date(2026, 6, 30))
+        february_only = target.l10n_sk_average_hourly_earnings()
+        march = self._seed_prior_quarter(self.contract, self.employee, bonus=400.0)
+        self.assertNotAlmostEqual(
+            target.l10n_sk_average_hourly_earnings(), february_only, places=4)
+        march.with_company(self.company).refund_sheet()
+        self.assertTrue(march.refunded_id.credit_note)
+        self.assertAlmostEqual(
+            target.l10n_sk_average_hourly_earnings(), february_only, places=4)
+
     def test_rz_from_payslips_and_posting(self):
         """Seed 12 monthly payslips, gather, and post the settlement (2026)."""
         for month in range(1, 13):

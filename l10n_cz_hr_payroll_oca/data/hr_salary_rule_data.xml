@@ -228,7 +228,8 @@ prior = payslip.search([
     ('date_from', '&gt;=', payslip.date_from + relativedelta(day=1, month=1)),
     ('date_to', '&lt;=', payslip.date_from + relativedelta(day=31, months=-1)),
 ])
-ytd = sum(p.get_salary_line_total('GROSS') for p in prior)
+# A refund repeats the refunded payslip's positive lines: it takes its base back.
+ytd = sum((-1 if p.credit_note else 1) * p.get_salary_line_total('GROSS') for p in prior)
 remaining = max(cap - ytd, 0)
 result = min(gross, remaining)
 result_rate = -payslip.rule_parameter('l10n_cz_social_rate_ee')
@@ -266,7 +267,8 @@ prior = payslip.search([
     ('date_from', '&gt;=', payslip.date_from + relativedelta(day=1, month=1)),
     ('date_to', '&lt;=', payslip.date_from + relativedelta(day=31, months=-1)),
 ])
-ytd = sum(p.get_salary_line_total('GROSS') for p in prior)
+# A refund repeats the refunded payslip's positive lines: it takes its base back.
+ytd = sum((-1 if p.credit_note else 1) * p.get_salary_line_total('GROSS') for p in prior)
 remaining = max(cap - ytd, 0)
 result = min(gross, remaining)
 result_rate = payslip.rule_parameter('l10n_cz_social_rate_er')

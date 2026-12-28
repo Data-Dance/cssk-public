@@ -1,0 +1,151 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cssk_hr_rule_parameter_oca
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 07:42+0000\n"
+"PO-Revision-Date: 2026-12-22 07:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,help:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter_value__parameter_value
+msgid ""
+"A python literal (evaluated with safe_eval), e.g. a number, tuple or dict."
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__code
+msgid "Code"
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,help:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__code
+msgid ""
+"Code used to reference this parameter from a salary rule, via "
+"payslip.rule_parameter('code')."
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#. odoo-python
+#: code:addons/l10n_cssk_hr_rule_parameter_oca/models/hr_rule_parameter.py:0
+msgid ""
+"Conflicting salary rule parameter values for '%(code)s' on %(date)s. Keep "
+"one definition or matching values for that effective date."
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__country_id
+msgid "Country"
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__create_uid
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter_value__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__create_date
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter_value__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__description
+msgid "Description"
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__display_name
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter_value__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter_value__date_from
+msgid "From"
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__id
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter_value__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__write_uid
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter_value__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__write_date
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter_value__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__name
+msgid "Name"
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#. odoo-python
+#: code:addons/l10n_cssk_hr_rule_parameter_oca/models/hr_rule_parameter.py:0
+msgid "No salary rule parameter found for code '%s'."
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#. odoo-python
+#: code:addons/l10n_cssk_hr_rule_parameter_oca/models/hr_rule_parameter.py:0
+msgid "No value defined for rule parameter '%(code)s' at date %(date)s."
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter_value__rule_parameter_id
+msgid "Rule Parameter"
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.actions.act_window,name:l10n_cssk_hr_rule_parameter_oca.hr_rule_parameter_action
+#: model:ir.ui.menu,name:l10n_cssk_hr_rule_parameter_oca.hr_rule_parameter_menu
+msgid "Rule Parameters"
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model,name:l10n_cssk_hr_rule_parameter_oca.model_hr_rule_parameter
+msgid "Salary Rule Parameter"
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model,name:l10n_cssk_hr_rule_parameter_oca.model_hr_rule_parameter_value
+msgid "Salary Rule Parameter Value"
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_hr_rule_parameter_oca.hr_rule_parameter_view_form
+msgid "Statutory source, how the value is derived..."
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.constraint,message:l10n_cssk_hr_rule_parameter_oca.constraint_hr_rule_parameter_code_uniq
+msgid "Two rule parameters cannot share the same code."
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter_value__parameter_value
+msgid "Value"
+msgstr ""
+
+#. module: l10n_cssk_hr_rule_parameter_oca
+#: model:ir.model.fields,field_description:l10n_cssk_hr_rule_parameter_oca.field_hr_rule_parameter__parameter_value_ids
+msgid "Values"
+msgstr ""

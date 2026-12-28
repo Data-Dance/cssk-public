@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "Slovakia - Payroll",
-    "version": "18.0.2.12.0",
+    "version": "18.0.2.15.0",
     "category": "Human Resources/Payroll",
     "summary": "Slovak payroll rules for the payroll engine",
     "countries": ["sk"],
@@ -10,6 +10,7 @@
     "website": "https://github.com/OCA/payroll",
     "license": "AGPL-3",
     "depends": [
+        "l10n_cssk_hr_rule_parameter_oca",
         "payroll",
     ],
     "data": [

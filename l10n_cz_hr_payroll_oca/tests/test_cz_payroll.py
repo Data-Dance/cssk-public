@@ -1006,6 +1006,49 @@ class TestCzPayroll(TransactionCase):
         )
         return counted / hours, counted, hours
 
+    def test_refunded_payslip_leaves_the_average(self):
+        """A refund is a confirmed copy with the same positive lines and
+        worked days. The refunded month must leave the rozhodné období, not
+        count twice: November at 30 000 is refunded, so the March average is
+        December's alone."""
+        emp, con = self._employee("Vraceny", wage=30000.0)
+        november = self.env["hr.payslip"].with_company(self.company).create({
+            "name": "November %s" % emp.name,
+            "employee_id": emp.id,
+            "contract_id": con.id,
+            "struct_id": self.structure.id,
+            "company_id": self.company.id,
+            "date_from": date(2025, 11, 1),
+            "date_to": date(2025, 11, 30),
+        })
+        november.write({"worked_days_line_ids": [(0, 0, line) for line in
+            november.get_worked_day_lines(con, date(2025, 11, 1), date(2025, 11, 30))]})
+        november.compute_sheet()
+        november.write({"state": "done"})
+        con.wage = 50000.0
+        phv, _counted, _hours = self._seed_prior_quarter(emp, con)
+        march = self._payslip_march(emp, con)
+        self.assertNotAlmostEqual(march.l10n_cz_average_hourly_earnings(), phv, 2)
+        november.with_company(self.company).refund_sheet()
+        self.assertTrue(november.refunded_id.credit_note)
+        self.assertEqual(november.refunded_id.state, "done")
+        self.assertAlmostEqual(march.l10n_cz_average_hourly_earnings(), phv, 2)
+
+    def test_refunded_month_gives_its_base_back(self):
+        """A refund repeats the refunded payslip's positive lines. January's
+        1 200 000 refunded leaves the whole 2026 maximum 2 350 416 for
+        February; counted twice it would exhaust the maximum and February
+        would pay no social insurance at all."""
+        emp, con = self._employee("Base Refunded", wage=1200000.0)
+        january = self._payslip(emp, con, date(2026, 1, 1), date(2026, 1, 31))
+        january.write({"state": "done"})
+        january.with_company(self.company).refund_sheet()
+        self.assertTrue(january.refunded_id.credit_note)
+        february = self._payslip(emp, con, date(2026, 2, 1), date(2026, 2, 28))
+        for code in ("SOCIALEE", "SOCIALER"):
+            line = february.line_ids.filtered(lambda l, c=code: l.code == c)
+            self.assertEqual(line.amount, 1200000.0, code)
+
     def test_holiday_nahrada_from_average_earnings(self):
         """Holiday (dovolená): BASIC prorated down, náhrada added at the computed
         průměrný výdělek (from a seeded prior-quarter payslip), GROSS keeps it."""
@@ -1494,7 +1537,7 @@ class TestCzPayroll(TransactionCase):
         self.assertIn('name="l10n_cz_payroll_code"', arch)
 
     def test_rule_parameters_have_a_menu(self):
-        menu = self.env.ref("l10n_cz_hr_payroll_oca.hr_rule_parameter_menu")
+        menu = self.env.ref("l10n_cssk_hr_rule_parameter_oca.hr_rule_parameter_menu")
         self.assertEqual(menu.action.res_model, "hr.rule.parameter")
         arch = self.env["hr.rule.parameter"].get_views(
             [(False, "form")])["views"]["form"]["arch"]

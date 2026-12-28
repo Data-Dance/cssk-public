@@ -353,13 +353,16 @@ class L10nSkTaxReconciliation(models.Model):
             if rec.gather_from_payslips:
                 base = advance = bonus = 0.0
                 for slip in rec._l10n_sk_year_payslips():
+                    # A refund repeats the refunded payslip's positive lines
+                    # as a credit note: it takes them back.
+                    sign = -1 if slip.credit_note else 1
                     for line in slip.line_ids:
                         if line.code == L10N_SK_TAXBASE_CODE:
-                            base += line.total
+                            base += sign * line.total
                         elif line.code in L10N_SK_INCOMETAX_CODES:
-                            advance += -line.total  # withheld tax stored negative
+                            advance += -sign * line.total  # withheld tax stored negative
                         elif line.code == L10N_SK_CHILD_BONUS_CODE:
-                            bonus += line.total
+                            bonus += sign * line.total
                 rec.annual_tax_base = round(base, 2)
                 rec.annual_advance_tax = round(advance, 2)
                 rec.annual_child_bonus_paid = round(bonus, 2)

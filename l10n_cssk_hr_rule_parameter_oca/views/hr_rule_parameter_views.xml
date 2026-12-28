@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- The dated statutory values every Czech salary rule reads (insurance
-         rates and caps, tax bands, credits, thresholds). Readable by payroll
-         users, editable by payroll managers (see ir.model.access.csv). -->
+    <!--
+        The dated statutory parameters the Czech and Slovak salary rules read
+        through payslip.rule_parameter('code'). The OCA payroll engine has no such
+        model of its own, so this module ships it, once for both countries.
+        Payroll managers edit; payroll users read.
+    -->
     <record id="hr_rule_parameter_view_list" model="ir.ui.view">
         <field name="name">hr.rule.parameter.list</field>
         <field name="model">hr.rule.parameter</field>
@@ -30,7 +33,7 @@
                             <field name="country_id"/>
                         </group>
                     </group>
-                    <field name="description" placeholder="Description"/>
+                    <field name="description" placeholder="Statutory source, how the value is derived..."/>
                     <field name="parameter_value_ids">
                         <list editable="bottom">
                             <field name="date_from"/>
@@ -58,13 +61,13 @@
         <field name="name">Rule Parameters</field>
         <field name="res_model">hr.rule.parameter</field>
         <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="hr_rule_parameter_view_search"/>
     </record>
 
-    <menuitem
-        id="hr_rule_parameter_menu"
-        name="Rule Parameters"
-        action="hr_rule_parameter_action"
-        parent="payroll.payroll_menu_configuration"
-        sequence="40"
-    />
+    <menuitem id="hr_rule_parameter_menu"
+              name="Rule Parameters"
+              parent="payroll.payroll_menu_configuration"
+              action="hr_rule_parameter_action"
+              groups="payroll.group_payroll_manager"
+              sequence="40"/>
 </odoo>

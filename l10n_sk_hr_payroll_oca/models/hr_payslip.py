@@ -176,16 +176,20 @@ class HrPayslip(models.Model):
         gross = 0.0
         hours = 0.0
         for slip in slips:
+            # The OCA engine refunds a payslip by confirming a copy marked as
+            # a credit note, with the same positive lines and worked days:
+            # it takes the refunded payslip back.
+            sign = -1 if slip.credit_note else 1
             for line in slip.line_ids:
                 if line.code == "GROSS":
-                    gross += line.total
+                    gross += sign * line.total
                 elif line.code in ("DOVOLENKA_NAHRADA", "OBSTACLE_NAHRADA",
                                    "PREKAZKA_NAHRADA"):
                     # náhrady are excluded from the priemerný-zárobok base
-                    gross -= line.total
+                    gross -= sign * line.total
             for wd in slip.worked_days_line_ids:
                 if wd.code == "WORK100":
-                    hours += wd.number_of_hours
+                    hours += sign * wd.number_of_hours
         # § 134 ods. 6: a bonus for several quarters counts by its shares.
         gross += self._l10n_sk_average_bonus_adjustment(slips, hours)
         if hours >= 168.0 and gross > 0.0:

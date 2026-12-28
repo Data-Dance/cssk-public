@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "Czech Republic - Payroll",
-    "version": "18.0.1.22.0",
+    "version": "18.0.1.25.0",
     "category": "Human Resources/Payroll",
     "summary": "Czech payroll rules for the payroll engine",
     "countries": ["cz"],
@@ -11,6 +11,7 @@
     "license": "AGPL-3",
     "depends": [
         "l10n_cz_hr_payroll_base",
+        "l10n_cssk_hr_rule_parameter_oca",
         "payroll",
     ],
     "data": [
@@ -27,7 +28,6 @@
         "views/hr_employee_views.xml",
         "views/hr_payslip_views.xml",
         "views/hr_leave_type_views.xml",
-        "views/hr_rule_parameter_views.xml",
         "views/hr_payroll_cz_annual_tax_recon_views.xml",
     ],
     "demo": [

@@ -9,7 +9,7 @@ class HrPayslipInput(models.Model):
     _inherit = "hr.payslip.input"
 
     l10n_cz_bonus_quarters = fields.Integer(
-        string="Quarters Covered",
+        string="Quarters Covered (CZ)",
         default=1,
         help="How many calendar quarters this bonus is for: 2 for a half-year "
         "bonus, 4 for an annual one. The average earnings count one quarter's "
