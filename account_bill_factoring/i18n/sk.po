@@ -1,0 +1,220 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_bill_factoring
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 10:26+0000\n"
+"PO-Revision-Date: 2026-12-22 10:26+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: sk_SK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: account_bill_factoring
+#. odoo-python
+#: code:addons/account_bill_factoring/models/account_move.py:0
+msgid ""
+"%(bill)s is factored to %(factor)s, so it must be paid into an account of "
+"%(factor)s. Choose one as the recipient bank, or add it to %(factor)s first."
+msgstr ""
+"%(bill)s je postúpená spoločnosti %(factor)s, preto sa musí zaplatiť na účet"
+" spoločnosti %(factor)s. Vyberte ho ako bankový účet príjemcu alebo ho "
+"najprv pridajte k %(factor)s."
+
+#. module: account_bill_factoring
+#. odoo-python
+#: code:addons/account_bill_factoring/models/account_move.py:0
+msgid "%(bill)s is marked as factored but has no factoring company."
+msgstr "%(bill)s je označená ako postúpená, ale nemá faktoringovú spoločnosť."
+
+#. module: account_bill_factoring
+#. odoo-python
+#: code:addons/account_bill_factoring/models/res_partner.py:0
+msgid "%(partner)s cannot be its own factoring company."
+msgstr "%(partner)s nemôže byť sám sebe faktoringovou spoločnosťou."
+
+#. module: account_bill_factoring
+#: model_terms:ir.ui.view,arch_db:account_bill_factoring.view_move_form
+msgid "<span invisible=\"not partner_bank_id\">, account </span>"
+msgstr "<span invisible=\"not partner_bank_id\">, na účet </span>"
+
+#. module: account_bill_factoring
+#: model_terms:ir.ui.view,arch_db:account_bill_factoring.view_move_form
+msgid ""
+"<span>, not to the supplier. If the supplier assigned this bill, mark it as "
+"factored.</span>"
+msgstr ""
+"<span>, nie dodávateľovi. Ak dodávateľ túto faktúru postúpil, označte ju ako"
+" postúpenú.</span>"
+
+#. module: account_bill_factoring
+#: model_terms:ir.ui.view,arch_db:account_bill_factoring.view_move_form
+msgid ""
+"<span>, not to the supplier. The supplier stays the bill's partner for VAT "
+"and the payable.</span>"
+msgstr ""
+"<span>, nie dodávateľovi. Pre DPH a záväzok zostáva partnerom faktúry "
+"dodávateľ.</span>"
+
+#. module: account_bill_factoring
+#: model_terms:ir.ui.view,arch_db:account_bill_factoring.view_move_form
+msgid ""
+"<strong>Check the recipient account.</strong>\n"
+"                    <span> It belongs to </span>"
+msgstr ""
+"<strong>Skontrolujte účet príjemcu.</strong>\n"
+"                    <span> Patrí spoločnosti </span>"
+
+#. module: account_bill_factoring
+#: model_terms:ir.ui.view,arch_db:account_bill_factoring.view_move_form
+msgid ""
+"<strong>Factored.</strong>\n"
+"                    <span> Pay this bill to </span>"
+msgstr ""
+"<strong>Postúpená.</strong>\n"
+"                    <span> Túto faktúru zaplaťte spoločnosti </span>"
+
+#. module: account_bill_factoring
+#: model:ir.model.fields,field_description:account_bill_factoring.field_account_bank_statement_line__partner_bank_owner_id
+#: model:ir.model.fields,field_description:account_bill_factoring.field_account_move__partner_bank_owner_id
+msgid "Account Holder"
+msgstr "Majiteľ účtu"
+
+#. module: account_bill_factoring
+#: model:ir.model.fields,help:account_bill_factoring.field_res_partner__factoring_date_from
+#: model:ir.model.fields,help:account_bill_factoring.field_res_users__factoring_date_from
+msgid ""
+"Bills dated before this day do not start as factored. Leave empty when the "
+"factoring has no start date."
+msgstr ""
+"Faktúry s dátumom pred týmto dňom nezačnú ako postúpené. Nechajte prázdne, "
+"ak faktoring nemá dátum začiatku."
+
+#. module: account_bill_factoring
+#: model:ir.model,name:account_bill_factoring.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: account_bill_factoring
+#: model:ir.model.fields,field_description:account_bill_factoring.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_bill_factoring.field_account_payment__display_name
+#: model:ir.model.fields,field_description:account_bill_factoring.field_account_payment_register__display_name
+#: model:ir.model.fields,field_description:account_bill_factoring.field_res_partner__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: account_bill_factoring
+#: model:ir.model.fields,field_description:account_bill_factoring.field_account_bank_statement_line__is_factored
+#: model:ir.model.fields,field_description:account_bill_factoring.field_account_move__is_factored
+#: model_terms:ir.ui.view,arch_db:account_bill_factoring.view_account_invoice_filter
+msgid "Factored"
+msgstr "Postúpená"
+
+#. module: account_bill_factoring
+#: model:ir.model.fields,field_description:account_bill_factoring.field_res_partner__factoring_partner_id
+#: model:ir.model.fields,field_description:account_bill_factoring.field_res_users__factoring_partner_id
+msgid "Factored By"
+msgstr "Postupuje pohľadávky"
+
+#. module: account_bill_factoring
+#: model:ir.model.fields,field_description:account_bill_factoring.field_res_partner__factoring_date_from
+#: model:ir.model.fields,field_description:account_bill_factoring.field_res_users__factoring_date_from
+msgid "Factored Since"
+msgstr "Postupuje od"
+
+#. module: account_bill_factoring
+#: model:ir.model.fields,field_description:account_bill_factoring.field_account_bank_statement_line__factoring_partner_id
+#: model:ir.model.fields,field_description:account_bill_factoring.field_account_move__factoring_partner_id
+#: model:ir.model.fields,field_description:account_bill_factoring.field_res_partner__is_factoring_company
+#: model:ir.model.fields,field_description:account_bill_factoring.field_res_users__is_factoring_company
+#: model_terms:ir.ui.view,arch_db:account_bill_factoring.view_account_invoice_filter
+msgid "Factoring Company"
+msgstr "Faktoringová spoločnosť"
+
+#. module: account_bill_factoring
+#: model:ir.model.fields,field_description:account_bill_factoring.field_account_bank_statement_line__factoring_foreign_account
+#: model:ir.model.fields,field_description:account_bill_factoring.field_account_move__factoring_foreign_account
+msgid "Factoring Foreign Account"
+msgstr "Cudzí účet príjemcu"
+
+#. module: account_bill_factoring
+#: model:ir.model.fields,field_description:account_bill_factoring.field_account_move__id
+#: model:ir.model.fields,field_description:account_bill_factoring.field_account_payment__id
+#: model:ir.model.fields,field_description:account_bill_factoring.field_account_payment_register__id
+#: model:ir.model.fields,field_description:account_bill_factoring.field_res_partner__id
+msgid "ID"
+msgstr ""
+
+#. module: account_bill_factoring
+#: model:ir.model,name:account_bill_factoring.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: account_bill_factoring
+#: model:ir.model.fields,help:account_bill_factoring.field_res_partner__factoring_partner_id
+#: model:ir.model.fields,help:account_bill_factoring.field_res_users__factoring_partner_id
+msgid ""
+"New bills from this supplier start as factored to this company. Each bill "
+"can still be changed; changing this never touches existing bills."
+msgstr ""
+"Nové faktúry od tohto dodávateľa začnú ako postúpené tejto spoločnosti. "
+"Každú faktúru možno stále zmeniť; zmena tu nikdy nezmení existujúce faktúry."
+
+#. module: account_bill_factoring
+#: model:ir.model,name:account_bill_factoring.model_account_payment_register
+msgid "Pay"
+msgstr ""
+
+#. module: account_bill_factoring
+#: model:ir.model,name:account_bill_factoring.model_account_payment
+msgid "Payments"
+msgstr ""
+
+#. module: account_bill_factoring
+#: model:ir.model.fields,help:account_bill_factoring.field_account_bank_statement_line__factoring_partner_id
+#: model:ir.model.fields,help:account_bill_factoring.field_account_move__factoring_partner_id
+msgid "The company this bill is paid to instead of the supplier."
+msgstr "Spoločnosť, ktorej sa táto faktúra platí namiesto dodávateľa."
+
+#. module: account_bill_factoring
+#: model:ir.model.fields,help:account_bill_factoring.field_account_bank_statement_line__factoring_foreign_account
+#: model:ir.model.fields,help:account_bill_factoring.field_account_move__factoring_foreign_account
+msgid ""
+"The recipient account belongs neither to the supplier nor to the bill's "
+"factoring company."
+msgstr ""
+"Účet príjemcu nepatrí dodávateľovi ani faktoringovej spoločnosti faktúry."
+
+#. module: account_bill_factoring
+#: model:ir.model.fields,help:account_bill_factoring.field_account_bank_statement_line__is_factored
+#: model:ir.model.fields,help:account_bill_factoring.field_account_move__is_factored
+msgid ""
+"The supplier assigned this bill to a factoring company: it is paid into the "
+"factoring company's account. The bill, its VAT and the payable stay the "
+"supplier's."
+msgstr ""
+"Dodávateľ postúpil túto faktúru faktoringovej spoločnosti: platí sa na účet "
+"faktoringovej spoločnosti. Faktúra, jej DPH aj záväzok zostávajú "
+"dodávateľovi."
+
+#. module: account_bill_factoring
+#: model:ir.model.fields,help:account_bill_factoring.field_res_partner__is_factoring_company
+#: model:ir.model.fields,help:account_bill_factoring.field_res_users__is_factoring_company
+msgid ""
+"This company buys its clients' receivables. Bills of its clients can be "
+"marked as factored and paid into its bank accounts."
+msgstr ""
+"Táto spoločnosť kupuje pohľadávky svojich klientov. Faktúry jej klientov "
+"možno označiť ako postúpené a platiť na jej bankové účty."
+
+#. module: account_bill_factoring
+#. odoo-python
+#: code:addons/account_bill_factoring/models/account_move.py:0
+msgid "%(bill)s is confirmed. Reset it to draft to change its factoring."
+msgstr "%(bill)s je potvrdená. Ak chcete zmeniť jej postúpenie, vráťte ju do konceptu."

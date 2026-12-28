@@ -28,7 +28,7 @@
                        invisible="move_type not in ('in_invoice','in_refund') or not cssk_registered_accounts" />
                 <field name="cssk_reliability_checked_on"
                        invisible="move_type not in ('in_invoice','in_refund') or not cssk_reliability_checked_on" />
-                <button name="action_cssk_check_reliability" type="object"
+                <button name="action_cssk_check_reliability" type="object" colspan="2"
                         string="Check supplier reliability" class="btn-link"
                         icon="fa-shield"
                         invisible="move_type not in ('in_invoice','in_refund')" />

@@ -45,7 +45,7 @@ this repository. Add them to the addons path as well:
 
 ## Modules
 
-226 module(s), grouped by the country or domain they serve. Every one of them is licensed `AGPL-3`.
+227 module(s), grouped by the country or domain they serve. Every one of them is licensed `AGPL-3`.
 
 ### Czech Republic (52)
 
@@ -205,7 +205,7 @@ this repository. Add them to the addons path as well:
 | `l10n_cssk_mis_executive_summary` | 19.0.1.0.0 | A one-page management summary for Czech and Slovak charts: cash, revenue and margins, debtor and creditor days, current ratio, ROA. |
 | `l10n_cssk_oss_base` | 19.0.1.2.0 | Country-neutral engine for the quarterly One-Stop-Shop VAT return (Union scheme): OSS-tagged sales aggregated by member state of consumption, rate and supply… |
 | `l10n_cssk_partner_balances` | 19.0.1.2.2 | Saldokonto / odsúhlasenie (potvrdenie) zostatkov pohľadávok a záväzkov — a stored, state-tracked confirmation of a partner's open AR/AP as of a date, with a… |
-| `l10n_cssk_payment_reliability` | 19.0.1.3.0 | Before you pay a vendor, check the supplier's tax reliability and whether the bank account is the one registered with the tax authority — and snapshot the… |
+| `l10n_cssk_payment_reliability` | 19.0.1.3.1 | Before you pay a vendor, check the supplier's tax reliability and whether the bank account is the one registered with the tax authority — and snapshot the… |
 | `l10n_cssk_payment_symbols` | 19.0.1.6.1 | Variable, constant and specific payment symbols on invoices, credit notes and bank statement lines. |
 | `l10n_cssk_payment_symbols_oca` | 19.0.1.0.0 | Exact variable-symbol pass in OCA's bank auto-reconciliation. |
 | `l10n_cssk_payment_symbols_payment_order` | 19.0.1.0.1 | Copy invoice VS/KS/SS onto OCA payment order lines. |
@@ -297,13 +297,14 @@ this repository. Add them to the addons path as well:
 | `partner_autocomplete_orsf_sk_related_parties` | 19.0.2.1.1 | Pull one partner's ownership/officer graph from ORSF on demand, so related-party transactions needing transfer-pricing documentation (§ 18 ods. 1) are… |
 | `partner_nace` | 19.0.1.0.0 | The partner's main economic activity as its NACE code |
 
-### Accounting (26)
+### Accounting (27)
 
 | Module | Version | What it does |
 |---|---|---|
 | `account_asset_board` | 19.0.1.0.2 | Interactive depreciation schedule and pivot/graph analysis for OCA assets (Community) |
 | `account_asset_tax` | 19.0.1.14.0 | Country-neutral engine for a second, non-posted tax-depreciation board alongside accounting depreciation (daňové vs účetní/účtovné odpisy) |
 | `account_asset_tax_oca` | 19.0.1.7.0 | Attach the CZ/SK tax-depreciation board to OCA account_asset_management (Community) |
+| `account_bill_factoring` | 19.0.1.0.0 | Pay a supplier's bill to the factoring company it was assigned to, while the bill, its VAT and the payable stay with the supplier. |
 | `account_cz_bankfile_base` | 19.0.1.3.2 | Shared ABO and MultiCash payment-file builders. The CE (account_payment_order) and EE (account_batch_payment) variants of account_abo / account_multicash both… |
 | `account_debit_note_dd` | 19.0.1.0.2 | Names Odoo's core debit note as the Czech vrubopis (opravný daňový doklad zvyšující základ) on screen and on the printed document — a UI and report layer that… |
 | `account_edi_isdoc` | 19.0.1.4.5 | Import and export ISDOC 6.0.2 electronic invoices (Czech national e-invoicing standard) |

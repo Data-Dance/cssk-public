@@ -8,6 +8,18 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.3.1] — 2026-12-28
+-------------------------
+
+Fixed
+~~~~~
+
+- **Vendor bill and payment form layout.** The *Check supplier reliability*
+  button took one cell of the field grid, so every field after it (due date,
+  VAT period, taxable supply date, journal) showed its label in the value
+  column and its value in the next row's label column. The button now spans
+  the whole row.
+
 [19.0.1.3.0] — 2026-10-27
 -------------------------
 

@@ -1,7 +1,7 @@
 ---
 title: CZ/SK kontrola spoľahlivosti dodávateľa
 summary: Pred úhradou dodávateľovi overí v registroch finančnej správy jeho spoľahlivosť a bankový účet, na ktorý platíte, a výsledok ponechá na faktúre a úhrade ako doklad.
-verified: 19.0.1.3.0
+verified: 19.0.1.3.1
 ---
 
 ## Na čo slúži {#purpose}

@@ -1,7 +1,7 @@
 ---
 title: CZ/SK Supplier Reliability Check
 summary: Before you pay a supplier, checks the tax authority's registers for the supplier's reliability and for the bank account you are paying, and keeps the answer on the bill and the payment as evidence.
-verified: 19.0.1.3.0
+verified: 19.0.1.3.1
 ---
 
 ## What it is for {#purpose}

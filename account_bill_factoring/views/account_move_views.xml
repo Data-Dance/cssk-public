@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="name">account.move.form.bill.factoring</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info mb-0" role="status"
+                     invisible="not is_factored or move_type not in ('in_invoice', 'in_receipt')">
+                    <strong>Factored.</strong>
+                    <span> Pay this bill to </span>
+                    <field name="factoring_partner_id" class="oe_inline fw-bold" readonly="1"/>
+                    <span invisible="not partner_bank_id">, account </span>
+                    <field name="partner_bank_id" class="oe_inline fw-bold" readonly="1"
+                           invisible="not partner_bank_id"/>
+                    <span>, not to the supplier. The supplier stays the bill's partner for VAT and the payable.</span>
+                </div>
+                <div class="alert alert-warning mb-0" role="alert"
+                     invisible="not factoring_foreign_account">
+                    <strong>Check the recipient account.</strong>
+                    <span> It belongs to </span>
+                    <field name="partner_bank_owner_id" class="oe_inline fw-bold" readonly="1"/>
+                    <span>, not to the supplier. If the supplier assigned this bill, mark it as factored.</span>
+                </div>
+            </xpath>
+            <xpath expr="//group[@id='header_right_group']/field[@name='partner_bank_id']" position="before">
+                <field name="is_factored"
+                       invisible="move_type not in ('in_invoice', 'in_receipt')"
+                       readonly="state != 'draft'"/>
+                <field name="factoring_partner_id"
+                       invisible="not is_factored or move_type not in ('in_invoice', 'in_receipt')"
+                       required="is_factored and move_type in ('in_invoice', 'in_receipt')"
+                       readonly="state != 'draft'"
+                       options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_invoice_filter" model="ir.ui.view">
+        <field name="name">account.invoice.select.bill.factoring</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="factored" string="Factored"
+                        domain="[('is_factored', '=', True)]"
+                        invisible="context.get('default_move_type') in ('out_invoice', 'out_refund', 'out_receipt')"/>
+                <filter name="group_factoring_partner" string="Factoring Company"
+                        domain="[]" context="{'group_by': 'factoring_partner_id'}"
+                        invisible="context.get('default_move_type') in ('out_invoice', 'out_refund', 'out_receipt')"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_invoice_tree" model="ir.ui.view">
+        <field name="name">account.move.list.bill.factoring</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='status_in_payment']" position="before">
+                <field name="factoring_partner_id" optional="hide"
+                       column_invisible="context.get('default_move_type') in ('out_invoice', 'out_refund', 'out_receipt')"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

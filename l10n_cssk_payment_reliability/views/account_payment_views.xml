@@ -30,7 +30,7 @@
                        invisible="not cssk_vat_deregistration" />
                 <field name="cssk_reliability_checked_on"
                        invisible="not cssk_reliability_checked_on" />
-                <button name="action_cssk_check_reliability" type="object"
+                <button name="action_cssk_check_reliability" type="object" colspan="2"
                         string="Check supplier reliability" class="btn-link"
                         icon="fa-shield"
                         invisible="partner_type != 'supplier' or payment_type != 'outbound'" />

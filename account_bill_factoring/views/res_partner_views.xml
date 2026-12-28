@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_property_form" model="ir.ui.view">
+        <field name="name">res.partner.form.bill.factoring</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account.view_partner_property_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='property_supplier_payment_term_id']" position="after">
+                <field name="is_factoring_company"
+                       readonly="parent_id"
+                       groups="account.group_account_invoice,account.group_account_readonly"/>
+                <field name="factoring_partner_id"
+                       invisible="is_factoring_company"
+                       readonly="parent_id"
+                       options="{'no_create': True}"
+                       groups="account.group_account_invoice,account.group_account_readonly"/>
+                <field name="factoring_date_from"
+                       invisible="not factoring_partner_id"
+                       readonly="parent_id"
+                       groups="account.group_account_invoice,account.group_account_readonly"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

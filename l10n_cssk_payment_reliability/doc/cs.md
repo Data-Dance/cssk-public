@@ -1,7 +1,7 @@
 ---
 title: CZ/SK kontrola spolehlivosti dodavatele
 summary: Před úhradou dodavateli ověří v registrech správce daně jeho spolehlivost a bankovní účet, na který platíte, a výsledek ponechá na faktuře a platbě jako doklad.
-verified: 19.0.1.3.0
+verified: 19.0.1.3.1
 ---
 
 ## K čemu slouží {#purpose}
