@@ -547,6 +547,18 @@ class HrPayslip(models.Model):
         )[contract.employee_id.id]["hours"]
         return contract.wage / scheduled if scheduled else 0.0
 
+    def _l10n_cz_refund_sign(self):
+        """-1 for a refund, 1 otherwise.
+
+        The OCA engine refunds a payslip by confirming a copy of it marked as
+        a credit note, with the same positive lines and worked days, and
+        leaves the original confirmed. A sum over confirmed payslips must
+        therefore count a refund negative, or the refunded month counts twice
+        instead of not at all.
+        """
+        self.ensure_one()
+        return -1 if self.credit_note else 1
+
     def _l10n_cz_confirmed_payslips(self, date_from, date_to):
         """The employee's confirmed payslips between two days."""
         self.ensure_one()
@@ -583,8 +595,10 @@ class HrPayslip(models.Model):
         if manual:
             return max(manual, min_hourly)
         prior = self._l10n_cz_confirmed_payslips(*self._l10n_cz_previous_quarter())
+        # A refund cancels the payslip it refunds, wage and hours alike.
         counted = sum(
-            p.get_salary_line_total("BASIC") + p.get_salary_line_total("BONUS")
+            p._l10n_cz_refund_sign() * (
+                p.get_salary_line_total("BASIC") + p.get_salary_line_total("BONUS"))
             for p in prior
         )
         hours = 0.0
@@ -594,7 +608,8 @@ class HrPayslip(models.Model):
                     lambda w: w.code == "WORK100"
                 ).mapped("number_of_hours")
             )
-            hours += max(work - p.l10n_cz_leave_hours(CZ_ABSENCE_CODES), 0.0)
+            hours += p._l10n_cz_refund_sign() * max(
+                work - p.l10n_cz_leave_hours(CZ_ABSENCE_CODES), 0.0)
         # § 358: a bonus for several quarters counts by its shares.
         counted += self._l10n_cz_average_bonus_adjustment(prior, hours)
         if hours >= 1.0 and counted > 0:

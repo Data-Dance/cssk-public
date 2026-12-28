@@ -59,7 +59,7 @@ class AccountMoveLine(models.Model):
         if company.account_fiscal_country_id.code != "CZ":
             return False
         taxes = self._cssk_taxes()
-        if self.parent_state != "posted" or not taxes or self.tax_line_id:
+        if not self._cssk_section_applies() or not taxes or self.tax_line_id:
             return False
         move = self.move_id._cssk_vat_document()
         is_out = move.move_type in ("out_invoice", "out_refund")

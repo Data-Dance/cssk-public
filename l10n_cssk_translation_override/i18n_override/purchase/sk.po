@@ -333,3 +333,15 @@ msgstr "a zistite všetky spôsoby, ako prepojiť svoj softvér s"
 #: model_terms:ir.ui.view,arch_db:purchase.view_purchase_order_search
 msgid "Purchase Orders"
 msgstr "Nákupné objednávky"
+
+#. module: purchase
+#. odoo-python
+#: code:addons/purchase/models/purchase_order.py:0
+msgid "Failed to send the email."
+msgstr "E-mail sa nepodarilo odoslať."
+
+#. module: purchase
+#. odoo-python
+#: code:addons/purchase/models/purchase_order.py:0
+msgid "Only a purchase manager can approve this purchase order."
+msgstr "Túto nákupnú objednávku môže schváliť iba manažér nákupu."

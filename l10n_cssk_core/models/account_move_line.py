@@ -43,6 +43,10 @@ class CSSKStatutoryFootprintWizard(models.TransientModel):
     _description = "Statutory Footprint of a Document"
 
     move_id = fields.Many2one("account.move", readonly=True)
+    is_preview = fields.Boolean(
+        readonly=True,
+        help="Listed for a draft: what the document would feed if it were "
+             "confirmed as it stands.")
     line_ids = fields.One2many(
         "cssk.statutory.footprint.line", "wizard_id")
 

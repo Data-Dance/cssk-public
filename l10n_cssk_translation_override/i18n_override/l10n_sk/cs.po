@@ -65,6 +65,14 @@ msgid "Journal Entry"
 msgstr "Účetní záznam"
 
 #. module: l10n_sk
+#: model:ir.model.fields,help:l10n_sk.field_base_document_layout__income_tax_id
+#: model:ir.model.fields,help:l10n_sk.field_res_company__income_tax_id
+msgid "Slovak tax identification number assigned to all taxpayers"
+msgstr ""
+"Slovenské daňové identifikační číslo (DIČ) přidělované všem daňovým "
+"subjektům"
+
+#. module: l10n_sk
 #: model:account.report,name:l10n_sk.l10n_sk_vat_report
 msgid "Slovakia VAT Return (DPHv25)"
 msgstr "Přiznání k DPH – Slovensko (DPHv25)"

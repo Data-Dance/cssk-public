@@ -462,6 +462,12 @@ msgstr ""
 
 #. module: html_editor
 #. odoo-javascript
+#: code:addons/html_editor/static/src/main/media/media_plugin.js:0
+msgid "Media"
+msgstr "Média"
+
+#. module: html_editor
+#. odoo-javascript
 #: code:addons/html_editor/static/src/main/font/font_plugin.js:0
 msgid "Medium section heading"
 msgstr "Střední nadpis sekce"
@@ -490,6 +496,18 @@ msgstr "Banner s neproporcionálním písmem"
 #: code:addons/html_editor/static/src/others/embedded_components/backend/video/video.xml:0
 msgid "More options"
 msgstr "Další možnosti"
+
+#. module: html_editor
+#. odoo-python
+#: code:addons/html_editor/controllers/main.py:0
+msgid "Only internal users can save media to the library."
+msgstr "Média do knihovny mohou ukládat pouze interní uživatelé."
+
+#. module: html_editor
+#. odoo-python
+#: code:addons/html_editor/controllers/main.py:0
+msgid "Only internal users can search the media library."
+msgstr "V knihovně médií mohou vyhledávat pouze interní uživatelé."
 
 #. module: html_editor
 #. odoo-python
@@ -890,6 +908,12 @@ msgstr "Zobrazit obsah"
 
 #. module: html_editor
 #. odoo-javascript
+#: code:addons/html_editor/static/src/main/powerbox/powerbox_plugin.js:0
+msgid "Widget"
+msgstr "Miniaplikace"
+
+#. module: html_editor
+#. odoo-javascript
 #: code:addons/html_editor/static/src/main/media/media_dialog/image_selector.xml:0
 msgid ""
 "Wow, it feels a bit empty in here. Upload from the button in the top right "
@@ -941,6 +965,18 @@ msgstr ""
 #: code:addons/html_editor/static/src/main/chatgpt/chatgpt_dialog.js:0
 msgid "Your content was successfully generated."
 msgstr "Váš obsah byl úspěšně vygenerován."
+
+#. module: html_editor
+#. odoo-javascript
+#: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.xml:0
+msgid "Youtube"
+msgstr "YouTube"
+
+#. module: html_editor
+#. odoo-javascript
+#: code:addons/html_editor/static/src/main/media/media_dialog/video_selector.xml:0
+msgid "and"
+msgstr "a"
 
 #. module: html_editor
 #. odoo-javascript

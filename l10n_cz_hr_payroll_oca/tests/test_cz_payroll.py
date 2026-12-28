@@ -1116,6 +1116,34 @@ class TestCzPayroll(TransactionCase):
         )
         return counted / hours, counted, hours
 
+    def test_refunded_payslip_leaves_the_average(self):
+        """A refund is a confirmed copy with the same positive lines and
+        worked days. The refunded month must leave the rozhodné období, not
+        count twice: November at 30 000 is refunded, so the March average is
+        December's alone."""
+        emp, con = self._employee("Vraceny", wage=30000.0)
+        november = self.env["hr.payslip"].with_company(self.company).create({
+            "name": "November %s" % emp.name,
+            "employee_id": emp.id,
+            "contract_id": con.id,
+            "struct_id": self.structure.id,
+            "company_id": self.company.id,
+            "date_from": date(2025, 11, 1),
+            "date_to": date(2025, 11, 30),
+        })
+        november.write({"worked_days_line_ids": [(0, 0, line) for line in
+            november.get_worked_day_lines(con, date(2025, 11, 1), date(2025, 11, 30))]})
+        november.compute_sheet()
+        november.write({"state": "done"})
+        con.wage = 50000.0
+        phv, _counted, _hours = self._seed_prior_quarter(emp, con)
+        march = self._payslip_march(emp, con)
+        self.assertNotAlmostEqual(march.l10n_cz_average_hourly_earnings(), phv, 2)
+        november.refund_sheet()
+        self.assertTrue(november.refunded_id.credit_note)
+        self.assertEqual(november.refunded_id.state, "done")
+        self.assertAlmostEqual(march.l10n_cz_average_hourly_earnings(), phv, 2)
+
     def test_holiday_nahrada_from_average_earnings(self):
         """Holiday (dovolená): BASIC prorated down, náhrada added at the computed
         průměrný výdělek (from a seeded prior-quarter payslip), GROSS keeps it."""

@@ -223,6 +223,11 @@ msgid "Upsell & Cross-Sell"
 msgstr "Doprodej a křížový prodej"
 
 #. module: product
+#: model:ir.model.fields,field_description:product.field_product_document__url
+msgid "Url"
+msgstr "URL"
+
+#. module: product
 #: model_terms:ir.ui.view,arch_db:product.product_supplierinfo_form_view
 msgid "to"
 msgstr "do"

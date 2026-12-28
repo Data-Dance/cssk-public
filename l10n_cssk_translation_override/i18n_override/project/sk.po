@@ -9,6 +9,12 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: project
+#. odoo-python
+#: code:addons/project/models/project_project.py:0
+msgid "%(name)s Dashboard"
+msgstr "Riadiaci panel %(name)s"
+
+#. module: project
 #: model:res.groups,comment:project.group_project_manager
 msgid ""
 "Administrator: Can manage projects and stages, with access to reporting and "
@@ -26,6 +32,21 @@ msgstr "Všetci interní používatelia a pozvaní používatelia portálu"
 #: model:ir.model.fields,field_description:project.field_project_task_type__auto_validation_state
 msgid "Automatic Kanban Status"
 msgstr "Automatický stav v kanbane"
+
+#. module: project
+#: model:ir.actions.act_window,name:project.project_update_all_action
+#: model:ir.embedded.actions,name:project.project_embedded_action_project_updates
+#: model_terms:ir.ui.view,arch_db:project.project_view_kanban_inherit_project
+msgid "Dashboard"
+msgstr "Riadiaci panel"
+
+#. module: project
+#. odoo-python
+#: code:addons/project/models/project_task.py:0
+#: model:project.task.type,name:project.project_personal_stage_admin_0
+#: model:project.task.type,name:project.project_personal_stage_demo_0
+msgid "Inbox"
+msgstr "Doručené"
 
 #. module: project
 #: model:ir.model.fields,field_description:project.field_project_project__alias_incoming_local

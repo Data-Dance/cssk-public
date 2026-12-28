@@ -56,6 +56,35 @@ msgstr ""
 "Pokud jste používali klíč API Tenor GIF (služba ukončena 30. června 2026), nahraďte ho zde klíčem API Klipy GIF"
 
 #. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/common/attachment_model.js:0
+msgid "Attachment not found"
+msgstr "Příloha nebyla nalezena"
+
+#. module: mail
+#. odoo-python
+#: code:addons/mail/models/mail_thread.py:0
+msgid "Auto: %(subject)s"
+msgstr "Automatická odpověď: %(subject)s"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/blur_manager.js:0
+msgid "Background blur could not be loaded"
+msgstr "Rozmazání pozadí se nepodařilo načíst"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/common/notification_model.js:0
+#: model:ir.model.fields,field_description:mail.field_mail_thread_blacklist__message_bounce
+#: model:ir.model.fields,field_description:mail.field_res_company__bounce_formatted
+#: model:ir.model.fields,field_description:mail.field_res_partner__message_bounce
+#: model:ir.model.fields,field_description:mail.field_res_users__message_bounce
+#: model:ir.model.fields.selection,name:mail.selection__mail_notification__failure_type__mail_bounce
+msgid "Bounce"
+msgstr "Nedoručeno"
+
+#. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_alias_domain__bounce_alias
 msgid "Bounce Alias"
 msgstr "Alias pro nedoručitelné zprávy"
@@ -82,6 +111,20 @@ msgstr "Pokračovat v plném editoru zprávy?"
 #: model_terms:ir.ui.view,arch_db:mail.message_user_assigned
 msgid "Dear"
 msgstr "Vážený(á)"
+
+#. module: mail
+#: model:ir.model.fields,field_description:mail.field_mail_blacklist_remove__email
+#: model:ir.model.fields,field_description:mail.field_mail_followers__email
+#: model:ir.model.fields,field_description:mail.field_mail_guest__email
+#: model:ir.model.fields,field_description:mail.field_res_partner__email
+#: model:ir.model.fields,field_description:mail.field_res_users__email
+#: model:ir.model.fields.selection,name:mail.selection__ir_actions_server__mail_post_method__email
+#: model:ir.model.fields.selection,name:mail.selection__mail_notification__notification_type__email
+#: model:mail.activity.type,name:mail.mail_activity_data_email
+#: model:mail.activity.type,summary:mail.mail_activity_data_email
+#: model_terms:ir.ui.view,arch_db:mail.view_mail_search
+msgid "Email"
+msgstr "E-mail"
 
 #. module: mail
 #. odoo-python
@@ -171,6 +214,14 @@ msgid "HTTP Routing"
 msgstr "Směrování HTTP"
 
 #. module: mail
+#: model:ir.model.fields,field_description:mail.field_mail_guest__im_status
+#: model:ir.model.fields,field_description:mail.field_mail_presence__status
+#: model:ir.model.fields,field_description:mail.field_res_partner__im_status
+#: model:ir.model.fields,field_description:mail.field_res_users__im_status
+msgid "IM Status"
+msgstr "Stav online"
+
+#. module: mail
 #: model:ir.model.fields,help:mail.field_ir_actions_server__activity_exception_icon
 #: model:ir.model.fields,help:mail.field_ir_cron__activity_exception_icon
 #: model:ir.model.fields,help:mail.field_mail_activity_mixin__activity_exception_icon
@@ -241,6 +292,12 @@ msgid "Is Follower"
 msgstr "Je sledující"
 
 #. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/common/attachment_list.xml:0
+msgid "KB"
+msgstr "kB"
+
+#. module: mail
 #: model:ir.model.fields,field_description:mail.field_res_config_settings__tenor_api_key
 msgid "Klipy API key"
 msgstr "Klíč API Klipy"
@@ -290,6 +347,19 @@ msgstr "V kontextu nebyl zjištěn žádný jazyk"
 #: model:ir.model.fields,field_description:mail.field_mail_compose_message__notify_skip_followers
 msgid "Notify Skip Followers"
 msgstr "Neupozorňovat odběratele"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/common/channel_member_list.js:0
+msgid "Offline - %(offline_count)s"
+msgstr "Nepřipojeno - %(offline_count)s"
+
+#. module: mail
+#. odoo-python
+#: code:addons/mail/models/mail_message.py:0
+msgid ""
+"Only administrators can modify 'model', 'res_id' and 'message_type' fields."
+msgstr "Pole 'model', 'res_id' a 'message_type' mohou měnit pouze správci."
 
 #. module: mail
 #. odoo-python
@@ -773,6 +843,12 @@ msgid "Templates"
 msgstr "Šablony"
 
 #. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_settings.js:0
+msgid "Test"
+msgstr "Otestovat"
+
+#. module: mail
 #. odoo-python
 #: code:addons/mail/wizard/mail_activity_schedule.py:0
 msgid "The activity can be launched, with these additional effects:"
@@ -789,6 +865,12 @@ msgstr "Aktivitu nelze spustit:"
 #: code:addons/mail/static/src/core/public_web/discuss_content.js:0
 msgid "The avatar has been updated!"
 msgstr "Avatar byl aktualizován!"
+
+#. module: mail
+#. odoo-python
+#: code:addons/mail/models/discuss/discuss_channel_member.py:0
+msgid "The call invitation must belong to the member's channel."
+msgstr "Pozvánka k hovoru musí patřit do kanálu daného člena."
 
 #. module: mail
 #: model:ir.model.constraint,message:mail.constraint_discuss_channel_uuid_unique
@@ -930,6 +1012,12 @@ msgstr "Komu:"
 #: code:addons/mail/static/src/core/common/search_message_input.js:0
 msgid "Tracked Changes"
 msgstr "Sledované změny"
+
+#. module: mail
+#. odoo-python
+#: code:addons/mail/controllers/google_translate.py:0
+msgid "Translation service unavailable"
+msgstr "Služba překladu není dostupná"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_activity_type_view_tree
@@ -1083,6 +1171,18 @@ msgstr "Chybná e-mailová adresa %s."
 #: code:addons/mail/static/src/discuss/message_pin/common/message_model_patch.js:0
 msgid "Yeah, pin it!"
 msgstr "Ano, připnout!"
+
+#. module: mail
+#. odoo-python
+#: code:addons/mail/controllers/attachment.py:0
+msgid "You are not allowed to delete this attachment."
+msgstr "Tuto přílohu nemáte oprávnění smazat."
+
+#. module: mail
+#. odoo-python
+#: code:addons/mail/models/ir_default.py:0
+msgid "You are not allowed to set default values on this model."
+msgstr "Pro tento model nemáte oprávnění nastavovat výchozí hodnoty."
 
 #. module: mail
 #. odoo-python
@@ -1356,6 +1456,12 @@ msgstr "dalších členů."
 #: model:ir.model.constraint,message:mail.constraint_ir_mail_server_unique_owner_user_id
 msgid "owner_user_id must be unique"
 msgstr "owner_user_id musí být jedinečné"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "screen"
+msgstr "obrazovka"
 
 #. module: mail
 #. odoo-python

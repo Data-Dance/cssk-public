@@ -1720,6 +1720,11 @@ msgid "Foster innovation and new solutions"
 msgstr "Podporovať inovácie a nové riešenia"
 
 #. module: hr
+#: model:ir.model.fields.selection,name:hr.selection__hr_version__employee_type__freelance
+msgid "Freelancer"
+msgstr "Živnostník"
+
+#. module: hr
 #: model:hr.contract.type,name:hr.contract_type_full_time
 msgid "Full-Time"
 msgstr "Plný úväzok"
@@ -3371,6 +3376,13 @@ msgstr ""
 #: code:addons/hr/models/hr_employee.py:0
 msgid "You do not have access to this document."
 msgstr "K tomuto dokumentu nemáte prístup."
+
+#. module: hr
+#. odoo-python
+#: code:addons/hr/wizard/hr_bank_account_allocation_wizard_line.py:0
+msgid "You do not have the rights to trust or un-trust accounts."
+msgstr ""
+"Nemáte oprávnenie označiť účty ako dôveryhodné alebo im dôveru odobrať."
 
 #. module: hr
 #. odoo-python

@@ -979,3 +979,67 @@ msgstr "Reference platby"
 #: model:ir.model.fields,help:account.field_account_move__payment_reference
 msgid "The payment reference to set on journal items."
 msgstr "Reference platby, která se propíše na účetní položky."
+
+#. module: account
+#. odoo-python
+#: code:addons/account/models/account_move.py:0
+msgid ""
+"Auto-posting enabled: %(auto_post_name)s. Next accounting date: "
+"%(move_date)s."
+msgstr ""
+"Automatické zaúčtování zapnuto: %(auto_post_name)s. Další datum zaúčtování: "
+"%(move_date)s."
+
+#. module: account
+#. odoo-python
+#: code:addons/account/wizard/account_automatic_entry_wizard.py:0
+msgid "C"
+msgstr "D"
+
+#. module: account
+#. odoo-python
+#: code:addons/account/wizard/account_automatic_entry_wizard.py:0
+msgid "D"
+msgstr "MD"
+
+#. module: account
+#: model:ir.actions.act_window,name:account.open_account_journal_dashboard_kanban
+#: model:ir.ui.menu,name:account.menu_board_journal_1
+msgid "Dashboard"
+msgstr "Přehled"
+
+#. module: account
+#. odoo-python
+#: code:addons/account/models/res_config_settings.py:0
+msgid "EU OSS tax mapping has been successfully activated and updated."
+msgstr "Mapování daní EU OSS bylo úspěšně aktivováno a aktualizováno."
+
+#. module: account
+#: model:ir.model.fields,field_description:account.field_account_bank_statement_line__invoice_incoterm_id
+#: model:ir.model.fields,field_description:account.field_account_move__invoice_incoterm_id
+msgid "Incoterm"
+msgstr "Dodací podmínka"
+
+#. module: account
+#: model:ir.actions.act_window,name:account.action_incoterms_tree
+#: model:ir.model,name:account.model_account_incoterms
+#: model:ir.ui.menu,name:account.menu_action_incoterm_open
+#: model_terms:ir.ui.view,arch_db:account.account_incoterms_form
+#: model_terms:ir.ui.view,arch_db:account.account_incoterms_view_search
+#: model_terms:ir.ui.view,arch_db:account.view_incoterms_tree
+msgid "Incoterms"
+msgstr "Dodací podmínky"
+
+#. module: account
+#. odoo-python
+#: code:addons/account/models/account_move.py:0
+msgid "The recurrence will end on %(date)s (included)."
+msgstr "Opakování skončí %(date)s (včetně)."
+
+#. module: account
+#. odoo-python
+#: code:addons/account/models/account_move.py:0
+msgid ""
+"This move is configured to be posted automatically at the accounting date: "
+"%(date)s."
+msgstr "Tento záznam bude automaticky zaúčtován k datu zaúčtování: %(date)s."

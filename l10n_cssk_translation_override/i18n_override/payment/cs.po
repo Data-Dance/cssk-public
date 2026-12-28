@@ -139,6 +139,12 @@ msgid "Don't hesitate to contact us if you don't receive it."
 msgstr "Pokud jej neobdržíte, neváhejte nás kontaktovat."
 
 #. module: payment
+#: model:ir.model.fields,field_description:payment.field_payment_link_wizard__partner_email
+#: model:ir.model.fields,field_description:payment.field_payment_transaction__partner_email
+msgid "Email"
+msgstr "E-mail"
+
+#. module: payment
 #: model:ir.model.fields.selection,name:payment.selection__payment_method__support_manual_capture__partial
 #: model:ir.model.fields.selection,name:payment.selection__payment_method__support_refund__partial
 #: model:ir.model.fields.selection,name:payment.selection__payment_provider__support_refund__partial
@@ -164,6 +170,11 @@ msgstr "Nainstalujte poskytovatele, kterého chcete přidat."
 #: model:ir.model.fields,field_description:payment.field_res_country__is_mercado_pago_supported_country
 msgid "Is Mercado Pago Supported Country"
 msgstr "Je země podporovaná službou Mercado Pago"
+
+#. module: payment
+#: model:payment.method,name:payment.payment_method_kiosk
+msgid "Kiosk"
+msgstr "Kiosek"
 
 #. module: payment
 #: model:payment.method,name:payment.payment_method_klarna_paynow
@@ -477,6 +488,19 @@ msgstr "Přepněte hlavní společnost v přepínači společností."
 #: model:ir.model.fields,field_description:payment.field_payment_provider__support_tokenization
 msgid "Tokenization"
 msgstr "Tokenizace"
+
+#. module: payment
+#: model:ir.model.fields.selection,name:payment.selection__payment_method__support_manual_capture__none
+#: model:ir.model.fields.selection,name:payment.selection__payment_method__support_refund__none
+#: model:ir.model.fields.selection,name:payment.selection__payment_provider__support_refund__none
+msgid "Unsupported"
+msgstr "Nepodporováno"
+
+#. module: payment
+#: model_terms:ir.ui.view,arch_db:payment.payment_provider_form
+#: model_terms:ir.ui.view,arch_db:payment.payment_provider_kanban
+msgid "Upgrade"
+msgstr "Upgradovat"
 
 #. module: payment
 #: model:payment.method,name:payment.payment_method_wallets_india

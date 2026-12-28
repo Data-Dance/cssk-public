@@ -14,6 +14,12 @@ msgid "Dear"
 msgstr "Vážený(á)"
 
 #. module: auth_signup
+#: model_terms:ir.ui.view,arch_db:auth_signup.reset_password
+#: model_terms:ir.ui.view,arch_db:auth_signup.signup
+msgid "Email"
+msgstr "E-mail"
+
+#. module: auth_signup
 #: model:ir.model,name:auth_signup.model_ir_http
 msgid "HTTP Routing"
 msgstr "Směrování HTTP"

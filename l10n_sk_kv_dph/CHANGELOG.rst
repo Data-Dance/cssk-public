@@ -18,6 +18,16 @@ Carry-over to 18.0: internal credit notes left out of the statement (19.0.2.10.0
 
 Carry-over to 18.0: the full IČ DPH column and the column totals of 19.0.2.11.0. DISCHARGED (18.0.2.9.0).
 
+[19.0.2.14.2] — 2026-12-22
+--------------------------
+
+Changed
+~~~~~~~
+
+- The KV DPH section of a draft is shown in the statutory footprint preview.
+  Nothing is stored on the draft; the statement still reads posted documents
+  only.
+
 [19.0.2.14.1] — 2026-12-14
 --------------------------
 

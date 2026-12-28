@@ -1,0 +1,24 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: cs_CZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: project_stock_account
+#: model:ir.model.fields.selection,name:project_stock_account.selection__account_analytic_line__category__picking_entry
+msgid "Inventory Transfer"
+msgstr "Skladový převod"
+
+#. module: project_stock_account
+#: model:ir.model.fields,help:project_stock_account.field_stock_picking_type__analytic_costs
+msgid ""
+"Validating stock pickings will generate analytic entries for the selected "
+"project. Products set for re-invoicing will also be billed to the customer."
+msgstr ""
+"Potvrzením skladových převodů se vytvoří analytické položky pro vybraný "
+"projekt. Produkty nastavené k přefakturaci budou také vyfakturovány "
+"zákazníkovi."

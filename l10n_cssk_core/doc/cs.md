@@ -1,7 +1,7 @@
 ---
 title: CZ/SK lokalizace — společné jádro
 summary: Společný základ českých a slovenských zákonných modulů — nastavení, finanční úřady, kontrola IČO, období DPH dokladu, životní cyklus podání a porovnání podaného s vypočteným.
-verified: 19.0.1.32.0
+verified: 19.0.1.33.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -44,6 +44,7 @@ lokalizace**:
 | DPH přiznaná v pozdějším období | Účet pro přeúčtování DPH — viz [Přeúčtování DPH](#vat-deferral). Prázdné = vypnuto. |
 | Období DPH přijatých dokladů | Datum, podle kterého se přijatá faktura, opravný doklad nebo příjmový doklad zařadí do období DPH: *datum zaúčtování* (výchozí) nebo *DUZP* — viz [Deklarované období DPH](#vat-period-declared). |
 | Datum zaúčtování podle DUZP | Jen pro slovenské společnosti: vydanou fakturu vystavenou po dodání zaúčtuje do období dodání — viz [Datum zaúčtování](#accounting-date). |
+| Zákonná stopa u návrhů | Zobrazí tlačítko *Zákonná stopa* i u návrhu, jako náhled — viz [Výskyt ve výkazech](#footprint). Výchozí stav zapnuto. |
 | Připravenost k podání | Jen pro čtení: co společnosti ještě chybí pro každý nainstalovaný zákonný formulář — viz [Připravenost k podání](#readiness). |
 | Deníky závěrky roku | Deníky se zápisy uzavření a otevření účetního roku. Jejich doklady se nezapočítávají do účetní závěrky, daňového přiznání k dani z příjmů ani do finančních výkazů, aby uzavření roku nevynulovalo rozvahu a výsledovku. Prázdné, pokud se rok v této databázi neuzavírá. |
 
@@ -256,6 +257,8 @@ výkaz, kód řádku a popis — a pokud už podání za období existuje, i pod
 odkazem na ně. Prázdné podání znamená, že výkaz za období ještě nebyl
 vytvořen; řádky ukazují, kam by doklad vstoupil. Které výkazy se zobrazí,
 závisí na nainstalovaných modulech.
+
+Tlačítko má i návrh, pokud v Nastavení není vypnuto *Zákonná stopa u návrhů*. Seznam je pak **náhled**: řádky, do kterých by doklad vstoupil, kdyby se potvrdil v této podobě. Přiznání se pro něj nehledá, protože každé přiznání čte jen zaúčtované doklady; ve sloupci *Podání* zůstane jen podání, které doklad už uvádí, například hlášení Intrastat podané před vrácením dokladu do návrhu. Řádky se mohou změnit úpravou dokladu i při *Potvrzení*, které může přesunout účetní datum do jiného období (například ze zamčeného). Zrušený doklad tlačítko nemá.
 
 ## Zákonná podání: společný životní cyklus {#filings}
 

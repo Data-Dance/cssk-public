@@ -25,6 +25,18 @@ Carry-over to 18.0
 - **19.0.2.4.2 (2026-11-05), not yet on 18.0:** drop the "Country modules
   inject per-section tabs here." note from the *Sections* tab.
 
+[19.0.2.8.0] — 2026-12-22
+-------------------------
+
+Added
+~~~~~
+
+- The control statement section of a draft for the statutory footprint
+  preview. ``_cssk_section_applies()`` tells a country resolver whether to
+  answer: for posted items, and for a draft whose footprint is previewed. The
+  stored section is still kept to posted items and never computed under the
+  preview.
+
 [19.0.2.7.1] — 2026-12-10
 -------------------------
 

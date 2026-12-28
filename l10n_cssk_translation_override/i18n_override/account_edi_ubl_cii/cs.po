@@ -653,6 +653,11 @@ msgid "Lithuania VAT"
 msgstr "Litva – DIČ"
 
 #. module: account_edi_ubl_cii
+#: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__res_partner__peppol_eas__0240
+msgid "Luxembourg Register of legal persons"
+msgstr "Lucemburský rejstřík právnických osob"
+
+#. module: account_edi_ubl_cii
 #: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__res_partner__peppol_eas__9938
 msgid "Luxembourg VAT"
 msgstr "Lucembursko – DIČ"
@@ -716,6 +721,11 @@ msgstr "Norsko – Org.nr."
 #: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__account_tax__ubl_cii_tax_category_code__o
 msgid "O - Services outside scope of tax"
 msgstr "O - Plnění mimo předmět daně"
+
+#. module: account_edi_ubl_cii
+#: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__res_partner__peppol_eas__0248
+msgid "Oman VAT Identification Number (VATIN)"
+msgstr "Ománské identifikační číslo pro DPH (VATIN)"
 
 #. module: account_edi_ubl_cii
 #: model_terms:ir.ui.view,arch_db:account_edi_ubl_cii.view_partner_property_form
@@ -849,6 +859,11 @@ msgstr "Singapur (BIS Billing 3.0 SG)"
 #: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__res_partner__peppol_eas__0195
 msgid "Singapore UEN"
 msgstr "Singapur – UEN"
+
+#. module: account_edi_ubl_cii
+#: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__res_partner__peppol_eas__0245
+msgid "Slovakia DIČ (Tax identification number)"
+msgstr "Slovensko – DIČ (daňové identifikační číslo)"
 
 #. module: account_edi_ubl_cii
 #: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__res_partner__peppol_eas__9950
@@ -1020,6 +1035,16 @@ msgstr "Název souboru UBL/CII"
 #: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__res_partner__peppol_eas__9959
 msgid "USA EIN"
 msgstr "USA – EIN"
+
+#. module: account_edi_ubl_cii
+#: model:ir.model.fields,field_description:account_edi_ubl_cii.field_account_tax__ubl_cii_available_tax_category_codes
+msgid "Ubl Cii Available Tax Category Codes"
+msgstr "Dostupné kódy daňových kategorií UBL/CII"
+
+#. module: account_edi_ubl_cii
+#: model:ir.model.fields,field_description:account_edi_ubl_cii.field_account_tax__ubl_cii_available_tax_exemption_reason_codes
+msgid "Ubl Cii Available Tax Exemption Reason Codes"
+msgstr "Dostupné kódy důvodů osvobození od daně UBL/CII"
 
 #. module: account_edi_ubl_cii
 #: model:ir.model.fields,field_description:account_edi_ubl_cii.field_account_tax__ubl_cii_requires_exemption_reason

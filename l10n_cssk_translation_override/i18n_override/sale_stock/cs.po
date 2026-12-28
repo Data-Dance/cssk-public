@@ -62,6 +62,25 @@ msgstr ""
 "            Zelená: plně dodáno"
 
 #. module: sale_stock
+#: model:ir.model.fields,help:sale_stock.field_sale_order__delivery_status
+msgid ""
+"Blue: Not Delivered/Started\n"
+"            Orange: Partially Delivered\n"
+"            Green: Fully Delivered\n"
+"            Red: Cancelled"
+msgstr ""
+"Modrá: Nedodáno/Nezahájeno\n"
+"            Oranžová: Částečně dodáno\n"
+"            Zelená: Plně dodáno\n"
+"            Červená: Zrušeno"
+
+#. module: sale_stock
+#: model:ir.model.fields.selection,name:sale_stock.selection__sale_order__delivery_status__cancel
+#: model_terms:ir.ui.view,arch_db:sale_stock.portal_my_orders
+msgid "Cancelled"
+msgstr "Zrušeno"
+
+#. module: sale_stock
 #: model:ir.model.fields.selection,name:sale_stock.selection__sale_order__delivery_status__full
 msgid "Fully Delivered"
 msgstr "Plně dodáno"
@@ -71,6 +90,11 @@ msgstr "Plně dodáno"
 #: code:addons/sale_stock/static/src/stock_valuation/stock_valuation_report.js:0
 msgid "Goods Delivered Not Invoiced"
 msgstr "Dodané, nevyfakturované zboží"
+
+#. module: sale_stock
+#: model:ir.model.fields,field_description:sale_stock.field_sale_order__incoterm
+msgid "Incoterm"
+msgstr "Dodací podmínka"
 
 #. module: sale_stock
 #: model_terms:ir.ui.view,arch_db:sale_stock.report_delivery_document_inherit_sale_stock

@@ -2099,7 +2099,7 @@ msgstr ""
 
 #. module: l10n_sk_hr_payroll_oca
 #: model:ir.model.fields,field_description:l10n_sk_hr_payroll_oca.field_hr_payslip_input__l10n_sk_bonus_quarters
-msgid "Quarters Covered"
+msgid "Quarters Covered (SK)"
 msgstr "Počet čtvrtletí"
 
 #. module: l10n_sk_hr_payroll_oca

@@ -30,7 +30,7 @@ class AccountMoveLine(models.Model):
         if company.account_fiscal_country_id.code != "SK":
             return False
         taxes = self._cssk_taxes()
-        if self.parent_state != "posted" or not taxes:
+        if not self._cssk_section_applies() or not taxes:
             return False
         if self.tax_line_id:  # this is a tax line, not a base line
             return False

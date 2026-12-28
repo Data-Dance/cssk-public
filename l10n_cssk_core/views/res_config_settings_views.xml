@@ -62,6 +62,11 @@
                         </div>
                     </setting>
                     <setting
+                        id="cssk_footprint_on_drafts"
+                        help="Draft invoices, bills and journal entries show the Statutory footprint button too. It previews the statutory report lines the document would feed if confirmed as it stands; the control statement row and the period can still change on Confirm.">
+                        <field name="cssk_footprint_on_drafts"/>
+                    </setting>
+                    <setting
                         id="cssk_closing_journals"
                         string="Year-end closing journals"
                         help="Journals holding the year-end closing and reopening entries. Left out of the financial statements, the income-tax return and the financial reports. Empty if the year is never closed in this database.">

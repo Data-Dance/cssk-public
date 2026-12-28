@@ -13,10 +13,13 @@
         <field name="inherit_id" ref="account.view_move_form"/>
         <field name="arch" type="xml">
             <div name="button_box" position="inside">
+                <!-- A draft only where the company asks for the preview;
+                     the action checks the same, see _cssk_footprint_shown. -->
+                <field name="cssk_footprint_on_drafts" invisible="1"/>
                 <button type="object" name="action_cssk_statutory_footprint"
                         class="oe_stat_button" icon="fa-sitemap"
                         groups="account.group_account_user,account.group_account_manager"
-                        invisible="state != 'posted'">
+                        invisible="not (state == 'posted' or state == 'draft' and cssk_footprint_on_drafts)">
                     <span class="o_stat_text">Statutory footprint</span>
                 </button>
             </div>
@@ -71,7 +74,11 @@
         <field name="arch" type="xml">
             <form string="Statutory footprint">
                 <field name="move_id" invisible="1"/>
-                <p class="text-muted">
+                <field name="is_preview" invisible="1"/>
+                <div class="alert alert-warning" role="alert" invisible="not is_preview">
+                    Preview of a draft: the statutory report lines this document would feed if it were confirmed as it stands. Changing the document can change them, and so can Confirm, where the accounting date may move to another period.
+                </div>
+                <p class="text-muted" invisible="is_preview">
                     Statutory report lines this document feeds:
                 </p>
                 <field name="line_ids" nolabel="1">
@@ -92,7 +99,7 @@
                      matches the line DEFINITIONS, so it answers before any
                      return exists. A blank Filing column is that case, not a
                      row that failed to resolve. -->
-                <p class="text-muted">
+                <p class="text-muted" invisible="is_preview">
                     A blank filing means no return for this document's period
                     has been generated yet — the rows above are what it would
                     feed.

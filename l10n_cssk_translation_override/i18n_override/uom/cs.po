@@ -97,3 +97,8 @@ msgstr "Tuna"
 #: model:ir.model.fields,field_description:uom.field_uom_uom__name
 msgid "Unit Name"
 msgstr "Název jednotky"
+
+#. module: uom
+#: model:uom.uom,name:uom.product_uom_gal
+msgid "gal (US)"
+msgstr "gal (USA)"

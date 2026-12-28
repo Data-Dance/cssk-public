@@ -16,3 +16,4 @@ from . import test_public_holidays
 from . import test_tax_arithmetic
 from . import test_readiness_lines_taxes
 from . import test_supply_date_fill
+from . import test_footprint_drafts

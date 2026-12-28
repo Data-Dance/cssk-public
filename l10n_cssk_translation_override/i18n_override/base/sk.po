@@ -10225,3 +10225,60 @@ msgstr "vatu"
 #: model:res.currency,currency_unit_label:base.KRW
 msgid "Won"
 msgstr "Získané"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.view_module_filter
+msgid "Extra"
+msgstr "Doplnkové"
+
+#. module: base
+#: model:ir.model.fields,field_description:base.field_res_company__font
+msgid "Font"
+msgstr "Písmo"
+
+#. module: base
+#: model:ir.ui.menu,name:base.menu_translation_export
+msgid "Import / Export"
+msgstr "Import / export"
+
+#. module: base
+#: model:ir.model.fields,field_description:base.field_res_users__login
+#: model_terms:ir.ui.view,arch_db:base.view_res_users_kanban
+#: model_terms:ir.ui.view,arch_db:base.view_users_form
+msgid "Login"
+msgstr "Prihlasovacie meno"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.act_report_xml_view_tree
+msgid "Report xml"
+msgstr "XML výkaz"
+
+#. module: base
+#: model:ir.module.module,shortdesc:base.module_account_iso20022
+msgid "SEPA Credit Transfer / ISO20022"
+msgstr "Úhrada SEPA / ISO20022"
+
+#. module: base
+#: model:ir.model.fields,field_description:base.field_ir_attachment__url
+msgid "Url"
+msgstr "URL"
+
+#. module: base
+#: model:res.country,name:base.kg
+msgid "Kyrgyzstan"
+msgstr "Kirgizsko"
+
+#. module: base
+#: model:res.country,name:base.me
+msgid "Montenegro"
+msgstr "Čierna Hora"
+
+#. module: base
+#: model:res.country,name:base.tl
+msgid "Timor-Leste"
+msgstr "Východný Timor"
+
+#. module: base
+#: model:res.country,name:base.tm
+msgid "Turkmenistan"
+msgstr "Turkménsko"

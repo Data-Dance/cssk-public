@@ -34,10 +34,20 @@ msgid "Activate \"Multi-team\""
 msgstr "Aktivovat „Více týmů“"
 
 #. module: sales_team
+#: model_terms:ir.actions.act_window,help:sales_team.crm_team_member_action
+msgid "Add a Team Member"
+msgstr "Přidat člena týmu"
+
+#. module: sales_team
 #. odoo-javascript
 #: code:addons/sales_team/static/src/js/crm_team_form.js:0
 msgid "An error occurred while activating the Multi-Team option."
 msgstr "Při aktivaci možnosti Více týmů došlo k chybě."
+
+#. module: sales_team
+#: model:ir.model.fields,field_description:sales_team.field_crm_team_member__email
+msgid "Email"
+msgstr "E-mail"
 
 #. module: sales_team
 #: model:ir.model.fields,field_description:sales_team.field_crm_team__message_follower_ids
@@ -73,6 +83,11 @@ msgstr "Je sledující"
 #: model:ir.model.fields,field_description:sales_team.field_crm_team__sequence
 msgid "Sequence"
 msgstr "Pořadí"
+
+#. module: sales_team
+#: model_terms:ir.actions.act_window,help:sales_team.crm_team_member_action
+msgid "Team Members are salespersons assigned to specific teams."
+msgstr "Členové týmu jsou obchodníci přiřazení ke konkrétním týmům."
 
 #. module: sales_team
 #. odoo-python

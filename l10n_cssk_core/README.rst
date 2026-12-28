@@ -26,7 +26,7 @@ What it gives you directly:
 
 - the **taxable supply date** on invoice lists and a **VAT period declared** date on documents, with optional VAT deferral entries;
 
-- the **statutory footprint** of a posted document;
+- the **statutory footprint** of a posted document, and a preview of it on a draft;
 
 - the **life cycle shared by all statutory filings** — compute, export, mark submitted, amend — with a **readiness panel** saying what the company still lacks to export each form, and the **filed vs computed** comparison screens;
 
@@ -56,6 +56,8 @@ Settings
      - The date that puts a vendor bill, refund or receipt into a VAT period: its *accounting date* (the default) or its *taxable supply date* — see `VAT period declared <#vat-period-declared>`__.
    * - Accounting date from the taxable supply date
      - Slovak companies only: books a customer invoice issued after the supply in the period of the supply — see `Accounting date <#accounting-date>`__.
+   * - Statutory footprint on drafts
+     - Shows the *Statutory footprint* on drafts as well, as a preview — see `Statutory footprint <#footprint>`__. On by default.
    * - Filing readiness
      - Read-only: what the company still lacks for each installed statutory form — see `Filing readiness <#readiness>`__.
    * - Year-end closing journals
@@ -193,6 +195,8 @@ Statutory footprint
 =====================
 
 A posted invoice or journal entry has a **Statutory footprint** button (accounting users only). It lists the statutory report rows the document feeds — form, row code and description — and, where a filing for the period already exists, the filing with a link to it. An empty *Filing* column means no return for that period has been generated yet; the rows are what it would feed. Which forms appear depends on the statutory modules installed.
+
+A draft has the button too, unless *Statutory footprint on drafts* is switched off in Settings. Its list is a **preview**: the rows the document would feed if it were confirmed as it stands. No return is looked up for it, since every return reads posted documents; only a filing that already names the document, such as an Intrastat declaration made before it was reset to draft, still shows in *Filing*. Changing the document can change the rows, and so can *Confirm*, which may move the accounting date to another period (a locked one, for example). A cancelled document has no footprint.
 
 Statutory filings: the common life cycle
 ==========================================
@@ -338,7 +342,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_core``
-- **Version:** 19.0.1.32.0
+- **Version:** 19.0.1.33.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``account``, ``mail``

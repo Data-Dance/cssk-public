@@ -570,3 +570,26 @@ msgstr "Popis jednotky dĺžky"
 #: model:ir.model.fields,field_description:stock.field_stock_warehouse_orderpoint__product_uom_name
 msgid "Product unit of measure label"
 msgstr "Popis mernej jednotky produktu"
+
+#. module: stock
+#. odoo-javascript
+#: code:addons/stock/static/src/widgets/forecast_widget.xml:0
+msgid "Exp"
+msgstr "Oček."
+
+#. module: stock
+#. odoo-python
+#: code:addons/stock/models/stock_picking.py:0
+msgid "Exp %s"
+msgstr "Oček. %s"
+
+#. module: stock
+#: model_terms:ir.ui.view,arch_db:stock.view_picking_type_form
+msgid "Hardware"
+msgstr "Hardvér"
+
+#. module: stock
+#. odoo-javascript
+#: code:addons/stock/static/src/widgets/json_widget.js:0
+msgid "Json Popup"
+msgstr "Vyskakovacie okno JSON"

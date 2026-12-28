@@ -1,0 +1,37 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cssk_translation_override
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 12:06+0000\n"
+"PO-Revision-Date: 2026-12-27 12:06+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: sk_SK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_cssk_translation_override
+#: model:ir.model.fields,field_description:l10n_cssk_translation_override.field_ir_module_module__display_name
+msgid "Display Name"
+msgstr "Zobrazovaný názov"
+
+#. module: l10n_cssk_translation_override
+#: model:ir.model.fields,field_description:l10n_cssk_translation_override.field_ir_module_module__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_cssk_translation_override
+#: model:ir.model,name:l10n_cssk_translation_override.model_ir_module_module
+msgid "Module"
+msgstr "Modul"
+
+#. module: l10n_cssk_translation_override
+#: model:ir.actions.server,name:l10n_cssk_translation_override.ir_cron_translate_code_named_records_ir_actions_server
+msgid "Translations: name records created by code"
+msgstr "Preklady: pomenovanie záznamov vytvorených kódom"

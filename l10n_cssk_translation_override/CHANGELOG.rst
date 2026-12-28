@@ -5,6 +5,62 @@ Changelog
 All notable changes to **l10n_cssk_translation_override** are documented here.
 Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Changelog.
 
+[19.0.1.7.0] — 2026-12-28
+-------------------------
+
+Added
+~~~~~
+- Slovak and Czech for terms that showed in English on everyday screens,
+  found by rendering every menu's views in English, Slovak and Czech and
+  keeping what came out identical (some 400 entries over 54 modules):
+
+  - **Maintenance** throughout: Odoo's Slovak catalogue had copied the
+    English for most of the module ("Priority", "Equipment Category",
+    "Maintenance Team"…). Equipment is *Vybavenie* / *Zařízení*, as the rest
+    of each catalogue already had it.
+  - **Web client and chatter messages** Odoo left untranslated (dialogs,
+    widget names, call settings, editor commands), and the remaining field
+    labels and filters of ``base``, ``mail``, ``account``, ``stock``, ``hr``,
+    ``project``, ``purchase`` and the Peppol modules.
+  - Words that read the same in both languages (Partner, Model, PDF, brand
+    names, technical values) are deliberately not overridden.
+
+Removed
+~~~~~~~
+- OCA ``dms`` (document management): it serves neither accounting nor
+  payroll, so its catalogues moved to ``l10n_cssk_translation_override_dms``
+  in the odoo-modules-playground repository, with this release's additions.
+
+Fixed
+~~~~~
+- Czech: the task's Project field read *Projekty* and the task filter
+  "Open" read *Volný*; now *Projekt* and *Otevřené*.
+
+[19.0.1.6.0] — 2026-12-27
+-------------------------
+
+Added
+~~~~~
+- Slovak and Czech for Odoo's manufacturing: ``mrp``, ``mrp_account`` and
+  ``purchase_mrp``. About 660 Slovak and 400 Czech terms of ``mrp`` showed in
+  English (the manufacturing order form alone: *Component Status*, *Produce
+  All*, *Unplan*, *Real Duration*). The OCA manufacturing modules are covered
+  by ``l10n_cssk_translation_override_mrp`` in the odoo-modules-playground
+  repository, since they serve neither accounting nor payroll.
+
+Changed
+~~~~~~~
+- Odoo's own Slovak and Czech manufacturing terms where they contradict each
+  other or mean something else, about 90 Slovak and 140 Czech. In Czech a
+  work center is *Pracoviště* (not *výrobní/pracovní středisko*), a
+  manufacturing order *Výrobní příkaz* (not *zakázka*), a work order
+  *Pracovní příkaz*, by-products *Vedlejší produkty* (not *Po produktech* or
+  *Polotovary*), and *Total Credit* / *Total Debit* are no longer swapped. In
+  Slovak *Duration* is *Trvanie* (not *Obdobie*), *State* is *Stav* (not
+  *Štát*), stock moves are *pohyby* (not *ťahy*), and the bill of materials is
+  *Kusovník* throughout. *Backorder* stays *backorder* in both. The wording
+  matches the shop-floor modules (``mrp_dd_*``).
+
 [19.0.1.5.0] — 2026-12-02
 -------------------------
 

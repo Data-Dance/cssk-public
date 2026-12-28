@@ -13,10 +13,15 @@ class AccountMoveLine(models.Model):
 
     def _cssk_statutory_footprint(self):
         res = super()._cssk_statutory_footprint()
-        if self.cssk_control_section_code:
+        # The stored section is kept to posted items, so a draft's preview
+        # asks the resolver directly, under the preview context.
+        code = (self._cssk_resolve_section_code()
+                if self._cssk_section_previewed()
+                else self.cssk_control_section_code)
+        if code:
             res.append({
                 "form": _("VAT control statement"),
-                "code": self.cssk_control_section_code,
+                "code": code,
                 "name": _("VAT control statement (KV / KH)"),
                 "res_model": "cssk.control.statement"})
         return res
@@ -75,10 +80,25 @@ class AccountMoveLine(models.Model):
         "journal_id.cssk_control_section_override",
     )
     def _compute_cssk_control_section_code(self):
-        for line in self:
+        # Never under the preview context: a recompute that happened to run
+        # inside a footprint preview would store a section on a draft.
+        for line in self.with_context(cssk_footprint_preview=False):
             line.cssk_control_section_code = (
                 line._cssk_resolve_section_code() or False
             )
+
+    def _cssk_section_previewed(self):
+        """A draft item whose statutory footprint is being previewed."""
+        self.ensure_one()
+        return (self.parent_state == "draft"
+                and bool(self.env.context.get("cssk_footprint_preview")))
+
+    def _cssk_section_applies(self):
+        """Whether a section is resolved for this item at all: posted items,
+        and a draft whose footprint is previewed. Country resolvers ask this
+        instead of reading ``parent_state`` themselves."""
+        self.ensure_one()
+        return self.parent_state == "posted" or self._cssk_section_previewed()
 
     def _cssk_resolve_section_code(self):
         """Resolve the control-statement section for this line.

@@ -8,6 +8,13 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Changed
+~~~~~~~
+
+- **The section of a draft in the statutory footprint preview** (19.0.1.16.1).
+  Nothing is stored on the draft; the statement still reads posted documents
+  only.
+
 Added
 ~~~~~
 

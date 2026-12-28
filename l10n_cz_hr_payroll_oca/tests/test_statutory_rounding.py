@@ -140,6 +140,19 @@ class TestCzStatutoryRounding(TransactionCase):
         self.assertEqual(self._line(february, "SOCIALER").amount, 1150415.0)
         self.assertEqual(self._t(february, "SOCIALEE"), -81680.0)
 
+    def test_refunded_month_gives_its_base_back(self):
+        """A refund repeats the refunded payslip's positive lines. January's
+        1 200 001 refunded leaves the whole 2026 maximum 2 350 416 for
+        February; counted twice it would exhaust the maximum and February
+        would pay no premium at all."""
+        employee = self._employee("Base Refunded", 1200000.40)
+        january = self._payslip(employee, month=1, confirm=True)
+        january.refund_sheet()
+        self.assertTrue(january.refunded_id.credit_note)
+        february = self._payslip(employee, month=2)
+        self.assertEqual(self._line(february, "SOCIALER").amount, 1200001.0)
+        self.assertEqual(self._t(february, "SOCIALEE"), -85201.0)
+
     def test_working_pensioner_pays_whole_crowns(self):
         """40 011: premium 2 840.781 -> 2 841, discount 6.5 % = 2 600.715 ->
         2 601 (§ 7e odst. 1), withheld 240."""

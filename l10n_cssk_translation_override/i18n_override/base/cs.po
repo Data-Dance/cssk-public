@@ -525,9 +525,20 @@ msgid "Croatia - e-invoicing"
 msgstr "Chorvatsko - elektronická fakturace"
 
 #. module: base
+#: model:ir.model.fields,field_description:base.field_ir_cron_progress__cron_id
+#: model:ir.model.fields,field_description:base.field_ir_cron_trigger__cron_id
+msgid "Cron"
+msgstr "Plánovaná akce"
+
+#. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_din5008_expense
 msgid "DIN 5008 - Expenses"
 msgstr "DIN 5008 - výdaje"
+
+#. module: base
+#: model:ir.module.category,name:base.module_category_productivity_dashboard
+msgid "Dashboard"
+msgstr "Přehled"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_ir_actions_act_window__cache
@@ -538,6 +549,11 @@ msgstr "Ukládání dat do mezipaměti"
 #: model:ir.module.category,name:base.module_category_services_databases
 msgid "Databases"
 msgstr "Databáze"
+
+#. module: base
+#: model:ir.model.fields,field_description:base.field_ir_mail_server__smtp_debug
+msgid "Debugging"
+msgstr "Ladění"
 
 #. module: base
 #. odoo-python
@@ -571,11 +587,21 @@ msgid "Denmark EDI - Nemhandel"
 msgstr "Dánsko EDI - Nemhandel"
 
 #. module: base
+#: model:res.country,name:base.dm
+msgid "Dominica"
+msgstr "Dominika"
+
+#. module: base
 #: model:res.partner,website_short_description:base.res_partner_address_3
 msgid "Douglas Fletcher is a mighty functional consultant at Acme Corporation"
 msgstr ""
 "Douglas Fletcher je skvělý funkční konzultant ve společnosti Acme "
 "Corporation"
+
+#. module: base
+#: model:ir.module.module,shortdesc:base.module_dropshipping
+msgid "Dropshipping"
+msgstr "Přímá dodávka"
 
 #. module: base
 #. odoo-python
@@ -602,6 +628,23 @@ msgstr "EU – jednotné správní místo (OSS)"
 #: model:res.country,name:base.sv
 msgid "El Salvador"
 msgstr "Salvador"
+
+#. module: base
+#. odoo-python
+#: code:addons/base/models/ir_qweb_fields.py:0
+#: code:addons/base/models/res_users.py:0
+#: model:ir.model.fields,field_description:base.field_base_partner_merge_automatic_wizard__group_by_email
+#: model:ir.model.fields,field_description:base.field_res_bank__email
+#: model:ir.model.fields,field_description:base.field_res_company__email
+#: model:ir.model.fields,field_description:base.field_res_partner__email
+#: model:ir.model.fields,field_description:base.field_res_users__email
+#: model:ir.ui.menu,name:base.menu_email
+#: model_terms:ir.ui.view,arch_db:base.contact
+#: model_terms:ir.ui.view,arch_db:base.view_partner_form
+#: model_terms:ir.ui.view,arch_db:base.view_users_form
+#: model_terms:ir.ui.view,arch_db:base.view_users_form_simple_modif
+msgid "Email"
+msgstr "E-mail"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_users__email_domain_placeholder
@@ -642,6 +685,11 @@ msgid "External ID can not be loaded: %s"
 msgstr "Externí ID nelze načíst: %s"
 
 #. module: base
+#: model_terms:ir.ui.view,arch_db:base.view_module_filter
+msgid "Extra"
+msgstr "Další"
+
+#. module: base
 #. odoo-python
 #: code:addons/fields_relational.py:0
 msgid "Failed to read field %s"
@@ -662,6 +710,11 @@ msgstr "Finsko - účetnictví"
 #: model:res.partner,website_short_description:base.res_partner_address_4
 msgid "Floyd Steward is a mighty analyst at Acme Corporation."
 msgstr "Floyd Steward je skvělý analytik ve společnosti Acme Corporation."
+
+#. module: base
+#: model:ir.model.fields,field_description:base.field_res_company__font
+msgid "Font"
+msgstr "Písmo"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_fr_facturx_chorus_pro
@@ -763,6 +816,11 @@ msgid ""
 msgstr ""
 "Je-li zapnuto, tato akce ukládá související data používaná v zobrazení "
 "seznamu, kanbanu a formuláře do mezipaměti za účelem rychlejšího načítání"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.view_base_import_language
+msgid "Import"
+msgstr "Importovat"
 
 #. module: base
 #: model:ir.ui.menu,name:base.menu_translation_export
@@ -907,6 +965,11 @@ msgstr "Správa volna s prací na dálku"
 #: model:ir.module.module,shortdesc:base.module_l10n_mr
 msgid "Mauritania - Accounting"
 msgstr "Mauritánie - účetnictví"
+
+#. module: base
+#: model:res.country,name:base.mu
+msgid "Mauritius"
+msgstr "Mauricius"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_account_peppol_advanced_fields
@@ -1280,6 +1343,11 @@ msgid "Spain - Veri*Factu for Point of Sale"
 msgstr "Španělsko - Veri*Factu pro prodejní místa"
 
 #. module: base
+#: model:ir.model.fields,field_description:base.field_ir_profile__sql
+msgid "Sql"
+msgstr "SQL"
+
+#. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_lk
 msgid "Sri Lanka - Accounting"
 msgstr "Srí Lanka - účetnictví"
@@ -1293,6 +1361,16 @@ msgstr "Podpora elektronických faktur FA(3) v Polsku přes KSeF"
 #: model:ir.module.module,shortdesc:base.module_survey_crm
 msgid "Survey CRM"
 msgstr "Dotazníky CRM"
+
+#. module: base
+#: model:ir.model.fields.selection,name:base.selection__report_paperformat__format__tabloid
+msgid "Tabloid 29 279.4 x 431.8 mm"
+msgstr "Tabloid 29 279,4 x 431,8 mm"
+
+#. module: base
+#: model:res.country,name:base.tw
+msgid "Taiwan"
+msgstr "Tchaj-wan"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_tw_edi_ecpay
@@ -1520,9 +1598,21 @@ msgstr ""
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.module_form
+#: model_terms:ir.ui.view,arch_db:base.module_tree
+#: model_terms:ir.ui.view,arch_db:base.module_view_kanban
+msgid "Upgrade"
+msgstr "Aktualizovat"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.module_form
 #: model_terms:ir.ui.view,arch_db:base.module_view_kanban
 msgid "Upgrading"
 msgstr "Aktualizuje se"
+
+#. module: base
+#: model:ir.model.fields,field_description:base.field_ir_attachment__url
+msgid "Url"
+msgstr "URL"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_uy_pos
@@ -1598,6 +1688,11 @@ msgstr "[ZASTARALÉ] Rozšířená pole Peppol pro účetnictví"
 #: model:ir.module.module,shortdesc:base.module_l10n_es_pos
 msgid "[Deprecated] Spain - Point of Sale"
 msgstr "[Zastaralé] Španělsko - prodejní místa"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.view_partner_form
+msgid "and"
+msgstr "a"
 
 #. module: base
 #. odoo-python

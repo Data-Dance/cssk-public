@@ -3497,3 +3497,77 @@ msgstr ""
 #: code:addons/l10n_cssk_core/models/account_move.py:0
 msgid "Invoice Date"
 msgstr "Dátum vystavenia"
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_account_bank_statement_line__cssk_footprint_on_drafts
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_account_move__cssk_footprint_on_drafts
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_res_company__cssk_footprint_on_drafts
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_res_config_settings__cssk_footprint_on_drafts
+msgid "Statutory footprint on drafts"
+msgstr "Zákonná stopa pri návrhoch"
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,help:l10n_cssk_core.field_account_bank_statement_line__cssk_footprint_on_drafts
+#: model:ir.model.fields,help:l10n_cssk_core.field_account_move__cssk_footprint_on_drafts
+#: model:ir.model.fields,help:l10n_cssk_core.field_res_company__cssk_footprint_on_drafts
+#: model:ir.model.fields,help:l10n_cssk_core.field_res_config_settings__cssk_footprint_on_drafts
+msgid ""
+"Draft invoices, bills and journal entries show the Statutory footprint too, "
+"as a preview of the statutory report lines the document would feed if it "
+"were confirmed as it stands."
+msgstr ""
+"Návrhy faktúr, dodávateľských faktúr a účtovných zápisov zobrazujú Zákonnú "
+"stopu tiež, ako náhľad riadkov štatutárnych výkazov, do ktorých by doklad "
+"vstúpil, keby sa potvrdil v tejto podobe."
+
+#. module: l10n_cssk_core
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_core.res_config_settings_view_form_cssk
+msgid ""
+"Draft invoices, bills and journal entries show the Statutory footprint "
+"button too. It previews the statutory report lines the document would feed "
+"if confirmed as it stands; the control statement row and the period can "
+"still change on Confirm."
+msgstr ""
+"Tlačidlo Zákonná stopa majú aj návrhy faktúr, dodávateľských faktúr a "
+"účtovných zápisov. Ukáže náhľad riadkov štatutárnych výkazov, do ktorých by "
+"doklad vstúpil, keby sa potvrdil v tejto podobe; riadok kontrolného výkazu "
+"aj obdobie sa pri potvrdení môžu ešte zmeniť."
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,field_description:l10n_cssk_core.field_cssk_statutory_footprint_wizard__is_preview
+msgid "Is Preview"
+msgstr "Náhľad"
+
+#. module: l10n_cssk_core
+#: model:ir.model.fields,help:l10n_cssk_core.field_cssk_statutory_footprint_wizard__is_preview
+msgid ""
+"Listed for a draft: what the document would feed if it were confirmed as it "
+"stands."
+msgstr "Pre návrh: kam by doklad vstúpil, keby sa potvrdil v tejto podobe."
+
+#. module: l10n_cssk_core
+#: model_terms:ir.ui.view,arch_db:l10n_cssk_core.cssk_statutory_footprint_wizard_form
+msgid ""
+"Preview of a draft: the statutory report lines this document would feed if "
+"it were confirmed as it stands. Changing the document can change them, and "
+"so can Confirm, where the accounting date may move to another period."
+msgstr ""
+"Náhľad návrhu: riadky štatutárnych výkazov, do ktorých by doklad vstúpil, "
+"keby sa potvrdil v tejto podobe. Môže ich zmeniť úprava dokladu aj "
+"potvrdenie, pri ktorom sa účtovný dátum môže presunúť do iného obdobia."
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/account_move.py:0
+msgid "Statutory footprint (preview) — %s"
+msgstr "Výskyt vo výkazoch (náhľad) — %s"
+
+#. module: l10n_cssk_core
+#. odoo-python
+#: code:addons/l10n_cssk_core/models/account_move.py:0
+msgid ""
+"The statutory footprint is shown for posted documents, and for drafts where "
+"Settings allow the preview."
+msgstr ""
+"Zákonná stopa sa zobrazuje pre zaúčtované doklady a pre návrhy, ak náhľad "
+"povoľujú Nastavenia."

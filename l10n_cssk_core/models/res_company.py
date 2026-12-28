@@ -42,6 +42,13 @@ class ResCompany(models.Model):
         "invoice date, so revenue and receivable fall in the period of the "
         "supply. The document number follows the accounting date.",
     )
+    cssk_footprint_on_drafts = fields.Boolean(
+        string="Statutory footprint on drafts",
+        default=True,
+        help="Draft invoices, bills and journal entries show the Statutory "
+        "footprint too, as a preview of the statutory report lines the "
+        "document would feed if it were confirmed as it stands.",
+    )
     cssk_accounting_date_from_supply_since = fields.Date(
         string="For supplies made since",
         help="Documents with an earlier taxable supply date keep the invoice "

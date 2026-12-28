@@ -200,6 +200,34 @@ class TestSkKvDphCompute(AccountTestInvoicingCommon):
     def _bad_debt_23(self):
         return self.env.ref("account.%s_vy_bad_debt_23" % self.company.id)
 
+    def _footprint_rows(self, move):
+        action = move.action_cssk_statutory_footprint()
+        wizard = self.env[action["res_model"]].browse(action["res_id"])
+        return wizard, wizard.line_ids.filtered(
+            lambda r: r.form == "VAT control statement")
+
+    def test_a_drafts_footprint_previews_its_section_and_stores_none(self):
+        """The section is kept to posted items, so the preview of a draft
+        asks the resolver itself; the stored section stays empty until
+        Confirm."""
+        inv = self.init_invoice(
+            "out_invoice", partner=self.partner_a, invoice_date="2026-06-10",
+            amounts=[1000.0], taxes=self.tax_sale)
+        base = inv.invoice_line_ids
+        self.assertFalse(base.cssk_control_section_code)
+        wizard, row = self._footprint_rows(inv)
+        self.assertTrue(wizard.is_preview)
+        self.assertEqual(row.code, "A.1")
+        self.assertFalse(row.filing_res_model)
+        base.invalidate_recordset(["cssk_control_section_code"])
+        self.assertFalse(base.cssk_control_section_code)
+
+        inv.action_post()
+        self.assertEqual(base.cssk_control_section_code, "A.1")
+        wizard, row = self._footprint_rows(inv)
+        self.assertFalse(wizard.is_preview)
+        self.assertEqual(row.code, "A.1")
+
     def test_par25a_opravny_doklad_goes_to_c1_for_an_identified_payer(self):
         """§ 25a creditor relief — the opravný doklad (dobropis) belongs in
         oddiel C.1 when issued to an identified platiteľ, which is Money S3's

@@ -23062,3 +23062,89 @@ msgstr "televízor"
 #: code:addons/web/static/src/webclient/user_menu/user_menu_items.js:0
 msgid "Shortcuts"
 msgstr "Skratky"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/datetime/datetime_field.js:0
+msgid "31/01/%s"
+msgstr "31.01.%s"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Are you sure you want to run"
+msgstr "Naozaj chcete spustiť"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/signature/name_and_signature.xml:0
+msgid "Auto"
+msgstr "Automaticky"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/utils/binary.js:0
+msgid "Bytes|Kb|Mb|Gb|Tb|Pb|Eb|Zb|Yb"
+msgstr "Bajty|kB|MB|GB|TB|PB|EB|ZB|YB"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/many2many_checkboxes/many2many_checkboxes_field.js:0
+msgid "Checkboxes"
+msgstr "Zaškrtávacie políčka"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Don't ask me again for this action"
+msgstr "Pri tejto akcii sa už nepýtať"
+
+#. module: web
+#: model:ir.model.fields,field_description:web.field_base_document_layout__font
+msgid "Font"
+msgstr "Písmo"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/handle/handle_field.js:0
+msgid "Handle"
+msgstr "Úchyt"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/debug_items.js:0
+msgid "No data found for this record."
+msgstr "Pre tento záznam sa nenašli žiadne údaje."
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/confirmation_dialog/confirmation_dialog.js:0
+#: code:addons/web/static/src/public/error_notifications.js:0
+#: code:addons/web/static/src/views/calendar/calendar_year/calendar_year_popover.xml:0
+#: code:addons/web/static/src/views/view_dialogs/form_view_dialog.xml:0
+msgid "Ok"
+msgstr "OK"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/core/pager/pager.xml:0
+msgid "Pager"
+msgstr "Stránkovanie"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/percent_pie/percent_pie_field.js:0
+msgid "PercentPie"
+msgstr "Percentuálny koláčový graf"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/widgets/week_days/week_days.js:0
+msgid "Sat"
+msgstr "So"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/actions/server_action_confirmation_dialog.xml:0
+msgid "Server action execution"
+msgstr "Spustenie serverovej akcie"

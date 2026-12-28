@@ -15,6 +15,9 @@ Carry-over to 18.0
   do not port this: nothing to fix on 18.0, whose base already ships
   ``sk_SK`` as ``%d.%m.%Y``. The ``%d/%m/%Y`` is a 19.0 regression in
   ``base/data/res.lang.csv``.
+- **19.0.1.33.0 (2026-12-22), not yet on 18.0:** the statutory footprint
+  preview on drafts, with ``l10n_cssk_kv_kh_base`` 19.0.2.8.0,
+  ``l10n_sk_kv_dph`` 19.0.2.14.2 and ``l10n_cz_kh`` 19.0.1.16.1.
 - **19.0.1.32.0 (2026-12-21), not yet on 18.0:** the accounting date of Slovak
   sales from the taxable supply date. 18.0 core has the same
   ``_get_accounting_date_source`` hook, but ``taxable_supply_date`` comes from
@@ -31,6 +34,22 @@ Carry-over to 18.0
 - **19.0.1.20.2 (2026-11-18), not yet on 18.0:**
   ``_cssk_filer_needs_company_vat()``. Nothing on 18.0 would call it until the
   Slovak DPH return's *Postavenie osoby* is ported; port the two together.
+
+[19.0.1.33.0] — 2026-12-22
+--------------------------
+
+Added
+~~~~~
+
+- **The statutory footprint of a draft, as a preview.** A draft invoice, bill
+  or journal entry shows the *Statutory footprint* button too, and lists the
+  statutory report rows it would feed if confirmed as it stands. The dialog
+  says it is a preview and searches for no filing, since every filing reads
+  posted documents only; a filing that already names the document (an
+  Intrastat declaration made before it was reset to draft) stays linked. A
+  cancelled document still has none.
+- Settings: *Statutory footprint on drafts*, on by default. Off, a draft has
+  no button, as before.
 
 [19.0.1.32.0] — 2026-12-21
 --------------------------

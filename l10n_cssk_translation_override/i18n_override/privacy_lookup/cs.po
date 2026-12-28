@@ -29,6 +29,11 @@ msgid "Delete Selection"
 msgstr "Smazat výběr"
 
 #. module: privacy_lookup
+#: model:ir.model.fields,field_description:privacy_lookup.field_privacy_lookup_wizard__email
+msgid "Email"
+msgstr "E-mail"
+
+#. module: privacy_lookup
 #: model:ir.model.fields,field_description:privacy_lookup.field_privacy_log__execution_details
 #: model:ir.model.fields,field_description:privacy_lookup.field_privacy_lookup_wizard__execution_details
 #: model:ir.model.fields,field_description:privacy_lookup.field_privacy_lookup_wizard_line__execution_details

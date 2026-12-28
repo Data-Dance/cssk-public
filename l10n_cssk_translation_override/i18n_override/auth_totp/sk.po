@@ -221,6 +221,11 @@ msgid "Two-factor authentication disabled for the following user(s): %s"
 msgstr "Dvojfaktorová autentifikácia bola vypnutá pre týchto používateľov: %s"
 
 #. module: auth_totp
+#: model:ir.model.fields,field_description:auth_totp.field_auth_totp_wizard__url
+msgid "Url"
+msgstr "URL"
+
+#. module: auth_totp
 #: model:ir.model.fields,field_description:auth_totp.field_auth_totp_wizard__code
 msgid "Verification Code"
 msgstr "Overovací kód"

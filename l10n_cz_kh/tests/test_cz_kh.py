@@ -61,6 +61,23 @@ class TestCzKh(AccountTestInvoicingCommon):
         st.action_compute_lines()
         return st
 
+    def test_a_drafts_footprint_previews_its_section_and_stores_none(self):
+        inv = self.env["account.move"].create({
+            "move_type": "out_invoice", "partner_id": self.partner.id,
+            "invoice_date": fields.Date.context_today(self.env.user),
+            "invoice_line_ids": [Command.create({
+                "name": "x", "quantity": 1, "price_unit": 1000.0,
+                "tax_ids": [Command.set(self.tax21.ids)]})],
+        })
+        action = inv.action_cssk_statutory_footprint()
+        wizard = self.env[action["res_model"]].browse(action["res_id"])
+        self.assertTrue(wizard.is_preview)
+        # By code, not by the form's name, which is translated.
+        self.assertIn("A4", wizard.line_ids.mapped("code"))
+        self.assertFalse(inv.invoice_line_ids.cssk_control_section_code)
+        inv.action_post()
+        self.assertEqual(inv.invoice_line_ids.cssk_control_section_code, "A4")
+
     def test_the_amendment_button_says_nasledne(self):
         """A later KH is "opravné" or "následné" (§ 101f ZDPH); the button
         said the Slovak "Dodatočný / opravný" on a Czech statement."""

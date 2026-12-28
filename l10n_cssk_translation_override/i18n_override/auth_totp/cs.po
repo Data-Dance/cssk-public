@@ -68,6 +68,11 @@ msgid "Totp Last Counter"
 msgstr "Poslední čítač TOTP"
 
 #. module: auth_totp
+#: model:ir.model.fields,field_description:auth_totp.field_auth_totp_wizard__url
+msgid "Url"
+msgstr "URL"
+
+#. module: auth_totp
 #: model_terms:ir.ui.view,arch_db:auth_totp.view_totp_wizard
 msgid "Verification code"
 msgstr "Ověřovací kód"

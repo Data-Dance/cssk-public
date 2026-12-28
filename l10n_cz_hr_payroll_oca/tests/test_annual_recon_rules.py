@@ -86,6 +86,25 @@ class TestCzAnnualReconRules(TransactionCase):
         self.assertAlmostEqual(recon.l10n_cz_overpayment, 60.0, 2)
         self.assertAlmostEqual(recon.l10n_cz_settlement_total, 60.0, 2)
 
+    def test_refunded_month_leaves_the_reconciliation(self):
+        """A refund is a confirmed copy with the same positive lines: March
+        refunded leaves eleven months of 50 000, not thirteen."""
+        employee = self._recon_employee()
+        march = self.env["hr.payslip"].search([
+            ("employee_id", "=", employee.id),
+            ("date_from", "=", date(2026, 3, 1))])
+        march.refund_sheet()
+        self.assertTrue(march.refunded_id.credit_note)
+        recon = self.env["hr.payroll.cz.annual.tax.recon"].create({
+            "employee_id": employee.id,
+            "company_id": self.company.id,
+            "year": 2026,
+        })
+        recon.action_compute()
+        self.assertAlmostEqual(recon.l10n_cz_annual_gross_base, 550000.0, 2)
+        # 11 × (15 % of 50 000 − the 2 570 taxpayer credit).
+        self.assertAlmostEqual(recon.l10n_cz_advances_withheld, 54230.0, 2)
+
     def test_previous_employer_potvrzeni_is_included(self):
         """§ 38ch odst. 4: income and advances from the previous employers'
         Potvrzení count as if paid here. +100 000 income, +16 000 advances:

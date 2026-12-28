@@ -73,6 +73,11 @@ msgid "Is user subscribed"
 msgstr "Je používateľ prihlásený na odber"
 
 #. module: digest
+#: model_terms:ir.ui.view,arch_db:digest.digest_digest_view_form
+msgid "KPIs"
+msgstr "KPI"
+
+#. module: digest
 #. odoo-python
 #: code:addons/digest/models/digest.py:0
 msgid "Last 24 hours"

@@ -235,6 +235,12 @@ msgstr ""
 " Odoo. Užijte si automatizaci!"
 
 #. module: purchase
+#. odoo-python
+#: code:addons/purchase/models/purchase_order.py:0
+msgid "Failed to send the email."
+msgstr "E-mail se nepodařilo odeslat."
+
+#. module: purchase
 #: model:ir.model.fields,field_description:purchase.field_purchase_order__message_follower_ids
 msgid "Followers"
 msgstr "Sledující"
@@ -280,6 +286,11 @@ msgid ""
 msgstr ""
 "Ve vybraných nákupních objednávkách ke sloučení musí být shodné tyto údaje:\n"
 "dodavatel, měna, místo určení, adresa přímé dodávky a smlouva"
+
+#. module: purchase
+#: model:ir.model.fields,field_description:purchase.field_purchase_order__incoterm_id
+msgid "Incoterm"
+msgstr "Dodací podmínka"
 
 #. module: purchase
 #: model:ir.model.fields,help:purchase.field_account_bank_statement_line__purchase_warning_text
@@ -386,6 +397,12 @@ msgstr "Pro vybraného dodavatele nejsou žádné produkty."
 #: model_terms:ir.ui.view,arch_db:purchase.portal_my_purchase_order
 msgid "Not using Odoo?"
 msgstr "Nepoužíváte Odoo?"
+
+#. module: purchase
+#. odoo-python
+#: code:addons/purchase/models/purchase_order.py:0
+msgid "Only a purchase manager can approve this purchase order."
+msgstr "Tuto nákupní objednávku může schválit pouze manažer nákupu."
 
 #. module: purchase
 #. odoo-python

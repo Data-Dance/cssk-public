@@ -87,3 +87,8 @@ msgstr "dní"
 #: model_terms:ir.ui.view,arch_db:purchase_stock.stock_production_lot_view_form
 msgid "Purchase Orders"
 msgstr "Nákupné objednávky"
+
+#. module: purchase_stock
+#: model_terms:ir.ui.view,arch_db:purchase_stock.purchase_order_view_form_inherit
+msgid "Customer address"
+msgstr "Adresa zákazníka"

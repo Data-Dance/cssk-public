@@ -44,6 +44,23 @@ msgid "Destination Country"
 msgstr "Země určení"
 
 #. module: stock
+#: model:ir.model.fields,field_description:stock.field_res_config_settings__module_stock_dropshipping
+msgid "Dropshipping"
+msgstr "Přímá dodávka"
+
+#. module: stock
+#. odoo-javascript
+#: code:addons/stock/static/src/widgets/forecast_widget.xml:0
+msgid "Exp"
+msgstr "Oček."
+
+#. module: stock
+#. odoo-python
+#: code:addons/stock/models/stock_picking.py:0
+msgid "Exp %s"
+msgstr "Oček. %s"
+
+#. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_lot__message_follower_ids
 #: model:ir.model.fields,field_description:stock.field_stock_picking__message_follower_ids
 #: model:ir.model.fields,field_description:stock.field_stock_scrap__message_follower_ids
@@ -73,6 +90,12 @@ msgstr "Prognóza"
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_type_form
 msgid "General"
 msgstr "Obecné"
+
+#. module: stock
+#. odoo-javascript
+#: code:addons/stock/static/src/views/search/stock_orderpoint_search_panel.xml:0
+msgid "Horizon"
+msgstr "Horizont"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_lot__activity_exception_icon

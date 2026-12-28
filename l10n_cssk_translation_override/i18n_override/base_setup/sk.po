@@ -190,6 +190,11 @@ msgstr "Automatické dopĺňanie adries Google"
 
 #. module: base_setup
 #: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
+msgid "Import & Export"
+msgstr "Import a export"
+
+#. module: base_setup
+#: model_terms:ir.ui.view,arch_db:base_setup.res_config_settings_view_form
 msgid "Integrate with mail client plugins"
 msgstr "Integrácia s doplnkami e-mailových klientov"
 

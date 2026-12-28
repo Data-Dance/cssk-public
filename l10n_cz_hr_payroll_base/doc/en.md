@@ -432,7 +432,7 @@ Each report's page says which.
 
 ## A bonus for several quarters {#long-bonus}
 
-A bonus for a period longer than a quarter, such as an annual bonus, does not count whole in one average: each quarter counts only its share ([§ 358](law:cz/2006/262)). Enter in *Quarters Covered* on the *Bonus* input how many quarters the bonus is for: 2 for a half-year bonus, 4 for an annual one; 1 is a bonus for up to a quarter. The quarter the bonus is paid in counts the first share and the following quarters the rest. Pay, insurance and tax do not depend on the number.
+A bonus for a period longer than a quarter, such as an annual bonus, does not count whole in one average: each quarter counts only its share ([§ 358](law:cz/2006/262)). Enter in *Quarters Covered (CZ)* on the *Bonus* input how many quarters the bonus is for: 2 for a half-year bonus, 4 for an annual one; 1 is a bonus for up to a quarter. The quarter the bonus is paid in counts the first share and the following quarters the rest. Pay, insurance and tax do not depend on the number.
 
 Each share is reduced to the part of the quarter's working-time fund that was worked; what an absence cuts off is not carried further, and overtime does not raise it. The law asks for a share *by the time worked* and does not say against what it is measured; the fund of the quarter is one of the methods in use. State it in your internal rules; where they set another one, enter the average earnings on the contract by hand.
 

@@ -272,7 +272,8 @@ prior = payslip.search([
 ])
 # § 5d zák. 589/1992 Sb.: the assessment base is rounded up to whole crowns,
 # this month's and each earlier one counted against the maximum (§ 15a).
-ytd = sum(-(-round(p.get_salary_line_total('GROSS') + p.get_salary_line_total('MEALTAXABLE'), 2) // 1) for p in prior)
+# A refund repeats the refunded payslip's positive lines: it takes its base back.
+ytd = sum((-1 if p.credit_note else 1) * -(-round(p.get_salary_line_total('GROSS') + p.get_salary_line_total('MEALTAXABLE'), 2) // 1) for p in prior)
 remaining = max(cap - ytd, 0)
 base = min(-(-round(gross, 2) // 1), remaining)
 # § 7 odst. 3: the premium is rounded up to whole crowns. The base itself is
@@ -319,7 +320,8 @@ prior = payslip.search([
 ])
 # § 5d zák. 589/1992 Sb.: the assessment base is rounded up to whole crowns,
 # this month's and each earlier one counted against the maximum (§ 15a).
-ytd = sum(-(-round(p.get_salary_line_total('GROSS') + p.get_salary_line_total('MEALTAXABLE'), 2) // 1) for p in prior)
+# A refund repeats the refunded payslip's positive lines: it takes its base back.
+ytd = sum((-1 if p.credit_note else 1) * -(-round(p.get_salary_line_total('GROSS') + p.get_salary_line_total('MEALTAXABLE'), 2) // 1) for p in prior)
 remaining = max(cap - ytd, 0)
 base = min(-(-round(gross, 2) // 1), remaining)
 result = base

@@ -1,7 +1,7 @@
 ---
 title: CZ/SK lokalizácia — spoločné jadro
 summary: Spoločný základ českých a slovenských štatutárnych modulov — nastavenia, daňové úrady, kontrola IČO, obdobie DPH dokladu, životný cyklus podania a porovnanie podaného s vypočítaným.
-verified: 19.0.1.32.0
+verified: 19.0.1.33.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -44,6 +44,7 @@ lokalizácia**:
 | DPH priznaná v neskoršom období | Účet na preúčtovanie DPH — pozri [Preúčtovanie DPH](#vat-deferral). Prázdne = vypnuté. |
 | Obdobie DPH prijatých dokladov | Dátum, podľa ktorého sa dodávateľská faktúra, dobropis alebo príjmový doklad zaradí do obdobia DPH: *dátum účtovania* (predvolené) alebo *dátum zdaniteľného plnenia* — pozri [Deklarované obdobie DPH](#vat-period-declared). |
 | Účtovný dátum podľa dátumu zdaniteľného plnenia | Len pre slovenské spoločnosti: odberateľskú faktúru vystavenú po dodaní zaúčtuje do obdobia dodania — pozri [Účtovný dátum](#accounting-date). |
+| Zákonná stopa pri návrhoch | Zobrazí tlačidlo *Zákonná stopa* aj na návrhu, ako náhľad — pozri [Výskyt vo výkazoch](#footprint). Predvolene zapnuté. |
 | Pripravenosť na podanie | Len na čítanie: čo spoločnosti ešte chýba pre každé nainštalované štatutárne tlačivo — pozri [Pripravenosť na podanie](#readiness). |
 | Denníky koncoročnej uzávierky | Denníky so zápismi uzavretia a otvorenia účtovného roka (napr. *UZAVIERKA*, *OTVORENIE*). Ich doklady sa nezapočítavajú do účtovnej závierky, daňového priznania k dani z príjmov ani do finančných výkazov, aby uzavretie roka nevynulovalo súvahu a výsledovku. Prázdne, ak sa rok v tejto databáze neuzatvára. |
 
@@ -264,6 +265,8 @@ vstupuje — výkaz, kód riadku a popis — a ak už podanie za obdobie existuj
 aj podanie s odkazom naň. Prázdne podanie znamená, že výkaz za obdobie ešte
 nebol vytvorený; riadky ukazujú, kam by doklad vstúpil. Ktoré výkazy sa
 zobrazia, závisí od nainštalovaných modulov.
+
+Tlačidlo má aj návrh, ak v Nastaveniach nie je vypnuté *Zákonná stopa pri návrhoch*. Zoznam je vtedy **náhľad**: riadky, do ktorých by doklad vstúpil, keby sa potvrdil v tejto podobe. Priznanie sa preň nehľadá, pretože každé priznanie číta len zaúčtované doklady; v stĺpci *Podanie* zostane len podanie, ktoré doklad už uvádza, napríklad hlásenie Intrastat podané pred vrátením dokladu do návrhu. Riadky sa môžu zmeniť úpravou dokladu aj pri *Potvrdení*, ktoré môže presunúť účtovný dátum do iného obdobia (napríklad zo zamknutého). Zrušený doklad tlačidlo nemá.
 
 ## Štatutárne podania: spoločný životný cyklus {#filings}
 

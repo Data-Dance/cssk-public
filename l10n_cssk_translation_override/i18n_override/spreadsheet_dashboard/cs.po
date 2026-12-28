@@ -9,9 +9,21 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: spreadsheet_dashboard
+#: model:res.groups,name:spreadsheet_dashboard.group_dashboard_manager
+msgid "Admin"
+msgstr "Správce"
+
+#. module: spreadsheet_dashboard
 #: model:ir.model,name:spreadsheet_dashboard.model_spreadsheet_dashboard_share
 msgid "Copy of a shared dashboard"
 msgstr "Kopie sdíleného přehledu"
+
+#. module: spreadsheet_dashboard
+#: model:ir.model.fields,field_description:spreadsheet_dashboard.field_spreadsheet_dashboard_group__dashboard_ids
+#: model:ir.model.fields,field_description:spreadsheet_dashboard.field_spreadsheet_dashboard_share__dashboard_id
+#: model:res.groups.privilege,name:spreadsheet_dashboard.res_groups_privilege_dashboard
+msgid "Dashboard"
+msgstr "Přehled"
 
 #. module: spreadsheet_dashboard
 #: model:ir.model.fields,field_description:spreadsheet_dashboard.field_spreadsheet_dashboard_share__excel_export

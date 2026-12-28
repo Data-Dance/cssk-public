@@ -1488,3 +1488,25 @@ msgstr "po splatnosti"
 #: model_terms:ir.ui.view,arch_db:account.account_journal_dashboard_kanban_view
 msgid "To Review"
 msgstr "na kontrolu"
+
+#. module: account
+#. odoo-python
+#: code:addons/account/wizard/account_automatic_entry_wizard.py:0
+msgid "C"
+msgstr "D"
+
+#. module: account
+#. odoo-python
+#: code:addons/account/wizard/account_automatic_entry_wizard.py:0
+msgid "D"
+msgstr "MD"
+
+#. module: account
+#: model:ir.model.fields,field_description:account.field_res_config_settings__module_account_iso20022
+msgid "SEPA Credit Transfer / ISO20022"
+msgstr "Úhrada SEPA / ISO20022"
+
+#. module: account
+#: model:account.payment.term,name:account.account_payment_term_30days_early_discount
+msgid "2/7 Net 30"
+msgstr "2/7, splatnosť 30 dní"

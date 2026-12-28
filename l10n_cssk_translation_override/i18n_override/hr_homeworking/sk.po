@@ -273,6 +273,12 @@ msgid "Today Location Name"
 msgstr "Názov dnešného miesta"
 
 #. module: hr_homeworking
+#: model_terms:ir.ui.view,arch_db:hr_homeworking.view_employee_filter
+#: model_terms:ir.ui.view,arch_db:hr_homeworking.view_employee_tree
+msgid "Today's Work Location"
+msgstr "Dnešné miesto práce"
+
+#. module: hr_homeworking
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee__tuesday_location_id
 #: model:ir.model.fields,field_description:hr_homeworking.field_hr_employee_public__tuesday_location_id
 msgid "Tuesday"

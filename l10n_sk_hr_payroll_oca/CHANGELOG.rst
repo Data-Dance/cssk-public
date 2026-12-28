@@ -5,6 +5,22 @@ Changelog
 Unreleased
 ==========
 
+- **19.0.1.34.0 (2026-12-28):** the *Bonus* input's field is labelled *Quarters
+  Covered (SK)*. With the Czech payroll installed beside this one, both
+  fields were *Quarters Covered* and Odoo warned at every start that two
+  fields of ``hr.payslip.input`` share a label. The Slovak and Czech
+  translations are unchanged. On 18.0 as 18.0.2.15.0 (18.0 ``2ddd01bb5``).
+
+- **19.0.1.33.0 (2026-12-28):** the annual tax reconciliation (ročné
+  zúčtovanie) takes a refunded payslip back. The OCA engine refunds a payslip
+  by confirming a copy marked as a credit note, with the same positive lines,
+  and keeps the original confirmed; the reconciliation gathered both, so the
+  refunded month's tax base, advance and child bonus counted twice. A refund
+  now counts negative, as it already did in the average earnings. The
+  Enterprise payroll stores a refund negative and was not affected. On 18.0
+  as 18.0.2.14.0 (18.0 ``6c7877a68``), with the average earnings, which 18.0
+  did not sign.
+
 - **19.0.1.32.0 (2026-12-22):** the dated rule parameters
   (``hr.rule.parameter``) come from the new module
   ``l10n_cssk_hr_rule_parameter_oca``, which this one now depends on and
@@ -12,7 +28,8 @@ Unreleased
   loaded last replaced the other's definition of the model whole, so the
   refusal of two conflicting values on one date was lost. The views, the menu
   and the access rules move there too; an update installs the new module and
-  keeps the parameters, their values and the columns. Not yet on 18.0.
+  keeps the parameters, their values and the columns. On 18.0 as
+  18.0.2.13.0 (18.0 ``dcfd0667c``).
 
 - **19.0.1.31.0 (2026-12-21):** a bonus for a period longer than a calendar
   quarter counts by its shares in the priemerný zárobok (§ 134 ods. 6

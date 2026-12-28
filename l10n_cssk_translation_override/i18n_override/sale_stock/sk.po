@@ -34,6 +34,25 @@ msgid "Accrued Orders Wizard"
 msgstr "Sprievodca dohadnými položkami k objednávkam"
 
 #. module: sale_stock
+#: model:ir.model.fields,help:sale_stock.field_sale_order__delivery_status
+msgid ""
+"Blue: Not Delivered/Started\n"
+"            Orange: Partially Delivered\n"
+"            Green: Fully Delivered\n"
+"            Red: Cancelled"
+msgstr ""
+"Modrá: nedodané/nezačaté\n"
+"            Oranžová: čiastočne dodané\n"
+"            Zelená: úplne dodané\n"
+"            Červená: zrušené"
+
+#. module: sale_stock
+#: model:ir.model.fields.selection,name:sale_stock.selection__sale_order__delivery_status__cancel
+#: model_terms:ir.ui.view,arch_db:sale_stock.portal_my_orders
+msgid "Cancelled"
+msgstr "Zrušené"
+
+#. module: sale_stock
 #: model:ir.model.fields,field_description:sale_stock.field_sale_order__delivery_count
 msgid "Delivery Orders"
 msgstr "Dodacie listy"

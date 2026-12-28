@@ -2,6 +2,7 @@ import logging
 from datetime import timedelta
 
 from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 
 _logger = logging.getLogger(__name__)
 
@@ -286,14 +287,40 @@ class AccountMove(models.Model):
                 hit |= filing
         return hit
 
+    cssk_footprint_on_drafts = fields.Boolean(
+        related="company_id.cssk_footprint_on_drafts")
+
+    def _cssk_footprint_shown(self):
+        """A posted document always has a footprint; a draft only where its
+        company asks for the preview. A cancelled one feeds nothing."""
+        self.ensure_one()
+        return self.state == "posted" or (
+            self.state == "draft" and self.company_id.cssk_footprint_on_drafts)
+
     def action_cssk_statutory_footprint(self):
         """Reverse drill: list the statutory report rows this document feeds,
-        aggregated over its journal items and de-duplicated."""
+        aggregated over its journal items and de-duplicated.
+
+        On a draft it is a PREVIEW. The contributors get the context key
+        ``cssk_footprint_preview``, so a rule that is otherwise kept to posted
+        items can answer for the draft as it stands (the control-statement
+        section is the one that needs it). No filing is SEARCHED for: every
+        filing reads posted documents, so the answer would always be none.
+        A filing a contributor names itself is kept: a document reset to
+        draft can still sit on an Intrastat declaration made before.
+        """
         self.ensure_one()
+        if not self._cssk_footprint_shown():
+            raise UserError(_(
+                "The statutory footprint is shown for posted documents, and "
+                "for drafts where Settings allow the preview."))
+        preview = self.state == "draft"
         seen = set()
         rows = []
         resolved = {}
-        for line in self.line_ids:
+        lines = (self.line_ids.with_context(cssk_footprint_preview=True)
+                 if preview else self.line_ids)
+        for line in lines:
             for fp in line._cssk_statutory_footprint():
                 key = (fp["form"], fp["code"])
                 if key in seen:
@@ -315,7 +342,7 @@ class AccountMove(models.Model):
                     vals.update(filing_res_model=res_model,
                                 filing_res_id=record.id, filing_count=1,
                                 filing_name=record.display_name)
-                elif res_model:
+                elif res_model and not preview:
                     if res_model not in resolved:
                         resolved[res_model] = self._cssk_footprint_filings(
                             res_model)
@@ -331,10 +358,15 @@ class AccountMove(models.Model):
                     )
                 rows.append((0, 0, vals))
         wizard = self.env["cssk.statutory.footprint.wizard"].create({
-            "move_id": self.id, "line_ids": rows})
+            "move_id": self.id, "is_preview": preview, "line_ids": rows})
         return {
             "type": "ir.actions.act_window",
-            "name": _("Statutory footprint — %s") % (self.name or ""),
+            "name": (_("Statutory footprint (preview) — %s") if preview
+                     else _("Statutory footprint — %s")) % (
+                # A draft has no number yet: "Draft Invoice" says more
+                # than an empty title.
+                self.name if self.name and self.name != "/"
+                else self.display_name),
             "res_model": "cssk.statutory.footprint.wizard",
             "res_id": wizard.id,
             "view_mode": "form",

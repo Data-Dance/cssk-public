@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/l10n_cssk_core/static/description/index_sk.html">Slovenčina</a> · <a href="/l10n_cssk_core/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ/SK Localization — Shared Core</h1>
 <p class="cssk-summary">The common foundation of the Czech and Slovak statutory modules — settings, tax offices, IČO checking, the VAT period of a document, the life cycle of a statutory filing and the filed-versus-computed comparison.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.32.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code></td></tr><tr><th>Extended by</th><td><code>account_edi_isdoc</code>, <code>l10n_cssk_account_financial_report</code>, <code>l10n_cssk_accrual</code>, <code>l10n_cssk_cash_journal_base</code>, <code>l10n_cssk_ec_summary_base</code>, <code>l10n_cssk_fs_base</code>, <code>l10n_cssk_guide</code>, <code>l10n_cssk_income_tax_base</code>, <code>l10n_cssk_intrastat_footprint</code>, <code>l10n_cssk_kv_kh_base</code>, <code>l10n_cssk_oss_base</code>, <code>l10n_cssk_partner_balances</code>, <code>l10n_cssk_payment_reliability</code>, <a href="/l10n_cssk_public_holidays/static/description/index.html"><code>l10n_cssk_public_holidays</code></a>, <code>l10n_cssk_receipt_capture</code>, <code>l10n_cssk_registry_verify</code>, <code>l10n_cssk_reports_footprint_ee</code>, <code>l10n_cssk_submission_base</code>, <code>l10n_cssk_vat_return_base</code>, <code>l10n_cz_datadance</code>, <code>l10n_cz_invoice</code>, <code>l10n_cz_statutory</code>, <code>l10n_cz_vat_status</code>, <code>l10n_sk_datadance</code>, <code>l10n_sk_invoice</code>, <code>l10n_sk_statutory</code>, <code>l10n_sk_vehicle_tax</code>, <code>purchase_order_advance_invoice</code>, <a href="/sale_order_advance_invoice/static/description/index.html"><code>sale_order_advance_invoice</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.33.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <code>mail</code></td></tr><tr><th>Extended by</th><td><code>account_edi_isdoc</code>, <code>l10n_cssk_account_financial_report</code>, <code>l10n_cssk_accrual</code>, <code>l10n_cssk_cash_journal_base</code>, <code>l10n_cssk_ec_summary_base</code>, <code>l10n_cssk_fs_base</code>, <code>l10n_cssk_guide</code>, <code>l10n_cssk_income_tax_base</code>, <code>l10n_cssk_intrastat_footprint</code>, <code>l10n_cssk_kv_kh_base</code>, <code>l10n_cssk_oss_base</code>, <code>l10n_cssk_partner_balances</code>, <code>l10n_cssk_payment_reliability</code>, <a href="/l10n_cssk_public_holidays/static/description/index.html"><code>l10n_cssk_public_holidays</code></a>, <code>l10n_cssk_receipt_capture</code>, <code>l10n_cssk_registry_verify</code>, <code>l10n_cssk_reports_footprint_ee</code>, <code>l10n_cssk_submission_base</code>, <code>l10n_cssk_vat_return_base</code>, <code>l10n_cz_datadance</code>, <code>l10n_cz_invoice</code>, <code>l10n_cz_statutory</code>, <code>l10n_cz_vat_status</code>, <code>l10n_sk_datadance</code>, <code>l10n_sk_invoice</code>, <code>l10n_sk_statutory</code>, <code>l10n_sk_vehicle_tax</code>, <code>purchase_order_advance_invoice</code>, <a href="/sale_order_advance_invoice/static/description/index.html"><code>sale_order_advance_invoice</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>Every Czech and Slovak statutory module of this localization — VAT returns,
@@ -48,7 +48,7 @@ first of them, or with the full suites
 <li>an <strong>IČO check</strong> on Czech and Slovak contacts;</li>
 <li>the <strong>taxable supply date</strong> on invoice lists and a <strong>VAT period declared</strong>
   date on documents, with optional VAT deferral entries;</li>
-<li>the <strong>statutory footprint</strong> of a posted document;</li>
+<li>the <strong>statutory footprint</strong> of a posted document, and a preview of it on a draft;</li>
 <li>the <strong>life cycle shared by all statutory filings</strong> — compute, export,
   mark submitted, amend — with a <strong>readiness panel</strong> saying what the company
   still lacks to export each form, and the <strong>filed vs computed</strong> comparison
@@ -92,6 +92,10 @@ Localization</strong>:</p>
 <tr>
 <td>Accounting date from the taxable supply date</td>
 <td>Slovak companies only: books a customer invoice issued after the supply in the period of the supply — see <a href="#accounting-date">Accounting date</a>.</td>
+</tr>
+<tr>
+<td>Statutory footprint on drafts</td>
+<td>Shows the <em>Statutory footprint</em> on drafts as well, as a preview — see <a href="#footprint">Statutory footprint</a>. On by default.</td>
 </tr>
 <tr>
 <td>Filing readiness</td>
@@ -313,6 +317,7 @@ respects these limits.</p>
 exists, the filing with a link to it. An empty <em>Filing</em> column means no return
 for that period has been generated yet; the rows are what it would feed. Which
 forms appear depends on the statutory modules installed.</p>
+<p>A draft has the button too, unless <em>Statutory footprint on drafts</em> is switched off in Settings. Its list is a <strong>preview</strong>: the rows the document would feed if it were confirmed as it stands. No return is looked up for it, since every return reads posted documents; only a filing that already names the document, such as an Intrastat declaration made before it was reset to draft, still shows in <em>Filing</em>. Changing the document can change the rows, and so can <em>Confirm</em>, which may move the accounting date to another period (a locked one, for example). A cancelled document has no footprint.</p>
 <h2 id="filings">Statutory filings: the common life cycle</h2>
 <p>The VAT return, control statement, EC sales list and the other forms are
 separate modules, but they share one life cycle provided here:</p>
@@ -553,7 +558,7 @@ mapping applies to the preview, the XML and the drill-down alike.</p>
   does not promise that the export will pass: the checks on the statement's
   rows and the schema validation come only at export.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/740/">Oznámenie Ministerstva financií Slovenskej republiky č. 740/2002 Z. z. o vydaní opatrenia, ktorým sa ustanovujú podrobnosti o postupoch účtovania a rámcovej účtovej osnove pre podnikateľov účtujúcich v sústave podvojného účtovníctva</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/431/">Zákon č. 431/2002 Z. z. o účtovníctve</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/">Zákon č. 563/2009 Z. z. o správe daní (daňový poriadok) a o zmene a doplnení niektorých zákonov</a></li><li><a href="https://e-sbirka.gov.cz/sb/2009/280">Zákon č. 280/2009 Sb., daňový řád</a></li></ul><p>Text checked against module version: 19.0.1.32.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/740/">Oznámenie Ministerstva financií Slovenskej republiky č. 740/2002 Z. z. o vydaní opatrenia, ktorým sa ustanovujú podrobnosti o postupoch účtovania a rámcovej účtovej osnove pre podnikateľov účtujúcich v sústave podvojného účtovníctva</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/431/">Zákon č. 431/2002 Z. z. o účtovníctve</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2009/563/">Zákon č. 563/2009 Z. z. o správe daní (daňový poriadok) a o zmene a doplnení niektorých zákonov</a></li><li><a href="https://e-sbirka.gov.cz/sb/2009/280">Zákon č. 280/2009 Sb., daňový řád</a></li></ul><p>Text checked against module version: 19.0.1.33.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

@@ -1,7 +1,7 @@
 ---
 title: CZ/SK Localization — Shared Core
 summary: The common foundation of the Czech and Slovak statutory modules — settings, tax offices, IČO checking, the VAT period of a document, the life cycle of a statutory filing and the filed-versus-computed comparison.
-verified: 19.0.1.32.0
+verified: 19.0.1.33.0
 ---
 
 ## What it is for {#purpose}
@@ -20,7 +20,7 @@ What it gives you directly:
 - an **IČO check** on Czech and Slovak contacts;
 - the **taxable supply date** on invoice lists and a **VAT period declared**
   date on documents, with optional VAT deferral entries;
-- the **statutory footprint** of a posted document;
+- the **statutory footprint** of a posted document, and a preview of it on a draft;
 - the **life cycle shared by all statutory filings** — compute, export,
   mark submitted, amend — with a **readiness panel** saying what the company
   still lacks to export each form, and the **filed vs computed** comparison
@@ -44,6 +44,7 @@ Localization**:
 | VAT declared in a later period | An account for VAT deferral entries — see [VAT deferral](#vat-deferral). Empty: off. |
 | VAT period of received documents | The date that puts a vendor bill, refund or receipt into a VAT period: its *accounting date* (the default) or its *taxable supply date* — see [VAT period declared](#vat-period-declared). |
 | Accounting date from the taxable supply date | Slovak companies only: books a customer invoice issued after the supply in the period of the supply — see [Accounting date](#accounting-date). |
+| Statutory footprint on drafts | Shows the *Statutory footprint* on drafts as well, as a preview — see [Statutory footprint](#footprint). On by default. |
 | Filing readiness | Read-only: what the company still lacks for each installed statutory form — see [Filing readiness](#readiness). |
 | Year-end closing journals | The journals holding the year-end closing and reopening entries (e.g. *UZAVIERKA*, *OTVORENIE*). Their entries are left out of the financial statements, the income-tax return and the financial reports, so that closing the year does not wipe out the balance sheet and the profit and loss. Leave empty if the year is never closed in this database. |
 
@@ -262,6 +263,8 @@ A posted invoice or journal entry has a **Statutory footprint** button
 exists, the filing with a link to it. An empty *Filing* column means no return
 for that period has been generated yet; the rows are what it would feed. Which
 forms appear depends on the statutory modules installed.
+
+A draft has the button too, unless *Statutory footprint on drafts* is switched off in Settings. Its list is a **preview**: the rows the document would feed if it were confirmed as it stands. No return is looked up for it, since every return reads posted documents; only a filing that already names the document, such as an Intrastat declaration made before it was reset to draft, still shows in *Filing*. Changing the document can change the rows, and so can *Confirm*, which may move the accounting date to another period (a locked one, for example). A cancelled document has no footprint.
 
 ## Statutory filings: the common life cycle {#filings}
 

@@ -61,6 +61,12 @@ msgstr "Soubory k importu"
 
 #. module: base_import
 #. odoo-javascript
+#: code:addons/base_import/static/src/import_action/import_action.xml:0
+msgid "Import"
+msgstr "Importovat"
+
+#. module: base_import
+#. odoo-javascript
 #: code:addons/base_import/static/src/import_action/import_action.js:0
 msgid "Imported records"
 msgstr "Importované záznamy"
