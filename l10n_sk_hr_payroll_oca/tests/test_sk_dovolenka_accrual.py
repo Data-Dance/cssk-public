@@ -54,26 +54,34 @@ class TestSkDovolenkaAccrual(TransactionCase):
         self.assertEqual(alloc.date_from, date(2026, 1, 1))
 
     def test_accrual_runs_in_days(self):
-        """A full-year 4-week accrual allocation accrues ~20 days, capped at 20."""
+        """A full-year 4-week accrual allocation accrues the 20 days.
+
+        The test used to run on the wall clock: created on the day it ran,
+        from Odoo's default of 1 day, it asserted only "more than 1 and at
+        most 20", and late in the year it got the 1 day and nothing
+        accrued. The dates are fixed now, and the year is asserted whole:
+        12 x 1.66667 = 20.00004, held at the statutory 20 by the yearly cap
+        (maximum_leave_yearly).
+        """
         plan = self.env.ref(MOD + ".l10n_sk_accrual_plan_dovolenka_4w")
         employee = self.env["hr.employee"].create({"name": "Test Dovolenka"})
-        alloc = self.env["hr.leave.allocation"].create(
-            {
-                "name": "Test dovolenka 2026",
-                "holiday_status_id": self.leave_type.id,
-                "employee_id": employee.id,
-                "allocation_type": "accrual",
-                "accrual_plan_id": plan.id,
-                "date_from": date(2026, 1, 1),
-            }
-        )
-        alloc.action_approve()
-        alloc._process_accrual_plans(date(2026, 12, 31))
-        # Days-based accrual: several months accrued at 1/12 (1.66667 d/month),
-        # never above the 20-day statutory annual cap (maximum_leave_yearly).
-        # A full calendar year yields exactly 20 days (12 x 1.66667, capped).
-        self.assertGreater(alloc.number_of_days, 1.0)
-        self.assertLessEqual(alloc.number_of_days, 20.0)
+        with freeze_time("2026-01-01"):
+            alloc = self.env["hr.leave.allocation"].create(
+                {
+                    "name": "Test dovolenka 2026",
+                    "holiday_status_id": self.leave_type.id,
+                    "employee_id": employee.id,
+                    "allocation_type": "accrual",
+                    "accrual_plan_id": plan.id,
+                    "date_from": date(2026, 1, 1),
+                    "number_of_days": 0,
+                }
+            )
+            alloc.action_approve()
+        # accrued_gain_time='end': December's twelfth lands on 1 January.
+        with freeze_time("2027-01-01"):
+            alloc._update_accrual()
+        self.assertAlmostEqual(alloc.number_of_days, 20.0, places=4)
 
     def test_the_first_month_accrues_a_whole_twelfth(self):
         """The first month gives 1/12 of the year — all of it.

@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "Czech Republic — Annual Tax Settlement Statement (DPZVD6)",
-    "version": "18.0.1.1.2",
+    "version": "18.0.1.1.3",
     "category": "Human Resources/Payroll",
     "countries": ["cz"],
     "summary": "Annual Czech income-tax reconciliation (annual tax settlement "

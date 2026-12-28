@@ -611,6 +611,35 @@ class CSSKPayrollDeclarationMixin(models.AbstractModel):
             (hi - lo).days + 1 for lo, hi in
             self._employee_contract_intervals(employee, date_from, date_to))
 
+    @api.model
+    def _payslip_line_direction(self, slip):
+        """1, or -1 for a refund whose lines the engine stores positive.
+
+        The OCA engine refunds a payslip with a confirmed copy marked as a
+        credit note, carrying the same positive lines; the Enterprise engine
+        stores the refund's lines negative. The engine bridge answers
+        through ``_cssk_payslip_line_direction``; without a bridge the lines
+        are taken as they are.
+        """
+        hook = getattr(slip, "_cssk_payslip_line_direction", None)
+        return hook() if hook else 1
+
+    @api.model
+    def _payslip_worked_hours(self, slip, codes=None):
+        """The payslip's worked-day hours, signed like its lines.
+
+        The Enterprise engine negates a refund's worked days and the OCA
+        engine copies them positive, so the stored hours are taken with the
+        line direction rather than as magnitudes: a refund takes its hours
+        back, and a refund of a refund gives them again. *codes* limits the
+        sum to those worked-day codes.
+        """
+        if "worked_days_line_ids" not in slip._fields:
+            return 0.0
+        return self._payslip_line_direction(slip) * sum(
+            wd.number_of_hours for wd in slip.worked_days_line_ids
+            if codes is None or wd.code in codes)
+
     def _collect_payslip_totals(self, payslips):
         """THE adapter — reduce payslips to code totals without binding to an
         engine. Reads ``payslip.line_ids`` and each line's ``.code`` / ``.total``
@@ -638,25 +667,23 @@ class CSSKPayrollDeclarationMixin(models.AbstractModel):
                 }
             if empty is not None:
                 bucket["payslips"] |= slip
+            direction = self._payslip_line_direction(slip)
             for line in slip.line_ids:
                 code = line.code
                 if not code:
                     continue
-                total = line.total
+                total = direction * line.total
                 aggregate[code] += total
                 bucket["totals"][code] += total
                 # The amount the rule's rate was applied to (both engines:
                 # ``amount`` x ``quantity``). For a percentage rule this is
                 # its base: SOCIALER carries the capped assessment base.
-                base = (line.amount or 0.0) * (
+                base = direction * (line.amount or 0.0) * (
                     line.quantity if line.quantity is not None else 1.0)
                 bucket["bases"][code] += base
                 aggregate_bases[code] += base
             # worked hours (both engines: worked_days_line_ids.number_of_hours)
-            if "worked_days_line_ids" in slip._fields:
-                bucket["hours"] += sum(
-                    abs(wd.number_of_hours)
-                    for wd in slip.worked_days_line_ids)
+            bucket["hours"] += self._payslip_worked_hours(slip)
         return {
             "aggregate": dict(aggregate),
             "aggregate_bases": dict(aggregate_bases),

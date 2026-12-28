@@ -2,6 +2,17 @@
 Changelog
 =========
 
+[18.0.1.25.1] — 2026-12-28
+--------------------------
+
+Fixed
+~~~~~
+
+- Answers ``_cssk_payslip_line_direction`` for
+  ``l10n_cssk_payroll_declaration_base`` 18.0.1.6.0: a refund's copied lines
+  are positive, so the payroll declarations count them back. Port of
+  19.0.1.30.1 (19.0 ``30d7a8244``).
+
 [18.0.1.25.0] — 2026-12-28
 --------------------------
 

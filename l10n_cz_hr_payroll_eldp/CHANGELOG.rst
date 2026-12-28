@@ -2,6 +2,15 @@
 Changelog
 =========
 
+18.0.1.0.7 (2026-12-28)
+=======================
+
+* The assessment base takes a refunded payslip back. A refunded payslip on
+  the OCA payroll engine counted twice, since that engine keeps a refund's
+  lines positive; the lines are now signed through
+  ``l10n_cssk_payroll_declaration_base`` 18.0.1.6.0. Port of 19.0.1.0.7
+  (19.0 ``30d7a8244``).
+
 18.0.1.0.6 (2026-11-09)
 =======================
 

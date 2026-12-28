@@ -2,6 +2,26 @@
 Changelog
 =========
 
+18.0.1.6.0 (2026-12-28)
+=======================
+
+* A refund counts back on the OCA payroll engine. That engine refunds a
+  payslip with a confirmed copy marked as a credit note, carrying the same
+  positive lines and worked days, so every filing summing the period's
+  payslips counted a refunded payslip twice. ``_collect_payslip_totals`` now
+  asks the engine bridge which way a payslip's lines point (new hook
+  ``_cssk_payslip_line_direction``, -1 for an OCA credit note) and reads the
+  worked hours signed the same way: they were summed as magnitudes, so an
+  Enterprise refund, whose hours are negative, added them instead of taking
+  them back. ``_payslip_line_direction()`` and ``_payslip_worked_hours()``
+  serve forms that read payslip lines themselves; the test helper
+  ``refund_payslips()`` refunds the way the installed engine does. Port of
+  19.0.1.9.0 (19.0 ``30d7a8244``).
+
+* The payslip-state test told the engines apart by the ``verify`` state,
+  which 18.0 Enterprise has too, so it took Enterprise for OCA and failed
+  there. It looks for ``paid`` now.
+
 18.0.1.5.2 (2026-12-20)
 =======================
 

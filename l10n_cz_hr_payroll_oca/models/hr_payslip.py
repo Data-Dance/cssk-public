@@ -400,6 +400,11 @@ class HrPayslip(models.Model):
         )[contract.employee_id.id]["hours"]
         return contract.wage / scheduled if scheduled else 0.0
 
+    def _cssk_payslip_line_direction(self):
+        """A refund's copied lines are positive: they count back."""
+        self.ensure_one()
+        return -1 if self.credit_note else 1
+
     def _l10n_cz_refund_sign(self):
         """-1 for a refund, 1 otherwise.
 

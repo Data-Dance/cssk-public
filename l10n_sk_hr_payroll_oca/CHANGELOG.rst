@@ -2,6 +2,26 @@
 Changelog
 =========
 
+18.0.2.15.1 (2026-12-28)
+========================
+
+* Answers ``_cssk_payslip_line_direction`` for
+  ``l10n_cssk_payroll_declaration_base`` 18.0.1.6.0: a refund's copied lines
+  are positive, so the payroll declarations count them back. Port of
+  19.0.1.34.1 (19.0 ``30d7a8244``).
+
+* The annual tax reconciliation reads only confirmed payslips of its own
+  company, each in the year it ends in. It read every payslip that was not
+  cancelled, drafts and computed ones included, of any company, and only
+  those lying wholly inside the year, so a payslip from 15 December to 14
+  January belonged to neither year. Port of 19.0 ``2e5b5224a``; the existing
+  gathering test confirms the payslips it seeds.
+
+* The full-year accrual test ran on the wall clock: created on the day it
+  ran, from Odoo's default of 1 day, it asserted only "more than 1 and at
+  most 20", and late in the year it got that 1 day and nothing accrued. It
+  fixes its dates now and asserts the 20 days.
+
 18.0.2.15.0 (2026-12-28)
 ========================
 

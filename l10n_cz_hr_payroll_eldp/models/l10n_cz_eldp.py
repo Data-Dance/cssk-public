@@ -153,12 +153,11 @@ class L10nCzEldp(models.Model):
             return TYP_ENDED
         return TYP_ONGOING
 
-    @staticmethod
-    def _monthly_base(slip):
+    def _monthly_base(self, slip):
         """The payslip's pension assessment base (§ 5): the ``SOCIALER``
         line amount, signed, so a refund payslip reduces the period. Zero
         for an uninsured month."""
-        return sum(
+        return self._payslip_line_direction(slip) * sum(
             (line.amount or 0.0) * (
                 line.quantity if line.quantity is not None else 1.0)
             for line in slip.line_ids if line.code == "SOCIALER")

@@ -20,3 +20,22 @@ def confirm_payslips(slips):
         vals["done_date"] = datetime.now()
     slips.write(vals)
     return slips
+
+
+def refund_payslips(slips):
+    """Refund confirmed *slips* the way the installed engine does.
+
+    Enterprise copies each payslip with its lines and worked days negated;
+    OCA confirms a copy marked as a credit note that keeps them positive
+    and links it from the original through ``refunded_id``. Returns the
+    confirmed refunds.
+    """
+    if "refunded_id" not in slips._fields:
+        action = slips.refund_sheet()
+        refunds = slips.browse(action["domain"][0][2])
+        return confirm_payslips(refunds)
+    refunds = slips.browse()
+    for slip in slips:
+        slip.with_company(slip.company_id).refund_sheet()
+        refunds |= slip.refunded_id
+    return refunds

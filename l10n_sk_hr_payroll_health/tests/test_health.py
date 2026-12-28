@@ -12,6 +12,9 @@ from datetime import date
 
 from lxml import etree
 
+from odoo.addons.l10n_cssk_payroll_declaration_base.tests.common import (
+    refund_payslips,
+)
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 from odoo.tools import file_path
@@ -32,10 +35,20 @@ class TestHealth514(TransactionCase):
         cls.env.user.company_ids |= cls.company
         cls.env = cls.env(context=dict(
             cls.env.context, allowed_company_ids=cls.company.ids))
-        cls.env.user.groups_id |= cls.env.ref(
-            "payroll.group_payroll_manager")
-        cls.structure = cls.env.ref(
-            "l10n_sk_hr_payroll_oca.hr_payroll_structure_sk_employee_salary")
+        # The OCA engine or the Enterprise one, whichever is installed.
+        cls.oca = bool(cls.env.ref(
+            "l10n_sk_hr_payroll_oca.hr_payroll_structure_sk_employee_salary",
+            raise_if_not_found=False))
+        if cls.oca:
+            cls.env.user.groups_id |= cls.env.ref(
+                "payroll.group_payroll_manager")
+            cls.structure = cls.env.ref(
+                "l10n_sk_hr_payroll_oca.hr_payroll_structure_sk_employee_salary")
+        else:
+            cls.env.user.groups_id |= cls.env.ref(
+                "hr_payroll.group_hr_payroll_manager")
+            cls.structure = cls.env.ref(
+                "l10n_sk_hr_payroll.hr_payroll_structure_sk_employee_salary")
         cls.calendar = cls.env["resource.calendar"].create(
             {"name": "SK 40h", "company_id": cls.company.id})
 
@@ -54,7 +67,8 @@ class TestHealth514(TransactionCase):
             "state": "open",
             "date_start": date(2026, 1, 1),
             "resource_calendar_id": self.calendar.id,
-            "struct_id": self.structure.id,
+            **({"struct_id": self.structure.id} if self.oca else
+               {"structure_type_id": self.structure.type_id.id}),
         })
 
         slip = self.env["hr.payslip"].with_company(self.company).create({
@@ -131,3 +145,19 @@ class TestHealth514(TransactionCase):
             "company_id": self.company.id, "year": "2026", "month": "3"})
         with self.assertRaises(UserError):
             decl.action_generate()
+
+    def test_refunded_payslip_leaves_nothing(self):
+        """A payslip refunded in the same month leaves no income and no
+        hours. The OCA engine keeps the refund's lines and worked days
+        positive and the Enterprise engine negates them; the hours were read
+        as magnitudes on both, so the refund ADDED its hours, and on OCA its
+        income too."""
+        employee, slip = self._employee_payslip()
+        refund = refund_payslips(slip)
+        declaration = self.env["l10n.sk.health"].with_company(
+            self.company).create({
+                "company_id": self.company.id, "year": "2026", "month": "3"})
+        bucket = declaration._collect_payslip_totals(
+            slip | refund)["per_employee"][employee]
+        self.assertEqual(bucket["hours"], 0.0)
+        self.assertEqual(round(bucket["totals"]["GROSS"], 2), 0.0)

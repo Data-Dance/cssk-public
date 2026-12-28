@@ -1056,12 +1056,14 @@ class TestSkPayroll(TransactionCase):
         """Seed 12 monthly payslips, gather, and post the settlement (2026)."""
         for month in range(1, 13):
             last = 28 if month == 2 else 30
-            self._make_payslip(
+            source = self._make_payslip(
                 self.contract,
                 self.employee,
                 date(2026, month, 1),
                 date(2026, month, last),
             )
+            # The reconciliation reads confirmed payslips only.
+            source.action_payslip_done()
         rz = self.env["l10n.sk.tax.reconciliation"].create(
             {
                 "employee_id": self.employee.id,

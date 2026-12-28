@@ -26,8 +26,9 @@ class TestPayslipStates(TransactionCase):
             self.skipTest("no payroll engine installed")
 
     def _engine(self):
-        # OCA ``payroll`` has the ``verify`` (Waiting) step; Enterprise not.
-        return "oca" if "verify" in self._selection() else "ee"
+        # Both engines have the ``verify`` (Waiting) step on 18.0; only
+        # Enterprise has ``paid``.
+        return "ee" if "paid" in self._selection() else "oca"
 
     def test_every_literal_exists_in_its_engine(self):
         selection = self._selection()

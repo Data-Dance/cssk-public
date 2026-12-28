@@ -13,6 +13,7 @@ from lxml import etree
 
 from odoo.addons.l10n_cssk_payroll_declaration_base.tests.common import (
     confirm_payslips,
+    refund_payslips,
 )
 from odoo.tests import TransactionCase, tagged
 from odoo.tools import file_path
@@ -242,5 +243,15 @@ class TestEldp(TransactionCase):
     def test_draft_payslips_are_not_reported(self):
         employee, slip = self._employee_payslip()
         self._payslip(employee, 2025, 4, confirm=False)
+        _eldp, rows = self._t1_rows()
+        self.assertEqual(int(rows[0].get("inc")), 50000)
+
+    def test_refunded_month_gives_its_base_back(self):
+        """A refunded April leaves March's base alone. The OCA engine keeps
+        the refund's lines positive, so the refund used to ADD April's base
+        a second time: 150 000 instead of 50 000."""
+        employee, _march = self._employee_payslip()
+        april = self._payslip(employee, 2025, 4)
+        refund_payslips(april)
         _eldp, rows = self._t1_rows()
         self.assertEqual(int(rows[0].get("inc")), 50000)
