@@ -6,7 +6,7 @@
     "license": "AGPL-3",
     "author": "Data Dance s.r.o.",
     "website": "https://www.datadance.eu",
-    "version": "18.0.2.0.0",
+    "version": "18.0.2.0.1",
     "summary": """
 Technical module serving as dispatcher for other modules
 Enables assigning these dependent modules to individual companies

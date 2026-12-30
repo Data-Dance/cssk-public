@@ -8,6 +8,21 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[18.0.2.0.1] — 2026-12-30
+-------------------------
+
+Fixed
+~~~~~
+
+- **Choosing an autocomplete suggestion on a company form no longer raises
+  ``'res.company' object has no attribute '_inverse_partner_gid'``.** The
+  company's ``partner_gid`` was declared with an inverse copied from old core,
+  and the method it names was dropped from core in 17.0 and never existed
+  here. The name is looked up only when the field is written, so the module
+  installed cleanly and failed on the first write. The field is now a writable
+  related field, which writes through to the company's partner as the old
+  inverse did. Reported by a customer on 19.0 (fixed there in 19.0.1.3.1).
+
 [18.0.2.0.0] — 2026-09-16
 -------------------------
 
