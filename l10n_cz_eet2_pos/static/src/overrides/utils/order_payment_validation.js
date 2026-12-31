@@ -12,10 +12,16 @@ patch(OrderPaymentValidation.prototype, {
         if (this.pos.config.l10n_cz_eet2_enabled && order_server_ids?.length) {
             this.pos.env.services.ui.block();
             try {
+                // One sync can carry several orders (those made while the till
+                // was offline). The server answers for the first id, so the
+                // order on screen goes first: its receipt is the one printing.
+                const ids = order_server_ids.includes(order.id)
+                    ? [order.id, ...order_server_ids.filter((id) => id !== order.id)]
+                    : order_server_ids;
                 const data = await this.pos.data.call(
                     "pos.order",
                     "get_l10n_cz_eet2_pos_data",
-                    [order_server_ids],
+                    [ids],
                     {}
                 );
                 order.l10n_cz_eet2_pok = data.l10n_cz_eet2_pok;

@@ -338,3 +338,45 @@ msgstr "Není plátce DPH"
 #: model:ir.model.fields.selection,name:l10n_cssk_payment_reliability.selection__account_payment__cssk_bank_acc_status__not_vat_payer
 msgid "Supplier is not a VAT payer"
 msgstr "Dodavatel není plátce DPH"
+
+#. module: l10n_cssk_payment_reliability
+#. odoo-python
+#: code:addons/l10n_cssk_payment_reliability/models/res_partner.py:0
+msgid ""
+"No register module is installed for suppliers from %(country)s: install "
+"%(module)s."
+msgstr ""
+"Pro dodavatele ze země %(country)s není nainstalován modul registru: "
+"nainstalujte %(module)s."
+
+#. module: l10n_cssk_payment_reliability
+#. odoo-python
+#: code:addons/l10n_cssk_payment_reliability/models/res_partner.py:0
+msgid ""
+"The tax registers cover only Slovak and Czech suppliers; %(partner)s is from"
+" %(country)s."
+msgstr ""
+"Daňové registry pokrývají pouze slovenské a české dodavatele; %(partner)s je"
+" ze země %(country)s."
+
+#. module: l10n_cssk_payment_reliability
+#. odoo-python
+#: code:addons/l10n_cssk_payment_reliability/models/res_partner.py:0
+msgid "no country"
+msgstr "(neuvedena)"
+
+#. module: l10n_cssk_payment_reliability
+#. odoo-python
+#: code:addons/l10n_cssk_payment_reliability/models/res_partner.py:0
+msgid ""
+"The register did not answer about %s. Try again later; the server log has "
+"the details."
+msgstr ""
+"Registr o %s neodpověděl. Zkuste to znovu později; podrobnosti jsou v logu "
+"serveru."
+
+#. module: l10n_cssk_payment_reliability
+#. odoo-python
+#: code:addons/l10n_cssk_payment_reliability/models/res_partner.py:0
+msgid "Supplier reliability check incomplete"
+msgstr "Kontrola spolehlivosti dodavatele je neúplná"

@@ -8,6 +8,72 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Fixed (19.0.1.17.1)
+~~~~~~~~~~~~~~~~~~~
+
+- **An invoice number issued again by its sender is no longer lost.** A
+  supplier that deleted an invoice and issued its number again on a different
+  one had the new document skipped as a duplicate and acknowledged, so it was
+  stored nowhere and the provider never offered it again. A stored message
+  with the same number, kind and parties now counts as a duplicate only when
+  the provider offers the same document again (same provider document id) or
+  the payload is the same in canonical XML (C14N), whatever its layout.
+  Anything else is stored as a new message and imported. Odoo's own
+  duplicate-bill warning then points at the earlier bill.
+
+Added (19.0.1.17.0)
+~~~~~~~~~~~~~~~~~~~
+
+- **A received e-invoice completes the supplier's contact.** Odoo's import
+  recognises an existing supplier (by VAT number, bank account, e-mail or
+  name) and copies next to nothing onto it: the VAT number when missing, and
+  the Peppol address only from the sender envelope that Odoo's own Peppol
+  service supplies and no other transport does. A supplier entered by hand
+  before its first e-invoice therefore kept an empty address, no IČO and no
+  Peppol address although the document stated them, and one the import
+  created got no IČO or Peppol address either. The empty fields are now
+  filled in from the document: the address (only when the contact has none),
+  country, IČO (``PartyLegalEntity/CompanyID``), Peppol address
+  (``EndpointID``, unless another contact holds it), e-mail, phone and
+  *Company*. Nothing filled in is changed, a note on the contact lists what
+  was added, and a Peppol address the contact refuses is left out without
+  costing the rest.
+
+Added (19.0.1.16.0)
+~~~~~~~~~~~~~~~~~~~
+
+- **The contact's Invoice Exchange decides the route.** ``edi_base``'s new
+  field is asked before the company's scope and the contact's invoice
+  sending. *Invoiced by the customer (self-billing)*: nothing is sent, the
+  invoice shows the new route **Not sent** with the reason, also where the
+  customer is in the Slovak mandate (§ 72 ods. 6 of the VAT Act: the
+  customer makes the invoice out, a document from us would be a second one).
+  *EDI message only*: never an e-invoice; a Slovak business set so gets a
+  warning on the contact, since an EDI message alone does not meet the
+  mandate. *E-invoice (Peppol) only* and *EDI message and e-invoice*: on
+  Peppol whatever the scope, and blocked, not quietly a PDF, without an
+  address.
+- **Send on an EDI order's invoice sends the e-invoice too.** There *Send*
+  opens the EDI dialog, which emitted the EDI message alone, so a customer
+  taking both got the e-invoice only where the company sends on posting. The
+  dialog now calls ``_edi_send_companions`` and the e-invoice goes with it,
+  unless one is already on its way or delivered.
+
+Changed (19.0.1.15.0)
+~~~~~~~~~~~~~~~~~~~~~
+
+- **How an e-invoice ended is said on the invoice.** The outcome reached the
+  EDI message only: with a delivery that failed, the message read *Error*
+  while the invoice kept Odoo's *Sent* (set once the PDF is attached, as with
+  Odoo's own Peppol) and its last chatter line still said "queued". When the
+  outbound message becomes *Done* or *Error* the invoice's chatter now says
+  so once — delivered to the customer's access point, or not delivered, with
+  the provider's reason — and the **Peppol Status** badge is red for *Error*,
+  green for *Done* and blue while the e-invoice is on its way. *Sent* keeps
+  Odoo's meaning. The colour comes from the new untranslated
+  ``peppol_status_state``, since the badge's text is the label in the user's
+  language.
+
 Changed (19.0.1.14.0)
 ~~~~~~~~~~~~~~~~~~~~~
 

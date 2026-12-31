@@ -1,7 +1,7 @@
 ---
 title: EDI — základ
 summary: Společný základ každého připojení EDI a Peppol — evidence EDI zpráv, jejich stavy, odesílání a příjem a nastavení partnerů, která sdílejí všichni poskytovatelé.
-verified: 19.0.1.12.1
+verified: 19.0.1.13.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -66,6 +66,16 @@ Na formuláři kontaktu, záložka *Nákup a Prodej*:
 | Přepsat automatické odesílání EDI (*Override EDI auto-send*) | Vypnuto (výchozí): odchozí EDI zprávy pro tohoto odběratele či dodavatele se řídí globálním nastavením poskytovatele. Zapnuto: moduly poskytovatelů zobrazí volbu pro jednotlivé doklady (*always* / *never* / *default*), která má pro tuto firmu a všechny její kontakty přednost. |
 
 GLN a další dvě pole patří poskytovatelům EDIFACT a jsou popsána [níže](#gs1).
+
+Na záložce *Účetnictví*, na firmě (její adresy a kontakty se řídí jí), pole **Výměna faktur** (*Invoice Exchange*) určuje, jak se faktury a dobropisy tohoto odběratele vyměňují elektronicky:
+
+| Výměna faktur | Co se stane |
+|---|---|
+| *(prázdné)* | Jako dosud: faktura k EDI objednávce odchází jako EDI zpráva a jako elektronická faktura tam, kde to určuje nastavení Peppol. |
+| Jen EDI zpráva | Nikdy elektronická faktura. |
+| Jen elektronická faktura (Peppol) | Žádná EDI zpráva o faktuře, ani u EDI objednávky; elektronická faktura vyžaduje modul Peppol. |
+| EDI zpráva i elektronická faktura | Obojí, se stejným číslem a údaji — pro odběratele, který v přechodném období přijímá obojí. |
+| Fakturuje odběratel (self-billing) | Odběratel vystavuje fakturu vaším jménem a pošle vám ji. Odtud neodchází nic: ani elektronická faktura, ani EDI zpráva, a *Odeslat* nabídne jen stažení. |
 
 ## Evidence zpráv {#messages}
 

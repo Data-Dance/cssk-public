@@ -42,7 +42,7 @@ _CZ_UFO_ADDR = {
     463: ("Na Jízdárně 3162/3", "709 00", "Ostrava"),
     464: ("Třída Tomáše Bati 21", "761 86", "Zlín"),
 }
-_CZ_FS_PHONE = "225 092 392"
+_CZ_FS_PHONE = "+420 225 092 392"
 
 
 def _seed_cz_tax_authorities(env):

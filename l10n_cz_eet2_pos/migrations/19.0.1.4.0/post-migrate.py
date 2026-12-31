@@ -15,6 +15,10 @@ def migrate(cr, version):
     it cannot be told from a deliberate choice and is not preserved; the
     methods changed are named in the log, and the box can be ticked again on
     one where it really is wanted.
+
+    A method with a payment terminal keeps the flag even without a journal:
+    the card is charged at the till, which is a contact payment whatever the
+    method books to.
     """
     if not version:
         return
@@ -22,6 +26,7 @@ def migrate(cr, version):
         UPDATE pos_payment_method
            SET l10n_cz_eet2_contact_payment = false
          WHERE journal_id IS NULL
+           AND COALESCE(use_payment_terminal, '') = ''
            AND l10n_cz_eet2_contact_payment
      RETURNING id
     """)

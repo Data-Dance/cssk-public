@@ -1,7 +1,7 @@
 ---
 title: ePošťák — Connector (SAPI-SK 1.0)
 summary: The connection to the ePošťák access point — credentials, sending, collecting received documents, delivery status and the Peppol reachability check.
-verified: 19.0.1.3.0
+verified: 19.0.1.3.1
 family: edi_epostak_peppol#statuses
 ---
 

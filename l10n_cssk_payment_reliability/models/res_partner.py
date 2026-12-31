@@ -1,7 +1,7 @@
 # Copyright 2026 Data Dance s.r.o.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import _, fields, models
+from odoo import _, api, fields, models
 
 # Tax-reliability ratings, normalised across countries.
 CSSK_RELIABILITY = [
@@ -74,6 +74,75 @@ class ResPartner(models.Model):
         """
         self.ensure_one()
         return None
+
+    def _cssk_reliability_setup_problem(self):
+        """Why no register can be asked about this supplier, or ``False``.
+
+        Answers a question about the SETUP, not about the register: a
+        missing country module, API key or identifier. Each country provider
+        overrides it for its own suppliers and returns ``False`` once it has
+        all it needs; what reaches this base is a supplier no installed
+        provider covers. Without it a missing module looked exactly like a
+        register that did not answer: "Not checked / unavailable".
+        """
+        self.ensure_one()
+        country = self.country_id
+        if country.code in ("SK", "CZ"):
+            return _(
+                "No register module is installed for suppliers from %(country)s: "
+                "install %(module)s.",
+                country=country.name,
+                module=f"l10n_{country.code.lower()}_payment_reliability",
+            )
+        return _(
+            "The tax registers cover only Slovak and Czech suppliers; "
+            "%(partner)s is from %(country)s.",
+            partner=self.display_name,
+            country=country.name or _("no country"),
+        )
+
+    def _cssk_reliability_gap(self, snapshot):
+        """What the check stored on ``snapshot`` (a bill or a payment) is
+        missing and why, or ``False`` when both registers answered."""
+        self.ensure_one()
+        if (
+            snapshot.cssk_bank_acc_status not in (False, "unknown")
+            and snapshot.cssk_supplier_reliability
+        ):
+            return False
+        problem = self._cssk_reliability_setup_problem()
+        if problem:
+            return problem
+        return _(
+            "The register did not answer about %s. Try again later; the "
+            "server log has the details.",
+            self.display_name,
+        )
+
+    @api.model
+    def _cssk_reliability_feedback(self, records):
+        """The client action a manual check on ``records`` returns: ``True``
+        when every check got its answers, otherwise a notification saying
+        what was missing and why."""
+        gaps = []
+        for record in records:
+            gap = record.partner_id.commercial_partner_id._cssk_reliability_gap(record)
+            if gap and gap not in gaps:
+                gaps.append(gap)
+        if not gaps:
+            return True
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {
+                "type": "warning",
+                "sticky": True,
+                "title": _("Supplier reliability check incomplete"),
+                "message": " ".join(gaps),
+                # "reload" would destroy the toast with the page.
+                "next": {"type": "ir.actions.client", "tag": "soft_reload"},
+            },
+        }
 
     def _cssk_paid_account_key(self, bank_account):
         """``bank_account`` in the form the register publishes accounts in.

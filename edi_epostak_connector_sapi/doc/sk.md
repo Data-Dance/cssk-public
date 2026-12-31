@@ -1,7 +1,7 @@
 ---
 title: ePošťák — konektor (SAPI-SK 1.0)
 summary: Pripojenie k prístupovému bodu ePošťák — prihlasovacie údaje, odosielanie, vyzdvihovanie prijatých dokladov, stav doručenia a kontrola dosiahnuteľnosti v sieti Peppol.
-verified: 19.0.1.3.0
+verified: 19.0.1.3.1
 family: edi_epostak_peppol#statuses
 ---
 

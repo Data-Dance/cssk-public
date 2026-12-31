@@ -76,7 +76,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_eet2_pos``
-- **Version:** 19.0.1.4.0
+- **Version:** 19.0.1.4.1
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cz_eet2``, ``point_of_sale``

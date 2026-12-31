@@ -8,6 +8,56 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.4.2] — 2026-12-31
+-------------------------
+
+From an outside review of the published 18.0 modules; the same code is here.
+
+Security
+~~~~~~~~
+
+- **The certificate file and its password are readable by EET 2.0 managers
+  only.** Every invoicing user holds the *EET 2.0 User* group, which reads the
+  certificate model, and neither field was restricted: the menu was hidden,
+  but an RPC ``read`` returned the ``.p12`` and its password. Both fields now
+  carry the manager group, and signing reads them as superuser, so a sale
+  posted by a user without that group is sent as before.
+
+[19.0.1.4.1] — 2026-12-17
+-------------------------
+
+From a customer's test of the 17.0 port on Odoo.sh.
+
+Fixed
+~~~~~
+
+- **A certificate can be uploaded with the** ``cryptography`` **Odoo pins for
+  Python < 3.12** (3.4.8, Odoo.sh among others). Reading its validity used
+  ``not_valid_before_utc`` / ``not_valid_after_utc``, which exist only from
+  ``cryptography`` 42, so the upload failed with an ``AttributeError``.
+- **Certificate renewal through CA EET 2.0 is authorised again.** The JWT
+  carried an empty payload, which ``caeetapi_jwt.yml`` calls the minimum; the
+  CA procedure (``CAEET_postupy_zadost_certifikat_v2.pdf``) requires ``iat``
+  and ``exp`` at most five minutes apart, and the CA answered every call with
+  401 "JWT expiration is required". The token now lives four minutes.
+- **A verification-mode message is sent once.** A test that could not reach
+  the gateway, or got a temporary error, was retried by the scheduled job like
+  a sale, indefinitely (44 attempts in the reported case). It records no sale,
+  so it now ends in *Error* with the reason; *Requeue* leaves it alone. The
+  upgrade stops the ones still being retried.
+- **Testing a certificate needs the company's unit id.** It was replaced by
+  11 when empty, which made a configuration without one look ready.
+- **A back-office payment keeps the end of its name** in ``porad_cis`` when the
+  name is longer than 25 characters: the sequence is there.
+
+Changed
+~~~~~~~
+
+- The production certificate-policy arc used by the certificate warning is now
+  the one the CA's certificate policy states (``1.2.203.19122063.10.1.102``),
+  no longer an inference. The user page says which certificates to use on the
+  playground and that the shared test certificates cannot be renewed.
+
 [19.0.1.4.0] — 2026-12-03
 -------------------------
 

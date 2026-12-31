@@ -127,7 +127,7 @@ Module facts
 ============
 
 - **Technical name:** ``partner_autocomplete_dispatcher``
-- **Version:** 19.0.1.3.0
+- **Version:** 19.0.1.3.1
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``partner_autocomplete``, ``web``

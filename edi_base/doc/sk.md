@@ -1,7 +1,7 @@
 ---
 title: EDI — základ
 summary: Spoločný základ každého pripojenia EDI a Peppol — evidencia EDI správ, ich stavy, odosielanie a prijímanie a nastavenia partnerov, ktoré zdieľajú všetci poskytovatelia.
-verified: 19.0.1.12.1
+verified: 19.0.1.13.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -67,6 +67,16 @@ Na formulári kontaktu, záložka *Predaj a nákup*:
 
 GLN a ďalšie dve polia patria poskytovateľom EDIFACT a sú opísané
 [nižšie](#gs1).
+
+Na záložke *Účtovníctvo*, na firme (jej adresy a kontakty sa riadia ňou), pole **Výmena faktúr** (*Invoice Exchange*) určuje, ako sa faktúry a dobropisy tohto odberateľa vymieňajú elektronicky:
+
+| Výmena faktúr | Čo sa stane |
+|---|---|
+| *(prázdne)* | Ako doteraz: faktúra k EDI objednávke odchádza ako EDI správa a ako elektronická faktúra tam, kde to určuje nastavenie Peppol. |
+| Len EDI správa | Nikdy elektronická faktúra. |
+| Len elektronická faktúra (Peppol) | Žiadna EDI správa o faktúre, ani pri EDI objednávke; elektronická faktúra vyžaduje modul Peppol. |
+| EDI správa aj elektronická faktúra | Oboje, s rovnakým číslom a údajmi — pre odberateľa, ktorý v prechodnom období prijíma oboje. |
+| Fakturuje odberateľ (samofakturácia) | Odberateľ vyhotovuje faktúru vo vašom mene a pošle vám ju. Odtiaľto neodchádza nič: ani elektronická faktúra, ani EDI správa, a *Odoslať* ponúkne len stiahnutie. |
 
 ## Evidencia správ {#messages}
 

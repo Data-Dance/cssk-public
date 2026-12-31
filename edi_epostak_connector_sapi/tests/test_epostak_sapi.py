@@ -189,6 +189,7 @@ class TestEpostakSapi(TransactionCase):
             "send_failed": "error",
             "delivery_failed": "error",
             "validation_failed": "error",
+            "recipient_not_found": "error",
             "queued": "sent",
             "sent": "sent",
             "something_new": "sent",
@@ -211,6 +212,72 @@ class TestEpostakSapi(TransactionCase):
         )
         self.assertEqual(msg.state, "error")
         self.assertIn("BR-CO-10 violated", msg.error_message)
+
+    def _recipient_not_found_answer(self, status="recipient_not_found"):
+        """GET /documents/{id}/status for a buyer with no Peppol address,
+        shaped as ePošťák's production API answers it (identifiers made up)."""
+        detail = ("Príjemca 0245:1234567890 nie je zaregistrovaný v produkčnej "
+                  "Peppol sieti. Faktúru sme neodoslali.")
+        return {
+            "id": "00000000-0000-4000-8000-000000000001",
+            "status": status,
+            "receiverPeppolId": "0245:1234567890",
+            "statusHistory": [{"status": status, "detail": detail}],
+            "tdd": {"status": "not_started"},
+            "deliveryFailure": {
+                "code": "participant_not_found",
+                "message": "Recipient is not registered in the Peppol network.",
+                "errorCode": "PEPPOL_RECIPIENT_NOT_REGISTERED",
+                "detail": detail,
+            },
+            "deliveredAt": None,
+        }
+
+    def test_status_recipient_not_found_is_an_error(self):
+        """An invoice to a buyer without a Peppol address was shown as Sent
+        for ever: ePošťák answers recipient_not_found, which the mapping did
+        not know. It is an error, with the code and ePošťák's explanation."""
+        msg = self._message("no-recipient.xml")
+        msg.write({"state": "sent", "provider_interchange_id": "doc_5"})
+        self.connector._apply_status(msg, self._recipient_not_found_answer())
+        self.assertEqual(msg.state, "error")
+        self.assertEqual(msg.blocking_level, "error")
+        self.assertIn("recipient_not_found", msg.error_message)
+        self.assertIn("PEPPOL_RECIPIENT_NOT_REGISTERED", msg.error_message)
+        self.assertIn("nie je zaregistrovaný", msg.error_message)
+
+    def test_status_delivery_failure_wins_over_an_unknown_status(self):
+        """A failure ePošťák explains in deliveryFailure is a failure whatever
+        the status word, so the next new word cannot strand a message."""
+        msg = self._message("new-failure-word.xml")
+        msg.write({"state": "sent", "provider_interchange_id": "doc_6"})
+        self.connector._apply_status(
+            msg, self._recipient_not_found_answer(status="permanent_failed"))
+        self.assertEqual(msg.state, "error")
+        self.assertIn("permanent_failed", msg.error_message)
+
+    def test_status_delivery_failure_as_text_or_empty(self):
+        """A bare string is still a failure; null or {} is none."""
+        msg = self._message("failure-text.xml")
+        msg.write({"state": "sent", "provider_interchange_id": "doc_7"})
+        self.connector._apply_status(
+            msg, {"status": "queued", "deliveryFailure": "line\nbroken"})
+        self.assertEqual(msg.state, "error")
+        self.assertNotIn("\n", msg.error_message)
+        for empty in (None, {}):
+            msg = self._message("no-failure-%s.xml" % bool(empty is None))
+            msg.write({"state": "sent", "provider_interchange_id": "doc_8"})
+            self.connector._apply_status(
+                msg, {"status": "queued", "deliveryFailure": empty})
+            self.assertEqual(msg.state, "sent")
+
+    def test_status_delivered_is_done_even_with_a_stale_failure(self):
+        """Delivered is proof; a leftover failure block must not undo it."""
+        msg = self._message("delivered-late.xml")
+        msg.write({"state": "sent", "provider_interchange_id": "doc_9"})
+        answer = self._recipient_not_found_answer(status="delivered")
+        self.connector._apply_status(msg, answer)
+        self.assertEqual(msg.state, "done")
 
     def test_status_is_matched_despite_padding_and_case(self):
         """The two API surfaces disagree on case (SENT/DELIVERED vs

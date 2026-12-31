@@ -269,6 +269,7 @@ class CsskCashJournalLine(models.Model):
         for money_line in money_lines:
             vals += self._cssk_money_row_vals(money_line)
         vals += self._cssk_non_cash_row_vals(company, date_from, date_to)
+        vals += self._cssk_setoff_row_vals(company, date_from, date_to)
         return vals
 
     # -- the money -----------------------------------------------------
@@ -541,7 +542,10 @@ class CsskCashJournalLine(models.Model):
         tax_on = {}      # base line -> VAT share folded into it
         folded = set()
         for tax_line, tax_share in parts:
-            if tax_line.display_type != "tax" or not tax_line.tax_line_id:
+            if tax_line.display_type != "tax" or not tax_line.tax_line_id \
+                    or self._cssk_is_cost_tax(tax_line):
+                # VAT with no right to deduct is an expense of its own
+                # account's category, not VAT riding on another row.
                 continue
             targets = [
                 (other, share) for other, share in parts
@@ -674,7 +678,7 @@ class CsskCashJournalLine(models.Model):
             allocated += share
             if documents:
                 rows += self._cssk_split_document(
-                    counterpart, share, kind, base)
+                    counterpart, share, kind, base, paying_line=line)
             else:
                 rows += self._cssk_expand(
                     counterpart, share, self._cssk_kind(counterpart), base,
@@ -747,15 +751,26 @@ class CsskCashJournalLine(models.Model):
             matched.setdefault(credit_id, []).append(debit_id)
         return matched
 
-    def _cssk_split_document(self, term_line, amount, kind, base):
+    def _cssk_split_document(self, term_line, amount, kind, base,
+                             paying_line=None):
         """Split ``amount`` paid on one document across that document's lines.
 
         **How the payment divides between base and VAT is the company's
         choice**, set once in its internal directive and kept for the whole
-        year, the same way for income and expenses. All three models a
-        cooperating accountant confirmed as permissible are implemented in
+        year, the same way for income and expenses (SK opatrenie
+        MF/27076/2007-74, § 19 ods. 5). All three models a cooperating
+        accountant confirmed as permissible are implemented in
         ``_cssk_split_base_and_tax``: pro rata (Odoo's own convention, and the
         default here), VAT first (POHODA's), and base first.
+
+        **A part payment is split by what the document had settled before
+        it** (``_cssk_document_settlement``), which is why ``paying_line`` — the
+        receivable or payable line of the payment — is passed in. Splitting
+        each payment against the whole document, as this did until 19.0.1.6.3,
+        is only right for the first one: an invoice of 1 000 + 230 paid as 600
+        and 630 under "VAT first" booked the 230 of VAT twice and 770 of base.
+        A credit note matched to the document is not a payment: it makes the
+        document smaller, base and VAT alike.
 
         **Across the document's lines the split is always pro rata**, because
         the directive governs the base-versus-VAT question, not which of five
@@ -768,15 +783,7 @@ class CsskCashJournalLine(models.Model):
         """
         document = term_line.move_id
         currency = term_line.company_currency_id
-        base_lines = document.line_ids.filtered(
-            lambda line: line.display_type in BASE_DISPLAY_TYPES)
-        tax_lines = document.line_ids.filtered(
-            lambda line: line.display_type == "tax")
-        # Signed sums, for the same reason ``_cssk_allocate`` uses them: a
-        # document carrying a deduction is worth the net, and its base and VAT
-        # shares of the payment have to be measured against that net.
-        total_base = abs(sum(line.balance for line in base_lines))
-        total_tax = abs(sum(line.balance for line in tax_lines))
+        base_lines, total_base, total_tax = self._cssk_document_totals(document)
         gross = total_base + total_tax
 
         if not gross or not total_base:
@@ -789,10 +796,27 @@ class CsskCashJournalLine(models.Model):
                   document.display_name),
             )]
 
+        credited_base, credited_tax, settled = self._cssk_document_settlement(
+            term_line, paying_line)
+        # Each floored at zero on its own: a credit note for the goods at the
+        # higher rate only takes back more VAT than its share of the invoice.
+        open_base = max(currency.round(total_base - credited_base), 0.0)
+        open_tax = max(currency.round(total_tax - credited_tax), 0.0)
+        if open_base + open_tax > 0:
+            # Otherwise the credit notes are worth the whole document, and
+            # there is nothing left to measure the payment against but the
+            # document as it was issued.
+            total_base, total_tax = open_base, open_tax
+
         base_amount, tax_amount = self._cssk_split_base_and_tax(
-            document.company_id, amount, total_base, total_tax, currency)
+            document.company_id, amount, total_base, total_tax, currency,
+            settled=settled)
         base_parts = dict(self._cssk_allocate(base_lines, base_amount, currency))
-        tax_parts = dict(self._cssk_allocate(base_lines, tax_amount, currency))
+        # The VAT rides on what was bought, not on the non-deductible VAT.
+        vat_carriers = base_lines.filtered(
+            lambda line: line.display_type != "tax") or base_lines
+        tax_parts = dict(
+            self._cssk_allocate(vat_carriers, tax_amount, currency))
 
         rows = []
         for line in base_lines:
@@ -812,8 +836,138 @@ class CsskCashJournalLine(models.Model):
         return rows
 
     @api.model
+    def _cssk_is_cost_tax(self, line):
+        """Is this tax line VAT that was not deducted, i.e. an expense?
+
+        Only VAT posted to the VAT account (343) goes to the book's VAT column.
+        A tax line on an **income or expense account** is part of what was
+        bought (SK opatrenie MF/27076/2007-74, § 19 ods. 2: VAT without a right
+        to deduct is part of the price) and takes the category of that account:
+
+        * the tax distribution names **no account** for the part — Odoo posts
+          it on the account of the purchase, so it joins the purchase's column;
+        * the distribution names **an expense account of its own** — the
+          non-deductible part under a coefficient, which § 19 ods. 4 puts among
+          the ostatné výdavky (§ 4 ods. 6 písm. e) šiesty bod), or the private
+          half of a car, an expense outside the tax base. The accountant says
+          which by the category of that account; the module does not need to
+          know which paragraph applies.
+
+        Read off the account rather than ``use_in_tax_closing``: the flag is
+        set by an onchange in the form and stays at its default on a tax
+        loaded from data.
+        """
+        return (
+            line.display_type == "tax"
+            and line.account_id.internal_group in ("income", "expense")
+        )
+
+    @api.model
+    def _cssk_document_totals(self, document):
+        """``(base_lines, total_base, total_tax)`` of one document.
+
+        Signed sums, for the same reason ``_cssk_allocate`` uses them: a
+        document carrying a deduction is worth the net, and its base and VAT
+        shares of a payment have to be measured against that net.
+
+        **VAT that is not deducted belongs to the base** (``_cssk_is_cost_tax``),
+        as a line of its own with the category of its own account. So it is
+        also split with the base, not with the VAT, when the document is paid
+        in parts.
+        """
+        cost_tax_lines = document.line_ids.filtered(self._cssk_is_cost_tax)
+        base_lines = document.line_ids.filtered(
+            lambda line: line.display_type in BASE_DISPLAY_TYPES
+        ) | cost_tax_lines
+        tax_lines = document.line_ids.filtered(
+            lambda line: line.display_type == "tax") - cost_tax_lines
+        return (
+            base_lines,
+            abs(sum(line.balance for line in base_lines)),
+            abs(sum(line.balance for line in tax_lines)),
+        )
+
+    @api.model
+    def _cssk_document_settlement(self, term_line, paying_line):
+        """What the document of ``term_line`` had settled before ``paying_line``.
+
+        Returns ``(credited_base, credited_tax, settled)``, all in company
+        currency:
+
+        ``credited_base``, ``credited_tax``
+            the part of the document taken back by **credit notes** (or any
+            other invoice-type document) matched to it, divided between base
+            and VAT in the proportion of the credit note itself. Whenever they
+            were matched: a credit note changes what the document is worth, not
+            the order in which it was paid.
+        ``settled``
+            everything else matched to the document **earlier than this
+            payment** — other payments, and settlements that moved no money (a
+            set-off entry, a write-off, an exchange difference). Without
+            ``paying_line`` it is 0, i.e. the payment is taken as the first.
+
+        The document is taken whole: with payment terms in instalments, the
+        directive's "VAT first" means the VAT of the invoice, not a third of it
+        with every instalment. So all its receivable and payable lines are
+        read, and the lines of one payment matched to several instalments
+        follow one another.
+
+        **Earlier means by date, then by the order of entry** (the id of the
+        paying line; the instalment's id for one payment over several
+        instalments). The date, because that is the order the book itself is
+        kept in ("v časovom slede"); the line's id rather than the
+        reconciliation's, because it survives an unreconcile and a new match.
+        The search is deliberately **not** limited to the period being
+        regenerated or to the start of the book: a payment of last year settled
+        its part of the VAT then.
+
+        The consequence is to be known: a payment entered later with an earlier
+        date changes the split of those after it, and their periods have to be
+        regenerated to show it.
+        """
+        document = term_line.move_id
+        currency = term_line.company_currency_id
+        term_lines = term_line | document.line_ids.filtered(
+            lambda line: line.account_id.account_type in (
+                "asset_receivable", "liability_payable"))
+        self.env["account.partial.reconcile"].flush_model(
+            ["debit_move_id", "credit_move_id", "amount"])
+        self.env.cr.execute(SQL(
+            """
+            SELECT p.debit_move_id, p.credit_move_id, SUM(p.amount)
+              FROM account_partial_reconcile p
+             WHERE p.debit_move_id IN %(ids)s OR p.credit_move_id IN %(ids)s
+             GROUP BY p.debit_move_id, p.credit_move_id
+             ORDER BY p.debit_move_id, p.credit_move_id
+            """,
+            ids=tuple(term_lines.ids),
+        ))
+        term_ids = set(term_lines.ids)
+        here = paying_line and (paying_line.date, paying_line.id, term_line.id)
+        credited_base = credited_tax = settled = 0.0
+        for debit_id, credit_id, amount in self.env.cr.fetchall():
+            if debit_id in term_ids and credit_id in term_ids:
+                continue  # the document's own lines against each other
+            term_id, other_id = (debit_id, credit_id) \
+                if debit_id in term_ids else (credit_id, debit_id)
+            other = self.env["account.move.line"].browse(other_id)
+            if other.move_id.is_invoice(include_receipts=True):
+                _lines, other_base, other_tax = self._cssk_document_totals(
+                    other.move_id)
+                if other_base + other_tax:
+                    part_tax = currency.round(
+                        amount * other_tax / (other_base + other_tax))
+                    credited_tax += part_tax
+                    credited_base += amount - part_tax
+                    continue
+            if here and (other.date, other.id, term_id) < here:
+                settled += amount
+        return (currency.round(credited_base), currency.round(credited_tax),
+                currency.round(settled))
+
+    @api.model
     def _cssk_split_base_and_tax(self, company, amount, total_base, total_tax,
-                                 currency):
+                                 currency, settled=0.0):
         """Divide one payment between the tax base and the VAT.
 
         Returns ``(base_amount, tax_amount)`` adding up to ``amount``. The model
@@ -823,10 +977,17 @@ class CsskCashJournalLine(models.Model):
             each in the proportion it has on the document. Odoo's own
             convention, and the default.
         ``vat_first``
-            the payment settles the whole VAT before anything reaches the base
+            the payments settle the whole VAT before anything reaches the base
             — what POHODA does.
         ``base_first``
             the mirror of it.
+
+        ``settled`` is what the document had settled before this payment. The
+        payment gets **the difference between the document's split after it and
+        before it**, so the parts of all payments add up to the document's base
+        and VAT exactly — under "VAT first" the second payment finds the VAT
+        already paid and goes to the base. Pro rata is computed the same way,
+        so its rounding cannot drift by a cent over many part payments either.
 
         A payment of the full amount gives the same answer under all three, so
         the choice only shows on a part payment — which is why the statute lets
@@ -835,15 +996,21 @@ class CsskCashJournalLine(models.Model):
         """
         model = company.cssk_cash_partial_allocation or "prorata"
         gross = total_base + total_tax
-        if model == "vat_first":
-            tax_amount = min(amount, total_tax)
-            base_amount = currency.round(amount - tax_amount)
-            return base_amount, currency.round(tax_amount)
-        if model == "base_first":
-            base_amount = min(amount, total_base)
-            tax_amount = currency.round(amount - base_amount)
-            return currency.round(base_amount), tax_amount
-        base_amount = currency.round(amount * total_base / gross)
+        # More settled than the document is worth (an overpayment, an exchange
+        # difference): this payment still has to be attributed in full, so it
+        # is measured against the end of the document.
+        settled = currency.round(max(0.0, min(settled, gross - amount)))
+
+        def base_of(paid):
+            """The base settled by the first ``paid`` of the document."""
+            if model == "vat_first":
+                return paid - min(paid, total_tax)
+            if model == "base_first":
+                return min(paid, total_base)
+            return currency.round(paid * total_base / gross) if gross else paid
+
+        base_amount = currency.round(
+            base_of(settled + amount) - base_of(settled))
         return base_amount, currency.round(amount - base_amount)
 
     # -- row builders --------------------------------------------------
@@ -1070,6 +1237,119 @@ class CsskCashJournalLine(models.Model):
                 "source_move_id": line.move_id.id,
                 "source_move_line_id": line.id,
             })
+        return vals
+
+    # -- set-offs ------------------------------------------------------
+
+    @api.model
+    def _cssk_setoff_row_date(self, company, move):
+        """The date a set-off entry is written into the book, or ``None``.
+
+        ``None`` means set-offs make no rows, which is the default: when a
+        set-off of a receivable against a payable becomes income and expense
+        is a rule of each country's single-entry bookkeeping, so the country
+        module says so (Slovakia: at the closing, § 14 ods. 7 of the
+        opatrenie).
+
+        A date later than the end of the accounting period the set-off falls
+        in is not supported: ``_cssk_setoff_row_vals`` looks for set-offs from
+        the start of the period that the regenerated window begins in.
+        """
+        return None
+
+    @api.model
+    def _cssk_setoff_moves(self, company, date_from, date_to):
+        """Entries that set a receivable off against a payable.
+
+        Recognised by what they are made of: a posted journal entry — not an
+        invoice — **all of whose lines are on receivable and payable accounts,
+        with both kinds present**. That is the "321 / 311" internal document
+        which *Accounting → Reconcile* writes when a customer invoice and a
+        vendor bill are matched together, and what a netting module writes.
+
+        A write-off or an exchange difference has a line on a result account
+        and a payment has one on a money account, so neither qualifies. An
+        entry moving a receivable from one receivable account to another is
+        not a set-off either: nothing was settled by it.
+
+        A set-off that was **reversed** is left out together with its
+        reversal: the two cancel, and the documents are open again.
+        """
+        types = ("asset_receivable", "liability_payable")
+        lines = self.env["account.move.line"].search([
+            ("company_id", "=", company.id),
+            ("parent_state", "=", "posted"),
+            ("date", ">=", date_from),
+            ("date", "<=", date_to),
+            ("move_id.move_type", "=", "entry"),
+            ("account_id.account_type", "in", types),
+        ])
+        return lines.move_id.filtered(
+            lambda move: set(move.line_ids.filtered("balance").mapped(
+                "account_id.account_type")) == set(types)
+            and not move.reversed_entry_id
+            and not move.reversal_move_ids.filtered(
+                lambda reversal: reversal.state == "posted")
+        ).sorted(lambda move: (move.date, move.id))
+
+    @api.model
+    def _cssk_setoff_row_vals(self, company, date_from, date_to):
+        """Non-cash rows for receivables and payables settled by set-off.
+
+        A set-off moves no money, so nothing above sees it; yet the receivable
+        it extinguished was income and the payable an expense. Each side of the
+        set-off entry is followed to the documents it is matched with and
+        split exactly as a payment of that amount on that day would be
+        (``_cssk_split_document``): same categories, same partial-allocation
+        model, and in its place among the document's payments by the date of
+        the set-off — whenever the row itself is dated.
+
+        Two things differ from a payment:
+
+        * **only the base is written.** The row records what enters the tax
+          base; the VAT share of the set-off amount is worked out (it has to
+          be, to find the base) and left out. For the same reason a part in a
+          category outside the tax base makes no row.
+        * the row is **non-cash** and carries the set-off entry as its
+          document, so the book says where it came from.
+        """
+        search_from = company.compute_fiscalyear_dates(date_from)["date_from"]
+        start = company.cssk_cash_journal_start
+        if start and search_from < start:
+            search_from = start
+        vals = []
+        for move in self._cssk_setoff_moves(company, search_from, date_to):
+            row_date = self._cssk_setoff_row_date(company, move)
+            if not row_date or not date_from <= row_date <= date_to:
+                continue
+            for line in move.line_ids.filtered("balance"):
+                base = {
+                    "company_id": company.id,
+                    "date": row_date,
+                    "ref": move.name,
+                    "label": line.name or move.ref or "",
+                    "partner_id": line.partner_id.id,
+                    "payment_kind": "none",
+                    "move_id": move.id,
+                    "move_line_id": line.id,
+                }
+                kind = self._cssk_kind(line)
+                for counterpart, share in self._cssk_matched_amounts(
+                        line, exclude=set()):
+                    for row in self._cssk_split_document(
+                            counterpart, share, kind, base, paying_line=line):
+                        row.update({
+                            "non_cash": True,
+                            "money_direction": "none",
+                            "payment_kind": "none",
+                            "amount_tax": 0.0,
+                        })
+                        if not row["amount"]:
+                            continue
+                        if not row.get("taxable") \
+                                and not row.get("needs_review"):
+                            continue
+                        vals.append(row)
         return vals
 
     # -- numbering -----------------------------------------------------

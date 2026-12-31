@@ -8,6 +8,17 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Fixed
+~~~~~
+
+- **Phone number of the tax offices in international form** (19.0.1.6.1):
+  the regional offices carry the tax administration's information line as
+  ``+420 225 092 392`` where the seed had ``225 092 392``. The upgrade
+  rewrites an existing office only while its number is still the seeded one.
+  The offices and their territorial workplaces are companies in the address
+  book, with ``l10n_cssk_core`` 19.0.1.33.1. Not yet on 18.0.
+
+
 Added
 ~~~~~
 

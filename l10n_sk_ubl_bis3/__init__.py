@@ -14,8 +14,14 @@ def adopt_dic_participants(env):
     a hand-set endpoint is left alone.
     """
     candidates = env["res.partner"].with_context(active_test=False).search(
-        [("peppol_eas", "=", "9950"), ("country_id.code", "=", "SK"),
+        [("peppol_eas", "in", ("9950", "0245")), ("country_id.code", "=", "SK"),
          ("l10n_sk_dic", "!=", False)]
+    )
+    # On 0245 only the partners Odoo 18.0's mapping put there with the IČO
+    # ('0245': 'company_registry', corrected by odoo/odoo#275798); one on
+    # 0245 + its DIČ is done, and any other endpoint was typed.
+    candidates = candidates.filtered(
+        lambda p: p.peppol_eas == "9950" or p._l10n_sk_endpoint_is_old_ico()
     )
     return candidates, candidates.action_l10n_sk_adopt_dic_participant()
 

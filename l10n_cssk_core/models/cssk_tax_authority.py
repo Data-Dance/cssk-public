@@ -62,6 +62,15 @@ class CSSKTaxAuthority(models.Model):
         for rec in self:
             rec.child_authority_count = len(rec.child_authority_ids)
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        # A tax office is an organisation. Left to the partner's default, its
+        # address book entry was an individual.
+        for vals in vals_list:
+            if not vals.get("partner_id"):
+                vals.setdefault("is_company", True)
+        return super().create(vals_list)
+
     _uniq_code_per_country = models.Constraint(
         "UNIQUE(country_code, code)",
         "The tax-authority code must be unique per country.",

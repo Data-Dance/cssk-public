@@ -62,9 +62,10 @@ class AccountMove(models.Model):
         )
 
     def action_cssk_check_reliability(self):
-        for move in self.filtered(lambda m: m._cssk_is_reliability_relevant()):
+        relevant = self.filtered(lambda m: m._cssk_is_reliability_relevant())
+        for move in relevant:
             move._cssk_run_reliability_check()
-        return True
+        return self.env["res.partner"]._cssk_reliability_feedback(relevant)
 
     def _cssk_run_reliability_check(self):
         """Look up the supplier's registered accounts + reliability and store

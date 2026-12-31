@@ -6,7 +6,7 @@
     "author": "Data Dance s.r.o.",
     "website": "https://www.datadance.eu",
     "category": "Accounting/Localizations/Point of Sale",
-    "version": "19.0.1.4.0",
+    "version": "19.0.1.4.2",
     "license": "AGPL-3",
     "depends": [
         "l10n_cz_eet2",
@@ -20,6 +20,7 @@
     "assets": {
         "point_of_sale._assets_pos": [
             "l10n_cz_eet2_pos/static/src/overrides/components/**/*",
+            "l10n_cz_eet2_pos/static/src/overrides/models/**/*",
             "l10n_cz_eet2_pos/static/src/overrides/utils/**/*",
         ],
     },

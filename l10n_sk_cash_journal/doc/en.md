@@ -1,7 +1,7 @@
 ---
 title: Slovakia — Peňažný denník (cash journal)
 summary: The Slovak cash journal — the categories of opatrenie MF/27076/2007-74, the Slovak chart mapped onto them, the peňažný denník in its statutory layout, and the figures for DPFO typ B.
-verified: 19.0.1.1.2
+verified: 19.0.1.2.0
 ---
 
 ## What it is for {#purpose}
@@ -107,7 +107,10 @@ The names are the statute's own terms and stay in Slovak in every language.
 company prints the book in the statutory grid:
 
 - **Pokladnica**, **Banka**, **Priebežné položky** and **DPH**, each with a
-  *príjem* and a *výdaj* column, showing the gross amount that moved;
+  *príjem* and a *výdaj* column, showing the gross amount that moved. A
+  priebežná položka stands opposite its money (§ 4 ods. 3 of the measure):
+  cash taken from the till for the bank is a *výdaj* of Pokladnica and a
+  *príjem* of Priebežné položky, and its arrival at the bank the reverse;
 - the breakdown columns — Predaj tovaru, Predaj výrobkov a služieb, Ostatné
   príjmy, Príjmy neovplyvňujúce ZD, Zásoby, Služby, Mzdy, Poistné a príspevky,
   Sociálny fond, Ostatné výdavky, Výdavky neovplyvňujúce ZD — showing the
@@ -123,6 +126,19 @@ accounts, so it is right both before and after bank statements are imported.
 Choosing **Spreadsheet** gives the same grid as the first sheet,
 *Peňažný denník*, followed by the flat row list and the totals per category.
 
+### Vzájomné zápočty {#set-offs}
+
+A set-off of a receivable against a payable is written at the closing
+(§ 14 ods. 7 of the measure): on the last day of the accounting period, a
+non-cash *príjem zo započítanej pohľadávky* and a non-cash *výdavok zo
+započítaného záväzku*, in the columns a payment of those documents would
+stand in. Only the part that enters the tax base is written, without VAT; it
+is found by the *Partial Payment Allocation* setting, taking the set-off in
+its place among the payments by the date of the agreement. The row names the
+internal document of the set-off. Record the set-off by matching the invoice
+and the bill in *Accounting → Reconcile*, then generate the period that
+contains the year end.
+
 ## DPFO typ B figures {#dpfo}
 
 *Accounting → Accounting → Cash Journal → DPFO typ B — údaje z denníka*:
@@ -132,7 +148,7 @@ choose the period (the current year by default) and click **Vypočítať**.
 |---|---|
 | Tabuľka 1 | r. 2 (and other § 6 rows if a category carries their code), each as two figures: stĺpec 1 príjmy and stĺpec 2 výdavky; **r. 10** príjmy spolu and výdavky spolu — only rows that affect the tax base, non-cash rows included; *Základ dane* = the difference |
 | Tabuľka 1a (tax records) / 1b (flat-rate) | balances at the start and end of the period from the ledger: nehmotný majetok, hmotný majetok (net of accumulated depreciation), zásoby (class 1), pohľadávky (31x), záväzky (32x, as a positive amount), finančný majetok (21x, 22x, 25x, 26x). With the regime set to flat-rate expenses only zásoby and pohľadávky are shown, as tabuľka 1b. |
-| Kontrola | VAT in received and in paid payments; priebežné položky in − out, which should be close to zero at year end |
+| Kontrola | VAT in received and in paid payments; priebežné položky príjem − výdaj, which should be close to zero at year end |
 
 If any row of the period needs review, a warning says the figures are
 incomplete. The figures are for checking and typing into the return; no XML is

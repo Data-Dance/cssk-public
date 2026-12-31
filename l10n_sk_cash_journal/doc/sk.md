@@ -1,7 +1,7 @@
 ---
 title: Slovensko — peňažný denník
 summary: Slovenský peňažný denník — členenie podľa opatrenia MF/27076/2007-74, priradenie slovenskej účtovej osnovy, peňažný denník v zákonnom usporiadaní a údaje pre DPFO typ B.
-verified: 19.0.1.1.2
+verified: 19.0.1.2.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -106,7 +106,10 @@ Pred prvou závierkou priradenie skontrolujte voči vlastnej osnove a s
 pri slovenskej spoločnosti denník v zákonnom usporiadaní:
 
 - **Pokladnica**, **Banka**, **Priebežné položky** a **DPH**, každé so stĺpcom
-  *príjem* a *výdaj*, s hrubou sumou, ktorá sa pohla;
+  *príjem* a *výdaj*, s hrubou sumou, ktorá sa pohla. Priebežná položka stojí
+  oproti peniazom (§ 4 ods. 3 opatrenia): hotovosť odvedená z pokladnice do
+  banky je *výdaj* pokladnice a *príjem* priebežných položiek, jej pripísanie
+  v banke naopak;
 - stĺpce členenia — Predaj tovaru, Predaj výrobkov a služieb, Ostatné príjmy,
   Príjmy neovplyvňujúce ZD, Zásoby, Služby, Mzdy, Poistné a príspevky,
   Sociálny fond, Ostatné výdavky, Výdavky neovplyvňujúce ZD — so sumou bez DPH;
@@ -122,6 +125,18 @@ importom výpisov aj po ňom.
 
 Výstup **Tabuľka** obsahuje tú istú mriežku ako prvý hárok *Peňažný denník*,
 za ním zoznam riadkov a súčty za kategórie.
+
+### Vzájomné zápočty {#set-offs}
+
+Vzájomný zápočet pohľadávky a záväzku sa zapíše pri uzávierke (§ 14 ods. 7
+opatrenia): k poslednému dňu účtovného obdobia nepeňažný *príjem zo
+započítanej pohľadávky* a nepeňažný *výdavok zo započítaného záväzku*,
+v stĺpcoch, v ktorých by stála úhrada týchto dokladov. Zapíše sa len časť,
+ktorá vstupuje do základu dane, bez DPH; určí sa podľa nastavenia *Rozdelenie
+čiastočnej úhrady*, pričom zápočet má medzi úhradami miesto podľa dátumu
+dohody. Riadok uvádza interný doklad zápočtu. Zápočet zaevidujte spárovaním
+odoslanej a prijatej faktúry v *Účtovníctvo → Párovanie* a potom vygenerujte
+obdobie, v ktorom je koniec roka.
 
 ## Údaje pre DPFO typ B {#dpfo}
 

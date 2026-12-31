@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ePošťák — elektronická fakturácia Peppol</title>
 <meta name="cssk-guide-topic" content="edi">
-<meta name="cssk-guide-order" content="2">
+<meta name="cssk-guide-order" content="3">
 <meta name="cssk-guide-country" content="sk">
 <style>
 body{margin:0;background:#fff;color:#1f2328;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -217,7 +217,7 @@ rovnako znova), alebo je služba dočasne nedostupná.</p>
 </tr>
 <tr>
 <td>Error</td>
-<td>odoslanie zlyhalo alebo ePošťák hlási doklad ako <em>rejected</em> (odmietnutý), <em>send failed</em>, <em>delivery failed</em> (doručenie zlyhalo) či <em>validation failed</em> (neprešiel kontrolou); <em>Error Details</em> obsahuje „ePošťák status: …“ s dôvodom od ePošťáka</td>
+<td>odoslanie zlyhalo alebo ePošťák hlási doklad ako <em>rejected</em> (odmietnutý), <em>send failed</em>, <em>delivery failed</em> (doručenie zlyhalo), <em>validation failed</em> (neprešiel kontrolou) či <em>recipient not found</em> (príjemca nie je v sieti), alebo vysvetľuje zlyhanie doručenia; <em>Error Details</em> obsahuje „ePošťák status: …“ s kódom chyby ePošťáka v zátvorkách a jeho dôvodom</td>
 </tr>
 </tbody>
 </table>
@@ -250,6 +250,11 @@ posiela — ako <a href="/edi_base_peppol/static/description/index_sk.html#respo
 <td><em>Error</em>, kód ePošťáka (napr. kontrola dokladu)</td>
 <td>ePošťák doklad odmietol; znova zlyhá rovnako</td>
 <td>opravte faktúru alebo kontakt</td>
+</tr>
+<tr>
+<td><em>Error</em>, „ePošťák status: recipient_not_found [PEPPOL_RECIPIENT_NOT_REGISTERED]“</td>
+<td>Peppol adresa odberateľa nie je zaregistrovaná v sieti, do ktorej ePošťák odosielal; doklad nebol doručený</td>
+<td>skontrolujte Peppol adresu odberateľa (slovenské DIČ má schému 0245); ak je správna, odberateľ ešte nie je v sieti Peppol — požiadajte ho o registráciu alebo mu faktúru doručte inak</td>
 </tr>
 <tr>
 <td><em>Queued</em>, úroveň <em>Warning</em>, dôvod v <em>Error Details</em></td>

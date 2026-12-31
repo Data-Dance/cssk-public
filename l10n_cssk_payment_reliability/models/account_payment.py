@@ -56,9 +56,10 @@ class AccountPayment(models.Model):
         )
 
     def action_cssk_check_reliability(self):
-        for payment in self.filtered(lambda p: p._cssk_is_reliability_relevant()):
+        relevant = self.filtered(lambda p: p._cssk_is_reliability_relevant())
+        for payment in relevant:
             payment._cssk_run_reliability_check()
-        return True
+        return self.env["res.partner"]._cssk_reliability_feedback(relevant)
 
     def _cssk_run_reliability_check(self):
         self.ensure_one()

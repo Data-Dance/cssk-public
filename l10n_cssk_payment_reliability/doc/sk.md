@@ -1,7 +1,7 @@
 ---
 title: CZ/SK kontrola spoľahlivosti dodávateľa
 summary: Pred úhradou dodávateľovi overí v registroch finančnej správy jeho spoľahlivosť a bankový účet, na ktorý platíte, a výsledok ponechá na faktúre a úhrade ako doklad.
-verified: 19.0.1.3.1
+verified: 19.0.1.4.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -30,7 +30,9 @@ príslušnú krajinu:
 | slovenský | [module:l10n_sk_payment_reliability](module:l10n_sk_payment_reliability) | otvorené dáta Finančnej správy SR |
 
 Bez modulu pre krajinu dodávateľa skončí každá kontrola stavom
-*Neoverené / nedostupné*, bez upozornenia.
+*Neoverené / nedostupné*, bez upozornenia. Kontrola spustená tlačidlom
+povie, prečo odpoveď nedostala: chýba modul pre krajinu dodávateľa, API
+kľúč alebo identifikátor, alebo register neodpovedal.
 
 ## Právny rámec {#legal}
 

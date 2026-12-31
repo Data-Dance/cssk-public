@@ -41,7 +41,7 @@ Messages produced in code change after the Odoo server is restarted.
 Things to know
 ================
 
-- A translation you changed yourself in the interface is **replaced** by our correction the next time translations are loaded, where we carry one for that term. Records Odoo marks as yours to edit (e-mail templates and similar data loaded once) are never touched.
+- A translation you changed yourself in the interface is **replaced** by our correction the next time translations are loaded, where we carry one for that term. Records Odoo marks as yours to edit (e-mail templates and similar data loaded once) are never touched. The one exception is a country name that Odoo stored in English as its Slovak or Czech name: that copy is replaced, any other name is kept.
 
 - Uninstalling the module leaves the corrected wording in place. To return to Odoo's own wording, reload the language in *Settings ▸ Languages* with *Overwrite Existing Terms*.
 
@@ -59,7 +59,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_translation_override``
-- **Version:** 19.0.1.7.0
+- **Version:** 19.0.1.7.1
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``base``

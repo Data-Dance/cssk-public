@@ -36,7 +36,10 @@ tracking for the run and never breaks sending.
 
 * **202 is intake, not delivery.** A successful send leaves the message in
   `sent`; only the status cron promotes it to `done` (delivered) or
-  `error` (rejected / send_failed / delivery_failed / validation_failed).
+  `error` (rejected / send_failed / delivery_failed / validation_failed /
+  recipient_not_found, or any answer carrying a `deliveryFailure` block
+  unless it says delivered; the reason and `errorCode` come from that block
+  when the top level has none).
 * **The Idempotency-Key is content-addressed** — `uuid5` over the payload
   digest, not a random UUID stored once, and deliberately not scoped by the
   record id. A retry of the same bytes presents the same key, so a send that

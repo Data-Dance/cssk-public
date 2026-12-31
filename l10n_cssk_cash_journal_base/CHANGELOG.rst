@@ -8,6 +8,58 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.7.0] — 2026-12-29
+-------------------------
+
+Added
+~~~~~
+
+- **Set-offs of a receivable against a payable can be written into the book.**
+  An entry made only of receivable and payable lines (the internal document
+  *Accounting → Reconcile* writes when an invoice and a bill are matched
+  together) is followed to the documents it settled and gives non-cash rows in
+  their categories, split like a payment of that amount on the day of the
+  set-off. Only the part that enters the tax base is written, without VAT.
+  The country module says on which date; without one no rows are made. The
+  Slovak module writes them at the closing (§ 14 ods. 7 of the opatrenie).
+
+Fixed
+~~~~~
+
+- **VAT that was not deducted went to the VAT column.** A tax line posted to
+  an income or expense account is now part of the base and takes the category
+  of that account, as a row of its own; only VAT posted to the VAT account is
+  VAT in the book (SK opatrenie MF/27076/2007-74, § 19 ods. 2 and 4). With no
+  account in the tax distribution the part sits on the account of the purchase
+  and joins its column; with an expense account of its own — the
+  non-deductible part under a coefficient, the private half of a car — the
+  category of that account decides. On a part payment it is split with the
+  base. Regenerate the periods that contain such documents.
+
+- **The second and every later part payment of a document was split as if it
+  were the first.** Under *VAT first* an invoice of 1 000 + 230 paid as 600
+  and 630 put the 230 of VAT into the book twice and only 770 into the base;
+  under *base first* the whole 1 230 went to the base and no VAT. Each payment
+  is now split by what the document had settled before it, so the payments of
+  one document add up to its base and its VAT (SK opatrenie MF/27076/2007-74,
+  § 19 ods. 5: the method is the entity's, the arithmetic has to follow it).
+  The same holds for a document payable in instalments, where every instalment
+  used to pay the whole VAT again, and for payments in different years.
+  Payments are taken by date, then in the order they were entered. *Pro rata*
+  gave the right amounts and still does; it is computed the same way now, so a
+  document paid in many parts can differ by a cent from before and adds up
+  exactly.
+- **A credit note matched to an invoice was ignored by the split.** The
+  payment of the rest was measured against the invoice as issued, so *VAT
+  first* booked the VAT of the credited part as paid. The credit note now
+  reduces the document's base and VAT, in its own proportion, before the
+  payment is split.
+
+Regenerate the cash journal for every period with part payments if the company
+uses *VAT first* or *base first*, or has invoices settled partly by a credit
+note. A payment entered later with an earlier date changes the split of the
+payments after it; regenerate their periods too.
+
 [19.0.1.6.3] — 2026-10-27
 -------------------------
 

@@ -18,8 +18,12 @@
                     decoration-info="peppol_route == 'peppol'"
                     decoration-danger="peppol_route == 'blocked'"/>
                 <field name="peppol_ir_can_respond" invisible="1"/>
+                <field name="peppol_status_state" invisible="1"/>
                 <field name="peppol_status" widget="badge"
-                    invisible="not peppol_status"/>
+                    invisible="not peppol_status"
+                    decoration-danger="peppol_status_state == 'error'"
+                    decoration-success="peppol_status_state == 'done'"
+                    decoration-info="peppol_status_state in ('ready', 'queued', 'sent')"/>
                 <field name="peppol_response" widget="badge"
                     invisible="not peppol_response"/>
                 <field name="peppol_ir_status" widget="badge"

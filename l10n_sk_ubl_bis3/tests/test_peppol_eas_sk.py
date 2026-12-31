@@ -235,6 +235,14 @@ class TestSlovakPeppolEas(TransactionCase):
         partner.l10n_sk_dic = "2020317068"
         self.assertEqual(partner.peppol_eas, '9950')
 
+    def test_an_endpoint_typed_with_the_first_dic_is_kept(self):
+        """One write that records the DIČ and types an endpoint: the move
+        afterwards must not overwrite what was typed in that very write."""
+        partner = self._stuck_on_9950()
+        partner.write({'l10n_sk_dic': "2020317068", 'peppol_endpoint': "0123456789"})
+        self.assertEqual(
+            (partner.peppol_eas, partner.peppol_endpoint), ('9950', "0123456789"))
+
     def test_a_changed_dic_does_not_move_a_deliberate_9950(self):
         """9950 set while the DIČ was already known is a decision."""
         partner = self._partner(vat="SK2020317068", l10n_sk_dic="2020317068")
@@ -279,6 +287,89 @@ class TestSlovakPeppolEas(TransactionCase):
         partner.action_l10n_sk_adopt_dic_participant()
         self.assertEqual(partner.peppol_eas, '9950')
         self.assertNotEqual(partner.peppol_endpoint, "2020317068")
+
+    def test_adopting_skips_a_dic_that_is_not_ten_digits(self):
+        """Odoo derives the DIČ from whatever the IČ DPH holds. A trailing
+        comma made the endpoint invalid and the write raised, which in the
+        install hook aborted the install; a short DIČ would pass core's check
+        and be published wrong. Both stay on 9950, and a good one beside them
+        still moves."""
+        bad = {}
+        for dic in ("2022799724,", "202367886", "20222499402"):
+            partner = self._stuck_on_9950()
+            self.env.cr.execute(
+                "UPDATE res_partner SET l10n_sk_dic = %s WHERE id = %s",
+                (dic, partner.id))
+            bad[dic] = partner
+        good = self._stuck_on_9950()
+        self.env.cr.execute(
+            "UPDATE res_partner SET l10n_sk_dic = %s WHERE id = %s",
+            ("2020317068", good.id))
+        self.env.invalidate_all()
+        moved = (good | self.env['res.partner'].concat(*bad.values())
+                 ).action_l10n_sk_adopt_dic_participant()
+        self.assertEqual(moved, good)
+        self.assertEqual(
+            (good.peppol_eas, good.peppol_endpoint), ('0245', "2020317068"))
+        for dic, partner in bad.items():
+            self.assertEqual(partner.peppol_eas, '9950', dic)
+            self.assertEqual(partner.peppol_endpoint, "SK2020317068", dic)
+
+    def test_installing_survives_a_malformed_vat_number(self):
+        """The case that rolled an install back on a customer database: an
+        IČ DPH stored as 'SK2022799724,' and the DIČ Odoo derived from it."""
+        from odoo.addons.l10n_sk_ubl_bis3 import post_init_hook
+        partner = self._stuck_on_9950()
+        self.env.cr.execute(
+            """UPDATE res_partner SET vat = 'SK2022799724,',
+                      peppol_endpoint = 'SK2022799724,',
+                      l10n_sk_dic = '2022799724,' WHERE id = %s""",
+            (partner.id,))
+        self.env.invalidate_all()
+        post_init_hook(self.env)
+        self.assertEqual(partner.peppol_eas, '9950')
+
+    def test_adopting_replaces_odoo_18s_ico_endpoint(self):
+        """Odoo 18.0 mapped 0245 to the IČO, so partners sit on 0245 + IČO.
+        That is core's derivation, not a registration: the install moves them
+        onto their DIČ. A different typed endpoint on 0245 stays."""
+        from odoo.addons.l10n_sk_ubl_bis3 import post_init_hook
+        old = self._partner(vat="SK2020317068", company_registry="36180564")
+        typed = self._partner(vat="SK2022749619", company_registry="44405006")
+        self.env.flush_all()
+        self.env.cr.execute(
+            """UPDATE res_partner SET peppol_eas = '0245',
+                      peppol_endpoint = company_registry,
+                      l10n_sk_dic = SUBSTRING(vat FROM 3)
+                WHERE id IN %s""", ((old.id, typed.id),))
+        self.env.cr.execute(
+            "UPDATE res_partner SET peppol_endpoint = '0123456789' WHERE id = %s",
+            (typed.id,))
+        self.env.invalidate_all()
+        post_init_hook(self.env)
+        self.assertEqual(
+            (old.peppol_eas, old.peppol_endpoint), ('0245', "2020317068"))
+        self.assertEqual(typed.peppol_endpoint, "0123456789")
+
+    def test_adopting_replaces_leftover_endpoints_core_derived(self):
+        """'/' (derived from a VAT number of '/'), the IČ DPH written with a
+        space, and the DIČ already under 9950 are core's leftovers, not
+        registrations: each moves onto 0245 + DIČ."""
+        for endpoint, vat in (("/", "SK2020317068"),
+                              ("SK 2020317068", "SK2020317068"),
+                              ("2020317068", "SK2020317068"),
+                              # a former VAT payer: VAT number since removed
+                              ("SK2020317068", None)):
+            partner = self._stuck_on_9950()
+            self.env.cr.execute(
+                """UPDATE res_partner SET l10n_sk_dic = '2020317068', vat = %s,
+                          peppol_endpoint = %s WHERE id = %s""",
+                (vat, endpoint, partner.id))
+            partner.invalidate_recordset()
+            partner.action_l10n_sk_adopt_dic_participant()
+            self.assertEqual(
+                (partner.peppol_eas, partner.peppol_endpoint),
+                ('0245', "2020317068"), endpoint)
 
     # -- a company is created through its partner, in two steps -------------
     # Core creates the partner without the DIČ and computes the scheme before

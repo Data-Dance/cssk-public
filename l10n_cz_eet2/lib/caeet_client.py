@@ -21,9 +21,15 @@ The API renews a *pokladní certifikát* that is still valid:
 
 Authorisation is a JWS compact token in ``Authorization: Bearer``: JOSE header
 ``{"alg": "RS256", "typ": "JWT", "x5t#S256": base64url(SHA-256(DER(cert)))}``,
-payload ``{}`` is enough, signature RS256 (PKCS#1 v1.5 + SHA-256) made with the
-private key of the certificate being renewed.  No ``x5c``: the CA finds the
-certificate by its thumbprint.
+payload ``{"iat": <now>, "exp": <now + at most 5 minutes>}``, signature RS256
+(PKCS#1 v1.5 + SHA-256) made with the private key of the certificate being
+renewed.  No ``x5c``: the CA finds the certificate by its thumbprint.
+
+The payload is NOT the ``{}`` that ``caeetapi_jwt.yml`` calls the minimum: the
+CA procedure (CAEET_postupy_zadost_certifikat_v2.pdf, "Autentizace k
+rozhraní") makes ``exp`` and ``iat`` mandatory NumericDates with ``exp``
+after ``iat`` and at most 5 minutes from it, and the live CA answers an empty
+payload with 401 "JWT expiration is required".
 
 The claim response is sensitive.  Nothing here logs request or response bodies.
 """
@@ -43,6 +49,12 @@ HOSTS = {
     "prod": "https://ca.caeet.gov.cz/api",        # "produkční prostředí"
 }
 DEFAULT_TIMEOUT = 20
+# Lifetime of a token: the CA refuses one whose ``exp`` is more than five
+# minutes after its ``iat``. ``iat`` is set a little in the past, so that a
+# clock running ahead of the CA's does not issue a token from the future,
+# and ``exp`` four minutes ahead: 270 seconds between the two.
+JWT_BACKDATE_SECONDS = 30
+JWT_LIFETIME_SECONDS = 240
 
 # Request states as the API spells them.
 INPROCESS, ISSUED, DELIVERING, FINISHED, REJECTED = (
@@ -159,12 +171,18 @@ def make_jwt(private_key, cert, claims=None):
 
     ``cert`` is the X.509 certificate matching the key: its thumbprint goes
     into the ``x5t#S256`` header, which is how the CA identifies the caller.
-    ``claims`` defaults to ``{}``, the minimum the API accepts.
+    ``claims`` defaults to ``iat`` (now less :data:`JWT_BACKDATE_SECONDS`)
+    and ``exp`` (now plus :data:`JWT_LIFETIME_SECONDS`), the minimum the CA
+    accepts.
     """
+    if claims is None:
+        now = int(datetime.now(timezone.utc).timestamp())
+        claims = {"iat": now - JWT_BACKDATE_SECONDS,
+                  "exp": now + JWT_LIFETIME_SECONDS}
     header = {"alg": "RS256", "typ": "JWT", "x5t#S256": thumbprint_s256(cert)}
     signing_input = ".".join([
         _b64url(json.dumps(header, separators=(",", ":")).encode()),
-        _b64url(json.dumps(claims or {}, separators=(",", ":")).encode()),
+        _b64url(json.dumps(claims, separators=(",", ":")).encode()),
     ])
     signature = private_key.sign(
         signing_input.encode("ascii"), padding.PKCS1v15(), hashes.SHA256())
@@ -176,8 +194,8 @@ class CaeetClient:
     """One certificate's view of the renewal API.
 
     ``certificate`` is an :class:`eet2_client.Certificate` (anything with
-    ``.private_key`` and ``.cert``).  A fresh JWT is minted per call; the token
-    carries no expiry, so there is nothing to cache.
+    ``.private_key`` and ``.cert``).  A fresh JWT is minted per call: it lives
+    four minutes, so there is nothing worth caching.
     """
 
     def __init__(self, base_url, certificate, timeout=DEFAULT_TIMEOUT):

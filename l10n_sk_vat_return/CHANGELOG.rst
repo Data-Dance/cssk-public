@@ -8,9 +8,21 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.23.1] — 2026-12-29
+--------------------------
+
 Fixed
 ~~~~~
 
+- **An upgrade no longer logs a traceback for a company whose chart lacks a
+  current rate.** A Slovak company whose chart was loaded before the 23 % rate
+  has no ``23%`` purchase tax, and ``0% NP`` (the purchase from a supplier who
+  is not a VAT payer) could not be created for it, because the tax is mapped
+  from that one. Each upgrade logged the refusal with a traceback, which a
+  hosting platform that reads the log reports as a failed upgrade and rolls
+  back. The tax is now created and mapped from the domestic taxes the company
+  does have; a missing tax group falls back to the default one. Both are
+  noted in the log as information.
 - Creating a Slovak company as an ordinary administrator no longer fails with an
   access error on its taxes, and its § 25a bad-debt taxes get r26/r27 on the
   refund legs: the steps after the chart load run as superuser, as the load does.

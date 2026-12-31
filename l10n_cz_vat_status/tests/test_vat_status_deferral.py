@@ -22,6 +22,9 @@ class TestCzVatStatusDeferral(AccountTestInvoicingCommon):
     @AccountTestInvoicingCommon.setup_country("cz")
     def setUpClass(cls):
         super().setUpClass()
+        # The messages are matched in English; pin the language so the tests
+        # also pass in a database with Slovak or Czech loaded.
+        cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
         cls.company = cls.company_data["company"]
         cls.company.vat = "CZ25663585"
         cls.company.l10n_cssk_tax_authority_id = cls.env["cssk.tax.authority"].search(

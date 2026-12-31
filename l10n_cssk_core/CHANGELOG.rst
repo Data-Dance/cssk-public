@@ -8,6 +8,16 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Fixed
+~~~~~
+
+- **A tax office is a company in the address book** (19.0.1.33.1): the
+  offices were created with the contact's default and showed as individuals.
+  A new office is created as a company, and the upgrade sets the existing
+  ones. An office created on a contact that already exists leaves that
+  contact as it is. Not yet on 18.0.
+
+
 Carry-over to 18.0
 ~~~~~~~~~~~~~~~~~~
 

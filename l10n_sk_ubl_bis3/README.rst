@@ -181,7 +181,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_sk_ubl_bis3``
-- **Version:** 19.0.3.9.0
+- **Version:** 19.0.3.9.2
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``account_edi_ubl_cii``, ``l10n_sk``, ``l10n_sk_peppol``

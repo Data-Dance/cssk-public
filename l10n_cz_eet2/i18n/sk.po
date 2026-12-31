@@ -1101,6 +1101,12 @@ msgid "Set on a negative message that reverses this sale (§ 8 ZoET)."
 msgstr "Nastavené na zápornej správe, ktorá túto tržbu stornuje (§ 8 ZoET)."
 
 #. module: l10n_cz_eet2
+#. odoo-python
+#: code:addons/l10n_cz_eet2/models/eet2_certificate.py:0
+msgid "Set the default unit id (id_jednotky) of %s in the EET 2.0 settings before testing a certificate: it is the evidence unit number assigned in DIS+."
+msgstr "Pred testom certifikátu vyplňte v nastavení EET 2.0 predvolené ID evidenčnej jednotky (id_jednotky) spoločnosti %s: je to číslo evidenčnej jednotky pridelené v DIS+."
+
+#. module: l10n_cz_eet2
 #: model:ir.model.fields,field_description:l10n_cz_eet2.field_l10n_cz_eet2_transaction__state
 msgid "State"
 msgstr "Stav"

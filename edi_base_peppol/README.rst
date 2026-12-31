@@ -100,6 +100,10 @@ Every customer invoice and credit note shows how it goes out: a badge in the for
      - goes out the usual way (email, print); Peppol does not apply
    * - Peppol, but blocked
      - should go through Peppol but cannot: a Peppol address is missing
+   * - Not sent
+     - nothing goes out on any channel: the customer issues the invoice itself (self-billing)
+
+The contact's **Invoice Exchange** (see EDI Base) is asked before everything below. *Invoiced by the customer (self-billing)* → **Not sent**, whatever the company's settings: the customer makes the invoice out in your name (§ 72 ods. 6 of the VAT Act), so a document from here would be a second invoice for the one supply. *EDI message only* → **PDF**, never an e-invoice; a Slovak business set so shows a warning on the contact, because an EDI message alone does not meet the mandate. *E-invoice (Peppol) only* and *EDI message and e-invoice* → **Peppol** whatever the scope, or **blocked** without a Peppol address. For the invoice of an EDI order, **Send** opens the EDI dialog; the e-invoice then goes out with the EDI message.
 
 The decision, in this order:
 
@@ -162,7 +166,7 @@ On the invoice:
    * - Field
      - Shows
    * - Peppol Status
-     - the state of the latest outbound message: *Ready*, *Queued*, *Sent*, *Error*, *Done*, *Cancelled* (see states)
+     - the state of the latest outbound message: *Ready*, *Queued*, *Sent*, *Error*, *Done*, *Cancelled* (see states); red for *Error*, green for *Done*, blue while it is on its way
    * - Peppol Delivery Response
      - the latest message-level response (MLR) from the network, as "code — description"
    * - Peppol Invoice Response
@@ -171,6 +175,8 @@ On the invoice:
      - the reason the customer gave with it
    * - Peppol Response Sent
      - on a vendor bill: the last response you sent to the supplier
+
+The invoice's own *Sent* (Odoo's "the document was issued") is not the Peppol outcome: it is set once the PDF is attached and stays when delivery fails, as it does with Odoo's own Peppol. The outcome is the Peppol Status, and when the message becomes *Done* or *Error* the invoice's chatter says so once — delivered to the customer's access point, or not delivered, with the provider's reason.
 
 Accounting users see these badges without any EDI group. Members of the EDI groups also get a **Peppol Messages** tab listing every message of the document — the e-invoice, responses received and sent — and each message links back through **Peppol Document**.
 
@@ -187,7 +193,9 @@ The provider collects documents addressed to your Peppol address (see receiving 
 
 - the bill is **never posted automatically**; check it like any other bill;
 
-- the supplier is the one Odoo finds by VAT number, Peppol address, bank account, e-mail, phone or name; if there is none, Odoo creates the contact from the document. The message shows the bill's supplier as its *Partner* and moves to *Done*.
+- the supplier is the one Odoo finds by VAT number, Peppol address, bank account, e-mail, phone or name; if there is none, Odoo creates the contact from the document. The message shows the bill's supplier as its *Partner* and moves to *Done*;
+
+- what the supplier's contact **lacks** is filled in from the document: the address (only when the contact has none at all), country, IČO, Peppol address, e-mail, phone, and *Company*. Nothing already filled in is changed, and a note on the contact lists what was added. A Peppol address that another contact already holds is not copied.
 
 Nothing is left without a word:
 
@@ -295,7 +303,7 @@ Module facts
 ============
 
 - **Technical name:** ``edi_base_peppol``
-- **Version:** 19.0.1.14.0
+- **Version:** 19.0.1.17.1
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``edi_base``, ``account_edi_ubl_cii``

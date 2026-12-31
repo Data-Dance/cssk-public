@@ -21,7 +21,7 @@
       <field name="street">Ševčenkova 32</field>
       <field name="zip">850 00</field>
       <field name="city">Bratislava</field>
-      <field name="phone">02/68272111</field>
+      <field name="phone">+421 2/682 721 11</field>
     </record>
     <record id="sk_du_tt" model="cssk.tax.authority">
       <field name="name">Daňový úrad Trnava</field>
@@ -31,7 +31,7 @@
       <field name="street">Hlboká 8/1</field>
       <field name="zip">917 65</field>
       <field name="city">Trnava</field>
-      <field name="phone">033/5900111</field>
+      <field name="phone">+421 33/590 01 11</field>
     </record>
     <record id="sk_du_tn" model="cssk.tax.authority">
       <field name="name">Daňový úrad Trenčín</field>
@@ -41,7 +41,7 @@
       <field name="street">K dolnej stanici 22</field>
       <field name="zip">911 33</field>
       <field name="city">Trenčín</field>
-      <field name="phone">032/6574111</field>
+      <field name="phone">+421 32/657 41 11</field>
     </record>
     <record id="sk_du_nr" model="cssk.tax.authority">
       <field name="name">Daňový úrad Nitra</field>
@@ -51,7 +51,7 @@
       <field name="street">Damborského 5</field>
       <field name="zip">949 01</field>
       <field name="city">Nitra</field>
-      <field name="phone">037/6945100</field>
+      <field name="phone">+421 37/694 51 00</field>
     </record>
     <record id="sk_du_za" model="cssk.tax.authority">
       <field name="name">Daňový úrad Žilina</field>
@@ -61,7 +61,7 @@
       <field name="street">Janka Kráľa 2</field>
       <field name="zip">010 01</field>
       <field name="city">Žilina</field>
-      <field name="phone">041/5004111</field>
+      <field name="phone">+421 41/500 41 11</field>
     </record>
     <record id="sk_du_bb" model="cssk.tax.authority">
       <field name="name">Daňový úrad Banská Bystrica</field>
@@ -71,7 +71,7 @@
       <field name="street">Nová 13</field>
       <field name="zip">974 04</field>
       <field name="city">Banská Bystrica</field>
-      <field name="phone">048/4393111</field>
+      <field name="phone">+421 48/439 31 11</field>
     </record>
     <record id="sk_du_po" model="cssk.tax.authority">
       <field name="name">Daňový úrad Prešov</field>
@@ -81,7 +81,7 @@
       <field name="street">Hviezdoslavova 7</field>
       <field name="zip">080 01</field>
       <field name="city">Prešov</field>
-      <field name="phone">051/7088283</field>
+      <field name="phone">+421 51/708 82 83</field>
     </record>
     <record id="sk_du_ke" model="cssk.tax.authority">
       <field name="name">Daňový úrad Košice</field>
@@ -91,7 +91,7 @@
       <field name="street">Železničná 1</field>
       <field name="zip">041 90</field>
       <field name="city">Košice</field>
-      <field name="phone">055/7830111</field>
+      <field name="phone">+421 55/783 01 11</field>
     </record>
     <record id="sk_du_vds" model="cssk.tax.authority">
       <field name="name">Daňový úrad pre vybrané daňové subjekty</field>
@@ -101,7 +101,7 @@
       <field name="street">Radlinského 37</field>
       <field name="zip">817 73</field>
       <field name="city">Bratislava</field>
-      <field name="phone">02/57378111</field>
+      <field name="phone">+421 2/573 781 11</field>
     </record>
   </data>
 </odoo>

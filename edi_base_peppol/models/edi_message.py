@@ -24,7 +24,7 @@ from xml.etree import ElementTree
 from markupsafe import Markup, escape
 
 from odoo import _, api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tools import html2plaintext
 
 _logger = logging.getLogger(__name__)
@@ -111,6 +111,44 @@ class EdiMessage(models.Model):
                 and move.move_type in ("out_invoice", "out_refund")):
             return move
         return self.env["account.move"]
+
+    def write(self, vals):
+        """Say on the invoice how its e-invoice ended: delivered, or not.
+
+        The outcome reaches the EDI message only (the status poll writes
+        ``done`` or ``error`` there), while the invoice keeps the *Sent* that
+        Odoo sets once the document is issued, and its last chatter line still
+        says "queued". So a change INTO either state is told on the invoice
+        once, with the reason of a failure; writing the same state again is
+        not a new outcome. Odoo's own Peppol module notes a failure the same
+        way."""
+        new_state = vals.get("state")
+        changing = self.browse()
+        if new_state in ("done", "error"):
+            changing = self.filtered(lambda m: m.state != new_state)
+        res = super().write(vals)
+        for rec in changing:
+            rec._peppol_note_outcome_on_move()
+        return res
+
+    def _peppol_note_outcome_on_move(self):
+        self.ensure_one()
+        move = self._peppol_customer_move()
+        if not move:
+            return
+        link = Markup(
+            '<a href="#" data-oe-model="edi.message" data-oe-id="%d">%s</a>'
+        ) % (self.id, escape(self.name or str(self.id)))
+        if self.state == "done":
+            body = Markup(_(
+                "The Peppol e-invoice %(link)s was delivered to the "
+                "customer's access point."
+            )) % {"link": link}
+        else:
+            body = Markup(_(
+                "The Peppol e-invoice %(link)s was not delivered. %(reason)s"
+            )) % {"link": link, "reason": self.error_message or ""}
+        move.sudo().message_post(body=body)
 
     def _edi_send_blocked_reason(self):
         """An e-invoice goes out only while its invoice is posted. One reset to
@@ -382,6 +420,43 @@ class EdiMessage(models.Model):
             ]
         return domain
 
+    def _inbound_is_same_document(self, existing, pkg, xml_content):
+        # The number, the kind and the parties are not enough: a sender can
+        # delete an invoice and issue its number again on another one, and
+        # that one was skipped and acknowledged, i.e. stored nowhere. It is the
+        # same document only when the provider offers the same document again,
+        # or the payload is the same, byte for byte once stored.
+        if self._peppol_root_localname(xml_content) is None:
+            return super()._inbound_is_same_document(existing, pkg, xml_content)
+        raw_id = pkg.get("raw_id")
+        if raw_id and raw_id in existing.mapped("provider_interchange_id"):
+            return True
+        incoming = self._peppol_canonical(xml_content)
+        if incoming is None:
+            return False
+        return any(
+            self._peppol_canonical(rec._get_xml_content()) == incoming
+            for rec in existing
+        )
+
+    @staticmethod
+    def _peppol_canonical(xml_content):
+        """The payload in canonical form (C14N, blank text dropped), so that
+        storage's pretty-printing, an XML declaration or another namespace
+        prefix layout does not make one document look like two. ``None`` when
+        it cannot be parsed: then nothing is the same as it."""
+        if not xml_content:
+            return None
+        try:
+            from lxml import etree
+            data = (xml_content.encode("utf-8")
+                    if isinstance(xml_content, str) else xml_content)
+            parser = etree.XMLParser(remove_blank_text=True, resolve_entities=False,
+                                     no_network=True)
+            return etree.tostring(etree.fromstring(data, parser), method="c14n")
+        except Exception:  # noqa: BLE001 - unparseable is simply not the same
+            return None
+
     def _inbound_describe(self, provider, connector, xml_content):
         if self._peppol_root_localname(xml_content) is None:
             return super()._inbound_describe(provider, connector, xml_content)
@@ -555,6 +630,14 @@ class EdiMessage(models.Model):
                 "blocking_level": False,
                 "error_message": False,
             })
+            # Completing the contact is a courtesy: whatever goes wrong there
+            # must not undo a bill that was imported.
+            try:
+                with self.env.cr.savepoint():
+                    self._peppol_complete_supplier(bill.partner_id)
+            except Exception:  # noqa: BLE001
+                _logger.exception(
+                    "Supplier of edi.message %s not completed", self.id)
             return
         note = _(
             "The supplier was not recognised: %(name)s, Peppol address "
@@ -571,6 +654,132 @@ class EdiMessage(models.Model):
             note=Markup("<p>%s</p>") % note,
             user_id=self._edi_unresolved_activity_user_id(),
         )
+
+    # ------------------------------------------------------------------
+    # The supplier's contact, completed from what the document states
+    # ------------------------------------------------------------------
+
+    def _peppol_complete_supplier(self, partner):
+        """Fill in what the supplier's contact lacks from the received UBL.
+
+        Odoo's import recognises an existing supplier by its VAT number, bank
+        account, e-mail or name and then copies next to nothing onto it: the
+        VAT number when missing, and the Peppol address only from a sender
+        envelope that Odoo's own Peppol service supplies and no other
+        transport does. A supplier entered by hand before its first
+        e-invoice kept an empty address, no IČO and no Peppol address,
+        although the document states all three; one the import creates gets
+        no IČO or Peppol address either.
+
+        Only empty fields are filled, and the address only when the contact
+        has none at all, so nothing a user entered is replaced. A Peppol
+        address the contact's checks refuse is left out and the rest is
+        filled in; the bill is not affected either way.
+        """
+        self.ensure_one()
+        partner = partner.commercial_partner_id.sudo()
+        # One of our own companies as the supplier (a gateway's echo of what
+        # we sent) is not a supplier record to complete.
+        companies = self.env["res.company"].sudo().with_context(
+            active_test=False).search([])
+        if partner in companies.partner_id:
+            return
+        root = self._peppol_fromstring(self._get_xml_content())
+        if root is None:
+            return
+        party = root.find(
+            f"{{{CAC_NS}}}AccountingSupplierParty/{{{CAC_NS}}}Party")
+        if party is None:
+            return
+        vals = self._peppol_supplier_completion_vals(party, partner)
+        if not vals:
+            return
+        # A Peppol address the contact's checks refuse costs only itself.
+        attempts = [vals]
+        if "peppol_endpoint" in vals:
+            attempts.append({k: v for k, v in vals.items()
+                             if k not in ("peppol_eas", "peppol_endpoint")})
+        for attempt in attempts:
+            if not attempt:
+                return
+            try:
+                with self.env.cr.savepoint():
+                    partner.write(attempt)
+            except (UserError, ValidationError) as exc:
+                _logger.info(
+                    "Supplier %s of edi.message %s not completed: %s",
+                    partner.id, self.id, exc)
+                continue
+            vals = attempt
+            break
+        else:
+            return
+        labels = ", ".join(
+            partner._fields[name].get_description(self.env)["string"]
+            for name in vals
+        )
+        partner.message_post(
+            body=_(
+                "Filled in from the received e-invoice %(message)s: %(fields)s.",
+                message=self.display_name,
+                fields=labels,
+            ),
+            subtype_xmlid="mail.mt_note",
+        )
+
+    def _peppol_supplier_completion_vals(self, party, partner):
+        """The values ``party`` (a UBL ``cac:Party``) gives for the empty
+        fields of ``partner``."""
+        def text(*path):
+            node = party.find("/".join(path))
+            return (node.text or "").strip() if node is not None else ""
+
+        cac = f"{{{CAC_NS}}}"
+        cbc = f"{{{CBC_NS}}}"
+        vals = {}
+        if not (partner.street or partner.street2 or partner.city
+                or partner.zip or partner.state_id or partner.country_id):
+            address = cac + "PostalAddress"
+            for field, element in (
+                ("street", "StreetName"),
+                ("street2", "AdditionalStreetName"),
+                ("city", "CityName"),
+                ("zip", "PostalZone"),
+            ):
+                if value := text(address, cbc + element):
+                    vals[field] = value
+            code = text(address, cac + "Country", cbc + "IdentificationCode")
+            country = self.env["res.country"].search(
+                [("code", "=", code.upper())], limit=1) if code else None
+            if country:
+                vals["country_id"] = country.id
+        # BT-30: the legal registration identifier, which is what Odoo's own
+        # export writes from company_registry (the IČO for SK and CZ).
+        # Some senders put the VAT number there; that is not an IČO.
+        legal_id = text(cac + "PartyLegalEntity", cbc + "CompanyID")
+        tax_id = text(cac + "PartyTaxScheme", cbc + "CompanyID")
+        if (legal_id and not partner.company_registry and legal_id != tax_id
+                and not legal_id[:2].isalpha()):
+            vals["company_registry"] = legal_id
+        endpoint = party.find(cbc + "EndpointID")
+        eas = endpoint.get("schemeID") if endpoint is not None else None
+        address_id = (endpoint.text or "").strip() if endpoint is not None else ""
+        if (eas and address_id and not partner.peppol_eas
+                and not partner.peppol_endpoint
+                and not self.env["res.partner"].sudo().search_count([
+                    ("peppol_eas", "=", eas),
+                    ("peppol_endpoint", "=", address_id),
+                    ("commercial_partner_id", "!=", partner.id),
+                ], limit=1)):
+            vals["peppol_eas"] = eas
+            vals["peppol_endpoint"] = address_id
+        if not partner.email and (value := text(cac + "Contact", cbc + "ElectronicMail")):
+            vals["email"] = value
+        if not partner.phone and (value := text(cac + "Contact", cbc + "Telephone")):
+            vals["phone"] = value
+        if not partner.is_company and not partner.parent_id:
+            vals["is_company"] = True
+        return vals
 
     def _peppol_supplier_name(self):
         """The supplier's name as the received UBL states it, or ''."""

@@ -15,6 +15,12 @@ from ..overrides import all_override_po_paths, reset_code_translation_cache
 _logger = logging.getLogger(__name__)
 MODULE = "l10n_cssk_translation_override"
 
+#: Record fields where Odoo's own catalogue stores the English as the Slovak or
+#: Czech value. On these, a translation equal to the record's English is treated
+#: as missing and replaced even on a ``noupdate`` record: such a value cannot be
+#: someone's own edit. Any other value is kept, as everywhere else.
+COPIED_ENGLISH_FIELDS = {("res.country", "name")}
+
 
 class SourceCheckedImporter(TranslationImporter):
     """Write a record field's translation only where the record's English
@@ -92,6 +98,13 @@ class SourceCheckedImporter(TranslationImporter):
                     }
                     if forced:
                         renamed.append((model, field, xmlid, forced))
+        copied = [
+            (model, field, xmlid, dict(translations))
+            for model, by_field in self.model_translations.items()
+            for field, by_xmlid in by_field.items()
+            if (model, field) in COPIED_ENGLISH_FIELDS
+            for xmlid, translations in by_xmlid.items()
+        ]
         res = super().save(overwrite=overwrite, force_overwrite=force_overwrite)
         if overwrite or force_overwrite:
             for model, field, xmlid, translations in renamed:
@@ -104,7 +117,19 @@ class SourceCheckedImporter(TranslationImporter):
                            AND m.id = imd.res_id""",
                     [Json(translations), model, module, name],
                 )
-            if renamed:
+            for model, field, xmlid, translations in copied:
+                module, name = xmlid.split(".", 1)
+                for lang, value in translations.items():
+                    self.cr.execute(
+                        f"""UPDATE "{self.env[model]._table}" m
+                               SET "{field}" = m."{field}" || jsonb_build_object(%s::text, %s::text)
+                              FROM ir_model_data imd
+                             WHERE imd.model = %s AND imd.module = %s AND imd.name = %s
+                               AND m.id = imd.res_id
+                               AND m."{field}"->>%s = m."{field}"->>'en_US'""",
+                        [lang, value, model, module, name, lang],
+                    )
+            if renamed or copied:
                 self.env.invalidate_all()
         return res
 

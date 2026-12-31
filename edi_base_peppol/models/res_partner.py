@@ -43,7 +43,7 @@ class ResPartner(models.Model):
 
     @api.depends_context("company")
     @api.depends("invoice_sending_method", "country_id", "is_company", "vat",
-                 "company_registry")
+                 "company_registry", "commercial_partner_id.edi_invoice_channel")
     def _compute_peppol_sending_warning(self):
         company = self.env.company.sudo()
         mandate = (company.peppol_send_enabled and company.peppol_scope == "sk_mandate"
@@ -53,8 +53,20 @@ class ResPartner(models.Model):
             in_mandate = (mandate and commercial.country_id.code == "SK"
                           and commercial._peppol_is_sk_business())
             method = partner.invoice_sending_method
-            partner.peppol_sending_warning = _(
-                "This customer is a Slovak business: from 1. 1. 2027 its invoices "
-                "must be e-invoices, so sending them by email does not meet the "
-                "mandate."
-            ) if in_mandate and method and method != "edi_peppol" else False
+            channel = commercial.edi_invoice_channel
+            warning = False
+            if not in_mandate or channel in ("peppol", "both", "self_billed"):
+                # Out of the mandate, on Peppol by the invoice exchange, or
+                # invoiced by the customer, who then owes the e-invoice.
+                pass
+            elif channel == "edi":
+                warning = _(
+                    "This customer is a Slovak business: from 1. 1. 2027 its "
+                    "invoices must be e-invoices, and an EDI message alone "
+                    "does not meet the mandate.")
+            elif method and method != "edi_peppol":
+                warning = _(
+                    "This customer is a Slovak business: from 1. 1. 2027 its invoices "
+                    "must be e-invoices, so sending them by email does not meet the "
+                    "mandate.")
+            partner.peppol_sending_warning = warning

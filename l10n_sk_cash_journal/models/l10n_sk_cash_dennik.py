@@ -89,7 +89,15 @@ class L10nSkCashDennik(models.AbstractModel):
             if row.non_cash:
                 pass  # a nepeňažný row moves no money and no money column
             elif row.kind == "transit":
-                key = "priebezne_prijem" if incoming else "priebezne_vydaj"
+                # § 4 ods. 3 of the opatrenie: "Ako príjem sa účtuje priebežná
+                # položka pri výdavku peňažných prostriedkov […], ako výdavok
+                # sa účtuje priebežná položka pri príjme peňažných
+                # prostriedkov". The priebežná položka is the other side of
+                # the money: cash taken out of the till for the bank is a
+                # výdaj of the pokladnica and a príjem of the priebežné
+                # položky, and its arrival at the bank is the reverse. The two
+                # were the same way round as the money until 19.0.1.1.2.
+                key = "priebezne_vydaj" if incoming else "priebezne_prijem"
                 cells[key] = gross
                 self._sk_add_money(cells, row, gross, incoming)
             else:

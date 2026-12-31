@@ -108,6 +108,39 @@ class TestSkNonPayerPurchase(AccountTestInvoicingCommon):
                          self.ref_tax("vy_tuz_23"))
         self.assertGreater(invoice.amount_tax, 0.0)
 
+    def test_a_chart_without_the_23_percent_tax_still_gets_it(self):
+        """A chart loaded before the 23 % rate has no ``vs_tuz_23``. The tax
+        is loaded all the same, mapped from the taxes the company does have,
+        and nothing is logged as a warning: an upgrade that logs a traceback
+        is rolled back by a hosting platform that reads the log."""
+        Chart = self.env["account.chart.template"]
+        old_tax = self.ref_tax("vs_tuz_23")
+        self.env["ir.model.data"].search([
+            ("model", "=", "account.tax"), ("res_id", "=", old_tax.id),
+        ]).unlink()
+        self.np_tax.unlink()
+        with self.assertNoLogs("odoo.addons.l10n_sk_vat_return", "WARNING"), \
+                self.assertNoLogs("odoo.addons.account", "WARNING"):
+            self.assertEqual(
+                Chart._cssk_load_sk_eu_service_taxes(self.company), 1)
+        tax = self.ref_tax("vs_neplatitel_0")
+        self.assertEqual(self.position.map_tax(self.ref_tax("vs_tuz_19")), tax)
+        self.assertEqual(self.position.map_tax(self.ref_tax("vs_tuz_23_s")), tax)
+        self.assertEqual(self.position.map_tax(old_tax), old_tax)
+
+    def test_a_missing_tax_group_is_not_a_warning(self):
+        Chart = self.env["account.chart.template"]
+        group = self.ref_tax("tax_group_vat_0")
+        self.env["ir.model.data"].search([
+            ("model", "=", "account.tax.group"), ("res_id", "=", group.id),
+        ]).unlink()
+        self.np_tax.unlink()
+        with self.assertNoLogs("odoo.addons.l10n_sk_vat_return", "WARNING"), \
+                self.assertNoLogs("odoo.addons.account", "WARNING"):
+            self.assertEqual(
+                Chart._cssk_load_sk_eu_service_taxes(self.company), 1)
+        self.assertTrue(self.ref_tax("vs_neplatitel_0").tax_group_id)
+
     def test_an_existing_company_gets_them_once(self):
         Chart = self.env["account.chart.template"]
         self.np_tax.unlink()

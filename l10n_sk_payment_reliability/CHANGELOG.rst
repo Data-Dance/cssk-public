@@ -8,6 +8,16 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.2.0] — 2026-12-29
+-------------------------
+
+Added
+~~~~~
+
+- **Says what a Slovak check lacks.** A check without the FS open-data API
+  key, or on a supplier without an IČ DPH or IČO, now names what is missing
+  instead of showing only *Not checked / unavailable*.
+
 [19.0.1.1.3] — 2026-11-05
 -------------------------
 

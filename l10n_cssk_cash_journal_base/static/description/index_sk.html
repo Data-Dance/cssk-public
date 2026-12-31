@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/l10n_cssk_cash_journal_base/static/description/index.html">English</a> · <b>Slovenčina</b> · <a href="/l10n_cssk_cash_journal_base/static/description/index_cs.html">Čeština</a></nav>
 <h1>Peňažný denník CZ/SK</h1>
 <p class="cssk-summary">Peňažný denník odvodený z bežného účtovníctva v Odoo — každá úhrada sa stane dátumovaným, očíslovaným riadkom v príslušnom členení, pre živnostníkov s daňovou evidenciou alebo jednoduchým účtovníctvom.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.6.3</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <a href="/l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a>, <a href="/report_xlsx/static/description/index.html"><code>report_xlsx</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="/l10n_cz_cash_journal/static/description/index.html"><code>l10n_cz_cash_journal</code></a>, <a href="/l10n_sk_cash_journal/static/description/index_sk.html"><code>l10n_sk_cash_journal</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.7.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code>, <a href="/l10n_cssk_core/static/description/index_sk.html"><code>l10n_cssk_core</code></a>, <a href="/report_xlsx/static/description/index.html"><code>report_xlsx</code></a></td></tr><tr><th>Rozširujú ho</th><td><a href="/l10n_cz_cash_journal/static/description/index.html"><code>l10n_cz_cash_journal</code></a>, <a href="/l10n_sk_cash_journal/static/description/index_sk.html"><code>l10n_sk_cash_journal</code></a></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Živnostník, ktorý nevedie podvojné účtovníctvo, musí aj tak zaznamenávať
@@ -172,7 +172,19 @@ sa objaví cez výpis, nie dvakrát.</p>
 <ul>
 <li><strong>Faktúra.</strong> Úhrada sa rozdelí podľa riadkov a sadzieb DPH dokladu, takže
   faktúra za tovar a služby dá dva riadky. Čiastočná úhrada sa delí podľa
-  nastavenia <em>Rozdelenie čiastočnej úhrady</em>.</li>
+  nastavenia <em>Rozdelenie čiastočnej úhrady</em> a zohľadňuje, čo už uhradili
+  skoršie úhrady toho istého dokladu: pri spôsobe <em>najprv DPH</em> prvé úhrady
+  vyrovnajú DPH a ďalšie idú do základu. Úhrady sa berú v poradí podľa dátumu,
+  aj cez viac rokov a splátok. Dobropis spárovaný s dokladom nie je úhrada;
+  znižuje základ a DPH dokladu. Úhrada zadaná neskôr so skorším dátumom zmení
+  rozdelenie úhrad po nej, preto ich obdobia vygenerujte znova.</li>
+<li><strong>Neodpočítaná DPH</strong> je výdavok, nie DPH. Do stĺpca DPH ide len časť
+  zaúčtovaná na účet DPH; daňový riadok zaúčtovaný na nákladový účet je
+  samostatný riadok s kategóriou tohto účtu. Ak rozdelenie dane neurčuje pre
+  neodpočítanú časť účet, Odoo ju zaúčtuje na účet nákupu a dostane jeho
+  kategóriu. Ak odpočítavate koeficientom alebo len polovicu (auto), dajte
+  tejto časti dane samostatný nákladový účet a priraďte mu kategóriu, do
+  ktorej patrí. Pri čiastočnej úhrade sa táto časť delí spolu so základom.</li>
 <li><strong>Priamy zápis</strong> — bankový poplatok, platba daňovému úradu — dostane
   kategóriu protiúčtu.</li>
 <li><strong>Vrátená suma</strong> (dobropis, vrátenie od dodávateľa) je <strong>storno</strong>: zníži
@@ -194,6 +206,17 @@ označenou <strong>Nepeňažné</strong> sa stane riadkom bez peňažného stĺp
 a pokladničných denníkov. Započíta sa do základu dane, nie do peňažných súčtov.
 Stornovaný alebo dobropisovaný odpis je <strong>storno</strong>: stĺpec odpisov znižuje,
 nepripočíta sa k nemu.</p>
+<h3 id="set-offs">Zápočty</h3>
+<p>Vzájomný zápočet pohľadávky a záväzku nepohne peniazmi. Modul ho spozná podľa
+zloženia dokladu: interný doklad, nie faktúra, len s riadkami na účtoch
+pohľadávok a záväzkov, spárovaný s dokladmi, ktoré vyrovnáva — taký vytvorí
+<em>Účtovníctvo → Párovanie</em>, keď spárujete odoslanú faktúru s prijatou. Každá
+strana dá nepeňažný riadok v kategórii dokladu, za časť, ktorá vstupuje do
+základu dane, a bez DPH; základ sa určí podľa nastavenia <em>Rozdelenie
+čiastočnej úhrady</em> a zápočet má medzi úhradami dokladu miesto podľa svojho
+dátumu. Riadok uvádza interný doklad zápočtu.</p>
+<p>Či a ku ktorému dňu sa tieto riadky zapíšu, určuje modul krajiny. Slovenský
+ich zapisuje pri uzávierke; bez takého pravidla riadky nevzniknú.</p>
 <h2 id="review">Riadky na kontrolu</h2>
 <p>Modul nič neodhaduje. Keď nevie rozhodnúť, riadok aj tak zapíše so sumou,
 ale zvýrazní ho a označí <strong>Na kontrolu</strong> s dôvodom:</p>
@@ -274,7 +297,7 @@ z hlavnej knihy. Pozri
 <li>Údaje pre daňové priznanie sú pomôcka na kontrolu a prepísanie do priznania,
   nie podanie.</li>
 </ul>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/">Zákon č. 595/2003 Z. z. o dani z príjmov</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/431/">Zákon č. 431/2002 Z. z. o účtovníctve</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2007/628/">Oznámenie Ministerstva financií Slovenskej republiky č. 628/2007 Z. z. o vydaní opatrenia, ktorým sa ustanovujú podrobnosti o postupoch účtovania a podrobnosti o usporiadaní, označovaní a obsahovom vymedzení položiek účtovnej závierky pre účtovné jednotky účtujúce v sústave jednoduchého účtovníctva, ktoré podnikajú alebo vykonávajú inú samostatnú zárobkovú činnosť, ak preukazujú svoje výdavky vynaložené na dosiahnutie, zabezpečenie a udržanie príjmov na účely zistenia základu dane z príjmov</a></li><li><a href="https://e-sbirka.gov.cz/sb/1992/586">Zákon č. 586/1992 Sb., o daních z příjmů</a></li><li><a href="https://e-sbirka.gov.cz/sb/1991/563">Zákon č. 563/1991 Sb., o účetnictví</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.6.3 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/">Zákon č. 595/2003 Z. z. o dani z príjmov</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/431/">Zákon č. 431/2002 Z. z. o účtovníctve</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2007/628/">Oznámenie Ministerstva financií Slovenskej republiky č. 628/2007 Z. z. o vydaní opatrenia, ktorým sa ustanovujú podrobnosti o postupoch účtovania a podrobnosti o usporiadaní, označovaní a obsahovom vymedzení položiek účtovnej závierky pre účtovné jednotky účtujúce v sústave jednoduchého účtovníctva, ktoré podnikajú alebo vykonávajú inú samostatnú zárobkovú činnosť, ak preukazujú svoje výdavky vynaložené na dosiahnutie, zabezpečenie a udržanie príjmov na účely zistenia základu dane z príjmov</a></li><li><a href="https://e-sbirka.gov.cz/sb/1992/586">Zákon č. 586/1992 Sb., o daních z příjmů</a></li><li><a href="https://e-sbirka.gov.cz/sb/1991/563">Zákon č. 563/1991 Sb., o účetnictví</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.7.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

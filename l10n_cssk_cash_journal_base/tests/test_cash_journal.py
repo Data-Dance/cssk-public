@@ -903,6 +903,432 @@ class TestCashJournalPartialAllocation(TestCashJournalCommon):
             self.assertAlmostEqual(tax, 1000.0 * rate, places=2)
 
 
+class TestCashJournalSeveralPartPayments(TestCashJournalCommon):
+    """A later part payment is split by what the earlier ones settled.
+
+    Reported by a customer's accountant: under "VAT first" an invoice of
+    1 000 + 230 paid as 600 and 630 booked the VAT twice. Each payment was
+    split against the whole document, so only the first one came out right —
+    and the tests above pay once.
+
+    The figures here are written for the fixture's 15 % tax: an invoice of
+    1 000 is 150 of VAT and 1 150 gross.
+    """
+
+    def _taxed_invoice(self, model, **kwargs):
+        self.assertEqual(self.tax_sale_a.amount, 15.0)
+        self.company.cssk_cash_partial_allocation = model
+        return self._invoice(
+            lines=[(1000.0, self.income_account)], taxes=self.tax_sale_a,
+            **kwargs)
+
+    def _split_of(self, payment):
+        """(base, VAT) of the rows one payment made."""
+        rows = self._rows().filtered(
+            lambda row: row.move_id == payment.move_id)
+        return (round(sum(rows.mapped("amount")), 2),
+                round(sum(rows.mapped("amount_tax")), 2))
+
+    def test_vat_first_the_second_payment_goes_to_the_base(self):
+        invoice = self._taxed_invoice("vat_first")
+        first = self._pay(invoice, amount=500.0, payment_date="2026-03-01")
+        second = self._pay(invoice, amount=650.0, payment_date="2026-04-01")
+        self._generate()
+        self.assertEqual(self._split_of(first), (350.0, 150.0))
+        self.assertEqual(self._split_of(second), (650.0, 0.0))
+
+    def test_base_first_the_second_payment_finishes_the_base_then_the_vat(self):
+        invoice = self._taxed_invoice("base_first")
+        first = self._pay(invoice, amount=500.0, payment_date="2026-03-01")
+        second = self._pay(invoice, amount=650.0, payment_date="2026-04-01")
+        self._generate()
+        self.assertEqual(self._split_of(first), (500.0, 0.0))
+        self.assertEqual(self._split_of(second), (500.0, 150.0))
+
+    def test_vat_first_a_small_first_payment_leaves_vat_for_the_second(self):
+        invoice = self._taxed_invoice("vat_first")
+        first = self._pay(invoice, amount=100.0, payment_date="2026-03-01")
+        second = self._pay(invoice, amount=200.0, payment_date="2026-04-01")
+        third = self._pay(invoice, amount=850.0, payment_date="2026-05-01")
+        self._generate()
+        self.assertEqual(self._split_of(first), (0.0, 100.0))
+        self.assertEqual(self._split_of(second), (150.0, 50.0))
+        self.assertEqual(self._split_of(third), (850.0, 0.0))
+
+    def test_every_model_adds_up_to_the_document(self):
+        """Three payments with awkward amounts: no cent lost or invented."""
+        for model in ("prorata", "vat_first", "base_first"):
+            invoice = self._taxed_invoice(model)
+            payments = [
+                self._pay(invoice, amount=amount, payment_date=date)
+                for amount, date in ((333.33, "2026-03-01"),
+                                     (333.33, "2026-04-01"),
+                                     (483.34, "2026-05-01"))]
+            self._generate()
+            splits = [self._split_of(payment) for payment in payments]
+            self.assertAlmostEqual(
+                sum(base for base, _tax in splits), 1000.0, 2, model)
+            self.assertAlmostEqual(
+                sum(tax for _base, tax in splits), 150.0, 2, model)
+            for payment, (base, tax) in zip(payments, splits):
+                self.assertAlmostEqual(base + tax, payment.amount, 2, model)
+
+    def test_pro_rata_is_unchanged(self):
+        invoice = self._taxed_invoice("prorata")
+        first = self._pay(invoice, amount=575.0, payment_date="2026-03-01")
+        second = self._pay(invoice, amount=575.0, payment_date="2026-04-01")
+        self._generate()
+        self.assertEqual(self._split_of(first), (500.0, 75.0))
+        self.assertEqual(self._split_of(second), (500.0, 75.0))
+
+    def test_an_earlier_period_counts_though_it_is_not_regenerated(self):
+        """Last year's payment settled the VAT; this year's finds it paid."""
+        invoice = self._taxed_invoice("vat_first", invoice_date="2025-11-01")
+        self._pay(invoice, amount=500.0, payment_date="2025-12-10")
+        second = self._pay(invoice, amount=650.0, payment_date="2026-01-20")
+        self._generate("2026-01-01", "2026-12-31")
+        self.assertEqual(self._split_of(second), (650.0, 0.0))
+
+    def test_the_start_of_the_book_does_not_hide_an_earlier_payment(self):
+        invoice = self._taxed_invoice("vat_first", invoice_date="2025-11-01")
+        self._pay(invoice, amount=500.0, payment_date="2025-12-10")
+        second = self._pay(invoice, amount=650.0, payment_date="2026-01-20")
+        self.company.cssk_cash_journal_start = fields.Date.to_date("2026-01-01")
+        self._generate("2025-01-01", "2026-12-31")
+        self.assertEqual(len(self._rows().mapped("move_id")), 1)
+        self.assertEqual(self._split_of(second), (650.0, 0.0))
+
+    def test_the_date_decides_not_the_order_of_entry(self):
+        """A payment typed in later with an earlier date is the earlier one."""
+        invoice = self._taxed_invoice("vat_first")
+        typed_first = self._pay(
+            invoice, amount=650.0, payment_date="2026-04-01")
+        typed_second = self._pay(
+            invoice, amount=500.0, payment_date="2026-03-01")
+        self._generate()
+        self.assertEqual(self._split_of(typed_second), (350.0, 150.0))
+        self.assertEqual(self._split_of(typed_first), (650.0, 0.0))
+
+    def test_two_payments_on_one_day_go_in_the_order_they_were_entered(self):
+        invoice = self._taxed_invoice("vat_first")
+        first = self._pay(invoice, amount=500.0, payment_date="2026-03-01")
+        second = self._pay(invoice, amount=650.0, payment_date="2026-03-01")
+        self._generate()
+        self.assertEqual(self._split_of(first), (350.0, 150.0))
+        self.assertEqual(self._split_of(second), (650.0, 0.0))
+
+    def test_regenerating_gives_the_same_book(self):
+        invoice = self._taxed_invoice("vat_first")
+        first = self._pay(invoice, amount=500.0, payment_date="2026-03-01")
+        second = self._pay(invoice, amount=650.0, payment_date="2026-04-01")
+        self._generate()
+        before = (self._split_of(first), self._split_of(second))
+        self._generate()
+        self.assertEqual(
+            (self._split_of(first), self._split_of(second)), before)
+
+    def test_a_supplier_bill_is_split_the_same_way(self):
+        """The directive binds income and expenses alike."""
+        self.company.cssk_cash_partial_allocation = "vat_first"
+        bill = self._invoice(
+            move_type="in_invoice", lines=[(1000.0, self.expense_account)],
+            taxes=self.tax_purchase_a)
+        first = self._pay(bill, amount=500.0, payment_date="2026-03-01")
+        second = self._pay(bill, amount=650.0, payment_date="2026-04-01")
+        self._generate()
+        self.assertEqual(self._split_of(first), (350.0, 150.0))
+        self.assertEqual(self._split_of(second), (650.0, 0.0))
+        self.assertEqual(set(self._rows().mapped("kind")), {"expense"})
+
+    def test_a_credit_note_makes_the_document_smaller(self):
+        """Invoice 1 000 + 150, credit note 200 + 30, the rest paid.
+
+        The credit note moves no money and makes no row. What is paid is an
+        invoice of 800 + 120, whichever model is chosen.
+        """
+        for model in ("prorata", "vat_first", "base_first"):
+            invoice = self._taxed_invoice(model)
+            credit_note = self._invoice(
+                move_type="out_refund", lines=[(200.0, self.income_account)],
+                taxes=self.tax_sale_a, invoice_date="2026-02-10")
+            (invoice | credit_note).line_ids.filtered(
+                lambda line: line.account_id.account_type == "asset_receivable"
+            ).reconcile()
+            self.assertAlmostEqual(invoice.amount_residual, 920.0, 2)
+            payment = self._pay(invoice, payment_date="2026-03-01")
+            self._generate()
+            self.assertEqual(self._split_of(payment), (800.0, 120.0), model)
+
+    def test_a_credit_note_between_two_payments(self):
+        invoice = self._taxed_invoice("vat_first")
+        first = self._pay(invoice, amount=100.0, payment_date="2026-03-01")
+        credit_note = self._invoice(
+            move_type="out_refund", lines=[(200.0, self.income_account)],
+            taxes=self.tax_sale_a, invoice_date="2026-03-10")
+        (invoice | credit_note).line_ids.filtered(
+            lambda line: line.account_id.account_type == "asset_receivable"
+            and not line.reconciled
+        ).reconcile()
+        second = self._pay(invoice, payment_date="2026-04-01")
+        self._generate()
+        # The document is 800 + 120: the first 100 is VAT, the remaining 820
+        # pays the last 20 of VAT and the whole base.
+        self.assertEqual(self._split_of(first), (0.0, 100.0))
+        self.assertEqual(self._split_of(second), (800.0, 20.0))
+
+    def test_instalments_pay_the_vat_of_the_document_once(self):
+        """Two instalments, each paid on its own: the VAT is not paid twice."""
+        self.company.cssk_cash_partial_allocation = "vat_first"
+        term = self.env["account.payment.term"].create({
+            "name": "Two halves",
+            "line_ids": [
+                (0, 0, {"value": "percent", "value_amount": 50.0,
+                        "nb_days": 0}),
+                (0, 0, {"value": "percent", "value_amount": 50.0,
+                        "nb_days": 30}),
+            ],
+        })
+        invoice = self.env["account.move"].create({
+            "move_type": "out_invoice",
+            "partner_id": self.partner_a.id,
+            "invoice_date": fields.Date.to_date("2026-02-01"),
+            "invoice_payment_term_id": term.id,
+            "invoice_line_ids": [(0, 0, {
+                "name": "line", "quantity": 1.0, "price_unit": 1000.0,
+                "account_id": self.income_account.id,
+                "tax_ids": [(6, 0, self.tax_sale_a.ids)],
+            })],
+        })
+        invoice.action_post()
+        self.assertEqual(len(invoice.line_ids.filtered(
+            lambda line: line.display_type == "payment_term")), 2)
+        first = self._pay(invoice, amount=575.0, payment_date="2026-02-01")
+        second = self._pay(invoice, amount=575.0, payment_date="2026-03-03")
+        self._generate()
+        self.assertEqual(self._split_of(first), (425.0, 150.0))
+        self.assertEqual(self._split_of(second), (575.0, 0.0))
+
+    def test_one_payment_over_both_instalments(self):
+        self.company.cssk_cash_partial_allocation = "base_first"
+        term = self.env["account.payment.term"].create({
+            "name": "Two halves",
+            "line_ids": [
+                (0, 0, {"value": "percent", "value_amount": 50.0,
+                        "nb_days": 0}),
+                (0, 0, {"value": "percent", "value_amount": 50.0,
+                        "nb_days": 30}),
+            ],
+        })
+        invoice = self.env["account.move"].create({
+            "move_type": "out_invoice",
+            "partner_id": self.partner_a.id,
+            "invoice_date": fields.Date.to_date("2026-02-01"),
+            "invoice_payment_term_id": term.id,
+            "invoice_line_ids": [(0, 0, {
+                "name": "line", "quantity": 1.0, "price_unit": 1000.0,
+                "account_id": self.income_account.id,
+                "tax_ids": [(6, 0, self.tax_sale_a.ids)],
+            })],
+        })
+        invoice.action_post()
+        payment = self._pay(invoice, amount=1150.0, payment_date="2026-02-01")
+        self._generate()
+        self.assertEqual(self._split_of(payment), (1000.0, 150.0))
+
+    def test_one_payment_for_two_invoices(self):
+        """Each document is split on its own account of what was paid."""
+        first_invoice = self._taxed_invoice("vat_first")
+        second_invoice = self._taxed_invoice("vat_first")
+        earlier = self._pay(
+            first_invoice, amount=500.0, payment_date="2026-03-01")
+        wizard = self.env["account.payment.register"].with_context(
+            active_model="account.move",
+            active_ids=(first_invoice | second_invoice).ids,
+        ).create({
+            "payment_date": "2026-04-01",
+            "journal_id": self.bank_journal.id,
+            "group_payment": True,
+        })
+        together = wizard._create_payments()
+        self.assertEqual(len(together), 1)
+        self._generate()
+        self.assertEqual(self._split_of(earlier), (350.0, 150.0))
+        rows = self._rows().filtered(
+            lambda row: row.move_id == together.move_id)
+        on_first = rows.filtered(
+            lambda row: row.source_move_id == first_invoice)
+        on_second = rows.filtered(
+            lambda row: row.source_move_id == second_invoice)
+        self.assertAlmostEqual(sum(on_first.mapped("amount")), 650.0, 2)
+        self.assertAlmostEqual(sum(on_first.mapped("amount_tax")), 0.0, 2)
+        self.assertAlmostEqual(sum(on_second.mapped("amount")), 1000.0, 2)
+        self.assertAlmostEqual(sum(on_second.mapped("amount_tax")), 150.0, 2)
+
+
+class TestCashJournalNonDeductibleVat(TestCashJournalCommon):
+    """VAT that is not deducted is an expense, not VAT.
+
+    Asked by a customer's accountant: with a 50 % deduction the whole VAT went
+    to the VAT column, the half posted to an expense account included. SK
+    opatrenie MF/27076/2007-74, § 19 ods. 2 and 4. Only what is posted to the
+    VAT account is VAT in the book; the rest takes the category of the account
+    it was posted to.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.private_account = cls.expense_account.copy({
+            "code": "%s8" % cls.expense_account.code,
+        })
+        cls.private_account.cssk_cash_category_id = cls.cat_private
+
+    def _half_deducted_tax(self, cost_account):
+        """20 %, half to the VAT account and half to ``cost_account`` (or, with
+        none, to the account of the purchase)."""
+        vat_account = self.company_data["default_account_tax_purchase"]
+
+        def distribution():
+            return [
+                (0, 0, {"repartition_type": "base"}),
+                (0, 0, {"repartition_type": "tax", "factor_percent": 50.0,
+                        "account_id": vat_account.id}),
+                (0, 0, {"repartition_type": "tax", "factor_percent": 50.0,
+                        "account_id": cost_account.id if cost_account
+                        else False}),
+            ]
+
+        return self.env["account.tax"].create({
+            "name": "20 %% half deducted %s" % (cost_account.code or "-"
+                                               if cost_account else "-"),
+            "amount": 20.0,
+            "type_tax_use": "purchase",
+            "invoice_repartition_line_ids": distribution(),
+            "refund_repartition_line_ids": distribution(),
+        })
+
+    def _bill(self, tax):
+        return self._invoice(
+            move_type="in_invoice", lines=[(100.0, self.expense_account)],
+            taxes=tax)
+
+    def test_the_part_on_its_own_account_takes_that_accounts_category(self):
+        """100 + 20, half deducted: 100 purchase, 10 VAT, 10 outside the base."""
+        bill = self._bill(self._half_deducted_tax(self.private_account))
+        self.assertAlmostEqual(bill.amount_total, 120.0, 2)
+        self._pay(bill)
+        self._generate()
+        rows = self._rows()
+        self.assertEqual(len(rows), 2)
+        purchase = rows.filtered(lambda r: r.category_id == self.cat_goods)
+        private = rows.filtered(lambda r: r.category_id == self.cat_private)
+        self.assertAlmostEqual(purchase.amount, 100.0, 2)
+        self.assertAlmostEqual(purchase.amount_tax, 10.0, 2)
+        self.assertAlmostEqual(private.amount, 10.0, 2)
+        self.assertAlmostEqual(private.amount_tax, 0.0, 2)
+        self.assertFalse(private.taxable)
+        self.assertEqual(private.kind, "expense")
+
+    def test_with_no_account_it_joins_the_purchase(self):
+        """§ 19 ods. 2: no right to deduct, the VAT is part of the price."""
+        bill = self._bill(self._half_deducted_tax(False))
+        self._pay(bill)
+        self._generate()
+        rows = self._rows()
+        self.assertEqual(rows.mapped("category_id"), self.cat_goods)
+        self.assertAlmostEqual(sum(rows.mapped("amount")), 110.0, 2)
+        self.assertAlmostEqual(sum(rows.mapped("amount_tax")), 10.0, 2)
+
+    def test_a_part_payment_splits_it_with_the_base(self):
+        """Not with the VAT: under "VAT first" only the 10 on the VAT account
+        is settled first, and under "base first" the 110 is."""
+        tax = self._half_deducted_tax(self.private_account)
+        for model, expected in (
+                ("vat_first", [(50.0, 10.0), (60.0, 0.0)]),
+                ("base_first", [(60.0, 0.0), (50.0, 10.0)]),
+                ("prorata", [(55.0, 5.0), (55.0, 5.0)])):
+            self.company.cssk_cash_partial_allocation = model
+            bill = self._bill(tax)
+            payments = [
+                self._pay(bill, amount=60.0, payment_date="2026-03-01"),
+                self._pay(bill, amount=60.0, payment_date="2026-04-01")]
+            self._generate()
+            splits = []
+            for payment in payments:
+                rows = self._rows().filtered(
+                    lambda row: row.move_id == payment.move_id)
+                splits.append((round(sum(rows.mapped("amount")), 2),
+                               round(sum(rows.mapped("amount_tax")), 2)))
+            self.assertEqual(splits, expected, model)
+            private = self._rows().filtered(
+                lambda row: row.source_move_id == bill
+                and row.category_id == self.cat_private)
+            self.assertAlmostEqual(sum(private.mapped("amount")), 10.0, 2,
+                                   msg=model)
+            self.assertAlmostEqual(sum(private.mapped("amount_tax")), 0.0, 2,
+                                   msg=model)
+
+    def test_an_expense_entry_outside_a_bill(self):
+        """The same for an entry with a tax — the Expenses app, a hand-made
+        entry: the deducted half rides on the purchase, the other is a row."""
+        tax = self._half_deducted_tax(self.private_account)
+        bank = self.bank_journal.default_account_id
+        move = self.env["account.move"].create({
+            "journal_id": self.bank_journal.id,
+            "date": fields.Date.to_date("2026-05-10"),
+            "line_ids": [(0, 0, {
+                "account_id": self.expense_account.id, "name": "Výdavok",
+                "debit": 100.0, "credit": 0.0, "tax_ids": [(6, 0, tax.ids)]})],
+        })
+        move.write({"line_ids": [(0, 0, {
+            "account_id": bank.id, "name": "Výdavok", "debit": 0.0,
+            "credit": sum(move.line_ids.mapped("debit"))})]})
+        move.action_post()
+        self.assertEqual(len(move.line_ids.filtered(
+            lambda l: l.display_type == "tax")), 2, "fixture")
+        self._generate()
+        rows = self._rows()
+        purchase = rows.filtered(lambda r: r.category_id == self.cat_goods)
+        private = rows.filtered(lambda r: r.category_id == self.cat_private)
+        self.assertEqual(len(rows), 2)
+        self.assertAlmostEqual(purchase.amount, 100.0, 2)
+        self.assertAlmostEqual(purchase.amount_tax, 10.0, 2)
+        self.assertAlmostEqual(private.amount, 10.0, 2)
+        self.assertAlmostEqual(private.amount_tax, 0.0, 2)
+
+    def test_a_set_off_makes_no_row_unless_the_country_says_when(self):
+        invoice = self._invoice(lines=[(1000.0, self.income_account)])
+        bill = self._invoice(
+            move_type="in_invoice", lines=[(600.0, self.expense_account)])
+        receivable = invoice.line_ids.filtered(
+            lambda l: l.account_id.account_type == "asset_receivable")
+        payable = bill.line_ids.filtered(
+            lambda l: l.account_id.account_type == "liability_payable")
+        set_off = self.env["account.move"].create({
+            "date": fields.Date.to_date("2026-06-10"),
+            "journal_id": self.company_data["default_journal_misc"].id,
+            "line_ids": [
+                (0, 0, {"account_id": payable.account_id.id,
+                        "partner_id": self.partner_a.id,
+                        "debit": 600.0, "credit": 0.0}),
+                (0, 0, {"account_id": receivable.account_id.id,
+                        "partner_id": self.partner_a.id,
+                        "debit": 0.0, "credit": 600.0}),
+            ],
+        })
+        set_off.action_post()
+        (receivable | set_off.line_ids.filtered("credit")).reconcile()
+        (payable | set_off.line_ids.filtered("debit")).reconcile()
+        Line = self.env["cssk.cash.journal.line"]
+        self.assertEqual(
+            Line._cssk_setoff_moves(
+                self.company, fields.Date.to_date("2026-01-01"),
+                fields.Date.to_date("2026-12-31")), set_off)
+        if Line._cssk_setoff_row_date(self.company, set_off) is None:
+            self._generate()
+            self.assertFalse(self._rows())
+
+
 class TestCashJournalAdvances(TestCashJournalCommon):
     """A received advance is taxable income when the money arrives.
 

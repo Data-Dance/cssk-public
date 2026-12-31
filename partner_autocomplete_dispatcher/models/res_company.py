@@ -9,7 +9,9 @@ class ResCompany(models.Model):
     partner_gid = fields.Char(
         "Company database ID",
         related="partner_id.partner_gid",
-        inverse="_inverse_partner_gid",
+        # Writable through the related field's own inverse. The explicit
+        # inverse copied from old core named a method that no longer exists.
+        readonly=False,
         store=True,
     )
 

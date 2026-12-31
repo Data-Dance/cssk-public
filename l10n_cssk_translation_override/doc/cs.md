@@ -1,7 +1,7 @@
 ---
 title: CZ/SK Translation Overrides
 summary: České a slovenské znění obrazovek Odoo a modulů OCA tam, kde jejich vlastní překlad chybí, je nesprávný nebo neodpovídá účetní terminologii.
-verified: 19.0.1.7.0
+verified: 19.0.1.7.1
 ---
 
 ## K čemu slouží {#purpose}
@@ -42,7 +42,9 @@ Hlášení z kódu se změní po restartu serveru Odoo.
 - Překlad, který jste sami změnili v rozhraní, se při dalším načtení překladů
   **nahradí** naší opravou, pokud pro daný výraz nějakou máme. Záznamy, které
   Odoo považuje za vaše k úpravě (e-mailové šablony a podobná data načtená
-  jednou), se nemění nikdy.
+  jednou), se nemění nikdy. Jedinou výjimkou je název země, který Odoo
+  uložilo jako český nebo slovenský v angličtině: ten se nahradí, jiný název
+  zůstane.
 - Odinstalace modulu opravené znění ponechá. Pro návrat ke znění Odoo znovu
   načtěte jazyk v *Nastavení ▸ Jazyky* s volbou *Přepsat existující výrazy*.
 - Opravy hlášení z kódu platí pro celý server Odoo, tedy pro každou databázi

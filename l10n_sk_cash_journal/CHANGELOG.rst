@@ -8,6 +8,32 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.2.0] — 2026-12-29
+-------------------------
+
+Added
+~~~~~
+
+- **Vzájomné zápočty.** A set-off of a receivable against a payable gives two
+  non-cash rows on the last day of the accounting period, *príjem zo
+  započítanej pohľadávky* and *výdavok zo započítaného záväzku*, as § 14
+  ods. 7 of opatrenie MF/27076/2007-74 books them among the uzávierkové
+  účtovné operácie. They stand in the columns a payment of the documents
+  would, carry the base only and name the internal document of the set-off.
+  Regenerate the period that contains the year end to get them.
+
+Fixed
+~~~~~
+
+- **Priebežné položky were printed on the wrong side.** § 4 ods. 3 of opatrenie
+  MF/27076/2007-74 books a priebežná položka as *príjem* when money goes out
+  and as *výdavok* when money comes in; the peňažný denník (PDF and XLSX) had
+  them the same way round as the money. Cash taken from the till for the bank
+  is now a výdaj of Pokladnica and a príjem of Priebežné položky, and its
+  arrival at the bank the reverse. The check row *Priebežné položky (príjem −
+  výdaj)* of the tax-return figures follows, so its sign is reversed. Print
+  the book again; the rows themselves do not change.
+
 [19.0.1.1.2] — 2026-11-05
 -------------------------
 

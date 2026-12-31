@@ -1,7 +1,7 @@
 ---
 title: Czech EET 2.0 (Electronic Registration of Sales)
 summary: Registers contact payments received outside the till — cash, card or QR paid at the counter — with the Czech EET 2.0 system, keeps every data message with its confirmation code, retries until the tax authority has accepted it, and renews the cash-register certificate on its own.
-verified: 19.0.1.4.0
+verified: 19.0.1.4.1
 ---
 
 ## What it is for {#purpose}
@@ -88,6 +88,16 @@ a message in *verification mode*: the gateway checks everything and answers
 without recording a sale, so you can prove the certificate and the connection
 on the production gateway without registering anything. A playground
 certificate can only be used against the playground, and the other way round.
+The test needs the company's default unit id, and it is sent once: when the
+gateway cannot be reached or refuses it, the message ends in *Error* with the
+reason and you test again.
+
+**On the playground** use the test certificates the Financial Administration
+publishes for it (`CAEET_Playground_2026_v1.zip` on eet.gov.cz), not one
+generated in the tax portal: the playground does not trust production
+certificates and answers them with *kod 4, Neplatny podpis SOAP zpravy* even
+though the signature is right. They belong to fixed test taxpayers, so leave
+the company's EIČ empty or set it to the one in the test certificate.
 
 The form also shows which environment the certificate was **issued for**, read
 from the certificate itself. A yellow warning appears on the certificate and in
@@ -176,7 +186,9 @@ raises warnings 30, 14 and 7 days before expiry.
   our reading of the published specification, which lists three environments
   without saying which non-production one serves the playground. Production
   renewal is unaffected. Both addresses are system parameters an administrator
-  can change.
+  can change. The shared playground test certificates cannot be renewed at
+  all (the authority does not know them), so renewal is only ever proven with
+  a production certificate.
 - The module cannot tell a contact payment from a remote one; the journal
   default and the payment flag are your decision.
 - A **copy of a production database** must not register sales. Odoo's database

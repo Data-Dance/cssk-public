@@ -1,7 +1,7 @@
 ---
 title: Platobné symboly CZ/SK (VS/KS/SS)
 summary: Variabilný, konštantný a špecifický symbol na faktúrach, platbách a bankových výpisoch a párovanie prijatých platieb podľa nich.
-verified: 19.0.1.6.1
+verified: 19.0.1.6.2
 ---
 
 ## Na čo slúži {#purpose}

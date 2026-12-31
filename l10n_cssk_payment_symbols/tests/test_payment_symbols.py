@@ -1,6 +1,8 @@
 # Copyright 2026 Data Dance s.r.o.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from lxml import etree
+
 from odoo import Command, fields
 from odoo.exceptions import ValidationError
 from odoo.tests import tagged
@@ -309,3 +311,21 @@ class TestPaymentSymbols(AccountTestInvoicingCommon):
         second = self._posted_with_vs("2026000003", partner=self.partner_b)
         line = self._bank_line(100.0, "2026000003", partner=self.partner_b)
         self.assertEqual(line._l10n_cssk_find_vs_counterpart_amls().move_id, second)
+
+    # ------------------------------------------------------------------
+    # form layout
+    # ------------------------------------------------------------------
+
+    def test_vendor_bill_symbols_are_rows_of_the_header_group(self):
+        """Each symbol is a child of the header group, so it gets its own
+        label. OCA account_payment_order wraps payment_reference in a div;
+        a field placed inside that div showed with no label, beside the
+        payment reference. Holds with and without that module installed."""
+        arch = self.env["account.move"].get_view(
+            self.env.ref("account.view_move_form").id, "form")["arch"]
+        group = etree.fromstring(arch).xpath("//group[@id='header_right_group']")[0]
+        for name in ("l10n_cssk_variable_symbol", "l10n_cssk_constant_symbol",
+                     "l10n_cssk_specific_symbol"):
+            nodes = group.xpath(f".//field[@name='{name}']")
+            self.assertEqual(len(nodes), 1, name)
+            self.assertIs(nodes[0].getparent(), group, name)

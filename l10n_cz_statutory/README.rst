@@ -153,7 +153,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_statutory``
-- **Version:** 19.0.1.6.0
+- **Version:** 19.0.1.6.1
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``l10n_cz``, ``l10n_cssk_core``, ``partner_nace``

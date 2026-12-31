@@ -1,7 +1,7 @@
 ---
 title: Peňažný denník CZ/SK
 summary: Peňažný denník odvodený z bežného účtovníctva v Odoo — každá úhrada sa stane dátumovaným, očíslovaným riadkom v príslušnom členení, pre živnostníkov s daňovou evidenciou alebo jednoduchým účtovníctvom.
-verified: 19.0.1.6.3
+verified: 19.0.1.7.0
 ---
 
 ## Na čo slúži {#purpose}
@@ -140,7 +140,19 @@ Od peňazí sa modul cez párovanie dostane k tomu, čo sa uhradilo:
 
 - **Faktúra.** Úhrada sa rozdelí podľa riadkov a sadzieb DPH dokladu, takže
   faktúra za tovar a služby dá dva riadky. Čiastočná úhrada sa delí podľa
-  nastavenia *Rozdelenie čiastočnej úhrady*.
+  nastavenia *Rozdelenie čiastočnej úhrady* a zohľadňuje, čo už uhradili
+  skoršie úhrady toho istého dokladu: pri spôsobe *najprv DPH* prvé úhrady
+  vyrovnajú DPH a ďalšie idú do základu. Úhrady sa berú v poradí podľa dátumu,
+  aj cez viac rokov a splátok. Dobropis spárovaný s dokladom nie je úhrada;
+  znižuje základ a DPH dokladu. Úhrada zadaná neskôr so skorším dátumom zmení
+  rozdelenie úhrad po nej, preto ich obdobia vygenerujte znova.
+- **Neodpočítaná DPH** je výdavok, nie DPH. Do stĺpca DPH ide len časť
+  zaúčtovaná na účet DPH; daňový riadok zaúčtovaný na nákladový účet je
+  samostatný riadok s kategóriou tohto účtu. Ak rozdelenie dane neurčuje pre
+  neodpočítanú časť účet, Odoo ju zaúčtuje na účet nákupu a dostane jeho
+  kategóriu. Ak odpočítavate koeficientom alebo len polovicu (auto), dajte
+  tejto časti dane samostatný nákladový účet a priraďte mu kategóriu, do
+  ktorej patrí. Pri čiastočnej úhrade sa táto časť delí spolu so základom.
 - **Priamy zápis** — bankový poplatok, platba daňovému úradu — dostane
   kategóriu protiúčtu.
 - **Vrátená suma** (dobropis, vrátenie od dodávateľa) je **storno**: zníži
@@ -164,6 +176,20 @@ označenou **Nepeňažné** sa stane riadkom bez peňažného stĺpca, mimo bank
 a pokladničných denníkov. Započíta sa do základu dane, nie do peňažných súčtov.
 Stornovaný alebo dobropisovaný odpis je **storno**: stĺpec odpisov znižuje,
 nepripočíta sa k nemu.
+
+### Zápočty {#set-offs}
+
+Vzájomný zápočet pohľadávky a záväzku nepohne peniazmi. Modul ho spozná podľa
+zloženia dokladu: interný doklad, nie faktúra, len s riadkami na účtoch
+pohľadávok a záväzkov, spárovaný s dokladmi, ktoré vyrovnáva — taký vytvorí
+*Účtovníctvo → Párovanie*, keď spárujete odoslanú faktúru s prijatou. Každá
+strana dá nepeňažný riadok v kategórii dokladu, za časť, ktorá vstupuje do
+základu dane, a bez DPH; základ sa určí podľa nastavenia *Rozdelenie
+čiastočnej úhrady* a zápočet má medzi úhradami dokladu miesto podľa svojho
+dátumu. Riadok uvádza interný doklad zápočtu.
+
+Či a ku ktorému dňu sa tieto riadky zapíšu, určuje modul krajiny. Slovenský
+ich zapisuje pri uzávierke; bez takého pravidla riadky nevzniknú.
 
 ## Riadky na kontrolu {#review}
 

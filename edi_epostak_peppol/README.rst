@@ -107,7 +107,7 @@ The EDI message of an ePošťák document moves like this:
    * - **Done**
      - ePošťák reports the document **delivered** to the recipient's access point
    * - Error
-     - sending failed, or ePošťák reports the document *rejected*, *send failed*, *delivery failed* or *validation failed*; *Error Details* holds "ePošťák status: …" with ePošťák's reason
+     - sending failed, or ePošťák reports the document *rejected*, *send failed*, *delivery failed*, *validation failed* or *recipient not found*, or explains a delivery failure; *Error Details* holds "ePošťák status: …" with ePošťák's error code in brackets and its reason
 
 *Sent* becomes *Done* or *Error* through the scheduled action **ePošťák: Query Outbound Delivery Status**, every 30 minutes, for up to 500 sent messages per run. It needs **Track Delivery Status** on (default) and a key allowed to read documents (scope ``documents:read``). If ePošťák refuses the status query, tracking is skipped for that run and the messages simply stay *Sent* — so a message that stays *Sent* for a long time means "accepted, no delivery confirmation yet", not "delivered".
 
@@ -128,6 +128,9 @@ When sending fails
    * - *Error*, an ePošťák code (e.g. validation)
      - ePošťák refused the document; it will fail the same way again
      - correct the invoice or the contact
+   * - *Error*, "ePošťák status: recipient_not_found [PEPPOL_RECIPIENT_NOT_REGISTERED]"
+     - the customer's Peppol address is not registered in the network ePošťák sent to; the document was not delivered
+     - check the customer's Peppol address (a Slovak DIČ is scheme 0245); if it is right, the customer is not on Peppol yet — ask them to register, or deliver the invoice another way
    * - *Queued*, blocking level *Warning*, with a reason in *Error Details*
      - a temporary problem: timeout, rate limit, ePošťák or its login unavailable
      - nothing — the next run of the send action tries again

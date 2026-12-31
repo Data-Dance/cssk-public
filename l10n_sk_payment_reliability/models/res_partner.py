@@ -84,6 +84,30 @@ class ResPartner(models.Model):
         _SEARCHABLE_CACHE[slug] = searchable
         return searchable
 
+    def _cssk_reliability_setup_problem(self):
+        self.ensure_one()
+        if (self.country_id.code or "") != "SK":
+            return super()._cssk_reliability_setup_problem()
+        problems = []
+        if not self._cssk_sk_api_key():
+            problems.append(_(
+                "The FS open-data API key is not set (Accounting settings, "
+                "FS open-data API key); the Slovak registers cannot be asked."
+            ))
+        if not self.vat:
+            problems.append(_(
+                "%s has no VAT number (IČ DPH), so its registered bank "
+                "accounts cannot be looked up.",
+                self.display_name,
+            ))
+        if not self.company_registry:
+            problems.append(_(
+                "%s has no company ID (IČO), so its tax-reliability index "
+                "cannot be looked up.",
+                self.display_name,
+            ))
+        return " ".join(problems) or False
+
     def _cssk_get_vat_deregistration(self):
         self.ensure_one()
         if (self.country_id.code or (self.vat or "")[:2].upper()) != "SK" or not self.vat:

@@ -1,7 +1,7 @@
 ---
 title: Česká EET 2.0 (elektronická evidence tržeb)
 summary: Eviduje kontaktní platby přijaté mimo pokladnu — hotovost, kartu nebo QR kód zaplacený u pultu — v českém systému EET 2.0, uchovává každou datovou zprávu s potvrzovacím kódem, opakuje odeslání, dokud ji správce daně nepřijme, a sám obnovuje pokladní certifikát.
-verified: 19.0.1.4.0
+verified: 19.0.1.4.1
 ---
 
 ## K čemu slouží {#purpose}
@@ -85,6 +85,16 @@ platnost se načtou ze souboru. **Test certificate** odešle zprávu
 v *ověřovacím módu*: brána vše zkontroluje a odpoví, aniž by tržbu zaevidovala,
 takže certifikát i spojení ověříte na produkční bráně, aniž byste cokoli
 evidovali. Playgroundový certifikát lze použít jen proti playgroundu a naopak.
+Test potřebuje výchozí označení evidenční jednotky společnosti a odešle se
+jednou: když brána není dostupná nebo zprávu odmítne, skončí zpráva ve stavu
+*Error* s důvodem a test zopakujete.
+
+**Na playgroundu** používejte testovací certifikáty, které pro něj zveřejňuje
+Finanční správa (`CAEET_Playground_2026_v1.zip` na eet.gov.cz), ne certifikát
+vygenerovaný na daňovém portálu: playground produkčním certifikátům nedůvěřuje
+a odpovídá na ně *kod 4, Neplatny podpis SOAP zpravy*, přestože je podpis
+správný. Patří pevným testovacím poplatníkům, takže EIČ společnosti nechte
+prázdné, nebo vyplňte to z testovacího certifikátu.
 
 Formulář také ukazuje, pro které prostředí byl certifikát **vydán**; čte se
 přímo z certifikátu. Na certifikátu a v nastavení se objeví žluté upozornění,
@@ -169,7 +179,9 @@ denní kontrola upozorní 30, 14 a 7 dní před vypršením.
 - Adresa certifikační autority pro **playgroundové** certifikáty je náš výklad
   zveřejněné specifikace, která uvádí tři prostředí, aniž by řekla, které
   z neprodukčních obsluhuje playground. Produkční obnovy se to netýká. Obě
-  adresy jsou systémové parametry, které správce může změnit.
+  adresy jsou systémové parametry, které správce může změnit. Sdílené
+  testovací certifikáty pro playground obnovit vůbec nelze (autorita je nezná),
+  obnovu tedy prověří jen produkční certifikát.
 - Modul nerozezná kontaktní platbu od vzdálené; výchozí hodnota deníku
   a příznak na platbě jsou vaše rozhodnutí.
 - **Kopie produkční databáze** nesmí evidovat tržby. Neutralizace databáze

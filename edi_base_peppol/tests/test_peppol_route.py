@@ -76,6 +76,61 @@ class TestPeppolRoute(TransactionCase):
         self.assertEqual(route, "pdf")
         self.assertIn("§ 85o", reason)
 
+    # -- the contact's invoice exchange ---------------------------------
+    def test_self_billing_sends_nothing(self):
+        """The customer issues the invoice (§ 72 ods. 6): nothing from us, on
+        Peppol or by email, in the mandate or with e-invoicing off."""
+        customer = self._customer(self.sk)
+        customer.edi_invoice_channel = "self_billed"
+        route, reason = self._route(customer)
+        self.assertEqual(route, "none")
+        self.assertIn("self-billing", reason)
+        self.assertEqual(self._route(customer, move_type="out_refund")[0], "none")
+        self.company.peppol_send_enabled = False
+        self.assertEqual(self._route(customer)[0], "none")
+        move = self.env["account.move"].new({
+            "move_type": "out_invoice", "partner_id": customer.id,
+            "company_id": self.company.id})
+        self.assertEqual(
+            self.env["account.move.send"]._get_default_sending_methods(move),
+            {"manual"})
+        self.assertFalse(customer.peppol_sending_warning)
+
+    def test_edi_only_keeps_a_mandate_customer_off_peppol(self):
+        customer = self._customer(self.sk)
+        customer.edi_invoice_channel = "edi"
+        route, reason = self._route(customer)
+        self.assertEqual(route, "pdf")
+        self.assertIn("EDI messages only", reason)
+        self.assertIn(
+            "EDI message alone",
+            customer.with_company(self.company).peppol_sending_warning)
+
+    def test_the_invoice_exchange_is_the_companys(self):
+        """An invoice address follows its company's choice."""
+        customer = self._customer(self.sk)
+        customer.edi_invoice_channel = "edi"
+        address = self.env["res.partner"].create({
+            "name": "Invoice address", "parent_id": customer.id, "type": "invoice"})
+        self.assertEqual(self._route(address)[0], "pdf")
+
+    def test_peppol_by_the_invoice_exchange_overrides_scope_and_email(self):
+        """*E-invoice only* and *both* put the document on Peppol outside the
+        mandate too, and over an email choice; without an address it is
+        blocked, not quietly a PDF."""
+        for channel in ("peppol", "both"):
+            customer = self._customer(self.cz)
+            customer.edi_invoice_channel = channel
+            customer.invoice_sending_method = "email"
+            self.assertEqual(self._route(customer)[0], "peppol", channel)
+            bare = self._customer(self.cz, address=False)
+            bare.edi_invoice_channel = channel
+            self.assertEqual(self._route(bare)[0], "blocked", channel)
+        domestic = self._customer(self.sk)
+        domestic.edi_invoice_channel = "both"
+        domestic.invoice_sending_method = "email"
+        self.assertFalse(domestic.with_company(self.company).peppol_sending_warning)
+
     def test_several_transports_need_a_choice(self):
         Move = type(self.env["account.move"])
         customer = self._customer(self.sk)

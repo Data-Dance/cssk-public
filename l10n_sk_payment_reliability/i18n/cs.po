@@ -1,6 +1,6 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-#	* l10n_sk_payment_reliability
+# * l10n_sk_payment_reliability
 #
 msgid ""
 msgstr ""
@@ -8,11 +8,11 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: cs_CZ\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
-"Language: cs_CZ\n"
 
 #. module: l10n_sk_payment_reliability
 #: model:ir.model.fields,help:l10n_sk_payment_reliability.field_res_config_settings__fa_api_key
@@ -68,3 +68,29 @@ msgstr "uveden"
 #: code:addons/l10n_sk_payment_reliability/models/res_partner.py:0
 msgid "listed since %s"
 msgstr "uveden od %s"
+
+#. module: l10n_sk_payment_reliability
+#. odoo-python
+#: code:addons/l10n_sk_payment_reliability/models/res_partner.py:0
+msgid ""
+"The FS open-data API key is not set (Accounting settings, FS open-data API "
+"key); the Slovak registers cannot be asked."
+msgstr ""
+"Klíč API k otevřeným datům FS není nastaven (nastavení Účetnictví, Klíč API "
+"k otevřeným datům FS); slovenských registrů se nelze zeptat."
+
+#. module: l10n_sk_payment_reliability
+#. odoo-python
+#: code:addons/l10n_sk_payment_reliability/models/res_partner.py:0
+msgid ""
+"%s has no VAT number (IČ DPH), so its registered bank accounts cannot be "
+"looked up."
+msgstr "%s nemá IČ DPH, proto nelze vyhledat jeho zveřejněné bankovní účty."
+
+#. module: l10n_sk_payment_reliability
+#. odoo-python
+#: code:addons/l10n_sk_payment_reliability/models/res_partner.py:0
+msgid ""
+"%s has no company ID (IČO), so its tax-reliability index cannot be looked "
+"up."
+msgstr "%s nemá IČO, proto nelze vyhledat jeho index daňové spolehlivosti."

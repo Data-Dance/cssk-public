@@ -120,3 +120,19 @@ class TestSkDeregistration(TransactionCase):
             self.partner._cssk_get_vat_deregistration()
         with patch(POST, side_effect=self._answers(["ic_dph"], [])):
             self.assertIs(self.partner._cssk_get_vat_deregistration(), False)
+
+    # ------------------------------------------------------------------
+    # setup problems
+    # ------------------------------------------------------------------
+
+    def test_setup_complete_is_no_problem(self):
+        self.partner.company_registry = "12345679"
+        self.assertFalse(self.partner._cssk_reliability_setup_problem())
+
+    def test_a_missing_api_key_is_named(self):
+        self.env["ir.config_parameter"].sudo().set_param("fa_api_key", False)
+        self.assertIn("API key", self.partner.with_context(lang="en_US")._cssk_reliability_setup_problem())
+
+    def test_a_missing_company_id_is_named(self):
+        self.partner.company_registry = False
+        self.assertIn("IČO", self.partner.with_context(lang="en_US")._cssk_reliability_setup_problem())

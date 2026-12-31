@@ -66,3 +66,27 @@ msgstr ""
 #: code:addons/l10n_sk_payment_reliability/models/res_partner.py:0
 msgid "listed since %s"
 msgstr ""
+
+#. module: l10n_sk_payment_reliability
+#. odoo-python
+#: code:addons/l10n_sk_payment_reliability/models/res_partner.py:0
+msgid ""
+"The FS open-data API key is not set (Accounting settings, FS open-data API "
+"key); the Slovak registers cannot be asked."
+msgstr ""
+
+#. module: l10n_sk_payment_reliability
+#. odoo-python
+#: code:addons/l10n_sk_payment_reliability/models/res_partner.py:0
+msgid ""
+"%s has no VAT number (IČ DPH), so its registered bank accounts cannot be "
+"looked up."
+msgstr ""
+
+#. module: l10n_sk_payment_reliability
+#. odoo-python
+#: code:addons/l10n_sk_payment_reliability/models/res_partner.py:0
+msgid ""
+"%s has no company ID (IČO), so its tax-reliability index cannot be looked "
+"up."
+msgstr ""

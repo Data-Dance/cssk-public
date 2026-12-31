@@ -890,6 +890,16 @@ class EdiMessage(models.Model):
             ("direction", "=", "in"),
         ]
 
+    def _inbound_is_same_document(self, existing, pkg, xml_content):
+        """Whether ``existing`` (what the duplicate domain found) holds this
+        very package, so that skipping and acknowledging it loses nothing.
+
+        The default trusts the key: a biztalk ``message_id`` names one
+        interchange. A family whose key is only a document number must look
+        closer, since a number can be issued again on another document.
+        """
+        return True
+
     def _inbound_stub_vals(self, provider, xml_content, pkg):
         """Return the create-vals for an inbound stub message.
 
@@ -919,7 +929,8 @@ class EdiMessage(models.Model):
 
         For a provider whose mailbox keeps a document until it is
         acknowledged. One that hands a document over by delivering it (Editel
-        eXite) has nothing to leave it in and must not offer the choice.
+        eXite) cannot be filtered here, after the download: its connector
+        has to choose before it collects.
         """
         return self.env["edi.inbound.type"]
 
@@ -1190,7 +1201,12 @@ class EdiMessage(models.Model):
             duplicate_domain = self._inbound_duplicate_domain(
                 provider, connector, xml_content
             )
-            if duplicate_domain and self.search(duplicate_domain, limit=1):
+            existing = (
+                self.search(duplicate_domain) if duplicate_domain else self.browse()
+            )
+            if existing and self._inbound_is_same_document(
+                existing, pkg, xml_content
+            ):
                 _logger.info(
                     "Duplicate inbound %s %s, skipping",
                     self._name,
@@ -1199,6 +1215,17 @@ class EdiMessage(models.Model):
                 if raw_id:
                     self._dispatch_ack(connector, raw_id)
                 continue
+            if existing:
+                # Same key, another document: a sender that deleted an invoice
+                # and issued its number again. Skipping it would acknowledge a
+                # document stored nowhere.
+                _logger.info(
+                    "Inbound %s %s matches %s but is a different document; "
+                    "stored",
+                    self._name,
+                    duplicate_domain,
+                    existing.ids,
+                )
 
             # Phase 1: stub creation. No message_xml in vals so the create()
             # override does NOT auto-dispatch _lookup_related_records yet —

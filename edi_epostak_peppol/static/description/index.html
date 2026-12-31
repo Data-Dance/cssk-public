@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ePošťák — Peppol e-invoicing</title>
 <meta name="cssk-guide-topic" content="edi">
-<meta name="cssk-guide-order" content="2">
+<meta name="cssk-guide-order" content="3">
 <meta name="cssk-guide-country" content="sk">
 <style>
 body{margin:0;background:#fff;color:#1f2328;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -210,7 +210,7 @@ way again), or the service is temporarily unavailable.</p>
 </tr>
 <tr>
 <td>Error</td>
-<td>sending failed, or ePošťák reports the document <em>rejected</em>, <em>send failed</em>, <em>delivery failed</em> or <em>validation failed</em>; <em>Error Details</em> holds "ePošťák status: …" with ePošťák's reason</td>
+<td>sending failed, or ePošťák reports the document <em>rejected</em>, <em>send failed</em>, <em>delivery failed</em>, <em>validation failed</em> or <em>recipient not found</em>, or explains a delivery failure; <em>Error Details</em> holds "ePošťák status: …" with ePošťák's error code in brackets and its reason</td>
 </tr>
 </tbody>
 </table>
@@ -244,6 +244,11 @@ customer's system sends it, as an
 <td><em>Error</em>, an ePošťák code (e.g. validation)</td>
 <td>ePošťák refused the document; it will fail the same way again</td>
 <td>correct the invoice or the contact</td>
+</tr>
+<tr>
+<td><em>Error</em>, "ePošťák status: recipient_not_found [PEPPOL_RECIPIENT_NOT_REGISTERED]"</td>
+<td>the customer's Peppol address is not registered in the network ePošťák sent to; the document was not delivered</td>
+<td>check the customer's Peppol address (a Slovak DIČ is scheme 0245); if it is right, the customer is not on Peppol yet — ask them to register, or deliver the invoice another way</td>
 </tr>
 <tr>
 <td><em>Queued</em>, blocking level <em>Warning</em>, with a reason in <em>Error Details</em></td>

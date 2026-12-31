@@ -8,6 +8,21 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.4.0] — 2026-12-29
+-------------------------
+
+Added
+~~~~~
+
+- **A check that gets no answer now says why.** Started with the button on a
+  vendor bill or payment, a check that came back without a rating or a bank
+  account answer used to show only *Not checked / unavailable*, whether no
+  provider module was installed for the supplier's country or the register
+  did not answer. It now shows a notice naming the cause: the provider module
+  to install, a supplier outside Slovakia and the Czech Republic, what the
+  installed provider lacks, or a register that did not answer. Providers say
+  what they lack through the new ``_cssk_reliability_setup_problem`` hook.
+
 [19.0.1.3.1] — 2026-12-28
 -------------------------
 

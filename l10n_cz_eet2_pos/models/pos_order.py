@@ -11,6 +11,8 @@ _logger = logging.getLogger(__name__)
 
 # Allowed charset for id_pokl / porad_cis per the XSD (string20 / string25).
 _ALLOWED = re.compile(r"[^0-9a-zA-Z\.,:;/#\-_ ]")
+# The session-till-sequence number of a POS receipt ("00504-004-0001").
+_SEQUENCE = re.compile(r"\d+-\d+-\d+")
 _PAID_STATES = ("paid", "done", "invoiced")
 # Seconds, on top of the response-time limit, that the scheduled job leaves a
 # freshly synced order to the till's own request before sending it itself.
@@ -34,6 +36,23 @@ class PosOrder(models.Model):
     @staticmethod
     def _l10n_cz_eet2_sanitize(value, maxlen):
         return _ALLOWED.sub("-", (value or "").strip())[:maxlen] or "0"
+
+    def _l10n_cz_eet2_sequence_number(self):
+        """``porad_cis``: the receipt number without any word in front of it.
+
+        Where ``pos_reference`` is "<translated "Order"> 00504-004-0001" (17.0,
+        18.0), the word would be sent too: its diacritics turn into "-" and it
+        uses up the 25 characters ("Objedn-vka 00504-004-0001" is exactly 25),
+        so a longer number would lose its unique end. The
+        session-till-sequence number alone is unique, so only it is sent.
+        A reference of any other shape keeps its END when it is cut, since
+        that is where the sequence is.
+        """
+        self.ensure_one()
+        ref = (self.pos_reference or self.name or "").strip()
+        match = _SEQUENCE.search(ref)
+        value = _ALLOWED.sub("-", match.group(0) if match else ref).strip()
+        return value[-25:].strip() or "0"
 
     def _l10n_cz_eet2_contact_payments(self):
         """Payment lines made through a contact payment method (§ 6 ZoET).
@@ -109,8 +128,7 @@ class PosOrder(models.Model):
             "id_jednotky": (config.l10n_cz_eet2_id_jednotky
                             or company.l10n_cz_eet2_id_jednotky),
             "id_pokl": self._l10n_cz_eet2_sanitize(id_pokl, 20),
-            "porad_cis": self._l10n_cz_eet2_sanitize(
-                self.pos_reference or self.name, 25),
+            "porad_cis": self._l10n_cz_eet2_sequence_number(),
             "dat_trzby": self._l10n_cz_eet2_sale_datetime(),
             "celk_trzba": amounts["celk_trzba"],
             "urceno_cerp_zuct": amounts["urceno_cerp_zuct"] or False,

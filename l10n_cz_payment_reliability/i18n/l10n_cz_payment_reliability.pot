@@ -29,3 +29,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cz_payment_reliability.field_res_partner__id
 msgid "ID"
 msgstr ""
+
+#. module: l10n_cz_payment_reliability
+#. odoo-python
+#: code:addons/l10n_cz_payment_reliability/models/res_partner.py:0
+msgid ""
+"%s has no VAT number (DIČ), so the Czech register of VAT payers cannot be "
+"asked about it."
+msgstr ""

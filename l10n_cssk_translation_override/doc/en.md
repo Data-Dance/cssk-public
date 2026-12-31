@@ -1,7 +1,7 @@
 ---
 title: CZ/SK Translation Overrides
 summary: Slovak and Czech wording for Odoo and OCA screens where their own translation is missing, wrong or inconsistent with Czech/Slovak accounting terminology.
-verified: 19.0.1.7.0
+verified: 19.0.1.7.1
 ---
 
 ## What it is for {#purpose}
@@ -42,7 +42,9 @@ Messages produced in code change after the Odoo server is restarted.
 - A translation you changed yourself in the interface is **replaced** by our
   correction the next time translations are loaded, where we carry one for
   that term. Records Odoo marks as yours to edit (e-mail templates and similar
-  data loaded once) are never touched.
+  data loaded once) are never touched. The one exception is a country name
+  that Odoo stored in English as its Slovak or Czech name: that copy is
+  replaced, any other name is kept.
 - Uninstalling the module leaves the corrected wording in place. To return to
   Odoo's own wording, reload the language in *Settings ▸ Languages* with
   *Overwrite Existing Terms*.

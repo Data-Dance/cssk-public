@@ -8,7 +8,7 @@ from xml.sax.saxutils import escape
 import requests
 from lxml import etree
 
-from odoo import api, models
+from odoo import _, api, models
 from odoo.addons.l10n_cssk_core.tools import normalize_vat
 
 _logger = logging.getLogger(__name__)
@@ -188,6 +188,18 @@ class ResPartner(models.Model):
         return accounts
 
     # ------------------------------------------------------------------
+    def _cssk_reliability_setup_problem(self):
+        self.ensure_one()
+        if (self.country_id.code or "") != "CZ":
+            return super()._cssk_reliability_setup_problem()
+        if not self._cz_adis_dic():
+            return _(
+                "%s has no VAT number (DIČ), so the Czech register of VAT "
+                "payers cannot be asked about it.",
+                self.display_name,
+            )
+        return False
+
     def _cssk_get_tax_reliability(self):
         self.ensure_one()
         if (self.country_id.code or "") != "CZ":

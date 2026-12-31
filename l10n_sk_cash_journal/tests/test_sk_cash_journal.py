@@ -232,6 +232,188 @@ class TestSkCashJournal(AccountTestInvoicingCommon):
             values["closing_bank"], sum(ledger.mapped("balance")), places=2,
             msg="the denník must reconcile to the bank account")
 
+    # -- set-offs (§ 14 ods. 7) -----------------------------------------
+
+    def _set_off(self, invoice, bill, amount, date="2026-06-10"):
+        """The internal document Accounting → Reconcile writes: 321 / 311,
+        matched to both documents."""
+        receivable = invoice.line_ids.filtered(
+            lambda l: l.account_id.account_type == "asset_receivable")
+        payable = bill.line_ids.filtered(
+            lambda l: l.account_id.account_type == "liability_payable")
+        move = self.env["account.move"].create({
+            "date": fields.Date.to_date(date),
+            "journal_id": self.company_data["default_journal_misc"].id,
+            "line_ids": [
+                (0, 0, {"account_id": payable.account_id.id,
+                        "partner_id": self.partner_a.id,
+                        "name": "Zápočet", "debit": amount, "credit": 0.0}),
+                (0, 0, {"account_id": receivable.account_id.id,
+                        "partner_id": self.partner_a.id,
+                        "name": "Zápočet", "debit": 0.0, "credit": amount}),
+            ],
+        })
+        move.action_post()
+        (receivable | move.line_ids.filtered("credit")).reconcile()
+        (payable | move.line_ids.filtered("debit")).reconcile()
+        return move
+
+    def test_a_set_off_is_income_and_expense_at_the_closing(self):
+        """§ 14 ods. 7: príjem zo započítanej pohľadávky and výdavok zo
+        započítaného záväzku, among the uzávierkové účtovné operácie."""
+        invoice = self._invoice(amount=1000.0)
+        bill = self._invoice(move_type="in_invoice", amount=600.0,
+                             account=self.expense_account)
+        set_off = self._set_off(invoice, bill, 600.0)
+        self.assertAlmostEqual(invoice.amount_residual, 400.0, 2)
+        self.assertAlmostEqual(bill.amount_residual, 0.0, 2)
+        rest = self._pay(invoice, payment_date="2026-07-01")
+        self._generate()
+        rows = self.env["cssk.cash.journal.line"].search(
+            [("company_id", "=", self.company.id)])
+        non_cash = rows.filtered("non_cash")
+        self.assertEqual(len(non_cash), 2)
+        self.assertEqual(set(non_cash.mapped("date")),
+                         {fields.Date.to_date("2026-12-31")})
+        self.assertEqual(non_cash.mapped("move_id"), set_off,
+                         "the row points at the internal document")
+        self.assertEqual(set(non_cash.mapped("ref")), {set_off.name})
+        self.assertEqual(set(non_cash.mapped("money_direction")), {"none"})
+        income = non_cash.filtered(lambda r: r.kind == "income")
+        expense = non_cash.filtered(lambda r: r.kind == "expense")
+        self.assertEqual(income.category_id, self.cat_vyrobky)
+        self.assertEqual(income.source_move_id, invoice)
+        self.assertAlmostEqual(income.amount, 600.0, 2)
+        self.assertEqual(expense.category_id, self.cat_zasoby)
+        self.assertEqual(expense.source_move_id, bill)
+        self.assertAlmostEqual(expense.amount, 600.0, 2)
+        money = rows - non_cash
+        self.assertEqual(money.move_id, rest.move_id)
+        self.assertAlmostEqual(money.amount, 400.0, 2)
+
+        values = self.env["report.l10n_sk_cash_journal.report_penazny_dennik"] \
+            ._sk_dennik_values(self.company, fields.Date.to_date("2026-01-01"),
+                               fields.Date.to_date("2026-12-31"))
+        self.assertAlmostEqual(values["totals"]["p_vyrobky"], 1000.0, 2)
+        self.assertAlmostEqual(values["totals"]["banka_prijem"], 400.0, 2)
+        self.assertAlmostEqual(values["closing_bank"], 400.0, 2)
+
+    def test_a_set_off_waits_for_the_closing(self):
+        invoice = self._invoice(amount=1000.0)
+        bill = self._invoice(move_type="in_invoice", amount=600.0,
+                             account=self.expense_account)
+        self._set_off(invoice, bill, 600.0)
+        Line = self.env["cssk.cash.journal.line"]
+        Line._cssk_regenerate(
+            self.company, fields.Date.to_date("2026-01-01"),
+            fields.Date.to_date("2026-06-30"))
+        self.assertFalse(Line.search([("company_id", "=", self.company.id)]))
+        # The last quarter alone still finds the set-off of June.
+        Line._cssk_regenerate(
+            self.company, fields.Date.to_date("2026-10-01"),
+            fields.Date.to_date("2026-12-31"))
+        self.assertEqual(
+            len(Line.search([("company_id", "=", self.company.id)])), 2)
+
+    def test_a_reversed_set_off_is_no_set_off(self):
+        invoice = self._invoice(amount=1000.0)
+        bill = self._invoice(move_type="in_invoice", amount=600.0,
+                             account=self.expense_account)
+        set_off = self._set_off(invoice, bill, 600.0)
+        set_off._reverse_moves(
+            [{"date": fields.Date.to_date("2026-06-20")}], cancel=True)
+        self.assertAlmostEqual(invoice.amount_residual, 1000.0, 2)
+        self._generate()
+        self.assertFalse(self.env["cssk.cash.journal.line"].search(
+            [("company_id", "=", self.company.id)]))
+
+    def test_a_set_off_writes_the_base_only_and_keeps_its_place(self):
+        """Only what enters the tax base is written, found by the same model
+        as a part payment — and the payment after it knows the set-off came
+        first."""
+        self.company.cssk_cash_partial_allocation = "vat_first"
+        vat_account = self.company_data["default_account_tax_sale"]
+
+        def distribution():
+            return [
+                (0, 0, {"repartition_type": "base"}),
+                (0, 0, {"repartition_type": "tax",
+                        "account_id": vat_account.id}),
+            ]
+
+        tax = self.env["account.tax"].create({
+            "name": "23 % test", "amount": 23.0, "type_tax_use": "sale",
+            "invoice_repartition_line_ids": distribution(),
+            "refund_repartition_line_ids": distribution(),
+        })
+        invoice = self.env["account.move"].create({
+            "move_type": "out_invoice",
+            "partner_id": self.partner_a.id,
+            "invoice_date": fields.Date.to_date("2026-02-01"),
+            "invoice_line_ids": [(0, 0, {
+                "name": "položka", "quantity": 1.0, "price_unit": 1000.0,
+                "account_id": self.income_account.id,
+                "tax_ids": [(6, 0, tax.ids)],
+            })],
+        })
+        invoice.action_post()
+        self.assertAlmostEqual(invoice.amount_total, 1230.0, 2)
+        bill = self._invoice(move_type="in_invoice", amount=600.0,
+                             account=self.expense_account)
+        self._set_off(invoice, bill, 600.0)
+        rest = self._pay(invoice, payment_date="2026-07-01")
+        self._generate()
+        rows = self.env["cssk.cash.journal.line"].search(
+            [("company_id", "=", self.company.id)])
+        set_off_income = rows.filtered(
+            lambda r: r.non_cash and r.kind == "income")
+        # VAT first: of the 600 set off, 230 is the VAT and 370 the base.
+        self.assertAlmostEqual(set_off_income.amount, 370.0, 2)
+        self.assertAlmostEqual(set_off_income.amount_tax, 0.0, 2)
+        money = rows.filtered(lambda r: r.move_id == rest.move_id)
+        self.assertAlmostEqual(sum(money.mapped("amount")), 630.0, 2)
+        self.assertAlmostEqual(sum(money.mapped("amount_tax")), 0.0, 2)
+
+    def test_a_priebezna_polozka_stands_opposite_its_money(self):
+        """§ 4 ods. 3: príjem at the výdavok of money, výdavok at its príjem.
+
+        Cash taken to the bank: Pokladnica výdaj with Priebežné položky
+        príjem, Banka príjem with Priebežné položky výdaj — and the two
+        priebežné columns cancel once the money has arrived.
+        """
+        move = self.env["account.move"].create({
+            "journal_id": self.bank_journal.id,
+            "date": fields.Date.to_date("2026-05-02"),
+            "line_ids": [
+                (0, 0, {
+                    "account_id": self.bank_journal.default_account_id.id,
+                    "name": "Odvod hotovosti", "debit": 200.0, "credit": 0.0,
+                }),
+                (0, 0, {
+                    "account_id": self.cash_journal.default_account_id.id,
+                    "name": "Odvod hotovosti", "debit": 0.0, "credit": 200.0,
+                }),
+            ],
+        })
+        move.action_post()
+        self._generate()
+        values = self.env["report.l10n_sk_cash_journal.report_penazny_dennik"] \
+            ._sk_dennik_values(self.company, fields.Date.to_date("2026-01-01"),
+                               fields.Date.to_date("2026-12-31"))
+        self.assertEqual(len(values["lines"]), 2)
+        by_money = {line["row"].payment_kind: line["cells"]
+                    for line in values["lines"]}
+        till, bank = by_money["cash"], by_money["bank"]
+        self.assertAlmostEqual(till["pokladnica_vydaj"], 200.0, 2)
+        self.assertAlmostEqual(till["priebezne_prijem"], 200.0, 2)
+        self.assertAlmostEqual(till["priebezne_vydaj"], 0.0, 2)
+        self.assertAlmostEqual(bank["banka_prijem"], 200.0, 2)
+        self.assertAlmostEqual(bank["priebezne_vydaj"], 200.0, 2)
+        self.assertAlmostEqual(bank["priebezne_prijem"], 0.0, 2)
+        totals = values["totals"]
+        self.assertAlmostEqual(
+            totals["priebezne_prijem"] - totals["priebezne_vydaj"], 0.0, 2)
+
     def test_a_category_the_layout_does_not_name_still_appears(self):
         """Otherwise the columns would not add up to the money."""
         private = self.expense_account.copy({

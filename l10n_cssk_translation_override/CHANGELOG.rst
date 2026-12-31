@@ -5,6 +5,17 @@ Changelog
 All notable changes to **l10n_cssk_translation_override** are documented here.
 Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Changelog.
 
+[19.0.1.7.1] — 2026-12-28
+-------------------------
+
+Fixed
+~~~~~
+- Slovak country names that Odoo's catalogue stores in English (Čierna Hora,
+  Kirgizsko, Turkménsko, Južný Sudán, Východný Timor, Pobrežie Slonoviny,
+  Hongkong, Ostrov Man and four more). Countries are records Odoo leaves for
+  you to edit, so the English copy was kept; a country name equal to the
+  English is now replaced, while a name you changed yourself stays.
+
 [19.0.1.7.0] — 2026-12-28
 -------------------------
 

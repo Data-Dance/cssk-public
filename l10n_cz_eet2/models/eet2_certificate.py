@@ -36,9 +36,10 @@ RENEWAL_POLL_MINUTES = 60
 
 # certificatePolicies arcs of the CA EET 2.0 pokladní certifikát, per
 # environment. The playground one is read off the three test certificates of
-# the official kit (CAEET_Playground_2026_v1.zip: 1.2.203.19122063.10.2.102.0.1).
-# The production one is its sibling arc and has NOT been seen on a real
-# certificate yet; it only ever feeds a warning, never a refusal.
+# the official kit (CAEET_Playground_2026_v1.zip: 1.2.203.19122063.10.2.102.0.1);
+# the production one is stated by the CA's certificate policy
+# (CAEET_certifikacni_politika_v1.pdf: 1.2.203.19122063.10.1.102.x.y). Either
+# only ever feeds a warning, never a refusal.
 POLICY_OID_PREFIXES = {
     "playground": "1.2.203.19122063.10.2.",
     "production": "1.2.203.19122063.10.1.",
@@ -59,6 +60,20 @@ RENEWAL_STATES = [
 RENEWAL_IN_PROGRESS = ("requested", "issued", "claimed", "verified")
 
 
+def _not_valid_before(cert):
+    """Start of validity as naive UTC. ``not_valid_before_utc`` exists from
+    ``cryptography`` 42; Odoo pins 3.4.8 for Python < 3.12 (Odoo.sh among
+    them), which has only the naive-UTC ``not_valid_before``."""
+    value = getattr(cert, "not_valid_before_utc", None) or cert.not_valid_before
+    return value.replace(tzinfo=None)
+
+
+def _not_valid_after(cert):
+    """End of validity as naive UTC; see :func:`_not_valid_before`."""
+    value = getattr(cert, "not_valid_after_utc", None) or cert.not_valid_after
+    return value.replace(tzinfo=None)
+
+
 class Eet2Certificate(models.Model):
     _name = "l10n.cz.eet2.certificate"
     _description = "EET 2.0 Cash-register Certificate (pokladní certifikát)"
@@ -75,10 +90,16 @@ class Eet2Certificate(models.Model):
         help="Which EET 2.0 environment this certificate is valid for.")
     # The pokladní certifikát is delivered as a legacy PKCS#12 (.p12). Python's
     # `cryptography` loads its RC2-40/3DES bags fine; see the internal EET 2.0 notes, §12.
-    p12_file = fields.Binary(string="PKCS#12 (.p12)", required=True, attachment=True)
+    # The key and its password are the manager's alone: every invoicing user
+    # holds the EET 2.0 user group and reads this model, and a field without
+    # groups is one RPC ``read`` away whatever the menus show. The code that
+    # signs with them reads through ``sudo()`` (see ``_get_cert``).
+    p12_file = fields.Binary(
+        string="PKCS#12 (.p12)", required=True, attachment=True,
+        groups="l10n_cz_eet2.group_eet2_manager")
     p12_filename = fields.Char(string="Filename")
     password = fields.Char(
-        required=True,
+        required=True, groups="l10n_cz_eet2.group_eet2_manager",
         help="Password protecting the .p12 file (shown in the DIS+ app).")
 
     # Read-only metadata, filled from the certificate on save.
@@ -152,13 +173,18 @@ class Eet2Certificate(models.Model):
         return res
 
     def _get_cert(self):
-        """Return an ``eet2_client.Certificate`` for this record."""
+        """Return an ``eet2_client.Certificate`` for this record.
+
+        Read as superuser: a sale is sent by whoever posts the payment or
+        runs the till, and that user may not read the key or its password.
+        """
         self.ensure_one()
-        if not self.p12_file:
+        secret = self.sudo()
+        if not secret.p12_file:
             raise UserError(_("No .p12 file uploaded on certificate %s.", self.name))
         try:
             return eet2_client.Certificate(
-                base64.b64decode(self.p12_file), self.password or "")
+                base64.b64decode(secret.p12_file), secret.password or "")
         except Exception as exc:  # noqa: BLE001 - surface a readable error
             raise UserError(_(
                 "Could not load the PKCS#12 certificate %(name)s: %(err)s",
@@ -166,16 +192,14 @@ class Eet2Certificate(models.Model):
 
     def _load_metadata(self):
         for rec in self:
-            if not rec.p12_file:
+            if not rec.sudo().p12_file:
                 continue
             cert = rec._get_cert().cert
             cn = [a.value for a in cert.subject
                 if a.oid.dotted_string == "2.5.4.3"]
             rec.subject_cn = cn[0] if cn else False
-            rec.valid_from = fields.Datetime.to_string(
-                cert.not_valid_before_utc.replace(tzinfo=None))
-            rec.valid_to = fields.Datetime.to_string(
-                cert.not_valid_after_utc.replace(tzinfo=None))
+            rec.valid_from = fields.Datetime.to_string(_not_valid_before(cert))
+            rec.valid_to = fields.Datetime.to_string(_not_valid_after(cert))
             rec.policy_environment = rec._policy_environment(cert)
 
     @staticmethod
@@ -237,13 +261,20 @@ class Eet2Certificate(models.Model):
         """
         self.ensure_one()
         company = self.company_id
+        if not company.l10n_cz_eet2_id_jednotky:
+            # A made-up unit would prove nothing about the real one, and the
+            # sales would then go out with no unit at all.
+            raise UserError(_(
+                "Set the default unit id (id_jednotky) of %s in the EET 2.0 "
+                "settings before testing a certificate: it is the evidence "
+                "unit number assigned in DIS+.", company.name))
         Tx = self.env["l10n.cz.eet2.transaction"]
         tx = Tx.create_from_values(
             company,
             environment=self.environment,
             certificate_id=self.id,
             eic_popl=company.l10n_cz_eet2_eic_popl or self.subject_cn,
-            id_jednotky=company.l10n_cz_eet2_id_jednotky or 11,
+            id_jednotky=company.l10n_cz_eet2_id_jednotky,
             id_pokl="TEST",
             porad_cis="TEST-%d" % self.id,
             dat_trzby=fields.Datetime.now(),
@@ -475,7 +506,10 @@ class Eet2Certificate(models.Model):
         new = self.renewed_by_id
         if not new:
             return self._renewal_fail("failed", _("The downloaded certificate is gone."))
-        tx = new._send_verification()
+        try:
+            tx = new._send_verification()
+        except UserError as exc:
+            return self._renewal_fail("failed", str(exc))
         if tx.state != "verified":
             # The old certificate stays in use and the download stays
             # unacknowledged, so the CA keeps the PKCS#12 for a retry.

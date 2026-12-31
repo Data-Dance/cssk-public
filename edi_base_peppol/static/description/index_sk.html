@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/edi_base_peppol/static/description/index.html">English</a> · <b>Slovenčina</b> · <a href="/edi_base_peppol/static/description/index_cs.html">Čeština</a></nav>
 <h1>Elektronická fakturácia Peppol (BIS Billing 3.0)</h1>
 <p class="cssk-summary">Odosiela faktúry a dobropisy odberateľom ako elektronické faktúry Peppol BIS Billing 3.0, z prijatých elektronických faktúr vytvára koncepty dodávateľských faktúr a spracúva obchodné odpovede — cez ktoréhokoľvek nainštalovaného poskytovateľa EDI.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.14.0</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/edi_base/static/description/index_sk.html"><code>edi_base</code></a>, <code>account_edi_ubl_cii</code></td></tr><tr><th>Rozširujú ho</th><td><code>edi_base_peppol_account_peppol</code>, <code>edi_editel_peppol</code>, <code>edi_epostak_peppol</code>, <code>edi_grit_peppol</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.17.1</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="/edi_base/static/description/index_sk.html"><code>edi_base</code></a>, <code>account_edi_ubl_cii</code></td></tr><tr><th>Rozširujú ho</th><td><code>edi_base_peppol_account_peppol</code>, <code>edi_editel_peppol</code>, <code>edi_epostak_peppol</code>, <code>edi_grit_peppol</code></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p><strong>Peppol</strong> je európska sieť na výmenu elektronických faktúr. Spoločnosť sa do nej
@@ -214,8 +214,13 @@ ako</strong> a <strong>Dôvod</strong>.</p>
 <td>Peppol, ale zablokované</td>
 <td>mala by ísť cez Peppol, ale nemôže: chýba Peppol adresa</td>
 </tr>
+<tr>
+<td>Neodoslané</td>
+<td>neodchádza nič žiadnym kanálom: faktúru vyhotovuje odberateľ (samofakturácia)</td>
+</tr>
 </tbody>
 </table>
+<p>Pred všetkým, čo nasleduje, sa zisťuje <strong>Výmena faktúr</strong> na kontakte (pozri <a href="/edi_base/static/description/index_sk.html#partners">EDI Base</a>). <em>Fakturuje odberateľ (samofakturácia)</em> → <strong>Neodoslané</strong>, bez ohľadu na nastavenie spoločnosti: faktúru vyhotovuje odberateľ vo vašom mene (§ 72 ods. 6 zákona o DPH), takže doklad odtiaľto by bol druhou faktúrou za to isté dodanie. <em>Len EDI správa</em> → <strong>PDF</strong>, nikdy elektronická faktúra; slovenský podnikateľ takto nastavený má na kontakte upozornenie, pretože samotná EDI správa povinnosť elektronickej faktúry nespĺňa. <em>Len elektronická faktúra (Peppol)</em> a <em>EDI správa aj elektronická faktúra</em> → <strong>Peppol</strong> bez ohľadu na rozsah, alebo <strong>zablokované</strong> bez Peppol adresy. Pri faktúre k EDI objednávke otvára <strong>Odoslať</strong> dialóg EDI; elektronická faktúra vtedy odíde spolu s EDI správou.</p>
 <p>Rozhodnutie v tomto poradí:</p>
 <ol>
 <li>Spoločnosť elektronickú fakturáciu nepovoľuje → <strong>PDF</strong>.</li>
@@ -338,7 +343,7 @@ faktúra už nie je zaúčtovaná, sa namiesto odoslania zruší.</p>
 <tbody>
 <tr>
 <td>Peppol stav</td>
-<td>stav poslednej odchádzajúcej správy: <em>Ready</em>, <em>Queued</em>, <em>Sent</em>, <em>Error</em>, <em>Done</em>, <em>Cancelled</em> (pozri <a href="/edi_base/static/description/index_sk.html#states">stavy</a>)</td>
+<td>stav poslednej odchádzajúcej správy: <em>Ready</em>, <em>Queued</em>, <em>Sent</em>, <em>Error</em>, <em>Done</em>, <em>Cancelled</em> (pozri <a href="/edi_base/static/description/index_sk.html#states">stavy</a>); červený pri <em>Error</em>, zelený pri <em>Done</em>, modrý, kým je na ceste</td>
 </tr>
 <tr>
 <td>Peppol odpoveď o doručení</td>
@@ -358,6 +363,7 @@ faktúra už nie je zaúčtovaná, sa namiesto odoslania zruší.</p>
 </tr>
 </tbody>
 </table>
+<p>Vlastné <em>Odoslané</em> faktúry (v Odoo „doklad bol vystavený“) nie je výsledok Peppol: nastaví sa po priložení PDF a zostane aj vtedy, keď doručenie zlyhá, rovnako ako pri vlastnom Peppol modulu Odoo. Výsledok ukazuje Peppol stav, a keď sa správa zmení na <em>Done</em> alebo <em>Error</em>, chatter faktúry to raz uvedie — doručená do prístupového bodu odberateľa, alebo nedoručená, s dôvodom od poskytovateľa.</p>
 <p>Používatelia účtovníctva vidia tieto odznaky aj bez skupiny EDI. Členovia
 skupín EDI majú navyše záložku <strong>Peppol EDI správy</strong> so všetkými správami
 dokladu — elektronickou faktúrou, prijatými a odoslanými odpoveďami — a
@@ -379,7 +385,11 @@ dobropise Peppol:</p>
 <li>dodávateľ je ten, ktorého Odoo nájde podľa IČ DPH, Peppol adresy, bankového
   účtu, e-mailu, telefónu alebo názvu; ak taký nie je, Odoo založí kontakt
   z údajov dokladu. Správa ukazuje dodávateľa z faktúry v poli <em>Partner</em>
-  a prejde do stavu <em>Done</em>.</li>
+  a prejde do stavu <em>Done</em>;</li>
+<li>čo kontaktu dodávateľa <strong>chýba</strong>, sa doplní z dokladu: adresa (len ak
+  kontakt nemá žiadnu), krajina, IČO, Peppol adresa, e-mail, telefón
+  a <em>Spoločnosť</em>. Nič vyplnené sa nemení a poznámka na kontakte uvedie, čo
+  pribudlo. Peppol adresa, ktorú už má iný kontakt, sa neprenesie.</li>
 </ul>
 <p>Nič nezostane bez vysvetlenia:</p>
 <table>
@@ -542,7 +552,7 @@ e-fakturáciu cez Peppol</em>. Spoločnosť s vypnutým prepínačom necháva mo
 <li>Jeden prenos Peppol slúži celej databáze; nemôže sa líšiť podľa
   spoločnosti.</li>
 </ul>
-<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.14.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Predpisy citované na tejto stránke</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text overený voči verzii modulu: 19.0.1.17.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

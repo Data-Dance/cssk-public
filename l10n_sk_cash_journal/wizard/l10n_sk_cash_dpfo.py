@@ -155,7 +155,8 @@ class L10nSkCashDpfo(models.TransientModel):
         row("kontrola", "dph_vydavky", "DPH v uhradených platbách",
             value=flows["vat_expense"])
         row("kontrola", "priebezne", "Priebežné položky (príjem − výdaj)",
-            value=flows["transit_in"] - flows["transit_out"])
+            # príjem of a priebežná položka is money going OUT (§ 4 ods. 3)
+            value=flows["transit_out"] - flows["transit_in"])
 
         self.env["l10n.sk.cash.dpfo.line"].create(rows)
         self.needs_review = flows["needs_review"]

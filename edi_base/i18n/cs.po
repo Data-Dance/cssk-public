@@ -974,3 +974,50 @@ msgstr "Je-li v nastavení zvoleno, které typy dokladů se mají přijímat, do
 #: model:ir.model.fields,help:edi_base.field_edi_inbound_left__account_key
 msgid "Which mailbox of the provider, for a provider with several."
 msgstr "O kterou schránku poskytovatele jde, má-li jich více."
+
+#. module: edi_base
+#: model_terms:ir.ui.view,arch_db:edi_base.view_partner_property_form_edi_invoice_channel
+msgid "By the order and the company's settings"
+msgstr "Podle objednávky a nastavení společnosti"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__res_partner__edi_invoice_channel__peppol
+msgid "E-invoice (Peppol) only"
+msgstr "Jen elektronická faktura (Peppol)"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__res_partner__edi_invoice_channel__both
+msgid "EDI message and e-invoice"
+msgstr "EDI zpráva i elektronická faktura"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__res_partner__edi_invoice_channel__edi
+msgid "EDI message only"
+msgstr "Jen EDI zpráva"
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_res_partner__edi_invoice_channel
+msgid ""
+"How this customer's invoices and credit notes are exchanged electronically. Empty: an invoice of an EDI order goes out as an EDI message, and as an e-invoice where the company's Peppol settings say so.\n"
+"EDI message only: never an e-invoice.\n"
+"E-invoice (Peppol) only: no EDI invoice message, also for an EDI order.\n"
+"EDI message and e-invoice: both, with the same number and data.\n"
+"Invoiced by the customer: the customer issues the invoice in our name (self-billing) and sends it to us, so nothing is sent from here: no e-invoice, no EDI message, no email.\n"
+"Set on the company; its addresses and contacts follow it."
+msgstr ""
+"Jak se faktury a dobropisy tohoto odběratele vyměňují elektronicky. Prázdné: faktura k EDI objednávce odchází jako EDI zpráva a jako elektronická faktura tam, kde to určuje nastavení Peppol společnosti.\n"
+"Jen EDI zpráva: nikdy elektronická faktura.\n"
+"Jen elektronická faktura (Peppol): žádná EDI zpráva o faktuře, ani u EDI objednávky.\n"
+"EDI zpráva i elektronická faktura: obojí, se stejným číslem a údaji.\n"
+"Fakturuje odběratel: odběratel vystavuje fakturu naším jménem (self-billing) a pošle nám ji, takže odtud neodchází nic: ani elektronická faktura, ani EDI zpráva, ani e-mail.\n"
+"Nastavuje se na firmě; její adresy a kontakty se řídí jí."
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_res_partner__edi_invoice_channel
+msgid "Invoice Exchange"
+msgstr "Výměna faktur"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__res_partner__edi_invoice_channel__self_billed
+msgid "Invoiced by the customer (self-billing)"
+msgstr "Fakturuje odběratel (self-billing)"

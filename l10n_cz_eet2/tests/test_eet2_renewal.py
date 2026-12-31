@@ -6,6 +6,7 @@ verification (old certificate kept, download unacknowledged), a rejection
 import base64
 import datetime
 import json
+import time
 from unittest.mock import patch
 
 from cryptography.hazmat.primitives import hashes, serialization
@@ -131,7 +132,15 @@ class TestEet2Renewal(TransactionCase):
         expected = base64.urlsafe_b64encode(digest.finalize()).rstrip(b"=").decode()
         self.assertEqual(header["x5t#S256"], expected)
         self.assertNotIn("x5c", header)
-        self.assertEqual(json.loads(_b64url_decode(payload)), {})
+        # CAEET_postupy_zadost_certifikat_v2: iat and exp are mandatory and
+        # exp may be at most five minutes after iat.
+        claims = json.loads(_b64url_decode(payload))
+        self.assertEqual(set(claims), {"iat", "exp"})
+        self.assertTrue(all(isinstance(v, int) for v in claims.values()))
+        self.assertGreater(claims["exp"], claims["iat"])
+        self.assertLessEqual(claims["exp"] - claims["iat"], 300)
+        self.assertLessEqual(claims["iat"], time.time(), "never from the future")
+        self.assertGreater(claims["exp"], time.time() + 60)
         cert.cert.public_key().verify(
             _b64url_decode(signature), ("%s.%s" % (head, payload)).encode(),
             padding.PKCS1v15(), hashes.SHA256())

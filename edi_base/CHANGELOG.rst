@@ -8,6 +8,34 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Fixed (19.0.1.13.1)
+~~~~~~~~~~~~~~~~~~~
+
+- **A document that only shares a duplicate's key is no longer acknowledged
+  unstored.** The poll took any stored message matching the duplicate domain
+  as the same document, skipped the new one and acknowledged it, so the
+  provider never offered it again. A new seam, ``_inbound_is_same_document``,
+  now decides. It returns True by default (a biztalk ``message_id`` names one
+  interchange); a family whose key is only a document number overrides it.
+  When it says no, the package is stored as a new message and acknowledged
+  afterwards, like any other.
+
+Added (19.0.1.13.0)
+~~~~~~~~~~~~~~~~~~~
+
+- **A customer's invoice exchange is chosen on the contact.** The new
+  *Invoice Exchange* field (Accounting tab, on the company) says how that
+  customer's invoices and credit notes travel: *EDI message only*,
+  *E-invoice (Peppol) only*, *EDI message and e-invoice* for a customer who
+  takes both during a transition, or *Invoiced by the customer
+  (self-billing)*, where nothing is sent at all and Send & Print proposes
+  the download only. Empty keeps what was: the order decides the EDI
+  message and the company's Peppol settings the e-invoice. The field is read
+  by ``edi_base_peppol`` (the route) and ``edi_base_sale`` (the EDI invoice
+  message); on its own it changes only the self-billing default.
+- ``account.move._edi_send_companions``, a hook the EDI send dialog calls
+  once the EDI invoice message is emitted, for what goes out beside it.
+
 Changed (19.0.1.12.1)
 ~~~~~~~~~~~~~~~~~~~~~
 

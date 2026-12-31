@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="/edi_base_peppol/static/description/index_sk.html">Slovenčina</a> · <a href="/edi_base_peppol/static/description/index_cs.html">Čeština</a></nav>
 <h1>Peppol e-invoicing (BIS Billing 3.0)</h1>
 <p class="cssk-summary">Sends customer invoices and credit notes as Peppol BIS Billing 3.0 e-invoices, turns received e-invoices into draft vendor bills and handles business responses — through whichever EDI provider is installed.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.14.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/edi_base/static/description/index.html"><code>edi_base</code></a>, <code>account_edi_ubl_cii</code></td></tr><tr><th>Extended by</th><td><code>edi_base_peppol_account_peppol</code>, <code>edi_editel_peppol</code>, <code>edi_epostak_peppol</code>, <code>edi_grit_peppol</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.17.1</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><a href="/edi_base/static/description/index.html"><code>edi_base</code></a>, <code>account_edi_ubl_cii</code></td></tr><tr><th>Extended by</th><td><code>edi_base_peppol_account_peppol</code>, <code>edi_editel_peppol</code>, <code>edi_epostak_peppol</code>, <code>edi_grit_peppol</code></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p><strong>Peppol</strong> is the European network for exchanging electronic invoices. A
@@ -214,8 +214,13 @@ form header once posted, and <strong>Sent as</strong> with <strong>Why</strong> 
 <td>Peppol, but blocked</td>
 <td>should go through Peppol but cannot: a Peppol address is missing</td>
 </tr>
+<tr>
+<td>Not sent</td>
+<td>nothing goes out on any channel: the customer issues the invoice itself (self-billing)</td>
+</tr>
 </tbody>
 </table>
+<p>The contact's <strong>Invoice Exchange</strong> (see <a href="/edi_base/static/description/index.html#partners">EDI Base</a>) is asked before everything below. <em>Invoiced by the customer (self-billing)</em> → <strong>Not sent</strong>, whatever the company's settings: the customer makes the invoice out in your name (§ 72 ods. 6 of the VAT Act), so a document from here would be a second invoice for the one supply. <em>EDI message only</em> → <strong>PDF</strong>, never an e-invoice; a Slovak business set so shows a warning on the contact, because an EDI message alone does not meet the mandate. <em>E-invoice (Peppol) only</em> and <em>EDI message and e-invoice</em> → <strong>Peppol</strong> whatever the scope, or <strong>blocked</strong> without a Peppol address. For the invoice of an EDI order, <strong>Send</strong> opens the EDI dialog; the e-invoice then goes out with the EDI message.</p>
 <p>The decision, in this order:</p>
 <ol>
 <li>The company does not allow e-invoicing → <strong>PDF</strong>.</li>
@@ -334,7 +339,7 @@ invoice is no longer posted is cancelled instead of sent.</p>
 <tbody>
 <tr>
 <td>Peppol Status</td>
-<td>the state of the latest outbound message: <em>Ready</em>, <em>Queued</em>, <em>Sent</em>, <em>Error</em>, <em>Done</em>, <em>Cancelled</em> (see <a href="/edi_base/static/description/index.html#states">states</a>)</td>
+<td>the state of the latest outbound message: <em>Ready</em>, <em>Queued</em>, <em>Sent</em>, <em>Error</em>, <em>Done</em>, <em>Cancelled</em> (see <a href="/edi_base/static/description/index.html#states">states</a>); red for <em>Error</em>, green for <em>Done</em>, blue while it is on its way</td>
 </tr>
 <tr>
 <td>Peppol Delivery Response</td>
@@ -354,6 +359,7 @@ invoice is no longer posted is cancelled instead of sent.</p>
 </tr>
 </tbody>
 </table>
+<p>The invoice's own <em>Sent</em> (Odoo's "the document was issued") is not the Peppol outcome: it is set once the PDF is attached and stays when delivery fails, as it does with Odoo's own Peppol. The outcome is the Peppol Status, and when the message becomes <em>Done</em> or <em>Error</em> the invoice's chatter says so once — delivered to the customer's access point, or not delivered, with the provider's reason.</p>
 <p>Accounting users see these badges without any EDI group. Members of the EDI
 groups also get a <strong>Peppol Messages</strong> tab listing every message of the
 document — the e-invoice, responses received and sent — and each message
@@ -375,7 +381,12 @@ invoice or credit note:</p>
 <li>the supplier is the one Odoo finds by VAT number, Peppol address, bank
   account, e-mail, phone or name; if there is none, Odoo creates the contact
   from the document. The message shows the bill's supplier as its <em>Partner</em>
-  and moves to <em>Done</em>.</li>
+  and moves to <em>Done</em>;</li>
+<li>what the supplier's contact <strong>lacks</strong> is filled in from the document: the
+  address (only when the contact has none at all), country, IČO, Peppol
+  address, e-mail, phone, and <em>Company</em>. Nothing already filled in is
+  changed, and a note on the contact lists what was added. A Peppol address
+  that another contact already holds is not copied.</li>
 </ul>
 <p>Nothing is left without a word:</p>
 <table>
@@ -535,7 +546,7 @@ for it first. A company with the switch off is left to Odoo entirely.</p>
 <li>One Peppol transport serves the whole database; it cannot differ by
   company.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text checked against module version: 19.0.1.14.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2004/222/">Zákon č. 222/2004 Z. z. o dani z pridanej hodnoty</a></li><li><a href="https://e-sbirka.gov.cz/sb/2004/235">Zákon č. 235/2004 Sb., o dani z přidané hodnoty</a></li></ul><p>Text checked against module version: 19.0.1.17.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

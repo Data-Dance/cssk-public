@@ -132,7 +132,7 @@ EDI správa dokladu odoslaného cez ePošťák prechádza takto:
 | Queued | čaká na *EDI: send queued messages (no job runner)*, ktorá beží každé 2 minúty; čaká tu aj správa, ktorej odoslanie dočasne zlyhalo, s varovaním v *Error Details* |
 | **Sent** | ePošťák **prevzal doklad na prenos** (HTTP 202). Ide o prevzatie, **nie o doručenie**. *Provider Interchange ID* obsahuje ID dokladu v ePošťáku. |
 | **Done** | ePošťák hlási doklad ako **doručený** do prístupového bodu príjemcu |
-| Error | odoslanie zlyhalo alebo ePošťák hlási doklad ako *rejected* (odmietnutý), *send failed*, *delivery failed* (doručenie zlyhalo) či *validation failed* (neprešiel kontrolou); *Error Details* obsahuje „ePošťák status: …“ s dôvodom od ePošťáka |
+| Error | odoslanie zlyhalo alebo ePošťák hlási doklad ako *rejected* (odmietnutý), *send failed*, *delivery failed* (doručenie zlyhalo), *validation failed* (neprešiel kontrolou) či *recipient not found* (príjemca nie je v sieti), alebo vysvetľuje zlyhanie doručenia; *Error Details* obsahuje „ePošťák status: …“ s kódom chyby ePošťáka v zátvorkách a jeho dôvodom |
 
 Zo stavu *Sent* sa správa dostane do *Done* alebo *Error* naplánovanou akciou
 **ePošťák: Query Outbound Delivery Status**, ktorá beží každých 30 minút a
@@ -152,6 +152,7 @@ posiela — ako [odpoveď na faktúru](module:edi_base_peppol#responses).
 |---|---|---|
 | *Error*, text o prihlasovacích údajoch, Peppol adrese, ID firmy alebo chýbajúcom prvku | problém nastavenia alebo adresovania zistený pred odoslaním | opravte nastavenie alebo kontakt uvedený v hlásení a stlačte **Send** |
 | *Error*, kód ePošťáka (napr. kontrola dokladu) | ePošťák doklad odmietol; znova zlyhá rovnako | opravte faktúru alebo kontakt |
+| *Error*, „ePošťák status: recipient_not_found [PEPPOL_RECIPIENT_NOT_REGISTERED]“ | Peppol adresa odberateľa nie je zaregistrovaná v sieti, do ktorej ePošťák odosielal; doklad nebol doručený | skontrolujte Peppol adresu odberateľa (slovenské DIČ má schému 0245); ak je správna, odberateľ ešte nie je v sieti Peppol — požiadajte ho o registráciu alebo mu faktúru doručte inak |
 | *Queued*, úroveň *Warning*, dôvod v *Error Details* | dočasný problém: vypršaný čas, obmedzenie počtu požiadaviek, nedostupnosť ePošťáka alebo jeho prihlásenia | nič — ďalší beh odosielania to skúsi znova |
 
 Dočasné zlyhanie sa **opakuje automaticky** pri každom behu *EDI: send

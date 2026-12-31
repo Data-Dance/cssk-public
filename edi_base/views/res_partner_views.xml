@@ -13,4 +13,19 @@
             </xpath>
         </field>
     </record>
+
+    <record id="view_partner_property_form_edi_invoice_channel" model="ir.ui.view">
+        <field name="name">res.partner.form.edi.invoice.channel</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account.view_partner_property_form"/>
+        <field name="arch" type="xml">
+            <!-- Beside the delivery channel it decides with. The company's
+                 own: an address or a contact follows its company. -->
+            <field name="invoice_sending_method" position="before">
+                <field name="edi_invoice_channel"
+                       invisible="parent_id and not is_company"
+                       placeholder="By the order and the company's settings"/>
+            </field>
+        </field>
+    </record>
 </odoo>

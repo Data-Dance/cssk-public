@@ -1182,3 +1182,59 @@ msgstr "%(method)s: už zadané, stav: %(status)s"
 #: code:addons/edi_base_peppol/wizards/account_move_send_wizard.py:0
 msgid "The e-invoice of %(name)s has been submitted in the meantime (status: %(status)s). Close this window and open Send again."
 msgstr "E-faktúra k %(name)s bola medzitým zadaná na odoslanie (stav: %(status)s). Zatvorte toto okno a otvorte odoslanie znova."
+
+#. module: edi_base_peppol
+#: model:ir.model.fields,field_description:edi_base_peppol.field_account_move__peppol_status_state
+msgid "Peppol Status State"
+msgstr "Stav Peppol (kód)"
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "The Peppol e-invoice %(link)s was delivered to the customer's access point."
+msgstr "Peppol e-faktúra %(link)s bola doručená do prístupového bodu odberateľa."
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "The Peppol e-invoice %(link)s was not delivered. %(reason)s"
+msgstr "Peppol e-faktúra %(link)s nebola doručená. %(reason)s"
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/account_move.py:0
+msgid "%s issues the invoices itself (self-billing): nothing is sent."
+msgstr "%s si faktúry vyhotovuje sám (samofakturácia): neodosiela sa nič."
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/account_move.py:0
+msgid ""
+"%s receives invoices as EDI messages only (the contact's invoice exchange)."
+msgstr "%s prijíma faktúry len ako EDI správy (výmena faktúr na kontakte)."
+
+#. module: edi_base_peppol
+#: model:ir.model.fields.selection,name:edi_base_peppol.selection__account_move__peppol_route__none
+msgid "Not sent"
+msgstr "Neodoslané"
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/res_partner.py:0
+msgid ""
+"This customer is a Slovak business: from 1. 1. 2027 its invoices must be "
+"e-invoices, and an EDI message alone does not meet the mandate."
+msgstr ""
+"Tento odberateľ je slovenský podnikateľ: od 1. 1. 2027 musia byť jeho "
+"faktúry elektronické a samotná EDI správa túto povinnosť nespĺňa."
+
+#. module: edi_base_peppol
+#. odoo-python
+#: code:addons/edi_base_peppol/models/edi_message.py:0
+msgid "Filled in from the received e-invoice %(message)s: %(fields)s."
+msgstr "Doplnené z prijatej e-faktúry %(message)s: %(fields)s."
+
+#. module: edi_base_peppol
+#: model:ir.model,name:edi_base_peppol.model_account_move_send_wizard
+msgid "Account Move Send Wizard"
+msgstr "Sprievodca odoslaním dokladu"

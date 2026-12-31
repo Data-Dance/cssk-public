@@ -77,7 +77,9 @@ In **MOJE daně → DIS+**, register your **evidence units** (*evidenční jedno
 3. Certificates
 -----------------
 
-*EET 2.0 → Configuration → Certificates*: create a record per certificate, pick its environment, upload the ``.p12`` and enter its password. The EIČ in the certificate and its validity are read from the file. **Test certificate** sends a message in *verification mode*: the gateway checks everything and answers without recording a sale, so you can prove the certificate and the connection on the production gateway without registering anything. A playground certificate can only be used against the playground, and the other way round.
+*EET 2.0 → Configuration → Certificates*: create a record per certificate, pick its environment, upload the ``.p12`` and enter its password. The EIČ in the certificate and its validity are read from the file. **Test certificate** sends a message in *verification mode*: the gateway checks everything and answers without recording a sale, so you can prove the certificate and the connection on the production gateway without registering anything. A playground certificate can only be used against the playground, and the other way round. The test needs the company's default unit id, and it is sent once: when the gateway cannot be reached or refuses it, the message ends in *Error* with the reason and you test again.
+
+**On the playground** use the test certificates the Financial Administration publishes for it (``CAEET_Playground_2026_v1.zip`` on eet.gov.cz), not one generated in the tax portal: the playground does not trust production certificates and answers them with *kod 4, Neplatny podpis SOAP zpravy* even though the signature is right. They belong to fixed test taxpayers, so leave the company's EIČ empty or set it to the one in the test certificate.
 
 The form also shows which environment the certificate was **issued for**, read from the certificate itself. A yellow warning appears on the certificate and in the settings when something does not fit: the certificate was issued for the other environment than the one recorded, the company sends to another environment than the certificate it has selected, or the EIČ in the certificate is not the company's EIČ. Nothing is blocked; the warning says before the first sale what the gateway would otherwise say by rejecting it.
 
@@ -137,7 +139,7 @@ A cash-register certificate lives one year. The module renews it through the Fin
 Limitations
 =============
 
-- The address of the certificate authority for **playground** certificates is our reading of the published specification, which lists three environments without saying which non-production one serves the playground. Production renewal is unaffected. Both addresses are system parameters an administrator can change.
+- The address of the certificate authority for **playground** certificates is our reading of the published specification, which lists three environments without saying which non-production one serves the playground. Production renewal is unaffected. Both addresses are system parameters an administrator can change. The shared playground test certificates cannot be renewed at all (the authority does not know them), so renewal is only ever proven with a production certificate.
 
 - The module cannot tell a contact payment from a remote one; the journal default and the payment flag are your decision.
 
@@ -151,7 +153,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cz_eet2``
-- **Version:** 19.0.1.4.0
+- **Version:** 19.0.1.4.1
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``base``, ``account``, ``mail``

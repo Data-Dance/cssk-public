@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EDI — základ</title>
 <meta name="cssk-guide-topic" content="edi">
-<meta name="cssk-guide-order" content="4">
+<meta name="cssk-guide-order" content="5">
 <meta name="cssk-guide-country" content="both">
 <style>
 body{margin:0;background:#fff;color:#1f2328;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -32,7 +32,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><a href="/edi_base/static/description/index.html">English</a> · <b>Slovenčina</b> · <a href="/edi_base/static/description/index_cs.html">Čeština</a></nav>
 <h1>EDI — základ</h1>
 <p class="cssk-summary">Spoločný základ každého pripojenia EDI a Peppol — evidencia EDI správ, ich stavy, odosielanie a prijímanie a nastavenia partnerov, ktoré zdieľajú všetci poskytovatelia.</p>
-<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.12.1</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code></td></tr><tr><th>Rozširujú ho</th><td><code>edi_base_gs1</code>, <a href="/edi_base_peppol/static/description/index_sk.html"><code>edi_base_peppol</code></a>, <code>edi_base_purchase</code>, <code>edi_base_queue_job</code>, <code>edi_base_sale</code>, <code>edi_editel_base</code>, <code>edi_epostak_base</code>, <code>edi_grit_base</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Verzia</th><td>19.0.1.13.1</td></tr><tr><th>Edícia</th><td>Community aj Enterprise</td></tr><tr><th>Licencia</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><code>account</code></td></tr><tr><th>Rozširujú ho</th><td><code>edi_base_gs1</code>, <a href="/edi_base_peppol/static/description/index_sk.html"><code>edi_base_peppol</code></a>, <code>edi_base_purchase</code>, <code>edi_base_queue_job</code>, <code>edi_base_sale</code>, <code>edi_editel_base</code>, <code>edi_epostak_base</code>, <code>edi_grit_base</code></td></tr></table>
 
 <h2 id="purpose">Na čo slúži</h2>
 <p>Každý elektronický doklad, ktorý Odoo vymieňa s obchodným partnerom cez
@@ -129,6 +129,37 @@ anglickej verzii.</p>
 </table>
 <p>GLN a ďalšie dve polia patria poskytovateľom EDIFACT a sú opísané
 <a href="#gs1">nižšie</a>.</p>
+<p>Na záložke <em>Účtovníctvo</em>, na firme (jej adresy a kontakty sa riadia ňou), pole <strong>Výmena faktúr</strong> (<em>Invoice Exchange</em>) určuje, ako sa faktúry a dobropisy tohto odberateľa vymieňajú elektronicky:</p>
+<table>
+<thead>
+<tr>
+<th>Výmena faktúr</th>
+<th>Čo sa stane</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>(prázdne)</em></td>
+<td>Ako doteraz: faktúra k EDI objednávke odchádza ako EDI správa a ako elektronická faktúra tam, kde to určuje nastavenie Peppol.</td>
+</tr>
+<tr>
+<td>Len EDI správa</td>
+<td>Nikdy elektronická faktúra.</td>
+</tr>
+<tr>
+<td>Len elektronická faktúra (Peppol)</td>
+<td>Žiadna EDI správa o faktúre, ani pri EDI objednávke; elektronická faktúra vyžaduje modul Peppol.</td>
+</tr>
+<tr>
+<td>EDI správa aj elektronická faktúra</td>
+<td>Oboje, s rovnakým číslom a údajmi — pre odberateľa, ktorý v prechodnom období prijíma oboje.</td>
+</tr>
+<tr>
+<td>Fakturuje odberateľ (samofakturácia)</td>
+<td>Odberateľ vyhotovuje faktúru vo vašom mene a pošle vám ju. Odtiaľto neodchádza nič: ani elektronická faktúra, ani EDI správa, a <em>Odoslať</em> ponúkne len stiahnutie.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="messages">Evidencia správ</h2>
 <p><em>EDI → Messages</em> zobrazuje všetky správy od najnovšej. Červené riadky sú
 chybné, oranžové majú upozornenie alebo pochádzajú z testovacieho prostredia,
@@ -417,7 +448,7 @@ EDIFACT a Peppol nie:</p>
 <li>Správy sa z používateľského rozhrania nedajú zmazať; právo mazať ich nemá
   nikto.</li>
 </ul>
-<footer><p>Text overený voči verzii modulu: 19.0.1.12.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p>Text overený voči verzii modulu: 19.0.1.13.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

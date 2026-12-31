@@ -1,7 +1,7 @@
 ---
 title: Peněžní deník CZ/SK
 summary: Peněžní deník odvozený z běžného účetnictví v Odoo — každá úhrada se stane datovaným, očíslovaným řádkem v příslušném členění, pro OSVČ s daňovou evidencí nebo pro slovenské jednoduché účtovníctvo.
-verified: 19.0.1.6.3
+verified: 19.0.1.7.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -135,7 +135,19 @@ Od peněz se modul přes párování dostane k tomu, co bylo uhrazeno:
 
 - **Faktura.** Úhrada se rozdělí podle řádků a sazeb DPH dokladu, takže
   faktura za zboží a služby dá dva řádky. Částečná úhrada se dělí podle
-  nastavení *Rozdělení částečné úhrady*.
+  nastavení *Rozdělení částečné úhrady* a zohledňuje, co už uhradily dřívější
+  úhrady téhož dokladu: při způsobu *nejprve DPH* první úhrady vyrovnají DPH a
+  další jdou do základu. Úhrady se berou v pořadí podle data, i přes více let
+  a splátek. Dobropis spárovaný s dokladem není úhrada; snižuje základ a DPH
+  dokladu. Úhrada zadaná později s dřívějším datem změní rozdělení úhrad po
+  ní, proto jejich období vygenerujte znovu.
+- **Neodpočtená DPH** je výdaj, ne DPH. Do sloupce DPH jde jen část zaúčtovaná
+  na účet DPH; daňový řádek zaúčtovaný na nákladový účet je samostatný řádek
+  s kategorií tohoto účtu. Pokud rozdělení daně neurčuje pro neodpočtenou část
+  účet, Odoo ji zaúčtuje na účet nákupu a dostane jeho kategorii. Pokud
+  odpočítáváte koeficientem nebo jen polovinu (auto), dejte této části daně
+  samostatný nákladový účet a přiřaďte mu kategorii, do které patří. Při
+  částečné úhradě se tato část dělí spolu se základem.
 - **Přímý zápis** — bankovní poplatek, platba finančnímu úřadu — dostane
   kategorii protiúčtu.
 - **Vrácená částka** (opravný daňový doklad, vratka od dodavatele) je
@@ -159,6 +171,19 @@ výdajem není. Každý zaúčtovaný řádek na účtu s kategorií označenou
 deníky. Započítá se do základu daně, ne do peněžních součtů.
 Stornovaný nebo dobropisovaný odpis je **storno**: sloupec odpisů snižuje,
 nepřičte se k němu.
+
+### Zápočty {#set-offs}
+
+Vzájemný zápočet pohledávky a závazku nepohne penězi. Modul ho pozná podle
+složení dokladu: interní doklad, ne faktura, jen s řádky na účtech pohledávek
+a závazků, spárovaný s doklady, které vyrovnává. Každá strana dá nepeněžní
+řádek v kategorii dokladu, za část, která vstupuje do základu daně, a bez DPH;
+základ se určí podle nastavení *Rozdělení částečné úhrady*. Řádek uvádí
+interní doklad zápočtu.
+
+Zda a ke kterému dni se tyto řádky zapíšou, určuje modul země. Slovenský je
+zapisuje při uzávěrce; český modul takové pravidlo nemá, takže v českém
+deníku řádky ze zápočtů nevznikají.
 
 ## Řádky ke kontrole {#review}
 

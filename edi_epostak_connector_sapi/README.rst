@@ -19,7 +19,7 @@ Module facts
 ============
 
 - **Technical name:** ``edi_epostak_connector_sapi``
-- **Version:** 19.0.1.3.0
+- **Version:** 19.0.1.3.2
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``edi_epostak_base``, ``edi_epostak_peppol``

@@ -217,3 +217,10 @@ class TestCzAccountForms(TransactionCase):
         self._verdict("2000145399/0800")
         self.assertEqual(self.partner.cssk_tax_reliability, "reliable")
         self.assertTrue(self.partner.cssk_reliability_checked_on)
+
+    def test_setup_complete_is_no_problem(self):
+        self.assertFalse(self.partner._cssk_reliability_setup_problem())
+
+    def test_a_missing_dic_is_named(self):
+        self.partner.vat = False
+        self.assertIn("DIČ", self.partner.with_context(lang="en_US")._cssk_reliability_setup_problem())

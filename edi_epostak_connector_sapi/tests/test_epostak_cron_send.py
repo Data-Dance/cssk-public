@@ -136,3 +136,66 @@ class TestEpostakCronSend(TransactionCase):
 
         self.assertEqual(self._send([UNAVAILABLE], call), ["DOC1.xml"])
 
+
+
+@tagged("post_install", "-at_install")
+class TestEpostakResend(TestEpostakCronSend):
+    """A resend must be the same request, or the provider refuses it for ever.
+
+    SAPI compares a replayed Idempotency-Key against the whole request body.
+    The key is derived from the payload, but the body also carried a
+    ``creationDateTime`` taken at each attempt, so a send retried a second
+    later was a different request under the same key: 409 SAPI-PROC-002,
+    "Idempotency-Key already used with a different request payload".
+    """
+
+    def _capture(self, answers):
+        """Send the queued message once per answer; return each request."""
+        answers = list(answers)
+        seen = []
+
+        def send(session, request, **kwargs):
+            if request.url.split("?")[0].endswith("/auth/token"):
+                return _response(200, {"access_token": "t", "expires_in": 900})
+            seen.append((request.headers.get("Idempotency-Key"), request.body))
+            return _response(*answers.pop(0))
+
+        return send, seen
+
+    def test_a_resend_is_byte_identical_under_the_same_key(self):
+        import time
+
+        (message,) = self._queued(1)
+        send, seen = self._capture([UNAVAILABLE, ACCEPTED])
+        with patch("requests.sessions.Session.send", send), \
+                patch.object(type(self.env["edi.message"]), "_write_outside_job",
+                             lambda *args, **kwargs: True):
+            self.env["edi.message"]._cron_send_queued()
+            self.assertEqual(message.state, "queued", "a 503 is tried again")
+            # A clock that has moved on is what the old timestamp could not survive.
+            time.sleep(1.1)
+            # The cron backs a failed message off; the job path sends it now.
+            self.env["epostak.connector"]._send_message(message)
+        self.assertEqual(message.state, "sent")
+        (first_key, first_body), (second_key, second_body) = seen
+        self.assertEqual(first_key, second_key)
+        self.assertEqual(first_body, second_body,
+                         "the same key must come with the same request")
+
+    def test_a_key_used_with_another_payload_is_permanent(self):
+        """Even when the body calls it retryable: the same request can only
+        get the same answer, and looping on it hides the message's state."""
+        from odoo.addons.edi_base.exceptions import FailedJobError
+
+        (message,) = self._queued(1)
+        connector = self.env["epostak.connector"]
+        conflict = (409, {"error": {
+            "code": "SAPI-PROC-002",
+            "message": "Idempotency-Key already used with a different request payload",
+            "retryable": True}})
+
+        def call():
+            with self.assertRaises(FailedJobError):
+                connector._send_message(message)
+
+        self.assertEqual(self._send([conflict], call), ["DOC1.xml"])

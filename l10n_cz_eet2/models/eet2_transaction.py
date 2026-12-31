@@ -228,8 +228,10 @@ class Eet2Transaction(models.Model):
         and ``rejected`` (permanent gateway error such as kod 4 bad signature),
         both of which a replaced certificate typically cures. Attempt history
         is kept: it is still the same sale, and any later try is a resend.
+        Verification-mode messages are left alone: they record no sale, the
+        scheduled job never sends them, and a new test is a new message.
         """
-        todo = self.filtered(lambda t: t.state in ("error", "rejected"))
+        todo = self.filtered(lambda t: t.state in ("error", "rejected") and not t.overeni)
         todo.write({"state": "to_send", "next_attempt": fields.Datetime.now(),
                     "chyba_kod": False, "chyba_text": False})
         return True
@@ -281,8 +283,17 @@ class Eet2Transaction(models.Model):
         """Reschedule after a failed attempt. Never gives up (§ 20 ZoET).
 
         The attempt itself was counted in ``_send`` before the request left.
+
+        A verification-mode message is the exception: it records no sale, so
+        nothing is owed, and repeating it only knocks on a gateway that has
+        already said no. It ends in ``error`` with the reason; whoever tested
+        sees the result and tests again.
         """
         now = fields.Datetime.now()
+        if self.overeni:
+            self.write({"state": "error", "chyba_text": (error or "")[:500],
+                        "next_attempt": False})
+            return
         vals = {"state": "retry", "chyba_text": (error or "")[:500],
                 "next_attempt": now + self._backoff_delay(now)}
         self.write(self._mark_overdue(now, vals))
@@ -404,9 +415,13 @@ class Eet2Transaction(models.Model):
             # retried hourly so a transient failure (attachment store, I/O)
             # cannot park a sale for good (§ 20 ZoET).
             now = fields.Datetime.now()
-            self.write(self._mark_overdue(now, {
-                "state": "error", "chyba_text": str(exc)[:500],
-                "next_attempt": now + timedelta(minutes=ERROR_RETRY_MINUTES)}))
+            if self.overeni:        # a test is not retried, see _schedule_retry
+                self.write({"state": "error", "chyba_text": str(exc)[:500],
+                            "next_attempt": False})
+            else:
+                self.write(self._mark_overdue(now, {
+                    "state": "error", "chyba_text": str(exc)[:500],
+                    "next_attempt": now + timedelta(minutes=ERROR_RETRY_MINUTES)}))
             _logger.exception("EET 2.0: cannot build message %s", self.uuid_zpravy)
             return "error"
         timeout = (self.company_id.l10n_cz_eet2_response_timeout or ASYNC_TIMEOUT
@@ -530,6 +545,9 @@ class Eet2Transaction(models.Model):
         now = fields.Datetime.now()
         domain = [
             ("state", "in", ("to_send", "sending", "retry", "error")),
+            # Verification-mode messages are sent by whoever tests, once;
+            # this also releases those that older versions kept retrying.
+            ("overeni", "=", False),
             "|", ("next_attempt", "=", False), ("next_attempt", "<=", now),
         ]
         pending = self.search(domain, limit=limit, order="next_attempt asc, id asc")

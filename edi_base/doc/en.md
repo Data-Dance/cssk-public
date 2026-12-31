@@ -1,7 +1,7 @@
 ---
 title: EDI Base
 summary: The common ground of every EDI and Peppol connection — the EDI message log, its states, sending and receiving, and the partner settings all providers share.
-verified: 19.0.1.12.1
+verified: 19.0.1.13.0
 ---
 
 ## What it is for {#purpose}
@@ -62,6 +62,16 @@ On the contact form, tab *Sales & Purchase*:
 
 The GLN and two more fields belong to the EDIFACT providers and are
 described [below](#gs1).
+
+On the *Accounting* tab, on the company (its addresses and contacts follow it), **Invoice Exchange** says how that customer's invoices and credit notes are exchanged electronically:
+
+| Invoice Exchange | What happens |
+|---|---|
+| *(empty)* | As before: the invoice of an EDI order goes out as an EDI message, and as an e-invoice where the Peppol settings say so. |
+| EDI message only | Never an e-invoice. |
+| E-invoice (Peppol) only | No EDI invoice message, also for an EDI order; the e-invoice needs the Peppol module. |
+| EDI message and e-invoice | Both, with the same number and data — for a customer who takes both during a transition. |
+| Invoiced by the customer (self-billing) | The customer issues the invoice in your name and sends it to you. Nothing is sent from here: no e-invoice, no EDI message, and *Send* proposes the download only. |
 
 ## The message log {#messages}
 

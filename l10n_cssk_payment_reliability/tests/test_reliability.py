@@ -237,3 +237,53 @@ class TestReliability(AccountTestInvoicingCommon):
         self._run(bill, [], "reliable")
         self.assertEqual(bill.cssk_bank_acc_status, "not_registered")
         self.assertIn("published no bank account", bill.cssk_reliability_warning)
+
+    # ------------------------------------------------------------------
+    # telling the user why a check got no answer
+    # ------------------------------------------------------------------
+
+    def test_a_missing_country_module_is_named(self):
+        """Called on the base function itself, past any provider installed
+        in the same database: the base is what answers when none is."""
+        from odoo.addons.l10n_cssk_payment_reliability.models.res_partner import (
+            ResPartner as BasePartner,
+        )
+        self.partner_a.country_id = self.env.ref("base.sk")
+        problem = BasePartner._cssk_reliability_setup_problem(
+            self.partner_a.with_env(self.env))
+        self.assertIn("l10n_sk_payment_reliability", problem)
+
+    def test_a_foreign_supplier_is_out_of_scope(self):
+        self.partner_a.country_id = self.env.ref("base.de")
+        self.assertIn(
+            "only Slovak and Czech suppliers",
+            self.partner_a.with_env(self.env)._cssk_reliability_setup_problem(),
+        )
+
+    def test_manual_check_reports_the_setup_problem(self):
+        bill = self._bill()
+        with patch(f"{PARTNER}._cssk_get_registered_accounts", return_value=None), \
+             patch(f"{PARTNER}._cssk_get_tax_reliability", return_value=None), \
+             patch(f"{PARTNER}._cssk_reliability_setup_problem",
+                   return_value="No key here."):
+            action = bill.action_cssk_check_reliability()
+        self.assertEqual(action["tag"], "display_notification")
+        self.assertEqual(action["params"]["message"], "No key here.")
+        self.assertEqual(bill.cssk_bank_acc_status, "unknown")
+
+    def test_manual_check_reports_a_silent_register(self):
+        bill = self._bill()
+        with patch(f"{PARTNER}._cssk_get_registered_accounts", return_value=None), \
+             patch(f"{PARTNER}._cssk_get_tax_reliability", return_value=None), \
+             patch(f"{PARTNER}._cssk_reliability_setup_problem", return_value=False):
+            action = bill.action_cssk_check_reliability()
+        self.assertIn("did not answer", action["params"]["message"])
+
+    def test_manual_check_with_both_answers_says_nothing(self):
+        bill = self._bill()
+        with patch(f"{PARTNER}._cssk_get_registered_accounts",
+                   return_value=["SK6807200002891987426353"]), \
+             patch(f"{PARTNER}._cssk_get_tax_reliability", return_value="reliable"), \
+             patch(f"{PARTNER}._cssk_reliability_setup_problem",
+                   return_value="must not be asked"):
+            self.assertIs(bill.action_cssk_check_reliability(), True)

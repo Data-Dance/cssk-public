@@ -1,5 +1,5 @@
 """The variable symbol and the bank account an EDI message carries for an
-invoice."""
+invoice, and the channel its customer's invoices are exchanged through."""
 
 import re
 
@@ -21,6 +21,22 @@ def _is_iban(number):
 
 class AccountMove(models.Model):
     _inherit = "account.move"
+
+    def _edi_invoice_channel(self):
+        """The invoice exchange of this document's customer
+        (``res.partner.edi_invoice_channel``), or ``False`` for a document
+        that is not a customer invoice or credit note."""
+        self.ensure_one()
+        if self.move_type not in ("out_invoice", "out_refund") or not self.partner_id:
+            return False
+        return self.partner_id._edi_invoice_channel()
+
+    def _edi_send_companions(self):
+        """Send what goes out beside the EDI invoice message of these
+        documents. Called once that message is emitted by hand (the EDI send
+        dialog); nothing here. A document family that travels beside it
+        extends this — ``edi_base_peppol`` sends the e-invoice, so that a
+        customer who takes both gets both from the one Send."""
 
     def _edi_variable_symbol(self):
         """The invoice's variable symbol: up to ten digits, or ``""``.

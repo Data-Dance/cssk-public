@@ -19,6 +19,7 @@ the ``ubl_bis3_sk`` format and the export checks.
 """
 
 import logging
+import re
 
 from odoo import api, fields, models
 
@@ -138,6 +139,47 @@ class ResPartner(models.Model):
         self.ensure_one()
         return (self.l10n_sk_dic or '').strip()
 
+    def _l10n_sk_endpoint_is_old_ico(self):
+        """Whether the partner is on 0245 + its IČO, as Odoo 18.0 put it.
+
+        Core's mapping was ``'SK': {'9950': 'vat', '0245': 'company_registry'}``
+        until odoo/odoo#275798 made 0245 the DIČ, so a partner on 0245 then got
+        its IČO as the endpoint — an identifier nobody is registered under.
+        Like ``9950`` + IČ DPH, that is core's derivation, not a decision, and
+        may be replaced by the DIČ.
+        """
+        self.ensure_one()
+        ico = re.sub(r'\s', '', self.company_registry or '')
+        return bool(
+            self.peppol_eas == '0245' and ico
+            and re.sub(r'\s', '', self.peppol_endpoint or '') == ico
+        )
+
+    def _l10n_sk_endpoint_is_derived(self):
+        """Whether the Peppol endpoint is one core filled in, not a typed one.
+
+        Compared with spaces removed: empty or holding no letter or digit
+        (``/``, derived from a VAT number of ``/``), the IČ DPH (``9950``'s
+        value, ``SK 2022912122`` as well as ``SK2022912122``), the DIČ itself
+        (already the right number under the wrong scheme) or ``SK`` + DIČ (the
+        IČ DPH of a partner since removed from the VAT register), or Odoo 18.0's
+        ``0245`` + IČO. Anything else was entered on purpose.
+        """
+        self.ensure_one()
+
+        def norm(value):
+            return re.sub(r'\s', '', value or '').upper()
+
+        current = norm(self.peppol_endpoint)
+        if not re.search(r'[0-9A-Z]', current):
+            return True
+        if current == norm(self.vat):
+            return True
+        dic = norm(self._l10n_sk_get_dic())
+        if dic and current in (dic, 'SK' + dic):
+            return True
+        return self._l10n_sk_endpoint_is_old_ico()
+
     def action_l10n_sk_adopt_dic_participant(self):
         """Move Slovak partners that have a DIČ onto ``0245`` + that DIČ.
 
@@ -175,11 +217,20 @@ class ResPartner(models.Model):
             if not dic:
                 skipped.append((partner.id, "no DIČ recorded"))
                 continue
+            if not re.fullmatch(r'[0-9]{10}', dic):
+                # A Slovak DIČ is ten digits. Odoo's l10n_sk_peppol derives
+                # one from whatever the IČ DPH holds ('SK2022799724,' gives
+                # '2022799724,'), and core's endpoint check refuses that
+                # with a ValidationError, which in the install hook rolled
+                # the whole install back. A nine- or eleven-digit one passes
+                # that check and would be published as a wrong participant.
+                # Leave the partner where it is; the export refuses it
+                # until the DIČ is corrected.
+                skipped.append((partner.id, f"DIČ {dic!r} is not ten digits"))
+                continue
             if partner.peppol_eas == '0245' and partner.peppol_endpoint == dic:
                 continue
-            derived = (partner.vat or '').strip().upper().replace(' ', '')
-            current = (partner.peppol_endpoint or '').strip().upper()
-            if current and current != derived:
+            if not partner._l10n_sk_endpoint_is_derived():
                 skipped.append(
                     (partner.id, f"hand-set endpoint {partner.peppol_endpoint!r}")
                 )
@@ -218,12 +269,15 @@ class ResPartner(models.Model):
         # 'vat' as well: Odoo's l10n_sk_peppol fills an empty DIČ from the VAT
         # number in its compute, so writing only the VAT can give a partner
         # its first DIČ without 'l10n_sk_dic' ever appearing in vals.
-        if vals.get('l10n_sk_dic') or vals.get('vat'):
+        # Not when the same write sets the scheme or the endpoint itself: that
+        # is the user's choice, and moving afterwards would overwrite it.
+        if (vals.get('l10n_sk_dic') or vals.get('vat')) and not (
+            {'peppol_eas', 'peppol_endpoint'} & vals.keys()
+        ):
             first_dic = self.filtered(
                 lambda p: p.peppol_eas == '9950'
                 and not p._l10n_sk_get_dic()
-                and (p.peppol_endpoint or '').strip().upper()
-                in ('', (p.vat or '').strip().upper().replace(' ', ''))
+                and p._l10n_sk_endpoint_is_derived()
             )
         res = super().write(vals)
         if first_dic:

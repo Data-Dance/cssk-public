@@ -8,6 +8,40 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Fixed (19.0.1.3.2)
+~~~~~~~~~~~~~~~~~~
+
+- **A resend was refused for ever as SAPI-PROC-002.** The Idempotency-Key is
+  derived from the document, but the request also carried a
+  ``creationDateTime`` taken at each attempt, so a retry of the same document
+  was a different request under the same key, and ePošťák refused it with
+  409 SAPI-PROC-002, "Idempotency-Key already used with a different request
+  payload". ``creationDateTime`` is now the message's own creation time, so a
+  resend is byte-identical. It is not stored at the first attempt, because a
+  failed job rolls such a write back.
+- **SAPI-PROC-002 is permanent.** It was retried as a 409 until the attempts
+  ran out, even when ePošťák called it retryable. The same request can only
+  get the same answer, so the message now goes to *Error* at once.
+- A message that already met SAPI-PROC-002 before this release keeps the key
+  its first attempt used, so it is refused again. Check in ePošťák whether that
+  first attempt was delivered before sending such a message again.
+
+Fixed (19.0.1.3.1)
+~~~~~~~~~~~~~~~~~~
+
+- **An invoice to a buyer who is not on Peppol stayed** *Sent* **for ever.**
+  ePošťák answers the status query with ``recipient_not_found`` and a
+  ``deliveryFailure`` block (``PEPPOL_RECIPIENT_NOT_REGISTERED``): the
+  document was not delivered. The mapping knew only ``rejected``,
+  ``send_failed``, ``delivery_failed`` and ``validation_failed``, so the
+  message was never resolved and the status cron asked again every
+  30 minutes. ``recipient_not_found`` is now an error, and so is any answer
+  that carries a ``deliveryFailure`` block unless it says delivered, so the
+  next new failure word cannot strand a message the same way. *Error
+  Details* shows the error code in brackets and ePošťák's explanation, taken
+  from that block when the answer has no reason of its own. Messages already
+  stuck in *Sent* are resolved by the next run of the status cron.
+
 Fixed (19.0.1.3.0)
 ~~~~~~~~~~~~~~~~~~
 

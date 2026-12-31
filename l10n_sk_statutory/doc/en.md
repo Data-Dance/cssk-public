@@ -1,7 +1,7 @@
 ---
 title: SK Statutory Reference Data
 summary: The Slovak tax offices, so that a company can name the tax office its electronic filings go to.
-verified: 19.0.1.1.2
+verified: 19.0.1.1.3
 ---
 
 ## What it is for {#purpose}

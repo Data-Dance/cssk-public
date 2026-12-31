@@ -5,6 +5,20 @@ Changelog
 All notable changes to **l10n_cssk_payment_symbols** are documented here.
 Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Changelog.
 
+[19.0.1.6.2] — 2026-12-29
+-------------------------
+
+Fixed
+~~~~~
+
+- **With OCA ``account_payment_order`` installed, a vendor bill showed the
+  variable symbol unlabelled, beside the payment reference, and no constant
+  or specific symbol at all.** That module moves the bill's payment reference
+  into a row of its own beside the reference type, and the symbols were
+  placed right after the field, so inside that row, where a field gets no
+  label. They are now placed after the row that holds the payment reference,
+  whatever wraps it, and show as labelled rows of their own.
+
 [19.0.1.6.1] — 2026-12-04
 -------------------------
 

@@ -1,6 +1,6 @@
 {
     "name": "SK Localization — Statutory Reference Data",
-    "version": "19.0.1.1.2",
+    "version": "19.0.1.1.3",
     "summary": "Slovak statutory reference registries: daňové úrady.",
     "description": """
 SK Localization — Statutory Reference Data

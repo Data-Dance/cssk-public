@@ -1,7 +1,7 @@
 ---
 title: SK statutárne číselníky
 summary: Slovenské daňové úrady, aby spoločnosť mohla určiť daňový úrad, ktorému posiela elektronické podania.
-verified: 19.0.1.1.2
+verified: 19.0.1.1.3
 ---
 
 ## Na čo slúži {#purpose}

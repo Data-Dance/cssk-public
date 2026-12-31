@@ -6,7 +6,7 @@
     "author": "Data Dance s.r.o.",
     "website": "https://www.datadance.eu",
     "category": "Accounting/Localizations",
-    "version": "19.0.1.4.0",
+    "version": "19.0.1.4.2",
     "license": "AGPL-3",
     "depends": [
         "base",

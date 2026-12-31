@@ -98,7 +98,7 @@ class AccountMove(models.Model):
     )
     peppol_route = fields.Selection(
         [("peppol", "Peppol e-invoice"), ("pdf", "PDF"),
-         ("blocked", "Peppol, but blocked")],
+         ("blocked", "Peppol, but blocked"), ("none", "Not sent")],
         string="Sent as", compute="_compute_peppol_active",
         help="How this customer document goes out, by the company's Peppol "
         "settings and the customer.")
@@ -110,6 +110,9 @@ class AccountMove(models.Model):
         help="State of the most recent outbound Peppol message for this "
         "document.",
     )
+    # The same state untranslated, for the badge's colour: peppol_status is
+    # the label in the user's language, which a view decoration cannot test.
+    peppol_status_state = fields.Char(compute="_compute_peppol_status")
     peppol_response = fields.Char(
         string="Peppol Delivery Response",
         copy=False,
@@ -223,9 +226,15 @@ class AccountMove(models.Model):
     def _peppol_route(self):
         """``(route, reason)`` for a customer document: ``peppol`` (goes out
         through Peppol), ``pdf`` (is sent as a PDF, the way it always was), or
-        ``blocked`` (belongs on Peppol but cannot go: a missing address).
+        ``blocked`` (belongs on Peppol but cannot go: a missing address), or
+        ``none`` (nothing is sent: the customer issues the invoice itself).
         ``(False, "")`` for anything that is not a customer invoice or credit
         note.
+
+        The contact's *Invoice Exchange* (``edi_invoice_channel``) is asked
+        first: self-billing sends nothing, *EDI message only* keeps the
+        document off Peppol, and either choice with the e-invoice in it puts
+        the document on Peppol whatever the company's scope says.
 
         Under the Slovak mandate (company setting) only a domestic document
         to a business or public body is an e-invoice; a consumer, a Czech or
@@ -235,12 +244,24 @@ class AccountMove(models.Model):
         if self.move_type not in ("out_invoice", "out_refund"):
             return False, ""
         company = self.company_id.sudo()
+        customer = self.partner_id.commercial_partner_id
+        channel = self._edi_invoice_channel()
+        if channel == "self_billed":
+            # § 72 ods. 6 of the VAT Act: the customer makes the invoice out
+            # in the supplier's name. A document from us would be a second
+            # invoice for the one supply, on any channel.
+            return "none", _(
+                "%s issues the invoices itself (self-billing): nothing is "
+                "sent.", customer.name)
         if not company.peppol_send_enabled:
             return "pdf", _("%s does not send e-invoices.", company.name)
-        customer = self.partner_id.commercial_partner_id
+        if channel == "edi":
+            return "pdf", _(
+                "%s receives invoices as EDI messages only (the contact's "
+                "invoice exchange).", customer.name)
         # The contact's own choice of channel wins over the company's scope.
         method = customer.with_company(self.company_id).invoice_sending_method
-        if method == "edi_peppol":
+        if channel in ("peppol", "both") or method == "edi_peppol":
             if not self._peppol_partner_addressable(self.company_id.partner_id):
                 return "blocked", _("%s has no Peppol address.", company.name)
             if not self._peppol_partner_addressable(customer):
@@ -341,6 +362,7 @@ class AccountMove(models.Model):
         "partner_id.commercial_partner_id.is_company",
         "partner_id.commercial_partner_id.vat",
         "partner_id.commercial_partner_id.invoice_sending_method",
+        "partner_id.commercial_partner_id.edi_invoice_channel",
     )
     def _compute_peppol_active(self):
         for move in self:
@@ -366,7 +388,9 @@ class AccountMove(models.Model):
                     self.env
                 )
             )
-            move.peppol_status = states.get(outbound[-1].state) if outbound else False
+            state = outbound[-1].state if outbound else False
+            move.peppol_status = states.get(state) if state else False
+            move.peppol_status_state = state
 
     # ------------------------------------------------------------------
     # UBL generation
@@ -832,6 +856,18 @@ class AccountMove(models.Model):
                 lambda m: m.direction == "in" and m.state == "done"):
             if msg.partner_id != msg.peppol_move_id.partner_id:
                 msg._peppol_follow_bill(msg.peppol_move_id)
+
+    def _edi_send_companions(self):
+        """The e-invoice goes out with the EDI invoice message. For an EDI
+        order *Send* opens the EDI dialog instead of Send & Print, so without
+        this a customer who takes both got the EDI message alone unless the
+        company sends e-invoices on posting. A failure is reported on the
+        invoice, as on posting, and does not hold the EDI message back."""
+        res = super()._edi_send_companions()
+        for move in self:
+            if move._peppol_is_eligible() and not move._peppol_outbound_taken():
+                move._peppol_emit(queue_send=True, raise_on_error=False)
+        return res
 
     def action_post(self):
         res = super().action_post()

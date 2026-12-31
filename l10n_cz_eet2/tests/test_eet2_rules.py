@@ -151,9 +151,13 @@ class TestEet2Rules(TransactionCase):
 
     # --- § 17(1)(f): CZK --------------------------------------------------
     def test_eur_amounts_are_converted_to_czk(self):
-        self.env["res.currency.rate"].create({
+        # Both rates are pinned: with demo data CZK carries a rate of its own
+        # against the company currency, and the cross rate would follow it.
+        self.env["res.currency.rate"].create([{
+            "currency_id": self.czk.id, "company_id": self.company.id,
+            "name": "2027-01-01", "rate": 1.0}, {
             "currency_id": self.eur.id, "company_id": self.company.id,
-            "name": "2027-01-01", "rate": 0.04})            # 1 CZK = 0.04 EUR -> 25 CZK/EUR
+            "name": "2027-01-01", "rate": 0.04}])           # 1 CZK = 0.04 EUR -> 25 CZK/EUR
         tx = self._new_tx(celk_trzba=10.0, cerp_zuct=4.0, currency_id=self.eur.id,
                         dat_trzby=fields.Datetime.to_datetime("2027-01-05 10:00:00"))
         self.assertEqual(tx.currency_id, self.czk)
@@ -283,6 +287,17 @@ class TestEet2PaymentFlag(AccountTestInvoicingCommon):
             "payment_type": "inbound", "partner_type": "customer",
             "partner_id": self.partner_a.id, "journal_id": journal.id, "amount": 5.0})
         self.assertTrue(pay2.l10n_cz_eet2_contact)
+
+    def test_long_payment_name_keeps_its_end(self):
+        """porad_cis is at most 25 characters; the sequence is at the end."""
+        journal = self.company_data["default_journal_bank"]
+        pay = self._contact_payment(journal)
+        pay.name = "Platba hotovostí na pokladně/2026/00017"
+        self.assertEqual(pay._l10n_cz_eet2_prepare_values()["porad_cis"],
+                         "t- na pokladn-/2026/00017")
+        pay.name = "ABCDEFGHIJKLMNOPQRSTUV/2026/00018"
+        self.assertEqual(pay._l10n_cz_eet2_prepare_values()["porad_cis"],
+                         "HIJKLMNOPQRSTUV/2026/00018"[-25:])
 
     def _contact_payment(self, journal, amount=10.0, payment_type="inbound",
                         partner_type="customer"):

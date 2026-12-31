@@ -1,7 +1,7 @@
 ---
 title: Elektronická fakturace Peppol (BIS Billing 3.0)
 summary: Odesílá faktury a opravné daňové doklady odběratelům jako elektronické faktury Peppol BIS Billing 3.0, z přijatých elektronických faktur vytváří koncepty přijatých faktur a zpracovává obchodní odpovědi — přes kteréhokoli nainstalovaného poskytovatele EDI.
-verified: 19.0.1.14.0
+verified: 19.0.1.17.0
 ---
 
 ## K čemu slouží {#purpose}
@@ -114,6 +114,9 @@ Každá faktura a opravný doklad odběrateli ukazuje, jak odejde: po zaúčtov�
 | Peppol e-invoice | odejde přes Peppol |
 | PDF | odejde obvyklou cestou (e-mail, tisk); Peppol se neuplatní |
 | Peppol, but blocked | měla by jít přes Peppol, ale nemůže: chybí Peppol adresa |
+| Neodesláno | neodchází nic žádným kanálem: fakturu vystavuje odběratel (self-billing) |
+
+Před vším, co následuje, se zjišťuje **Výměna faktur** na kontaktu (viz [EDI Base](module:edi_base#partners)). *Fakturuje odběratel (self-billing)* → **Neodesláno**, bez ohledu na nastavení společnosti: fakturu vystavuje odběratel vaším jménem (§ 72 odst. 6 slovenského zákona o DPH), takže doklad odtud by byl druhou fakturou za totéž plnění. *Jen EDI zpráva* → **PDF**, nikdy elektronická faktura; slovenský podnikatel takto nastavený má na kontaktu upozornění, protože samotná EDI zpráva povinnost elektronické faktury nesplňuje. *Jen elektronická faktura (Peppol)* a *EDI zpráva i elektronická faktura* → **Peppol** bez ohledu na rozsah, nebo **zablokováno** bez Peppol adresy. U faktury k EDI objednávce otevírá **Odeslat** dialog EDI; elektronická faktura pak odejde spolu s EDI zprávou.
 
 Rozhodnutí v tomto pořadí:
 
@@ -235,11 +238,13 @@ Na faktuře:
 
 | Pole | Ukazuje |
 |---|---|
-| Peppol Status | stav poslední odchozí zprávy: *Ready*, *Queued*, *Sent*, *Error*, *Done*, *Cancelled* (viz [stavy](module:edi_base#states)) |
+| Peppol Status | stav poslední odchozí zprávy: *Ready*, *Queued*, *Sent*, *Error*, *Done*, *Cancelled* (viz [stavy](module:edi_base#states)); červený u *Error*, zelený u *Done*, modrý, dokud je na cestě |
 | Peppol Delivery Response | poslední odpověď sítě na úrovni zprávy (MLR) ve tvaru „kód — popis“ |
 | Peppol Invoice Response | poslední obchodní odpověď odběratele, například *Accepted* nebo *Rejected* |
 | Peppol Response Reason | důvod, který k ní odběratel uvedl |
 | Peppol Response Sent | na přijaté faktuře: poslední odpověď, kterou jste poslali dodavateli |
+
+Vlastní *Odesláno* faktury (v Odoo „doklad byl vystaven“) není výsledek Peppol: nastaví se po přiložení PDF a zůstane i tehdy, když doručení selže, stejně jako u vlastního Peppol modulu Odoo. Výsledek ukazuje Peppol Status, a když se zpráva změní na *Done* nebo *Error*, chatter faktury to jednou uvede — doručena do přístupového bodu odběratele, nebo nedoručena, s důvodem od poskytovatele.
 
 Uživatelé účetnictví vidí tyto štítky i bez skupiny EDI. Členové skupin EDI
 mají navíc záložku **Peppol Messages** se všemi zprávami dokladu —
@@ -266,7 +271,11 @@ dokladu Peppol:
 - dodavatel je ten, kterého Odoo najde podle DIČ, adresy Peppol, bankovního
   účtu, e-mailu, telefonu nebo názvu; pokud takový není, Odoo založí kontakt
   z údajů dokladu. Zpráva ukazuje dodavatele z faktury v poli *Partner*
-  a přejde do stavu *Done*.
+  a přejde do stavu *Done*;
+- co kontaktu dodavatele **chybí**, se doplní z dokladu: adresa (jen pokud
+  kontakt nemá žádnou), země, IČO, adresa Peppol, e-mail, telefon
+  a *Společnost*. Nic vyplněného se nemění a poznámka na kontaktu uvede, co
+  přibylo. Adresa Peppol, kterou už má jiný kontakt, se nepřenese.
 
 Nic nezůstane bez vysvětlení:
 

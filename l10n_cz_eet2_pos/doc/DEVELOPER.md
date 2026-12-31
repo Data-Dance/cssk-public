@@ -41,7 +41,9 @@ Not user documentation: this file is not rendered into a page.
 
 ## Field mapping (order → Trzba)
 `eic_popl`←company · `id_jednotky`←config/company · `id_pokl`←config/name ·
-`porad_cis`←`pos_reference` (sanitized ≤25) · `dat_trzby`←latest
+`porad_cis`←the session-till-sequence number in `pos_reference`
+(`00504-004-0001`, without the translated "Order" 17.0/18.0 put in front; any
+other shape is sanitized and keeps its last 25 characters) · `dat_trzby`←latest
 `payment_date` of the contact payment lines, `is_change` lines excluded (the
 server creates the change line at sync time; falls back to any tendered line,
 then `date_order`) · `celk_trzba`←

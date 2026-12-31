@@ -28,7 +28,7 @@ Not user documentation: this file is not rendered into a page.
    followed through reconciliation to the documents behind it; a transit
    account (outstanding, suspense, transfer) is followed one hop further,
    through same-move counterparts as well as reconciliations.
-3. The paid document is split **pro rata** over its lines and VAT rates, and
+3. The paid document is split **pro rata** over its lines and VAT rates (base against VAT by the company's model, cumulatively over the document's payments: `_cssk_document_settlement`), and
    each part becomes a row carrying that line's category.
 4. Anything that cannot be resolved becomes a row flagged `needs_review` with
    the reason. Nothing is guessed and nothing is dropped, so the book still

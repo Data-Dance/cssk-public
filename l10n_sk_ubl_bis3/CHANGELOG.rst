@@ -8,6 +8,39 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.3.9.2] — 2026-12-29
+-------------------------
+
+Fixed
+~~~~~
+
+- **The install could not run on a database with a malformed IČ DPH.**
+  ``l10n_sk_peppol``'s install hook derives a DIČ from whatever the IČ DPH
+  holds, so ``SK2022799724,`` became ``2022799724,``; moving that partner
+  onto ``0245`` wrote it as the endpoint, core refused it ("The Peppol
+  endpoint … is not valid"), and the error rolled the whole install back.
+  Found on a copy of a customer database, where 45 contacts end up with such a
+  DIČ. Moving a partner onto ``0245`` now requires a DIČ of exactly ten
+  digits; any other is left where it was and logged, like a hand-set
+  endpoint. That also stops a nine- or eleven-digit DIČ, which core's check
+  lets through, from being published as a wrong participant. The export
+  already refuses such a DIČ, so the invoice says what to correct.
+- **Partners left on 0245 + IČO by Odoo 18.0 are moved onto their DIČ.**
+  Core mapped ``0245`` to ``company_registry`` until odoo/odoo#275798, so a
+  partner on 0245 then got its IČO as endpoint, which is nobody's participant
+  identifier. The install hook, the migration and the *adopt* action took it
+  for a hand-set endpoint and left it. An endpoint equal to the partner's IČO
+  on 0245 is now treated like ``9950`` + IČ DPH: core's derivation, replaced
+  by the DIČ. On the same customer copy, 22 partners sat like that.
+- **Other endpoints core filled in are no longer taken for typed ones.**
+  The comparison now ignores spaces and also accepts an endpoint with no
+  letter or digit (``/``, derived from a VAT number of ``/``), the DIČ
+  itself sitting under ``9950``, and ``SK`` + DIČ left behind when the VAT
+  number was removed (a former VAT payer). A write that records the first
+  DIČ together with a typed endpoint or scheme keeps what was typed; the move
+  used to overwrite it. On the customer copy that was most of the 70
+  partners the install had left alone as "hand-set".
+
 [19.0.3.9.1] — 2026-12-28
 -------------------------
 

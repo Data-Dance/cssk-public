@@ -49,8 +49,21 @@
                  reason. Each copy carries the visibility condition of the node
                  it follows, so exactly one is ever shown. ``out_receipt`` gets
                  none because core shows it no ``payment_reference`` in this
-                 form at all. -->
-            <xpath expr="//field[@name='payment_reference'][@invisible=&quot;move_type not in ('in_invoice', 'in_refund', 'in_receipt')&quot;]"
+                 form at all.
+
+                 On vendor bills the anchor is the CHILD OF THE GROUP that
+                 holds ``payment_reference`` — the field itself, or the element
+                 that wraps it — never the field. OCA ``account_payment_order``
+                 moves this ``payment_reference`` into a ``d-flex`` div beside
+                 ``reference_type`` and gives it a ``<label>`` of its own; a view
+                 applied after that one which puts the symbols "after the
+                 field" puts them INSIDE that div, where a field gets no label:
+                 the bill then showed the payment reference and the variable
+                 symbol side by side under one label, and nothing else. This
+                 selector matches the bare field without that module and the
+                 div with it, so the symbols are rows of the group either way.
+                 The label it adds holds no field, so it cannot match. -->
+            <xpath expr="//group[@id='header_right_group']/*[descendant-or-self::field[@name='payment_reference'][@invisible=&quot;move_type not in ('in_invoice', 'in_refund', 'in_receipt')&quot;]]"
                    position="after">
                 <field
                     name="l10n_cssk_variable_symbol"

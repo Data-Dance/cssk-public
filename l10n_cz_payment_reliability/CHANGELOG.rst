@@ -8,6 +8,15 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.4.0] — 2026-12-29
+-------------------------
+
+Added
+~~~~~
+
+- **Says what a Czech check lacks.** A check on a supplier without a DIČ now
+  says so instead of showing only *Not checked / unavailable*.
+
 [19.0.1.3.0] — 2026-11-15
 -------------------------
 

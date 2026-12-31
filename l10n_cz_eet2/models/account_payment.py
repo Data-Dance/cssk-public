@@ -98,7 +98,10 @@ class AccountPayment(models.Model):
                             or company.l10n_cz_eet2_id_jednotky),
             "id_pokl": self._l10n_cz_eet2_sanitize(
                 journal.l10n_cz_eet2_id_pokl or journal.code, 20),
-            "porad_cis": self._l10n_cz_eet2_sanitize(self.name or self.memo, 25),
+            # The END of a long name is kept: the sequence is there, and
+            # two payments must not be cut down to one number.
+            "porad_cis": _ALLOWED.sub(
+                "-", (self.name or self.memo or "").strip())[-25:].strip() or "0",
             "dat_trzby": dt,
             "celk_trzba": sign * self.amount,
             "currency_id": self.currency_id.id,

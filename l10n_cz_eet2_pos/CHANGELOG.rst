@@ -8,6 +8,48 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+[19.0.1.4.2] — 2026-12-31
+-------------------------
+
+From an outside review of the published 18.0 modules; the same code is here.
+
+Fixed
+~~~~~
+
+- **A payment method with a terminal stays a contact payment without a
+  journal.** The 19.0.1.4.0 upgrade switched the flag off on every method
+  without a journal; a card charged on a terminal is received at the till
+  whatever the method books to. Such a method is now left alone by the
+  upgrade and starts flagged when created.
+  A database already upgraded to 19.0.1.4.0 keeps what that upgrade
+  wrote: tick *EET 2.0 Contact Payment* again on such a method.
+- **The POK reaches the first print of the receipt again.** Since 19.0.1.4.0
+  the message is sent by the request the till makes after the order sync, in
+  ``beforePostPushOrderResolve``; core runs that hook only for an order whose
+  ``waitForPushOrder()`` answers true, and core answers false, so the sale
+  was left to the scheduled job and the receipt printed
+  "Tržba bude odeslána dodatečně". The order now asks to wait wherever
+  EET 2.0 is enabled on the till. Found by running the till in a browser
+  while porting the same fix to 18.0.
+- **The receipt gets its own order's POK when one sync carries several
+  orders.** After an offline period the till syncs every waiting order with
+  the one just paid, and the answer read for the receipt was that of the
+  first order of the batch, whichever it was. The order on screen is now
+  asked for first; the others are still sent in the same request.
+
+[19.0.1.4.1] — 2026-12-17
+-------------------------
+
+Fixed
+~~~~~
+
+- ``porad_cis`` **is the receipt's session-till-sequence number alone**
+  (``00504-004-0001``). Where ``pos_reference`` carries the translated "Order"
+  in front (17.0, 18.0), its diacritics became ``-`` and the word filled the
+  25 characters ("Objedn-vka 00504-004-0001"), so a longer number would have
+  lost its unique end. A reference of any other shape keeps its last 25
+  characters. Messages already sent keep their number, and so do their stornos.
+
 [19.0.1.4.0] — 2026-12-03
 -------------------------
 

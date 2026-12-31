@@ -14,10 +14,15 @@ Settings ▸ Accounting ▸ *Czech EET 2.0*: enable, pick environment
 
 Certificates: *EET 2.0 ▸ Configuration ▸ Certificates* — upload the `.p12` and its
 password, then **Test certificate**: it sends a verification-mode message
-(`overeni=true`) that the gateway validates without recording a sale. A daily
+(`overeni=true`) that the gateway validates without recording a sale. It needs
+the company's default unit id and is sent once: a transport failure or a
+temporary gateway error ends it in `error` (no `next_attempt`), the cron never
+picks a verification message up, and *Requeue* skips it. A daily
 job warns 30/14/7 days before expiry (certificates live 366 days). (Python
 `cryptography` loads the legacy RC2-40/3DES `.p12` directly; the system
-`openssl` CLI would need `-legacy`.)
+`openssl` CLI would need `-legacy`.) Works with the `cryptography` Odoo pins
+for Python < 3.12 (3.4.8, Odoo.sh among others): `not_valid_*_utc` only exist
+from 42, so validity is read through a fallback to the naive-UTC attributes.
 
 ### Automatic renewal (CA EET 2.0 API)
 An hourly job renews the certificate each company has selected, **N days before
@@ -27,7 +32,11 @@ it expires** (*Renew Certificate (days before expiry)* in the settings, default
 certificate and pushed along by **Renew with CA EET**:
 
 1. `POST /request/renew`, authorised by a JWT (RS256, `x5t#S256` thumbprint)
-   signed with the certificate being renewed, which must still be valid;
+   signed with the certificate being renewed, which must still be valid. The
+   payload carries `iat` and `exp` (4 minutes): `caeetapi_jwt.yml` calls `{}`
+   the minimum, but the CA procedure (`CAEET_postupy_zadost_certifikat_v2.pdf`)
+   requires both, at most 5 minutes apart, and the live CA answers `{}` with
+   401 "JWT expiration is required";
 2. `GET /request/{reqId}/status` until the CA has issued the follow-up
    (`pollAfterSeconds` / `Retry-After` are honoured; 429 and 5xx defer, they
    never fail the cycle);
@@ -121,8 +130,8 @@ dependency:
   signature is not verified.
 - **Certificate warnings, no refusals.** `policy_environment` is read from
   `certificatePolicies` (playground arc `1.2.203.19122063.10.2.` confirmed on
-  the official test certificates; the production arc `…10.1.` is its sibling
-  and unconfirmed). `config_warning` compares it with the recorded
+  the official test certificates; production `1.2.203.19122063.10.1.102.x.y`
+  stated by the CA's certificate policy, `CAEET_certifikacni_politika_v1.pdf`). `config_warning` compares it with the recorded
   environment and, for the certificate the company has selected, the company's
   environment and EIČ against the certificate's CN.
 - **Timestamps are written in the company's zone** (`partner_id.tz`, else

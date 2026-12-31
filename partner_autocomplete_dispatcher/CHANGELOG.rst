@@ -104,6 +104,31 @@ Changed
   Enterprise, which OEEL forbids from carrying it. What differs between modules
   is now whether they are published, not how they are licensed.
 
+[19.0.1.3.1] — 2026-12-30
+-------------------------
+
+Fixed
+~~~~~
+
+- **Choosing an autocomplete suggestion on a company form no longer raises
+  ``'res.company' object has no attribute '_inverse_partner_gid'``.** The
+  company's ``partner_gid`` was declared with an inverse copied from old core,
+  and the method it names was dropped from core in 17.0 and never existed
+  here. The name is looked up only when the field is written, so the module
+  installed cleanly and failed on the first write. The field is now a writable
+  related field, which writes through to the company's partner as the old
+  inverse did. Reported by a customer.
+
+Carry-over to 18.0 and 20.0
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- DISCHARGED 2026-12-30 — do not port this again: 18.0.2.0.1 (18.0
+  ``68da9166d``, merged in ``154d0301b``) and 20.0.1.0.1 (20.0
+  ``750be34f1``).
+
+  **The same declaration is on 18.0 and 20.0** (19.0.1.3.1, 2026-12-30), and
+  is not fixed there yet.
+
 [19.0.1.3.0] — 2026-10-27
 -------------------------
 

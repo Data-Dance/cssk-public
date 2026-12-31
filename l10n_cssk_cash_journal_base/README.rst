@@ -113,7 +113,9 @@ A row is written for every movement of money on a bank or cash journal's account
 
 From the money the engine follows the reconciliation to what was paid:
 
-- **An invoice or bill.** The payment is split across the document's lines and VAT rates, so a bill for goods and services gives two rows. A part payment is split by the *Partial Payment Allocation* setting.
+- **An invoice or bill.** The payment is split across the document's lines and VAT rates, so a bill for goods and services gives two rows. A part payment is split by the *Partial Payment Allocation* setting, counting what the earlier payments of the same document already settled: under *VAT first* the first payments settle the VAT and the later ones go to the base. Payments are taken in the order of their dates, also across years and instalments. A credit note matched to the document is not a payment; it reduces the document's base and VAT. A payment entered later with an earlier date changes the split of the payments after it, so regenerate their periods.
+
+- **VAT that is not deducted** is an expense, not VAT. Only the part posted to the VAT account goes to the VAT column; a tax line posted to an expense account is a row of its own with the category of that account. If the tax distribution names no account for the non-deductible part, Odoo posts it on the account of the purchase and it joins the purchase's category. If you deduct by a coefficient or only half (a car), give that part of the tax an expense account of its own and map the account to the category it belongs in. On a part payment this part is split with the base.
 
 - **A direct entry** — a bank charge, a transfer to the tax office — takes the category of the account on the other side.
 
@@ -129,6 +131,13 @@ Non-cash rows
 ---------------
 
 Depreciation is an expense that never touches the bank, while paying for the asset itself is not an expense. Every posted line on an account whose category is flagged **Non-cash** becomes a row with no money column, outside the bank and cash journals. It counts towards the tax base, not towards the money totals. A reversed or credited depreciation entry is a **storno**: it reduces the depreciation column instead of adding to it.
+
+Set-offs
+----------
+
+A set-off of a receivable against a payable moves no money. The module recognises the entry by what it is made of: a journal entry, not an invoice, with lines on receivable and payable accounts only, matched to the documents it settles — what *Accounting → Reconcile* writes when you match a customer invoice with a vendor bill. Each side becomes a non-cash row in the category of the document, for the part that enters the tax base and without VAT; the base is found by the *Partial Payment Allocation* setting, and the set-off keeps its place among the document's payments by its own date. The row names the set-off entry as its document.
+
+Whether and on which date these rows are written is a rule of the country module. The Slovak one writes them at the closing; without such a rule no rows are made.
 
 Rows that need review
 =======================
@@ -192,7 +201,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_cash_journal_base``
-- **Version:** 19.0.1.6.3
+- **Version:** 19.0.1.7.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``account``, ``l10n_cssk_core``, ``report_xlsx``

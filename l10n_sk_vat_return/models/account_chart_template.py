@@ -379,6 +379,49 @@ class AccountChartTemplate(models.AbstractModel):
         loader._load_data({"account.fiscal.position": data})
         return True
 
+    def _cssk_sk_fit_tax_to_chart(self, loader, xmlid, vals, company):
+        """Take out of ``vals`` what this company's chart does not have, where
+        the tax is still right without it.
+
+        A company whose Slovak chart was loaded before the 23 % rate has no
+        ``vs_tuz_23`` and no 23 % tax group, and a company may have deleted a
+        rate it never uses. Two references can go without making the tax
+        wrong:
+
+        * a **domestic tax the fiscal position maps from**
+          (``original_tax_ids``): a tax the company does not have is on none
+          of its documents, so there is nothing to map;
+        * the **tax group**: the chart loader itself falls back to the
+          default group, with a warning.
+
+        Everything else — the fiscal position, the tax accounts — stays, and
+        the tax is refused if it is missing, as before.
+
+        Said at INFO, not as a warning with a traceback: it is the state of
+        that company's chart, known and harmless, and an upgrade that logs a
+        traceback is reported as failed by a hosting platform that reads the
+        log, which rolls the whole upgrade back.
+        """
+        original = vals.get("original_tax_ids")
+        if original and isinstance(original, str):
+            refs = [ref for ref in original.split(",") if ref]
+            known = [ref for ref in refs
+                     if loader.ref(ref, raise_if_not_found=False)]
+            if len(known) != len(refs):
+                _logger.info(
+                    "Tax %s for %s: not mapped from %s, which its chart lacks",
+                    xmlid, company.display_name,
+                    ", ".join(ref for ref in refs if ref not in known))
+                vals["original_tax_ids"] = ",".join(known)
+        group = vals.get("tax_group_id")
+        if group and isinstance(group, str) \
+                and not loader.ref(group, raise_if_not_found=False):
+            _logger.info(
+                "Tax %s for %s: tax group %s is not in its chart, the "
+                "default group is used", xmlid, company.display_name, group)
+            del vals["tax_group_id"]
+        return vals
+
     def _cssk_load_sk_eu_service_taxes(self, companies):
         """Load the taxes above into companies that already have the chart:
         the received EU services and, since 19.0.1.19.0, ``0% OUT``; since
@@ -423,6 +466,7 @@ class AccountChartTemplate(models.AbstractModel):
             # mapped from it), so a missing "Eu intra" does not also withhold
             # the out-of-scope tax, which refers to no fiscal position.
             for xmlid, vals in missing.items():
+                self._cssk_sk_fit_tax_to_chart(loader, xmlid, vals, company)
                 try:
                     with self.env.cr.savepoint():
                         loader._load_data({"account.tax": {xmlid: vals}})

@@ -1,12 +1,14 @@
 # -*- coding: utf-8 -*-
 """POS mapping: sale time = payment time, amounts hook, bounded sync send."""
 import base64
+import importlib.util
 from datetime import timedelta
 from unittest.mock import patch
 
-from odoo import fields
+from odoo import fields, release
 from odoo.exceptions import ValidationError
 from odoo.tests import tagged
+from odoo.tools.misc import file_path
 from odoo.addons.point_of_sale.tests.common import TestPoSCommon
 from odoo.addons.l10n_cz_eet2.lib import eet2_client
 from odoo.addons.l10n_cz_eet2.tests.test_eet2_client import _throwaway_p12, gateway_accepts
@@ -43,6 +45,19 @@ class TestEet2Pos(TestPoSCommon):
         cls.env["l10n.cz.eet2.transaction"].sudo().search(
             [("state", "in", ("to_send", "sending", "retry", "error"))]
         ).write({"next_attempt": fields.Datetime.now() + timedelta(days=30)})
+
+    def test_sequence_number_drops_the_translated_prefix(self):
+        """17.0/18.0 store "<translated Order> 00504-004-0001": only the
+        number goes out, and a reference of another shape keeps its end."""
+        order = self.env["pos.order"].new({})
+        for ref, expected in [
+            ("Objednávka 00504-004-0001", "00504-004-0001"),
+            ("Order 123456-1234-123456789", "123456-1234-123456789"),
+            ("2610-3-000042", "2610-3-000042"),
+            ("Bestellung Nummer sehr lang ABC/000123", "mmer sehr lang ABC/000123"),
+        ]:
+            order.pos_reference = ref
+            self.assertEqual(order._l10n_cz_eet2_sequence_number(), expected, ref)
 
     def test_order_registered_at_payment_time_with_company_timeout(self):
         self.open_new_session()
@@ -165,6 +180,42 @@ class TestEet2Pos(TestPoSCommon):
         self.assertTrue(cash.l10n_cz_eet2_contact_payment)
         self.assertTrue(self.cash_pm1.l10n_cz_eet2_contact_payment)
         self.assertTrue(self.bank_pm1.l10n_cz_eet2_contact_payment)
+
+    def test_terminal_method_without_journal_stays_a_contact_payment(self):
+        """A card charged on a terminal is received at the till whatever the
+        method books to; both the default and the upgrade leave it flagged."""
+        Method = self.env["pos.payment.method"]
+        field = Method._fields["use_payment_terminal"]
+        terminals = field.selection(Method) if callable(field.selection) else field.selection
+        account = Method.create({"name": "Account EET mig"})
+        account.l10n_cz_eet2_contact_payment = True          # the old default
+        terminal = Method.create({"name": "Terminal EET mig"})
+        terminal.l10n_cz_eet2_contact_payment = True
+        Method.flush_model()
+        # The selection is empty without a terminal module; the column is a
+        # plain varchar, which is what the migration reads.
+        self.env.cr.execute(
+            "UPDATE pos_payment_method SET use_payment_terminal = 'comgate' WHERE id = %s",
+            [terminal.id])
+        self._run_contact_flag_migration()
+        Method.invalidate_model(["l10n_cz_eet2_contact_payment"])
+        self.assertFalse(account.l10n_cz_eet2_contact_payment)
+        self.assertTrue(terminal.l10n_cz_eet2_contact_payment)
+        self.assertTrue(self.cash_pm1.l10n_cz_eet2_contact_payment)
+        if terminals:
+            created = Method.create({
+                "name": "Terminal EET new", "use_payment_terminal": terminals[0][0]})
+            self.assertEqual(created.type, "pay_later")
+            self.assertTrue(created.l10n_cz_eet2_contact_payment)
+
+    def _run_contact_flag_migration(self):
+        version = "%s.1.4.0" % release.major_version
+        spec = importlib.util.spec_from_file_location(
+            "eet2_pos_contact_flag_migration",
+            file_path("l10n_cz_eet2_pos/migrations/%s/post-migrate.py" % version))
+        script = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(script)
+        script.migrate(self.env.cr, "%s.1.3.0" % release.major_version)
 
     def test_pos_config_unit_id_shape(self):
         with self.assertRaises(ValidationError):

@@ -23,7 +23,6 @@ import logging
 import time
 import uuid
 from urllib.parse import quote
-from datetime import datetime, timezone
 
 import requests
 
@@ -66,7 +65,15 @@ DEFAULT_MAX_PAGES = 5
 RETRYABLE_STATUS = {409, 423, 429, 500, 502, 503, 504}
 # ...except when the body names a permanent conflict: replaying a key against a
 # *different* payload will never succeed, so retrying only burns attempts.
-PERMANENT_CODES = {"IDEMPOTENCY_KEY_MISMATCH", "VALIDATION", "UBL_VALIDATION_ERROR"}
+# SAPI-PROC-002 is SAPI's own name for that conflict ("Idempotency-Key already
+# used with a different request payload"). These win even over a body that
+# calls itself retryable: the same request can only get the same answer.
+PERMANENT_CODES = {
+    "IDEMPOTENCY_KEY_MISMATCH",
+    "SAPI-PROC-002",
+    "VALIDATION",
+    "UBL_VALIDATION_ERROR",
+}
 
 # GET /documents/{id}/status vocabulary (Enterprise API).
 STATUS_DONE = {"delivered"}
@@ -75,6 +82,10 @@ STATUS_ERROR = {
     "send_failed",
     "delivery_failed",
     "validation_failed",
+    # The buyer has no Peppol address in the network ePošťák sent to; the
+    # document is stored at ePošťák and was not delivered. Also answered
+    # with a ``deliveryFailure`` block, which _apply_status reads as well.
+    "recipient_not_found",
 }
 # queued / sent are not delivery proof — the message stays 'sent' until the
 # network says one way or the other.
@@ -473,7 +484,9 @@ class EpostakConnectorSapi(models.TransientModel):
                 )
 
         detail = self._error_detail(response)
-        if detail["retryable"] is not None:
+        if detail["code"] in PERMANENT_CODES:
+            retryable = False
+        elif detail["retryable"] is not None:
             retryable = detail["retryable"]
         else:
             retryable = (
@@ -528,13 +541,31 @@ class EpostakConnectorSapi(models.TransientModel):
           new key, instead of a permanent IDEMPOTENCY_KEY_MISMATCH.
 
         Deliberately NOT scoped by ``msg.id``: two records carrying the same
-        invoice (a re-created message after a deleted one, say) must collapse
-        into one submission. A duplicate VAT invoice on the network is the
-        worse failure, and two *different* invoices cannot collide — their
+        invoice (a re-created message after a deleted one, say) must not reach
+        the network twice. Their requests differ in ``creationDateTime`` (see
+        ``_creation_datetime``), so the second is refused as SAPI-PROC-002
+        rather than collapsed — a refusal, not a duplicate VAT invoice, which
+        is the worse failure. Two *different* invoices cannot collide: their
         cbc:ID differs, so their bytes do.
         """
         digest = hashlib.sha256(payload_bytes).hexdigest()
         return str(uuid.uuid5(uuid.NAMESPACE_URL, "epostak:%s" % digest))
+
+    @staticmethod
+    def _creation_datetime(msg):
+        """``metadata.creationDateTime`` for this message: its own creation.
+
+        The provider compares a replayed Idempotency-Key against the whole
+        request, not only the payload the key is derived from. A timestamp
+        taken at each attempt made every resend of the same bytes a *different*
+        request under the same key, which SAPI refuses for ever
+        (SAPI-PROC-002). The message's ``create_date`` is committed before any
+        send and never changes, so a retry is byte-identical — and, unlike a
+        value stored at the first attempt, it cannot be lost to the rollback
+        a failed job ends in.
+        """
+        when = msg.create_date or fields.Datetime.now()
+        return when.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     def _stamp_failure(self, msg, message, blocking_level="error"):
         """Record a send failure so it survives the job rollback.
@@ -651,9 +682,7 @@ class EpostakConnectorSapi(models.TransientModel):
                 "processId": meta["process_id"],
                 "senderParticipantId": meta["sender"],
                 "receiverParticipantId": meta["receiver"],
-                "creationDateTime": datetime.now(timezone.utc).strftime(
-                    "%Y-%m-%dT%H:%M:%SZ"
-                ),
+                "creationDateTime": self._creation_datetime(msg),
             },
             "payload": (
                 payload_bytes.decode("utf-8")
@@ -1091,6 +1120,13 @@ class EpostakConnectorSapi(models.TransientModel):
         # terminal status that fails to match would leave a delivered invoice
         # in 'sent' for ever (or a rejected one looking fine).
         status = str(data.get("status") or "").strip().lower()
+        # A failure ePošťák explains in a block of its own, whatever word the
+        # status carries: a new failure status must not strand the message in
+        # 'sent' as recipient_not_found did, behind a list it was missing from.
+        failure = data.get("deliveryFailure")
+        if failure and not isinstance(failure, dict):
+            failure = {"detail": str(failure)}
+        failure = failure or {}
         if status in STATUS_DONE:
             msg.write(
                 {
@@ -1099,19 +1135,27 @@ class EpostakConnectorSapi(models.TransientModel):
                     "error_message": False,
                 }
             )
-        elif status in STATUS_ERROR:
+        elif status in STATUS_ERROR or failure:
             reason = self._sanitise(
                 data.get("statusReason")
                 or data.get("errorMessage")
                 or data.get("detail")
+                or failure.get("detail")
+                or failure.get("message")
                 or ""
             )
+            code = self._sanitise(
+                str(failure.get("errorCode") or failure.get("code") or ""), 80)
             msg.write(
                 {
                     "state": "error",
                     "blocking_level": "error",
                     "error_message": " ".join(
-                        filter(None, (_("ePošťák status: %s", status), reason))
+                        filter(None, (
+                            _("ePošťák status: %s", status or "-"),
+                            "[%s]" % code if code else "",
+                            reason,
+                        ))
                     ),
                 }
             )

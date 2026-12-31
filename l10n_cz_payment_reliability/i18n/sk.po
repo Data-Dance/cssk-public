@@ -1,6 +1,6 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-#	* l10n_cz_payment_reliability
+# * l10n_cz_payment_reliability
 #
 msgid ""
 msgstr ""
@@ -8,11 +8,11 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: sk_SK\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
-"Language: sk_SK\n"
 
 #. module: l10n_cz_payment_reliability
 #: model:ir.model,name:l10n_cz_payment_reliability.model_res_partner
@@ -28,3 +28,13 @@ msgstr "Zobrazovaný názov"
 #: model:ir.model.fields,field_description:l10n_cz_payment_reliability.field_res_partner__id
 msgid "ID"
 msgstr ""
+
+#. module: l10n_cz_payment_reliability
+#. odoo-python
+#: code:addons/l10n_cz_payment_reliability/models/res_partner.py:0
+msgid ""
+"%s has no VAT number (DIČ), so the Czech register of VAT payers cannot be "
+"asked about it."
+msgstr ""
+"%s nemá DIČ, preto sa naň nie je možné opýtať v českom registri platiteľov "
+"DPH."

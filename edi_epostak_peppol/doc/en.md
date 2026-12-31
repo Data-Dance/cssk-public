@@ -124,7 +124,7 @@ The EDI message of an ePošťák document moves like this:
 | Queued | waiting for *EDI: send queued messages (no job runner)*, which runs every 2 minutes; a message whose send failed temporarily waits here too, with a warning in *Error Details* |
 | **Sent** | ePošťák **accepted the document for transport** (HTTP 202). This is intake, **not delivery**. *Provider Interchange ID* holds ePošťák's document ID. |
 | **Done** | ePošťák reports the document **delivered** to the recipient's access point |
-| Error | sending failed, or ePošťák reports the document *rejected*, *send failed*, *delivery failed* or *validation failed*; *Error Details* holds "ePošťák status: …" with ePošťák's reason |
+| Error | sending failed, or ePošťák reports the document *rejected*, *send failed*, *delivery failed*, *validation failed* or *recipient not found*, or explains a delivery failure; *Error Details* holds "ePošťák status: …" with ePošťák's error code in brackets and its reason |
 
 *Sent* becomes *Done* or *Error* through the scheduled action **ePošťák:
 Query Outbound Delivery Status**, every 30 minutes, for up to 500 sent
@@ -145,6 +145,7 @@ customer's system sends it, as an
 |---|---|---|
 | *Error*, text about credentials, Peppol address, Firm ID or a missing element | a configuration or addressing problem found before sending | fix the setting or the contact named in the message, then **Send** |
 | *Error*, an ePošťák code (e.g. validation) | ePošťák refused the document; it will fail the same way again | correct the invoice or the contact |
+| *Error*, "ePošťák status: recipient_not_found [PEPPOL_RECIPIENT_NOT_REGISTERED]" | the customer's Peppol address is not registered in the network ePošťák sent to; the document was not delivered | check the customer's Peppol address (a Slovak DIČ is scheme 0245); if it is right, the customer is not on Peppol yet — ask them to register, or deliver the invoice another way |
 | *Queued*, blocking level *Warning*, with a reason in *Error Details* | a temporary problem: timeout, rate limit, ePošťák or its login unavailable | nothing — the next run of the send action tries again |
 
 A temporary failure is **retried automatically** on every run of *EDI: send

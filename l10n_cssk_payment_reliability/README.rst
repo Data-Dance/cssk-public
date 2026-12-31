@@ -37,7 +37,7 @@ The module itself holds no register connection. The lookups come from a country 
      - ``l10n_sk_payment_reliability``
      - Financial Administration open data
 
-Without a provider for the supplier's country every check comes back *Not checked / unavailable*, without a warning.
+Without a provider for the supplier's country every check comes back *Not checked / unavailable*, without a warning. A check started with the button says why it got no answer: no provider for the supplier's country, a missing API key or identifier, or a register that did not answer.
 
 Legal background
 ==================
@@ -214,7 +214,7 @@ Module facts
 ============
 
 - **Technical name:** ``l10n_cssk_payment_reliability``
-- **Version:** 19.0.1.3.1
+- **Version:** 19.0.1.4.0
 - **Edition:** Community and Enterprise
 - **Licence:** AGPL-3
 - **Requires:** ``account``, ``l10n_cssk_core``

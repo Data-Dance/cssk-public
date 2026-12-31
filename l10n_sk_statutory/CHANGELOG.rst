@@ -8,6 +8,16 @@ Versioning follows the Odoo manifest (``19.0.x.y.z``); format follows Keep a Cha
 [Unreleased]
 ------------
 
+Fixed
+~~~~~
+
+- **Phone numbers of the tax offices in international form** (19.0.1.1.3):
+  ``+421 2/682 721 11`` where the seed had ``02/68272111``. The upgrade
+  rewrites an existing office only while its number is still the seeded one.
+  The offices are companies in the address book, with ``l10n_cssk_core``
+  19.0.1.33.1. Not yet on 18.0.
+
+
 Carry-over to 18.0: the selected-taxpayers office code of 19.0.1.1.1. DISCHARGED 2026-11-18 (18.0.1.1.1) — do not port this again.
 
 Carry-over to 18.0: the tax offices' submission codes of 19.0.1.1.0. DISCHARGED 2026-11-18 (18.0.1.1.0) — do not port this again.
