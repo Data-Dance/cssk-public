@@ -4,7 +4,8 @@ interface, data-interface version **4.1** (namespace ``http://fs.gov.cz/eet/sche
 
 Deliberately free of any Odoo import so it can be unit-tested standalone and
 reused outside the ORM.  Only depends on ``lxml``, ``cryptography`` and
-``requests`` (all shipped with a standard Odoo 19 stack).
+``requests`` (all shipped with a standard Odoo stack; ``cryptography`` 3.4.8,
+the version Odoo pins for Python < 3.12, is enough).
 
 Verified against the official artifacts (EET_popis_rozhrani_v1_EN.pdf = interface
 v4.1, EETXMLSchema.xsd, EETServiceSOAP.wsdl and the three signed sample messages).
@@ -122,8 +123,9 @@ class Certificate:
     """Wraps the pokladní certifikát loaded from a PKCS#12 (.p12) blob.
 
     NOTE on the legacy .p12 cipher (RC2-40 cert bag + 3DES key): Python's
-    ``cryptography`` (>=41) loads it fine out of the box; only the system
-    ``openssl`` CLI needs the legacy provider.  See the internal EET 2.0 notes, §12.
+    ``cryptography`` (3.4.8 and later, checked on the official playground
+    kit) loads it fine out of the box; only the system ``openssl`` CLI needs
+    the legacy provider.  See the internal EET 2.0 notes, §12.
     """
 
     def __init__(self, p12_bytes, password):

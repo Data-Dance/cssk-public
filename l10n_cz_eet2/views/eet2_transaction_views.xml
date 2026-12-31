@@ -6,7 +6,7 @@
         <field name="arch" type="xml">
             <list decoration-success="state=='accepted'"
                 decoration-info="state=='verified'"
-                decoration-warning="state in ('to_send','retry')"
+                decoration-warning="state in ('to_send','sending','retry')"
                 decoration-danger="state in ('rejected','error')">
                 <field name="create_date"/>
                 <field name="eic_popl"/>
@@ -33,7 +33,7 @@
                 <header>
                     <button name="action_send" type="object" string="Send to EET"
                             class="btn-primary"
-                            invisible="state in ('accepted','verified')"/>
+                            invisible="state in ('accepted','verified','rejected','sending')"/>
                     <button name="action_requeue" type="object" string="Requeue"
                             invisible="state not in ('error','rejected')"
                             help="Put the message back in the send queue, e.g. after a new certificate was installed."/>
@@ -64,7 +64,7 @@
                             <field name="attempt_count" readonly="1"/>
                             <field name="is_overdue" readonly="1" invisible="not is_overdue"/>
                             <field name="next_attempt" readonly="1"
-                                invisible="state not in ('to_send','retry')"/>
+                                invisible="state not in ('to_send','sending','retry')"/>
                         </group>
                     </group>
                     <group string="Sale data (Data)">
@@ -116,7 +116,7 @@
                 <field name="pok"/>
                 <field name="uuid_zpravy"/>
                 <filter name="pending" string="Pending"
-                        domain="[('state','in',('to_send','retry'))]"/>
+                        domain="[('state','in',('to_send','sending','retry'))]"/>
                 <filter name="accepted" string="Accepted" domain="[('state','=','accepted')]"/>
                 <filter name="rejected" string="Rejected/Error"
                         domain="[('state','in',('rejected','error'))]"/>

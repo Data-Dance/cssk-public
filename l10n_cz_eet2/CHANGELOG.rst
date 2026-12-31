@@ -5,8 +5,118 @@ Changelog
 All notable changes to **l10n_cz_eet2** are documented here.
 Versioning follows the Odoo manifest (``18.0.x.y.z``); format follows Keep a Changelog.
 
-[Unreleased]
-------------
+[18.0.1.4.2] — 2026-12-31
+-------------------------
+
+From an outside review of the published 18.0 modules.
+
+Security
+~~~~~~~~
+
+- **The certificate file and its password are readable by EET 2.0 managers
+  only.** Every invoicing user holds the *EET 2.0 User* group, which reads the
+  certificate model, and neither field was restricted: the menu was hidden,
+  but an RPC ``read`` returned the ``.p12`` and its password. Both fields now
+  carry the manager group, and signing reads them as superuser, so a sale
+  posted by a user without that group is sent as before.
+
+[18.0.1.4.1] — 2026-12-17
+-------------------------
+
+From a customer's test of the 17.0 port on Odoo.sh.
+
+Fixed
+~~~~~
+
+- **A certificate can be uploaded with the** ``cryptography`` **Odoo pins for
+  Python < 3.12** (3.4.8, Odoo.sh among others). Reading its validity used
+  ``not_valid_before_utc`` / ``not_valid_after_utc``, which exist only from
+  ``cryptography`` 42, so the upload failed with an ``AttributeError``.
+- **Certificate renewal through CA EET 2.0 is authorised again.** The JWT
+  carried an empty payload, which ``caeetapi_jwt.yml`` calls the minimum; the
+  CA procedure (``CAEET_postupy_zadost_certifikat_v2.pdf``) requires ``iat``
+  and ``exp`` at most five minutes apart, and the CA answered every call with
+  401 "JWT expiration is required". The token now lives four minutes.
+- **A verification-mode message is sent once.** A test that could not reach
+  the gateway, or got a temporary error, was retried by the scheduled job like
+  a sale, indefinitely (44 attempts in the reported case). It records no sale,
+  so it now ends in *Error* with the reason; *Requeue* leaves it alone. The
+  upgrade stops the ones still being retried.
+- **Testing a certificate needs the company's unit id.** It was replaced by
+  11 when empty, which made a configuration without one look ready.
+- **A back-office payment keeps the end of its name** in ``porad_cis`` when the
+  name is longer than 25 characters: the sequence is there.
+
+Changed
+~~~~~~~
+
+- The production certificate-policy arc used by the certificate warning is now
+  the one the CA's certificate policy states (``1.2.203.19122063.10.1.102``),
+  no longer an inference. The user page says which certificates to use on the
+  playground and that the shared test certificates cannot be renewed.
+
+[18.0.1.4.0] — 2026-12-03
+-------------------------
+
+Fixed
+~~~~~
+
+- **An attempt is on record before the request leaves, and one sender holds a
+  message at a time.** ``_send`` takes the row ``FOR UPDATE NOWAIT``, sends
+  only from ``draft`` / ``to_send`` / ``retry`` / ``error``, and commits the
+  counted attempt (its UUID, its XML, the new state ``sending`` with
+  ``next_attempt`` past the timeout) before the HTTP request; until that
+  moment nobody else sends it. A worker that dies or a
+  transaction that is lost after the gateway answered now leaves a message the
+  scheduled job resends with ``prvni_zaslani=false``; before, the lost attempt
+  was not counted and the sale went out a second time as a first sending. A
+  second press of *Send to EET* on an accepted message, or the job and a
+  button reaching the same message together, no longer sends twice. *Send to
+  EET* is hidden on a rejected message, which goes through *Requeue*.
+  Verification-mode messages are not committed mid-way (they are sent inside
+  the certificate-renewal cycle).
+- **The answer is checked against the request.** An answer whose header echoes
+  another ``uuid_zpravy``, a confirmation that echoes none (mandatory there,
+  interface description 3.4.2), or a production message answered with the
+  non-production flag, is stored but not taken as an acceptance: no POK, the
+  message is retried. The response signature is still not verified.
+- **Retry cadence follows § 20 ("bezodkladně po pominutí příčiny").** 30 s, 1,
+  2, 4 and then every 5 minutes, before and after the 48 hours; it was 2 → 60
+  minutes, then hourly. So that a long outage does not turn into a queue of
+  timeouts, the scheduled job stops at the first message of an environment
+  whose gateway cannot be reached and leaves the rest due: one probe per run,
+  and the whole queue the moment it gets through.
+- **Message timestamps are written in the company's time zone**
+  (``partner_id.tz``, else Europe/Prague) instead of the current user's. The
+  cashier sent ``dat_trzby`` as ``…+01:00`` and the scheduled job repeated the
+  same instant as ``…+00:00``, so the Data block of a repeat was not the text
+  of the first sending, which the methodology (ch. 6) requires it to be.
+- Queued messages (back-office payments, stornos) **wake the scheduled job**
+  for the moment they fall due instead of waiting for its next two-minute run.
+
+Added
+~~~~~
+
+- **Certificate warnings.** The certificate shows the environment it was
+  *issued for*, read from its certificate policy, and a warning on the
+  certificate and in the settings when it was issued for the other environment
+  than recorded, when the company sends to another environment than its
+  selected certificate, or when the EIČ in the certificate is not the
+  company's. Warnings only, nothing is refused. The playground policy arc is
+  confirmed on the official test certificates; the production arc is its
+  sibling and still has to be confirmed on a real certificate. A migration
+  fills *Issued for* on the certificates already stored.
+
+Port from 19.0 (18.0 adaptations)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Port of 19.0.1.4.0. The scheduled job reports through
+``ir.cron._notify_progress`` (18.0 has no ``_commit_progress``) and asks for no
+immediate re-run while a gateway is unreachable; everything else is the same
+code.
+
+[18.0.1.3.0 and earlier]
+------------------------
 
 Added
 ~~~~~

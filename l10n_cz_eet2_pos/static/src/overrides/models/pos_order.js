@@ -5,6 +5,14 @@ import { patch } from "@web/core/utils/patch";
 // `export_for_printing` (19.0 hands it the order itself). The EET fields the
 // receipt prints therefore travel inside that object.
 patch(PosOrder.prototype, {
+    wait_for_push_order() {
+        // 18.0 calls `PaymentScreen._postPushOrderResolve` (where the message
+        // is sent and the POK fetched) only for orders that ask to wait for
+        // the push, and core answers false.
+        return this.config?.l10n_cz_eet2_enabled
+            ? true
+            : super.wait_for_push_order(...arguments);
+    },
     export_for_printing(baseUrl, headerData) {
         const result = super.export_for_printing(...arguments);
         // Same test as the backend: contact lines that net to zero (change, an

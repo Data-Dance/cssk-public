@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Hermetic tests for the EET 2.0 client library (no network, throwaway cert)."""
 import base64
+import re
 
 from lxml import etree
 from cryptography import x509
@@ -37,6 +38,17 @@ def _throwaway_p12(password=b"pw", not_before=None, days=366):
     return pkcs12.serialize_key_and_certificates(
         b"eet", key, cert, None,
         serialization.BestAvailableEncryption(password)), password
+
+
+def gateway_accepts(pok="b3a09b52-7c87-4014-a496-4c7a53cf9125-ff", test=True,
+                    xgtid="xgtid"):
+    """A stand-in for ``eet2_client.send`` (use as ``side_effect``): confirms
+    whatever it is sent, echoing the message UUID as the gateway does."""
+    def answer(envelope, **_kw):
+        uuid = re.search(rb'uuid_zpravy="([^"]+)"', envelope).group(1).decode()
+        return e.SendResult(
+            e.Odpoved(pok=pok, test=test, uuid_zpravy=uuid), b"<ok/>", xgtid)
+    return answer
 
 
 class TestEet2Client(TransactionCase):

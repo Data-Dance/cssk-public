@@ -5,8 +5,83 @@ Changelog
 All notable changes to **l10n_cz_eet2_pos** are documented here.
 Versioning follows the Odoo manifest (``18.0.x.y.z``); format follows Keep a Changelog.
 
-[Unreleased]
-------------
+[18.0.1.4.2] — 2026-12-31
+-------------------------
+
+From an outside review of the published 18.0 modules.
+
+Fixed
+~~~~~
+
+- **The POK reaches the first print of the receipt.** The message is sent by
+  the request the till makes after the order sync, in
+  ``PaymentScreen._postPushOrderResolve``; 18.0 runs that hook only for an
+  order whose ``wait_for_push_order()`` answers true, and core answers false,
+  so the sale was left to the scheduled job and the receipt printed
+  "Tržba bude odeslána dodatečně". The order now asks to wait wherever
+  EET 2.0 is enabled on the till.
+- **A payment method with a terminal stays a contact payment without a
+  journal.** The 18.0.1.4.0 upgrade switched the flag off on every method
+  without a journal; a card charged on a terminal is received at the till
+  whatever the method books to. Such a method is now left alone by the
+  upgrade and starts flagged when created.
+- README named ``beforePostPushOrderResolve``, a 19.0 hook that 18.0 does
+  not have.
+
+- **The receipt gets its own order's POK when one sync carries several
+  orders.** After an offline period the till syncs every waiting order with
+  the one just paid, and the answer read for the receipt was that of the
+  first order of the batch, whichever it was. The order on screen is now
+  asked for first; the others are still sent in the same request.
+
+[18.0.1.4.1] — 2026-12-17
+-------------------------
+
+Fixed
+~~~~~
+
+- ``porad_cis`` **is the receipt's session-till-sequence number alone**
+  (``00504-004-0001``). Where ``pos_reference`` carries the translated "Order"
+  in front (as on this version), its diacritics became ``-`` and the word filled the
+  25 characters ("Objedn-vka 00504-004-0001"), so a longer number would have
+  lost its unique end. A reference of any other shape keeps its last 25
+  characters. Messages already sent keep their number, and so do their stornos.
+
+[18.0.1.4.0] — 2026-12-03
+-------------------------
+
+Fixed
+~~~~~
+
+- **The message is sent after the order is committed, not inside its sync.**
+  ``_process_order`` now only creates and queues the message; the till sends
+  it with its next request (``get_l10n_cz_eet2_pos_data``), still within the
+  response time limit and still in time for the receipt. Sent from inside the
+  sync, a message could be accepted by the gateway for an order whose
+  transaction was then rolled back, or go out twice when Odoo replayed the
+  request after a concurrency error. If the till does not come back for it,
+  the scheduled job sends it once the response time limit plus 10 seconds has
+  passed, and a message the job has already tried is left to the job.
+- **The change line no longer dates the sale.** ``dat_trzby`` was the latest
+  ``payment_date`` of all payment lines, and Odoo creates the change line on
+  the server at sync time: a cash sale with change, paid while the till was
+  offline, was dated at its synchronisation, which also moved its 48-hour
+  line. The latest contact payment line now decides, change lines excluded.
+- **A customer-account (pay later) method is not a contact payment by
+  default.** The flag was on for every method, so an order put on account was
+  registered as a received sale and its later settlement in cash netted to
+  zero. New methods without a journal start with the flag off; a migration
+  switches it off on the existing ones and names them in the log. Tick it
+  again on a method where it really is wanted.
+
+Port from 19.0 (18.0 adaptations)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Port of 19.0.1.4.0. On 18.0 the change line is created by the server at sync
+and marked ``is_change`` as on 19.0, so the code is the same.
+
+[18.0.1.3.0 and earlier]
+------------------------
 
 Fixed
 ~~~~~

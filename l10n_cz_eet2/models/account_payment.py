@@ -98,7 +98,10 @@ class AccountPayment(models.Model):
                             or company.l10n_cz_eet2_id_jednotky),
             "id_pokl": self._l10n_cz_eet2_sanitize(
                 journal.l10n_cz_eet2_id_pokl or journal.code, 20),
-            "porad_cis": self._l10n_cz_eet2_sanitize(self.name or self.memo, 25),
+            # The END of a long name is kept: the sequence is there, and
+            # two payments must not be cut down to one number.
+            "porad_cis": _ALLOWED.sub(
+                "-", (self.name or self.memo or "").strip())[-25:].strip() or "0",
             "dat_trzby": dt,
             "celk_trzba": sign * self.amount,
             "currency_id": self.currency_id.id,
@@ -147,7 +150,7 @@ class AccountPayment(models.Model):
     # cancelling it undoes a registered sale, so a negative message goes out,
     # dated now (methodology ch. 4: a correction is evidenced when its reason
     # is found). The sale message is left as it is: the gateway keeps both.
-    _L10N_CZ_EET2_REVERSIBLE = ("to_send", "retry", "error", "accepted")
+    _L10N_CZ_EET2_REVERSIBLE = ("to_send", "sending", "retry", "error", "accepted")
 
     def _l10n_cz_eet2_storno_registered(self):
         for pay in self:

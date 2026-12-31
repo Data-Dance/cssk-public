@@ -11,7 +11,12 @@ _logger = logging.getLogger(__name__)
 
 # Allowed charset for id_pokl / porad_cis per the XSD (string20 / string25).
 _ALLOWED = re.compile(r"[^0-9a-zA-Z\.,:;/#\-_ ]")
+# The session-till-sequence number of a POS receipt ("00504-004-0001").
+_SEQUENCE = re.compile(r"\d+-\d+-\d+")
 _PAID_STATES = ("paid", "done", "invoiced")
+# Seconds, on top of the response-time limit, that the scheduled job leaves a
+# freshly synced order to the till's own request before sending it itself.
+_TILL_GRACE = 10
 
 
 class PosOrder(models.Model):
@@ -31,6 +36,23 @@ class PosOrder(models.Model):
     @staticmethod
     def _l10n_cz_eet2_sanitize(value, maxlen):
         return _ALLOWED.sub("-", (value or "").strip())[:maxlen] or "0"
+
+    def _l10n_cz_eet2_sequence_number(self):
+        """``porad_cis``: the receipt number without any word in front of it.
+
+        Where ``pos_reference`` is "<translated "Order"> 00504-004-0001" (17.0,
+        18.0), the word would be sent too: its diacritics turn into "-" and it
+        uses up the 25 characters ("Objedn-vka 00504-004-0001" is exactly 25),
+        so a longer number would lose its unique end. The
+        session-till-sequence number alone is unique, so only it is sent.
+        A reference of any other shape keeps its END when it is cut, since
+        that is where the sequence is.
+        """
+        self.ensure_one()
+        ref = (self.pos_reference or self.name or "").strip()
+        match = _SEQUENCE.search(ref)
+        value = _ALLOWED.sub("-", match.group(0) if match else ref).strip()
+        return value[-25:].strip() or "0"
 
     def _l10n_cz_eet2_contact_payments(self):
         """Payment lines made through a contact payment method (§ 6 ZoET).
@@ -65,9 +87,19 @@ class PosOrder(models.Model):
     def _l10n_cz_eet2_sale_datetime(self):
         """§ 16 odst. 2 ZoET: the sale happens when the payment is received or
         the payment order is issued, i.e. at the till's payment step, not when
-        the order was opened (a restaurant table can sit for hours)."""
+        the order was opened (a restaurant table can sit for hours).
+
+        The change line is left out: Odoo creates it on the server when the
+        order is synchronised, stamped with that moment, so an order paid
+        while the till was offline would otherwise be dated at its sync. The
+        contact lines decide when there are any; a remote line paid earlier
+        or later is not the evidenced payment.
+        """
         self.ensure_one()
-        dates = self.payment_ids.mapped("payment_date")
+        tendered = self.payment_ids.filtered(lambda p: not p.is_change)
+        contact = tendered.filtered(
+            lambda p: p.payment_method_id.l10n_cz_eet2_contact_payment)
+        dates = (contact or tendered).mapped("payment_date")
         return max(dates) if dates else self.date_order
 
     def _l10n_cz_eet2_amounts(self):
@@ -96,8 +128,7 @@ class PosOrder(models.Model):
             "id_jednotky": (config.l10n_cz_eet2_id_jednotky
                             or company.l10n_cz_eet2_id_jednotky),
             "id_pokl": self._l10n_cz_eet2_sanitize(id_pokl, 20),
-            "porad_cis": self._l10n_cz_eet2_sanitize(
-                self.pos_reference or self.name, 25),
+            "porad_cis": self._l10n_cz_eet2_sequence_number(),
             "dat_trzby": self._l10n_cz_eet2_sale_datetime(),
             "celk_trzba": amounts["celk_trzba"],
             "urceno_cerp_zuct": amounts["urceno_cerp_zuct"] or False,
@@ -108,7 +139,16 @@ class PosOrder(models.Model):
         }
 
     def _l10n_cz_eet2_try_register(self):
-        """Register the order with EET 2.0. Never blocks the sale."""
+        """Create and queue the order's EET 2.0 message. Never blocks the sale.
+
+        Nothing is sent from here: this runs inside the transaction that
+        stores the order, and a message sent before that transaction commits
+        can be accepted by the gateway for an order that is then rolled back,
+        or go out twice when Odoo replays the request. The till sends the
+        message with its next request (``get_l10n_cz_eet2_pos_data``), once
+        the order is committed; the scheduled job takes it if the till does
+        not come back for it.
+        """
         Tx = self.env["l10n.cz.eet2.transaction"]
         for order in self:
             if order.l10n_cz_eet2_transaction_id:
@@ -143,12 +183,26 @@ class PosOrder(models.Model):
                     order.l10n_cz_eet2_transaction_id = tx
                     continue
                 order.l10n_cz_eet2_transaction_id = tx
-                # Synchronous, bounded by the company's mezní doba odezvy (§ 19);
-                # on a timeout the sale goes through and the cron resends (§ 20).
-                tx._send(sync=True)
+                tx._enqueue(delay=(
+                    order.company_id.l10n_cz_eet2_response_timeout or 0) + _TILL_GRACE)
             except Exception as exc:  # noqa: BLE001 - EET must never block a sale
                 _logger.warning(
                     "EET 2.0: failed to register POS order %s: %s", order.name, exc)
+
+    def _l10n_cz_eet2_send_now(self):
+        """Send the queued message while the till waits, bounded by the
+        company's mezní doba odezvy (§ 19); on a timeout the sale goes through
+        and the scheduled job resends (§ 20). Only a message nobody has tried
+        yet: one already attempted belongs to the scheduled job."""
+        for order in self:
+            tx = order.l10n_cz_eet2_transaction_id
+            if not tx or tx.state != "to_send":
+                continue
+            try:
+                tx._send(sync=True)
+            except Exception as exc:  # noqa: BLE001 - EET must never block a sale
+                _logger.warning(
+                    "EET 2.0: failed to send POS order %s: %s", order.name, exc)
 
     def _process_order(self, order, existing_order):
         order_id = super()._process_order(order, existing_order)
@@ -156,12 +210,15 @@ class PosOrder(models.Model):
         return order_id
 
     def get_l10n_cz_eet2_pos_data(self):
-        """Called synchronously from the POS payment-validation flow.
+        """Called synchronously from the POS payment-validation flow, after
+        the order was pushed and committed.
 
-        Ensures the order is registered (idempotent) and returns the POK so the
-        frontend can print it on the receipt *before* leaving the screen.
+        Ensures the order has its message (idempotent), sends it, and returns
+        the POK so the frontend can print it on the receipt *before* leaving
+        the screen.
         """
         self.sudo()._l10n_cz_eet2_try_register()
+        self.sudo()._l10n_cz_eet2_send_now()
         order = self[:1]
         return {
             "l10n_cz_eet2_pok": order.l10n_cz_eet2_pok or False,
