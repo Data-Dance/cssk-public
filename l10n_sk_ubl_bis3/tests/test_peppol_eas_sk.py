@@ -295,7 +295,7 @@ class TestSlovakPeppolEas(TransactionCase):
         and be published wrong. Both stay on 9950, and a good one beside them
         still moves."""
         bad = {}
-        for dic in ("2022799724,", "202367886", "20222499402"):
+        for dic in ("2020000026,", "202000009", "20222499402"):
             partner = self._stuck_on_9950()
             self.env.cr.execute(
                 "UPDATE res_partner SET l10n_sk_dic = %s WHERE id = %s",
@@ -317,13 +317,13 @@ class TestSlovakPeppolEas(TransactionCase):
 
     def test_installing_survives_a_malformed_vat_number(self):
         """The case that rolled an install back on a customer database: an
-        IČ DPH stored as 'SK2022799724,' and the DIČ Odoo derived from it."""
+        IČ DPH stored as 'SK2020000026,' and the DIČ Odoo derived from it."""
         from odoo.addons.l10n_sk_ubl_bis3 import post_init_hook
         partner = self._stuck_on_9950()
         self.env.cr.execute(
-            """UPDATE res_partner SET vat = 'SK2022799724,',
-                      peppol_endpoint = 'SK2022799724,',
-                      l10n_sk_dic = '2022799724,' WHERE id = %s""",
+            """UPDATE res_partner SET vat = 'SK2020000026,',
+                      peppol_endpoint = 'SK2020000026,',
+                      l10n_sk_dic = '2020000026,' WHERE id = %s""",
             (partner.id,))
         self.env.invalidate_all()
         post_init_hook(self.env)
@@ -334,8 +334,8 @@ class TestSlovakPeppolEas(TransactionCase):
         That is core's derivation, not a registration: the install moves them
         onto their DIČ. A different typed endpoint on 0245 stays."""
         from odoo.addons.l10n_sk_ubl_bis3 import post_init_hook
-        old = self._partner(vat="SK2020317068", company_registry="36180564")
-        typed = self._partner(vat="SK2022749619", company_registry="44405006")
+        old = self._partner(vat="SK2020317068", company_registry="10000003")
+        typed = self._partner(vat="SK2022749619", company_registry="20000006")
         self.env.flush_all()
         self.env.cr.execute(
             """UPDATE res_partner SET peppol_eas = '0245',

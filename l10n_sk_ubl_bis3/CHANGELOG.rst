@@ -16,7 +16,7 @@ Fixed
 
 - **The install could not run on a database with a malformed IČ DPH.**
   ``l10n_sk_peppol``'s install hook derives a DIČ from whatever the IČ DPH
-  holds, so ``SK2022799724,`` became ``2022799724,``; moving that partner
+  holds, so ``SK2020000026,`` became ``2020000026,``; moving that partner
   onto ``0245`` wrote it as the endpoint, core refused it ("The Peppol
   endpoint … is not valid"), and the error rolled the whole install back.
   Found on a copy of a customer database, where 45 contacts end up with such a

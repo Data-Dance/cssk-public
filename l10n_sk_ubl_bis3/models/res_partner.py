@@ -160,7 +160,7 @@ class ResPartner(models.Model):
 
         Compared with spaces removed: empty or holding no letter or digit
         (``/``, derived from a VAT number of ``/``), the IČ DPH (``9950``'s
-        value, ``SK 2022912122`` as well as ``SK2022912122``), the DIČ itself
+        value, ``SK 2020000037`` as well as ``SK2020000037``), the DIČ itself
         (already the right number under the wrong scheme) or ``SK`` + DIČ (the
         IČ DPH of a partner since removed from the VAT register), or Odoo 18.0's
         ``0245`` + IČO. Anything else was entered on purpose.
@@ -219,8 +219,8 @@ class ResPartner(models.Model):
                 continue
             if not re.fullmatch(r'[0-9]{10}', dic):
                 # A Slovak DIČ is ten digits. Odoo's l10n_sk_peppol derives
-                # one from whatever the IČ DPH holds ('SK2022799724,' gives
-                # '2022799724,'), and core's endpoint check refuses that
+                # one from whatever the IČ DPH holds ('SK2020000026,' gives
+                # '2020000026,'), and core's endpoint check refuses that
                 # with a ValidationError, which in the install hook rolled
                 # the whole install back. A nine- or eleven-digit one passes
                 # that check and would be published as a wrong participant.
