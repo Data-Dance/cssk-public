@@ -32,8 +32,8 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <p class="cssk-note"><a href="../../../index.html">← User guide</a></p>
 <nav class="cssk-lang"><b>English</b> · <a href="../../../l10n_cz_vehicle_logbook/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ Vehicle Logbook and Travel Orders</h1>
-<p class="cssk-summary">A trip log per vehicle and domestic and foreign travel orders, approved before the trip and settled after it, with the advance, stravné, kapesné, the per-kilometre rate and the fuel reimbursement of part seven of the Czech Labour Code and the decrees for 2026.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.0.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>fleet</code>, <code>hr_expense</code>, <code>hr_expense_advance_clearing</code>, <code>l10n_cz</code></td></tr></table>
+<p class="cssk-summary">A trip log per vehicle and domestic and foreign travel orders, approved before the trip and settled after it, with the advance, stravné, kapesné, the per-kilometre rate and the fuel reimbursement of part seven of the Czech Labour Code and the decrees for 2026 and 2027.</p>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.1.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>fleet</code>, <code>hr_expense</code>, <code>hr_expense_advance_clearing</code>, <code>l10n_cz</code></td></tr></table>
 
 <h2 id="purpose">What it does</h2>
 <p>The logbook records each trip of a vehicle: driver, times, route, purpose and
@@ -111,7 +111,7 @@ used (§ 158 odst. 3), and the form shows which price was applied.</p>
 rounded <strong>up to whole crowns</strong> (§ 183 odst. 3 and 5).</p>
 <h2 id="rates">The rates</h2>
 <p><em>Business Travel › Travel Rates</em> holds the domestic amounts with the day
-they apply from. The module ships the three sets of 2026:</p>
+they apply from. The module ships the three sets of 2026 and the set of 2027:</p>
 <table>
 <thead>
 <tr>
@@ -144,12 +144,21 @@ they apply from. The module ships the three sets of 2026:</p>
 <td>petrol 95 at 41,80 Kč</td>
 <td>as amended by č. 175/2026 Sb.</td>
 </tr>
+<tr>
+<td>1. 1. 2027</td>
+<td>162 / 245 / 385 Kč</td>
+<td>6,00 / 1,60 Kč</td>
+<td>39,70 / 43,30 / 44,90 / 6,50 Kč</td>
+<td>vyhláška č. 301/2026 Sb.</td>
+</tr>
 </tbody>
 </table>
 <p>Each day of a trip takes the stravné in force on that day; the fuel takes
 the price in force when the trip began. Add a row when a decree changes an
 amount. Earlier years are not shipped: enter their amounts before settling
-an earlier trip.</p>
+an earlier trip. A day in a year with no rates of its own is refused rather
+than settled on the previous year's: the decree is issued for each year
+and repeals the one before.</p>
 <h2 id="advance">The advance</h2>
 <p>The employer owes an advance up to the expected allowances unless it is
 agreed that none is given (§ 183 odst. 1), and the form says so. The advance
@@ -195,6 +204,12 @@ three group rows (the island states of Australia and Oceania, the French
 overseas territories, the island states of the Caribbean) spread over the
 territories their footnotes name, and the row for states the annex does not
 list, which a country with no rate of its own falls back to.</p>
+<p>The rates of vyhláška č. 283/2026 Sb. for 2027 are shipped the same way.
+That decree lists dependent territories under their state (a footnote gives
+each the state's rate) and raises the row for states not listed to 40 EUR.
+Each year's decree replaces the previous one whole, so a territory the 2026
+decree listed and the 2027 one does not takes the 2027 "not listed" row, not
+its 2026 rate. A trip day in a year with no foreign rates is refused.</p>
 <p><strong>Exchange rate.</strong> The allowance is converted at the Czech National Bank
 rate of the day the advance was paid out, or, with no advance, of the day
 the trip began (§ 183 odst. 2, § 184). The order uses the day of departure
@@ -226,7 +241,7 @@ they do not. Without lines the single price applies to every kilometre.</p>
 <li>The 10-working-day deadlines follow the employee's working schedule:
   public holidays count as working days unless they are entered in it.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2006/262">Zákon č. 262/2006 Sb., zákoník práce</a></li></ul><p>Text checked against module version: 19.0.1.0.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2006/262">Zákon č. 262/2006 Sb., zákoník práce</a></li></ul><p>Text checked against module version: 19.0.1.1.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

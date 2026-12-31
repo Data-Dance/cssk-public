@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="../../../l10n_cz_eet2/static/description/index_cs.html">Čeština</a></nav>
 <h1>Czech EET 2.0 (Electronic Registration of Sales)</h1>
 <p class="cssk-summary">Registers contact payments received outside the till — cash, card or QR paid at the counter — with the Czech EET 2.0 system, keeps every data message with its confirmation code, retries until the tax authority has accepted it, and renews the cash-register certificate on its own.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.4.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>base</code>, <code>account</code>, <code>mail</code></td></tr><tr><th>Extended by</th><td><a href="../../../l10n_cz_eet2_pos/static/description/index.html"><code>l10n_cz_eet2_pos</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.4.2</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>base</code>, <code>account</code>, <code>mail</code></td></tr><tr><th>Extended by</th><td><a href="../../../l10n_cz_eet2_pos/static/description/index.html"><code>l10n_cz_eet2_pos</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>From <strong>1 January 2027</strong> every Czech business that takes <strong>contact payments</strong> —
@@ -135,7 +135,16 @@ certificate and its validity are read from the file. <strong>Test certificate</s
 a message in <em>verification mode</em>: the gateway checks everything and answers
 without recording a sale, so you can prove the certificate and the connection
 on the production gateway without registering anything. A playground
-certificate can only be used against the playground, and the other way round.</p>
+certificate can only be used against the playground, and the other way round.
+The test needs the company's default unit id, and it is sent once: when the
+gateway cannot be reached or refuses it, the message ends in <em>Error</em> with the
+reason and you test again.</p>
+<p><strong>On the playground</strong> use the test certificates the Financial Administration
+publishes for it (<code>CAEET_Playground_2026_v1.zip</code> on eet.gov.cz), not one
+generated in the tax portal: the playground does not trust production
+certificates and answers them with <em>kod 4, Neplatny podpis SOAP zpravy</em> even
+though the signature is right. They belong to fixed test taxpayers, so leave
+the company's EIČ empty or set it to the one in the test certificate.</p>
 <p>The form also shows which environment the certificate was <strong>issued for</strong>, read
 from the certificate itself. A yellow warning appears on the certificate and in
 the settings when something does not fit: the certificate was issued for the
@@ -253,7 +262,9 @@ raises warnings 30, 14 and 7 days before expiry.</p>
   our reading of the published specification, which lists three environments
   without saying which non-production one serves the playground. Production
   renewal is unaffected. Both addresses are system parameters an administrator
-  can change.</li>
+  can change. The shared playground test certificates cannot be renewed at
+  all (the authority does not know them), so renewal is only ever proven with
+  a production certificate.</li>
 <li>The module cannot tell a contact payment from a remote one; the journal
   default and the payment flag are your decision.</li>
 <li>A <strong>copy of a production database</strong> must not register sales. Odoo's database
@@ -265,7 +276,7 @@ raises warnings 30, 14 and 7 days before expiry.</p>
 <li>Registration on behalf of another taxpayer (<em>pověření</em>, <em>zastoupení</em>) is
   carried in the message but has no configuration screen yet.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2026/180">Zákon č. 180/2026 Sb., o evidenci tržeb a o změně některých dalších zákonů</a></li></ul><p>Text checked against module version: 19.0.1.4.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/2026/180">Zákon č. 180/2026 Sb., o evidenci tržeb a o změně některých dalších zákonů</a></li></ul><p>Text checked against module version: 19.0.1.4.1 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

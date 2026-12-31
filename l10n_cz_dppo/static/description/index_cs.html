@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CZ přiznání k dani z příjmů PO (DPPDP9)</title>
+<title>CZ přiznání k dani z příjmů PO (DPPDP9, DPPD10)</title>
 <meta name="cssk-guide-topic" content="statements">
 <meta name="cssk-guide-order" content="5">
 <meta name="cssk-guide-country" content="cz">
@@ -31,13 +31,13 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <main class="cssk-doc">
 <p class="cssk-note"><a href="../../../index_cs.html">← Uživatelská příručka</a></p>
 <nav class="cssk-lang"><a href="../../../l10n_cz_dppo/static/description/index.html">English</a> · <b>Čeština</b></nav>
-<h1>CZ přiznání k dani z příjmů PO (DPPDP9)</h1>
+<h1>CZ přiznání k dani z příjmů PO (DPPDP9, DPPD10)</h1>
 <p class="cssk-summary">České přiznání k dani z příjmů právnických osob — ř. 10 z účetnictví, úpravy účetní, výpočet daně ve II. oddílu a soubor pro EPO ověřený proti schématu Finanční správy, včetně rozvahy a výkazu zisku a ztráty podaných uvnitř přiznání.</p>
-<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.11.0</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_cssk_income_tax_base/static/description/index_cs.html"><code>l10n_cssk_income_tax_base</code></a>, <code>l10n_cz</code>, <a href="../../../l10n_cz_statutory/static/description/index_cs.html"><code>l10n_cz_statutory</code></a>, <a href="../../../l10n_cz_fs/static/description/index_cs.html"><code>l10n_cz_fs</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Verze</th><td>19.0.1.12.0</td></tr><tr><th>Edice</th><td>Community i Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Vyžaduje</th><td><a href="../../../l10n_cssk_income_tax_base/static/description/index_cs.html"><code>l10n_cssk_income_tax_base</code></a>, <code>l10n_cz</code>, <a href="../../../l10n_cz_statutory/static/description/index_cs.html"><code>l10n_cz_statutory</code></a>, <a href="../../../l10n_cz_fs/static/description/index_cs.html"><code>l10n_cz_fs</code></a></td></tr></table>
 
 <h2 id="purpose">K čemu slouží</h2>
 <p>Česká obchodní korporace podává jednou ročně přiznání k dani z příjmů
-právnických osob (tiskopis DPPDP9). Tento modul dodává tiskopis na obrazovku
+právnických osob (struktura DPPDP9 za období započatá v letech 2021 až 2025, DPPD10 od roku 2026). Tento modul dodává tiskopis na obrazovku
 daňového přiznání z modulu
 <a href="../../../l10n_cssk_income_tax_base/static/description/index_cs.html"><code>l10n_cssk_income_tax_base</code></a>, jehož
 návod popisuje společný postup — vytvoření přiznání, výpočet, přepis
@@ -117,9 +117,14 @@ protože z nich se vyplňuje záhlaví souboru:</p>
 </tbody>
 </table>
 <h2 id="usage">Přiznání</h2>
-<p>Při vytváření přiznání je jedinou <strong>Verzí</strong> <em>DPPDP9</em>, platná od 1. 1. 2021
-bez konce platnosti: finanční správa přijímá každé období v aktuální
-struktuře, která přijímá období od roku 2021. <strong>Typ daňového přiznání</strong> je <em>Řádné</em>, <em>Opravné</em>,
+<p><strong>Verze</strong> jsou dvě, jedna na každou strukturu finanční správy: <em>DPPDP9</em> pro
+období započatá od 1. 1. 2021 do 31. 12. 2025 a <em>DPPD10</em> („za zdaňovací
+období roku 2026 a pro části zdaňovacího období roku 2027“) pro období
+započatá od 1. 1. 2026. Rozhoduje začátek období: hospodářskému roku přes
+předěl se nabídnou obě a export odmítne tu, která jeho začátek nepokrývá.
+Přiznání za rok 2026 založené na DPPDP9 před aktualizací export také odmítne;
+zvolte u něj DPPD10, úpravy zadejte na jejich řádky a přiznání přepočítejte.
+<strong>Typ daňového přiznání</strong> je <em>Řádné</em>, <em>Opravné</em>,
 <em>Dodatečné</em> nebo <em>Dodatečné-opravné</em>.</p>
 <p><strong>Záhlaví</strong> (blok <em>Druh přiznání</em>, upravitelný až do exportu):</p>
 <table>
@@ -268,8 +273,27 @@ struktuře, která přijímá období od roku 2021. <strong>Typ daňového přiz
 </tr>
 </tbody>
 </table>
-<p>Kromě ř. 50 a ř. 150 zadáváte položky ř. 20 – 63 a ř. 100 – 162 vždy jednou
-částkou; jednotlivé položky za nimi na obrazovce nejsou a nepodávají se. Zaúčtování daně popsané v
+<p>U <strong>DPPDP9</strong> zadáváte kromě ř. 50 a ř. 150 položky ř. 20 – 63 a ř. 100 – 162
+vždy jednou částkou; jednotlivé položky za nimi na obrazovce nejsou
+a nepodávají se.</p>
+<p>U <strong>DPPD10</strong> má každý řádek tiskopisu místo dvou souhrnů <em>ostatní položky</em>
+vlastní řádek a každý se podává: ř. 20, 30, 40, 61, 62, 63 a 65 dávají ř. 70
+(s ř. 50), ř. 100, 101, 109, 110, 111, 112, 120, 130, 140, 160, 161, 162,
+163 a 165 dávají ř. 170 (s ř. 150). <strong>ř. 40</strong> (daňově neuznatelné náklady) je
+součtem <strong>Přílohy č. 1, tabulky A</strong>: částky zadáte podle účtových skupin
+(nejvýše dvanáct řádků, název skupiny tak, jak ho uvádí tiskopis, například
+<em>51 – Služby</em>) v bloku toho jména a ř. 40 se dopočte. Export odmítne ř. 40,
+který se od tabulky liší.</p>
+<p><strong>Dodatečné přiznání (IV. oddíl).</strong> U přiznání <em>Dodatečné</em> nebo
+<em>Dodatečné-opravné</em> obsahuje blok <em>IV. oddíl</em> <strong>poslední známou daň</strong>
+a <strong>poslední známou daňovou ztrátu</strong> za období. Obě se jednou navrhnou
+z posledního exportovaného přiznání za stejné období a zůstávají
+upravitelné: to, co správce daně naposledy znal, se může od podaného lišit
+(vyměření, daňová kontrola). Soubor pak nese ř. 1 daň z ř. 340, ř. 2
+poslední známou daň, ř. 3 jejich rozdíl, ř. 4 daňovou ztrátu z ř. 220, ř. 5
+poslední známou ztrátu a ř. 6 jejich rozdíl; přechází-li daň do ztráty,
+vyplní se oba rozdíly.</p>
+<p>Zaúčtování daně popsané v
 <a href="../../../l10n_cssk_income_tax_base/static/description/index_cs.html#provision">návodu ke společnému modulu</a>
 účtuje ř. 340.</p>
 <h2 id="statements">Rozvaha a výkaz zisku a ztráty</h2>
@@ -464,6 +488,13 @@ nemá na žádném řádku. Doplňte majetku skupinu a přiznání přepočítej
 DPPDP9; stávající přiznání je zobrazí po dalším výpočtu.</p>
 <h2 id="limitations">Omezení</h2>
 <ul>
+<li><strong>DPPD10 zkontrolováno daňovým portálem, nepodáno.</strong> Řádné přiznání
+  s jednotlivými řádky a tabulkou A a dodatečné přiznání se IV. oddílem byla</li>
+<li>prosince 2026 načtena do formuláře daňového portálu (aplikace 52.2.1).
+  Protokol nehlásí chybu v řádcích, tabulce A ani ve IV. oddílu. Upozorňuje,
+  že ř. 20, 62 a 110 chtějí zvláštní přílohu (rozpis řádku), kterou
+  připojíte k podání sami, a opakuje níže uvedená upozornění na tabulku K,
+  územní pracoviště a účetní závěrku.</li>
 <li><strong>Zkontrolováno daňovým portálem, nepodáno.</strong> Jednoduché přiznání
   a přiznání s výkazy, s žádostí o předání do sbírky listin a s tabulkou B
   byla 26. listopadu 2026 načtena do formuláře daňového portálu a přečten
@@ -489,13 +520,21 @@ DPPDP9; stávající přiznání je zobrazí po dalším výpočtu.</p>
   podle § 30b, nehmotný majetek podle dřívějšího § 32a a účetní odpisy
   ř. 12 zadávají ručně. Skupina majetku se čte tak, jak je nastavena dnes.
   Stejně jako ř. 50 a ř. 150 se řádky počítají jen za období shodné
-  s kalendářním rokem. Tabulky A a C až K přílohy se nepodávají.</li>
+  s kalendářním rokem. Tabulka A se podává u DPPD10 (viz <a href="#usage">výše</a>);
+  tabulky C až K přílohy se nepodávají, ani nová věta VetaJA (ovládající
+  osoba) struktury DPPD10.</li>
 <li><strong>Počítá se jen majetek s daňovým plánem.</strong> Účetní odpisy majetku bez
   daňového plánu (například odpisovaného jen účetně) v ř. 50 nejsou;
-  přidejte je na řádek <em>ostatní položky</em>, nebo ř. 50 přepište.</li>
+  přidejte je na řádek <em>ostatní položky</em> (u DPPD10 do ř. 40 přes tabulku A),
+  nebo ř. 50 přepište.</li>
 <li>Mezisoučet zadaný ručně na ř. 70 nebo ř. 170 se musí rovnat součtu svých
-  řádků (řádek <em>ostatní položky</em> plus ř. 50 nebo ř. 150); export jiný
-  mezisoučet odmítne, protože by soubor nesl řádky, které nedávají součet.</li>
+  řádků (řádek <em>ostatní položky</em> plus ř. 50 nebo ř. 150; u DPPD10 všechny
+  řádky, které mezisoučet sčítá); export jiný mezisoučet odmítne, protože by
+  soubor nesl řádky, které nedávají součet.</li>
+<li><strong>Odpočty na výzkum a odborné vzdělávání za více období.</strong> ř. 242 a ř. 243
+  se zadávají jednou částkou. Příloha č. 1 tabulka F, která má u DPPD10
+  řádky 5 až 7 pro nároky převáděné z dřívějších období, se nepodává; tuto
+  evidenci veďte sami.</li>
 <li>
 <p>Rozdíl daňové a účetní zůstatkové ceny prodaného nebo vyřazeného majetku
   (ř. 40 / ř. 160) se nepočítá.</p>
@@ -530,7 +569,7 @@ DPPDP9; stávající přiznání je zobrazí po dalším výpočtu.</p>
 <li>Kódy záhlaví (typ přiznání, typ poplatníka) a úplnou sadu úprav je třeba
   před prvním podáním potvrdit s vaší účetní.</li>
 </ul>
-<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/1992/586">Zákon č. 586/1992 Sb., o daních z příjmů</a></li><li><a href="https://e-sbirka.gov.cz/sb/1991/563">Zákon č. 563/1991 Sb., o účetnictví</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.11.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Předpisy citované na této stránce</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/1992/586">Zákon č. 586/1992 Sb., o daních z příjmů</a></li><li><a href="https://e-sbirka.gov.cz/sb/1991/563">Zákon č. 563/1991 Sb., o účetnictví</a></li></ul><p>Text ověřen vůči verzi modulu: 19.0.1.12.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

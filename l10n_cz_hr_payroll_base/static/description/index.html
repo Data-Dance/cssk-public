@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="../../../l10n_cz_hr_payroll_base/static/description/index_cs.html">Čeština</a></nav>
 <h1>Czech Payroll</h1>
 <p class="cssk-summary">The Czech payroll family in one place — the monthly payslip for a pracovní poměr, DPP and DPČ on either the OCA payroll app or Odoo Enterprise Payroll, with dated statutory rates, time off, the annual tax reconciliation and posting to the general ledger.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.8.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>hr</code>, <code>hr_holidays</code></td></tr><tr><th>Extended by</th><td><code>l10n_cz_hr_payroll_ee</code>, <code>l10n_cz_hr_payroll_oca</code></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.9.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>hr</code>, <code>hr_holidays</code></td></tr><tr><th>Extended by</th><td><code>l10n_cz_hr_payroll_ee</code>, <code>l10n_cz_hr_payroll_oca</code></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>Czech payroll is delivered as a family of modules. This page describes the
@@ -476,7 +476,13 @@ on its date. The values shipped:</p>
 <td>Tax-exempt meal allowance per shift</td>
 <td>123.90 Kč</td>
 <td>129.50 Kč</td>
-<td>not published yet</td>
+<td>134.40 Kč</td>
+</tr>
+<tr>
+<td>Non-seizable amount (debtor alone) / full-seizure limit</td>
+<td>—</td>
+<td>14 101.50 Kč / 31 521 Kč</td>
+<td>14 779 Kč / 32 840.64 Kč</td>
 </tr>
 <tr>
 <td>Sick pay reduction thresholds (hourly)</td>
@@ -677,8 +683,15 @@ Non-priority</em> (<code>GARNISHMENT_NONPREF</code>), the amount being the outst
 claim. On Enterprise these are also available as salary adjustments. The
 rule then takes, from the net wage less the non-seizable amount, two thirds
 (priority) or one third (non-priority) of the remainder up to the limit, plus
-everything above the limit; one claim per payslip. Only the 2026 figures of
-the non-seizable amount are shipped for this route.</p>
+everything above the limit; one claim per payslip. The remainder is first
+rounded down to a sum divisible by three (§ 279 odst. 1 o. s. ř.). The
+figures shipped for this route are those of 2026 and 2027 (nařízení vlády
+č. 297/2026 Sb.: 90 % of the sum instead of 85 %, the limit twice the sum
+instead of 1.9 times). They are taken as at 1 January of the year the wage
+is <strong>paid</strong> (§ 4 of nařízení vlády č. 595/2006 Sb.): on Enterprise the
+payslip's payment date decides, on the OCA engine, which records none, the
+wage counts as paid in the month after its period, so a December wage
+takes the next year's figures.</p>
 <p><em>Attachment of Salary</em>, <em>Assignment of Salary</em> and <em>Child Support</em> are plain
 deductions of the amount entered.</p>
 <h2 id="declarations">Reports to the authorities</h2>
@@ -727,7 +740,7 @@ this family produces. ONZ is superseded from 1 April 2026; PVPOJ and ELDP are
 still filed only for the periods the transitional provisions leave to them.
 Each report's page says which.</p>
 <h2 id="long-bonus">A bonus for several quarters</h2>
-<p>A bonus for a period longer than a quarter, such as an annual bonus, does not count whole in one average: each quarter counts only its share (<a href="https://e-sbirka.gov.cz/sb/2006/262">§ 358</a>). Enter in <em>Quarters Covered</em> on the <em>Bonus</em> input how many quarters the bonus is for: 2 for a half-year bonus, 4 for an annual one; 1 is a bonus for up to a quarter. The quarter the bonus is paid in counts the first share and the following quarters the rest. Pay, insurance and tax do not depend on the number.</p>
+<p>A bonus for a period longer than a quarter, such as an annual bonus, does not count whole in one average: each quarter counts only its share (<a href="https://e-sbirka.gov.cz/sb/2006/262">§ 358</a>). Enter in <em>Quarters Covered (CZ)</em> on the <em>Bonus</em> input how many quarters the bonus is for: 2 for a half-year bonus, 4 for an annual one; 1 is a bonus for up to a quarter. The quarter the bonus is paid in counts the first share and the following quarters the rest. Pay, insurance and tax do not depend on the number.</p>
 <p>Each share is reduced to the part of the quarter's working-time fund that was worked; what an absence cuts off is not carried further, and overtime does not raise it. The law asks for a share <em>by the time worked</em> and does not say against what it is measured; the fund of the quarter is one of the methods in use. State it in your internal rules; where they set another one, enter the average earnings on the contract by hand.</p>
 <p>An annual bonus of 24 000 paid in March 2026 with 50 000 a month: (150 000 + 6 000) / 512 hours = 304.69 for the second quarter, and another 6 000 in each of the next three averages. Correct the number on a confirmed payslip by refunding it and making a new one.</p>
 <h2 id="limitations">Limitations</h2>
@@ -807,13 +820,13 @@ Each report's page says which.</p>
   company that are each below the limit but not together are treated as
   below it; the monthly employer report applies the limit to the person's
   total.</li>
-<li>The figures are shipped for 2025 to 2027. For 2027 the tax-exempt meal
-  allowance and the garnishment amounts (non-seizable amount) are still
-  missing: they were not published by November 2026, so the 2026 values
-  apply until they are added. Check the figures against the law before
-  using a later period.</li>
+<li>The figures are shipped for 2025 to 2027. From 2027 a payslip that needs
+  the tax-exempt meal allowance or a garnishment amount of a year with no
+  value of its own is refused rather than computed on the previous year's;
+  the other figures carry the last value forward. Check the figures against the law before using a later
+  period.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/1992/589">Zákon č. 589/1992 Sb., o pojistném na sociální zabezpečení a příspěvku na státní politiku zaměstnanosti</a></li><li><a href="https://e-sbirka.gov.cz/sb/1992/592">Zákon č. 592/1992 Sb., o pojistném na veřejné zdravotní pojištění</a></li><li><a href="https://e-sbirka.gov.cz/sb/1997/48">Zákon č. 48/1997 Sb., o veřejném zdravotním pojištění a o změně a doplnění některých souvisejících zákonů</a></li><li><a href="https://e-sbirka.gov.cz/sb/2006/187">Zákon č. 187/2006 Sb., o nemocenském pojištění</a></li><li><a href="https://e-sbirka.gov.cz/sb/1992/586">Zákon č. 586/1992 Sb., o daních z příjmů</a></li><li><a href="https://e-sbirka.gov.cz/sb/2025/360">Zákon č. 360/2025 Sb., kterým se mění některé zákony v souvislosti s přijetím zákona o jednotném měsíčním hlášení zaměstnavatele</a></li><li><a href="https://e-sbirka.gov.cz/sb/2006/262">Zákon č. 262/2006 Sb., zákoník práce</a></li></ul><p>Text checked against module version: 19.0.1.8.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://e-sbirka.gov.cz/sb/1992/589">Zákon č. 589/1992 Sb., o pojistném na sociální zabezpečení a příspěvku na státní politiku zaměstnanosti</a></li><li><a href="https://e-sbirka.gov.cz/sb/1992/592">Zákon č. 592/1992 Sb., o pojistném na veřejné zdravotní pojištění</a></li><li><a href="https://e-sbirka.gov.cz/sb/1997/48">Zákon č. 48/1997 Sb., o veřejném zdravotním pojištění a o změně a doplnění některých souvisejících zákonů</a></li><li><a href="https://e-sbirka.gov.cz/sb/2006/187">Zákon č. 187/2006 Sb., o nemocenském pojištění</a></li><li><a href="https://e-sbirka.gov.cz/sb/1992/586">Zákon č. 586/1992 Sb., o daních z příjmů</a></li><li><a href="https://e-sbirka.gov.cz/sb/2025/360">Zákon č. 360/2025 Sb., kterým se mění některé zákony v souvislosti s přijetím zákona o jednotném měsíčním hlášení zaměstnavatele</a></li><li><a href="https://e-sbirka.gov.cz/sb/2006/262">Zákon č. 262/2006 Sb., zákoník práce</a></li></ul><p>Text checked against module version: 19.0.1.9.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>

@@ -33,7 +33,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid #d1d9e0;font-size:1
 <nav class="cssk-lang"><b>English</b> · <a href="../../../l10n_cssk_cash_journal_base/static/description/index_sk.html">Slovenčina</a> · <a href="../../../l10n_cssk_cash_journal_base/static/description/index_cs.html">Čeština</a></nav>
 <h1>CZ/SK Cash Journal (peňažný denník / peněžní deník)</h1>
 <p class="cssk-summary">A cash-basis book derived from ordinary Odoo accounting — every payment becomes a dated, numbered row filed under a category, for sole traders on tax records or Slovak single-entry accounting.</p>
-<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.6.3</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <a href="../../../l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <code>report_xlsx</code></td></tr><tr><th>Extended by</th><td><a href="../../../l10n_cz_cash_journal/static/description/index.html"><code>l10n_cz_cash_journal</code></a>, <a href="../../../l10n_sk_cash_journal/static/description/index.html"><code>l10n_sk_cash_journal</code></a></td></tr></table>
+<table class="cssk-facts"><tr><th>Version</th><td>19.0.1.7.0</td></tr><tr><th>Edition</th><td>Community and Enterprise</td></tr><tr><th>Licence</th><td>AGPL-3</td></tr><tr><th>Requires</th><td><code>account</code>, <a href="../../../l10n_cssk_core/static/description/index.html"><code>l10n_cssk_core</code></a>, <code>report_xlsx</code></td></tr><tr><th>Extended by</th><td><a href="../../../l10n_cz_cash_journal/static/description/index.html"><code>l10n_cz_cash_journal</code></a>, <a href="../../../l10n_sk_cash_journal/static/description/index.html"><code>l10n_sk_cash_journal</code></a></td></tr></table>
 
 <h2 id="purpose">What it is for</h2>
 <p>A Czech or Slovak sole trader who does not keep double-entry accounts still
@@ -176,7 +176,21 @@ line appears through the statement line, not twice.</p>
 <ul>
 <li><strong>An invoice or bill.</strong> The payment is split across the document's lines and
   VAT rates, so a bill for goods and services gives two rows. A part payment is
-  split by the <em>Partial Payment Allocation</em> setting.</li>
+  split by the <em>Partial Payment Allocation</em> setting, counting what the earlier
+  payments of the same document already settled: under <em>VAT first</em> the first
+  payments settle the VAT and the later ones go to the base. Payments are taken
+  in the order of their dates, also across years and instalments. A credit note
+  matched to the document is not a payment; it reduces the document's base and
+  VAT. A payment entered later with an earlier date changes the split of the
+  payments after it, so regenerate their periods.</li>
+<li><strong>VAT that is not deducted</strong> is an expense, not VAT. Only the part posted to
+  the VAT account goes to the VAT column; a tax line posted to an expense
+  account is a row of its own with the category of that account. If the tax
+  distribution names no account for the non-deductible part, Odoo posts it on
+  the account of the purchase and it joins the purchase's category. If you
+  deduct by a coefficient or only half (a car), give that part of the tax an
+  expense account of its own and map the account to the category it belongs
+  in. On a part payment this part is split with the base.</li>
 <li><strong>A direct entry</strong> — a bank charge, a transfer to the tax office — takes the
   category of the account on the other side.</li>
 <li><strong>A refund</strong> (a credit note, a refund from a supplier) is a <strong>storno</strong>: it
@@ -199,6 +213,19 @@ is flagged <strong>Non-cash</strong> becomes a row with no money column, outside
 and cash journals. It counts towards the tax base, not towards the money
 totals. A reversed or credited depreciation entry is a <strong>storno</strong>: it reduces
 the depreciation column instead of adding to it.</p>
+<h3 id="set-offs">Set-offs</h3>
+<p>A set-off of a receivable against a payable moves no money. The module
+recognises the entry by what it is made of: a journal entry, not an invoice,
+with lines on receivable and payable accounts only, matched to the documents
+it settles — what <em>Accounting → Reconcile</em> writes when you match a customer
+invoice with a vendor bill. Each side becomes a non-cash row in the category
+of the document, for the part that enters the tax base and without VAT; the
+base is found by the <em>Partial Payment Allocation</em> setting, and the set-off
+keeps its place among the document's payments by its own date. The row names
+the set-off entry as its document.</p>
+<p>Whether and on which date these rows are written is a rule of the country
+module. The Slovak one writes them at the closing; without such a rule no rows
+are made.</p>
 <h2 id="review">Rows that need review</h2>
 <p>The engine never guesses. When it cannot decide, the row is still written, with
 an amount, but highlighted and marked <strong>Needs review</strong> with the reason:</p>
@@ -279,7 +306,7 @@ start and end of the year from the general ledger. See
 <li>The tax-return figures are a working aid to check and copy into the return,
   not a filing.</li>
 </ul>
-<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/">Zákon č. 595/2003 Z. z. o dani z príjmov</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/431/">Zákon č. 431/2002 Z. z. o účtovníctve</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2007/628/">Oznámenie Ministerstva financií Slovenskej republiky č. 628/2007 Z. z. o vydaní opatrenia, ktorým sa ustanovujú podrobnosti o postupoch účtovania a podrobnosti o usporiadaní, označovaní a obsahovom vymedzení položiek účtovnej závierky pre účtovné jednotky účtujúce v sústave jednoduchého účtovníctva, ktoré podnikajú alebo vykonávajú inú samostatnú zárobkovú činnosť, ak preukazujú svoje výdavky vynaložené na dosiahnutie, zabezpečenie a udržanie príjmov na účely zistenia základu dane z príjmov</a></li><li><a href="https://e-sbirka.gov.cz/sb/1992/586">Zákon č. 586/1992 Sb., o daních z příjmů</a></li><li><a href="https://e-sbirka.gov.cz/sb/1991/563">Zákon č. 563/1991 Sb., o účetnictví</a></li></ul><p>Text checked against module version: 19.0.1.6.3 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
+<footer><p><b>Legislation referenced on this page</b></p><ul><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2003/595/">Zákon č. 595/2003 Z. z. o dani z príjmov</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2002/431/">Zákon č. 431/2002 Z. z. o účtovníctve</a></li><li><a href="https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2007/628/">Oznámenie Ministerstva financií Slovenskej republiky č. 628/2007 Z. z. o vydaní opatrenia, ktorým sa ustanovujú podrobnosti o postupoch účtovania a podrobnosti o usporiadaní, označovaní a obsahovom vymedzení položiek účtovnej závierky pre účtovné jednotky účtujúce v sústave jednoduchého účtovníctva, ktoré podnikajú alebo vykonávajú inú samostatnú zárobkovú činnosť, ak preukazujú svoje výdavky vynaložené na dosiahnutie, zabezpečenie a udržanie príjmov na účely zistenia základu dane z príjmov</a></li><li><a href="https://e-sbirka.gov.cz/sb/1992/586">Zákon č. 586/1992 Sb., o daních z příjmů</a></li><li><a href="https://e-sbirka.gov.cz/sb/1991/563">Zákon č. 563/1991 Sb., o účetnictví</a></li></ul><p>Text checked against module version: 19.0.1.7.0 · <a href="https://www.datadance.eu">Data Dance s.r.o.</a></p></footer>
 </main>
 </body>
 </html>
