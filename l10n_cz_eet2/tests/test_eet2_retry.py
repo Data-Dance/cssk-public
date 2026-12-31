@@ -7,13 +7,11 @@ from odoo import fields
 from odoo.tests.common import TransactionCase
 
 from ..lib import eet2_client
-from .test_eet2_client import _throwaway_p12
+from .test_eet2_client import _throwaway_p12, gateway_accepts
 
 
 def _ok_result():
-    return eet2_client.SendResult(
-        eet2_client.Odpoved(pok="b3a09b52-7c87-4014-a496-4c7a53cf9125-ff", test=True),
-        b"<ok/>", "xgtid-1")
+    return gateway_accepts(xgtid="xgtid-1")
 
 
 def _err_result(kod):
@@ -53,7 +51,7 @@ class TestEet2Retry(TransactionCase):
         tx = self._new_tx()
         tx._enqueue()
         self.assertEqual(tx.state, "to_send")
-        with patch(self._PATCH, return_value=_ok_result()):
+        with patch(self._PATCH, side_effect=_ok_result()):
             self.env["l10n.cz.eet2.transaction"]._cron_send_pending()
         self.assertEqual(tx.state, "accepted")
         self.assertTrue(tx.pok.endswith("-ff"))
@@ -67,7 +65,7 @@ class TestEet2Retry(TransactionCase):
         self.assertEqual(tx.attempt_count, 1)
         self.assertTrue(tx.next_attempt)
         # a retry is a resend -> prvni_zaslani must flip to False on the next try
-        with patch(self._PATCH, return_value=_ok_result()):
+        with patch(self._PATCH, side_effect=_ok_result()):
             tx._send()
         self.assertFalse(tx.prvni_zaslani)
         self.assertEqual(tx.state, "accepted")
@@ -83,7 +81,7 @@ class TestEet2Retry(TransactionCase):
         self.assertTrue(first_uuid)
         self.assertFalse(tx.uuid_history)
         self.assertIn('prvni_zaslani="true"', first_request)
-        with patch(self._PATCH, return_value=_ok_result()):
+        with patch(self._PATCH, side_effect=_ok_result()):
             tx._send()
         self.assertNotEqual(tx.uuid_zpravy, first_uuid)
         self.assertEqual(tx.uuid_history, first_uuid)

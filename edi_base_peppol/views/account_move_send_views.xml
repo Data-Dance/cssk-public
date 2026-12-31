@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 17.0: Send & Print is a wizard of checkboxes, so the e-invoice is one
+         of them, placed after the email option as account_peppol does. -->
+    <record id="account_move_send_form_edi_peppol" model="ir.ui.view">
+        <field name="name">account.move.send.form.edi.peppol</field>
+        <field name="model">account.move.send</field>
+        <field name="inherit_id" ref="account.account_move_send_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='option_send_mail']" position="after">
+                <div name="option_edi_peppol" invisible="not enable_edi_peppol">
+                    <field name="enable_edi_peppol" invisible="1"/>
+                    <field name="checkbox_edi_peppol"/>
+                    <b><label for="checkbox_edi_peppol"/></b>
+                    <div class="text-muted" invisible="not edi_peppol_info">
+                        <field name="edi_peppol_info"/>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

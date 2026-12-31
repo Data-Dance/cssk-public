@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_property_form_peppol_sending" model="ir.ui.view">
+        <field name="name">res.partner.form.peppol.sending</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account_edi_ubl_cii.view_partner_property_form"/>
+        <field name="arch" type="xml">
+            <!-- 17.0: core has no invoice_sending_method (18.0+), so it is
+                 placed here, in the Electronic Invoicing group, as a
+                 business setting rather than a debug one. -->
+            <field name="ubl_cii_format" position="before">
+                <field name="invoice_sending_method"/>
+                <field name="peppol_sending_warning" invisible="not peppol_sending_warning"
+                       class="text-warning" nolabel="1" colspan="2"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -5,7 +5,7 @@
             "system and print the POK on the receipt.",
     "author": "Data Dance s.r.o.",
     "category": "Accounting/Localizations/Point of Sale",
-    "version": "17.0.1.3.0",
+    "version": "17.0.1.4.2",
     "license": "AGPL-3",
     "depends": [
         "l10n_cz_eet2",
